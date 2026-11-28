@@ -2275,6 +2275,14 @@ function openFile(path,label){
  menu.classList.remove("cp-open");
  menuButton.setAttribute("aria-expanded","false");
 }
+function isHiddenGlobalMenuPath(path){
+ const parts=path.toLowerCase().split("/");
+ const file=parts[parts.length-1]||"";
+ return parts.some(part=>part==="memory-boost"||part==="momory-boost") ||
+  /^relogio-mundial(?:\\.html)?$/.test(file) ||
+  /^hd-baby(?:-ia)?\\.html$/.test(file) ||
+  /^memory-boost(?:-baby)?\\.html$/.test(file);
+}
 const menuGroups=[
  {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
  {label:"02 — NFT-COLLECTION",root:"NFT-COLLECTION"},
@@ -2294,7 +2302,7 @@ menuGroups.forEach(group=>{
  const paths=group.paths||entries
   .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
   .map(entry=>entry.path)
-  .filter(path=>!(group.exclude||[]).includes(path));
+  .filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
  const details=document.createElement("details");
  details.className="cp-menu-group";
  const summary=document.createElement("summary");
@@ -2325,6 +2333,7 @@ document.addEventListener("click",e=>{
 });
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
 for(const entry of entries){
+ if(isHiddenGlobalMenuPath(entry.path))continue;
  const parts=entry.path.split("/");
  let parent=rootNode;
  for(let i=0;i<parts.length;i++){
