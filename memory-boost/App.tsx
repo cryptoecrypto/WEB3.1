@@ -34,7 +34,8 @@ function forca(m:Rec){ const idade=daysSince(m.value.ultimaRevisao || m.created_
 function estadoForca(f:number){ return f<38?'FRÁGIL':f<70?'ESTÁVEL':'CONSOLIDADA' }
 function cosineScore(query:string, doc:string, idf:Record<string,number>){ const q=tokens(query), d=tokens(doc); const qv:Record<string,number>={}, dv:Record<string,number>={}; q.forEach(t=>qv[t]=(qv[t]||0)+1); d.forEach(t=>dv[t]=(dv[t]||0)+1); let dot=0, nq=0, nd=0; Object.keys(qv).forEach(t=>{ const w=(qv[t]||0)*(idf[t]||1); nq+=w*w }); Object.keys(dv).forEach(t=>{ const w=(dv[t]||0)*(idf[t]||1); nd+=w*w }); Object.keys(qv).forEach(t=>{ if(dv[t]) dot+=(qv[t]*(idf[t]||1))*(dv[t]*(idf[t]||1)) }); if(!nq||!nd) return 0; return dot/(Math.sqrt(nq)*Math.sqrt(nd)) }
 
-async function api(action:string, args:any){ const res=await fetch("actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,args})}); const j=await res.json().catch(()=>({})); if(!res.ok || j.error) throw new Error(j.error||`Falha na API (${res.status})`); return j.data }
+async function authenticateBaby(){ const password=window.prompt('Senha de acesso do BABY (configurada no servidor):'); if(!password) throw new Error('Autenticação cancelada.'); const login=await fetch('/api/auth/session',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({password})}); const payload=await login.json().catch(()=>({})); if(!login.ok) throw new Error(payload.error||'Não foi possível autenticar no BABY.'); }
+async function api(action:string, args:any){ const request=()=>fetch('/api/memory/records',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); let res=await request(); if(res.status===401){ await authenticateBaby(); res=await request(); } const j=await res.json().catch(()=>({})); if(!res.ok || j.error) throw new Error(j.error||`Falha na API BABY (${res.status})`); return j.data }
 
 const EXEMPLOS: MemoriaValue[] = [
   { titulo:'Como usar o acervo do museu', conteudo:'Para consultar o acervo, use a busca híbrida com palavras-chave. O acervo é a coleção organizada do museu. Sempre verifique a fonte antes de responder. O guia explica passo a passo como usar cada recurso do MEMORY BOOST.', categoria:'Procedural', tags:['acervo','museu','guia'], importancia:5, entidades:['MEMORY BOOST'], resumo:'Para consultar o acervo, use a busca híbrida com palavras-chave. Sempre verifique a fonte antes de responder.', acessos:4, revisoes:1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),3), fonte:'Acervo inicial' },
@@ -62,10 +63,12 @@ export default function App(){
   const [showImport,setShowImport]=useState(false);
   const cacheRef=useRef<Map<string,any>>(new Map());
   const [filtroCamada,setFiltroCamada]=useState<'Todas'|Camada>('Todas');
+  const [babyContext,setBabyContext]=useState<any>(null);
 
   async function reloadRecords(){ const data=await api('records.list',{collection:'memorias'}); setRecords((data.records||[]).map((r:any)=>({id:r.id,value:r.value,created_at:r.created_at,updated_at:r.updated_at}))); }
   useEffect(()=>{ (async()=>{ try{ await reloadRecords(); setApiError(null)}catch(e:any){ setApiError('Backend indisponível no pré-visualização. O acervo salvo aparece após a publicação. Você pode explorar o raciocínio com os exemplos locais abaixo.')} finally{ setLoading(false)} })() },[]);
   useEffect(()=>{ const t=setTimeout(()=>setDebounced(query),180); return ()=>clearTimeout(t)},[query]);
+  useEffect(()=>{ if(!debounced.trim()){ setBabyContext(null); return } let active=true; api('memory.context',{query:debounced,limit:8}).then(data=>{if(active)setBabyContext(data)}).catch(()=>{}); return ()=>{active=false} },[debounced]);
 
   const indice = useMemo(()=>{
     const docs=records.map(r=>r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' '));
@@ -83,8 +86,10 @@ export default function App(){
     const qTokens=tokens(debounced); const expandidos=expand(qTokens);
     const sinonimosUsados=expandidos.filter(t=>!qTokens.includes(t));
     const queryExpandida=[...qTokens,...sinonimosUsados].join(' ');
+    const contextScores=new Map((babyContext?.memories||[]).map((m:any)=>[m.id,Number(m.score)||0]));
     const passos=[
       {n:1,t:'Interpretar pergunta', d:`Pergunta normalizada: “${norm(debounced)}”. Intenção: buscar conhecimento no acervo.`},
+      {n:2,t:'Recuperar contexto persistente do BABY', d:`Backend consultou ${babyContext?.memories?.length||0} memórias e ${babyContext?.conversations?.length||0} trechos de conversas anteriores antes da resposta.`},
       {n:2,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
       {n:3,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
       {n:4,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
@@ -96,7 +101,7 @@ export default function App(){
       const tagOverlap=r.value.tags.filter(t=>expandidos.includes(norm(t))).length/Math.max(1,expandidos.length);
       const base=cos*.55+fuzzy*.25+tagOverlap*.20;
       const bonus=modo==='PROFUNDO'? Math.min(.08, r.value.importancia*.012):0;
-      const score=Math.min(.99, base+bonus);
+      const score=Math.min(.99, base+bonus+(contextScores.get(r.id)||0)*.15);
       const trecho=(r.value.conteudo.split(/(?<=[.!?])\s+/).find(s=>tokens(s).some(t=>expandidos.includes(t)))||r.value.resumo||r.value.conteudo).slice(0,220);
       return {r, score, trecho, cos, fuzzy}
     }).filter(x=>x.score>.08).sort((a,b)=>b.score-a.score);
@@ -110,7 +115,7 @@ export default function App(){
     }
     const out={resultados:scored, passos, confianca: scored[0]?Math.round(scored[0].score*100):0, fontes: scored.slice(0,3).map(s=>s.r.value.titulo)};
     cacheRef.current.set(cacheKey,out); setTempo(Math.round(performance.now()-inicio)); return out;
-  },[debounced,records,indice,modo]);
+  },[debounced,records,indice,modo,babyContext]);
 
   // efeito para tempo quando cache não usado em render? mantém valor
   useEffect(()=>{ setPagina(1)},[debounced,filtroCamada]);
@@ -143,7 +148,7 @@ export default function App(){
   async function mesclar(){ if(!aviso?.alvo) return; const alvo=aviso.alvo; const combinado={...alvo.value, conteudo: alvo.value.conteudo+'\n\n[Mesclado] '+form.conteudo, tags:[...new Set([...alvo.value.tags,...tagsAuto(form.titulo,form.conteudo)])], resumo:resumoExtrativo(alvo.value.conteudo+' '+form.conteudo)}; try{ await api('records.replace',{collection:'memorias',id:alvo.id,value:combinado}); await reloadRecords(); setMsg('Memórias mescladas.'); setAviso(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('acervo'); }catch(e:any){ setMsg('Não foi possível mesclar agora: '+e.message)} }
   async function excluir(id:string){ try{ await api('records.delete',{collection:'memorias',id}); await reloadRecords(); setMsg('Memória excluída.'); if(selected?.id===id) setSelected(null)}catch(e:any){ setMsg('Exclusão indisponível: '+e.message)} }
   async function revisarAgora(r:Rec){ const novo={...r.value, revisoes:r.value.revisoes+1, acessos:r.value.acessos+1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(), forca(r)>=70?7:3)}; try{ await api('records.replace',{collection:'memorias',id:r.id,value:novo}); await reloadRecords(); setMsg(`Revisão registrada para “${r.value.titulo}”. Força fortalecida.`)}catch(e:any){ setMsg('Revisão não salva: '+e.message)} }
-  async function syncPendentes(){ if(!pendentes.length){ setMsg('Nenhum item pendente.'); return } setMsg('Tentando sincronizar itens pendentes…'); try{ await reloadRecords(); setPendentes([]); setMsg('Sync concluído — acervo atualizado a partir do backend.')}catch(e:any){ setMsg('Sync falhou: backend ainda indisponível.')} }
+  async function syncPendentes(){ setMsg('Criando backup e sincronizando com Dropbox…'); try{ const result=await api('memory.sync',{}); await reloadRecords(); setPendentes([]); setMsg(`Dropbox sincronizado: ${result.path} • ${result.records} memórias.`)}catch(e:any){ setMsg('Sincronização não concluída: '+e.message)} }
   function exportar(){ const blob=new Blob([JSON.stringify({app:'MEMORY BOOST v1.0', exportado_em:new Date().toISOString(), total:records.length, memorias:records},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`memory-boost-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); setMsg('Backup JSON exportado com a data de hoje.') }
   async function importarTexto(){ if(!importJson.trim()){ setMsg('Cole um JSON exportado para importar.'); return } try{ const parsed=JSON.parse(importJson); const lista:Array<any>=Array.isArray(parsed)?parsed:parsed.memorias||parsed.records||[]; const rows=lista.map((x:any)=>x.value||x).filter((x:any)=>x?.titulo&&x?.conteudo); const novos=rows.filter(r=>!records.some(e=>norm(e.value.titulo)===norm(r.titulo))); let saved=0, error:string|null=null; try{ for(const row of novos){ const valor:MemoriaValue={titulo:String(row.titulo),conteudo:String(row.conteudo),categoria:(['Episódica','Semântica','Procedural'].includes(row.categoria)?row.categoria:'Semântica'),tags:Array.isArray(row.tags)?row.tags:tagsAuto(row.titulo,row.conteudo),importancia:row.importancia||3,entidades:Array.isArray(row.entidades)?row.entidades:entidades(row.conteudo),resumo:row.resumo||resumoExtrativo(row.conteudo),acessos:row.acessos||0,revisoes:row.revisoes||0,ultimaRevisao:row.ultimaRevisao||new Date().toISOString(),proximaRevisao:row.proximaRevisao||addDays(new Date(),3),fonte:row.fonte||'Importado via JSON'}; await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); saved++ } }catch(e:any){ error=e.message } await reloadRecords(); setMsg(`Importação: ${saved} salvas, ${novos.length-saved} restantes. ${rows.length-novos.length} duplicadas por título ignoradas. ${error? 'Erro: '+error:''}`); setImportJson(''); }catch{ setMsg('JSON inválido. Cole o arquivo exportado por este app.') } }
   async function adicionarExemplos(){ let saved=0; try{ for(const ex of EXEMPLOS){ await api('records.create',{collection:'memorias',value:ex,idempotency_key:'exemplo-'+norm(ex.titulo)}); saved++ } await reloadRecords(); setMsg(`${saved} exemplos adicionados ao acervo.`)}catch(e:any){ setMsg('Não foi possível adicionar exemplos: '+e.message)} }
