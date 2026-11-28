@@ -8,7 +8,9 @@ function memoryStore() {
   return {
     events, proposals,
     async nextPending() { return events.find((event) => event.status === "pending") || null; },
+    async recentProcessed() { return []; },
     async complete(id, result) { const event = events.find((item) => item.id === id); event.status = "processed"; event.result = result; },
+    async fail(id, message) { const event = events.find((item) => item.id === id); event.attempts = (event.attempts || 0) + 1; event.lastError = message; },
     async proposeMemory(item) { proposals.push(item); },
     async status() { return { queued: events.filter((e) => e.status === "pending").length, processed: events.filter((e) => e.status === "processed").length, memoryProposalsPending: proposals.length }; }
   };
@@ -39,12 +41,19 @@ test("não chama modelo quando a fila está vazia", async () => {
 
 test("não permite ciclos simultâneos", async () => {
   const store = memoryStore();
-  let release;
-  const provider = { generate: () => new Promise((resolve) => { release = () => resolve({ text: "ok" }); }) };
+  let releaseFirst;
+  let firstCall = true;
+  const provider = { generate: () => {
+    if (firstCall) {
+      firstCall = false;
+      return new Promise((resolve) => { releaseFirst = () => resolve({ text: "plano" }); });
+    }
+    return Promise.resolve({ text: "ok" });
+  } };
   const engine = new AutonomyEngine({ store, provider });
   const first = engine.tick();
   const second = await engine.tick();
   assert.equal(second.reason, "cycle_busy");
-  release();
+  releaseFirst();
   await first;
 });
