@@ -373,6 +373,8 @@
         var hiddenPathSegments=["memory-boost","momory-boost","padrao","pluguin","sincronizacao"];
         if (hiddenGroups.indexOf(group)!==-1 || pathSegments.some(function(segment){return hiddenPathSegments.indexOf(segment)!==-1;})) return true;
         var rawPath=String(page.path||"").toLowerCase();
+        // Exceções aprovadas: estes dois HTMLs novos devem aparecer nas categorias BABY e CRYPY COIN.
+        if (rawPath === "baby-ia/memory-boost-baby.html" || rawPath === "crypy-coin/memory-boost-baby.html") return false;
         if (rawPath.indexOf("crypy-13-chatboots/") === 0) return true;
         // Páginas operacionais/conta nunca entram no menu público.
         var restrictedPathRules=[
