@@ -125,7 +125,8 @@ export class DropboxMemorySync {
     const file = folder + '/memory-bundle.json';
     const content = Buffer.from(JSON.stringify(bundle, null, 2), 'utf8');
     const result = await this.api('files/upload', { path: file, mode: 'add', autorename: true, mute: true }, true, content);
-    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt };
+    const queue = await memory.markSynced();
+    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, queue };
   }
 
   async restoreLatest(memory) {
