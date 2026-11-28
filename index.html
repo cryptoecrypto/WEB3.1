@@ -2100,6 +2100,15 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-portal-frame.cp-visible{display:block}
 #crypy-portal-home.cp-hidden{display:none}
 #crypy-portal-tree .cp-active{background:#12331f;color:#f5d66b}
+#crypy-index-backup-toggle{position:fixed;right:0;top:42%;z-index:2147483002;padding:12px 9px;border:1px solid #00ff88;border-right:0;border-radius:10px 0 0 10px;background:#06150c;color:#00ff88;font:900 11px/1.3 Inter,Segoe UI,Arial,sans-serif;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer;box-shadow:0 4px 20px #000b}
+#crypy-index-backup-panel{position:fixed;right:0;top:12%;z-index:2147483001;width:min(310px,calc(100vw - 24px));max-height:76vh;overflow:auto;padding:12px;background:#06100a;border:1px solid #00ff88;border-right:0;border-radius:12px 0 0 12px;box-shadow:0 12px 40px #000d;display:none}
+#crypy-index-backup-panel.cp-open{display:block}
+#crypy-index-backup-panel h3{margin:0 34px 10px 0;color:#00ff88;font-size:13px;letter-spacing:.08em}
+#crypy-index-backup-panel .cp-index-backup-box{display:block;width:100%;margin:6px 0;padding:11px 10px;text-align:left;border:1px solid #17653b;border-radius:7px;background:#0b1d11;color:#eafff1;font:700 11px/1.35 Inter,Segoe UI,Arial,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+#crypy-index-backup-panel .cp-index-backup-box:hover{background:#12331f;border-color:#00ff88;color:#00ff88}
+#crypy-index-backup-close{position:absolute;right:9px;top:8px;border:1px solid #397b52;border-radius:5px;background:#102417;color:#eafff1;padding:4px 7px;cursor:pointer}
+@media(max-width:460px){#crypy-index-backup-panel{top:8%;max-height:82vh;width:min(280px,calc(100vw - 18px))}#crypy-index-backup-toggle{top:38%;font-size:10px;padding:10px 7px}}
+
 @media(max-width:760px){
  #crypy-portal-shell{grid-template-columns:190px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr)}
  #crypy-portal-brand{padding:12px 9px;font-size:11px}
@@ -2157,15 +2166,15 @@ const official=[
  ["WHITE PAPER","CRYPY-COIN/white-paper.html"]
 ];
 const indexItems=[
- ["INDEX.HTML — HOME / PORTA DE ENTRADA","index.html"],
- ["INDEX2.HTML","index2.html"],
- ["INDEX3.HTML","index3.html"],
- ["INDEX4.HTML","index4.html"],
- ["INDEX5.HTML","index5.html"],
- ["INDEX6.HTML","index6.html"],
- ["INDEX7.HTML","index7.html"],
- ["INDEX8.HTML","index8.html"],
- ["INDEX9.PDF — LUCY DEFENDER","index9.pdf"]
+ ["01 — INDEX BACKUP · HOME","index.html"],
+ ["02 — ESQUADRÃO DAS CORES","index2.html"],
+ ["03 — CRYPY WEB3.1","index3.html"],
+ ["04 — NFT HUB 3D","index4.html"],
+ ["05 — CRYPY INFINYT · HOME MATRIX","index5.html"],
+ ["06 — CRYPY MARKET NEWS","index6.html"],
+ ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
+ ["08 — COLMEIA + WEB3.1","index8.html"],
+ ["09 — DOCUMENTO PDF","index9.pdf"]
 ];
 const labels={
  "CRYPY-INFINYT":"CRYPY INFINYT",
@@ -2186,6 +2195,42 @@ const current=document.getElementById("crypy-portal-current");
 const menu=document.getElementById("crypy-portal-menu-list");
 const menuButton=document.getElementById("crypy-portal-menu-button");
 const tree=document.getElementById("crypy-portal-tree");
+const indexBackupToggle=document.createElement("button");
+indexBackupToggle.id="crypy-index-backup-toggle";
+indexBackupToggle.type="button";
+indexBackupToggle.textContent="INDEX BACKUP  ＋";
+indexBackupToggle.setAttribute("aria-expanded","false");
+const indexBackupPanel=document.createElement("aside");
+indexBackupPanel.id="crypy-index-backup-panel";
+indexBackupPanel.setAttribute("aria-label","Menu de nove índices de backup");
+const indexBackupTitle=document.createElement("h3");
+indexBackupTitle.textContent="INDEX BACKUP · 9 ARQUIVOS";
+const indexBackupClose=document.createElement("button");
+indexBackupClose.id="crypy-index-backup-close";
+indexBackupClose.type="button";
+indexBackupClose.textContent="×";
+indexBackupClose.setAttribute("aria-label","Fechar menu Index Backup");
+indexBackupPanel.append(indexBackupTitle,indexBackupClose);
+indexItems.forEach(([label,file])=>{
+ const box=document.createElement("button");
+ box.type="button";
+ box.className="cp-index-backup-box";
+ box.textContent=label;
+ box.title="index-backups/"+file;
+ box.addEventListener("click",()=>openFile("index-backups/"+file,label));
+ indexBackupPanel.appendChild(box);
+});
+function closeIndexBackup(){
+ indexBackupPanel.classList.remove("cp-open");
+ indexBackupToggle.setAttribute("aria-expanded","false");
+}
+indexBackupToggle.addEventListener("click",()=>{
+ const opened=indexBackupPanel.classList.toggle("cp-open");
+ indexBackupToggle.setAttribute("aria-expanded",String(opened));
+});
+indexBackupClose.addEventListener("click",closeIndexBackup);
+document.body.append(indexBackupToggle,indexBackupPanel);
+
 const originalRoot=document.getElementById("root");
 if(originalRoot)home.appendChild(originalRoot);
 function showHome(){
