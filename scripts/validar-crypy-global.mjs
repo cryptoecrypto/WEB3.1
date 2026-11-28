@@ -3,13 +3,14 @@ import path from "node:path";
 
 const root = process.cwd();
 const manifestPath = path.join(root, "assets", "data", "crypy-page-index.json");
-const appPath = path.join(root, "App.tsx");
+const appPath = path.join(root, "INDEX", "App.tsx");
 const loaderPath = path.join(root, "dev", "micro-clock.js");
 const navPath = path.join(root, "assets", "js", "crypy-global-nav.js");
 const topMenuPath = path.join(root, "assets", "js", "crypy-menu-superior-13-html.js");
 const topMenuManifestPath = path.join(root, "assets", "data", "crypy-menu-superior-13-html.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const app = fs.readFileSync(appPath, "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const loader = fs.readFileSync(loaderPath, "utf8");
 const nav = fs.readFileSync(navPath, "utf8");
 const topMenu = fs.readFileSync(topMenuPath, "utf8");
@@ -75,11 +76,11 @@ const menuFolderCount = (app.match(/\{id:"m\d{2}", num:"\d{2}", title:/g) || [])
 const indexCardCount = (app.match(/\{id:"\d{2}", title:"INDEX /g) || []).length;
 if (menuFolderCount !== 13) errors.push("App.tsx deve declarar exatamente 13 pastas no menu principal (encontradas: " + menuFolderCount + ")");
 if (indexCardCount !== 10) errors.push("App.tsx deve declarar os 10 índices atuais (encontrados: " + indexCardCount + ")");
-if (!app.includes('script.src=new URL("assets/js/crypy-menu-superior-13-html.js",window.location.href).href;')) {
-  errors.push("HOME React não carrega o script do menu superior de 13 HTMLs");
+if (!index.includes('assets/js/crypy-menu-superior-13-html.js')) {
+  errors.push("index.html não carrega o script do menu superior");
 }
-if (!app.includes('script.dataset.crypyTopMenu="13-html"')) {
-  errors.push("HOME React não identifica o carregador do menu superior de 13 HTMLs");
+if (index.split("assets/js/crypy-menu-superior-13-html.js").length - 1 !== 1) {
+  errors.push("index.html deve carregar uma única ponte do menu superior");
 }
 if (!topMenu.includes('var manifestUrl = new URL("assets/data/crypy-menu-superior-13-html.json", document.baseURI);') ||
     !topMenu.includes('button.textContent') ||
@@ -88,7 +89,7 @@ if (!topMenu.includes('var manifestUrl = new URL("assets/data/crypy-menu-superio
 }
 if (!topMenuManifest || topMenuManifest.categoryCount !== 22 ||
     !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 22) {
-  errors.push("catálogo do menu superior não contém os 21 grupos esperados");
+  errors.push("catálogo do menu superior não contém os 22 grupos esperados");
 }
 const topMenuPages = (topMenuManifest.groups || []).flatMap(group => group.pages || []);
 if (topMenuManifest.total !== topMenuPages.length) {
@@ -134,4 +135,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 21 grupos e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
+console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 22 grupos e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
