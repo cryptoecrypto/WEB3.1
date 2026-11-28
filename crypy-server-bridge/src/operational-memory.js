@@ -231,15 +231,22 @@ export class OperationalMemory {
     });
   }
 
-  async markSynced() {
+  async pendingIds() {
+    const queue = await readJson(this.queueFile, { schemaVersion: 1, pending: [] });
+    return queue.pending.filter((x) => x.status === 'pending').map((x) => x.id);
+  }
+
+  async markSynced(ids = null) {
     return this.locked(async () => {
       const queue = await readJson(this.queueFile, { schemaVersion: 1, pending: [] });
+      const selected = ids ? new Set(ids) : null;
       const syncedAt = nowIso();
-      for (const item of queue.pending) if (item.status === 'pending') { item.status = 'synced'; item.syncedAt = syncedAt; }
+      for (const item of queue.pending) if (item.status === 'pending' && (!selected || selected.has(item.id))) { item.status = 'synced'; item.syncedAt = syncedAt; }
       await writeJsonAtomic(this.queueFile, queue);
       await this.writeManifest({ records: await this.readRecords() }, { lastAction: 'dropbox.sync', lastSyncedAt: syncedAt });
-      await this.event('dropbox.sync', { synced: queue.pending.filter((x) => x.status === 'synced').length });
-      return { syncedAt, pending: queue.pending.filter((x) => x.status === 'pending').length };
+      const syncedCount = queue.pending.filter((x) => x.status === 'synced' && (!selected || selected.has(x.id))).length;
+      await this.event('dropbox.sync', { synced: syncedCount });
+      return { syncedAt, synced: syncedCount, pending: queue.pending.filter((x) => x.status === 'pending').length };
     });
   }
 
