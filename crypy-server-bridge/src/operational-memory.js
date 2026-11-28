@@ -75,7 +75,13 @@ export class OperationalMemory {
       const legacyQueue = this.legacyQueueFile ? await readJson(this.legacyQueueFile, null) : null;
       let legacyTimeline = null;
       if (this.legacyTimelineFile) {
-        try { const st = await fsp.stat(this.legacyTimelineFile); legacyTimeline = { path: this.legacyTimelineFile, size: st.size, modifiedAt: st.mtime.toISOString() }; } catch { /* arquivo histórico opcional */ }
+        try {
+          const st = await fsp.stat(this.legacyTimelineFile);
+          const legacyText = await fsp.readFile(this.legacyTimelineFile, 'utf8');
+          legacyTimeline = { path: this.legacyTimelineFile, size: st.size, modifiedAt: st.mtime.toISOString(), hash: hashObject(legacyText) };
+          const existingTimeline = await fsp.readFile(this.timelineFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e));
+          if (!existingTimeline.trim()) await appendLine(this.timelineFile, JSON.stringify({ id: 'legacy-timeline', createdAt: st.mtime.toISOString(), sourceFile: this.legacyTimelineFile, bytes: st.size, hash: legacyTimeline.hash, status: 'legacy-timeline-imported' }));
+        } catch { /* arquivo histórico opcional */ }
       }
       await this.writeManifest(records, {
         importedLegacy: imported,
