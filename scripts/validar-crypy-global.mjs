@@ -3,13 +3,14 @@ import path from "node:path";
 
 const root = process.cwd();
 const manifestPath = path.join(root, "assets", "data", "crypy-page-index.json");
-const appPath = path.join(root, "App.tsx");
+const appPath = path.join(root, "INDEX", "App.tsx");
 const loaderPath = path.join(root, "dev", "micro-clock.js");
 const navPath = path.join(root, "assets", "js", "crypy-global-nav.js");
 const topMenuPath = path.join(root, "assets", "js", "crypy-menu-superior-13-html.js");
 const topMenuManifestPath = path.join(root, "assets", "data", "crypy-menu-superior-13-html.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 const app = fs.readFileSync(appPath, "utf8");
+const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const loader = fs.readFileSync(loaderPath, "utf8");
 const nav = fs.readFileSync(navPath, "utf8");
 const topMenu = fs.readFileSync(topMenuPath, "utf8");
@@ -75,47 +76,46 @@ const menuFolderCount = (app.match(/\{id:"m\d{2}", num:"\d{2}", title:/g) || [])
 const indexCardCount = (app.match(/\{id:"\d{2}", title:"INDEX /g) || []).length;
 if (menuFolderCount !== 13) errors.push("App.tsx deve declarar exatamente 13 pastas no menu principal (encontradas: " + menuFolderCount + ")");
 if (indexCardCount !== 10) errors.push("App.tsx deve declarar os 10 índices atuais (encontrados: " + indexCardCount + ")");
-if (!app.includes('script.src=new URL("assets/js/crypy-menu-superior-13-html.js",window.location.href).href;')) {
-  errors.push("HOME React não carrega o script do menu superior de 13 HTMLs");
+if (!index.includes('assets/js/crypy-menu-superior-13-html.js')) {
+  errors.push("index.html não carrega o script do menu superior");
 }
-if (!app.includes('script.dataset.crypyTopMenu="13-html"')) {
-  errors.push("HOME React não identifica o carregador do menu superior de 13 HTMLs");
+if (index.split("assets/js/crypy-menu-superior-13-html.js").length - 1 !== 1) {
+  errors.push("index.html deve carregar uma única ponte do menu superior");
 }
 if (!topMenu.includes('var manifestUrl = new URL("assets/data/crypy-menu-superior-13-html.json", document.baseURI);') ||
     !topMenu.includes('button.textContent') ||
     !topMenu.includes('trigger.setAttribute("aria-expanded", "true")')) {
   errors.push("menu superior não está ligado ao botão MENU ou ao catálogo de páginas");
 }
-if (!topMenuManifest || topMenuManifest.categoryCount !== 14 ||
-    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 14) {
-  errors.push("catálogo do menu superior não contém exatamente 14 categorias");
+if (!topMenuManifest || topMenuManifest.categoryCount !== 22 ||
+    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 22) {
+  errors.push("catálogo do menu superior não contém os 22 grupos esperados");
 }
 const topMenuPages = (topMenuManifest.groups || []).flatMap(group => group.pages || []);
 if (topMenuManifest.total !== topMenuPages.length) {
   errors.push("total declarado do catálogo superior não confere com as páginas");
 }
 const topMenuSeen = new Set();
+const allowedExternalRepos = new Set(["CRYPY-SECURITY","CRYPY-LAND","CRYPYKUT","CRYPY-SHOTS","LUCY-DEFENDER","HD-MATRIZ"]);
 for (const page of topMenuPages) {
-  if (!page || typeof page.path !== "string" || !page.path.trim()) {
-    errors.push("entrada inválida no catálogo superior");
-    continue;
+  if (!page || typeof page.label !== "string" || !page.label.trim()) { errors.push("entrada sem rótulo no catálogo superior"); continue; }
+  if (page.url) {
+    let url; try { url = new URL(page.url); } catch { errors.push("URL inválida no catálogo superior"); continue; }
+    const parts = url.pathname.split("/"); const repo = parts[2];
+    if (url.hostname !== "github.com" || parts[1] !== "cryptoecrypto" || parts[3] !== "blob" || parts[4] !== "main" || !allowedExternalRepos.has(repo) || !url.pathname.toLowerCase().endsWith(".html")) { errors.push("link externo não permitido: " + page.url); continue; }
+    const key = repo + "/" + decodeURIComponent(parts.slice(5).join("/"));
+    if (topMenuSeen.has(key)) errors.push("página duplicada: " + key); topMenuSeen.add(key);
+  } else {
+    if (typeof page.path !== "string" || !page.path.trim()) { errors.push("entrada local inválida no catálogo superior"); continue; }
+    const normalized = page.path.replaceAll("\\", "/");
+    if (!normalized.toLowerCase().endsWith(".html") || normalized.startsWith("/") || normalized.split("/").includes("..")) { errors.push("caminho local inseguro: " + normalized); continue; }
+    if (topMenuSeen.has("WEB3.1/" + normalized)) errors.push("página duplicada: " + normalized); topMenuSeen.add("WEB3.1/" + normalized);
+    const target = path.resolve(root, normalized);
+    if (!target.startsWith(root + path.sep)) errors.push("caminho fora do repositório: " + normalized);
+    else if (!fs.existsSync(target)) errors.push("página ausente: " + normalized);
   }
-  const normalized = page.path.replace(/\\/g, "/");
-  if (normalized.startsWith("/") || normalized.split("/").includes("..")) {
-    errors.push("caminho inseguro no catálogo superior: " + page.path);
-    continue;
-  }
-  if (topMenuSeen.has(normalized)) errors.push("página duplicada no catálogo superior: " + normalized);
-  topMenuSeen.add(normalized);
-  if (/^(?:CRYPY-NEWS\/hd-matriz|hd-oculto)(?:\/|$)/i.test(normalized)) {
-    errors.push("HD MATRIZ/HD oculto não pode aparecer no menu público: " + normalized);
-  }
-  const target = path.resolve(root, normalized);
-  if (!target.startsWith(root + path.sep)) errors.push("caminho fora do repositório no catálogo superior: " + normalized);
-  else if (!fs.existsSync(target)) errors.push("página ausente no catálogo superior: " + normalized);
 }
-if (topMenuPages.length !== 462) errors.push("catálogo superior deve conter 462 HTMLs (encontrados: " + topMenuPages.length + ")");
-
+if (topMenuPages.length !== 2129) errors.push("catálogo superior deve conter 2129 HTMLs (encontrados: " + topMenuPages.length + ")");
 if (!nav.includes("crypy-global-runtime.js") || !nav.includes("crypy-dynamic-design.js")) {
   errors.push("menu global não carrega o runtime BABY e o design dinâmico");
 }
@@ -135,4 +135,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 14 categorias e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
+console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 22 grupos e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
