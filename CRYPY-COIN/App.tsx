@@ -34,7 +34,9 @@ function forca(m:Rec){ const idade=daysSince(m.value.ultimaRevisao || m.created_
 function estadoForca(f:number){ return f<38?'FRÁGIL':f<70?'ESTÁVEL':'CONSOLIDADA' }
 function cosineScore(query:string, doc:string, idf:Record<string,number>){ const q=tokens(query), d=tokens(doc); const qv:Record<string,number>={}, dv:Record<string,number>={}; q.forEach(t=>qv[t]=(qv[t]||0)+1); d.forEach(t=>dv[t]=(dv[t]||0)+1); let dot=0, nq=0, nd=0; Object.keys(qv).forEach(t=>{ const w=(qv[t]||0)*(idf[t]||1); nq+=w*w }); Object.keys(dv).forEach(t=>{ const w=(dv[t]||0)*(idf[t]||1); nd+=w*w }); Object.keys(qv).forEach(t=>{ if(dv[t]) dot+=(qv[t]*(idf[t]||1))*(dv[t]*(idf[t]||1)) }); if(!nq||!nd) return 0; return dot/(Math.sqrt(nq)*Math.sqrt(nd)) }
 
-async function api(action:string, args:any){ const res=await fetch("actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,args})}); const j=await res.json().catch(()=>({})); if(!res.ok || j.error) throw new Error(j.error||`Falha na API (${res.status})`); return j.data }
+const BABY_API_BASE=((import.meta as any).env?.VITE_BABY_API_URL || (window as any).CRYPY_BABY_API_BASE || '').replace(/\/$/,'');
+async function authenticateBaby(){ const password=window.prompt('Senha de acesso do BABY (configurada no servidor):'); if(!password) throw new Error('Autenticação cancelada.'); const login=await fetch(BABY_API_BASE+'/api/auth/session',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({password})}); const payload=await login.json().catch(()=>({})); if(!login.ok) throw new Error(payload.error||'Não foi possível autenticar no BABY.'); }
+async function api(action:string, args:any){ const request=()=>fetch(BABY_API_BASE+'/api/memory/records',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); let res=await request(); if(res.status===401){ await authenticateBaby(); res=await request(); } const j=await res.json().catch(()=>({})); if(!res.ok || j.error || j.reason) throw new Error(j.error||j.reason||`Falha na API BABY (${res.status})`); return j.data }
 
 const EXEMPLOS: MemoriaValue[] = [
   { titulo:'Como usar o acervo do museu', conteudo:'Para consultar o acervo, use a busca híbrida com palavras-chave. O acervo é a coleção organizada do museu. Sempre verifique a fonte antes de responder. O guia explica passo a passo como usar cada recurso do MEMORY BOOST.', categoria:'Procedural', tags:['acervo','museu','guia'], importancia:5, entidades:['MEMORY BOOST'], resumo:'Para consultar o acervo, use a busca híbrida com palavras-chave. Sempre verifique a fonte antes de responder.', acessos:4, revisoes:1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),3), fonte:'Acervo inicial' },
@@ -62,10 +64,12 @@ export default function App(){
   const [showImport,setShowImport]=useState(false);
   const cacheRef=useRef<Map<string,any>>(new Map());
   const [filtroCamada,setFiltroCamada]=useState<'Todas'|Camada>('Todas');
+  const [babyContext,setBabyContext]=useState<any>(null);
 
   async function reloadRecords(){ const data=await api('records.list',{collection:'memorias'}); setRecords((data.records||[]).map((r:any)=>({id:r.id,value:r.value,created_at:r.created_at,updated_at:r.updated_at}))); }
   useEffect(()=>{ (async()=>{ try{ await reloadRecords(); setApiError(null)}catch(e:any){ setApiError('Backend indisponível no pré-visualização. O acervo salvo aparece após a publicação. Você pode explorar o raciocínio com os exemplos locais abaixo.')} finally{ setLoading(false)} })() },[]);
   useEffect(()=>{ const t=setTimeout(()=>setDebounced(query),180); return ()=>clearTimeout(t)},[query]);
+  useEffect(()=>{ if(!debounced.trim()){ setBabyContext(null); return } let active=true; api('memory.context',{query:debounced,limit:8}).then(data=>{if(active)setBabyContext(data)}).catch(()=>{}); return ()=>{active=false} },[debounced]);
 
   const indice = useMemo(()=>{
     const docs=records.map(r=>r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' '));
@@ -83,11 +87,13 @@ export default function App(){
     const qTokens=tokens(debounced); const expandidos=expand(qTokens);
     const sinonimosUsados=expandidos.filter(t=>!qTokens.includes(t));
     const queryExpandida=[...qTokens,...sinonimosUsados].join(' ');
+    const contextScores:Map<string,number>=new Map<string,number>((babyContext?.memories||[]).map((m:any)=>[String(m.id),Number(m.score)||0] as [string,number]));
     const passos=[
       {n:1,t:'Interpretar pergunta', d:`Pergunta normalizada: “${norm(debounced)}”. Intenção: buscar conhecimento no acervo.`},
-      {n:2,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
-      {n:3,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
-      {n:4,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
+      {n:2,t:'Recuperar contexto persistente do BABY', d:`Backend consultou ${babyContext?.memories?.length||0} memórias e ${babyContext?.conversations?.length||0} trechos de conversas anteriores antes da resposta.`},
+      {n:3,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
+      {n:4,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
+      {n:5,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
     ];
     let scored=records.map((r,i)=>{
       const doc=r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' ');
@@ -96,21 +102,21 @@ export default function App(){
       const tagOverlap=r.value.tags.filter(t=>expandidos.includes(norm(t))).length/Math.max(1,expandidos.length);
       const base=cos*.55+fuzzy*.25+tagOverlap*.20;
       const bonus=modo==='PROFUNDO'? Math.min(.08, r.value.importancia*.012):0;
-      const score=Math.min(.99, base+bonus);
+      const score=Math.min(.99, base+bonus+(contextScores.get(r.id)||0)*.15);
       const trecho=(r.value.conteudo.split(/(?<=[.!?])\s+/).find(s=>tokens(s).some(t=>expandidos.includes(t)))||r.value.resumo||r.value.conteudo).slice(0,220);
       return {r, score, trecho, cos, fuzzy}
     }).filter(x=>x.score>.08).sort((a,b)=>b.score-a.score);
     if(modo==='PROFUNDO'){
       const conflitos:string[]=[]; for(let i=0;i<scored.length;i++) for(let j=i+1;j<scored.length;j++){ if(scored[i].r.value.categoria===scored[j].r.value.categoria && /não|nunca|proibido|jamais/.test(scored[i].r.value.conteudo.toLowerCase()) !== /não|nunca|proibido|jamais/.test(scored[j].r.value.conteudo.toLowerCase())) conflitos.push(`Possível tensão entre “${scored[i].r.value.titulo}” e “${scored[j].r.value.titulo}” — verifique a fonte.`) }
-      passos.push({n:5,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
-      passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
+      passos.push({n:6,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
+      passos.push({n:7,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
     } else {
-      passos.push({n:5,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
+      passos.push({n:6,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
       passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score.`});
     }
     const out={resultados:scored, passos, confianca: scored[0]?Math.round(scored[0].score*100):0, fontes: scored.slice(0,3).map(s=>s.r.value.titulo)};
     cacheRef.current.set(cacheKey,out); setTempo(Math.round(performance.now()-inicio)); return out;
-  },[debounced,records,indice,modo]);
+  },[debounced,records,indice,modo,babyContext]);
 
   // efeito para tempo quando cache não usado em render? mantém valor
   useEffect(()=>{ setPagina(1)},[debounced,filtroCamada]);
@@ -143,7 +149,7 @@ export default function App(){
   async function mesclar(){ if(!aviso?.alvo) return; const alvo=aviso.alvo; const combinado={...alvo.value, conteudo: alvo.value.conteudo+'\n\n[Mesclado] '+form.conteudo, tags:[...new Set([...alvo.value.tags,...tagsAuto(form.titulo,form.conteudo)])], resumo:resumoExtrativo(alvo.value.conteudo+' '+form.conteudo)}; try{ await api('records.replace',{collection:'memorias',id:alvo.id,value:combinado}); await reloadRecords(); setMsg('Memórias mescladas.'); setAviso(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('acervo'); }catch(e:any){ setMsg('Não foi possível mesclar agora: '+e.message)} }
   async function excluir(id:string){ try{ await api('records.delete',{collection:'memorias',id}); await reloadRecords(); setMsg('Memória excluída.'); if(selected?.id===id) setSelected(null)}catch(e:any){ setMsg('Exclusão indisponível: '+e.message)} }
   async function revisarAgora(r:Rec){ const novo={...r.value, revisoes:r.value.revisoes+1, acessos:r.value.acessos+1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(), forca(r)>=70?7:3)}; try{ await api('records.replace',{collection:'memorias',id:r.id,value:novo}); await reloadRecords(); setMsg(`Revisão registrada para “${r.value.titulo}”. Força fortalecida.`)}catch(e:any){ setMsg('Revisão não salva: '+e.message)} }
-  async function syncPendentes(){ if(!pendentes.length){ setMsg('Nenhum item pendente.'); return } setMsg('Tentando sincronizar itens pendentes…'); try{ await reloadRecords(); setPendentes([]); setMsg('Sync concluído — acervo atualizado a partir do backend.')}catch(e:any){ setMsg('Sync falhou: backend ainda indisponível.')} }
+  async function syncPendentes(){ setMsg('Criando backup e sincronizando com Dropbox…'); try{ const result=await api('memory.sync',{}); await reloadRecords(); setPendentes([]); setMsg(`Dropbox sincronizado: ${result.path} • ${result.records} memórias.`)}catch(e:any){ setMsg('Sincronização não concluída: '+e.message)} }
   function exportar(){ const blob=new Blob([JSON.stringify({app:'MEMORY BOOST v1.0', exportado_em:new Date().toISOString(), total:records.length, memorias:records},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`memory-boost-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); setMsg('Backup JSON exportado com a data de hoje.') }
   async function importarTexto(){ if(!importJson.trim()){ setMsg('Cole um JSON exportado para importar.'); return } try{ const parsed=JSON.parse(importJson); const lista:Array<any>=Array.isArray(parsed)?parsed:parsed.memorias||parsed.records||[]; const rows=lista.map((x:any)=>x.value||x).filter((x:any)=>x?.titulo&&x?.conteudo); const novos=rows.filter(r=>!records.some(e=>norm(e.value.titulo)===norm(r.titulo))); let saved=0, error:string|null=null; try{ for(const row of novos){ const valor:MemoriaValue={titulo:String(row.titulo),conteudo:String(row.conteudo),categoria:(['Episódica','Semântica','Procedural'].includes(row.categoria)?row.categoria:'Semântica'),tags:Array.isArray(row.tags)?row.tags:tagsAuto(row.titulo,row.conteudo),importancia:row.importancia||3,entidades:Array.isArray(row.entidades)?row.entidades:entidades(row.conteudo),resumo:row.resumo||resumoExtrativo(row.conteudo),acessos:row.acessos||0,revisoes:row.revisoes||0,ultimaRevisao:row.ultimaRevisao||new Date().toISOString(),proximaRevisao:row.proximaRevisao||addDays(new Date(),3),fonte:row.fonte||'Importado via JSON'}; await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); saved++ } }catch(e:any){ error=e.message } await reloadRecords(); setMsg(`Importação: ${saved} salvas, ${novos.length-saved} restantes. ${rows.length-novos.length} duplicadas por título ignoradas. ${error? 'Erro: '+error:''}`); setImportJson(''); }catch{ setMsg('JSON inválido. Cole o arquivo exportado por este app.') } }
   async function adicionarExemplos(){ let saved=0; try{ for(const ex of EXEMPLOS){ await api('records.create',{collection:'memorias',value:ex,idempotency_key:'exemplo-'+norm(ex.titulo)}); saved++ } await reloadRecords(); setMsg(`${saved} exemplos adicionados ao acervo.`)}catch(e:any){ setMsg('Não foi possível adicionar exemplos: '+e.message)} }
@@ -218,7 +224,7 @@ export default function App(){
 
         {view==='acervo' && (
           <main>
-            <div className="flex flex-wrap justify-between items-center gap-3 mt-5"><h2 className="text-2xl font-bold">Acervo expandido</h2><div className="flex gap-2 flex-wrap"><select value={filtroCamada} onChange={e=>setFiltroCamada(e.target.value as any)} className="px-3 py-2 text-sm"><option value="Todas">Todas as camadas</option><option>Episódica</option><option>Semântica</option><option>Procedural</option></select><button onClick={syncPendentes} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><RefreshCw className="w-4 h-4"/> Sync pendentes {pendentes.length>0?`(${pendentes.length})`:''}</button><button onClick={exportar} className="bg-cyan-400 text-black px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Download className="w-4 h-4"/> Exportar JSON</button></div></div>
+            <div className="flex flex-wrap justify-between items-center gap-3 mt-5"><h2 className="text-2xl font-bold">Acervo expandido</h2><div className="flex gap-2 flex-wrap"><select value={filtroCamada} onChange={e=>setFiltroCamada(e.target.value as any)} className="px-3 py-2 text-sm"><option value="Todas">Todas as camadas</option><option>Episódica</option><option>Semântica</option><option>Procedural</option></select><button onClick={syncPendentes} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><RefreshCw className="w-4 h-4"/> Sync Dropbox</button><a href={BABY_API_BASE+'/api/dropbox/connect'} className="chip px-3 py-2 rounded-xl text-sm">Conectar Dropbox</a><button onClick={exportar} className="bg-cyan-400 text-black px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Download className="w-4 h-4"/> Exportar JSON</button></div></div>
             <div className="flex gap-2 mt-3 flex-wrap"><button onClick={()=>setShowImport(!showImport)} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><Upload className="w-4 h-4"/> Importar JSON colado</button><button onClick={()=>{setEditando(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('nova')}} className="bg-purple-600 px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Plus className="w-4 h-4"/> Nova memória</button></div>
             {showImport && <div className="mt-3 rounded-xl bg-[#150b2e] border border-[#3b2a6d] p-3"><label className="text-sm font-bold" htmlFor="import">Cole aqui o JSON exportado (merge sem duplicar por título normalizado)</label><textarea id="import" value={importJson} onChange={e=>setImportJson(e.target.value)} rows={5} className="w-full mt-2 p-3 text-xs mono" placeholder='{"memorias": [...]}'/><button onClick={importarTexto} className="mt-2 bg-cyan-400 text-black px-4 py-2 rounded-xl font-bold text-sm">Importar e mesclar</button><p className="text-[11px] text-[#b9aee0] mt-2">Não aceitamos envio de arquivos. A importação é por texto colado.</p></div>}
             {loading && <p className="mt-6 text-sm text-[#b9aee0]">Carregando acervo…</p>}
@@ -250,7 +256,7 @@ export default function App(){
               <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Confiança da última busca</p><p className="text-3xl font-bold text-cyan-300">{busca.confianca}%</p><p className="text-xs mt-1 [overflow-wrap:anywhere]">Fontes: {busca.fontes.join(' • ')||'—'}</p></div>
             </div>
             <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Estatísticas por categoria</h3><div className="mt-3 space-y-2">{(Object.keys(stats) as Camada[]).map(k=>{ const total=Math.max(1,records.length); const pct=Math.round(stats[k]/total*100); return <div key={k}><div className="flex justify-between text-sm"><span>{k}</span><span>{stats[k]} • {pct}%</span></div><div className="h-2 bg-[#0f0822] rounded-full mt-1 overflow-hidden"><div className="h-full bg-gradient-to-r from-purple-500 to-cyan-400" style={{width:`${pct}%`}}/></div></div>})}</div><p className="text-xs text-[#b9aee0] mt-3">Última busca: “{debounced||'—'}” • Tempo: {tempo} ms • Índice: {indice.termos} termos • Cache: {cacheHits} acertos</p></div>
-            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Raciocínio 100% local e determinístico, executado no seu navegador.</li><li>Sem conexão com LLM externo, sem Dropbox, sem token privado no frontend.</li><li>Dados duráveis salvos via API records (collection <code>memorias</code>). Cache em memória apenas — nada fica salvo no navegador.</li></ul></div>
+            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Busca determinística no navegador, com recuperação contextual persistente do backend BABY antes de exibir os resultados.</li><li>Esta interface não conecta um LLM externo. O Dropbox é autorizado e acessado somente pelo backend; nenhum token privado fica no frontend.</li><li>Memórias e histórico ficam no volume persistente do backend. Backups versionados e sincronização Dropbox dependem da configuração OAuth no servidor.</li></ul></div>
           </main>
         )}
 
@@ -276,7 +282,7 @@ export default function App(){
           </main>
         )}
 
-        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">Capacidade da API: até 1.000 registros no total do app. Importação ignora títulos duplicados.</p></footer>
+        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">A API lista até 1.000 registros por chamada. Importação ignora títulos duplicados.</p></footer>
       </div>
     </div>
   );
