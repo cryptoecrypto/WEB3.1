@@ -125,13 +125,14 @@ export class DropboxMemorySync {
       if (!String(error.message).includes('path/not_found')) throw error;
     }
     const localBackup = await memory.backup();
+    const queueIds = await memory.pendingIds();
     const bundle = await memory.exportBundle();
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
     const folder = '/MEMORY-BOOST/BACKUP-' + stamp;
     const file = folder + '/memory-bundle.json';
     const content = Buffer.from(JSON.stringify(bundle, null, 2), 'utf8');
     const result = await this.api('files/upload', { path: file, mode: 'add', autorename: true, mute: true }, true, content);
-    const queue = await memory.markSynced();
+    const queue = await memory.markSynced(queueIds);
     return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, restored, localBackup, queue };
   }
 
