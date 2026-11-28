@@ -2109,20 +2109,29 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-index-backup-close{position:absolute;right:9px;top:8px;border:1px solid #397b52;border-radius:5px;background:#102417;color:#eafff1;padding:4px 7px;cursor:pointer}
 @media(max-width:460px){#crypy-index-backup-panel{top:8%;max-height:82vh;width:min(280px,calc(100vw - 18px))}#crypy-index-backup-toggle{top:38%;font-size:10px;padding:10px 7px}}
 
+#crypy-portal-tree-toggle{display:none;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;border:1px solid #00ff88;border-radius:7px;padding:9px 11px;background:#092014;color:#00ff88;font:900 11px/1 Inter,Segoe UI,Arial,sans-serif;letter-spacing:.05em;cursor:pointer}
+#crypy-portal-tree-toggle:hover{background:#12331f}
 @media(max-width:760px){
- #crypy-portal-shell{grid-template-columns:190px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr)}
- #crypy-portal-brand{padding:12px 9px;font-size:11px}
- #crypy-portal-tree-title{padding:9px;font-size:9px}
- #crypy-portal-topbar{padding:7px 9px}
- #crypy-portal-menu-button{padding:9px 12px;font-size:11px}
- #crypy-portal-current{font-size:9px}
- #crypy-portal-tree summary,#crypy-portal-tree button{font-size:10px}
+ #crypy-portal-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:58px minmax(0,1fr)}
+ #crypy-portal-sidebar{position:absolute;z-index:10;top:58px;bottom:0;left:0;width:min(310px,86vw);grid-column:auto;grid-row:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 34px #000d}
+ #crypy-portal-shell.cp-tree-open #crypy-portal-sidebar{transform:translateX(0)}
+ #crypy-portal-tree-toggle{display:inline-flex}
+ #crypy-portal-brand{padding:12px 10px;font-size:12px}
+ #crypy-portal-tree-title{padding:10px 12px;font-size:10px}
+ #crypy-portal-topbar{grid-column:1;grid-row:1;padding:7px 9px;gap:7px}
+ #crypy-portal-menu-button{padding:10px 12px;font-size:11px}
+ #crypy-portal-menu-list{position:fixed;top:64px;left:9px;width:min(360px,calc(100vw - 18px));max-height:calc(100dvh - 92px)}
+ #crypy-portal-current{flex:1;min-width:0;font-size:10px;text-align:right}
+ #crypy-portal-stage{grid-column:1;grid-row:2}
+ #crypy-portal-tree summary,#crypy-portal-tree button{font-size:12px;padding-top:7px;padding-bottom:7px}
+ #crypy-index-backup-toggle{right:5px;top:auto;bottom:14px;writing-mode:horizontal-tb;border:1px solid #00ff88;border-radius:8px;padding:10px 12px;font-size:10px}
+ #crypy-index-backup-panel{top:auto;right:8px;bottom:58px;width:min(340px,calc(100vw - 16px));max-height:75dvh;border-right:1px solid #00ff88;border-radius:12px}
 }
-@media(max-width:460px){
- #crypy-portal-shell{grid-template-columns:145px minmax(0,1fr)}
- #crypy-portal-menu-list{width:calc(100vw - 165px)}
- #crypy-portal-tree summary,#crypy-portal-tree button{font-size:9px;padding-left:3px}
- #crypy-portal-tree .cp-children{padding-left:7px;margin-left:5px}
+@media(max-width:380px){
+ #crypy-portal-topbar{gap:5px;padding-left:6px;padding-right:6px}
+ #crypy-portal-tree-toggle{padding:9px 8px;font-size:10px}
+ #crypy-portal-menu-button{padding:9px 9px;font-size:10px}
+ #crypy-portal-current{font-size:9px}
 }
 </style>
 <script id="crypy-portal-shell-script">
@@ -2195,6 +2204,24 @@ const current=document.getElementById("crypy-portal-current");
 const menu=document.getElementById("crypy-portal-menu-list");
 const menuButton=document.getElementById("crypy-portal-menu-button");
 const tree=document.getElementById("crypy-portal-tree");
+const topbar=document.getElementById("crypy-portal-topbar");
+const treeToggle=document.createElement("button");
+treeToggle.id="crypy-portal-tree-toggle";
+treeToggle.type="button";
+treeToggle.textContent="ÁRVORE ☰";
+treeToggle.setAttribute("aria-controls","crypy-portal-sidebar");
+treeToggle.setAttribute("aria-expanded","false");
+treeToggle.addEventListener("click",()=>{
+ const opened=shell.classList.toggle("cp-tree-open");
+ treeToggle.setAttribute("aria-expanded",String(opened));
+});
+topbar.insertBefore(treeToggle,topbar.firstChild);
+tree.addEventListener("click",event=>{
+ if(event.target&&event.target.closest&&event.target.closest("button")){
+  shell.classList.remove("cp-tree-open");
+  treeToggle.setAttribute("aria-expanded","false");
+ }
+});
 const indexBackupToggle=document.createElement("button");
 indexBackupToggle.id="crypy-index-backup-toggle";
 indexBackupToggle.type="button";
