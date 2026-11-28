@@ -43,6 +43,8 @@ Gere valores fortes e exclusivos para a senha e a chave de criptografia. Se a ch
 ## Rotas principais
 
 - `POST /api/auth/session`
+- `POST /api/baby/prepare-response` para recuperar memórias e conversas antes da resposta do chatbot
+- `POST /api/baby/capture` para registrar o par pergunta/resposta após o chatbot responder
 - `POST /api/memory/records` com ações `records.list/create/replace/delete`, `memory.context`, `memory.capture`, `memory.backup`, `memory.sync`, `memory.restore`, `memory.timeline`, `dropbox.status`
 - `GET /api/memory/context?q=...`
 - `GET /api/memory/status`
