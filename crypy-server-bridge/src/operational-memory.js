@@ -27,9 +27,12 @@ function normalizeValue(input = {}) {
 }
 
 export class OperationalMemory {
-  constructor({ dir, legacyFile = null, audit = null }) {
+  constructor({ dir, legacyFile = null, legacyManifestFile = null, legacyQueueFile = null, legacyTimelineFile = null, audit = null }) {
     this.dir = dir;
     this.legacyFile = legacyFile;
+    this.legacyManifestFile = legacyManifestFile;
+    this.legacyQueueFile = legacyQueueFile;
+    this.legacyTimelineFile = legacyTimelineFile;
     this.audit = audit;
     this.recordsFile = path.join(dir, 'records.json');
     this.conversationsFile = path.join(dir, 'conversations.jsonl');
@@ -67,7 +70,20 @@ export class OperationalMemory {
     const queue = await readJson(this.queueFile, null);
     if (!queue) await writeJsonAtomic(this.queueFile, { schemaVersion: 1, pending: [] });
     const manifest = await readJson(this.manifestFile, null);
-    if (!manifest) await this.writeManifest(records, { importedLegacy: imported });
+    if (!manifest) {
+      const legacyManifest = this.legacyManifestFile ? await readJson(this.legacyManifestFile, null) : null;
+      const legacyQueue = this.legacyQueueFile ? await readJson(this.legacyQueueFile, null) : null;
+      let legacyTimeline = null;
+      if (this.legacyTimelineFile) {
+        try { const st = await fsp.stat(this.legacyTimelineFile); legacyTimeline = { path: this.legacyTimelineFile, size: st.size, modifiedAt: st.mtime.toISOString() }; } catch { /* arquivo histórico opcional */ }
+      }
+      await this.writeManifest(records, {
+        importedLegacy: imported,
+        legacyManifest: legacyManifest ? { system: legacyManifest.sistema, total: legacyManifest.total_registros, synced: legacyManifest.sincronizados, pending: legacyManifest.pendentes_sync } : null,
+        legacyQueue: legacyQueue ? { status: legacyQueue.status, total: legacyQueue.total, pending: legacyQueue.pendentes } : null,
+        legacyTimeline,
+      });
+    }
     if (imported) await this.event('legacy.import', { count: records.records.length, source: this.legacyFile });
     return this;
   }
@@ -250,8 +266,18 @@ export class OperationalMemory {
         }
       }
       const merged = [...map.values()];
-      await this.writeRecords(merged, 'records.merge', { imported: incoming.length });
-      return { imported: incoming.length, total: merged.length };
+      const existingConversationIds = new Set();
+      const currentLines = (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean);
+      for (const line of currentLines) { try { existingConversationIds.add(JSON.parse(line).id); } catch { /* linha inválida preservada */ } }
+      let conversationsImported = 0;
+      for (const conversation of (Array.isArray(bundle.conversations) ? bundle.conversations : [])) {
+        if (!conversation?.id || existingConversationIds.has(conversation.id)) continue;
+        await appendLine(this.conversationsFile, JSON.stringify(conversation));
+        existingConversationIds.add(conversation.id);
+        conversationsImported++;
+      }
+      await this.writeRecords(merged, 'records.merge', { imported: incoming.length, conversationsImported });
+      return { imported: incoming.length, conversationsImported, total: merged.length };
     });
   }
 }
