@@ -1,4 +1,4 @@
-/* CRYPY WEB3.1 — Menu superior com as 13 pastas e todos os HTMLs públicos catalogados. */
+/* CRYPY WEB3.1 — Menu superior com as 14 pastas e todos os HTMLs públicos catalogados. */
 (function () {
   "use strict";
   if (window.__CRYPY_MENU_SUPERIOR_13_HTML__) return;
@@ -84,14 +84,14 @@
   }
 
   function render(manifest) {
-    if (!manifest || !Array.isArray(manifest.groups) || manifest.groups.length !== 13) {
-      throw new Error("Catálogo do menu não contém as 13 categorias.");
+    if (!manifest || !Array.isArray(manifest.groups) || manifest.groups.length !== 14) {
+      throw new Error("Catálogo do menu não contém as 14 categorias.");
     }
     addStyles();
     panel = document.createElement("section");
     panel.id = panelId;
-    panel.setAttribute("aria-label", "Menu superior da Colmeia com 13 pastas e páginas HTML");
-    panel.innerHTML = '<div class="crypy-menu-top"><div><div class="crypy-menu-title">MENU DA COLMEIA</div><div class="crypy-menu-count">13 PASTAS · ' + Number(manifest.total || 0) + ' HTMLS</div></div><button type="button" class="crypy-menu-close">FECHAR ✕</button></div><input class="crypy-menu-search" type="search" placeholder="Buscar uma página HTML nas 13 pastas…" aria-label="Buscar página HTML"><div class="crypy-menu-groups"></div><div class="crypy-menu-empty" hidden>Nenhum HTML corresponde à busca.</div>';
+    panel.setAttribute("aria-label", "Menu superior da Colmeia com 14 pastas e páginas HTML");
+    panel.innerHTML = '<div class="crypy-menu-top"><div><div class="crypy-menu-title">MENU DA COLMEIA</div><div class="crypy-menu-count">14 PASTAS · ' + Number(manifest.total || 0) + ' HTMLS</div></div><button type="button" class="crypy-menu-close">FECHAR ✕</button></div><input class="crypy-menu-search" type="search" placeholder="Buscar uma página HTML nas 14 pastas…" aria-label="Buscar página HTML"><div class="crypy-menu-groups"></div><div class="crypy-menu-empty" hidden>Nenhum HTML corresponde à busca.</div>';
     document.body.appendChild(panel);
     searchInput = panel.querySelector(".crypy-menu-search");
     panel.querySelector(".crypy-menu-close").addEventListener("click", closeMenu);
@@ -184,6 +184,6 @@
       }
     })
     .catch(function (error) {
-      console.error("[CRYPY MENU 13]", error);
+      console.error("[CRYPY MENU 14]", error);
     });
 })();
