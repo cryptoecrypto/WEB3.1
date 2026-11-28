@@ -50,7 +50,8 @@ const officialCategories = [
   "CRYPY-SOCIAL",
   "BABY I.A.",
   "WHITE PAPER / CRYPY COIN",
-  "CONTATO"
+  "CONTATO",
+  "BLOG"
 ];
 
 let previous = -1;
@@ -85,9 +86,9 @@ if (!topMenu.includes('var manifestUrl = new URL("assets/data/crypy-menu-superio
     !topMenu.includes('trigger.setAttribute("aria-expanded", "true")')) {
   errors.push("menu superior não está ligado ao botão MENU ou ao catálogo de páginas");
 }
-if (!topMenuManifest || topMenuManifest.categoryCount !== 13 ||
-    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 13) {
-  errors.push("catálogo do menu superior não contém exatamente 13 categorias");
+if (!topMenuManifest || topMenuManifest.categoryCount !== 14 ||
+    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 14) {
+  errors.push("catálogo do menu superior não contém exatamente 14 categorias");
 }
 const topMenuPages = (topMenuManifest.groups || []).flatMap(group => group.pages || []);
 if (topMenuManifest.total !== topMenuPages.length) {
@@ -113,7 +114,7 @@ for (const page of topMenuPages) {
   if (!target.startsWith(root + path.sep)) errors.push("caminho fora do repositório no catálogo superior: " + normalized);
   else if (!fs.existsSync(target)) errors.push("página ausente no catálogo superior: " + normalized);
 }
-if (topMenuPages.length !== 461) errors.push("catálogo superior deve conter 461 HTMLs (encontrados: " + topMenuPages.length + ")");
+if (topMenuPages.length !== 462) errors.push("catálogo superior deve conter 462 HTMLs (encontrados: " + topMenuPages.length + ")");
 
 if (!nav.includes("crypy-global-runtime.js") || !nav.includes("crypy-dynamic-design.js")) {
   errors.push("menu global não carrega o runtime BABY e o design dinâmico");
@@ -134,4 +135,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 13 categorias e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
+console.log("PASS: " + manifest.pages.length + " páginas legadas presentes; HOME React conectada ao MENU superior; 14 categorias e " + topMenuPages.length + " HTMLs catalogados; runtime BABY, design dinâmico, HD MATRIZ e entradas operacionais validados.");
