@@ -96,14 +96,13 @@ export class DropboxMemorySync {
     return token.access_token;
   }
 
-  async api(endpoint, args, content = false) {
+  async api(endpoint, args, binary = false, body = null) {
     const accessToken = await this.accessToken();
     const headers = { authorization: 'Bearer ' + accessToken };
-    if (content) headers['Dropbox-API-Arg'] = JSON.stringify(args);
-    else { headers['content-type'] = 'application/json'; }
-    const response = await fetch('https://content.dropboxapi.com/2/' + endpoint, {
-      method: 'POST', headers, body: content ? args.body : JSON.stringify(args),
-    });
+    if (binary) headers['Dropbox-API-Arg'] = JSON.stringify(args);
+    else headers['content-type'] = 'application/json';
+    const host = binary ? 'https://content.dropboxapi.com/2/' : 'https://api.dropboxapi.com/2/';
+    const response = await fetch(host + endpoint, { method: 'POST', headers, body: binary ? body : JSON.stringify(args) });
     if (!response.ok) {
       const errorText = await response.text();
       throw Object.assign(new Error('Dropbox API ' + endpoint + ': ' + errorText.slice(0, 500)), { code: 'DROPBOX_API_ERROR' });
@@ -125,24 +124,21 @@ export class DropboxMemorySync {
     const folder = '/MEMORY-BOOST/BACKUP-' + stamp;
     const file = folder + '/memory-bundle.json';
     const content = Buffer.from(JSON.stringify(bundle, null, 2), 'utf8');
-    const result = await this.api('files/upload', { body: content, path: file, mode: 'add', autorename: true, mute: true }, true);
+    const result = await this.api('files/upload', { path: file, mode: 'add', autorename: true, mute: true }, true, content);
     return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt };
   }
 
   async restoreLatest(memory) {
-    const listed = await this.api('files/list_folder', { path: '/MEMORY-BOOST', recursive: true, include_deleted: false });
-    let entries = listed.entries || [];
-    let cursor = listed.cursor;
-    while (listed.has_more) {
-      const next = await this.api('files/list_folder/continue', { cursor });
-      entries = entries.concat(next.entries || []);
-      cursor = next.cursor;
-      if (!next.has_more) break;
+    let page = await this.api('files/list_folder', { path: '/MEMORY-BOOST', recursive: true, include_deleted: false });
+    let entries = page.entries || [];
+    while (page.has_more) {
+      page = await this.api('files/list_folder/continue', { cursor: page.cursor });
+      entries = entries.concat(page.entries || []);
     }
     const candidates = entries.filter((x) => x['.tag'] === 'file' && /\/memory-bundle\.json$/i.test(x.path_lower || x.path_display || '')).sort((a, b) => String(b.server_modified).localeCompare(String(a.server_modified)));
     if (!candidates.length) return { restored: false, reason: 'nenhum backup encontrado no Dropbox' };
     const file = candidates[0];
-    const buffer = await this.api('files/download', { path: file.path_lower || file.path_display }, true);
+    const buffer = await this.api('files/download', { path: file.path_lower || file.path_display }, true, null);
     const bundle = JSON.parse(buffer.toString('utf8'));
     const merged = await memory.mergeBundle(bundle);
     return { restored: true, path: file.path_display, serverModified: file.server_modified, ...merged };
