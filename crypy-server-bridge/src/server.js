@@ -64,19 +64,34 @@ export async function createServer({ baby = null, ...overrides } = {}) {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://nucleo.local');
     const p = url.pathname;
+    const origin = req.headers.origin || '';
+    const allowedOrigin = process.env.CRYPY_MEMORY_CORS_ORIGIN || '';
+    if (origin && allowedOrigin && origin === allowedOrigin) {
+      res.setHeader('access-control-allow-origin', allowedOrigin);
+      res.setHeader('access-control-allow-credentials', 'true');
+      res.setHeader('access-control-allow-headers', 'content-type, authorization');
+      res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+      res.setHeader('vary', 'Origin');
+    }
+    if (req.method === 'OPTIONS' && origin && allowedOrigin && origin === allowedOrigin) {
+      res.writeHead(204);
+      return res.end();
+    }
     try {
       if (req.method === 'POST' && p === '/api/auth/session') {
         const body = await readBody(req);
         const expected = process.env.CRYPY_MEMORY_ACCESS_PASSWORD || '';
-        if (!expected) return json(res, 503, { ok: false, error: 'CRYPY_MEMORY_ACCESS_PASSWORD não configurada no servidor' });
+        if (expected.length < 24) return json(res, 503, { ok: false, error: 'CRYPY_MEMORY_ACCESS_PASSWORD deve ter pelo menos 24 caracteres' });
         const supplied = String(body.password || '');
         const a = Buffer.from(supplied);
         const z = Buffer.from(expected);
         if (a.length !== z.length || !timingSafeEqual(a, z)) return json(res, 401, { ok: false, error: 'senha BABY inválida' });
         const sid = randomBytes(32).toString('hex');
         sessions.set(sid, Date.now() + SESSION_TTL);
-        const secure = req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
-        res.setHeader('set-cookie', 'baby_session=' + encodeURIComponent(sid) + '; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800' + secure);
+        const crossOrigin = !!(origin && allowedOrigin && origin === allowedOrigin);
+        const secure = crossOrigin || req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+        const sameSite = crossOrigin ? 'None' : 'Lax';
+        res.setHeader('set-cookie', 'baby_session=' + encodeURIComponent(sid) + '; HttpOnly; SameSite=' + sameSite + '; Path=/; Max-Age=28800' + secure);
         return json(res, 200, { ok: true, expiresIn: SESSION_TTL / 1000 });
       }
       if (req.method === 'GET' && p === '/api/dropbox/callback') {
