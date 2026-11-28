@@ -113,7 +113,7 @@ for (const page of topMenuPages) {
   if (!target.startsWith(root + path.sep)) errors.push("caminho fora do repositório no catálogo superior: " + normalized);
   else if (!fs.existsSync(target)) errors.push("página ausente no catálogo superior: " + normalized);
 }
-if (topMenuPages.length !== 459) errors.push("catálogo superior deve conter 459 HTMLs (encontrados: " + topMenuPages.length + ")");
+if (topMenuPages.length !== 461) errors.push("catálogo superior deve conter 461 HTMLs (encontrados: " + topMenuPages.length + ")");
 
 if (!nav.includes("crypy-global-runtime.js") || !nav.includes("crypy-dynamic-design.js")) {
   errors.push("menu global não carrega o runtime BABY e o design dinâmico");
