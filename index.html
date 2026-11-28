@@ -2311,6 +2311,7 @@ for(const entry of entries){
 function makeNode(node){
  if(node.kind==="tree"){
   const d=document.createElement("details");
+  d.open=false;
   d.dataset.path=node.path;
   const s=document.createElement("summary");
   s.textContent="📁 "+(labels[node.name]||node.name);
