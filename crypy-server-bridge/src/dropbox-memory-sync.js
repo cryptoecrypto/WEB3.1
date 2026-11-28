@@ -99,7 +99,7 @@ export class DropboxMemorySync {
   async api(endpoint, args, binary = false, body = null) {
     const accessToken = await this.accessToken();
     const headers = { authorization: 'Bearer ' + accessToken };
-    if (binary) headers['Dropbox-API-Arg'] = JSON.stringify(args);
+    if (binary) { headers['Dropbox-API-Arg'] = JSON.stringify(args); headers['content-type'] = 'application/octet-stream'; }
     else headers['content-type'] = 'application/json';
     const host = binary ? 'https://content.dropboxapi.com/2/' : 'https://api.dropboxapi.com/2/';
     const response = await fetch(host + endpoint, { method: 'POST', headers, body: binary ? body : JSON.stringify(args) });
@@ -119,6 +119,7 @@ export class DropboxMemorySync {
   async sync(memory) {
     const status = await this.status();
     if (!status.connected) throw Object.assign(new Error('Conecte o Dropbox antes de sincronizar'), { code: 'DROPBOX_NOT_CONNECTED' });
+    const localBackup = await memory.backup();
     const bundle = await memory.exportBundle();
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
     const folder = '/MEMORY-BOOST/BACKUP-' + stamp;
@@ -126,7 +127,7 @@ export class DropboxMemorySync {
     const content = Buffer.from(JSON.stringify(bundle, null, 2), 'utf8');
     const result = await this.api('files/upload', { path: file, mode: 'add', autorename: true, mute: true }, true, content);
     const queue = await memory.markSynced();
-    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, queue };
+    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, localBackup, queue };
   }
 
   async restoreLatest(memory) {
