@@ -2,8 +2,8 @@
   "version": 1,
   "generatedFrom": "WEB3.1@main",
   "generatedAt": "2026-11-28",
-  "total": 461,
-  "categoryCount": 13,
+  "total": 462,
+  "categoryCount": 14,
   "groups": [
     {
       "id": "m01",
@@ -2411,6 +2411,19 @@
           "path": "CONTATO/momory-boost/relogio-mundial.html",
           "label": "Relogio Mundial",
           "section": "momory-boost"
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "name": "BLOG",
+      "folder": "BLOG",
+      "count": 1,
+      "pages": [
+        {
+          "path": "BLOG/blog.html",
+          "label": "BLOG",
+          "section": "BLOG"
         }
       ]
     }
