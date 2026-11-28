@@ -2222,7 +2222,8 @@ function makeNode(node){
  }
  const b=document.createElement("button");
  b.type="button";
- b.textContent=(node.name.toLowerCase().endsWith(".pdf")?"📕 ":"")+node.name;
+ const displayName=node.path==="CRYPY-COIN/white-paper.html"?"WHITE PAPER":node.name;
+ b.textContent=(node.name.toLowerCase().endsWith(".pdf")?"📕 ":"")+displayName;
  b.title=node.path;
  if(node.path==="index.html")b.classList.add("cp-active");
  b.addEventListener("click",()=>{
@@ -2239,10 +2240,14 @@ const topChildren=[...rootNode.children.values()].sort((a,b)=>{
 topChildren.forEach(node=>tree.appendChild(makeNode(node)));
 official.forEach(([label,path])=>{
  const details=tree.querySelector('details[data-path="'+CSS.escape(path)+'"]');
- if(!details)return;
- details.dataset.official="true";
- const summary=details.querySelector(":scope > summary");
- if(summary)summary.title="Área oficial: "+label;
+ if(details){
+  details.dataset.official="true";
+  const summary=details.querySelector(":scope > summary");
+  if(summary)summary.title="Área oficial: "+label;
+  return;
+ }
+ const fileButton=[...tree.querySelectorAll("button[title]")].find(b=>b.title===path);
+ if(fileButton)fileButton.title="Área oficial: "+label+" · "+path;
 });
 })();
 </script>
