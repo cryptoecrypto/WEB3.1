@@ -207,6 +207,16 @@ export class OperationalMemory {
     });
   }
 
+  async markSynced() {
+    const queue = await readJson(this.queueFile, { schemaVersion: 1, pending: [] });
+    const syncedAt = nowIso();
+    for (const item of queue.pending) if (item.status === 'pending') { item.status = 'synced'; item.syncedAt = syncedAt; }
+    await writeJsonAtomic(this.queueFile, queue);
+    await this.writeManifest({ records: await this.readRecords() }, { lastAction: 'dropbox.sync', lastSyncedAt: syncedAt });
+    await this.event('dropbox.sync', { synced: queue.pending.filter((x) => x.status === 'synced').length });
+    return { syncedAt, pending: queue.pending.filter((x) => x.status === 'pending').length };
+  }
+
   async timeline({ limit = 50 } = {}) {
     const raw = await fsp.readFile(this.timelineFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e));
     return raw.split('\n').filter(Boolean).slice(-Math.min(200, limit)).reverse().map((x) => JSON.parse(x));
