@@ -115,7 +115,8 @@ export class OperationalMemory {
       ...previous,
       schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY',
       updatedAt: nowIso(), recordCount: data.records?.length || 0,
-      contentHash: hashObject(data.records || []),
+      conversationCount: (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\\n').filter(Boolean).length,
+      contentHash: hashObject({ records: data.records || [], conversations: (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\\n').filter(Boolean) }),
       storage: 'persistent-server-volume', legacyImported: previous.legacyImported || !!extra.importedLegacy,
       lastAction: extra.lastAction || 'initialize', ...extra,
     };
@@ -210,6 +211,7 @@ export class OperationalMemory {
       await appendLine(this.conversationsFile, JSON.stringify(item));
       await this.enqueue({ type: 'conversation.captured', id: item.id, at: item.at });
       await this.event('conversation.capture', { id: item.id, source: item.source });
+      await this.writeManifest({ records: await this.readRecords() }, { lastAction: 'conversation.capture', lastConversationId: item.id });
       if (this.audit) await this.audit.append({ action: 'memory.conversation.capture', target: item.id, detail: { source: item.source } });
     });
     return { id: item.id, at: item.at, captured: true };
@@ -221,7 +223,8 @@ export class OperationalMemory {
       const conversations = (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean).map((x) => JSON.parse(x));
       const createdAt = nowIso();
       const id = createdAt.replace(/[:.]/g, '-');
-      const bundle = { schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY', createdAt, records, conversations };
+      const contentHash = hashObject({ records, conversations });
+      const bundle = { schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY', createdAt, records, conversations, contentHash };
       const file = path.join(this.backupDir, id + '.json');
       await writeJsonAtomic(file, bundle);
       await appendLine(this.timelineFile, JSON.stringify({ id, createdAt, file: path.basename(file), records: records.length, conversations: conversations.length, hash: hashObject(bundle), status: 'local-backup-created' }));
@@ -266,10 +269,14 @@ export class OperationalMemory {
   async exportBundle() {
     const records = await this.readRecords();
     const conversations = (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean).map((x) => JSON.parse(x));
-    return { schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY', exportedAt: nowIso(), records, conversations };
+    return { schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY', exportedAt: nowIso(), records, conversations, contentHash: hashObject({ records, conversations }) };
   }
 
   async mergeBundle(bundle) {
+    if (bundle?.contentHash) {
+      const expectedHash = hashObject({ records: bundle.records || [], conversations: bundle.conversations || [] });
+      if (bundle.contentHash !== expectedHash) throw Object.assign(new Error('hash do backup não confere; restauração bloqueada'), { code: 'BACKUP_INTEGRITY_FAILED' });
+    }
     const incoming = Array.isArray(bundle?.records) ? bundle.records : (Array.isArray(bundle?.memorias) ? bundle.memorias.map((x) => ({ id: x.id || randomUUID(), value: x.value || x, created_at: x.criadoEm || nowIso(), updated_at: x.criadoEm || nowIso() })) : []);
     return this.locked(async () => {
       const current = await this.readRecords();
