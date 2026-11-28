@@ -35,7 +35,7 @@ function estadoForca(f:number){ return f<38?'FRÁGIL':f<70?'ESTÁVEL':'CONSOLIDA
 function cosineScore(query:string, doc:string, idf:Record<string,number>){ const q=tokens(query), d=tokens(doc); const qv:Record<string,number>={}, dv:Record<string,number>={}; q.forEach(t=>qv[t]=(qv[t]||0)+1); d.forEach(t=>dv[t]=(dv[t]||0)+1); let dot=0, nq=0, nd=0; Object.keys(qv).forEach(t=>{ const w=(qv[t]||0)*(idf[t]||1); nq+=w*w }); Object.keys(dv).forEach(t=>{ const w=(dv[t]||0)*(idf[t]||1); nd+=w*w }); Object.keys(qv).forEach(t=>{ if(dv[t]) dot+=(qv[t]*(idf[t]||1))*(dv[t]*(idf[t]||1)) }); if(!nq||!nd) return 0; return dot/(Math.sqrt(nq)*Math.sqrt(nd)) }
 
 async function authenticateBaby(){ const password=window.prompt('Senha de acesso do BABY (configurada no servidor):'); if(!password) throw new Error('Autenticação cancelada.'); const login=await fetch('/api/auth/session',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({password})}); const payload=await login.json().catch(()=>({})); if(!login.ok) throw new Error(payload.error||'Não foi possível autenticar no BABY.'); }
-async function api(action:string, args:any){ const request=()=>fetch('/api/memory/records',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); let res=await request(); if(res.status===401){ await authenticateBaby(); res=await request(); } const j=await res.json().catch(()=>({})); if(!res.ok || j.error) throw new Error(j.error||`Falha na API BABY (${res.status})`); return j.data }
+async function api(action:string, args:any){ const request=()=>fetch('/api/memory/records',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); let res=await request(); if(res.status===401){ await authenticateBaby(); res=await request(); } const j=await res.json().catch(()=>({})); if(!res.ok || j.error || j.reason) throw new Error(j.error||j.reason||`Falha na API BABY (${res.status})`); return j.data }
 
 const EXEMPLOS: MemoriaValue[] = [
   { titulo:'Como usar o acervo do museu', conteudo:'Para consultar o acervo, use a busca híbrida com palavras-chave. O acervo é a coleção organizada do museu. Sempre verifique a fonte antes de responder. O guia explica passo a passo como usar cada recurso do MEMORY BOOST.', categoria:'Procedural', tags:['acervo','museu','guia'], importancia:5, entidades:['MEMORY BOOST'], resumo:'Para consultar o acervo, use a busca híbrida com palavras-chave. Sempre verifique a fonte antes de responder.', acessos:4, revisoes:1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),3), fonte:'Acervo inicial' },
@@ -86,13 +86,13 @@ export default function App(){
     const qTokens=tokens(debounced); const expandidos=expand(qTokens);
     const sinonimosUsados=expandidos.filter(t=>!qTokens.includes(t));
     const queryExpandida=[...qTokens,...sinonimosUsados].join(' ');
-    const contextScores=new Map((babyContext?.memories||[]).map((m:any)=>[m.id,Number(m.score)||0]));
+    const contextScores:Map<string,number>=new Map<string,number>((babyContext?.memories||[]).map((m:any)=>[String(m.id),Number(m.score)||0] as [string,number]));
     const passos=[
       {n:1,t:'Interpretar pergunta', d:`Pergunta normalizada: “${norm(debounced)}”. Intenção: buscar conhecimento no acervo.`},
       {n:2,t:'Recuperar contexto persistente do BABY', d:`Backend consultou ${babyContext?.memories?.length||0} memórias e ${babyContext?.conversations?.length||0} trechos de conversas anteriores antes da resposta.`},
-      {n:2,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
-      {n:3,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
-      {n:4,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
+      {n:3,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
+      {n:4,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
+      {n:5,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
     ];
     let scored=records.map((r,i)=>{
       const doc=r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' ');
@@ -107,10 +107,10 @@ export default function App(){
     }).filter(x=>x.score>.08).sort((a,b)=>b.score-a.score);
     if(modo==='PROFUNDO'){
       const conflitos:string[]=[]; for(let i=0;i<scored.length;i++) for(let j=i+1;j<scored.length;j++){ if(scored[i].r.value.categoria===scored[j].r.value.categoria && /não|nunca|proibido|jamais/.test(scored[i].r.value.conteudo.toLowerCase()) !== /não|nunca|proibido|jamais/.test(scored[j].r.value.conteudo.toLowerCase())) conflitos.push(`Possível tensão entre “${scored[i].r.value.titulo}” e “${scored[j].r.value.titulo}” — verifique a fonte.`) }
-      passos.push({n:5,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
-      passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
+      passos.push({n:6,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
+      passos.push({n:7,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
     } else {
-      passos.push({n:5,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
+      passos.push({n:6,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
       passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score.`});
     }
     const out={resultados:scored, passos, confianca: scored[0]?Math.round(scored[0].score*100):0, fontes: scored.slice(0,3).map(s=>s.r.value.titulo)};
