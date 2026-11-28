@@ -86,8 +86,8 @@ if (!topMenu.includes('var manifestUrl = new URL("assets/data/crypy-menu-superio
     !topMenu.includes('trigger.setAttribute("aria-expanded", "true")')) {
   errors.push("menu superior não está ligado ao botão MENU ou ao catálogo de páginas");
 }
-if (!topMenuManifest || topMenuManifest.categoryCount !== 21 ||
-    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 21) {
+if (!topMenuManifest || topMenuManifest.categoryCount !== 22 ||
+    !Array.isArray(topMenuManifest.groups) || topMenuManifest.groups.length !== 22) {
   errors.push("catálogo do menu superior não contém os 21 grupos esperados");
 }
 const topMenuPages = (topMenuManifest.groups || []).flatMap(group => group.pages || []);
