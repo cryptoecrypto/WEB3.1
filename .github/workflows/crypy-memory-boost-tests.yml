@@ -1,0 +1,23 @@
+name: CRYPY MEMORY BOOST tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'crypy-server-bridge/**'
+      - 'memory-boost/App.tsx'
+      - '.github/workflows/crypy-memory-boost-tests.yml'
+  pull_request:
+    paths:
+      - 'crypy-server-bridge/**'
+      - 'memory-boost/App.tsx'
+      - '.github/workflows/crypy-memory-boost-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+        working-directory: crypy-server-bridge
