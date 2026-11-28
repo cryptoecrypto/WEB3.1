@@ -119,6 +119,11 @@ export class DropboxMemorySync {
   async sync(memory) {
     const status = await this.status();
     if (!status.connected) throw Object.assign(new Error('Conecte o Dropbox antes de sincronizar'), { code: 'DROPBOX_NOT_CONNECTED' });
+    let restored = { restored: false, reason: 'backup remoto ainda não existe' };
+    try { restored = await this.restoreLatest(memory); }
+    catch (error) {
+      if (!String(error.message).includes('path/not_found')) throw error;
+    }
     const localBackup = await memory.backup();
     const bundle = await memory.exportBundle();
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
@@ -127,7 +132,7 @@ export class DropboxMemorySync {
     const content = Buffer.from(JSON.stringify(bundle, null, 2), 'utf8');
     const result = await this.api('files/upload', { path: file, mode: 'add', autorename: true, mute: true }, true, content);
     const queue = await memory.markSynced();
-    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, localBackup, queue };
+    return { uploaded: true, path: result.path_display || file, rev: result.rev, bytes: content.length, records: bundle.records.length, conversations: bundle.conversations.length, createdAt: bundle.exportedAt, restored, localBackup, queue };
   }
 
   async restoreLatest(memory) {
