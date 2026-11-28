@@ -14,7 +14,7 @@ const expected=[
   "CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.",
   "WHITE PAPER / CRYPY COIN","CONTATO"
 ];
-if(manifest.categoryCount!==13||manifest.groups?.length!==13) errors.push("O catálogo não possui exatamente 13 categorias.");
+if(manifest.categoryCount!==14||manifest.groups?.length!==14) errors.push("O catálogo não possui exatamente 14 categorias.");
 if(!Array.isArray(manifest.groups)) errors.push("groups[] ausente.");
 if(!Array.isArray(manifest.groups)) {
   console.error(errors.join("\n")); process.exit(1);
@@ -37,12 +37,12 @@ manifest.groups.forEach((group,index)=>{
     if(!fs.existsSync(path.resolve(root,normalized))) errors.push("HTML não encontrado: "+normalized);
   }
 });
-if(total!==461||manifest.total!==461) errors.push("Total esperado de 461 HTMLs; catálogo declara "+total+".");
+if(total!==462||manifest.total!==462) errors.push("Total esperado de 462 HTMLs; catálogo declara "+total+".");
 if(!menuScript.includes("crypy-menu-superior-13-html.json")) errors.push("Script não carrega o catálogo.");
-if(!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')) errors.push("Script não apresenta as 13 categorias numeradas.");
+if(!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')) errors.push("Script não apresenta as 14 categorias numeradas.");
 if(!menuScript.includes('button.textContent')||!menuScript.includes('"MENU"')) errors.push("Script não está ligado ao botão MENU superior.");
 if(!app.includes("assets/js/crypy-menu-superior-13-html.js")) errors.push("App.tsx não carrega o menu.");
 const tagCount=(index.match(/assets\/js\/crypy-menu-superior-13-html\.js/g)||[]).length;
 if(tagCount!==1) errors.push("index.html deve carregar uma única ponte do menu; encontrados "+tagCount+".");
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
-console.log("PASS: 13 categorias na ordem oficial; "+total+" HTMLs existentes e sem duplicatas; HD-MATRIZ/HD-OCULTO fora do menu; HOME ligada ao botão superior MENU.");
+console.log("PASS: 14 categorias na ordem oficial; "+total+" HTMLs existentes e sem duplicatas; HD-MATRIZ/HD-OCULTO fora do menu; HOME ligada ao botão superior MENU.");
