@@ -10,6 +10,9 @@ export function loadConfig(overrides = {}) {
   const projectRoot = path.resolve(overrides.projectRoot || env.CRYPY_PROJECT_ROOT || PROJECT_ROOT);
   const dataDir = path.resolve(overrides.dataDir || env.CRYPY_DATA_DIR || path.join(projectRoot, '.baby'));
   const targetRoot = path.resolve(overrides.targetRoot || env.CRYPY_TARGET_ROOT || projectRoot);
+  const workspaceRoot = path.resolve(overrides.workspaceRoot || env.CRYPY_WORKSPACE_ROOT || path.join(projectRoot, '..'));
+  const memoryDir = path.resolve(overrides.memoryDir || env.CRYPY_MEMORY_DIR || path.join(dataDir, 'memory-boost'));
+  const legacyMemoryFile = path.resolve(overrides.legacyMemoryFile || env.CRYPY_MEMORY_LEGACY_FILE || path.join(workspaceRoot, 'Memorias.json'));
   const evidenceDir = path.resolve(overrides.evidenceDir || path.join(projectRoot, 'evidence'));
   const sandboxDir = path.resolve(overrides.sandboxDir || path.join(projectRoot, 'sandbox'));
   const approvalToken = overrides.approvalToken || env.CRYPY_SENSEI_TOKEN || null;
@@ -22,17 +25,17 @@ export function loadConfig(overrides = {}) {
   ];
 
   return {
-    projectRoot, dataDir, targetRoot, evidenceDir, sandboxDir, approvalToken, roots,
+    projectRoot, workspaceRoot, dataDir, memoryDir, legacyMemoryFile, targetRoot, evidenceDir, sandboxDir, approvalToken,
     host: overrides.host || env.CRYPY_HOST || '0.0.0.0',
     port: Number(overrides.port || env.CRYPY_PORT || env.PORT || 8787),
     // Adaptadores declarados como PLANEJADOS — não existem implementações fingindo existir.
     adapters: [
       { id: 'web3.1', kind: 'site', status: 'planejado', note: 'ingest via raiz de arquivos ou bridge HTTP' },
-      { id: 'baby-core.js', kind: 'modulo', status: 'planejado', note: 'a receber do Sensei' },
-      { id: 'baby-bridge.js', kind: 'modulo', status: 'planejado', note: 'a receber do Sensei' },
-      { id: 'memory-boost', kind: 'modulo', status: 'planejado', note: 'a receber do Sensei' },
-      { id: 'hds-locais', kind: 'storage', status: 'planejado', note: 'montar como raiz read/readwrite' },
-      { id: 'dropbox', kind: 'storage', status: 'planejado', note: 'exige credencial e adaptador own' },
+      { id: 'baby-core.js', kind: 'modulo', status: 'integrado', note: 'orquestração do núcleo BABY' },
+      { id: 'baby-bridge.js', kind: 'modulo', status: 'integrado', note: 'API autenticada do núcleo operacional' },
+      { id: 'memory-boost', kind: 'modulo', status: 'integrado', note: 'CRUD persistente, recuperação contextual, fila e backups locais' },
+      { id: 'hds-locais', kind: 'storage', status: 'integrado', note: 'volume persistente do backend' },
+      { id: 'dropbox', kind: 'storage', status: (env.DROPBOX_APP_KEY && env.DROPBOX_REDIRECT_URI && env.CRYPY_SECRET_ENCRYPTION_KEY) ? 'configuravel' : 'aguardando_credenciais', note: 'OAuth 2.0 PKCE; tokens criptografados no backend' },
     ],
   };
 }
