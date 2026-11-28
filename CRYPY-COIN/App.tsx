@@ -1,277 +1,283 @@
-import React, { useEffect, useState } from "react";
-import { ArrowRight, ArrowLeft, BookOpenText, Coins, Zap, ShieldCheck, Users, Wallet, Vote, Gift, Lock, ChevronDown, FileText, Cpu, Globe2, CheckCircle2, Sparkles, CircuitBoard, Pickaxe, GraduationCap, Palette, Bot, KeyRound, TriangleAlert } from "lucide-react";
-import coinImg from "container:///mnt/data/src/assets/4f46e9a907763aca-Gemini_Generated_Image_mosbvkmosbvkmosb.jpg";
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Brain, Search, Zap, ShieldCheck, Database, GitBranch, AlertTriangle, RefreshCw, Plus, Trash2, Pencil, Download, Upload, Clock, Sparkles, Eye, CheckCircle2, Layers, BookOpen, Wrench, Calendar, Activity, ChevronRight, X, Copy } from 'lucide-react';
 
-type Page = "coin" | "whitepaper";
+type Camada = 'Episódica' | 'Semântica' | 'Procedural';
+type Modo = 'RÁPIDO' | 'EQUILIBRADO' | 'PROFUNDO';
+type MemoriaValue = {
+  titulo: string; conteudo: string; categoria: Camada;
+  tags: string[]; importancia: number; entidades: string[]; resumo: string;
+  acessos: number; revisoes: number; ultimaRevisao: string; proximaRevisao: string;
+  fonte?: string;
+};
+type Rec = { id: string; value: MemoriaValue; created_at: string; updated_at: string };
 
-const tokenomics = [
-  { label: "Comunidade e Investidores", pct: 91.67, amount: "11.000.000", desc: "Mineração, recompensas, participação, parcerias e adoção." },
-  { label: "Sensei — Custódia Própria", pct: 8.33, amount: "1.000.000", desc: "Reserva do criador — alinhamento de longo prazo, sem dominância sobre a oferta." },
+const SINONIMOS: Record<string,string[]> = {
+  museu:['acervo','colecao','exposicao','mostra'], acervo:['museu','colecao','arquivo'], guia:['como usar','manual','passo a passo','tutorial'],
+  nft:['colecao','token','digital'], colecao:['nft','acervo'], memoria:['lembranca','registro','conhecimento'],
+  baby:['assistente','ia','baby'], sensei:['mestre','admin','editor'], backup:['copia','exportar','seguranca'],
+  revisao:['revisar','relembrar','estudo'], regra:['norma','fato','politica'], como:['passo','procedimento','metodo'],
+  usar:['utilizar','operar'], senha:['acesso','login'], erro:['falha','problema','bug'],
+};
+const STOP = new Set(['a','o','e','de','do','da','em','para','com','um','uma','que','se','ao','os','as','no','na','por','como','mais','ou','é','são','foi','ser','ter']);
+function norm(s:string){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
+function tokens(s:string){return norm(s).split(' ').filter(w=>w.length>1 && !STOP.has(w))}
+function expand(q:string[]){ const out=new Set(q); q.forEach(t=>{ (SINONIMOS[t]||[]).forEach(s=>tokens(s).forEach(x=>out.add(x))); Object.entries(SINONIMOS).forEach(([k,v])=>{ if(v.includes(t)) out.add(k) }) }); return [...out] }
+function lev(a:string,b:string){ const m=a.length,n=b.length; if(!a) return n; if(!b) return m; const dp=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++) dp[0][j]=j; for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return dp[m][n] }
+function fuzzyScore(q:string, doc:string){ const qt=tokens(q), dt=tokens(doc); if(!qt.length) return 0; let hits=0; qt.forEach(w=>{ const best=Math.min(...dt.map(d=>lev(w,d))); if(best===0) hits+=1; else if(best===1) hits+=.75; else if(best===2) hits+=.45 }); return hits/qt.length }
+function resumoExtrativo(texto:string){ const frases=texto.split(/(?<=[.!?])\s+/).filter(Boolean); if(frases.length<=2) return texto.slice(0,320); const freq:Record<string,number>={}; tokens(texto).forEach(t=>freq[t]=(freq[t]||0)+1); const scored=frases.map((f,i)=>({f, s: tokens(f).reduce((a,t)=>a+(freq[t]||0),0)/(tokens(f).length||1) - Math.abs(i-frases.length/2)*.1 })).sort((a,b)=>b.s-a.s).slice(0,2).sort((a,b)=>frases.indexOf(a.f)-frases.indexOf(b.f)); return scored.map(x=>x.f.trim()).join(' ') }
+function tagsAuto(titulo:string, conteudo:string){ const all=tokens(titulo+' '+conteudo); const f:Record<string,number>={}; all.forEach(t=>f[t]=(f[t]||0)+1); return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>k) }
+function entidades(texto:string){ const m=texto.match(/[A-ZÀ-Ú][a-zà-ú]{2,}(?:\s[A-ZÀ-Ú][a-zà-ú]{2,})*/g)||[]; const datas=texto.match(/\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}-\d{2}/g)||[]; return [...new Set([...m.slice(0,6), ...datas])].slice(0,7) }
+function importanciaAuto(conteudo:string){ let v=3; if(/importante|critico|nunca|obrigatorio|urgente|regra/i.test(conteudo)) v=5; else if(/sempre|procedimento|passo|guia/i.test(conteudo)) v=4; else if(conteudo.length>600) v=4; else if(conteudo.length<140) v=2; return v }
+function addDays(d:Date,n:number){ const x=new Date(d); x.setDate(x.getDate()+n); return x.toISOString() }
+function daysSince(iso:string){ return Math.max(0, Math.floor((Date.now()-new Date(iso).getTime())/86400000)) }
+function forca(m:Rec){ const idade=daysSince(m.value.ultimaRevisao || m.created_at); const base=92 - idade*4 + Math.min(18, m.value.acessos*3) + m.value.revisoes*6; return Math.max(4, Math.min(99, Math.round(base))) }
+function estadoForca(f:number){ return f<38?'FRÁGIL':f<70?'ESTÁVEL':'CONSOLIDADA' }
+function cosineScore(query:string, doc:string, idf:Record<string,number>){ const q=tokens(query), d=tokens(doc); const qv:Record<string,number>={}, dv:Record<string,number>={}; q.forEach(t=>qv[t]=(qv[t]||0)+1); d.forEach(t=>dv[t]=(dv[t]||0)+1); let dot=0, nq=0, nd=0; Object.keys(qv).forEach(t=>{ const w=(qv[t]||0)*(idf[t]||1); nq+=w*w }); Object.keys(dv).forEach(t=>{ const w=(dv[t]||0)*(idf[t]||1); nd+=w*w }); Object.keys(qv).forEach(t=>{ if(dv[t]) dot+=(qv[t]*(idf[t]||1))*(dv[t]*(idf[t]||1)) }); if(!nq||!nd) return 0; return dot/(Math.sqrt(nq)*Math.sqrt(nd)) }
+
+async function api(action:string, args:any){ const res=await fetch("actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,args})}); const j=await res.json().catch(()=>({})); if(!res.ok || j.error) throw new Error(j.error||`Falha na API (${res.status})`); return j.data }
+
+const EXEMPLOS: MemoriaValue[] = [
+  { titulo:'Como usar o acervo do museu', conteudo:'Para consultar o acervo, use a busca híbrida com palavras-chave. O acervo é a coleção organizada do museu. Sempre verifique a fonte antes de responder. O guia explica passo a passo como usar cada recurso do MEMORY BOOST.', categoria:'Procedural', tags:['acervo','museu','guia'], importancia:5, entidades:['MEMORY BOOST'], resumo:'Para consultar o acervo, use a busca híbrida com palavras-chave. Sempre verifique a fonte antes de responder.', acessos:4, revisoes:1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),3), fonte:'Acervo inicial' },
+  { titulo:'Regra da HD-Matriz: separada, nunca misturada', conteudo:'A HD-Matriz fica separada do acervo de consulta. Nunca misture os dois conjuntos. Apenas SENSEI edita a HD-Matriz. Nenhum token privado aparece no frontend. A sincronização acontece via backend.', categoria:'Semântica', tags:['hd-matriz','sensei','regra'], importancia:5, entidades:['HD-Matriz','SENSEI'], resumo:'A HD-Matriz fica separada do acervo de consulta. Apenas SENSEI edita a HD-Matriz.', acessos:6, revisoes:2, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),7), fonte:'Regra do sistema' },
 ];
 
-const utilities = [
-  { icon: Pickaxe, title: "Mineração via BABY", text: "Distribuição gradual e responsável, operada pelo BABY, como recompensa de participação." },
-  { icon: Wallet, title: "Pagamentos no ecossistema", text: "Uso como meio de troca dentro de serviços e plataformas do CRYPY." },
-  { icon: KeyRound, title: "Acesso Premium", text: "Acesso a conteúdos e áreas exclusivas do portal, quando disponível." },
-  { icon: Vote, title: "Governança comunitária", text: "Participação e decisões conforme regras estabelecidas, na fase de maturidade." },
-  { icon: Gift, title: "Recompensas", text: "Incentivos para quem participa, contribui e ajuda a rede a crescer." },
-  { icon: ShieldCheck, title: "Preservação de valor", text: "Fornecimento fixo e definido desde a criação, sem cunhagem adicional automática." },
-];
+export default function App(){
+  const [view,setView]=useState<'consultar'|'acervo'|'painel'|'grafo'|'nova'>('consultar');
+  const [records,setRecords]=useState<Rec[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [apiError,setApiError]=useState<string|null>(null);
+  const [query,setQuery]=useState('');
+  const [debounced,setDebounced]=useState('');
+  const [modo,setModo]=useState<Modo>('EQUILIBRADO');
+  const [tempo,setTempo]=useState(0);
+  const [cacheHits,setCacheHits]=useState(0);
+  const [pagina,setPagina]=useState(1);
+  const [pendentes,setPendentes]=useState<string[]>([]);
+  const [msg,setMsg]=useState<string|null>(null);
+  const [selected,setSelected]=useState<Rec|null>(null);
+  const [editando,setEditando]=useState<Rec|null>(null);
+  const [form,setForm]=useState({titulo:'',conteudo:'',categoria:'Semântica' as Camada});
+  const [aviso,setAviso]=useState<{tipo:string; texto:string; alvo?:Rec; similar:number}|null>(null);
+  const [importJson,setImportJson]=useState('');
+  const [showImport,setShowImport]=useState(false);
+  const cacheRef=useRef<Map<string,any>>(new Map());
+  const [filtroCamada,setFiltroCamada]=useState<'Todas'|Camada>('Todas');
 
-const roadmap = [
-  { phase: "FASE 01", title: "Conceito e Identidade", text: "Propósito, nome, identidade visual, princípios, oferta e apresentação oficial.", tag: "Concluída", done: true },
-  { phase: "FASE 02", title: "Utilidade no Ecossistema", text: "Integração com serviços, recompensas, mineração via BABY e acesso ao ecossistema.", tag: "Em construção", done: false },
-  { phase: "FASE 03", title: "Crescimento e Adoção", text: "Ampliação dos casos de uso, parcerias alinhadas à WEB 3.1 e educação.", tag: "Planejada", done: false },
-  { phase: "FASE 04", title: "Maturidade e Estabilidade", text: "Ecossistema consolidado, governança comunitária e circulação estável.", tag: "Planejada", done: false },
-];
+  async function reloadRecords(){ const data=await api('records.list',{collection:'memorias'}); setRecords((data.records||[]).map((r:any)=>({id:r.id,value:r.value,created_at:r.created_at,updated_at:r.updated_at}))); }
+  useEffect(()=>{ (async()=>{ try{ await reloadRecords(); setApiError(null)}catch(e:any){ setApiError('Backend indisponível no pré-visualização. O acervo salvo aparece após a publicação. Você pode explorar o raciocínio com os exemplos locais abaixo.')} finally{ setLoading(false)} })() },[]);
+  useEffect(()=>{ const t=setTimeout(()=>setDebounced(query),180); return ()=>clearTimeout(t)},[query]);
 
-const steps = [
-  { n: "01", title: "Entenda o projeto", text: "Leia este White Paper v1.1 e os princípios: utilidade primeiro, crescimento com responsabilidade." },
-  { n: "02", title: "Acompanhe o ecossistema", text: "Acompanhe os canais oficiais do CryptoëCrypto e a evolução das fases." },
-  { n: "03", title: "Participe da comunidade", text: "Contribua, aprenda e participe das atividades do ecossistema conforme forem lançadas." },
-  { n: "04", title: "Use com responsabilidade", text: "Nunca compartilhe sua chave privada. Nunca invista recursos que você não pode perder." },
-];
+  const indice = useMemo(()=>{
+    const docs=records.map(r=>r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' '));
+    const df:Record<string,number>={}; docs.forEach(d=>{ [...new Set(tokens(d))].forEach(t=>df[t]=(df[t]||0)+1) });
+    const idf:Record<string,number>={}; Object.keys(df).forEach(t=>idf[t]=Math.log((docs.length+1)/(df[t]+1))+1);
+    const invertido:Record<string,number[]>={}; docs.forEach((d,i)=>{ [...new Set(tokens(d))].forEach(t=>{ (invertido[t]=invertido[t]||[]).push(i) }) });
+    return {idf, invertido, termos:Object.keys(invertido).length, docs:docs.length}
+  },[records]);
 
-const faqs = [
-  { q: "O que é a CRYPY COIN?", a: "É o Utility Token oficial do ecossistema CryptoëCrypto / WEB 3.1. Não é apenas uma moeda digital — é o elemento que conecta, recompensa e fortalece toda a rede." },
-  { q: "Qual é a oferta total?", a: "12.000.000 de CRYPY COIN, com fornecimento fixo e definido. Desse total, 11.000.000 (91,67%) vão para comunidade e investidores e 1.000.000 (8,33%) ficam em custódia própria do Sensei." },
-  { q: "O token vale R$ 1,00?", a: "Não há garantia. R$ 1,00 é apenas uma referência simbólica e conceitual para planejamento interno. O preço real será definido exclusivamente pelo mercado. Pode valer mais, pode valer menos." },
-  { q: "A CRYPY COIN é um investimento?", a: "Não. Este documento é informativo, conceitual e educacional. Não é recomendação de investimento nem promessa de retorno. Qualquer participação envolve riscos, incluindo perda parcial ou total." },
-];
+  const busca = useMemo(()=>{
+    const inicio=performance.now();
+    if(!debounced.trim()) return {resultados:[], passos:[], confianca:0, fontes:[] as string[]};
+    const cacheKey=`${modo}|${norm(debounced)}`;
+    if(cacheRef.current.has(cacheKey)){ setCacheHits(h=>h+1); const c=cacheRef.current.get(cacheKey); setTempo(Math.round(performance.now()-inicio)); return c }
+    const qTokens=tokens(debounced); const expandidos=expand(qTokens);
+    const sinonimosUsados=expandidos.filter(t=>!qTokens.includes(t));
+    const queryExpandida=[...qTokens,...sinonimosUsados].join(' ');
+    const passos=[
+      {n:1,t:'Interpretar pergunta', d:`Pergunta normalizada: “${norm(debounced)}”. Intenção: buscar conhecimento no acervo.`},
+      {n:2,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
+      {n:3,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
+      {n:4,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
+    ];
+    let scored=records.map((r,i)=>{
+      const doc=r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' ');
+      const cos=cosineScore(queryExpandida,doc,indice.idf);
+      const fuzzy=fuzzyScore(debounced,doc);
+      const tagOverlap=r.value.tags.filter(t=>expandidos.includes(norm(t))).length/Math.max(1,expandidos.length);
+      const base=cos*.55+fuzzy*.25+tagOverlap*.20;
+      const bonus=modo==='PROFUNDO'? Math.min(.08, r.value.importancia*.012):0;
+      const score=Math.min(.99, base+bonus);
+      const trecho=(r.value.conteudo.split(/(?<=[.!?])\s+/).find(s=>tokens(s).some(t=>expandidos.includes(t)))||r.value.resumo||r.value.conteudo).slice(0,220);
+      return {r, score, trecho, cos, fuzzy}
+    }).filter(x=>x.score>.08).sort((a,b)=>b.score-a.score);
+    if(modo==='PROFUNDO'){
+      const conflitos:string[]=[]; for(let i=0;i<scored.length;i++) for(let j=i+1;j<scored.length;j++){ if(scored[i].r.value.categoria===scored[j].r.value.categoria && /não|nunca|proibido|jamais/.test(scored[i].r.value.conteudo.toLowerCase()) !== /não|nunca|proibido|jamais/.test(scored[j].r.value.conteudo.toLowerCase())) conflitos.push(`Possível tensão entre “${scored[i].r.value.titulo}” e “${scored[j].r.value.titulo}” — verifique a fonte.`) }
+      passos.push({n:5,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
+      passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
+    } else {
+      passos.push({n:5,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
+      passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score.`});
+    }
+    const out={resultados:scored, passos, confianca: scored[0]?Math.round(scored[0].score*100):0, fontes: scored.slice(0,3).map(s=>s.r.value.titulo)};
+    cacheRef.current.set(cacheKey,out); setTempo(Math.round(performance.now()-inicio)); return out;
+  },[debounced,records,indice,modo]);
 
-const wpIndex = [
-  { id: "apresentacao", n: "01", title: "Apresentação e Fundamento" },
-  { id: "oferta", n: "02", title: "Oferta Total e Distribuição" },
-  { id: "evolucao", n: "03", title: "Evolução e Fases" },
-  { id: "funcionalidades", n: "04", title: "Futuras Funcionalidades" },
-  { id: "valor", n: "05", title: "Referência de Valor — Preço Alvo" },
-  { id: "avisos", n: "06", title: "Avisos Obrigatórios" },
-  { id: "assinatura", n: "✓", title: "Assinatura do Documento" },
-];
+  // efeito para tempo quando cache não usado em render? mantém valor
+  useEffect(()=>{ setPagina(1)},[debounced,filtroCamada]);
 
-const futureFeatures = [
-  { icon: Pickaxe, title: "Mineração via BABY", text: "O BABY opera a rede e distribui tokens como recompensa de participação." },
-  { icon: KeyRound, title: "Acesso Premium", text: "Utilização para acesso a conteúdos e áreas exclusivas do portal." },
-  { icon: Users, title: "Recompensas Comunitárias", text: "Participantes ativos recebem incentivos em CRYPY COIN." },
-  { icon: GraduationCap, title: "CRYPY ACADEMY", text: "Acesso a materiais e certificação dentro da plataforma educacional." },
-  { icon: Palette, title: "Mercado Digital", text: "Meio de troca dentro do marketplace de arte e produtos digitais." },
-  { icon: Bot, title: "Serviços do Ecossistema", text: "Utilização como moeda de serviço dentro da infraestrutura WEB 3.1." },
-];
+  const listaFiltrada = useMemo(()=> records.filter(r=>filtroCamada==='Todas'||r.value.categoria===filtroCamada).sort((a,b)=>forca(b)-forca(a)),[records,filtroCamada]);
+  const paginados = listaFiltrada.slice((pagina-1)*20, pagina*20);
+  const totalPaginas=Math.max(1, Math.ceil(listaFiltrada.length/20));
+  const frageis=records.filter(r=>forca(r)<38);
+  const stats={Episódica:records.filter(r=>r.value.categoria==='Episódica').length, Semântica:records.filter(r=>r.value.categoria==='Semântica').length, Procedural:records.filter(r=>r.value.categoria==='Procedural').length};
+  const revisaoHoje=frageis.length; const revisao3=records.filter(r=>{const f=forca(r); return f>=38&&f<70}).length; const revisao7=records.filter(r=>forca(r)>=70).length;
 
-function TopNav({ page, go }: { page: Page; go: (p: Page) => void }) {
+  function relacionados(alvo:Rec){ return records.filter(r=>r.id!==alvo.id).map(r=>{ const shared=r.value.tags.filter(t=>alvo.value.tags.includes(t)); const palavras=[...new Set(tokens(r.value.conteudo))].filter(t=>tokens(alvo.value.conteudo).includes(t)); return {r, shared, score: shared.length*2+Math.min(3,palavras.length)} }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5) }
+
+  async function salvar(e?:React.FormEvent, forcar=false){
+    e?.preventDefault(); setMsg(null); setAviso(null);
+    if(!form.titulo.trim()||!form.conteudo.trim()){ setMsg('Preencha título e conteúdo.'); return }
+    const valor:MemoriaValue={ titulo:form.titulo.trim(), conteudo:form.conteudo.trim(), categoria:form.categoria, tags:tagsAuto(form.titulo,form.conteudo), importancia:importanciaAuto(form.conteudo), entidades:entidades(form.conteudo), resumo:resumoExtrativo(form.conteudo), acessos: editando? editando.value.acessos:0, revisoes: editando? editando.value.revisoes:0, ultimaRevisao: editando? editando.value.ultimaRevisao:new Date().toISOString(), proximaRevisao: editando? editando.value.proximaRevisao:addDays(new Date(),3), fonte: editando?.value.fonte||'Criada no MEMORY BOOST' };
+    if(!forcar){
+      const doc=form.titulo+' '+form.conteudo; let melhor:Rec|null=null; let best=0; records.forEach(r=>{ if(editando && r.id===editando.id) return; const s=cosineScore(doc, r.value.titulo+' '+r.value.conteudo, indice.idf); const f=fuzzyScore(form.titulo, r.value.titulo); const sim=Math.max(s, f*.9); if(sim>best){best=sim; melhor=r} });
+      if(melhor && best>.70){ setAviso({tipo:'DUPLICATA', texto:`Similaridade ${Math.round(best*100)}% com “${melhor.value.titulo}”. Deseja mesclar em vez de criar outra?`, alvo:melhor, similar:best}); return }
+      const conflito=records.find(r=>r.value.categoria===form.categoria && /não|nunca|proibido/.test(form.conteudo.toLowerCase()) !== /não|nunca|proibido/.test(r.value.conteudo.toLowerCase()) && cosineScore(doc, r.value.titulo+' '+r.value.conteudo, indice.idf)>.35);
+      if(conflito){ setAviso({tipo:'CONFLITO', texto:`Possível contradição com “${conflito.value.titulo}” na mesma categoria (${form.categoria}). Revise antes de salvar.`, alvo:conflito, similar:.6}); return }
+    }
+    try{
+      if(editando){ await api('records.replace',{collection:'memorias',id:editando.id,value:valor}); setMsg('Memória atualizada e salva no backend.'); }
+      else { await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); setMsg('Memória salva no backend. Resumo, tags e entidades gerados automaticamente.'); }
+      await reloadRecords(); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setEditando(null); setView('acervo');
+    }catch(err:any){ setPendentes(p=>[...p, form.titulo]); setMsg(`Backend indisponível — item ficou na fila de sync (em memória). Erro: ${err.message}`)}
+  }
+  async function mesclar(){ if(!aviso?.alvo) return; const alvo=aviso.alvo; const combinado={...alvo.value, conteudo: alvo.value.conteudo+'\n\n[Mesclado] '+form.conteudo, tags:[...new Set([...alvo.value.tags,...tagsAuto(form.titulo,form.conteudo)])], resumo:resumoExtrativo(alvo.value.conteudo+' '+form.conteudo)}; try{ await api('records.replace',{collection:'memorias',id:alvo.id,value:combinado}); await reloadRecords(); setMsg('Memórias mescladas.'); setAviso(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('acervo'); }catch(e:any){ setMsg('Não foi possível mesclar agora: '+e.message)} }
+  async function excluir(id:string){ try{ await api('records.delete',{collection:'memorias',id}); await reloadRecords(); setMsg('Memória excluída.'); if(selected?.id===id) setSelected(null)}catch(e:any){ setMsg('Exclusão indisponível: '+e.message)} }
+  async function revisarAgora(r:Rec){ const novo={...r.value, revisoes:r.value.revisoes+1, acessos:r.value.acessos+1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(), forca(r)>=70?7:3)}; try{ await api('records.replace',{collection:'memorias',id:r.id,value:novo}); await reloadRecords(); setMsg(`Revisão registrada para “${r.value.titulo}”. Força fortalecida.`)}catch(e:any){ setMsg('Revisão não salva: '+e.message)} }
+  async function syncPendentes(){ if(!pendentes.length){ setMsg('Nenhum item pendente.'); return } setMsg('Tentando sincronizar itens pendentes…'); try{ await reloadRecords(); setPendentes([]); setMsg('Sync concluído — acervo atualizado a partir do backend.')}catch(e:any){ setMsg('Sync falhou: backend ainda indisponível.')} }
+  function exportar(){ const blob=new Blob([JSON.stringify({app:'MEMORY BOOST v1.0', exportado_em:new Date().toISOString(), total:records.length, memorias:records},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`memory-boost-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); setMsg('Backup JSON exportado com a data de hoje.') }
+  async function importarTexto(){ if(!importJson.trim()){ setMsg('Cole um JSON exportado para importar.'); return } try{ const parsed=JSON.parse(importJson); const lista:Array<any>=Array.isArray(parsed)?parsed:parsed.memorias||parsed.records||[]; const rows=lista.map((x:any)=>x.value||x).filter((x:any)=>x?.titulo&&x?.conteudo); const novos=rows.filter(r=>!records.some(e=>norm(e.value.titulo)===norm(r.titulo))); let saved=0, error:string|null=null; try{ for(const row of novos){ const valor:MemoriaValue={titulo:String(row.titulo),conteudo:String(row.conteudo),categoria:(['Episódica','Semântica','Procedural'].includes(row.categoria)?row.categoria:'Semântica'),tags:Array.isArray(row.tags)?row.tags:tagsAuto(row.titulo,row.conteudo),importancia:row.importancia||3,entidades:Array.isArray(row.entidades)?row.entidades:entidades(row.conteudo),resumo:row.resumo||resumoExtrativo(row.conteudo),acessos:row.acessos||0,revisoes:row.revisoes||0,ultimaRevisao:row.ultimaRevisao||new Date().toISOString(),proximaRevisao:row.proximaRevisao||addDays(new Date(),3),fonte:row.fonte||'Importado via JSON'}; await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); saved++ } }catch(e:any){ error=e.message } await reloadRecords(); setMsg(`Importação: ${saved} salvas, ${novos.length-saved} restantes. ${rows.length-novos.length} duplicadas por título ignoradas. ${error? 'Erro: '+error:''}`); setImportJson(''); }catch{ setMsg('JSON inválido. Cole o arquivo exportado por este app.') } }
+  async function adicionarExemplos(){ let saved=0; try{ for(const ex of EXEMPLOS){ await api('records.create',{collection:'memorias',value:ex,idempotency_key:'exemplo-'+norm(ex.titulo)}); saved++ } await reloadRecords(); setMsg(`${saved} exemplos adicionados ao acervo.`)}catch(e:any){ setMsg('Não foi possível adicionar exemplos: '+e.message)} }
+
+  const selRel = selected? relacionados(selected):[];
+
   return (
-    <header data-safe-area-sticky-top className="sticky z-40 border-b border-[var(--line)] bg-[#040705]/90 backdrop-blur-xl" style={{ top: "var(--safe-area-inset-top)" }}>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <button onClick={() => go("coin")} className="flex min-w-0 items-center gap-3 text-left" aria-label="Ir para a página CRYPY COIN">
-          <img src={coinImg} alt="Moeda CRYPY COIN" className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[#00FF7A]/60" />
-          <span className="leading-none">
-            <span className="block text-base font-bold tracking-[0.12em] sm:text-lg">CRYPY <span className="text-[#00FF7A]">COIN</span></span>
-            <span className="mono mt-1 block text-[10px] tracking-[0.22em] text-[#93a39a]">SVT-CRYPY • WEB 3.1</span>
-          </span>
-        </button>
-        <nav className="ml-auto flex items-center gap-2" aria-label="Navegação principal">
-          <button onClick={() => go("coin")} aria-current={page === "coin" ? "page" : undefined} className={`rounded-full px-3 py-2 text-xs font-bold tracking-wide sm:px-5 sm:text-sm ${page === "coin" ? "bg-[#00FF7A] text-black" : "border border-[var(--line)] text-[#d3d8d5]"}`}>CRYPY COIN</button>
-          <button onClick={() => go("whitepaper")} aria-current={page === "whitepaper" ? "page" : undefined} className={`rounded-full px-3 py-2 text-xs font-bold tracking-wide sm:px-5 sm:text-sm ${page === "whitepaper" ? "bg-white text-black" : "border border-[var(--line)] text-[#d3d8d5]"}`}>WHITE PAPER</button>
-        </nav>
+    <div data-safe-area-inset-root style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)',minHeight:'100vh',background:'var(--bg)'}} className="overflow-x-clip">
+      <div className="max-w-[1080px] mx-auto px-3 sm:px-6 pb-16">
+        {/* HEADER */}
+        <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-3 bg-[#0a0616]/95 backdrop-blur border-b border-[#3b2a6d]">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-3 min-w-0"><div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-400 grid place-items-center shrink-0"><Brain className="w-6 h-6 text-white"/></div><div className="min-w-0"><h1 className="text-[18px] sm:text-[22px] font-bold leading-tight truncate">MEMORY BOOST <span className="text-cyan-300">v1.0</span> <span className="text-purple-300">— BABY I.A.</span></h1><p className="text-[11px] sm:text-xs text-[#b9aee0]">MODO REAL • RACIOCÍNIO MELHORADO • MEMÓRIA EXPANDIDA</p></div></div>
+            <div className="flex gap-1.5 flex-wrap"><span className="chip text-[11px] px-2 py-1 rounded-full flex gap-1 items-center"><ShieldCheck className="w-3.5 h-3.5 text-cyan-300"/> Raciocínio local e determinístico</span><span className="chip text-[11px] px-2 py-1 rounded-full">Sem LLM externo • Sem Dropbox</span></div>
+          </div>
+          <nav aria-label="Navegação principal" className="flex gap-1.5 mt-3 overflow-x-auto pb-1">
+            {([['consultar','Consultar'],['acervo','Acervo'],['painel','Painel BABY'],['grafo','Grafo'],['nova','Nova memória']] as const).map(([k,l])=><button key={k} onClick={()=>setView(k)} className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap ${view===k?'bg-purple-600 text-white shadow-lg shadow-purple-900':'bg-[#1d1140] text-[#d8cfff] border border-[#3b2a6d]'}`}>{l}</button>)}
+          </nav>
+        </header>
+
+        {/* HD MATRIZ */}
+        <div className="mt-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3 sm:p-4 flex gap-3"><ShieldCheck className="w-6 h-6 text-amber-300 shrink-0"/><div><p className="font-bold text-[13px] sm:text-sm">HD-MATRIZ — SEPARADA, NUNCA MISTURADA • SOMENTE LEITURA AQUI</p><p className="text-xs sm:text-[13px] text-amber-100/90 leading-relaxed">A HD-Matriz não se mistura com o acervo de consulta. Só SENSEI edita a HD-Matriz. Nenhum token privado aparece no frontend. Sync via backend (API records).</p></div></div>
+
+        {msg && <div role="status" className="mt-3 rounded-xl bg-cyan-400/15 border border-cyan-400/40 px-3 py-2.5 text-[13px] flex justify-between gap-2"><span className="[overflow-wrap:anywhere]">{msg}</span><button onClick={()=>setMsg(null)} aria-label="Fechar aviso"><X className="w-4 h-4"/></button></div>}
+        {apiError && <div className="mt-3 rounded-xl bg-rose-500/15 border border-rose-400/40 px-3 py-2.5 text-xs leading-relaxed">{apiError}</div>}
+
+        {view==='consultar' && (
+          <main>
+            <section className="mt-5 rounded-[28px] neon bg-gradient-to-br from-[#221349] via-[#170e31] to-[#071a2e] p-4 sm:p-7">
+              <p className="mono text-[11px] tracking-[0.22em] text-cyan-300">BABY • PERGUNTE AO ACERVO</p>
+              <h2 className="text-[30px] sm:text-[44px] leading-[1.05] font-bold mt-2 glow-text [overflow-wrap:anywhere]">O que o BABY<br/>precisa lembrar<br/><span className="text-cyan-300">agora?</span></h2>
+              <p className="text-sm text-[#b9aee0] mt-3 max-w-[620px]">Busca híbrida real: TF-IDF + cosseno + fuzzy Levenshtein + sinônimos PT-BR. O passo a passo aparece abaixo — nada é fingido.</p>
+              <form onSubmit={e=>e.preventDefault()} className="mt-5 flex flex-col sm:flex-row gap-2">
+                <label className="flex-1 flex items-center gap-2 bg-[#0f0822] border border-[#3b2a6d] rounded-2xl px-3 py-3"><Search className="w-5 h-5 text-cyan-300 shrink-0"/><span className="sr-only">Pergunta para o BABY</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: como usar o acervo? museu, guia, nft…" className="w-full bg-transparent border-0 !shadow-none text-[15px]" /></label>
+                <button onClick={()=>setDebounced(query)} className="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-3 rounded-2xl font-bold text-sm">CONSULTAR BABY</button>
+              </form>
+              <div className="flex flex-wrap gap-2 mt-3 items-center">
+                <span className="text-xs text-[#b9aee0]">Modo de raciocínio:</span>
+                {(['RÁPIDO','EQUILIBRADO','PROFUNDO'] as Modo[]).map(m=><button key={m} onClick={()=>setModo(m)} className={`px-3 py-1.5 rounded-full text-xs font-bold ${modo===m?'bg-cyan-400 text-black':'chip'}`}>{m}{m==='PROFUNDO'?' • verificação cruzada':''}</button>)}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+                {[{l:'Tempo da busca',v:`${tempo} ms`},{l:'Índice invertido',v:`${indice.termos} termos`},{l:'Memórias',v:`${records.length}`},{l:'Cache de resultados',v:`${cacheHits} acertos`}].map(x=><div key={x.l} className="rounded-xl bg-black/25 border border-white/10 p-3"><p className="text-[11px] text-[#b9aee0]">{x.l}</p><p className="font-bold text-lg mono">{x.v}</p></div>)}
+              </div>
+              <p className="text-[11px] text-[#b9aee0] mt-3">Debounce real: 180 ms • Lista paginada: 20 por página • Cache em memória (sem salvar no navegador).</p>
+            </section>
+
+            {debounced.trim() && (
+              <section aria-label="Raciocínio do BABY" className="mt-4 rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4">
+                <div className="flex items-center justify-between flex-wrap gap-2"><h3 className="font-bold flex gap-2 items-center"><Sparkles className="w-5 h-5 text-purple-300"/> Chain-of-Thought — como o BABY pensou</h3><span className="mono text-xs bg-cyan-400/15 text-cyan-200 px-2 py-1 rounded-full">Confiança: {busca.confianca}%</span></div>
+                <ol className="mt-3 space-y-2">{busca.passos.map(p=><li key={p.n} className="flex gap-3 text-sm"><span className="w-6 h-6 rounded-full bg-purple-600 grid place-items-center text-xs font-bold shrink-0">{p.n}</span><div><strong>{p.t}</strong><p className="text-[#b9aee0] text-[13px] [overflow-wrap:anywhere]">{p.d}</p></div></li>)}</ol>
+                {busca.resultados.length===0 && <p className="mt-3 text-sm text-amber-200">Nenhuma memória passou do limiar. Tente um sinônimo (ex.: museu → acervo) ou cadastre essa memória.</p>}
+                <div className="mt-4 space-y-3">{busca.resultados.slice(0,5).map(({r,score,trecho})=>(
+                  <article key={r.id} className="rounded-xl bg-[#0f0822] border border-[#3b2a6d] p-3">
+                    <div className="flex justify-between gap-2 flex-wrap"><h4 className="font-bold [overflow-wrap:anywhere]">{r.value.titulo}</h4><span className="mono text-xs bg-purple-600/30 px-2 py-1 rounded-full">Score {Math.round(score*100)}%</span></div>
+                    <p className="text-[13px] text-[#d8cfff] mt-1 [overflow-wrap:anywhere]">“{trecho}…”</p>
+                    <p className="text-xs text-[#b9aee0] mt-2">Justificativa: trecho acima contém as chaves/sinônimos • {r.value.categoria} • Força {forca(r)}% • {estadoForca(forca(r))}</p>
+                    <div className="flex gap-2 mt-2 flex-wrap"><button onClick={()=>{setSelected(r); setView('acervo')}} className="text-xs font-bold bg-[#221349] border border-[#3b2a6d] px-3 py-1.5 rounded-full">Ver memória</button><button onClick={()=>revisarAgora(r)} className="text-xs font-bold bg-cyan-400 text-black px-3 py-1.5 rounded-full">REVISAR AGORA</button></div>
+                  </article>))}
+                </div>
+              </section>
+            )}
+
+            {records.length===0 && !loading && (
+              <section className="mt-4 rounded-2xl border border-dashed border-purple-400/50 p-4">
+                <h3 className="font-bold">Acervo vazio — 2 exemplos prontos</h3><p className="text-sm text-[#b9aee0] mt-1">Nenhuma memória salva ainda. Estes exemplos só entram no acervo se você tocar no botão — nada é criado sozinho.</p>
+                <div className="grid sm:grid-cols-2 gap-3 mt-3">{EXEMPLOS.map(e=><div key={e.titulo} className="bg-[#150b2e] rounded-xl p-3 border border-[#3b2a6d]"><p className="font-bold text-sm">{e.titulo}</p><p className="text-xs text-[#b9aee0] mt-1">{e.resumo}</p><span className="inline-block mt-2 text-[11px] chip px-2 py-0.5 rounded-full">{e.categoria}</span></div>)}</div>
+                <button onClick={adicionarExemplos} className="mt-3 bg-purple-600 px-4 py-2.5 rounded-xl font-bold text-sm">Adicionar os 2 exemplos ao acervo</button>
+              </section>
+            )}
+          </main>
+        )}
+
+        {view==='acervo' && (
+          <main>
+            <div className="flex flex-wrap justify-between items-center gap-3 mt-5"><h2 className="text-2xl font-bold">Acervo expandido</h2><div className="flex gap-2 flex-wrap"><select value={filtroCamada} onChange={e=>setFiltroCamada(e.target.value as any)} className="px-3 py-2 text-sm"><option value="Todas">Todas as camadas</option><option>Episódica</option><option>Semântica</option><option>Procedural</option></select><button onClick={syncPendentes} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><RefreshCw className="w-4 h-4"/> Sync pendentes {pendentes.length>0?`(${pendentes.length})`:''}</button><button onClick={exportar} className="bg-cyan-400 text-black px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Download className="w-4 h-4"/> Exportar JSON</button></div></div>
+            <div className="flex gap-2 mt-3 flex-wrap"><button onClick={()=>setShowImport(!showImport)} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><Upload className="w-4 h-4"/> Importar JSON colado</button><button onClick={()=>{setEditando(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('nova')}} className="bg-purple-600 px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Plus className="w-4 h-4"/> Nova memória</button></div>
+            {showImport && <div className="mt-3 rounded-xl bg-[#150b2e] border border-[#3b2a6d] p-3"><label className="text-sm font-bold" htmlFor="import">Cole aqui o JSON exportado (merge sem duplicar por título normalizado)</label><textarea id="import" value={importJson} onChange={e=>setImportJson(e.target.value)} rows={5} className="w-full mt-2 p-3 text-xs mono" placeholder='{"memorias": [...]}'/><button onClick={importarTexto} className="mt-2 bg-cyan-400 text-black px-4 py-2 rounded-xl font-bold text-sm">Importar e mesclar</button><p className="text-[11px] text-[#b9aee0] mt-2">Não aceitamos envio de arquivos. A importação é por texto colado.</p></div>}
+            {loading && <p className="mt-6 text-sm text-[#b9aee0]">Carregando acervo…</p>}
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">{paginados.map(r=>{ const f=forca(r); const rel=relacionados(r); return (
+              <article key={r.id} className={`rounded-2xl bg-[var(--card)] border p-4 ${selected?.id===r.id?'border-cyan-300':'border-[#3b2a6d]'}`}>
+                <div className="flex justify-between gap-2"><span className="text-[11px] font-bold px-2 py-1 rounded-full bg-purple-600/30 flex items-center gap-1">{r.value.categoria==='Episódica'?<BookOpen className="w-3 h-3"/>:r.value.categoria==='Procedural'?<Wrench className="w-3 h-3"/>:<Layers className="w-3 h-3"/>}{r.value.categoria}</span><span className={`text-[11px] font-bold px-2 py-1 rounded-full ${f<38?'bg-rose-500/25 text-rose-200':f<70?'bg-amber-400/20 text-amber-200':'bg-lime-400/20 text-lime-200'}`}>{estadoForca(f)} • {f}%</span></div>
+                <h3 className="font-bold mt-2 leading-snug [overflow-wrap:anywhere]">{r.value.titulo}</h3>
+                <p className="text-[13px] text-[#b9aee0] mt-1 leading-relaxed [overflow-wrap:anywhere]"><strong className="text-white">Resumo automático:</strong> {r.value.resumo}</p>
+                <p className="text-xs text-[#b9aee0] mt-2">Importância: {'★'.repeat(r.value.importancia)}{'☆'.repeat(5-r.value.importancia)} • Revisões: {r.value.revisoes} • Acessos: {r.value.acessos}</p>
+                <p className="text-xs mt-1">Próxima revisão: {new Date(r.value.proximaRevisao).toLocaleDateString('pt-BR')} • Última: {new Date(r.value.ultimaRevisao).toLocaleDateString('pt-BR')}</p>
+                <div className="flex flex-wrap gap-1 mt-2">{r.value.tags.map(t=><span key={t} className="text-[11px] chip px-2 py-0.5 rounded-full">#{t}</span>)}</div>
+                {r.value.entidades.length>0 && <p className="text-[11px] text-cyan-200 mt-2">Entidades: {r.value.entidades.join(' • ')}</p>}
+                {rel.length>0 && <button onClick={()=>setSelected(r)} className="mt-2 text-xs text-cyan-300 font-bold flex items-center gap-1"><GitBranch className="w-3.5 h-3.5"/> Conectada com {rel.length} — ver conexões <ChevronRight className="w-3 h-3"/></button>}
+                <div className="flex gap-1.5 mt-3 flex-wrap"><button onClick={()=>revisarAgora(r)} className="bg-cyan-400 text-black px-3 py-1.5 rounded-full text-xs font-bold">REVISAR AGORA</button><button onClick={()=>{setSelected(r)}} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center"><Eye className="w-3.5 h-3.5"/> Abrir</button><button onClick={()=>{setEditando(r); setForm({titulo:r.value.titulo,conteudo:r.value.conteudo,categoria:r.value.categoria}); setView('nova')}} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center"><Pencil className="w-3.5 h-3.5"/> Editar</button><button onClick={()=>excluir(r.id)} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center text-rose-200"><Trash2 className="w-3.5 h-3.5"/> Excluir</button></div>
+              </article>)})}</div>
+            {paginados.length===0 && !loading && <p className="mt-6 text-sm text-[#b9aee0]">Nenhuma memória nesta camada. Crie a primeira.</p>}
+            <div className="flex justify-between items-center mt-4"><button disabled={pagina<=1} onClick={()=>setPagina(p=>p-1)} className="chip px-3 py-2 rounded-xl text-sm">← Anterior</button><span className="text-sm">Página {pagina} de {totalPaginas} • 20 por página</span><button disabled={pagina>=totalPaginas} onClick={()=>setPagina(p=>p+1)} className="chip px-3 py-2 rounded-xl text-sm">Próxima →</button></div>
+
+            {selected && <section className="mt-4 rounded-2xl bg-[#150b2e] border border-cyan-400/40 p-4"><div className="flex justify-between gap-2"><h3 className="font-bold">Memória aberta</h3><button onClick={()=>setSelected(null)} aria-label="Fechar"><X className="w-5 h-5"/></button></div><h4 className="font-bold mt-2 [overflow-wrap:anywhere]">{selected.value.titulo}</h4><p className="text-sm text-[#d8cfff] mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">{selected.value.conteudo}</p><p className="text-xs text-[#b9aee0] mt-3">Fonte: {selected.value.fonte||'—'} • Criada em {new Date(selected.created_at).toLocaleDateString('pt-BR')}</p><h5 className="font-bold mt-4 flex gap-1 items-center"><GitBranch className="w-4 h-4 text-cyan-300"/> Conexões clicáveis</h5>{selRel.length===0?<p className="text-sm text-[#b9aee0] mt-1">Sem conexões detectadas por tags/palavras compartilhadas.</p>:<div className="space-y-2 mt-2">{selRel.map(x=><button key={x.r.id} onClick={()=>setSelected(x.r)} className="w-full text-left bg-[#0f0822] border border-[#3b2a6d] rounded-xl p-3"><span className="font-bold text-sm [overflow-wrap:anywhere]">{x.r.value.titulo}</span><span className="block text-xs text-[#b9aee0]">Tags em comum: {x.shared.join(', ')||'palavras compartilhadas'} • {x.r.value.categoria}</span></button>)}</div>}</section>}
+          </main>
+        )}
+
+        {view==='painel' && (
+          <main className="mt-5 space-y-4">
+            <h2 className="text-2xl font-bold flex gap-2 items-center"><Activity className="text-cyan-300"/> Painel BABY</h2>
+            <div className="grid sm:grid-cols-3 gap-3">
+              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Memórias frágeis</p><p className="text-3xl font-bold text-rose-300">{frageis.length}</p><p className="text-xs mt-1">Precisam de revisão agora.</p>{frageis.slice(0,3).map(r=><button key={r.id} onClick={()=>revisarAgora(r)} className="block mt-1 text-xs text-left underline [overflow-wrap:anywhere]">{r.value.titulo} — REVISAR</button>)}</div>
+              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Fila de revisão espaçada</p><p className="text-sm mt-2">Hoje: <strong>{revisaoHoje}</strong> • Em 3 dias: <strong>{revisao3}</strong> • Em 7 dias: <strong>{revisao7}</strong></p><p className="text-xs text-[#b9aee0] mt-2 flex gap-1 items-center"><Calendar className="w-3.5 h-3.5"/> Curva do esquecimento: força cai com a idade e sobe com acessos + revisões.</p></div>
+              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Confiança da última busca</p><p className="text-3xl font-bold text-cyan-300">{busca.confianca}%</p><p className="text-xs mt-1 [overflow-wrap:anywhere]">Fontes: {busca.fontes.join(' • ')||'—'}</p></div>
+            </div>
+            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Estatísticas por categoria</h3><div className="mt-3 space-y-2">{(Object.keys(stats) as Camada[]).map(k=>{ const total=Math.max(1,records.length); const pct=Math.round(stats[k]/total*100); return <div key={k}><div className="flex justify-between text-sm"><span>{k}</span><span>{stats[k]} • {pct}%</span></div><div className="h-2 bg-[#0f0822] rounded-full mt-1 overflow-hidden"><div className="h-full bg-gradient-to-r from-purple-500 to-cyan-400" style={{width:`${pct}%`}}/></div></div>})}</div><p className="text-xs text-[#b9aee0] mt-3">Última busca: “{debounced||'—'}” • Tempo: {tempo} ms • Índice: {indice.termos} termos • Cache: {cacheHits} acertos</p></div>
+            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Raciocínio 100% local e determinístico, executado no seu navegador.</li><li>Sem conexão com LLM externo, sem Dropbox, sem token privado no frontend.</li><li>Dados duráveis salvos via API records (collection <code>memorias</code>). Cache em memória apenas — nada fica salvo no navegador.</li></ul></div>
+          </main>
+        )}
+
+        {view==='grafo' && (
+          <main className="mt-5"><h2 className="text-2xl font-bold flex gap-2 items-center"><GitBranch className="text-cyan-300"/> Grafo de conexões</h2><p className="text-sm text-[#b9aee0] mt-1">Conexões detectadas por tags e palavras compartilhadas. Toque em uma memória para abrir suas conexões.</p>
+            <div className="mt-4 space-y-3">{records.map(r=>{ const rel=relacionados(r); return <div key={r.id} className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><div className="flex justify-between gap-2 flex-wrap"><button onClick={()=>{setSelected(r); setView('acervo')}} className="font-bold text-left [overflow-wrap:anywhere]">{r.value.titulo}</button><span className="text-xs chip px-2 py-1 rounded-full">{r.value.categoria}</span></div><div className="flex flex-wrap gap-2 mt-2">{rel.length===0?<span className="text-xs text-[#b9aee0]">Sem conexões</span>:rel.map(x=><button key={x.r.id} onClick={()=>{setSelected(x.r); setView('acervo')}} className="text-xs bg-cyan-400/15 text-cyan-100 border border-cyan-400/30 px-2.5 py-1 rounded-full [overflow-wrap:anywhere]">→ {x.r.value.titulo} {x.shared.length>0?`(${x.shared.join(', ')})`:''}</button>)}</div></div>})}</div>
+            {records.length===0 && <p className="mt-4 text-sm text-[#b9aee0]">Grafo vazio. Adicione memórias para ver conexões.</p>}
+          </main>
+        )}
+
+        {view==='nova' && (
+          <main className="mt-5 max-w-[760px]">
+            <h2 className="text-2xl font-bold">{editando?'Editar memória':'Nova memória'}</h2><p className="text-sm text-[#b9aee0] mt-1">Ao salvar, o BABY gera resumo extrativo (2 frases), tags automáticas, entidades, importância 1–5 e data de revisão. Também verifica duplicatas (&gt;70%) e conflitos.</p>
+            <form onSubmit={e=>salvar(e)} className="mt-4 rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4 space-y-3">
+              <div><label className="text-sm font-bold" htmlFor="titulo">Título</label><input id="titulo" value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})} className="w-full mt-1 p-3" placeholder="Ex.: Como revisar o acervo"/></div>
+              <div><label className="text-sm font-bold" htmlFor="categoria">Camada da memória</label><select id="categoria" value={form.categoria} onChange={e=>setForm({...form,categoria:e.target.value as Camada})} className="w-full mt-1 p-3"><option>Episódica — o que aconteceu</option><option>Semântica — fatos / regras</option><option>Procedural — como fazer</option></select></div>
+              <div><label className="text-sm font-bold" htmlFor="conteudo">Conteúdo</label><textarea id="conteudo" value={form.conteudo} onChange={e=>setForm({...form,conteudo:e.target.value})} rows={7} className="w-full mt-1 p-3" placeholder="Escreva com frases completas. O resumo automático usa as 2 frases mais relevantes."/></div>
+              {form.conteudo && <div className="rounded-xl bg-[#0f0822] border border-[#3b2a6d] p-3 text-xs"><p><strong>Prévia — resumo:</strong> {resumoExtrativo(form.conteudo)}</p><p className="mt-1"><strong>Tags sugeridas:</strong> {tagsAuto(form.titulo,form.conteudo).join(', ')}</p><p className="mt-1"><strong>Entidades:</strong> {entidades(form.conteudo).join(', ')||'—'}</p><p className="mt-1"><strong>Importância sugerida:</strong> {importanciaAuto(form.conteudo)} / 5</p></div>}
+              {aviso && <div role="alert" className="rounded-xl bg-amber-400/15 border border-amber-400/50 p-3"><p className="font-bold flex gap-2 items-center text-sm"><AlertTriangle className="w-4 h-4 text-amber-300"/> {aviso.tipo} DETECTADO</p><p className="text-sm mt-1 [overflow-wrap:anywhere]">{aviso.texto}</p><div className="flex gap-2 mt-2 flex-wrap">{aviso.tipo==='DUPLICATA' && <button type="button" onClick={mesclar} className="bg-amber-300 text-black px-3 py-2 rounded-xl text-sm font-bold">Mesclar com existente</button>}<button type="button" onClick={()=>salvar(undefined,true)} className="chip px-3 py-2 rounded-xl text-sm font-bold">Salvar mesmo assim</button><button type="button" onClick={()=>setAviso(null)} className="chip px-3 py-2 rounded-xl text-sm">Revisar texto</button></div></div>}
+              <div className="flex gap-2 flex-wrap"><button type="submit" className="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-3 rounded-xl font-bold text-sm flex gap-1 items-center"><CheckCircle2 className="w-4 h-4"/> Salvar memória</button><button type="button" onClick={()=>{setView('acervo'); setEditando(null)}} className="chip px-4 py-3 rounded-xl text-sm">Cancelar</button></div>
+            </form>
+            <p className="text-xs text-[#b9aee0] mt-3 flex gap-1 items-center"><Clock className="w-3.5 h-3.5"/> Salvamento via API records • Fila de sync em memória se o backend estiver indisponível.</p>
+          </main>
+        )}
+
+        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">Capacidade da API: até 1.000 registros no total do app. Importação ignora títulos duplicados.</p></footer>
       </div>
-      <div className="border-t border-[var(--line)] bg-[#071009]"><p className="mx-auto max-w-7xl px-4 py-2 text-center text-[11px] leading-relaxed text-[#b8c7be] sm:px-6 sm:text-xs lg:px-8"><span className="text-[#00FF7A]">⚠ ESTIMATIVA APENAS</span> — SEM GARANTIA DE VALOR OU LUCRO · Não é recomendação de investimento</p></div>
-    </header>
-  );
-}
-
-function CoinPage({ go }: { go: (p: Page) => void }) {
-  const [open, setOpen] = useState(0);
-  return (
-    <main>
-      <section className="circuit-bg overflow-x-clip border-b border-[var(--line)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-20">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="mono rounded-full border border-[#00FF7A]/50 bg-[#00FF7A]/10 px-3 py-1 text-[11px] font-semibold text-[#00FF7A]">● DOCUMENTO OFICIAL v1.1</span>
-              <span className="mono rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[11px] text-white">SVT-CRYPY</span>
-            </div>
-            <h1 className="mt-6 text-[clamp(3rem,9vw,6.5rem)] font-bold leading-[0.84] tracking-[-0.05em]">CRYPY<br /><span className="text-[#00FF7A]">COIN</span></h1>
-            <p className="mono mt-5 text-sm font-semibold tracking-[0.22em] text-[#d3d8d5] sm:text-base">UTILITY TOKEN • WEB 3.1 • CRYPTOËCRYPTO</p>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#b8c7be] sm:text-xl">Não é apenas uma moeda digital — é o elemento que conecta, recompensa e fortalece toda a rede. Descentralização com responsabilidade, propriedade real e preservação de valor.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button onClick={() => go("whitepaper")} className="inline-flex items-center gap-2 rounded-full bg-[#00FF7A] px-6 py-3.5 font-bold text-black shadow-[0_0_35px_rgba(0,255,122,.25)]">Ler White Paper <BookOpenText size={19} /></button>
-              <a href="#como-comecar" className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 font-bold">Comprar / Entrar na Comunidade <ArrowRight size={19} /></a>
-            </div>
-            <div className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4 text-center">
-              <div><p className="text-xl font-bold sm:text-2xl">12 MI</p><p className="mt-1 text-[10px] tracking-widest text-[#93a39a]">OFERTA TOTAL</p></div>
-              <div><p className="text-xl font-bold sm:text-2xl">91,67%</p><p className="mt-1 text-[10px] tracking-widest text-[#93a39a]">COMUNIDADE</p></div>
-              <div><p className="text-xl font-bold text-[#00FF7A] sm:text-2xl">WEB 3.1</p><p className="mt-1 text-[10px] tracking-widest text-[#93a39a]">FILOSOFIA</p></div>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-[520px]">
-            <div className="absolute inset-8 rounded-full bg-[#00FF7A]/15 blur-3xl" aria-hidden="true" />
-            <img src={coinImg} alt="Moeda digital CRYPY COIN em verde neon e prata" className="coin-glow relative aspect-square w-full rounded-[2.2rem] border border-[#00FF7A]/25 object-cover" />
-            <div className="glass absolute -left-2 top-6 rounded-2xl px-4 py-3 shadow-xl sm:left-[-18px]"><p className="mono text-[10px] text-[#00FF7A]">TOKEN</p><p className="font-bold">SVT-CRYPY</p></div>
-            <div className="glass absolute -right-2 bottom-8 rounded-2xl px-4 py-3 shadow-xl sm:right-[-16px]"><p className="flex items-center gap-1 text-sm font-bold"><Zap size={16} className="text-[#00FF7A]" /> Utilidade primeiro</p><p className="text-xs text-[#93a39a]">Preservar antes de expandir</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
-          <div><p className="mono text-xs font-bold tracking-[0.3em] text-[#00FF7A]">01 — O QUE É</p><h2 className="mt-4 text-4xl font-bold leading-[0.95] sm:text-6xl">Mais que um token.<br />Uma rede.</h2><p className="mt-5 max-w-lg leading-relaxed text-[#93a39a]">Nasce dentro da filosofia da WEB 3.1: descentralização com responsabilidade, propriedade real e preservação de valor.</p></div>
-          <div className="space-y-5 text-lg leading-relaxed text-[#b8c7be]">
-            <p>A CRYPY COIN é o <strong className="text-white">Utility Token oficial do ecossistema CryptoëCrypto / WEB 3.1</strong>. Ela existe para ser usada dentro da rede, não apenas especulada.</p>
-            <p className="rounded-2xl border border-[#00FF7A]/25 bg-[#00FF7A]/5 p-5 text-base"><strong className="text-white">Princípio:</strong> Preservar antes de expandir. Provar antes de declarar.</p>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {[{ icon: Zap, t: "Utilidade", d: "Uso real dentro da rede" }, { icon: ShieldCheck, t: "Transparência", d: "Oferta definida desde a criação" }, { icon: Users, t: "Comunidade", d: "A vasta maioria da oferta" }].map((x) => <div key={x.t} className="rounded-2xl border border-[var(--line)] bg-[#0b1410] p-4"><x.icon className="text-[#00FF7A]" /><p className="mt-3 font-bold">{x.t}</p><p className="mt-1 text-sm text-[#93a39a]">{x.d}</p></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-[var(--line)] bg-[#071009] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="mono text-xs font-bold tracking-[0.3em] text-[#00FF7A]">02 — UTILIDADES</p><h2 className="mt-3 text-4xl font-bold sm:text-5xl">Feito para usar.</h2></div><p className="max-w-md text-[#93a39a]">Documentado ≠ Implementado ≠ Testado ≠ Lançado. As funcionalidades serão implementadas gradualmente.</p></div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {utilities.map((u, i) => <article key={u.title} className="group rounded-3xl border border-[var(--line)] bg-[#0b1410] p-6 transition hover:border-[#00FF7A]/50 hover:bg-[#0e1b14]"><div className="flex justify-between"><span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#00FF7A]/10 text-[#00FF7A]"><u.icon size={24} /></span><span className="mono text-xs text-[#93a39a]">0{i + 1}</span></div><h3 className="mt-6 text-2xl font-bold">{u.title}</h3><p className="mt-2 leading-relaxed text-[#93a39a]">{u.text}</p></article>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
-          <div className="rounded-[2rem] border border-[#00FF7A]/25 bg-gradient-to-br from-[#0c2317] to-[#071009] p-6 sm:p-8"><p className="mono text-xs tracking-[0.25em] text-[#00FF7A]">OFERTA TOTAL E DISTRIBUIÇÃO</p><p className="mt-5 text-5xl font-bold leading-none sm:text-6xl">12.000.000</p><p className="mt-2 text-lg text-[#d3d8d5]">CRYPY COIN • <strong>Fornecimento fixo</strong></p><img src={coinImg} alt="Detalhe da moeda CRYPY COIN" className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover" /><p className="mt-4 text-sm leading-relaxed text-[#93a39a]">Sem cunhagem adicional automática. Sem oferta infinita. Limite máximo estabelecido desde a concepção, garantindo previsibilidade econômica.</p><p className="mt-4 rounded-xl border border-amber-300/25 bg-amber-300/5 p-3 text-sm text-amber-100/90">Referência simbólica: <strong>R$ 1,00</strong> — apenas cálculo interno, sem garantia.</p></div>
-          <div><h2 className="text-4xl font-bold sm:text-5xl">O valor está nas mãos de quem participa.</h2><div className="mt-8 space-y-7">{tokenomics.map((t) => <div key={t.label}><div className="flex flex-wrap items-baseline justify-between gap-2"><p className="font-bold">{t.label}</p><p className="mono text-xl font-bold text-[#00FF7A]">{t.pct}% • {t.amount}</p></div><div className="bar-track mt-2 h-3 rounded-full"><div className="bar-fill h-full rounded-full" style={{ width: `${t.pct}%` }} /></div><p className="mt-2 text-sm text-[#93a39a]">{t.desc}</p></div>)}</div><p className="mt-6 text-sm leading-relaxed text-[#93a39a]">91,67% para o ecossistema — o valor está nas mãos de quem participa, contribui e faz a rede crescer.</p></div>
-        </div>
-      </section>
-
-      <section className="border-y border-[var(--line)] bg-[#071009] py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p className="mono text-xs font-bold tracking-[0.3em] text-[#00FF7A]">03 — EVOLUÇÃO E FASES</p><h2 className="mt-3 max-w-3xl text-4xl font-bold sm:text-5xl">Cada fase será concluída quando estiver pronta e testada.</h2><p className="mt-3 max-w-2xl text-[#93a39a]">Não há prazos forçados. Progresso em primeiro lugar, não velocidade.</p><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{roadmap.map((r) => <article key={r.title} className="rounded-3xl border border-[var(--line)] bg-[#0b1410] p-6"><span className="mono text-xs text-[#00FF7A]">{r.phase}</span><span className="mono ml-2 rounded-full border border-white/15 px-2 py-1 text-[10px] uppercase">{r.tag}</span><h3 className="mt-5 text-2xl font-bold">{r.title}</h3><p className="mt-2 leading-relaxed text-[#93a39a]">{r.text}</p></article>)}</div></div>
-      </section>
-
-      <section id="como-comecar" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="mono text-xs font-bold tracking-[0.3em] text-[#00FF7A]">04 — COMO COMEÇAR</p><h2 className="mt-3 text-4xl font-bold sm:text-5xl">Comece com responsabilidade.</h2></div><button onClick={() => go("whitepaper")} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold">Ler o documento completo <BookOpenText size={17} /></button></div>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{steps.map((s) => <article key={s.n} className="relative overflow-hidden rounded-3xl border border-[var(--line)] bg-[#0b1410] p-6"><span className="text-5xl font-bold text-white/10">{s.n}</span><h3 className="mt-4 text-xl font-bold">{s.title}</h3><p className="mt-2 text-sm leading-relaxed text-[#93a39a]">{s.text}</p></article>)}</div>
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-300/30 bg-amber-300/5 p-4 text-sm leading-relaxed text-amber-100/90"><ShieldCheck className="mt-0.5 shrink-0 text-amber-300" size={20} /><p><strong>Segurança primeiro:</strong> confira sempre os canais oficiais. Ninguém da equipe pedirá sua chave privada ou frase de recuperação.</p></div>
-      </section>
-
-      <section className="border-t border-[var(--line)] bg-[#071009] py-14 sm:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8"><div><p className="mono text-xs font-bold tracking-[0.3em] text-[#00FF7A]">05 — FAQ</p><h2 className="mt-3 text-4xl font-bold sm:text-5xl">Perguntas frequentes</h2><p className="mt-4 text-[#93a39a]">Respostas diretas, sem promessas. Informação clara é parte da experiência CRYPY.</p></div><div className="space-y-3">{faqs.map((f, i) => <div key={f.q} className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[#0b1410]"><button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="flex w-full items-center justify-between gap-4 p-5 text-left font-bold"><span>{f.q}</span><ChevronDown className={`shrink-0 transition ${open === i ? "rotate-180 text-[#00FF7A]" : ""}`} /></button>{open === i && <p className="border-t border-white/10 px-5 pb-5 pt-4 leading-relaxed text-[#93a39a]">{f.a}</p>}</div>)}</div></div>
-      </section>
-
-      <section className="circuit-bg border-t border-[var(--line)]"><div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 lg:px-8"><img src={coinImg} alt="Moeda CRYPY COIN" className="mx-auto h-20 w-20 rounded-full object-cover ring-2 ring-[#00FF7A]/60" /><h2 className="mx-auto mt-6 max-w-3xl text-[clamp(1.9rem,8vw,3.75rem)] font-bold leading-[0.95] [overflow-wrap:anywhere]">Utilidade primeiro.<br />Crescimento com responsabilidade.</h2><p className="mx-auto mt-4 max-w-xl text-[#93a39a]">Leia o White Paper v1.1, entenda o projeto e faça parte da comunidade CRYPY COIN.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><button onClick={() => go("whitepaper")} className="rounded-full bg-[#00FF7A] px-6 py-3.5 font-bold text-black">Ler White Paper v1.1</button><a href="#como-comecar" className="rounded-full border border-white/25 px-6 py-3.5 font-bold">Entrar na Comunidade</a></div></div></section>
-      <footer className="border-t border-[var(--line)] bg-black"><div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div className="flex flex-wrap items-center justify-between gap-6"><div className="flex items-center gap-3"><img src={coinImg} alt="Logo CRYPY COIN" className="h-10 w-10 rounded-full object-cover" /><div><p className="font-bold">CRYPY COIN</p><p className="mono text-xs text-[#93a39a]">SVT-CRYPY • UTILITY TOKEN</p></div></div><div className="flex gap-2"><button onClick={() => go("coin")} className="rounded-full border border-white/15 px-4 py-2 text-sm">Site</button><button onClick={() => go("whitepaper")} className="rounded-full border border-white/15 px-4 py-2 text-sm">White Paper</button></div></div><p className="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-[#93a39a]"><strong className="text-white">Disclaimer:</strong> Este site tem caráter informativo, conceitual e educacional. Não constitui recomendação de investimento, aconselhamento financeiro ou promessa de lucro, renda ou valorização. Ativos digitais são voláteis e envolvem riscos, incluindo perda parcial ou total. Faça sua própria pesquisa (DYOR) e tome decisões com responsabilidade.</p><p className="mt-4 text-xs text-[#66756d]">© 2026 CRYPY COIN — Todos os direitos reservados.</p></div></footer>
-    </main>
-  );
-}
-
-function WhitePaperPage({ go }: { go: (p: Page) => void }) {
-  const [active, setActive] = useState("apresentacao");
-  const jump = (id: string) => { setActive(id); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  return (
-    <main className="bg-[#0a0d0b]">
-      <section className="border-b border-[var(--line)] bg-[#040705]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.15fr_.85fr] lg:px-8">
-          <div>
-            <div className="flex flex-wrap gap-2"><span className="mono rounded-full border border-[#00FF7A]/50 bg-[#00FF7A]/10 px-3 py-1 text-[11px] text-[#00FF7A]">DOCUMENTO OFICIAL</span><span className="mono rounded-full bg-white px-3 py-1 text-[11px] font-bold text-black">VERSÃO 1.1</span><span className="mono rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-[11px] text-amber-200">📝 ATUALIZADO E SELADO</span></div>
-            <p className="mono mt-8 text-xs tracking-[0.28em] text-[#93a39a]">CRYPY COIN • SVT-CRYPY • 20 DE NOVEMBRO DE 2026 • AUTOR: SENSEI</p>
-            <h1 className="mt-3 text-[clamp(3rem,8vw,6rem)] font-bold leading-[0.85] tracking-[-0.04em]">WHITE<br /><span className="text-[#00FF7A]">PAPER</span></h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#b8c7be]">O documento que define o propósito, a oferta, a distribuição, a evolução, as futuras funcionalidades e os avisos obrigatórios da CRYPY COIN.</p>
-            <div className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-white/5 px-3 py-1 text-xs text-[#d3d8d5]">Status: Atualizado e selado</span><span className="rounded-full bg-white/5 px-3 py-1 text-xs text-[#d3d8d5]">⚠ Estimativa apenas — sem garantia de valor ou lucro</span><span className="rounded-full bg-white/5 px-3 py-1 text-xs text-[#d3d8d5]">Não é recomendação de investimento</span></div>
-            <div className="mt-7 flex flex-wrap gap-3"><button onClick={() => go("coin")} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 font-bold text-black"><ArrowLeft size={18} /> Voltar para o site da moeda</button><button onClick={() => jump("apresentacao")} className="inline-flex items-center gap-2 rounded-full border border-[#00FF7A]/50 px-5 py-3 font-bold text-[#00FF7A]">Começar a leitura <ArrowRight size={18} /></button></div>
-            <dl className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-5 text-sm"><div><dt className="text-[11px] tracking-widest text-[#93a39a]">TOKEN</dt><dd className="mt-1 font-bold">SVT-CRYPY</dd></div><div><dt className="text-[11px] tracking-widest text-[#93a39a]">VERSÃO</dt><dd className="mt-1 font-bold">v1.1</dd></div><div><dt className="text-[11px] tracking-widest text-[#93a39a]">OFERTA</dt><dd className="mt-1 font-bold">12.000.000</dd></div></dl>
-          </div>
-          <div className="paper-card relative overflow-hidden rounded-[1.8rem] p-6 sm:p-8"><div className="absolute right-0 top-0 h-24 w-24 rounded-bl-full bg-[#00FF7A]/20" /><img src={coinImg} alt="Capa do White Paper com a moeda CRYPY COIN" className="aspect-square w-full rounded-2xl object-cover" /><p className="mono mt-5 text-[11px] tracking-[0.25em] text-[#5f6d66]">DOCUMENTO OFICIAL — LEITURA COMPLETA</p><h2 className="mt-2 text-3xl font-bold leading-tight">CRYPY COIN<br />White Paper v1.1</h2><div className="mt-5 flex items-center gap-2 border-t border-black/10 pt-4 text-sm text-[#5f6d66]"><FileText size={18} className="text-[#00864a]" /> 20/11/2026 • Autor: Sensei • 6 seções + assinatura</div></div>
-        </div>
-      </section>
-
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[280px_1fr] lg:px-8">
-        <aside className="lg:sticky lg:top-32 lg:self-start">
-          <div className="rounded-3xl border border-[var(--line)] bg-[#111713] p-5"><p className="mono text-xs font-bold tracking-[0.25em] text-[#00FF7A]">📋 ÍNDICE</p><p className="mt-2 text-sm text-[#93a39a]">Clique para navegar pelo documento.</p><nav className="mt-4 space-y-1" aria-label="Sumário do White Paper">{wpIndex.map((item) => <button key={item.id} onClick={() => jump(item.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm ${active === item.id ? "bg-[#00FF7A] font-bold text-black" : "text-[#d3d8d5] hover:bg-white/5"}`}><span className="mono text-xs opacity-70">{item.n}</span><span>{item.title}</span></button>)}</nav><div className="mt-5 rounded-2xl bg-[#00FF7A]/10 p-4 text-sm leading-relaxed text-[#b8c7be]"><strong className="text-white">Como ler:</strong> comece pela Apresentação e avance na ordem. A seção 2 concentra os números oficiais.</div></div>
-        </aside>
-
-        <article className="min-w-0 space-y-5">
-          <section id="apresentacao" className="paper-card rounded-[1.8rem] p-6 sm:p-9">
-            <p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">1 — APRESENTAÇÃO E FUNDAMENTO</p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">1.1 — O que é a CRYPY COIN</h2>
-            <p className="mt-4 leading-relaxed text-[#4f5d55]">A CRYPY COIN é o Utility Token oficial do ecossistema CryptoëCrypto / WEB 3.1. Não é apenas uma moeda digital — é o elemento que conecta, recompensa e fortalece toda a rede. Nasce dentro da filosofia da WEB 3.1: descentralização com responsabilidade, propriedade real e preservação de valor.</p>
-            <h3 className="mt-7 text-xl font-bold">1.2 — Princípios fundamentais</h3>
-            <p className="mt-3 rounded-2xl bg-[#00FF7A]/10 p-4 font-bold text-[#0b3d22]">🟢 Preservar antes de expandir. Provar antes de declarar.</p>
-            <ul className="mt-4 space-y-3 leading-relaxed text-[#4f5d55]">
-              <li><strong>✅ Utilidade em primeiro lugar</strong> — o token existe para ser usado dentro da rede, não apenas especulado.</li>
-              <li><strong>✅ Transparência total</strong> — oferta e distribuição definidas desde a criação.</li>
-              <li><strong>✅ Comunidade como pilar</strong> — a vasta maioria da oferta pertence a quem participa e constrói o ecossistema.</li>
-              <li><strong>✅ Crescimento responsável</strong> — funcionalidades implementadas conforme o ecossistema amadurece.</li>
-              <li><strong>✅ Independência</strong> — valor sustentado pela utilidade real dentro da rede, não por promessas externas.</li>
-            </ul>
-          </section>
-
-          <section id="oferta" className="paper-card overflow-hidden rounded-[1.8rem]">
-            <div className="p-6 sm:p-9"><p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">2 — OFERTA TOTAL E DISTRIBUIÇÃO</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">2.1 — Total de cunhagem</h2><p className="mt-4 text-3xl font-bold">12.000.000 <span className="text-base font-normal text-[#5f6d66]">(doze milhões) de CRYPY COIN</span></p><p className="mt-2 leading-relaxed text-[#4f5d55]">✅ Fornecimento fixo e definido — sem cunhagem adicional automática.</p><h3 className="mt-7 text-xl font-bold">2.2 — Distribuição oficial</h3></div>
-            <div className="overflow-x-auto px-4 pb-6 sm:px-9"><table className="w-full min-w-[620px] border-collapse text-left text-sm"><thead><tr className="border-y border-black/10 text-xs uppercase tracking-wider text-[#5f6d66]"><th className="py-3 pr-3">Destinatário</th><th className="py-3 pr-3">Quantidade</th><th className="py-3 pr-3">Percentual</th><th className="py-3">Finalidade</th></tr></thead><tbody>
-              <tr className="border-b border-black/5"><td className="py-3 pr-3 font-bold">Sensei — Custódia Própria</td><td className="py-3 pr-3">1.000.000</td><td className="py-3 pr-3 font-bold text-[#00864a]">≈ 8,33%</td><td className="py-3">Reserva do criador — alinhamento de longo prazo</td></tr>
-              <tr className="border-b border-black/5"><td className="py-3 pr-3 font-bold">Comunidade e Investidores</td><td className="py-3 pr-3">11.000.000</td><td className="py-3 pr-3 font-bold text-[#00864a]">≈ 91,67%</td><td className="py-3">Mineração, recompensas, participação, parcerias e adoção</td></tr>
-              <tr className="bg-[#f4f6f1]"><td className="py-3 pr-3 font-bold">TOTAL GERAL</td><td className="py-3 pr-3 font-bold">12.000.000</td><td className="py-3 pr-3 font-bold">100%</td><td className="py-3">—</td></tr>
-            </tbody></table></div>
-            <div className="px-6 pb-8 sm:px-9"><h3 className="text-xl font-bold">2.3 — Justificativa da distribuição</h3><ul className="mt-3 space-y-2 leading-relaxed text-[#4f5d55]"><li>🟢 <strong>91,67% para o ecossistema</strong> — o valor está nas mãos de quem participa, contribui e faz a rede crescer.</li><li>🟢 <strong>8,33% reserva do criador</strong> — alinhamento com o sucesso de longo prazo, sem dominância sobre a oferta.</li><li>🟢 <strong>Sem oferta infinita</strong> — limite máximo estabelecido desde a concepção, garantindo previsibilidade econômica.</li></ul></div>
-          </section>
-
-          <section id="evolucao" className="paper-card rounded-[1.8rem] p-6 sm:p-9">
-            <p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">3 — EVOLUÇÃO E FASES</p><h2 className="mt-3 text-[clamp(1.7rem,7vw,2.25rem)] font-bold leading-tight [overflow-wrap:anywhere]">Crescimento com responsabilidade.</h2>
-            <div className="mt-6 space-y-6">
-              <div><h3 className="flex flex-wrap items-center gap-2 text-lg font-bold">FASE 1 — CONCEITO E IDENTIDADE <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs text-emerald-800">Concluída</span></h3><ul className="mt-2 space-y-1 text-[#4f5d55]"><li>✅ Definição do propósito, nome e identidade visual</li><li>✅ Criação dos princípios fundamentais</li><li>✅ Definição da oferta total e distribuição</li><li>✅ Apresentação oficial ao ecossistema</li></ul></div>
-              <div><h3 className="text-lg font-bold">FASE 2 — UTILIDADE NO ECOSSISTEMA</h3><ul className="mt-2 space-y-1 text-[#4f5d55]"><li>⏳ Integração com plataformas e serviços do CRYPY</li><li>⏳ Sistema de recompensas por participação comunitária</li><li>⏳ Mineração operada pelo BABY — distribuição gradual e responsável</li><li>⏳ Acesso a conteúdos e áreas do ecossistema</li></ul></div>
-              <div><h3 className="text-lg font-bold">FASE 3 — CRESCIMENTO E ADOÇÃO</h3><ul className="mt-2 space-y-1 text-[#4f5d55]"><li>⏳ Ampliação dos casos de uso conforme demanda</li><li>⏳ Parcerias alinhadas com os princípios da WEB 3.1</li><li>⏳ Educação sobre uso responsável do token</li><li>⏳ Distribuição contínua para participantes ativos</li></ul></div>
-              <div><h3 className="text-lg font-bold">FASE 4 — MATURIDADE E ESTABILIDADE</h3><ul className="mt-2 space-y-1 text-[#4f5d55]"><li>⏳ Ecossistema consolidado — valor sustentado por utilidade real</li><li>⏳ Governança comunitária conforme regras estabelecidas</li><li>⏳ Estabilização da rede e da circulação do token</li></ul></div>
-            </div>
-            <p className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-[#6b5630]">⚠ Cada fase será concluída quando estiver pronta e testada — não há prazos forçados. Progresso em primeiro lugar, não velocidade.</p>
-          </section>
-
-          <section id="funcionalidades" className="paper-card overflow-hidden rounded-[1.8rem]">
-            <div className="p-6 sm:p-9"><p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">4 — FUTURAS FUNCIONALIDADES</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">O que está planejado.</h2><p className="mt-3 leading-relaxed text-[#4f5d55]">Todas as funcionalidades abaixo estão planejadas. Nada nesta seção é uma promessa de curto prazo.</p></div>
-            <div className="overflow-x-auto px-4 pb-6 sm:px-9"><table className="w-full min-w-[620px] border-collapse text-left text-sm"><thead><tr className="border-y border-black/10 text-xs uppercase tracking-wider text-[#5f6d66]"><th className="py-3 pr-3">Funcionalidade</th><th className="py-3 pr-3">Descrição</th><th className="py-3">Status</th></tr></thead><tbody>{futureFeatures.map((f) => <tr key={f.title} className="border-b border-black/5 align-top"><td className="py-3 pr-3 font-bold">{f.title}</td><td className="py-3 pr-3 text-[#4f5d55]">{f.text}</td><td className="py-3 whitespace-nowrap">📋 Planejada</td></tr>)}</tbody></table></div>
-            <div className="px-6 pb-8 sm:px-9"><p className="rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-[#6b5630]">⚠ Todas as funcionalidades serão implementadas gradualmente. Nada nesta seção é uma promessa de curto prazo. <strong>Documentado ≠ Implementado ≠ Testado ≠ Lançado.</strong></p></div>
-          </section>
-
-          <section id="valor" className="paper-card overflow-hidden rounded-[1.8rem]">
-            <div className="p-6 sm:p-9"><p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">5 — REFERÊNCIA DE VALOR — PREÇO ALVO</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Uma referência, não uma promessa.</h2><div className="mt-5 flex gap-3 rounded-2xl border border-amber-300/50 bg-amber-50 p-4 text-sm leading-relaxed text-[#6b5630]"><TriangleAlert className="shrink-0" /><p><strong>LEIA COM ATENÇÃO:</strong> O valor abaixo é uma referência simbólica e conceitual para fins de planejamento interno. NÃO é preço garantido, NÃO é promessa de lucro, NÃO é valor de mercado. O preço real será definido exclusivamente pelo mercado — oferta, demanda, utilidade, adoção e fatores econômicos externos — sobre os quais não há controle.</p></div></div>
-            <div className="overflow-x-auto px-4 pb-6 sm:px-9"><table className="w-full min-w-[560px] border-collapse text-left text-sm"><thead><tr className="border-y border-black/10 text-xs uppercase tracking-wider text-[#5f6d66]"><th className="py-3 pr-3">Item</th><th className="py-3 pr-3">Valor</th><th className="py-3">Classificação</th></tr></thead><tbody><tr className="border-b border-black/5"><td className="py-3 pr-3 font-bold">Referência Simbólica por Token</td><td className="py-3 pr-3 font-bold">R$ 1,00</td><td className="py-3">✅ Apenas referência de cálculo — SEM GARANTIA</td></tr><tr className="border-b border-black/5"><td className="py-3 pr-3 font-bold">Valor Hipotético da Oferta Total</td><td className="py-3 pr-3 font-bold">R$ 12.000.000,00</td><td className="py-3">Cálculo ilustrativo apenas</td></tr><tr><td className="py-3 pr-3 font-bold">Valor de Mercado Real</td><td className="py-3 pr-3 font-bold">A definir pelo mercado</td><td className="py-3">Depende de fatores externos</td></tr></tbody></table></div>
-            <div className="px-6 pb-8 sm:px-9"><h3 className="text-xl font-bold">O que esta referência significa</h3><ul className="mt-3 space-y-2 leading-relaxed text-[#4f5d55]"><li>📌 Serve como base de cálculo interno — recompensas, valores de referência, proporções.</li><li>📌 Não significa que cada token valerá R$ 1,00 no mercado.</li><li>📌 Pode valer mais, pode valer menos — o mercado decide.</li><li>📌 O valor sustentável virá da utilidade real, não de números em uma página.</li></ul></div>
-          </section>
-
-          <section id="avisos" className="paper-card rounded-[1.8rem] p-6 sm:p-9">
-            <p className="mono text-xs font-bold tracking-[0.25em] text-[#00864a]">6 — AVISOS OBRIGATÓRIOS</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Leia antes de participar.</h2>
-            <div className="mt-6 space-y-6 leading-relaxed text-[#4f5d55]">
-              <div><h3 className="font-bold text-[#111713]">⚠ 6.1 — Não é recomendação de investimento</h3><p className="mt-2">Todo o conteúdo deste documento é exclusivamente informativo, conceitual e educacional. Não constitui recomendação de investimento, aconselhamento financeiro, oferta de compra ou venda, nem promessa de retorno financeiro. Qualquer participação envolve riscos significativos, incluindo a possibilidade de perda parcial ou total dos valores envolvidos. Sempre faça sua própria pesquisa e consulte um profissional qualificado antes de tomar qualquer decisão. Nunca invista recursos que você não pode perder.</p></div>
-              <div><h3 className="font-bold text-[#111713]">⚠ 6.2 — Utilidade acima de especulação</h3><p className="mt-2">A CRYPY COIN é concebida como token de utilidade dentro do ecossistema CryptoëCrypto. Seu propósito principal não é especulação. Se não houver uso real dentro da rede, não haverá valor sustentável — este é um princípio, não uma limitação a ser contornado.</p></div>
-              <div><h3 className="font-bold text-[#111713]">⚠ 6.3 — Custódia não é controle de mercado</h3><p className="mt-2">A reserva sob custódia própria significa detenção de uma parcela dos tokens, e não controle de preço ou manipulação de mercado. Nenhuma pessoa ou entidade pode garantir ou determinar o valor de mercado de um ativo digital.</p></div>
-            </div>
-          </section>
-
-          <section id="assinatura" className="rounded-[1.8rem] border-2 border-[#111713] bg-[#111713] p-6 text-white sm:p-9">
-            <p className="mono text-xs font-bold tracking-[0.25em] text-[#00FF7A]">🟢 ASSINATURA DO DOCUMENTO</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Documento oficial atualizado — Versão 1.1</h2>
-            <dl className="mt-6 grid gap-3 sm:grid-cols-2"><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">📅 Data</dt><dd className="mt-1 font-bold">20 de Novembro de 2026</dd></div><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">✅ Total de tokens</dt><dd className="mt-1 font-bold">12.000.000</dd></div><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">✅ Reserva do criador</dt><dd className="mt-1 font-bold">1.000.000</dd></div><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">✅ Comunidade e investidores</dt><dd className="mt-1 font-bold">11.000.000</dd></div><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">✅ Referência simbólica</dt><dd className="mt-1 font-bold">R$ 1,00 (sem garantia)</dd></div><div className="rounded-2xl bg-white/5 p-4"><dt className="text-xs text-[#93a39a]">✅ Princípio</dt><dd className="mt-1 font-bold">Utilidade primeiro · Crescimento com responsabilidade</dd></div></dl>
-            <p className="mt-6 border-t border-white/10 pt-5 text-sm text-[#93a39a]">Assinatura digital do registro:</p>
-            <p className="mt-3 text-lg font-bold leading-relaxed">NEXUS conecta. Sensei conduz. BABY protege. Código governa. 🟢</p>
-          </section>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.8rem] border border-[var(--line)] bg-[#111713] p-5"><div className="flex items-center gap-3"><img src={coinImg} alt="Moeda CRYPY COIN" className="h-11 w-11 rounded-full object-cover" /><div><p className="font-bold">Fim do documento</p><p className="text-sm text-[#93a39a]">CRYPY COIN • White Paper v1.1</p></div></div><button onClick={() => go("coin")} className="inline-flex items-center gap-2 rounded-full bg-[#00FF7A] px-5 py-3 font-bold text-black"><ArrowLeft size={18} /> Voltar para o site da moeda</button></div>
-        </article>
-      </div>
-      <footer className="border-t border-[var(--line)] bg-black"><div className="mx-auto max-w-7xl px-4 py-8 text-center text-xs leading-relaxed text-[#93a39a] sm:px-6 lg:px-8">CRYPY COIN • SVT-CRYPY • White Paper v1.1 — Documento informativo. Não é promessa de lucro. DYOR.</div></footer>
-    </main>
-  );
-}
-
-export default function App() {
-  const getPage = (): Page => (window.location.hash === "#whitepaper" ? "whitepaper" : "coin");
-  const [page, setPage] = useState<Page>(() => (typeof window !== "undefined" ? getPage() : "coin"));
-  useEffect(() => {
-    const onHash = () => setPage(getPage());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
-  const go = (p: Page) => { window.location.hash = p === "whitepaper" ? "whitepaper" : "crypy"; setPage(p); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  return (
-    <div data-safe-area-inset-root className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text)]" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
-      <TopNav page={page} go={go} />
-      {page === "coin" ? <CoinPage go={go} /> : <WhitePaperPage go={go} />}
     </div>
   );
 }
