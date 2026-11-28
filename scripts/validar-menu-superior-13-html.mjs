@@ -37,7 +37,7 @@ manifest.groups.forEach((group,index)=>{
     if(!fs.existsSync(path.resolve(root,normalized))) errors.push("HTML não encontrado: "+normalized);
   }
 });
-if(total!==459||manifest.total!==459) errors.push("Total esperado de 459 HTMLs; catálogo declara "+total+".");
+if(total!==461||manifest.total!==461) errors.push("Total esperado de 461 HTMLs; catálogo declara "+total+".");
 if(!menuScript.includes("crypy-menu-superior-13-html.json")) errors.push("Script não carrega o catálogo.");
 if(!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')) errors.push("Script não apresenta as 13 categorias numeradas.");
 if(!menuScript.includes('button.textContent')||!menuScript.includes('"MENU"')) errors.push("Script não está ligado ao botão MENU superior.");
