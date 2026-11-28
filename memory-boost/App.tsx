@@ -256,7 +256,7 @@ export default function App(){
               <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Confiança da última busca</p><p className="text-3xl font-bold text-cyan-300">{busca.confianca}%</p><p className="text-xs mt-1 [overflow-wrap:anywhere]">Fontes: {busca.fontes.join(' • ')||'—'}</p></div>
             </div>
             <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Estatísticas por categoria</h3><div className="mt-3 space-y-2">{(Object.keys(stats) as Camada[]).map(k=>{ const total=Math.max(1,records.length); const pct=Math.round(stats[k]/total*100); return <div key={k}><div className="flex justify-between text-sm"><span>{k}</span><span>{stats[k]} • {pct}%</span></div><div className="h-2 bg-[#0f0822] rounded-full mt-1 overflow-hidden"><div className="h-full bg-gradient-to-r from-purple-500 to-cyan-400" style={{width:`${pct}%`}}/></div></div>})}</div><p className="text-xs text-[#b9aee0] mt-3">Última busca: “{debounced||'—'}” • Tempo: {tempo} ms • Índice: {indice.termos} termos • Cache: {cacheHits} acertos</p></div>
-            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Raciocínio 100% local e determinístico, executado no seu navegador.</li><li>Sem conexão com LLM externo, sem Dropbox, sem token privado no frontend.</li><li>Dados duráveis salvos via API records (collection <code>memorias</code>). Cache em memória apenas — nada fica salvo no navegador.</li></ul></div>
+            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Busca determinística no navegador, com recuperação contextual persistente do backend BABY antes de exibir os resultados.</li><li>Esta interface não conecta um LLM externo. O Dropbox é autorizado e acessado somente pelo backend; nenhum token privado fica no frontend.</li><li>Memórias e histórico ficam no volume persistente do backend. Backups versionados e sincronização Dropbox dependem da configuração OAuth no servidor.</li></ul></div>
           </main>
         )}
 
@@ -282,7 +282,7 @@ export default function App(){
           </main>
         )}
 
-        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">Capacidade da API: até 1.000 registros no total do app. Importação ignora títulos duplicados.</p></footer>
+        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">A API lista até 1.000 registros por chamada. Importação ignora títulos duplicados.</p></footer>
       </div>
     </div>
   );
