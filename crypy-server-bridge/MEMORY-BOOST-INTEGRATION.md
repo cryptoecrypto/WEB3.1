@@ -24,6 +24,7 @@ Configure no painel do host, nunca no HTML, GitHub ou frontend:
 | `DROPBOX_APP_KEY` | App key do aplicativo Dropbox |
 | `DROPBOX_REDIRECT_URI` | URL pública terminada em `/api/dropbox/callback` |
 | `DROPBOX_APP_SECRET` | Opcional para o fluxo PKCE, se exigido pelo app Dropbox |
+| `CRYPY_MEMORY_CORS_ORIGIN` | Origem exata da interface web, se ela estiver em domínio diferente |
 
 `CRYPY_MEMORY_API_TOKEN` é uma alternativa opcional para clientes backend que usem Bearer token. Não coloque esse valor no frontend.
 
@@ -31,7 +32,7 @@ Gere valores fortes e exclusivos para a senha e a chave de criptografia. Se a ch
 
 ## Fluxo
 
-1. A interface solicita a senha e recebe um cookie HttpOnly de sessão (8 horas).
+1. A interface solicita a senha e recebe um cookie HttpOnly de sessão (8 horas). Se estiver em outro domínio, configure `CRYPY_MEMORY_CORS_ORIGIN` com a origem exata e `VITE_BABY_API_URL` no build do frontend.
 2. A API lista e grava memórias no volume persistente.
 3. A consulta contextual busca memórias e conversas anteriores antes de apresentar os resultados.
 4. O endpoint de captura permite ao chatbot BABY registrar pares de pergunta/resposta, sem guardar conteúdo com aparência de credenciais.
