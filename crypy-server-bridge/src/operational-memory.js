@@ -104,11 +104,13 @@ export class OperationalMemory {
   }
 
   async writeManifest(data, extra = {}) {
+    const previous = await readJson(this.manifestFile, {});
     const manifest = {
+      ...previous,
       schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY',
       updatedAt: nowIso(), recordCount: data.records?.length || 0,
       contentHash: hashObject(data.records || []),
-      storage: 'persistent-server-volume', legacyImported: !!extra.importedLegacy,
+      storage: 'persistent-server-volume', legacyImported: previous.legacyImported || !!extra.importedLegacy,
       lastAction: extra.lastAction || 'initialize', ...extra,
     };
     await writeJsonAtomic(this.manifestFile, manifest);
@@ -224,13 +226,15 @@ export class OperationalMemory {
   }
 
   async markSynced() {
-    const queue = await readJson(this.queueFile, { schemaVersion: 1, pending: [] });
-    const syncedAt = nowIso();
-    for (const item of queue.pending) if (item.status === 'pending') { item.status = 'synced'; item.syncedAt = syncedAt; }
-    await writeJsonAtomic(this.queueFile, queue);
-    await this.writeManifest({ records: await this.readRecords() }, { lastAction: 'dropbox.sync', lastSyncedAt: syncedAt });
-    await this.event('dropbox.sync', { synced: queue.pending.filter((x) => x.status === 'synced').length });
-    return { syncedAt, pending: queue.pending.filter((x) => x.status === 'pending').length };
+    return this.locked(async () => {
+      const queue = await readJson(this.queueFile, { schemaVersion: 1, pending: [] });
+      const syncedAt = nowIso();
+      for (const item of queue.pending) if (item.status === 'pending') { item.status = 'synced'; item.syncedAt = syncedAt; }
+      await writeJsonAtomic(this.queueFile, queue);
+      await this.writeManifest({ records: await this.readRecords() }, { lastAction: 'dropbox.sync', lastSyncedAt: syncedAt });
+      await this.event('dropbox.sync', { synced: queue.pending.filter((x) => x.status === 'synced').length });
+      return { syncedAt, pending: queue.pending.filter((x) => x.status === 'pending').length };
+    });
   }
 
   async timeline({ limit = 50 } = {}) {
