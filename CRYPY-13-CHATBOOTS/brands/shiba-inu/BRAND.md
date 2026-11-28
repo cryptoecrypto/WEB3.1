@@ -14,7 +14,7 @@ Estado da identidade: proposta para revisão; não homologada.
 ## Direção visual
 - Base obrigatória: preto/grafite e verde-neon CRYPY (#00FF88).
 - Cor de acento individual: #F28C28 — complementar, nunca substitui a cor principal CRYPY.
-- Composição: false
+- Composição: Três pontos laranja conectados em círculo, com traços amigáveis e geometria própria; não reproduzir mascotes, logotipos ou elementos distintivos de marcas externas.
 - Tipografia sugerida: sans-serif geométrica, legível; títulos semibold e texto regular.
 - Aplicações propostas: avatar, cartão do agente, cabeçalho de perfil e documentação. Aplicar em páginas exige aprovação própria.
 
