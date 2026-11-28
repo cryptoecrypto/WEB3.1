@@ -2,7 +2,7 @@
   "version": 1,
   "generatedFrom": "WEB3.1@main",
   "generatedAt": "2026-11-28",
-  "total": 459,
+  "total": 461,
   "categoryCount": 13,
   "groups": [
     {
@@ -2069,7 +2069,7 @@
       "id": "m11",
       "name": "BABY I.A.",
       "folder": "BABY-IA",
-      "count": 32,
+      "count": 33,
       "pages": [
         {
           "path": "BABY-IA/auto-config.html",
@@ -2230,6 +2230,11 @@
           "path": "BABY-IA/sincronizacao/momory-boost/relogio-mundial.html",
           "label": "Relogio Mundial",
           "section": "sincronizacao / momory-boost"
+        },
+        {
+          "path": "BABY-IA/memory-boost-baby.html",
+          "label": "Memory Boost Baby",
+          "section": "BABY-IA"
         }
       ]
     },
@@ -2237,7 +2242,7 @@
       "id": "m12",
       "name": "WHITE PAPER / CRYPY COIN",
       "folder": "CRYPY-COIN",
-      "count": 16,
+      "count": 17,
       "pages": [
         {
           "path": "CRYPY-COIN/chatboot-baby-ia.html",
@@ -2317,6 +2322,11 @@
         {
           "path": "CRYPY-COIN/white-paper.html",
           "label": "White Paper",
+          "section": "CRYPY-COIN"
+        },
+        {
+          "path": "CRYPY-COIN/memory-boost-baby.html",
+          "label": "Memory Boost Baby",
           "section": "CRYPY-COIN"
         }
       ]
