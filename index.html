@@ -2084,6 +2084,13 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-portal-menu-list.cp-open{display:block}
 #crypy-portal-menu-list button{display:block;width:100%;padding:10px 11px;margin:2px 0;text-align:left;border:1px solid #51451d;border-radius:6px;background:#1b1b0e;color:#fff1b0;font-weight:800;font-size:12px;cursor:pointer}
 #crypy-portal-menu-list button:hover{background:#ffd84d;color:#171000}
+#crypy-portal-menu-list .cp-menu-group{margin:3px 0;border:1px solid #6a5720;border-radius:7px;background:#17170c}
+#crypy-portal-menu-list .cp-menu-group>summary{padding:11px 10px;color:#ffdf67;font-size:12px;font-weight:900;cursor:pointer;list-style:none}
+#crypy-portal-menu-list .cp-menu-group>summary::-webkit-details-marker{display:none}
+#crypy-portal-menu-list .cp-menu-group>summary:before{content:"＋";display:inline-block;width:20px;color:#ffd84d}
+#crypy-portal-menu-list .cp-menu-group[open]>summary:before{content:"−"}
+#crypy-portal-menu-list .cp-menu-pages{padding:0 7px 7px 15px;border-top:1px solid #51451d}
+#crypy-portal-menu-list .cp-menu-pages button{font-size:11px;font-weight:600;overflow-wrap:anywhere}
 #crypy-portal-current{color:#a5c8b1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crypy-portal-stage{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0;background:#020805;overflow:hidden}
 #crypy-portal-home,#crypy-portal-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -2177,11 +2184,44 @@ function openFile(path,label){
  menu.classList.remove("cp-open");
  menuButton.setAttribute("aria-expanded","false");
 }
-indexItems.forEach(([label,path])=>{
- const b=document.createElement("button");
- b.type="button";b.textContent=label;b.setAttribute("role","menuitem");
- b.addEventListener("click",()=>openFile(path,label));
- menu.appendChild(b);
+const menuGroups=[
+ {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
+ {label:"02 — NFT-COLLECTION",root:"NFT-COLLECTION"},
+ {label:"03 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
+ {label:"04 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
+ {label:"05 — BIOGRAFIA",root:"BIOGRAFIA"},
+ {label:"06 — CRYPY NEWS",root:"CRYPY-NEWS"},
+ {label:"07 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
+ {label:"08 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"09 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
+ {label:"10 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
+ {label:"11 — BABY I.A.",root:"BABY-IA"},
+ {label:"12 — WHITE PAPER",root:"CRYPY-COIN"},
+ {label:"13 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]}
+];
+menuGroups.forEach(group=>{
+ const paths=group.paths||entries
+  .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
+  .map(entry=>entry.path)
+  .filter(path=>!(group.exclude||[]).includes(path));
+ const details=document.createElement("details");
+ details.className="cp-menu-group";
+ const summary=document.createElement("summary");
+ summary.textContent=group.label+" ("+paths.length+" HTML)";
+ details.appendChild(summary);
+ const list=document.createElement("div");
+ list.className="cp-menu-pages";
+ paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=group.root?path.slice(group.root.length+1):path;
+  button.title=path;
+  button.setAttribute("role","menuitem");
+  button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
+  list.appendChild(button);
+ });
+ details.appendChild(list);
+ menu.appendChild(details);
 });
 menuButton.addEventListener("click",()=>{
  const open=menu.classList.toggle("cp-open");
