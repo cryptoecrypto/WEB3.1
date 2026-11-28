@@ -19,7 +19,7 @@ function cookieValue(req, name) {
 
 function authorized(req, sessions) {
   const bearer = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  const apiToken = process.env.CRYPY_MEMORY_API_TOKEN || '';
+  const apiToken = process.env.CRYPY_MEMORY_API_TOKEN || process.env.CRYPY_API_TOKEN || '';
   if (apiToken && bearer && bearer.length === apiToken.length && timingSafeEqual(Buffer.from(bearer), Buffer.from(apiToken))) return true;
   const sid = cookieValue(req, 'baby_session');
   const expires = sid ? sessions.get(sid) : null;
@@ -65,7 +65,8 @@ export async function createServer({ baby = null, ...overrides } = {}) {
     const url = new URL(req.url, 'http://nucleo.local');
     const p = url.pathname;
     const origin = req.headers.origin || '';
-    const allowedOrigin = process.env.CRYPY_MEMORY_CORS_ORIGIN || '';
+    const allowedOrigins = (process.env.CRYPY_MEMORY_CORS_ORIGIN || process.env.BABY_SITE_ORIGIN || process.env.CRYPY_ALLOWED_ORIGINS || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const allowedOrigin = allowedOrigins.includes(origin) ? origin : '';
     if (origin && allowedOrigin && origin === allowedOrigin) {
       res.setHeader('access-control-allow-origin', allowedOrigin);
       res.setHeader('access-control-allow-credentials', 'true');
@@ -80,7 +81,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
     try {
       if (req.method === 'POST' && p === '/api/auth/session') {
         const body = await readBody(req);
-        const expected = process.env.CRYPY_MEMORY_ACCESS_PASSWORD || '';
+        const expected = process.env.CRYPY_MEMORY_ACCESS_PASSWORD || process.env.CRYPY_ADMIN_PASSWORD || '';
         if (expected.length < 24) return json(res, 503, { ok: false, error: 'CRYPY_MEMORY_ACCESS_PASSWORD deve ter pelo menos 24 caracteres' });
         const supplied = String(body.password || '');
         const a = Buffer.from(supplied);
