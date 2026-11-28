@@ -114,6 +114,18 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
       if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
       if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
+      if (req.method === 'POST' && p === '/api/baby/prepare-response') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        const context = await b.prepareContext(body.query || '', { limit: Math.min(Number(body.limit || 8), 20) });
+        return json(res, 200, { ok: true, context });
+      }
+      if (req.method === 'POST' && p === '/api/baby/capture') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        const captured = await b.operationalMemory.captureConversation(body);
+        return json(res, 200, { ok: true, captured });
+      }
       if (req.method === 'GET' && p === '/api/memory/status') {
         if (!requireSession(req, res, sessions)) return;
         return json(res, 200, { memory: await b.operationalMemory.status(), dropbox: await b.dropbox.status(), timeline: await b.operationalMemory.timeline({ limit: 20 }) });
