@@ -72,6 +72,12 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
       const list = await fetch(base + '/api/memory/records', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'records.list', args: {} }) });
       assert.equal(list.status, 200);
       assert.ok((await list.json()).data.total >= 1);
+      const prepared = await fetch(base + '/api/baby/prepare-response', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ query: 'Memória API' }) });
+      assert.equal(prepared.status, 200);
+      assert.ok((await prepared.json()).context);
+      const captured = await fetch(base + '/api/baby/capture', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ user: 'O que é o MEMORY BOOST?', assistant: 'É a memória persistente integrada ao BABY.' }) });
+      assert.equal(captured.status, 200);
+      assert.equal((await captured.json()).captured.captured, true);
     } finally {
       if (previous === undefined) delete process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
       else process.env.CRYPY_MEMORY_ACCESS_PASSWORD = previous;
