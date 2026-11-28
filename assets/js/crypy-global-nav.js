@@ -53,7 +53,7 @@
     }
   }
   var manifestUrl = new URL("assets/data/crypy-page-index.json", siteRoot);
-  var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","crypy-coin/white-paper.html","contato/contato-oficial.html","blog.html"];
+  var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","crypy-coin/white-paper.html","contato/contato-oficial.html","BLOG/blog.html"];
   var categories = [
     {label:"CRYPY INFINYT", groups:["crypy-infinyt"]},
     {label:"NFT-COLLECTION", groups:["nft-collection"]},
@@ -216,7 +216,7 @@
     var toggle = node("button",{id:"crypy-global-nav-toggle",type:"button","aria-expanded":"false","aria-controls":"crypy-global-nav-panel"});
     toggle.appendChild(node("span",{},"☰"));
     toggle.appendChild(node("span",{},"MENU CRYPY"));
-    toggle.appendChild(node("span",{},"13 TEMAS + 9 ÍNDICES"));
+    toggle.appendChild(node("span",{},"14 TEMAS + 9 ÍNDICES"));
     var panel = node("section",{id:"crypy-global-nav-panel","data-open":"false","aria-label":"Menu global CRYPY"});
     var head = node("div",{className:"crypy-nav-head"});
     var headBrand = node("div",{className:"crypy-nav-brand"});
@@ -229,7 +229,7 @@
     head.appendChild(headBrand);
     head.appendChild(closeButton);
     var searchWrap = node("div",{className:"crypy-nav-search"});
-    var search = node("input",{type:"search",placeholder:"Buscar página nas 13 categorias…","aria-label":"Buscar páginas"});
+    var search = node("input",{type:"search",placeholder:"Buscar página nas 14 categorias…","aria-label":"Buscar páginas"});
     var count = node("div",{className:"crypy-nav-count"},"Carregando índice de páginas…");
     searchWrap.appendChild(search);
     searchWrap.appendChild(count);
@@ -308,7 +308,7 @@
             {file:"index.html",name:"PORTAL",desc:"Entrada principal"},
             {file:"index2.html",name:"RESERVA 02",desc:"Arquivo vazio",empty:true},
             {file:"lucy-pdf.pdf",name:"LUCY",desc:"Documento PDF · arquivo oficial"},
-            {file:"blog.html",name:"BLOG",desc:"Blog da Colmeia CRYPY"},
+            {file:"BLOG/blog.html",name:"BLOG",desc:"Blog da Colmeia CRYPY"},
             {file:"index5.html",name:"MATRIX",desc:"Home Matrix"},
             {file:"index6.html",name:"COLMEIA",desc:"Sistema"},
             {file:"index7.html",name:"NOTÍCIAS",desc:"Atalho editorial"},
