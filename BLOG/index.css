@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#070712;
+  --card:#111122;
+  --card2:#17172b;
+  --line:#2a2a4a;
+  --text:#f2f2ff;
+  --muted:#b9b9d6;
+  --green:#00ff88;
+  --purple:#7b5cff;
+  --cyan:#00d0ff;
+  --yellow:#ffd400;
+  --safe-area-inset-top:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:inherit}
+button{font:inherit}
+.font-display{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:.02em}
+.font-mono2{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.plate{background:linear-gradient(145deg,#1b1b35,#111122 58%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.plate:hover{border-color:#3f3f78}
+.glow-green{box-shadow:0 0 0 1px rgba(0,255,136,.25),0 12px 34px rgba(0,255,136,.10)}
+.glow-purple{box-shadow:0 0 0 1px rgba(123,92,255,.28),0 12px 34px rgba(123,92,255,.12)}
+.glow-cyan{box-shadow:0 0 0 1px rgba(0,208,255,.25),0 12px 34px rgba(0,208,255,.10)}
+.chip{border:1px solid var(--line);background:#15152a}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+input,textarea{outline:none}
+input:focus,textarea:focus{border-color:var(--cyan)!important;box-shadow:0 0 0 3px rgba(0,208,255,.15)}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#070712;--card:#111122;--text:#f2f2ff}
+}
