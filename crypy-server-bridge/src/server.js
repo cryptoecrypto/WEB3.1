@@ -18,7 +18,7 @@ function cookieValue(req, name) {
 }
 
 function authorized(req, sessions) {
-  const bearer = (req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+  const bearer = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const apiToken = process.env.CRYPY_MEMORY_API_TOKEN || '';
   if (apiToken && bearer && bearer.length === apiToken.length && timingSafeEqual(Buffer.from(bearer), Buffer.from(apiToken))) return true;
   const sid = cookieValue(req, 'baby_session');
