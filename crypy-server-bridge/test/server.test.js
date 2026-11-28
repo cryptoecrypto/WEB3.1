@@ -49,6 +49,35 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     assert.ok(r.body.principle.includes('trabalhar dentro do CRYPY'));
   });
 
+
+  it('bloqueia leitura e gravação da memória operacional sem sessão', async () => {
+    const status = await get('/api/memory/status');
+    assert.equal(status.status, 401);
+    const write = await post('/api/memory/records', { action: 'records.list', args: {} });
+    assert.equal(write.status, 401);
+  });
+
+  it('autentica Sensei e permite CRUD persistente pela API', async () => {
+    const previous = process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
+    process.env.CRYPY_MEMORY_ACCESS_PASSWORD = 'senha-de-teste-com-mais-de-24-caracteres';
+    try {
+      const login = await fetch(base + '/api/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: process.env.CRYPY_MEMORY_ACCESS_PASSWORD }) });
+      assert.equal(login.status, 200);
+      const cookie = (login.headers.get('set-cookie') || '').split(';')[0];
+      assert.ok(cookie.startsWith('baby_session='));
+      const create = await fetch(base + '/api/memory/records', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'records.create', args: { value: { titulo: 'Memória API', conteudo: 'Gravação persistente autenticada.', categoria: 'Semântica' } } }) });
+      assert.equal(create.status, 200);
+      const payload = await create.json();
+      assert.equal(payload.data.value.titulo, 'Memória API');
+      const list = await fetch(base + '/api/memory/records', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'records.list', args: {} }) });
+      assert.equal(list.status, 200);
+      assert.ok((await list.json()).data.total >= 1);
+    } finally {
+      if (previous === undefined) delete process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
+      else process.env.CRYPY_MEMORY_ACCESS_PASSWORD = previous;
+    }
+  });
+
   it('POST /api/tasks/memory.index executa e indexa', async () => {
     const r = await post('/api/tasks/memory.index', {});
     assert.equal(r.status, 200);
