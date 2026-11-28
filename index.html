@@ -2279,9 +2279,9 @@ function isHiddenGlobalMenuPath(path){
  const parts=path.toLowerCase().split("/");
  const file=parts[parts.length-1]||"";
  return parts.some(part=>part==="memory-boost"||part==="momory-boost") ||
-  /^relogio-mundial(?:\\.html)?$/.test(file) ||
-  /^hd-baby(?:-ia)?\\.html$/.test(file) ||
-  /^memory-boost(?:-baby)?\\.html$/.test(file);
+  /^relogio-mundial(?:\.html)?$/.test(file) ||
+  /^hd-baby(?:-ia)?\.html$/.test(file) ||
+  /^memory-boost(?:-baby)?\.html$/.test(file);
 }
 const menuGroups=[
  {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
