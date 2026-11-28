@@ -1,344 +1,341 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Activity, ArrowDownRight, ArrowUpRight, CandlestickChart, ChevronDown, Clock3, Eye, Gauge, LineChart, RefreshCw, Search, TrendingDown, TrendingUp, Volume2, Zap, ZoomIn, ZoomOut } from "lucide-react";
+import { ArrowLeft, ArrowDownRight, ArrowUpRight, Bell, BookOpen, ChevronRight, Clock3, Cpu, ExternalLink, Flame, GraduationCap, Landmark, Play, RefreshCw, ShieldAlert, Sparkles, Users, Zap, Newspaper, Globe2, Gamepad2, Wrench, History, Radio, Search, Home, Menu, X } from "lucide-react";
+import studio from "container:///mnt/data/src/assets/2c754e5d0a55a12e-crypy-studio.jpg";
+import reporter from "container:///mnt/data/src/assets/ff9f58fdd34ee696-crypy-reporter.jpg";
+import reporterVertical from "container:///mnt/data/src/assets/61a118f5a87d6fb5-crypy-reporter-vertical.jpg";
+import dolaTerno from "container:///mnt/data/src/assets/9ab7cb1e396732e1-dola-terno.png";
+import dolaControle from "container:///mnt/data/src/assets/a269566c4f87af31-dola-controle.png";
+import dolaPalco from "container:///mnt/data/src/assets/8025c2f93c5778c3-dola-palco.png";
+import dolaEspaco from "container:///mnt/data/src/assets/1410857c196faa19-dola-espaco.png";
+import moeda from "container:///mnt/data/src/assets/c4385e1848d60dae-moeda-crypy-web31.jpg";
 
-type Candle = { open:number; high:number; low:number; close:number; volume:number; time:string };
-type Coin = { symbol:string; pair:string; name:string; base:number; change:number; decimals:number; vol:string };
+type SymbolKey = "BTC" | "ETH" | "BNB" | "SOL" | "USDT";
+type ChartType = "candles" | "line" | "bars";
+type Candle = { open:number; high:number; low:number; close:number };
 
-const COINS: Coin[] = [
-  { symbol:"BTC", pair:"BTC/USDT", name:"Bitcoin", base:60115.77, change:3.87, decimals:2, vol:"1,284 BTC" },
-  { symbol:"ETH", pair:"ETH/USDT", name:"Ethereum", base:2126.17, change:0.23, decimals:2, vol:"18,402 ETH" },
-  { symbol:"BNB", pair:"BNB/USDT", name:"BNB", base:598.42, change:1.84, decimals:2, vol:"842,119 BNB" },
-  { symbol:"SOL", pair:"SOL/USDT", name:"Solana", base:142.86, change:-1.12, decimals:2, vol:"2,914,203 SOL" },
-  { symbol:"USDT", pair:"USDT/BRL", name:"Tether", base:5.48, change:-0.06, decimals:4, vol:"812,441,200 USDT" },
-];
-const TIMEFRAMES = ["15m","1H","4H","1D","1S"] as const;
-const TYPES = [
-  { id:"candles", label:"Candles", icon:CandlestickChart },
-  { id:"line", label:"Linha", icon:LineChart },
-  { id:"bars", label:"Barras", icon:Activity },
-] as const;
+const basePrice: Record<SymbolKey, number> = { BTC: 74862.23, ETH: 2126.17, BNB: 589.42, SOL: 142.87, USDT: 0.9985 };
+const pairName: Record<SymbolKey, string> = { BTC:"BTC / USDT", ETH:"ETH / USDT", BNB:"BNB / USDT", SOL:"SOL / USDT", USDT:"USDT / BRL" };
+const changeMap: Record<SymbolKey, {v:string; up:boolean}> = { BTC:{v:"-0.03%",up:false}, ETH:{v:"+0.23%",up:true}, BNB:{v:"+1.12%",up:true}, SOL:{v:"-0.84%",up:false}, USDT:{v:"-0.06%",up:false} };
 
-function mulberry(seed:number){
-  let a = seed >>> 0;
-  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-function hashStr(s:string){ let h=2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function formatBRL(n:number, d=2){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d, maximumFractionDigits:d}); }
-function generateCandles(coin:Coin, tf:string, seed:number):Candle[]{
-  const rnd = mulberry(hashStr(coin.symbol+tf+seed));
-  const volFactor = tf==="15m"?0.004: tf==="1H"?0.008: tf==="4H"?0.014: tf==="1D"?0.026:0.09;
-  const out:Candle[] = [];
-  let price = coin.base * (0.94 + rnd()*0.06);
-  for(let i=0;i<90;i++){
-    const open = price;
-    const drift = (rnd()-0.47) * volFactor * price;
-    const close = Math.max(0.01, open + drift);
-    const high = Math.max(open,close) + rnd()*volFactor*price*0.65;
-    const low = Math.min(open,close) - rnd()*volFactor*price*0.65;
-    const volume = 20 + rnd()*180 + Math.abs(close-open)/price*9000;
-    const hh = String(8 + Math.floor(i* (tf==="15m"?0.25:1)) % 16).padStart(2,"0");
-    const mm = tf==="15m" ? String((i*15)%60).padStart(2,"0") : "00";
-    out.push({open,high,low,close,volume,time:`${hh}:${mm}`});
-    price = close;
-  }
+function mulberry(seed:number){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; } }
+function seedFor(s:string){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return Math.abs(h); }
+function makeCandles(sym:SymbolKey, refresh:number): Candle[]{
+  const rnd=mulberry(seedFor(sym+refresh));
+  const out:Candle[]=[]; let price=basePrice[sym]*(0.985+rnd()*0.03);
+  for(let i=0;i<48;i++){ const open=price; const drift=(rnd()-0.49)*(sym==="USDT"?0.0006:price*0.006); const close=open+drift; const high=Math.max(open,close)+Math.abs(rnd()-0.5)*(sym==="USDT"?0.0005:price*0.003); const low=Math.min(open,close)-Math.abs(rnd()-0.5)*(sym==="USDT"?0.0005:price*0.003); out.push({open,high,low,close}); price=close; }
   return out;
 }
-function ma(data:Candle[], period:number){
-  if(data.length<period) return null;
-  return data.slice(-period).reduce((s,c)=>s+c.close,0)/period;
-}
-function fmtPrice(v:number, d:number){ return `$${v.toLocaleString("pt-BR",{minimumFractionDigits:d, maximumFractionDigits:d})}`; }
+function ma(data:Candle[], period:number, idx:number){ if(idx<period-1) return null; let s=0; for(let i=idx-period+1;i<=idx;i++) s+=data[i].close; return s/period; }
+function fmt(v:number, sym:SymbolKey){ return sym==="USDT" ? v.toFixed(4) : v.toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2}); }
 
-export default function App(){
-  const [now,setNow] = useState(new Date());
-  const [coin,setCoin] = useState(COINS[0]);
-  const [type,setType] = useState<"candles"|"line"|"bars">("candles");
-  const [tf,setTf] = useState<string>("1H");
-  const [showMA,setShowMA] = useState({7:true,25:true,99:false});
-  const [upColor,setUpColor] = useState("#00ff88");
-  const [downColor,setDownColor] = useState("#ff3b5c");
-  const [zoom,setZoom] = useState(1);
-  const [seed,setSeed] = useState(7);
-  const [cross,setCross] = useState<{x:number;y:number}|null>(null);
-  const [hoverIdx,setHoverIdx] = useState<number|null>(null);
-  const [lastUpdate,setLastUpdate] = useState(new Date());
-  const [menu,setMenu] = useState("HOME");
+type Section = {
+  id:string; slug:string; emoji:string; title:string; desc:string; tag:string; icon:any;
+  topics:string[]; destaque:string; artigo:string; tutorial:string[]; alerta:string;
+};
 
+const sections: Section[] = [
+  { id:"01", slug:"/01-bitcoin-mercado-cripto", emoji:"₿", title:"Bitcoin & Mercado Cripto", desc:"Atualizações, análises e contexto do mercado — sempre com aviso de não recomendação de investimento.", tag:"MERCADO", icon:Flame, topics:["O que é Bitcoin","Halving","ETFs","Como ler o gráfico","Checklist antes de decidir"],
+    destaque:"Antes de qualquer número, entenda o contexto: o Bitcoin é uma rede, um protocolo e um ativo digital. O preço é só a parte mais barulhenta da história.",
+    artigo:"O mercado não se resume a subir ou descer. Liquidez, notícia, narrativa e tempo de cada pessoa mudam completamente a leitura do mesmo gráfico. Por isso, no PORTAL CRYPY NEWS, contexto vem antes de manchete.",
+    tutorial:["Defina o que você quer entender: tecnologia, mercado ou uso.","Leia a fonte original e confira a data.","Observe o gráfico em mais de um período.","Anote o que ainda não entendeu antes de decidir qualquer coisa."],
+    alerta:"Desconfie de quem promete lucro rápido com Bitcoin, garante retorno ou pede que você envie moedas para “multiplicar”. Ninguém sério promete resultado." },
+  { id:"02", slug:"/02-ethereum-tecnologia", emoji:"⟠", title:"Ethereum & Tecnologia", desc:"Ecossistema ETH, contratos inteligentes, DeFi, Camadas 2 e evolução da rede.", tag:"TECNOLOGIA", icon:Cpu, topics:["O que é Ethereum","Smart contracts","DeFi","Layer 2","Staking"],
+    destaque:"O Ethereum é uma plataforma: além de transferir valor, ele permite programas — os contratos inteligentes — que executam regras de forma automática e verificável.",
+    artigo:"DeFi, tokens, colecionáveis e aplicativos descentralizados nascem dessa mesma base: código aberto, regras públicas e uma rede que ninguém controla sozinho. Entender a base evita confundir promessa com produto.",
+    tutorial:["Entenda primeiro o que é um contrato inteligente.","Depois, veja o que é DeFi e o que ela resolve.","Compare Camada 1 e Camada 2 em custo e velocidade.","Estude staking como conceito antes de pensar em qualquer participação."],
+    alerta:"Contrato inteligente não é sinônimo de seguro. Leia, compare e desconfie de promessas de rendimento garantido em DeFi." },
+  { id:"03", slug:"/03-stablecoins-economia-digital", emoji:"💵", title:"Stablecoins & Economia Digital", desc:"USDT, paridade, reservas, uso prático e riscos.", tag:"ECONOMIA", icon:Landmark, topics:["O que é stablecoin","USDT paridade","Reservas","Uso prático","Riscos"],
+    destaque:"Stablecoin busca manter um valor de referência — geralmente o dólar. A paridade é uma promessa operacional, não uma garantia mágica.",
+    artigo:"Reservas, auditoria, liquidez e transparência são o que sustenta — ou enfraquece — a confiança em uma stablecoin. Preço perto de 1,00 não significa ausência de risco.",
+    tutorial:["Entenda o que a stablecoin promete lastrear.","Pesquise como são divulgadas as reservas.","Observe a liquidez em diferentes momentos.","Use apenas valores que você entende e pode acompanhar."],
+    alerta:"Stablecoin não é conta em dólar e não é investimento sem risco. Desconfie de quem vende “dólar garantido” sem explicar reservas e custódia." },
+  { id:"04", slug:"/04-web3-blockchain", emoji:"🌐", title:"Web3 & Blockchain", desc:"Conceitos, protocolos, descentralização e como funciona a nova internet.", tag:"WEB3", icon:Globe2, topics:["O que é Web3","Blockchain explicada","Carteiras","Protocolos"],
+    destaque:"Blockchain é um registro compartilhado e difícil de alterar. Web3 é a ideia de uma internet em que você também participa — com identidade, dados e valor.",
+    artigo:"Descentralização não é um botão de ligar e desligar: ela varia por rede, por governança e por quem controla as chaves, os servidores e as regras. Pergunte sempre: quem pode mudar isso?",
+    tutorial:["Entenda bloco, rede e consenso em linguagem simples.","Aprenda o que é uma carteira e o que ela realmente guarda.","Compare protocolo, aplicativo e interface.","Teste conceitos com valores simbólicos e sem pressa."],
+    alerta:"Nenhum suporte verdadeiro pede sua frase-semente. Quem pede chave, senha ou seed quer controlar sua carteira." },
+  { id:"05", slug:"/05-inteligencia-artificial", emoji:"🤖", title:"Inteligência Artificial", desc:"BABY I.A., usos práticos, limites, ética e evolução do sistema.", tag:"IA", icon:Sparkles, topics:["Dola AI / BABY I.A.","Usos práticos","Limites","Ética"],
+    destaque:"Dola AI / BABY I.A. é a inteligência da bancada: organiza dados, resume o essencial e deixa a mente tranquila para decidir com calma.",
+    artigo:"IA acelera pesquisa, escrita e organização — mas pode errar, inventar e repetir vieses. O trabalho humano continua sendo verificar, contextualizar e decidir.",
+    tutorial:["Defina a pergunta antes de pedir uma resposta.","Peça fontes e confira cada afirmação importante.","Compare a resposta com outra fonte confiável.","Nunca envie dados sensíveis para uma IA."],
+    alerta:"Desconfie de vídeos, áudios e prints “perfeitos demais”. IA também é usada para criar golpes convincentes." },
+  { id:"06", slug:"/06-ciberseguranca", emoji:"🔒", title:"Cibersegurança", desc:"Dicas de proteção, golpes comuns, carteiras seguras e boas práticas.", tag:"SEGURANÇA", icon:ShieldAlert, topics:["Seed nunca se compartilha","2FA","Phishing","Carteira segura"],
+    destaque:"Segurança começa antes do problema: senha forte, segundo fator, atualização e desconfiança saudável valem mais que qualquer ferramenta.",
+    artigo:"A maioria dos golpes não quebra tecnologia — ela engana pessoas. Pressa, medo e promessa de ganho fácil são os três gatilhos mais usados. Se parecer urgente demais, pare.",
+    tutorial:["Ative o 2FA em todas as contas importantes.","Use senhas diferentes e um gerenciador.","Confira o endereço do site antes de digitar senha.","Guarde sua seed em papel, fora da internet, e nunca a fotografe."],
+    alerta:"Seed nunca se compartilha. Nenhum suporte, sorteio ou “atualização” precisa da sua frase de recuperação." },
+  { id:"07", slug:"/07-nfts-jogos-crypy-land", emoji:"🎮", title:"NFTs, Jogos Web3 & CRYPY-LAND", desc:"CCG, economia de jogos, utilidade e projetos do ecossistema.", tag:"MUNDO DIGITAL", icon:Gamepad2, topics:["NFT com utilidade","CRYPY-LAND","CCG","Economia de jogos"],
+    destaque:"NFT com utilidade vale pelo que permite fazer — acesso, participação, jogo ou construção — e não só pela imagem que acompanha o token.",
+    artigo:"Na CRYPY-LAND, o jogo é também aprendizado: economia, coleção e comunidade se conectam. Antes de qualquer colecionável, entenda as regras do mundo em que ele vive.",
+    tutorial:["Entenda o que o NFT representa de fato.","Leia as regras do jogo e da economia.","Compare utilidade prometida com utilidade entregue.","Participe primeiro como visitante e observador."],
+    alerta:"Item raro, “drop limitado” e pressão para comprar agora são gatilhos clássicos. Utilidade real se prova com o tempo, não com urgência." },
+  { id:"08", slug:"/08-educacao-tutoriais", emoji:"📚", title:"Educação & Tutoriais", desc:"Aulas, guias passo a passo e conteúdo dos cursos CryptoëCrypto.", tag:"APRENDER", icon:GraduationCap, topics:["Trilha iniciante","Glossário","Passo a passo","Cursos"],
+    destaque:"Aprender antes de decidir é o primeiro compromisso do projeto. Aqui, o ritmo é de estudo: vocabulário, contexto e revisão.",
+    artigo:"Um bom tutorial não pula etapas. Ele mostra o porquê de cada passo, o erro mais comum e como verificar se você realmente entendeu.",
+    tutorial:["Comece pela trilha iniciante, sem pular.","Consulte o glossário sempre que um termo travar.","Refaça o passo a passo com calma.","Ensine o que aprendeu para alguém da Colmeia."],
+    alerta:"Curso que promete lucro garantido não é educação — é marketing. Educação de verdade mostra risco, limite e contexto." },
+  { id:"09", slug:"/09-historia-conceitos", emoji:"🏛", title:"História & Conceitos", desc:"Origem do dinheiro digital, Satoshi, evolução tecnológica e marcos importantes.", tag:"CONCEITOS", icon:BookOpen, topics:["Satoshi","Linha do tempo do dinheiro digital","Marcos"],
+    destaque:"O dinheiro digital não nasceu de repente. Ele é o resultado de décadas de criptografia, tentativas, erros e ideias que finalmente se encontraram.",
+    artigo:"Satoshi Nakamoto publicou uma proposta, não uma promessa de riqueza. Entender esse contexto ajuda a separar tecnologia, especulação e mito.",
+    tutorial:["Comece pela linha do tempo do dinheiro.","Entenda o problema que o Bitcoin tentou resolver.","Compare cada marco com o que mudou na prática.","Volte aos conceitos sempre que uma novidade confundir."],
+    alerta:"História reescrita para vender “a próxima grande moeda” é golpe narrativo. Confira datas, fontes e documentos originais." },
+  { id:"10", slug:"/10-comunidade-colmeia", emoji:"🤝", title:"Comunidade & Colmeia", desc:"Novidades do ecossistema, integrantes, eventos e conquistas da comunidade.", tag:"COMUNIDADE", icon:Users, topics:["O que é a Colmeia","Eventos","Conquistas","Como participar"],
+    destaque:"A Colmeia é a comunidade do PORTAL CRYPY NEWS: ninguém aprende sozinho. Cada dúvida, exemplo e alerta faz o conhecimento circular com mais cuidado.",
+    artigo:"Comunidade forte não é torcida — é cuidado mútuo. Perguntar, corrigir com gentileza e compartilhar fonte confiável são as formas mais importantes de participar.",
+    tutorial:["Apresente-se e conte o que você quer aprender.","Participe de um evento ou discussão por vez.","Compartilhe fonte, não só opinião.","Ajude quem está chegando agora."],
+    alerta:"Grupo que promete “sinal certeiro” ou cobra para “entrar na Colmeia oficial” não é a comunidade — é imitação. Verifique o canal oficial." },
+  { id:"11", slug:"/11-criacao-digital-ferramentas", emoji:"🎨", title:"Criação Digital & Ferramentas", desc:"Design, edição de imagem/vídeo, automação e ferramentas úteis.", tag:"CRIAR", icon:Wrench, topics:["Design","Edição de vídeo","Automação","Ferramentas"],
+    destaque:"Criar bem é organizar ideia, imagem e som para que a informação chegue clara — sem ruído, sem exagero e sem pressa.",
+    artigo:"Ferramenta boa é a que você entende e controla. Automação ajuda, mas não substitui olhar, revisão e responsabilidade sobre o que você publica.",
+    tutorial:["Defina a mensagem em uma frase.","Escolha uma ferramenta e aprenda o básico dela.","Crie, revise e peça opinião antes de publicar.","Guarde arquivos e fontes com organização."],
+    alerta:"Ferramenta que pede sua senha, sua seed ou acesso total ao dispositivo não é ferramenta — é armadilha." },
+  { id:"12", slug:"/12-seguranca-alertas-denuncias", emoji:"⚠", title:"Segurança, Alertas & Denúncias", desc:"Copiadores, golpes, perfis falsos — proteger a comunidade é prioridade.", tag:"ALERTA", icon:Bell, topics:["Como identificar golpe","Perfis falsos","Como denunciar","Checklist de segurança"],
+    destaque:"Proteger a comunidade é prioridade. Se algo parece golpe, provavelmente é: pare, verifique e avise outras pessoas.",
+    artigo:"Copiadores imitam nome, foto e tom de voz. A diferença está nos detalhes: endereço do canal, histórico, link oficial e comportamento. Golpista tem pressa; canal oficial tem paciência.",
+    tutorial:["Print e guarde as evidências sem clicar em links.","Compare o perfil com o canal oficial.","Denuncie na plataforma e avise a comunidade.","Bloqueie e nunca envie valores para “verificar” sua conta."],
+    alerta:"Nenhum perfil oficial pede dinheiro, seed ou código por mensagem privada. Se pediu, é falso — denuncie." },
+];
+
+const chapters = [
+  { n:"01", t:"CryptoëCrypto: aprender antes de investir", d:"O primeiro compromisso do projeto foi simples e inegociável: entender antes de decidir. Nada de pressa, nada de promessa. Estudo, vocabulário e contexto." },
+  { n:"02", t:"Colmeia: ninguém aprende sozinho", d:"A comunidade virou colmeia. Cada pessoa traz uma dúvida, um exemplo ou um alerta — e o conhecimento passa a circular com mais cuidado." },
+  { n:"03", t:"Golpes, copiadores e perfis falsos", d:"O crescimento trouxe imitações. A resposta foi educação: mostrar os sinais, ensinar verificação e proteger quem está chegando agora." },
+  { n:"04", t:"Nasce o CRYPY, apresentador de cristal verde", d:"Surge o apresentador de cristal verde, com núcleo galáxia. A informação ganha rosto, ritmo e uma bancada para chamar de sua." },
+  { n:"05", t:"Nasce o Dola AI / BABY I.A.", d:"A inteligência da bancada entra em cena para organizar dados, resumir o essencial e deixar a mente tranquila para decidir com calma." },
+  { n:"06", t:"CRYPY-WEB 3.1: do conteúdo para o ecossistema", d:"O portal vira ecossistema. Conteúdo, ferramentas e comunidade se conectam — e a CRYPY-LAND começa a ganhar forma." },
+  { n:"07", t:"Hoje: o portal com 12 seções + História", d:"Doze seções organizam o jornal. A História mantém a memória viva e mostra por que cada escolha editorial existe." },
+  { n:"08", t:"Próximo capítulo: Você", d:"A história continua com quem assiste, pergunta, compartilha aprendizado e ajuda a colmeia a crescer com responsabilidade." },
+];
+
+function Clock(){
+  const [now,setNow]=useState(new Date());
   useEffect(()=>{ const id=setInterval(()=>setNow(new Date()),1000); return ()=>clearInterval(id); },[]);
+  const time=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(now);
+  const date=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
+  return <div className="text-right"><div className="mono text-[26px] sm:text-4xl font-black text-[#00ff88] leading-none tabular-nums">{time}</div><div className="text-[11px] sm:text-xs text-[#9fc8b3] capitalize mt-1">{date} • Brasília</div></div>
+}
 
-  const candles = useMemo(()=>generateCandles(coin,tf,seed),[coin,tf,seed]);
-  const visibleCount = Math.max(18, Math.min(90, Math.round(52 / zoom)));
-  const visible = useMemo(()=>candles.slice(-visibleCount),[candles,visibleCount]);
-  const last = visible[visible.length-1];
-  const first = visible[0];
-  const change = ((last.close-first.close)/first.close)*100;
-  const max = Math.max(...visible.map(c=>c.high));
-  const min = Math.min(...visible.map(c=>c.low));
-  const volume = visible.reduce((s,c)=>s+c.volume,0);
-  const ma7 = ma(candles,7), ma25 = ma(candles,25), ma99 = ma(candles,99);
-  const hover = hoverIdx!==null ? visible[hoverIdx] : null;
+type NewsCoin = "BTC" | "ETH" | "USDT" | "BNB" | "ICP" | "SHIBA INU" | "CRYPYCOIN";
+const newsCoins: ("TODAS" | NewsCoin)[] = ["TODAS","BTC","ETH","USDT","BNB","ICP","SHIBA INU","CRYPYCOIN"];
+const googleNewsUrl = (q:string)=>`https://news.google.com/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+const newsItems: {coin:NewsCoin; title:string; summary:string; source:string; when:string; query:string}[] = [
+  {coin:"BTC", title:"O que observar no Bitcoin antes de qualquer manchete", summary:"Guia rápido para separar fato, rumor e especulação: fonte, data, contexto e volume de informação.", source:"PORTAL CRYPY NEWS • Editorial", when:"Hoje", query:"Bitcoin"},
+  {coin:"ETH", title:"Ethereum: como ler uma atualização sem cair em promessa", summary:"O que muda na tecnologia, o que muda para quem usa e o que ainda é apenas proposta.", source:"PORTAL CRYPY NEWS • Tecnologia", when:"Hoje", query:"Ethereum"},
+  {coin:"USDT", title:"Stablecoins: por que a paridade vira notícia", summary:"Como acompanhar liquidez e confiança sem confundir preço estável com ausência de risco.", source:"PORTAL CRYPY NEWS • Economia Digital", when:"Hoje", query:"Tether USDT stablecoin"},
+  {coin:"BNB", title:"BNB: o que acompanhar além do preço", summary:"Rede, uso, taxas e ecossistema. Três perguntas simples para organizar qualquer notícia sobre o ativo.", source:"PORTAL CRYPY NEWS • Mercado", when:"Hoje", query:"BNB criptomoeda"},
+  {coin:"ICP", title:"ICP: como entender o projeto em linguagem simples", summary:"A proposta da rede, os usos em discussão e os pontos que ainda geram debate na comunidade.", source:"PORTAL CRYPY NEWS • Web3", when:"Hoje", query:"Internet Computer ICP"},
+  {coin:"SHIBA INU", title:"Shiba Inu: meme, comunidade e cuidado com golpes", summary:"Por que moedas com forte apelo comunitário atraem tanto entusiasmo quanto perfis falsos — e como se proteger.", source:"PORTAL CRYPY NEWS • Alerta", when:"Hoje", query:"Shiba Inu"},
+  {coin:"CRYPYCOIN", title:"CRYPYCOIN: acompanhe as novidades do ecossistema", summary:"Atualizações do portal, da CRYPY-WEB 3.1 e da CRYPY-LAND, sempre com a marca oficial e verificação.", source:"PORTAL CRYPY NEWS • Ecossistema", when:"Hoje", query:"CRYPYCOIN"},
+  {coin:"BTC", title:"Antes de compartilhar: o checklist da Colmeia", summary:"Confira a fonte original, a data e o canal oficial. Se parecer urgente demais, pare e verifique.", source:"PORTAL CRYPY NEWS • Colmeia", when:"Hoje", query:"Bitcoin golpe alerta"},
+];
+function NewsSection(){
+  const [coin,setCoin]=useState<"TODAS" | NewsCoin>("TODAS");
+  const [q,setQ]=useState("");
+  const [expanded,setExpanded]=useState<number|null>(null);
+  const list=newsItems.filter(n=>(coin==="TODAS"||n.coin===coin)&&(q.trim()===""||(n.title+" "+n.summary+" "+n.coin).toLowerCase().includes(q.toLowerCase())));
+  const activeQuery=coin==="TODAS" ? "criptomoedas Bitcoin Ethereum" : coin==="SHIBA INU" ? "Shiba Inu" : coin==="CRYPYCOIN" ? "CRYPYCOIN" : coin;
+  return <section id="noticias" className="mt-5 rounded-3xl border border-[#173f2b] bg-[#07160f] overflow-hidden">
+    <div className="p-5 sm:p-6 pb-0 flex flex-wrap gap-3 items-end justify-between">
+      <div><p className="text-[11px] tracking-[0.24em] text-[#00ff88] font-black">ESPAÇO DE NOTÍCIAS • GOOGLE NOTÍCIAS</p><h2 className="display text-3xl sm:text-5xl mt-1">NOTÍCIAS DA <span className="text-[#00ff88]">INTERNET</span></h2><p className="text-[#9fc8b3] text-sm mt-2 max-w-2xl">Filtre por moeda e abra a cobertura atual no Google Notícias. Nesta prévia, o portal não busca notícias sozinho: os botões abrem a pesquisa oficial em uma nova aba.</p></div>
+      <a href={googleNewsUrl(activeQuery)} target="_blank" rel="noopener" className="flex items-center gap-2 bg-[#00ff88] text-black px-4 py-2.5 rounded-full text-xs font-black">ABRIR NO GOOGLE NOTÍCIAS <ExternalLink size={14}/></a>
+    </div>
+    <div className="p-5 sm:p-6">
+      <div className="flex flex-col lg:flex-row gap-3">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">{newsCoins.map(c=><button key={c} onClick={()=>setCoin(c)} className={`shrink-0 px-4 py-2 rounded-full text-xs font-black border ${coin===c?"bg-[#00ff88] text-black border-[#00ff88]":"border-[#214f38] text-[#c9ead6]"}`}>{c}</button>)}</div>
+        <label className="flex items-center gap-2 bg-[#03070a] border border-[#214f38] rounded-full px-4 py-2.5 w-full lg:w-[280px]"><Search size={16} className="text-[#9fc8b3]"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar nas notícias..." className="bg-transparent outline-none text-sm w-full placeholder:text-[#7ea793]"/></label>
+      </div>
+      <div className="grid md:grid-cols-2 gap-3 mt-4">{list.map((n,i)=>{ const open=expanded===i; return <article key={i} className="card rounded-2xl p-4 sm:p-5"><div className="flex items-center justify-between gap-2"><span className="bg-[#00ff88]/15 text-[#00ff88] px-2.5 py-1 rounded-full text-[11px] font-black">{n.coin}</span><span className="text-[11px] text-[#9fc8b3]">{n.when} • {n.source}</span></div><h3 className="font-black text-lg leading-snug mt-3 [overflow-wrap:anywhere]">{n.title}</h3><p className={`text-sm text-[#c9ead6] mt-2 leading-relaxed ${open?"":"line-clamp-2"}`}>{n.summary}</p><div className="flex flex-wrap gap-2 mt-4"><button onClick={()=>setExpanded(open?null:i)} className="text-xs font-bold text-[#00ff88]">{open?"Ver menos":"Ler resumo"}</button><a href={googleNewsUrl(n.query)} target="_blank" rel="noopener" className="flex items-center gap-1 text-xs font-black bg-[#07160f] border border-[#214f38] px-3 py-1.5 rounded-full">VER NO GOOGLE NOTÍCIAS <ExternalLink size={12}/></a></div></article>})}</div>
+      {list.length===0 && <p className="mt-4 text-sm text-[#9fc8b3]">Nenhuma notícia encontrada para esse filtro. Tente outro termo ou abra a pesquisa no Google Notícias.</p>}
+      <div className="mt-4 grid sm:grid-cols-3 gap-3">{newsCoins.slice(1).map(c=><a key={c} href={googleNewsUrl(c==="SHIBA INU"?"Shiba Inu":c)} target="_blank" rel="noopener" className="card rounded-2xl p-3 flex items-center justify-between hover:border-[#00ff88]"><span><span className="block font-black text-sm">{c}</span><span className="text-[11px] text-[#9fc8b3]">Cobertura no Google Notícias</span></span><ExternalLink size={15} className="text-[#00ff88]"/></a>)}</div>
+      <p className="text-[11px] text-[#9fc8b3] mt-4 leading-relaxed">Como funciona: cada botão abre uma pesquisa pronta no Google Notícias, em nova aba. O PORTAL CRYPY NEWS não copia manchetes de outros veículos: use os links para ler a fonte original. Conteúdo educacional — não é recomendação financeira.</p>
+    </div>
+  </section>
+}
 
-  const orderBook = useMemo(()=>{
-    const rnd = mulberry(hashStr(coin.symbol+String(seed)+tf));
-    const asks = Array.from({length:7},(_,i)=>({price:last.close*(1+0.0004*(i+1)+rnd()*0.0003), qty:0.12+rnd()*1.8, total:0})).reverse();
-    const bids = Array.from({length:7},(_,i)=>({price:last.close*(1-0.0004*(i+1)-rnd()*0.0003), qty:0.12+rnd()*1.8, total:0}));
-    let a=0; asks.forEach(r=>{a+=r.qty; r.total=a;});
-    let b=0; bids.forEach(r=>{b+=r.qty; r.total=b;});
-    return {asks,bids, maxTotal:Math.max(...asks.map(r=>r.total),...bids.map(r=>r.total))};
-  },[coin,seed,tf,last.close]);
-
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [size,setSize] = useState({w:720,h:430});
-  useEffect(()=>{
-    const el=wrapRef.current; if(!el) return;
-    const ro=new ResizeObserver(()=>setSize({w:el.clientWidth,h:Math.max(340, el.clientWidth<520?360:430)}));
-    ro.observe(el); return ()=>ro.disconnect();
-  },[]);
-
+function ChartPanel(){
+  const [sym,setSym]=useState<SymbolKey>("BTC");
+  const [type,setType]=useState<ChartType>("candles");
+  const [zoom,setZoom]=useState(1);
+  const [refresh,setRefresh]=useState(0);
+  const [tick,setTick]=useState(0);
+  const canvasRef=useRef<HTMLCanvasElement>(null);
+  const candles=useMemo(()=>makeCandles(sym,refresh),[sym,refresh]);
+  const live=useMemo(()=>{ const arr=[...candles]; const last={...arr[arr.length-1]}; const rnd=mulberry(seedFor(sym+refresh+tick)); const delta=(rnd()-0.48)*(sym==="USDT"?0.0004:basePrice[sym]*0.0009); last.close=Math.max(0.0001,last.close+delta); last.high=Math.max(last.high,last.close); last.low=Math.min(last.low,last.close); arr[arr.length-1]=last; return arr; },[candles,sym,refresh,tick]);
+  const last=live[live.length-1];
+  const ch=changeMap[sym];
+  useEffect(()=>{ const id=setInterval(()=>setTick(t=>t+1),1000); return ()=>clearInterval(id); },[]);
   useEffect(()=>{
     const canvas=canvasRef.current; if(!canvas) return;
-    const dpr=window.devicePixelRatio||1;
-    canvas.width=size.w*dpr; canvas.height=size.h*dpr;
-    const ctx=canvas.getContext("2d"); if(!ctx) return;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,size.w,size.h);
-    const padL=10, padR=76, padT=16, padB=28;
-    const chartH=size.h*0.74, volH=size.h*0.14, volTop=chartH+10;
-    const allHigh=Math.max(...visible.map(c=>c.high));
-    const allLow=Math.min(...visible.map(c=>c.low));
-    const pad=(allHigh-allLow)*0.08 || 1;
-    const top=allHigh+pad, bottom=allLow-pad;
-    const y=(v:number)=>padT+((top-v)/(top-bottom))*chartH;
-    const maxVol=Math.max(...visible.map(c=>c.volume));
-    const slot=(size.w-padL-padR)/visible.length;
-    const bw=Math.max(3, Math.min(18, slot*0.62));
-
-    // grid
-    ctx.strokeStyle="rgba(255,255,255,0.055)"; ctx.lineWidth=1; ctx.font="10px JetBrains Mono, monospace";
-    for(let i=0;i<=4;i++){ const yy=padT+chartH*i/4; ctx.beginPath(); ctx.moveTo(padL,yy); ctx.lineTo(size.w-padR,yy); ctx.stroke(); ctx.fillStyle="#728d82"; ctx.textAlign="left"; ctx.fillText(fmtPrice(top-(top-bottom)*i/4, coin.decimals), size.w-padR+6, yy+3); }
-    for(let i=0;i<visible.length;i+=Math.ceil(visible.length/6)){ const xx=padL+slot*i+slot/2; ctx.fillStyle="#5f7a6e"; ctx.textAlign="center"; ctx.fillText(visible[i].time, xx, size.h-8); }
-
-    // volume
-    visible.forEach((c,i)=>{
-      const x=padL+slot*i+(slot-bw)/2; const h=Math.max(2,(c.volume/maxVol)*volH);
-      ctx.fillStyle=c.close>=c.open?upColor+"55":downColor+"55"; ctx.fillRect(x, volTop+volH-h, bw, h);
-    });
-    ctx.fillStyle="#5f7a6e"; ctx.textAlign="left"; ctx.fillText("VOLUME", padL, volTop+volH+18);
-
-    // MA lines
-    const drawMA=(period:number,color:string)=>{
-      ctx.beginPath(); let started=false;
-      visible.forEach((_,i)=>{
-        const globalIdx=candles.length-visible.length+i;
-        if(globalIdx<period-1) return;
-        const v=candles.slice(globalIdx-period+1,globalIdx+1).reduce((s,c)=>s+c.close,0)/period;
-        const x=padL+slot*i+slot/2; const yy=y(v);
-        if(!started){ctx.moveTo(x,yy); started=true;} else ctx.lineTo(x,yy);
-      });
-      ctx.strokeStyle=color; ctx.lineWidth=1.4; ctx.stroke();
-    };
-    if(showMA[7]) drawMA(7,"#00c8ff");
-    if(showMA[25]) drawMA(25,"#ffcc00");
-    if(showMA[99]) drawMA(99,"#a78bfa");
-
-    // candles / line / bars
-    if(type==="line"){
-      ctx.beginPath();
-      visible.forEach((c,i)=>{ const x=padL+slot*i+slot/2; const yy=y(c.close); i===0?ctx.moveTo(x,yy):ctx.lineTo(x,yy); });
-      ctx.strokeStyle=upColor; ctx.lineWidth=2; ctx.stroke();
-      ctx.lineTo(padL+slot*(visible.length-1)+slot/2, padT+chartH); ctx.lineTo(padL,padT+chartH); ctx.closePath();
-      const grad=ctx.createLinearGradient(0,padT,0,padT+chartH); grad.addColorStop(0,upColor+"33"); grad.addColorStop(1,upColor+"00"); ctx.fillStyle=grad; ctx.fill();
-      // redraw line on top
-      ctx.beginPath(); visible.forEach((c,i)=>{ const x=padL+slot*i+slot/2; const yy=y(c.close); i===0?ctx.moveTo(x,yy):ctx.lineTo(x,yy); }); ctx.strokeStyle=upColor; ctx.lineWidth=2; ctx.stroke();
+    const dpr=window.devicePixelRatio||1; const w=canvas.clientWidth||760; const h=canvas.clientHeight||360;
+    canvas.width=w*dpr; canvas.height=h*dpr; const ctx=canvas.getContext("2d"); if(!ctx) return; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h); ctx.fillStyle="#040d08"; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle="#123a27"; ctx.lineWidth=1; for(let i=1;i<5;i++){ const y=(h/5)*i; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+    const visible=Math.max(10,Math.floor(48/zoom)); const data=live.slice(-visible);
+    const all=data.flatMap(c=>[c.high,c.low]); const min=Math.min(...all), max=Math.max(...all); const pad=(max-min)*0.12||1;
+    const y=(v:number)=> 18+((max+pad-v)/(max-min+2*pad))*(h-48);
+    const x=(i:number)=> 12+i*((w-28)/Math.max(1,data.length-1));
+    const bw=Math.min(22, (w/data.length)*0.55);
+    if(type==="line"||type==="bars"){
+      ctx.strokeStyle="#00ff88"; ctx.lineWidth=2; ctx.beginPath(); data.forEach((c,i)=>{ const px=x(i), py=y(c.close); i?ctx.lineTo(px,py):ctx.moveTo(px,py); }); ctx.stroke();
+      if(type==="bars"){ data.forEach((c,i)=>{ ctx.strokeStyle=c.close>=c.open?"#00ff88":"#ff4d6d"; ctx.beginPath(); ctx.moveTo(x(i),y(c.low)); ctx.lineTo(x(i),y(c.high)); ctx.stroke(); }); }
+      ctx.fillStyle="#00ff88"; data.forEach((c,i)=>{ ctx.beginPath(); ctx.arc(x(i),y(c.close),2.4,0,Math.PI*2); ctx.fill(); });
     } else {
-      visible.forEach((c,i)=>{
-        const x=padL+slot*i+(slot-bw)/2; const cx=x+bw/2; const up=c.close>=c.open; const col=up?upColor:downColor;
-        ctx.strokeStyle=col; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(cx,y(c.high)); ctx.lineTo(cx,y(c.low)); ctx.stroke();
-        if(type==="candles"){ ctx.fillStyle=col; ctx.fillRect(x, Math.min(y(c.open),y(c.close)), bw, Math.max(1.5, Math.abs(y(c.open)-y(c.close)))); }
-        else { ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(x, y(c.open)); ctx.lineTo(cx,y(c.open)); ctx.moveTo(cx,y(c.close)); ctx.lineTo(x+bw,y(c.close)); ctx.stroke(); }
-      });
+      data.forEach((c,i)=>{ const up=c.close>=c.open; ctx.strokeStyle=up?"#00ff88":"#ff4d6d"; ctx.fillStyle=up?"#00ff88":"#ff4d6d"; ctx.beginPath(); ctx.moveTo(x(i),y(c.high)); ctx.lineTo(x(i),y(c.low)); ctx.stroke(); const top=y(Math.max(c.open,c.close)), bot=y(Math.min(c.open,c.close)); ctx.fillRect(x(i)-bw/2,top,bw,Math.max(1.5,bot-top)); });
     }
+    const drawMA=(period:number,color:string)=>{ ctx.strokeStyle=color; ctx.lineWidth=1.4; ctx.setLineDash([4,4]); ctx.beginPath(); let started=false; data.forEach((_,i)=>{ const global=live.length-data.length+i; const v=ma(live,period,global); if(v==null) return; const px=x(i), py=y(v); started?ctx.lineTo(px,py):ctx.moveTo(px,py); started=true; }); ctx.stroke(); ctx.setLineDash([]); };
+    drawMA(7,"#ffd166"); drawMA(25,"#7cc7ff"); drawMA(99,"#c39bff");
+    ctx.fillStyle="#00ff88"; ctx.font="bold 12px monospace"; ctx.fillText(`${sym} • ${fmt(last.close,sym)}`,12,14);
+  },[live,sym,type,zoom,last]);
 
-    // current price
-    const cy=y(last.close);
-    ctx.setLineDash([5,5]); ctx.strokeStyle="#ffffff"; ctx.globalAlpha=.65; ctx.beginPath(); ctx.moveTo(padL,cy); ctx.lineTo(size.w-padR,cy); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
-    ctx.fillStyle=last.close>=first.close?upColor:downColor; ctx.fillRect(size.w-padR, cy-10, 68, 20); ctx.fillStyle="#03100a"; ctx.font="700 11px JetBrains Mono"; ctx.textAlign="center"; ctx.fillText(last.close.toFixed(coin.decimals), size.w-padR+34, cy+4);
+  const orders=useMemo(()=>{ const rnd=mulberry(seedFor(sym+refresh+tick)); const asks=[]; const bids=[]; for(let i=0;i<6;i++){ const ask=last.close+(i+1)*(sym==="USDT"?0.0002:last.close*0.0007)*(0.9+rnd()*0.2); const bid=last.close-(i+1)*(sym==="USDT"?0.0002:last.close*0.0007)*(0.9+rnd()*0.2); asks.push({price:ask,qty:0.2+rnd()*2.4}); bids.push({price:bid,qty:0.2+rnd()*2.4}); } return {asks:asks.reverse(),bids}; },[last,sym,refresh,tick]);
 
-    // crosshair
-    if(cross && hoverIdx!==null){
-      const cx=padL+slot*hoverIdx+slot/2;
-      ctx.setLineDash([4,4]); ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.beginPath(); ctx.moveTo(cx,padT); ctx.lineTo(cx,padT+chartH); ctx.moveTo(padL,cross.y); ctx.lineTo(size.w-padR,cross.y); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle="#fff"; ctx.fillRect(size.w-padR, cross.y-10, 68, 20); ctx.fillStyle="#03100a"; ctx.fillText((top-(cross.y-padT)/chartH*(top-bottom)).toFixed(coin.decimals), size.w-padR+34, cross.y+4);
-      ctx.fillStyle="#0a1a17"; ctx.fillRect(cx-24, size.h-20, 48, 16); ctx.fillStyle="#fff"; ctx.fillText(visible[hoverIdx].time, cx, size.h-8);
-    }
-  },[size,visible,candles,type,showMA,upColor,downColor,cross,hoverIdx,coin,last,first]);
-
-  const onMouse=(e:React.MouseEvent<HTMLCanvasElement>)=>{
-    const r=e.currentTarget.getBoundingClientRect(); const x=e.clientX-r.left; const y=e.clientY-r.top;
-    const slot=(size.w-86)/visible.length; const idx=Math.floor((x-10)/slot);
-    setCross({x,y}); setHoverIdx(idx>=0 && idx<visible.length ? idx : null);
-  };
-  const selectCoin=(c:Coin)=>{ setCoin(c); setSeed(s=>s+1); setLastUpdate(new Date()); };
-  const refresh=()=>{ setSeed(s=>s+11); setLastUpdate(new Date()); };
-  const brasilia = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
-  const dateBR = new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",weekday:"long",day:"2-digit",month:"long"}).format(now);
-
-  const shellStyle = {boxSizing:"border-box" as const, paddingTop:"var(--safe-area-inset-top)"};
-  return (
-    <div data-safe-area-inset-root style={shellStyle} className="min-h-screen bg-[#03070a] text-[#eafff3] overflow-x-clip">
-      {/* TOP */}
-      <header data-safe-area-sticky-top style={{top:"var(--safe-area-inset-top)"}} className="sticky z-40 border-b border-[#122a22] bg-[#03070a]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center gap-3 px-3 py-3 sm:px-5">
-          <a href="#topo" className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-md bg-[#00ff88] text-base font-black text-black">C</span>
-            <span className="leading-none"><span className="block text-[19px] font-black tracking-tight">CRYPY <span className="text-[#00ff88]">MARKET NEWS</span></span><span className="mono mt-1 block text-[9px] tracking-[0.24em] text-[#8aa89b]">INFORMAÇÃO • MERCADO • WEB3</span></span>
-          </a>
-          <nav className="ml-auto flex items-center gap-1 sm:gap-2" aria-label="Menu principal">
-            {["HOME","AO VIVO","SINCRONIZADO"].map(m=>(
-              <button key={m} onClick={()=>setMenu(m)} className={`rounded-full px-3 py-2 text-[11px] font-bold tracking-wider sm:px-4 ${menu===m?"bg-[#00ff88] text-black":"text-[#b8d0c6] hover:bg-[#0a1a17]"}`}>{m}{m==="AO VIVO" && <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-red-500 align-middle"/>}</button>
-            ))}
-          </nav>
-        </div>
-        <div className="overflow-hidden border-t border-[#122a22] py-1.5"><div className="ticker-track flex w-max gap-8 whitespace-nowrap mono text-[11px] text-[#8aa89b]"><span>BTC $74,862.23 ▼ -0.03% &nbsp;•&nbsp; ETH $2,126.17 ▲ +0.23% &nbsp;•&nbsp; USDT $0.9985 ▼ -0.06% &nbsp;•&nbsp; SOL $142.86 ▲ +1.24% &nbsp;•&nbsp; BNB $598.42 ▲ +1.84% &nbsp;&nbsp;</span><span aria-hidden="true">BTC $74,862.23 ▼ -0.03% &nbsp;•&nbsp; ETH $2,126.17 ▲ +0.23% &nbsp;•&nbsp; USDT $0.9985 ▼ -0.06% &nbsp;•&nbsp; SOL $142.86 ▲ +1.24% &nbsp;•&nbsp; BNB $598.42 ▲ +1.84% &nbsp;&nbsp;</span></div></div>
-      </header>
-
-      <main id="topo" className="mx-auto max-w-[1360px] px-3 pb-10 sm:px-5">
-        {/* BANNER */}
-        <section className="relative mt-4 overflow-hidden rounded-2xl border border-[#17352a] bg-[#071016] px-4 py-6 sm:px-7 sm:py-8">
-          <div className="pointer-events-none absolute inset-0 opacity-25" style={{background:"radial-gradient(520px 180px at 85% 0%, #00ff88 0%, transparent 65%), radial-gradient(420px 180px at 0% 100%, #00c8ff 0%, transparent 55%)"}}/>
-          <div className="relative flex flex-wrap items-end justify-between gap-5">
-            <div className="max-w-[760px]">
-              <p className="mono text-[11px] tracking-[0.28em] text-[#00ff88]">● CRYPY: MARKET NEWS</p>
-              <h1 className="mt-3 text-[clamp(28px,5vw,58px)] font-black leading-[0.95] tracking-tight">ANÁLISE • MERCADO<br/><span className="text-[#00ff88]">INFORMAÇÃO EM TEMPO REAL</span></h1>
-              <p className="mt-3 max-w-[620px] text-sm leading-relaxed text-[#b8d0c6] [overflow-wrap:anywhere]">O painel da comunidade para ler o mercado com calma: gráfico configurável, livro de ordens e médias móveis — tudo simulado para estudo.</p>
-            </div>
-            <div className="flex items-center gap-2 rounded-xl border border-[#17352a] bg-[#03070a]/80 px-3 py-2"><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-[#00ff88]"/><span className="mono text-xs font-bold">AO VIVO • {dateBR}</span></div>
-          </div>
-        </section>
-
-        {/* TOP CARDS */}
-        <section aria-label="Principais moedas" className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[
-            {s:"BTC", price:"$74,862.23", v:"-0.03%", down:true, sub:"Bitcoin • 24h"},
-            {s:"ETH", price:"$2,126.17", v:"+0.23%", down:false, sub:"Ethereum • 24h"},
-            {s:"USDT", price:"$0.9985", v:"-0.06%", down:true, sub:"Tether • 24h"},
-          ].map(c=>(
-            <article key={c.s} className="rounded-2xl border border-[#122a22] bg-[#071016] p-4">
-              <div className="flex items-center justify-between"><span className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#00ff88]/15 text-xs font-black text-[#00ff88]">{c.s[0]}</span><span className="font-extrabold">{c.s}</span><span className="text-xs text-[#8aa89b]">{c.sub}</span></span><span className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold ${c.down?"bg-[#ff3b5c]/15 text-[#ff7d91]":"bg-[#00ff88]/15 text-[#00ff88]"}`}>{c.down?<ArrowDownRight size={14}/>:<ArrowUpRight size={14}/>} {c.v}</span></div>
-              <p className="mono mt-4 text-[clamp(22px,4vw,30px)] font-bold tracking-tight">{c.price}</p>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[#122a22]"><div className={`h-full ${c.down?"bg-[#ff3b5c]":"bg-[#00ff88]"}`} style={{width:c.down?"42%":"64%"}}/></div>
-            </article>
-          ))}
-        </section>
-
-        {/* SYNC */}
-        <section className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <div><p className="mono text-[11px] tracking-[0.22em] text-[#00ff88]">PAINEL SINCRONIZADO</p><h2 className="mt-1 text-[clamp(20px,3.5vw,32px)] font-black tracking-tight">GRÁFICOS SINCRONIZADOS COM O RELÓGIO</h2></div>
-          <div className="flex items-center gap-3 rounded-2xl border border-[#122a22] bg-[#071016] px-4 py-3"><Clock3 className="text-[#00ff88]" size={22}/><div><p className="mono text-[26px] font-bold leading-none tabular-nums">{brasilia}</p><p className="mt-1 text-[11px] text-[#8aa89b]">Horário de Brasília • atualiza a cada segundo</p></div><span className="ml-1 hidden rounded-full bg-[#00ff88]/15 px-2 py-1 text-[10px] font-bold text-[#00ff88] sm:block">SINCRONIZADO</span></div>
-        </section>
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#ffcc00]/35 bg-[#ffcc00]/10 px-3 py-2.5 text-[13px] text-[#ffe37d]"><span aria-hidden="true">⚠</span><p className="[overflow-wrap:anywhere]"><strong>Simulação visual educacional.</strong> Não é cotação real. Não é recomendação financeira.</p></div>
-
-        {/* NEW CHART */}
-        <section aria-label="Gráfico configurável" className="mt-5 overflow-hidden rounded-2xl border border-[#17352a] bg-[#050d0a] shadow-[0_20px_60px_rgba(0,0,0,.45)]">
-          {/* header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#122a22] bg-[#071016] px-3 py-3 sm:px-5">
-            <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-lg bg-[#00ff88] font-black text-black">C</span><div><p className="text-[13px] font-black tracking-wide sm:text-base">CRYPY NEWS <span className="text-[#00ff88]">• GRÁFICO REAL • COMEIA • WEB3</span></p><p className="mono text-[10px] tracking-[0.18em] text-[#8aa89b]">PAR ATIVO • DADOS SIMULADOS PARA ESTUDO</p></div></div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-[#00ff88]/50 bg-[#00ff88]/10 px-2.5 py-1.5 text-[10px] font-bold text-[#00ff88]">● DADOS ILUSTRATIVOS • SEM CHAVE • SEM RISCO</span>
-              <button onClick={refresh} className="flex items-center gap-1.5 rounded-full bg-[#00ff88] px-3 py-2 text-xs font-black text-black hover:brightness-110"><RefreshCw size={14}/> Atualizar agora</button>
-            </div>
-          </div>
-
-          {/* pair hero */}
-          <div className="flex flex-wrap items-end justify-between gap-4 px-3 py-4 sm:px-5">
-            <div className="flex flex-wrap items-end gap-3 sm:gap-5">
-              <div><p className="mono text-[11px] tracking-[0.2em] text-[#8aa89b]">{coin.pair} <span className="text-[#00ff88]">● AO VIVO</span></p><p className="mono mt-1 text-[clamp(30px,6vw,48px)] font-bold leading-none tracking-tight">{fmtPrice(last.close, coin.decimals)}</p></div>
-              <span className={`mb-1 flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm font-bold ${change>=0?"bg-[#00ff88]/15 text-[#00ff88]":"bg-[#ff3b5c]/15 text-[#ff7d91]"}`}>{change>=0?<TrendingUp size={16}/>:<TrendingDown size={16}/>} {change>=0?"+":""}{change.toFixed(2)}%</span>
-            </div>
-            <dl className="flex flex-wrap gap-4 sm:gap-7">
-              {[["MÁX",fmtPrice(max,coin.decimals)],["MÍN",fmtPrice(min,coin.decimals)],["VOLUME",`${formatBRL(volume,0)} ${coin.symbol}`]].map(([k,v])=>(
-                <div key={k}><dt className="mono text-[10px] tracking-widest text-[#8aa89b]">{k}</dt><dd className="mono mt-1 text-sm font-bold [overflow-wrap:anywhere]">{v}</dd></div>
-              ))}
-              <div><dt className="mono text-[10px] tracking-widest text-[#8aa89b]">ATUALIZADO</dt><dd className="mono mt-1 text-sm font-bold">{new Intl.DateTimeFormat("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(lastUpdate)}</dd></div>
-            </dl>
-          </div>
-
-          {/* controls */}
-          <div className="mx-3 rounded-xl border border-[#122a22] bg-[#071016] p-3 sm:mx-5">
-            <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr_1fr]">
-              <fieldset><legend className="mono mb-1.5 text-[10px] tracking-widest text-[#8aa89b]">TIPO</legend><div className="flex flex-wrap gap-1.5">{TYPES.map(t=><button key={t.id} onClick={()=>setType(t.id)} className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold ${type===t.id?"bg-[#00ff88] text-black":"bg-[#03070a] text-[#b8d0c6] border border-[#17352a]"}`}><t.icon size={14}/>{t.label}</button>)}</div></fieldset>
-              <fieldset><legend className="mono mb-1.5 text-[10px] tracking-widest text-[#8aa89b]">TIMEFRAME</legend><div className="flex flex-wrap gap-1.5">{TIMEFRAMES.map(t=><button key={t} onClick={()=>setTf(t)} className={`rounded-lg px-3 py-2 text-xs font-bold ${tf===t?"bg-white text-black":"bg-[#03070a] text-[#b8d0c6] border border-[#17352a]"}`}>{t}</button>)}</div></fieldset>
-              <fieldset><legend className="mono mb-1.5 text-[10px] tracking-widest text-[#8aa89b]">MÉDIAS MÓVEIS</legend><div className="flex flex-wrap gap-3">{([7,25,99] as const).map(p=><label key={p} className="flex cursor-pointer items-center gap-1.5 text-xs font-bold"><input type="checkbox" checked={showMA[p]} onChange={e=>setShowMA(s=>({...s,[p]:e.target.checked}))} className="h-4 w-4 accent-[#00ff88]"/> MA({p})</label>)}</div></fieldset>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-[#122a22] pt-3">
-              <label className="flex items-center gap-2 text-xs font-bold">Cor alta <input aria-label="Cor das velas de alta" type="color" value={upColor} onChange={e=>setUpColor(e.target.value)}/><span className="mono text-[#8aa89b]">{upColor}</span></label>
-              <label className="flex items-center gap-2 text-xs font-bold">Cor baixa <input aria-label="Cor das velas de baixa" type="color" value={downColor} onChange={e=>setDownColor(e.target.value)}/><span className="mono text-[#8aa89b]">{downColor}</span></label>
-              <div className="ml-auto flex items-center gap-1.5"><span className="mono mr-1 text-[10px] tracking-widest text-[#8aa89b]">ZOOM</span><button onClick={()=>setZoom(z=>Math.max(0.6,z-0.25))} className="flex items-center gap-1 rounded-lg border border-[#17352a] bg-[#03070a] px-2.5 py-2 text-xs font-bold"><ZoomOut size={14}/> - Zoom</button><span className="mono min-w-[42px] text-center text-xs">{Math.round(zoom*100)}%</span><button onClick={()=>setZoom(z=>Math.min(2.2,z+0.25))} className="flex items-center gap-1 rounded-lg bg-[#00ff88] px-2.5 py-2 text-xs font-black text-black"><ZoomIn size={14}/> + Zoom</button></div>
-            </div>
-            <p className="mt-2 text-[11px] text-[#8aa89b]">Mova o mouse sobre o gráfico para usar o crosshair. {hover?`Vela ${hover.time} • abertura ${fmtPrice(hover.open,coin.decimals)} • fechamento ${fmtPrice(hover.close,coin.decimals)}`:"Passe o mouse para inspecionar uma vela."}</p>
-          </div>
-
-          {/* 3 columns */}
-          <div className="grid gap-3 p-3 sm:p-5 lg:grid-cols-[220px_minmax(0,1fr)_220px]">
-            {/* order book */}
-            <aside className="order-2 rounded-xl border border-[#122a22] bg-[#071016] p-3 lg:order-1">
-              <div className="flex items-center justify-between"><h3 className="text-xs font-black tracking-wider">LIVRO DE ORDENS</h3><Gauge size={15} className="text-[#00ff88]"/></div>
-              <p className="mono mt-1 text-[10px] text-[#8aa89b]">VENDAS • COMPRAS • SPREAD</p>
-              <div className="mt-3 space-y-1">
-                {orderBook.asks.map((r,i)=><div key={i} className="relative overflow-hidden rounded px-1 py-1.5"><span className="absolute inset-y-0 right-0 bg-[#ff3b5c]/12" style={{width:`${(r.total/orderBook.maxTotal)*100}%`}}/><span className="relative flex justify-between mono text-[11px]"><span className="text-[#ff7d91]">{r.price.toFixed(coin.decimals)}</span><span className="text-[#b8d0c6]">{r.qty.toFixed(2)}</span></span></div>)}
-                <div className="rounded-lg bg-[#00ff88]/10 px-2 py-2.5 text-center"><p className="mono text-base font-bold text-[#00ff88]">{fmtPrice(last.close,coin.decimals)}</p><p className="text-[10px] text-[#8aa89b]">PREÇO CENTRAL • SPREAD 0.08%</p></div>
-                {orderBook.bids.map((r,i)=><div key={i} className="relative overflow-hidden rounded px-1 py-1.5"><span className="absolute inset-y-0 right-0 bg-[#00ff88]/12" style={{width:`${(r.total/orderBook.maxTotal)*100}%`}}/><span className="relative flex justify-between mono text-[11px]"><span className="text-[#00ff88]">{r.price.toFixed(coin.decimals)}</span><span className="text-[#b8d0c6]">{r.qty.toFixed(2)}</span></span></div>)}
-              </div>
-              <div className="mt-3 border-t border-[#122a22] pt-2 text-[11px] text-[#8aa89b]">Profundidade simulada para estudo. Sem execução real.</div>
-            </aside>
-
-            {/* chart */}
-            <div className="order-1 lg:order-2">
-              <div className="flex items-center justify-between px-1 pb-2"><span className="flex items-center gap-1.5 text-xs font-bold"><Eye size={14} className="text-[#00ff88]"/> {coin.pair} • {tf} • {visible.length} velas</span><span className="mono text-[11px] text-[#8aa89b]">{coin.name}</span></div>
-              <div ref={wrapRef} className="overflow-hidden rounded-xl border border-[#122a22] bg-[#03070a]">
-                <canvas ref={canvasRef} onMouseMove={onMouse} onMouseLeave={()=>{setCross(null); setHoverIdx(null);}} style={{width:"100%", height:size.h, display:"block", cursor:"crosshair"}} aria-label={`Gráfico de ${coin.pair} no timeframe ${tf}`}/>
-              </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">{showMA[7] && <span className="rounded bg-[#00c8ff]/15 px-2 py-1 text-[10px] font-bold text-[#7adfff]">— MA(7)</span>}{showMA[25] && <span className="rounded bg-[#ffcc00]/15 px-2 py-1 text-[10px] font-bold text-[#ffdd55]">— MA(25)</span>}{showMA[99] && <span className="rounded bg-[#a78bfa]/15 px-2 py-1 text-[10px] font-bold text-[#c4b5fd]">— MA(99)</span>}<span className="rounded bg-white/5 px-2 py-1 text-[10px] text-[#8aa89b]">Cores: alta {upColor} • baixa {downColor}</span></div>
-            </div>
-
-            {/* coins */}
-            <aside className="order-3 rounded-xl border border-[#122a22] bg-[#071016] p-3">
-              <div className="flex items-center justify-between"><h3 className="text-xs font-black tracking-wider">MOEDAS</h3><Search size={15} className="text-[#8aa89b]"/></div>
-              <p className="mono mt-1 text-[10px] text-[#8aa89b]">CLIQUE PARA TROCAR O PAR</p>
-              <div className="mt-3 space-y-2">
-                {COINS.map(c=>{
-                  const active=c.symbol===coin.symbol;
-                  return <button key={c.symbol} onClick={()=>selectCoin(c)} aria-pressed={active} className={`w-full rounded-xl border px-3 py-3 text-left transition ${active?"border-[#00ff88] bg-[#00ff88]/10 shadow-[0_0_0_1px_#00ff88]":"border-[#122a22] bg-[#03070a] hover:border-[#24473a]"}`}>
-                    <span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2"><span className={`grid h-8 w-8 place-items-center rounded-full text-xs font-black ${active?"bg-[#00ff88] text-black":"bg-white/10 text-white"}`}>{c.symbol[0]}</span><span><span className="block text-sm font-extrabold">{c.symbol} <span className="text-[10px] font-medium text-[#8aa89b]">/ {c.pair.split("/")[1]}</span></span><span className="block text-[11px] text-[#8aa89b]">{c.name}</span></span></span><span className={`text-xs font-bold ${c.change>=0?"text-[#00ff88]":"text-[#ff7d91]"}`}>{c.change>=0?"▲":"▼"} {Math.abs(c.change).toFixed(2)}%</span></span>
-                    <span className="mono mt-2 block text-sm font-bold [overflow-wrap:anywhere]">{fmtPrice(c.base,c.decimals)}</span>
-                    <span className="mt-1 block text-[10px] text-[#8aa89b]">Vol. {c.vol} {active?"• SELECIONADO":""}</span>
-                  </button>;
-                })}
-              </div>
-              <p className="mt-3 rounded-lg bg-[#03070a] p-2 text-[11px] leading-relaxed text-[#8aa89b]">A troca gera novas velas, novo livro de ordens e novas médias.</p>
-            </aside>
-          </div>
-
-          {/* MA cards */}
-          <div className="grid gap-3 px-3 pb-4 sm:grid-cols-2 sm:px-5 lg:grid-cols-4">
-            {[
-              {label:"MA(7)", value:ma7, hint:"Curto prazo • 7 velas", color:"#00c8ff"},
-              {label:"MA(25)", value:ma25, hint:"Médio prazo • 25 velas", color:"#ffcc00"},
-              {label:"MA(99)", value:ma99, hint:"Longo prazo • 99 velas", color:"#a78bfa"},
-              {label:"VOLUME", value:volume, hint:"Soma das velas visíveis", color:"#00ff88"},
-            ].map(card=>(
-              <article key={card.label} className="rounded-xl border border-[#122a22] bg-[#071016] p-4"><div className="flex items-center justify-between"><p className="mono text-[11px] tracking-widest text-[#8aa89b]">{card.label}</p><Volume2 size={15} style={{color:card.color}}/></div><p className="mono mt-2 text-[clamp(18px,3vw,24px)] font-bold [overflow-wrap:anywhere]">{card.label==="VOLUME"?`${formatBRL(card.value||0,0)} ${coin.symbol}`:card.value?fmtPrice(card.value,coin.decimals):"—"}</p><p className="mt-1 text-[11px] text-[#8aa89b]">{card.hint}</p>{card.label!=="VOLUME" && card.value && <p className={`mt-2 text-xs font-bold ${last.close>=(card.value||0)?"text-[#00ff88]":"text-[#ff7d91]"}`}>Preço {last.close>=(card.value||0)?"acima":"abaixo"} da média • {Math.abs(((last.close-(card.value||0))/(card.value||1))*100).toFixed(2)}%</p>}</article>
-            ))}
-          </div>
-        </section>
-
-        <footer className="mt-6 rounded-2xl border border-[#122a22] bg-[#071016] p-4 text-center text-sm leading-relaxed text-[#b8d0c6]">
-          <p className="[overflow-wrap:anywhere]">Para trocar a moeda, clique na lista à direita. Para trocar o visual, use <strong className="text-white">Tipo / Timeframe / MA / Cores</strong> acima — tudo sem recarregar a página.</p>
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-2 text-[11px] text-[#8aa89b]"><span className="flex items-center gap-1"><Zap size={12} className="text-[#00ff88]"/> CRYPY MARKET NEWS</span><span>•</span><span>Conteúdo educacional</span><span>•</span><span>Simulação visual</span><span>•</span><span>Sem recomendação financeira</span></p>
-          <p className="mono mt-3 text-[10px] tracking-widest text-[#5f7a6e]">COMEIA • WEB3 • {new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"long",year:"numeric"}).format(now).toUpperCase()}</p>
-        </footer>
-      </main>
+  return <section id="ao-vivo" className="mt-5 rounded-2xl overflow-hidden border border-[#173f2b] bg-[#050d09]">
+    <div className="flex flex-wrap items-end justify-between gap-3 px-4 sm:px-6 pt-5">
+      <div><p className="text-[11px] tracking-[0.24em] text-[#00ff88] font-bold">● AO VIVO • SIMULAÇÃO EDUCACIONAL</p><h2 className="display text-3xl sm:text-5xl mt-1">GRÁFICO <span className="text-[#00ff88]">SINCRONIZADO</span></h2><p className="text-[#9fc8b3] text-sm mt-1">O gráfico acompanha o relógio de Brasília. Os valores são uma simulação visual, não cotação real.</p></div><Clock/>
     </div>
-  );
+    <div className="px-3 sm:px-5 pb-4 pt-4 flex flex-wrap gap-2 items-center">
+      <div className="flex bg-[#07160f] border border-[#214f38] rounded-full p-1">{(["candles","line","bars"] as ChartType[]).map(t=><button key={t} onClick={()=>setType(t)} className={`px-3 py-1.5 rounded-full text-xs font-bold ${type===t?"bg-[#00ff88] text-black":"text-[#c9ead6]"}`}>{t==="candles"?"Candles":t==="line"?"Linha":"Barras"}</button>)}</div>
+      <div className="flex items-center gap-1"><button onClick={()=>setZoom(z=>Math.max(0.7,z-0.25))} className="chip w-9 h-9 rounded-full font-black">−</button><span className="mono text-xs px-1">ZOOM {zoom.toFixed(2)}×</span><button onClick={()=>setZoom(z=>Math.min(2.4,z+0.25))} className="chip w-9 h-9 rounded-full font-black">+</button></div>
+      <button onClick={()=>{setRefresh(r=>r+1); setTick(0);}} className="flex items-center gap-2 bg-[#00ff88] text-black px-4 h-9 rounded-full text-xs font-black"><RefreshCw size={15}/> ATUALIZAR</button>
+      <div className="mono text-[11px] flex gap-3 ml-auto"><span className="text-[#ffd166]">MA(7) {fmt(ma(live,7,live.length-1)??0,sym)}</span><span className="text-[#7cc7ff]">MA(25) {fmt(ma(live,25,live.length-1)??0,sym)}</span><span className="text-[#c39bff]">MA(99) —</span></div>
+    </div>
+    <div className="grid lg:grid-cols-[220px_1fr_180px] border-t border-[#173f2b]">
+      <div className="p-4 border-b lg:border-b-0 lg:border-r border-[#173f2b] order-2 lg:order-1">
+        <p className="text-xs font-black tracking-widest text-[#9fc8b3]">LIVRO DE ORDENS</p>
+        <div className="mono text-[11px] mt-3"><div className="flex justify-between text-[#9fc8b3]"><span>Preço</span><span>Qtd.</span></div>
+          <div className="mt-2 space-y-1">{orders.asks.map((o,i)=><div key={i} className="flex justify-between text-[#ff7d95]"><span>{fmt(o.price,sym)}</span><span>{o.qty.toFixed(3)}</span></div>)}</div>
+          <div className="my-2 py-2 border-y border-[#173f2b] text-center text-sm font-black text-[#00ff88]">{fmt(last.close,sym)} <span className={ch.up?"text-[#00ff88]":"text-[#ff4d6d]"}>{ch.v}</span></div>
+          <div className="space-y-1">{orders.bids.map((o,i)=><div key={i} className="flex justify-between text-[#00ff88]"><span>{fmt(o.price,sym)}</span><span>{o.qty.toFixed(3)}</span></div>)}</div>
+        </div><p className="text-[11px] text-[#9fc8b3] mt-4">Vendas em vermelho. Compras em verde. Ilustração educacional.</p>
+      </div>
+      <div className="p-3 sm:p-4 order-1 lg:order-2 min-w-0"><canvas ref={canvasRef} className="w-full h-[300px] sm:h-[360px] rounded-xl border border-[#173f2b] block"/><div className="flex justify-between mono text-[10px] text-[#9fc8b3] mt-2"><span>48 PERÍODOS • {pairName[sym]}</span><span>MÉDIA MÓVEL: 7 / 25 / 99</span></div></div>
+      <div className="p-4 border-t lg:border-t-0 lg:border-l border-[#173f2b] order-3">
+        <p className="text-xs font-black tracking-widest text-[#9fc8b3]">MOEDAS</p><p className="text-[11px] text-[#9fc8b3] mt-1">Toque para trocar o par.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2 mt-3">{(Object.keys(basePrice) as SymbolKey[]).map(k=><button key={k} onClick={()=>{setSym(k); setRefresh(r=>r+1);}} className={`rounded-xl border p-2 sm:p-3 text-left min-w-0 ${sym===k?"bg-[#00ff88] text-black border-[#00ff88]":"border-[#214f38] bg-[#07160f]"}`}><div className="font-black text-sm">{k}</div><div className={`mono text-[9px] sm:text-[10px] leading-tight [overflow-wrap:anywhere] ${sym===k?"text-black/70":"text-[#9fc8b3]"}`}>{fmt(k===sym?last.close:basePrice[k],k)}</div><div className={`text-[10px] font-bold [overflow-wrap:anywhere] ${changeMap[k].up?"text-[#00ff88]":"text-[#ff4d6d]"} ${sym===k?"!text-black":""}`}>{changeMap[k].v}</div></button>)}</div>
+      </div>
+    </div>
+  </section>
+}
+
+function SubfolderMenu({onHome,onGo,onHistoria,active}:{onHome:()=>void; onGo:(id:string)=>void; onHistoria:()=>void; active?:string}){
+  return <nav aria-label="12 subpastas do PORTAL CRYPY NEWS" className="card rounded-3xl p-4 sm:p-5">
+    <p className="text-[11px] tracking-[0.22em] font-black text-[#00ff88]">PORTAL CRYPY NEWS • MENU</p>
+    <p className="text-xs text-[#9fc8b3] mt-1">12 subpastas • cada uma é uma página própria.</p>
+    <div className="mt-4 space-y-1">
+      <button onClick={onHome} className="w-full flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-[#07160f]"><Home size={16} className="text-[#00ff88]"/> Home</button>
+      {sections.map(s=><button key={s.id} onClick={()=>onGo(s.id)} className={`w-full flex items-start gap-2 rounded-xl px-3 py-2.5 text-left ${active===s.id?"bg-[#00ff88] text-black":"hover:bg-[#07160f]"}`}><span className="text-lg leading-none shrink-0">{s.emoji}</span><span className="min-w-0"><span className={`block text-[11px] mono ${active===s.id?"text-black/70":"text-[#00ff88]"}`}>{s.id} • {s.slug}</span><span className="block text-sm font-bold leading-tight [overflow-wrap:anywhere]">{s.title}</span></span><ChevronRight size={15} className="ml-auto shrink-0 mt-1"/></button>)}
+      <button onClick={onHistoria} className="w-full flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-[#07160f]"><History size={16} className="text-[#00ff88]"/> 13ª Seção • História</button>
+    </div>
+    <p className="mt-4 rounded-xl bg-[#03070a] border border-[#ffd16666] px-3 py-2 text-[11px] text-[#ffd166] leading-relaxed">Conteúdo educacional. Não é recomendação financeira.</p>
+  </nav>
+}
+
+function SectionPage({section,onHome,onGo,onHistoria}:{section:Section; onHome:()=>void; onGo:(id:string)=>void; onHistoria:()=>void}){
+  const others = sections.filter(s=>s.id!==section.id);
+  return <main className="max-w-[1280px] mx-auto px-3 sm:px-6 pb-16">
+    <div className="flex flex-wrap items-center gap-2 mt-5">
+      <button onClick={onHome} className="flex items-center gap-2 text-sm text-[#9fc8b3] hover:text-[#00ff88]"><ArrowLeft size={17}/> Voltar para Home</button>
+      <span className="text-[#214f38]">•</span><span className="mono text-xs text-[#9fc8b3] [overflow-wrap:anywhere]">PORTAL CRYPY NEWS {section.slug}</span>
+    </div>
+    <div className="grid lg:grid-cols-[300px_1fr] gap-4 mt-4 items-start">
+      <aside className="lg:sticky lg:top-[132px]"><SubfolderMenu onHome={onHome} onGo={onGo} onHistoria={onHistoria} active={section.id}/></aside>
+      <div className="min-w-0">
+        <div className="rounded-3xl border border-[#173f2b] overflow-hidden bg-[#07160f]">
+          <div className="p-5 sm:p-9">
+            <div className="flex flex-wrap items-center gap-2"><span className="chip rounded-full px-3 py-1 text-[11px] tracking-[0.2em] text-[#00ff88] font-bold">SUBPASTA {section.id} • {section.tag}</span><span className="mono text-xs text-[#9fc8b3]">{section.slug}</span></div>
+            <div className="flex items-start gap-3 mt-4"><span className="text-5xl sm:text-6xl leading-none shrink-0" aria-hidden="true">{section.emoji}</span><h1 className="display text-4xl sm:text-6xl leading-[0.95] [overflow-wrap:anywhere]">{section.title}</h1></div>
+            <p className="text-[#c9ead6] text-base sm:text-lg max-w-3xl mt-4">{section.desc} Aqui, o ritmo é de aprendizado: contexto primeiro, decisão depois.</p>
+            <p className="mt-4 text-xs bg-[#03070a] border border-[#ffd16666] text-[#ffd166] rounded-xl px-3 py-2 inline-block">Conteúdo educacional. Não é recomendação financeira. Não é recomendação de investimento.</p>
+            <div className="mt-5 flex flex-wrap gap-2"><span className="text-xs font-black tracking-widest text-[#9fc8b3] w-full">NESTA SUBPASTA</span>{section.topics.map(t=><span key={t} className="chip rounded-full px-3 py-1.5 text-xs font-bold">{t}</span>)}</div>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4 mt-4">
+          <article className="card rounded-3xl p-5 sm:p-6"><p className="text-[#00ff88] text-xs font-black tracking-widest">DESTAQUE</p><h2 className="text-2xl font-black mt-2 leading-tight">O que observar nesta subpasta</h2><p className="text-[#c9ead6] mt-2 leading-relaxed">{section.destaque}</p><div className="mt-4 flex gap-2 flex-wrap"><span className="chip rounded-full px-3 py-1 text-xs">Fonte</span><span className="chip rounded-full px-3 py-1 text-xs">Contexto</span><span className="chip rounded-full px-3 py-1 text-xs">Cautela</span></div></article>
+          <article className="card rounded-3xl p-5 sm:p-6"><p className="text-[#00ff88] text-xs font-black tracking-widest">ARTIGO 01</p><h2 className="text-2xl font-black mt-2 leading-tight">Informação primeiro. Decisão depois.</h2><p className="text-[#c9ead6] mt-2 leading-relaxed">{section.artigo}</p></article>
+          <article className="card rounded-3xl p-5 sm:p-6"><p className="text-[#ffd166] text-xs font-black tracking-widest">TUTORIAL</p><h2 className="text-2xl font-black mt-2 leading-tight">Passo a passo, sem pular etapas</h2><ol className="text-[#c9ead6] mt-3 space-y-2 list-decimal pl-5">{section.tutorial.map((t,i)=><li key={i}>{t}</li>)}</ol></article>
+          <article className="card rounded-3xl p-5 sm:p-6 border-[#ff4d6d66]"><p className="text-[#ff4d6d] text-xs font-black tracking-widest">ALERTA</p><h2 className="text-2xl font-black mt-2 leading-tight">Desconfie do que parece urgente demais</h2><p className="text-[#c9ead6] mt-2 leading-relaxed">{section.alerta}</p><button onClick={()=>onGo("12")} className="mt-4 bg-[#ff4d6d] text-white px-4 py-2 rounded-full text-xs font-black">IR PARA ALERTAS • SUBPASTA 12</button></article>
+        </div>
+
+        <div className="card rounded-3xl p-5 sm:p-6 mt-4"><h3 className="text-xl font-black">Conteúdo desta subpasta</h3><ul className="mt-3 grid sm:grid-cols-2 gap-2">{section.topics.map((t,i)=><li key={t} className="flex gap-2 text-sm text-[#c9ead6]"><span className="mono text-[#00ff88] font-black">{section.id}.{i+1}</span><span className="[overflow-wrap:anywhere]">{t}</span></li>)}</ul></div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3"><h3 className="text-xl font-black">Explorar as outras 11 subpastas</h3><div className="flex gap-2"><button onClick={onHome} className="border border-[#214f38] px-4 py-2 rounded-full text-xs font-black">HOME</button><button onClick={onHistoria} className="bg-[#00ff88] text-black px-4 py-2 rounded-full text-xs font-black">HISTÓRIA • 13ª SEÇÃO</button></div></div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-3">{others.map(s=><button key={s.id} onClick={()=>onGo(s.id)} className="card rounded-2xl p-4 text-left"><span className="text-2xl" aria-hidden="true">{s.emoji}</span><span className="block mono text-[#00ff88] text-xs mt-2">{s.id} • {s.slug}</span><span className="block font-bold mt-1 leading-tight [overflow-wrap:anywhere]">{s.title}</span><span className="block text-xs text-[#9fc8b3] mt-1">Entrar na subpasta →</span></button>)}</div>
+        <p className="mt-4 text-xs text-[#9fc8b3]">Você está em PORTAL CRYPY NEWS {section.slug}. Use o menu lateral para ir para Home, qualquer uma das 12 subpastas ou a História.</p>
+      </div>
+    </div>
+  </main>
+}
+
+function HistoryPage({onHome,onGo}:{onHome:()=>void; onGo:(id:string)=>void}){
+  return <main className="max-w-[1280px] mx-auto px-3 sm:px-6 pb-16">
+    <button onClick={onHome} className="mt-5 flex items-center gap-2 text-sm text-[#9fc8b3] hover:text-[#00ff88]"><ArrowLeft size={17}/> Voltar para Home</button>
+    <div className="mt-4 rounded-[28px] overflow-hidden border border-[#173f2b] relative min-h-[360px] sm:min-h-[430px]"><img src={studio} alt="Estúdio PORTAL CRYPY NEWS com bancada verde e telas" className="absolute inset-0 w-full h-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-[#03070a] via-[#03070a66] to-transparent"/><div className="relative p-5 sm:p-9 pt-32 sm:pt-48"><span className="bg-[#00ff88] text-black text-[11px] font-black tracking-[0.2em] px-3 py-1 rounded-full">13ª SEÇÃO • HISTÓRIA • PORTAL CRYPY NEWS</span><h1 className="display text-4xl sm:text-6xl leading-[0.95] mt-3">A HISTÓRIA DO<br/><span className="text-[#00ff88]">PORTAL CRYPY NEWS</span></h1><p className="max-w-2xl text-[#d7f7e5] mt-3">Uma história sobre aprender antes de decidir — e sobre uma colmeia que cresce quando compartilha conhecimento com responsabilidade.</p></div></div>
+    <div className="grid md:grid-cols-2 gap-4 mt-4">{chapters.map(c=><article key={c.n} className="card rounded-3xl p-5 sm:p-6 flex gap-4"><span className="display text-4xl text-[#00ff88] shrink-0">{c.n}</span><div><h2 className="font-black text-xl leading-tight">{c.t}</h2><p className="text-[#c9ead6] mt-2 leading-relaxed">{c.d}</p></div></article>)}</div>
+    <h2 className="display text-3xl sm:text-4xl mt-12">PERSONAGENS</h2>
+    <div className="grid md:grid-cols-2 gap-4 mt-4">
+      <article className="card rounded-3xl overflow-hidden"><img src={reporter} alt="CRYPY, apresentador de cristal verde, na bancada" className="w-full h-[290px] object-cover"/><div className="p-5"><h3 className="text-2xl font-black">CRYPY</h3><p className="text-[#00ff88] font-bold mt-1">“Informação primeiro. Decisão depois.”</p><p className="text-[#c9ead6] mt-2">Apresentador de cristal verde, com núcleo galáxia. Transforma temas complexos em conversa clara e calma.</p></div></article>
+      <article className="card rounded-3xl overflow-hidden"><img src={dolaTerno} alt="Dola AI, inteligência da bancada" className="w-full h-[290px] object-cover"/><div className="p-5"><h3 className="text-2xl font-black">Dola AI / BABY I.A.</h3><p className="text-[#00ff88] font-bold mt-1">“Dados organizados, mente tranquila.”</p><p className="text-[#c9ead6] mt-2">A inteligência da bancada. Organiza dados, resume o essencial e ajuda a manter o foco no que realmente importa.</p></div></article>
+    </div>
+    <div className="card rounded-3xl p-5 sm:p-6 mt-4 grid md:grid-cols-[180px_1fr] gap-5 items-center"><img src={moeda} alt="Moeda CRYPY-WEB 3.1" className="w-full md:w-[180px] h-[160px] object-cover rounded-2xl"/><div><p className="text-xs font-black tracking-widest text-[#ffd166]">ECOSSISTEMA</p><h3 className="text-2xl font-black mt-1">Moeda CRYPY-WEB 3.1</h3><p className="text-[#c9ead6] mt-2">O símbolo da passagem do conteúdo para o ecossistema: aprender, criar, participar e construir a CRYPY-LAND com a comunidade.</p></div></div>
+    <h2 className="display text-3xl sm:text-4xl mt-12">GALERIA DO ESTÚDIO</h2><p className="text-[#9fc8b3] text-sm mt-1">A bancada, os bastidores e os personagens que dão vida ao portal.</p>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+      {[{src:reporterVertical,alt:"CRYPY repórter em retrato vertical"},{src:dolaControle,alt:"Dola AI na sala de controle"},{src:dolaPalco,alt:"Dola AI no palco do estúdio"},{src:dolaEspaco,alt:"Dola AI em cenário espacial"}].map((im,i)=><figure key={i} className="rounded-2xl overflow-hidden border border-[#173f2b] bg-[#07160f]"><img src={im.src} alt={im.alt} className="w-full h-[250px] sm:h-[300px] object-cover"/><figcaption className="p-3 text-xs text-[#c9ead6]">{im.alt}</figcaption></figure>)}
+    </div>
+    <h2 className="display text-3xl sm:text-4xl mt-12">CONTINUAR EXPLORANDO</h2>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">{sections.slice(0,4).map(s=><button key={s.id} onClick={()=>onGo(s.id)} className="card rounded-2xl p-4 text-left"><span className="text-2xl">{s.emoji}</span><span className="block mono text-[#00ff88] text-xs mt-2">{s.id}</span><span className="block font-bold mt-1 leading-tight">{s.title}</span></button>)}</div>
+  </main>
+}
+
+export default function App(){
+  const [page,setPage]=useState<string>("home");
+  const [query,setQuery]=useState("");
+  const [menuOpen,setMenuOpen]=useState(false);
+  const go=(p:string)=>{ setPage(p); setMenuOpen(false); window.scrollTo({top:0,behavior:"smooth"}); };
+  const filtered=sections.filter(s=>s.title.toLowerCase().includes(query.toLowerCase())||s.desc.toLowerCase().includes(query.toLowerCase())||s.id.includes(query)||s.slug.includes(query.toLowerCase()));
+  const activeSection=sections.find(s=>s.id===page);
+  return <div data-safe-area-inset-root style={{boxSizing:"border-box",paddingTop:"var(--safe-area-inset-top)"}} className="min-h-[100dvh] bg-[#03070a] text-[#eafff3] overflow-x-clip">
+    <header data-safe-area-sticky-top style={{top:"var(--safe-area-inset-top)"}} className="sticky z-40 bg-[#03070a]/95 backdrop-blur border-b border-[#173f2b]">
+      <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-[64px] flex items-center gap-2 sm:gap-3">
+        <button onClick={()=>setMenuOpen(v=>!v)} className="lg:hidden w-9 h-9 grid place-items-center rounded-full border border-[#214f38]" aria-label={menuOpen?"Fechar menu das 12 subpastas":"Abrir menu das 12 subpastas"}>{menuOpen?<X size={18}/>:<Menu size={18}/>}</button>
+        <button onClick={()=>go("home")} className="flex items-center gap-2 min-w-0"><span className="w-9 h-9 rounded-lg bg-[#00ff88] text-black grid place-items-center font-black text-lg">C</span><span className="display leading-none text-left"><span className="block text-[19px] sm:text-[22px]">PORTAL <span className="text-[#00ff88]">CRYPY NEWS</span></span><span className="hidden sm:block text-[9px] tracking-[0.28em] text-[#9fc8b3]">ANÁLISE • MERCADO • INFORMAÇÃO</span></span></button>
+        <nav className="ml-auto flex items-center gap-1 sm:gap-2 text-[12px] sm:text-sm font-bold"><button onClick={()=>go("home")} className="px-2 sm:px-3 py-2 rounded-full hover:text-[#00ff88]">HOME</button><button onClick={()=>{go("home"); setTimeout(()=>document.getElementById("noticias")?.scrollIntoView({behavior:"smooth"}),120);}} className="px-2 sm:px-3 py-2 rounded-full hover:text-[#00ff88] flex items-center gap-1"><Newspaper size={14}/> NOTÍCIAS</button><button onClick={()=>go("home")} className="hidden sm:flex px-2 sm:px-3 py-2 rounded-full text-[#00ff88] items-center gap-1"><Radio size={14}/> AO VIVO</button><button onClick={()=>go("historia")} className="hidden md:flex px-3 py-2 rounded-full hover:text-[#00ff88] items-center gap-1"><History size={15}/> HISTÓRIA</button></nav>
+      </div>
+      <div className="border-t border-[#173f2b]"><div className="max-w-[1280px] mx-auto px-3 sm:px-6 py-2 flex gap-2 overflow-x-auto no-scrollbar text-[11px] sm:text-xs font-bold">{sections.map(s=><button key={s.id} onClick={()=>go(s.id)} className={`shrink-0 px-3 py-1.5 rounded-full border ${page===s.id?"bg-[#00ff88] text-black border-[#00ff88]":"border-[#214f38] hover:border-[#00ff88] hover:text-[#00ff88]"}`}><span className="mr-1">{s.emoji}</span>{s.id} • {s.title}</button>)}<button onClick={()=>go("historia")} className="shrink-0 px-3 py-1.5 rounded-full bg-[#00ff88] text-black">HISTÓRIA</button></div></div>
+      {menuOpen && <div className="lg:hidden border-t border-[#173f2b] max-h-[60vh] overflow-y-auto p-3"><SubfolderMenu onHome={()=>go("home")} onGo={(id)=>go(id)} onHistoria={()=>go("historia")} active={page}/></div>}
+    </header>
+
+    {page==="home" && <main className="max-w-[1280px] mx-auto px-3 sm:px-6 pb-16">
+      <section className="mt-4 grid lg:grid-cols-[1.25fr_0.75fr] rounded-[28px] overflow-hidden border border-[#173f2b] bg-[#07160f]">
+        <div className="p-5 sm:p-9"><span className="inline-flex items-center gap-2 bg-[#00ff88]/15 border border-[#00ff88]/40 text-[#00ff88] px-3 py-1 rounded-full text-[11px] font-black tracking-widest"><Zap size={13}/> PORTAL CRYPY NEWS • EM TEMPO REAL</span><h1 className="display text-[42px] leading-[0.9] sm:text-[72px] mt-5">PORTAL<br/><span className="text-[#00ff88]">CRYPY NEWS</span></h1><p className="text-base sm:text-xl text-[#c9ead6] mt-4 max-w-xl">ANÁLISE • MERCADO • INFORMAÇÃO EM TEMPO REAL. Informação primeiro. Decisão depois. Explore as 12 subpastas abaixo.</p><div className="flex flex-wrap gap-2 mt-6"><button onClick={()=>document.getElementById("ao-vivo")?.scrollIntoView({behavior:"smooth"})} className="bg-[#00ff88] text-black px-5 py-3 rounded-full font-black text-sm flex items-center gap-2"><Play size={16}/> VER AO VIVO</button><button onClick={()=>go("historia")} className="border border-[#00ff88] text-[#00ff88] px-5 py-3 rounded-full font-black text-sm">CONHECER A HISTÓRIA</button><button onClick={()=>document.getElementById("noticias")?.scrollIntoView({behavior:"smooth"})} className="border border-[#214f38] text-[#c9ead6] px-5 py-3 rounded-full font-black text-sm">NOTÍCIAS DA INTERNET</button></div><div className="mt-6 flex items-center gap-2 text-sm text-[#9fc8b3]"><Clock3 size={16}/> Atualização contínua • Brasília • Conteúdo educacional</div></div>
+        <div className="relative min-h-[260px]"><img src={studio} alt="Estúdio PORTAL CRYPY NEWS com bancada verde e telas" className="absolute inset-0 w-full h-full object-cover"/><div className="absolute inset-0 bg-gradient-to-r from-[#07160f] to-transparent"/><div className="absolute bottom-4 left-4 right-4 flex gap-2"><span className="bg-black/70 backdrop-blur px-3 py-2 rounded-full text-xs font-bold">● ESTÚDIO CRYPY</span><span className="bg-[#00ff88] text-black px-3 py-2 rounded-full text-xs font-black">NO AR</span></div></div>
+      </section>
+
+      <section className="grid sm:grid-cols-3 gap-3 mt-4" aria-label="Principais moedas">
+        {[{s:"BTC",p:"$74,862.23",v:"▼ -0.03%",up:false},{s:"ETH",p:"$2,126.17",v:"▲ +0.23%",up:true},{s:"USDT",p:"$0.9985",v:"▼ -0.06%",up:false}].map(c=><article key={c.s} className="card rounded-2xl p-4 flex items-center justify-between"><div><p className="text-xs tracking-widest text-[#9fc8b3] font-bold">{c.s} / USDT</p><p className="mono text-2xl sm:text-3xl font-black mt-1">{c.p}</p></div><span className={`flex items-center gap-1 text-sm font-black ${c.up?"text-[#00ff88]":"text-[#ff4d6d]"}`}>{c.up?<ArrowUpRight size={18}/>:<ArrowDownRight size={18}/>} {c.v}</span></article>)}
+      </section>
+
+      <ChartPanel/>
+      <div className="mt-3 rounded-xl border border-[#ffd16666] bg-[#ffd1660d] px-4 py-3 text-xs sm:text-sm text-[#ffd166] flex gap-2"><Newspaper className="shrink-0" size={18}/><p><b>Aviso:</b> Simulação visual educacional. Não é cotação real. Não é recomendação financeira. Não é recomendação de investimento.</p></div>
+      <NewsSection/>
+
+      <section className="mt-12"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[#00ff88] text-xs font-black tracking-[0.24em]">13ª SEÇÃO</p><h2 className="display text-4xl sm:text-5xl mt-1">HISTÓRIA</h2></div><button onClick={()=>go("historia")} className="text-sm font-bold text-[#00ff88] flex items-center gap-1">Ver os 8 capítulos <ChevronRight size={16}/></button></div>
+        <div className="grid md:grid-cols-3 gap-4 mt-5">
+          <button onClick={()=>go("historia")} className="card rounded-3xl overflow-hidden text-left md:row-span-2"><img src={studio} alt="Estúdio PORTAL CRYPY NEWS" className="w-full h-[220px] md:h-[300px] object-cover"/><div className="p-5"><h3 className="text-2xl font-black">O estúdio onde tudo acontece</h3><p className="text-[#c9ead6] mt-2">A bancada, o cristal verde e a colmeia por trás do portal.</p></div></button>
+          <button onClick={()=>go("historia")} className="card rounded-3xl overflow-hidden text-left"><img src={dolaTerno} alt="Dola AI" className="w-full h-[170px] object-cover"/><div className="p-4"><h3 className="font-black text-lg">Dola AI</h3><p className="text-sm text-[#9fc8b3]">Dados organizados, mente tranquila.</p></div></button>
+          <button onClick={()=>go("historia")} className="card rounded-3xl overflow-hidden text-left"><img src={reporter} alt="CRYPY apresentador" className="w-full h-[170px] object-cover"/><div className="p-4"><h3 className="font-black text-lg">CRYPY</h3><p className="text-sm text-[#9fc8b3]">Informação primeiro. Decisão depois.</p></div></button>
+          <button onClick={()=>go("historia")} className="card rounded-3xl overflow-hidden text-left md:col-span-2"><div className="grid sm:grid-cols-[170px_1fr]"><img src={moeda} alt="Moeda CRYPY-WEB 3.1" className="w-full h-[150px] sm:h-full object-cover"/><div className="p-5"><h3 className="font-black text-lg">Moeda CRYPY-WEB 3.1</h3><p className="text-sm text-[#c9ead6] mt-1">Do conteúdo para o ecossistema — e para a CRYPY-LAND.</p><span className="inline-block mt-3 text-xs font-black text-[#00ff88]">ABRIR HISTÓRIA →</span></div></div></button>
+        </div>
+      </section>
+
+      <section className="mt-14" id="subpastas"><div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3"><div><p className="text-[#00ff88] text-xs font-black tracking-[0.24em]">EXPLORE O PORTAL • 12 SUBPASTAS</p><h2 className="display text-4xl sm:text-5xl mt-1">EXPLORE AS 12 SEÇÕES</h2><p className="text-sm text-[#9fc8b3] mt-2">Cada card abre a página da subpasta: /01 a /12.</p></div><label className="flex items-center gap-2 bg-[#07160f] border border-[#214f38] rounded-full px-4 py-2.5 w-full sm:w-[300px]"><Search size={17} className="text-[#9fc8b3]"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar subpasta..." className="bg-transparent outline-none text-sm w-full placeholder:text-[#7ea793]"/></label></div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">{filtered.map(s=>{ const Icon=s.icon; return <article key={s.id} className="section-btn card rounded-3xl p-5 flex flex-col"><div className="flex justify-between items-start"><span className="flex items-center gap-2"><span className="text-3xl leading-none" aria-hidden="true">{s.emoji}</span><span className="mono text-[#00ff88] font-black">{s.id}</span></span><span className="w-10 h-10 rounded-xl bg-[#00ff88]/15 grid place-items-center text-[#00ff88]"><Icon size={20}/></span></div><p className="mono text-[11px] text-[#9fc8b3] mt-3 [overflow-wrap:anywhere]">{s.slug}</p><h3 className="font-black text-xl leading-tight mt-1 [overflow-wrap:anywhere]">{s.title}</h3><p className="text-sm text-[#9fc8b3] mt-2 leading-relaxed flex-1">{s.desc}</p><div className="flex flex-wrap gap-1.5 mt-3">{s.topics.slice(0,3).map(t=><span key={t} className="chip rounded-full px-2 py-0.5 text-[11px]">{t}</span>)}</div><button onClick={()=>go(s.id)} className="mt-4 bg-[#00ff88] text-black px-4 py-2.5 rounded-full text-xs font-black self-start">ENTRAR NA SUBPASTA →</button></article>})}</div>
+        {filtered.length===0 && <p className="mt-5 text-[#9fc8b3]">Nenhuma subpasta encontrada. Tente outro termo.</p>}
+      </section>
+    </main>}
+
+    {page==="historia" && <HistoryPage onHome={()=>go("home")} onGo={(id)=>go(id)}/>}
+    {activeSection && <SectionPage section={activeSection} onHome={()=>go("home")} onGo={(id)=>go(id)} onHistoria={()=>go("historia")}/>}
+    <footer className="border-t border-[#173f2b] bg-[#020503]"><div className="max-w-[1280px] mx-auto px-3 sm:px-6 py-8 flex flex-col sm:flex-row gap-4 justify-between"><div><p className="display text-xl">PORTAL <span className="text-[#00ff88]">CRYPY NEWS</span></p><p className="text-xs text-[#9fc8b3] mt-1">Informação primeiro. Decisão depois.</p></div><p className="text-xs text-[#9fc8b3] max-w-md leading-relaxed">Conteúdo educacional. Simulação visual. Não é cotação real, não é recomendação financeira e não é recomendação de investimento.</p></div></footer>
+  </div>
 }
