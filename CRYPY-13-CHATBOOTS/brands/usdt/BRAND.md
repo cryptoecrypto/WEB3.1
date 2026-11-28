@@ -14,7 +14,7 @@ Estado da identidade: proposta para revisão; não homologada.
 ## Direção visual
 - Base obrigatória: preto/grafite e verde-neon CRYPY (#00FF88).
 - Cor de acento individual: #26A17B — complementar, nunca substitui a cor principal CRYPY.
-- Composição: false
+- Composição: Balança geométrica simétrica em verde-esmeralda e grafite, com eixo central estável e dois pratos equilibrados; sem símbolos monetários que sugiram garantia de valor.
 - Tipografia sugerida: sans-serif geométrica, legível; títulos semibold e texto regular.
 - Aplicações propostas: avatar, cartão do agente, cabeçalho de perfil e documentação. Aplicar em páginas exige aprovação própria.
 
