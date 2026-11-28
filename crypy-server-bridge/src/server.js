@@ -3,11 +3,36 @@
 import http from 'node:http';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createBaby } from './baby.js';
 import { LedgerError } from './ledger.js';
 import { PolicyError } from './policy.js';
 
 const MAX_BODY = 1024 * 1024;
+const SESSION_TTL = 8 * 60 * 60 * 1000;
+
+function cookieValue(req, name) {
+  const raw = req.headers.cookie || '';
+  const part = raw.split(';').map((x) => x.trim()).find((x) => x.startsWith(name + '='));
+  return part ? decodeURIComponent(part.slice(name.length + 1)) : null;
+}
+
+function authorized(req, sessions) {
+  const bearer = (req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+  const apiToken = process.env.CRYPY_MEMORY_API_TOKEN || '';
+  if (apiToken && bearer && bearer.length === apiToken.length && timingSafeEqual(Buffer.from(bearer), Buffer.from(apiToken))) return true;
+  const sid = cookieValue(req, 'baby_session');
+  const expires = sid ? sessions.get(sid) : null;
+  if (expires && expires > Date.now()) return true;
+  if (sid) sessions.delete(sid);
+  return false;
+}
+
+function requireSession(req, res, sessions) {
+  if (authorized(req, sessions)) return true;
+  json(res, 401, { ok: false, error: 'sessão BABY necessária' });
+  return false;
+}
 
 function json(res, code, obj) {
   const body = JSON.stringify(obj, null, 2);
@@ -34,11 +59,37 @@ async function readBody(req) {
 export async function createServer({ baby = null, ...overrides } = {}) {
   const b = baby || (await createBaby(overrides));
   const indexFile = path.join(b.config.projectRoot, 'public', 'index.html');
+  const sessions = new Map();
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://nucleo.local');
     const p = url.pathname;
     try {
+      if (req.method === 'POST' && p === '/api/auth/session') {
+        const body = await readBody(req);
+        const expected = process.env.CRYPY_MEMORY_ACCESS_PASSWORD || '';
+        if (!expected) return json(res, 503, { ok: false, error: 'CRYPY_MEMORY_ACCESS_PASSWORD não configurada no servidor' });
+        const supplied = String(body.password || '');
+        const a = Buffer.from(supplied);
+        const z = Buffer.from(expected);
+        if (a.length !== z.length || !timingSafeEqual(a, z)) return json(res, 401, { ok: false, error: 'senha BABY inválida' });
+        const sid = randomBytes(32).toString('hex');
+        sessions.set(sid, Date.now() + SESSION_TTL);
+        const secure = req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+        res.setHeader('set-cookie', 'baby_session=' + encodeURIComponent(sid) + '; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800' + secure);
+        return json(res, 200, { ok: true, expiresIn: SESSION_TTL / 1000 });
+      }
+      if (req.method === 'GET' && p === '/api/dropbox/callback') {
+        const result = await b.dropbox.callback({ code: url.searchParams.get('code'), state: url.searchParams.get('state') });
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+        return res.end('<!doctype html><meta charset="utf-8"><title>Dropbox conectado</title><p>Dropbox autorizado para a memória BABY. Você pode fechar esta janela.</p>');
+      }
+      if (req.method === 'GET' && p === '/api/dropbox/connect') {
+        if (!requireSession(req, res, sessions)) return;
+        const target = await b.dropbox.connectUrl();
+        res.writeHead(302, { location: target, 'cache-control': 'no-store' });
+        return res.end();
+      }
       if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
         const html = await fsp.readFile(indexFile, 'utf8');
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
@@ -48,6 +99,35 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
       if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
       if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
+      if (req.method === 'GET' && p === '/api/memory/status') {
+        if (!requireSession(req, res, sessions)) return;
+        return json(res, 200, { memory: await b.operationalMemory.status(), dropbox: await b.dropbox.status(), timeline: await b.operationalMemory.timeline({ limit: 20 }) });
+      }
+      if (req.method === 'GET' && p === '/api/memory/context') {
+        if (!requireSession(req, res, sessions)) return;
+        return json(res, 200, await b.prepareContext(url.searchParams.get('q') || '', { limit: Math.min(Number(url.searchParams.get('limit') || 8), 20) }));
+      }
+      if (req.method === 'POST' && p === '/api/memory/records') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        const args = body.args || {};
+        let data;
+        switch (body.action) {
+          case 'records.list': data = await b.operationalMemory.list({ limit: args.limit || 1000, offset: args.offset || 0 }); break;
+          case 'records.create': data = await b.operationalMemory.create(args.value, args.id); break;
+          case 'records.replace': data = await b.operationalMemory.replace(args.id, args.value); break;
+          case 'records.delete': data = await b.operationalMemory.remove(args.id); break;
+          case 'memory.context': data = await b.prepareContext(args.query || '', { limit: args.limit || 8 }); break;
+          case 'memory.capture': data = await b.operationalMemory.captureConversation(args); break;
+          case 'memory.backup': data = await b.operationalMemory.backup(); break;
+          case 'memory.sync': data = await b.dropbox.sync(b.operationalMemory); break;
+          case 'memory.restore': data = await b.dropbox.restoreLatest(b.operationalMemory); break;
+          case 'dropbox.status': data = await b.dropbox.status(); break;
+          case 'memory.timeline': data = await b.operationalMemory.timeline({ limit: args.limit || 50 }); break;
+          default: return json(res, 400, { ok: false, error: 'ação de memória desconhecida' });
+        }
+        return json(res, 200, { ok: true, data });
+      }
       if (req.method === 'GET' && p === '/api/memory/search') {
         const q = url.searchParams.get('q') || '';
         const limit = Math.min(Number(url.searchParams.get('limit') || 10), 50);
