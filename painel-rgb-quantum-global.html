@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>CRYPY — PAINEL RGB QUANTUM</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050907;color:#eafff2;font-family:system-ui,sans-serif}
+.top{height:54px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#07110d;border-bottom:1px solid #00ff8866}
+.top a{color:#00ff88;text-decoration:none;font-weight:800}.top strong{letter-spacing:.08em}
+#rgb-panel-frame{display:block;width:100%;height:calc(100vh - 54px);min-height:620px;border:0;background:#050907}
+@media(max-width:600px){.top{height:48px}#rgb-panel-frame{height:calc(100vh - 48px);min-height:560px}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/">← COLMEIA</a><strong>PAINEL RGB QUANTUM</strong></header>
+<iframe id="rgb-panel-frame" src="/painel-rgb-quantum.html" title="Painel RGB Quantum — configuração global das cores da Colmeia" allow="fullscreen"></iframe>
+<script>
+(function(){
+ const frame=document.getElementById("rgb-panel-frame");
+ frame.addEventListener("load",function(){
+  try{
+   const doc=frame.contentDocument;
+   if(!doc||doc.getElementById("crypy-rgb-quantum-loader"))return;
+   const script=doc.createElement("script");
+   script.id="crypy-rgb-quantum-loader";
+   script.src="/assets/js/crypy-rgb-quantum.js";
+   script.defer=true;
+   (doc.body||doc.documentElement).appendChild(script);
+  }catch(error){
+   const note=document.createElement("p");
+   note.textContent="O painel foi aberto, mas o navegador bloqueou a ponte visual. Abra o painel diretamente para continuar.";
+   note.style.cssText="padding:12px;color:#ffcc80";
+   document.body.appendChild(note);
+  }
+ });
+})();
+</script>
+</body>
+</html>
