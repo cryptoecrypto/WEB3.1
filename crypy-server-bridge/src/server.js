@@ -78,6 +78,14 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       res.writeHead(204);
       return res.end();
     }
+    // Public API surface is intentionally tiny. Every other /api route is private.
+    // This protects status, task inventory, source search, relations, audit and evidence too.
+    const publicApiRoute =
+      (req.method === 'GET' && p === '/health') ||
+      (req.method === 'POST' && p === '/api/auth/session') ||
+      (req.method === 'GET' && p === '/api/dropbox/callback');
+    if (p.startsWith('/api/') && !publicApiRoute && !requireSession(req, res, sessions)) return;
+
     try {
       if (req.method === 'POST' && p === '/api/auth/session') {
         const body = await readBody(req);
