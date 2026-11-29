@@ -1,7 +1,9 @@
 # CRYPY 3D STUDIO — Viewer
 
-Diretório reservado ao visualizador 3D baseado em Three.js e GLTFLoader.
+A visualização GLB é executada pelo CRYPY 3D ENGINE com Three.js e GLTFLoader, usando OrbitControls.
 
-Escopo previsto: carregamento e inspeção de arquivos GLB/glTF, rotação, zoom e apresentação dos modelos.
+- GLB validado é servido pelo endpoint autenticado BABY.
+- A página 3D é servida no mesmo domínio do backend para preservar a sessão.
+- Não declarar modelo como concluído antes de o arquivo GLB existir e ser validado.
 
-Estado: estrutura inicial. Nenhuma dependência foi instalada e nenhum visualizador foi implementado nesta etapa.
+Estado: visualizador implementado no frontend operacional do HD-MATRIZ.
