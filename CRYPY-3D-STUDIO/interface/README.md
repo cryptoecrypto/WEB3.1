@@ -1,7 +1,9 @@
 # CRYPY 3D STUDIO — Interface
 
-Diretório reservado à interface integrada do estúdio 3D no WEB3.1.
+Página de entrada e integração do motor 3D no WEB3.1.
 
-Escopo previsto: entrada de prompts e imagens, envio autenticado de solicitações ao BABY, acompanhamento de tarefas e controles da experiência do usuário.
+- Página específica: [CRYPY 3D ENGINE](../index.html).
+- Acesso à área operacional autenticada do BABY em Railway.
+- O frontend público não contém a chave Tripo nem credenciais de API.
 
-Estado: estrutura inicial. Nenhuma integração ou funcionalidade foi implementada nesta etapa.
+Estado: landing page e ponto de entrada preparados. A sessão administrativa BABY é exigida para gerar ou consultar tarefas.
