@@ -179,7 +179,9 @@
       "otimização de imagens",
       "otimização de desempenho",
       "revisão de código",
-      "testes e documentação"
+      "testes e documentação",
+      "leitura integral de materiais didáticos e HTML",
+      "rastreabilidade por hash e tamanho"
     ],
     "method": "aprender por diagnóstico, exemplos autorizados, protótipos, revisão cruzada e feedback do Sensei; não alterar modelos nem afirmar treinamento de pesos",
     "evaluation": [
@@ -190,7 +192,19 @@
       "acessibilidade",
       "testes reproduzíveis",
       "rastreabilidade"
-    ]
+    ],
+    "curriculum": {
+      "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+      "allAgents": true,
+      "specializations": 26,
+      "sourceFiles": 87,
+      "htmlFiles": 19,
+      "exactRead": "full_source_word_by_word_no_summary",
+      "sequentialProcessing": true,
+      "verifyHashAndByteCount": true,
+      "docxRequiresParser": true,
+      "noClaimOfModelWeightTraining": true
+    }
   },
   "currentStatus": "MANIFESTO E ROTEAMENTO CONFIGURADOS; a execução generativa/automática dos perfis depende do runtime e das permissões disponíveis, ainda não homologados."
 }
