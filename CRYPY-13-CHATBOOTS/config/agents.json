@@ -60,7 +60,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "nexus",
@@ -103,7 +109,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "alice",
@@ -144,7 +156,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "chat",
@@ -184,7 +202,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "mini",
@@ -226,7 +250,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "dola",
@@ -268,7 +298,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "btc",
@@ -310,7 +346,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "eth",
@@ -353,7 +395,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "usdt",
@@ -394,7 +442,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "bnb",
@@ -431,7 +485,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "shiba-inu",
@@ -469,7 +529,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "crypycoin",
@@ -506,7 +572,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     },
     {
       "id": "icp",
@@ -546,7 +618,13 @@
       },
       "sharedPlugins": [
         "crypy.colmeia.maintenance"
-      ]
+      ],
+      "curriculumAccess": {
+        "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "scope": "todas as 26 especialidades e todas as fontes indexadas",
+        "readingRule": "ler cada arquivo integralmente, palavra por palavra, sem resumo; registrar pendências",
+        "specialistRouting": "usar a especialidade principal do perfil sem bloquear colaboração com os demais"
+      }
     }
   ],
   "sharedSkills": {
@@ -651,7 +729,24 @@
         "noMerge": true,
         "noDeploy": true
       },
-      "status": "CONFIGURACAO_REGISTRADA; runtime de agentes e execução generativa ainda não homologados"
+      "status": "CONFIGURACAO_REGISTRADA; runtime de agentes e execução generativa ainda não homologados",
+      "training": {
+        "curriculumIndex": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+        "all13Profiles": true,
+        "declaredSpecializations": 26,
+        "sourceFiles": 87,
+        "htmlFiles": 19,
+        "exactReading": "arquivo integral, palavra por palavra, sem resumo ou omissão; um HTML por vez",
+        "sequence": "respeitar a ordem e os hashes do índice curricular",
+        "completionEvidence": [
+          "gitBlobSha",
+          "bytesExpected",
+          "bytesRead",
+          "fullReadStatus"
+        ],
+        "docxHandling": "os dois DOCX exigem extração integral por parser; não marcar como lidos até comprovar",
+        "limitation": "índice e roteamento configurados não significam que a execução de leitura já ocorreu nem que houve treinamento dos pesos do modelo"
+      }
     }
   }
 }
