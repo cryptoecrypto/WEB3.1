@@ -1,7 +1,12 @@
 # CRYPY 3D STUDIO — Catalog
 
-Diretório reservado à interface de catálogo dos modelos 3D.
+Categorias iniciais para inventário e conversão da Colmeia:
 
-Escopo previsto: listar modelos, metadados, versões, estados de processamento e referências aos arquivos persistidos no backend.
+- Integrantes e inteligências.
+- Personagens e mascotes.
+- Objetos, símbolos e Art Figures.
+- NFTs e coleções.
+- Salas, módulos e ambientes.
+- CRYPY-LAND e mundos 3D.
 
-Estado: estrutura inicial. Nenhum catálogo funcional foi implementado nesta etapa.
+O catálogo separa a preparação da conversão efetiva. Um item só passa a convertido quando possui GLB persistido e validado.
