@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Zap, Shield, Brain, Radio, Wifi, Send, RefreshCw, Gauge, Cpu, Globe, Newspaper, BookOpen, Users, Code2, ChevronLeft, TrendingUp, TrendingDown, Bell, CheckCircle2, XCircle, Clock, Sparkles, Atom, Hexagon, Copy, Maximize2, X, Palette, RotateCcw, Rainbow } from 'lucide-react';
+import { Activity, Zap, Shield, Brain, Radio, Wifi, Send, RefreshCw, Gauge, Cpu, Globe, Newspaper, BookOpen, Users, Code2, ChevronLeft, TrendingUp, TrendingDown, Bell, CheckCircle2, XCircle, Clock, Sparkles, Atom, Hexagon, Copy, Maximize2, X, Palette, RotateCcw, Rainbow, Search, Download, FileJson, SlidersHorizontal, Type, Layers, Settings2 } from 'lucide-react';
 import img01 from 'container:///mnt/data/src/assets/7eb013287e36d47e-01-infinyt-verde-hero-select.webp';
 import img02 from 'container:///mnt/data/src/assets/fa57b5e6447911f9-02-infinyt-roxo-guardian-lv42.webp';
 import img03 from 'container:///mnt/data/src/assets/8fe1efd82a0dbaac-03-infinyt-hero-vermelho-infinity-guardian.webp';
@@ -58,6 +58,9 @@ const COINS: Record<string, { price: number; change: number; label: string }> = 
   BNB: { price: 598.42, change: 0.11, label: 'BNB' },
   SOL: { price: 142.87, change: -0.42, label: 'Solana' },
   USDT: { price: 0.9985, change: -0.06, label: 'Tether' },
+  ICP: { price: 8.42, change: 0.31, label: 'Internet Computer' },
+  SHIBA: { price: 0.000012, change: -0.18, label: 'Shiba Inu' },
+  CRYPYCOIN: { price: 1.24, change: 0.42, label: 'CRYPYCOIN' },
 };
 const FOLDERS = [
   { n: '01', t: 'Bitcoin', d: 'Rede, halving, carteiras e adoção do BTC.', destaque: 'BTC mantém a rede ativa e a colmeia em alerta máximo.', artigo: 'Como o Bitcoin registra valor sem um banco central: blocos, prova de trabalho e consenso.', tutorial: 'Passo a passo: criar uma carteira, anotar a frase de recuperação e fazer um primeiro teste pequeno.', alerta: 'Desconfie de promessa de lucro garantido. Verifique o endereço antes de enviar.' },
@@ -143,8 +146,20 @@ async function apiCall(action: string, args: any) {
   return json.data;
 }
 const NAV = [
+  { id: 'painel-global', label: 'PAINEL GLOBAL' },
   { id: 'hero', label: 'HERO' }, { id: 'rgb', label: 'PAINEL RGB' }, { id: 'universo', label: 'CORES DO UNIVERSO' }, { id: 'colisor', label: 'COLISOR' }, { id: 'comeia', label: 'COMEIA' }, { id: 'sentinelas', label: '13 SENTINELAS' }, { id: 'portal', label: 'PORTAL' }, { id: 'ponte', label: 'PONTE' }, { id: 'guardioes', label: 'GUARDIÕES RGB' },
 ];
+const PANEL_PRESETS: { name: string; rgb: { r: number; g: number; b: number } }[] = [
+  { name: 'VERDE COLMEIA', rgb: { r: 0, g: 255, b: 136 } },
+  { name: 'AZUL CRYPY', rgb: { r: 56, g: 189, b: 248 } },
+  { name: 'ROXO NEXUS', rgb: { r: 154, g: 92, b: 255 } },
+  { name: 'VERMELHO INFINYT', rgb: { r: 255, g: 45, b: 85 } },
+  { name: 'OURO', rgb: { r: 255, g: 209, b: 102 } },
+  { name: 'GALÁXIA', rgb: { r: 167, g: 139, b: 250 } },
+  { name: 'SUPERNOVA', rgb: { r: 255, g: 45, b: 85 } },
+];
+const NEWS_TOKENS = ['BTC', 'ETH', 'USDT', 'BNB', 'ICP', 'SHIBA INU', 'CRYPYCOIN', 'CRYPY', 'SINERGIA QUANTUM', 'RGB-QUANTUM'];
+const googleNewsUrl = (term: string) => `https://news.google.com/search?q=${encodeURIComponent(term)}%20criptomoeda&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
 function SectionHead({ kicker, title, desc }: { kicker: string; title: React.ReactNode; desc?: string }) {
   return <div style={{ margin: '0 0 14px' }}><span className="badge" style={{ background: 'var(--neon)', color: '#02150b', fontWeight: 800 }}>{kicker}</span><h2 className="font-orbitron" style={{ margin: '10px 0 4px', fontSize: 'clamp(1.35rem,6vw,2.1rem)', lineHeight: 1.05, overflowWrap: 'anywhere' }}>{title}</h2>{desc && <p className="muted" style={{ margin: 0, fontWeight: 600 }}>{desc}</p>}</div>;
 }
@@ -181,6 +196,90 @@ export default function App() {
   const [hexInput, setHexInput] = useState('#FF2D55');
   const [universeFamily, setUniverseFamily] = useState<string>('TODAS');
   const [universeHue, setUniverseHue] = useState(340);
+  // ===== PAINEL GLOBAL DA COLMEIA — CONTROLE TOTAL =====
+  const [panelSearch, setPanelSearch] = useState('');
+  const [importJson, setImportJson] = useState('');
+  const [panelMsg, setPanelMsg] = useState('');
+  const [panelRecordId, setPanelRecordId] = useState<string | null>(null);
+  const [savingPanel, setSavingPanel] = useState(false);
+  const [texts, setTexts] = useState({ titulo: 'RGB-QUANTUM', subtitulo: 'NÚCLEO FINAL SELADO — A FUSÃO DE TUDO', nomePortal: 'PORTAL CRYPY NEWS', textoHero: 'PORTAL + COLISOR + COMEIA + 13 SENTINELAS + PONTE + RGB — uma fusão só.', aviso: 'Valores exibidos são referência editorial para estudo. Não é recomendação de investimento.', pastas: FOLDERS.map(f => f.t) });
+  const [fontSizeChoice, setFontSizeChoice] = useState<'Pequena' | 'Normal' | 'Grande' | 'Gigante'>('Normal');
+  const [fontChoice, setFontChoice] = useState<'Orbitron' | 'Rajdhani' | 'System'>('Rajdhani');
+  const [chartPeriod, setChartPeriod] = useState<'1H' | '24H' | '7D' | '30D'>('24H');
+  const [showOrderBook, setShowOrderBook] = useState(true);
+  const [showSupport, setShowSupport] = useState(false);
+  const [updateSpeed, setUpdateSpeed] = useState(5);
+  const [particleCount, setParticleCount] = useState(13);
+  const [coreSize, setCoreSize] = useState(118);
+  const [converterMode, setConverterMode] = useState<'RGB' | 'HSL' | 'CMYK'>('RGB');
+  const [gpuOn, setGpuOn] = useState(true);
+  const [hdParticles, setHdParticles] = useState(true);
+  const [neonShadows, setNeonShadows] = useState(true);
+  const [smoothAnim, setSmoothAnim] = useState(true);
+  const [perfMode, setPerfMode] = useState(false);
+  const [vis, setVis] = useState({ grafico: true, livro: true, conversor: true, colisor: true, comeia: true, conectores: true, ponte: true, noticias: true, paletas: true });
+  const [chartTick, setChartTick] = useState(0);
+  const fontScale = fontSizeChoice === 'Pequena' ? 0.88 : fontSizeChoice === 'Grande' ? 1.14 : fontSizeChoice === 'Gigante' ? 1.3 : 1;
+  const fontFamilyValue = fontChoice === 'Orbitron' ? "'Orbitron', system-ui, sans-serif" : fontChoice === 'System' ? "system-ui, -apple-system, sans-serif" : "'Rajdhani', system-ui, sans-serif";
+  const panelConfig = () => ({ rgb, brightness, fusionSpeed, speed, texts, fontSizeChoice, fontChoice, chartType, coin, chartPeriod, showOrderBook, showSupport, updateSpeed, particleCount, coreSize, converterMode, gpuOn, hdParticles, neonShadows, smoothAnim, perfMode, vis, savedAt: new Date().toISOString() });
+  const applyPanelConfig = (cfg: any) => {
+    if (!cfg || typeof cfg !== 'object') return;
+    if (cfg.rgb) setRgb(cfg.rgb);
+    if (typeof cfg.brightness === 'number') setBrightness(cfg.brightness);
+    if (typeof cfg.fusionSpeed === 'number') setFusionSpeed(cfg.fusionSpeed);
+    if (typeof cfg.speed === 'number') setSpeed(cfg.speed);
+    if (cfg.texts) setTexts((p: any) => ({ ...p, ...cfg.texts, pastas: Array.isArray(cfg.texts.pastas) && cfg.texts.pastas.length === 12 ? cfg.texts.pastas : p.pastas }));
+    if (cfg.fontSizeChoice) setFontSizeChoice(cfg.fontSizeChoice);
+    if (cfg.fontChoice) setFontChoice(cfg.fontChoice);
+    if (cfg.chartType) setChartType(cfg.chartType);
+    if (cfg.coin && COINS[cfg.coin]) setCoin(cfg.coin);
+    if (cfg.chartPeriod) setChartPeriod(cfg.chartPeriod);
+    if (typeof cfg.showOrderBook === 'boolean') setShowOrderBook(cfg.showOrderBook);
+    if (typeof cfg.showSupport === 'boolean') setShowSupport(cfg.showSupport);
+    if (typeof cfg.updateSpeed === 'number') setUpdateSpeed(cfg.updateSpeed);
+    if (typeof cfg.particleCount === 'number') setParticleCount(Math.max(3, Math.min(13, cfg.particleCount)));
+    if (typeof cfg.coreSize === 'number') setCoreSize(cfg.coreSize);
+    if (cfg.converterMode) setConverterMode(cfg.converterMode);
+    if (typeof cfg.gpuOn === 'boolean') setGpuOn(cfg.gpuOn);
+    if (typeof cfg.hdParticles === 'boolean') setHdParticles(cfg.hdParticles);
+    if (typeof cfg.neonShadows === 'boolean') setNeonShadows(cfg.neonShadows);
+    if (typeof cfg.smoothAnim === 'boolean') setSmoothAnim(cfg.smoothAnim);
+    if (typeof cfg.perfMode === 'boolean') setPerfMode(cfg.perfMode);
+    if (cfg.vis) setVis((p: any) => ({ ...p, ...cfg.vis, conversor: true, colisor: true }));
+  };
+  const savePanel = async () => {
+    setSavingPanel(true); setPanelMsg('Salvando painel global…'); let error: string | null = null;
+    try {
+      const value = panelConfig();
+      if (panelRecordId) await apiCall('records.replace', { collection: 'sinergia-global-panel', id: panelRecordId, value });
+      else { const created = await apiCall('records.create', { collection: 'sinergia-global-panel', value, idempotency_key: 'sinergia-global-panel-v1' }); if (created?.id) setPanelRecordId(created.id); }
+    } catch (e) { error = e instanceof Error ? e.message : String(e); }
+    setPanelMsg(error ? (error.includes('limit') ? 'Limite de registros atingido. O painel continua funcionando nesta sessão.' : 'Não foi possível salvar agora. As mudanças continuam nesta sessão.') : 'Painel global salvo! Cores, textos e configurações guardadas.');
+    setSavingPanel(false);
+  };
+  const exportPanel = () => {
+    const json = JSON.stringify(panelConfig(), null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'painel-global-colmeia-config.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setPanelMsg('Configuração exportada como painel-global-colmeia-config.json — arquivo de configuração do painel, não executável.');
+  };
+  const copyPanelConfig = () => {
+    const json = JSON.stringify(panelConfig(), null, 2);
+    const ta = document.createElement('textarea'); ta.value = json; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); setPanelMsg('Configuração copiada. Cole em qualquer lugar para guardar ou compartilhar.'); } catch { setPanelMsg('Não foi possível copiar agora. Use EXPORTAR para baixar o JSON.'); }
+    ta.remove();
+  };
+  const applyImportJson = () => {
+    try { const parsed = JSON.parse(importJson); applyPanelConfig(parsed); setPanelMsg('Configuração importada e aplicada na hora em toda a página. Toque em SALVAR para guardar.'); } catch { setPanelMsg('JSON inválido. Cole um JSON gerado por EXPORTAR CONFIGURAÇÃO.'); }
+  };
+  const restorePanelDefaults = () => {
+    setTexts({ titulo: 'RGB-QUANTUM', subtitulo: 'NÚCLEO FINAL SELADO — A FUSÃO DE TUDO', nomePortal: 'PORTAL CRYPY NEWS', textoHero: 'PORTAL + COLISOR + COMEIA + 13 SENTINELAS + PONTE + RGB — uma fusão só.', aviso: 'Valores exibidos são referência editorial para estudo. Não é recomendação de investimento.', pastas: FOLDERS.map(f => f.t) });
+    setRgb({ r: 255, g: 45, b: 85 }); setBrightness(1); setFusionSpeed(1); setSpeed(1); setFontSizeChoice('Normal'); setFontChoice('Rajdhani'); setChartType('Candles'); setCoin('BTC'); setChartPeriod('24H'); setShowOrderBook(true); setShowSupport(false); setUpdateSpeed(5); setParticleCount(13); setCoreSize(118); setConverterMode('RGB'); setGpuOn(true); setHdParticles(true); setNeonShadows(true); setSmoothAnim(true); setPerfMode(false); setVis({ grafico: true, livro: true, conversor: true, colisor: true, comeia: true, conectores: true, ponte: true, noticias: true, paletas: true });
+    setPanelMsg('Cores e textos restaurados para o padrão. Toque em SALVAR para guardar.');
+  };
+  useEffect(() => { (async () => { try { const data = await apiCall('records.list', { collection: 'sinergia-global-panel', limit: 1 }); const rec = data?.records?.[0]; if (rec) { setPanelRecordId(rec.id); applyPanelConfig(rec.value); setPanelMsg('Painel global carregado com suas últimas configurações salvas.'); } } catch { /* preview sem backend: painel funciona nesta sessão */ } })(); }, []);
+  useEffect(() => { const t = setInterval(() => setChartTick(v => v + 1), Math.max(2000, updateSpeed * 1000)); return () => clearInterval(t); }, [updateSpeed]);
   const lastFusionAt = useRef(0);
   const prevProjectedHex = useRef<string | null>(null);
   const baseHex = rgbToHex(rgb.r, rgb.g, rgb.b);
@@ -361,8 +460,8 @@ export default function App() {
   const energy = (gamma * 12.4).toFixed(2);
   const connectedCount = Object.values(sentinels).filter(s => s.status === 'CONECTADO').length;
   const consensus = Math.min(99, 68 + connectedCount * 2 + Math.floor(collisions % 5));
-  const series = useMemo(() => { const base = COINS[coin].price; let v = base; const pts: number[] = []; let seed = coin.length * 31 + 7; for (let i = 0; i < 48; i++) { seed = (seed * 9301 + 49297) % 233280; const r = seed / 233280 - 0.48; v = v * (1 + r * 0.004); pts.push(v); } return pts; }, [coin]);
-  const visible = useMemo(() => series.slice(-Math.ceil(48 / zoom)), [series, zoom]);
+  const series = useMemo(() => { const base = COINS[coin].price; let v = base; const pts: number[] = []; let seed = coin.length * 31 + 7 + chartTick * 13; const count = chartPeriod === '1H' ? 24 : chartPeriod === '7D' ? 56 : chartPeriod === '30D' ? 64 : 48; const vol = chartPeriod === '1H' ? 0.002 : chartPeriod === '7D' ? 0.006 : chartPeriod === '30D' ? 0.009 : 0.004; for (let i = 0; i < count; i++) { seed = (seed * 9301 + 49297) % 233280; const r = seed / 233280 - 0.48; v = v * (1 + r * vol); pts.push(v); } return pts; }, [coin, chartPeriod, chartTick]);
+  const visible = useMemo(() => series.slice(-Math.ceil(series.length / zoom)), [series, zoom]);
   const min = Math.min(...visible); const max = Math.max(...visible);
   const points = visible.map((v, i) => `${(i / Math.max(1, visible.length - 1)) * 600},${200 - ((v - min) / Math.max(0.00001, max - min)) * 170 - 12}`).join(' ');
   const orderBook = useMemo(() => { const p = COINS[coin].price; return { bids: Array.from({ length: 5 }, (_, i) => ({ price: p * (1 - (i + 1) * 0.0004), qty: (1.2 + i * 0.7).toFixed(2) })), asks: Array.from({ length: 5 }, (_, i) => ({ price: p * (1 + (i + 1) * 0.0004), qty: (1.1 + i * 0.6).toFixed(2) })) }; }, [coin]);
@@ -442,8 +541,98 @@ export default function App() {
         </div>
       </header>
 
-      <main style={{ maxWidth: 1240, margin: '0 auto', padding: '18px 14px 40px' }}>
+      <main style={{ maxWidth: 1240, margin: '0 auto', padding: '18px 14px 40px', fontSize: `${Math.round(16 * fontScale)}px`, fontFamily: fontFamilyValue, transform: gpuOn && !perfMode ? 'translateZ(0)' : 'none', willChange: gpuOn && !perfMode ? 'transform' : 'auto' }}>
         {saveMsg && <div className="neon-card" style={{ padding: '10px 13px', marginBottom: 14, display: 'flex', gap: 8, alignItems: 'center' }}><Bell size={16} color={projectedHex} /><span style={{ overflowWrap: 'anywhere' }}>{saveMsg}</span></div>}
+
+        {/* 0 · PAINEL GLOBAL DA COLMEIA — CONTROLE TOTAL */}
+        <section id="painel-global" aria-label="Painel Global da Colmeia — Controle Total" style={{ marginBottom: 26 }}>
+          <div className="neon-card" style={{ padding: 'clamp(14px,3vw,22px)', borderColor: `${projectedHex}99`, boxShadow: neonShadows && !perfMode ? `0 0 34px ${projectedHex}44` : 'none' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}>
+              <div><span className="badge" style={{ background: projectedHex, color: '#02150b', fontWeight: 800 }}><Settings2 size={13} /> PAINEL-MESTRE · FIXO NO TOPO · SEMPRE VISÍVEL</span><h2 className="font-orbitron" style={{ margin: '10px 0 4px', fontSize: 'clamp(1.3rem,5vw,2rem)', lineHeight: 1.05, overflowWrap: 'anywhere' }}>PAINEL GLOBAL DA <span style={{ color: projectedHex }}>COLMEIA</span> — CONTROLE TOTAL</h2><p className="muted" style={{ margin: 0, fontWeight: 600 }}>Modifique cores, textos, gráficos, notícias, visual e componentes. Tudo muda na hora. Conversor, Colisor e Loop continuam sempre ativos.</p></div>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}><span style={{ width: 36, height: 36, borderRadius: '50%', background: projectedHex, border: '2px solid #fff', boxShadow: neonShadows && !perfMode ? `0 0 18px ${projectedHex}` : 'none' }} /><strong style={{ overflowWrap: 'anywhere' }}>{projectedHex}</strong><span className="badge" style={{ background: '#00ff88', color: '#02150b', fontWeight: 800 }}>CONVERSOR SEMPRE ATIVO · COLISOR SEMPRE ATIVO · LOOP INFINITO</span></div>
+            </div>
+            {panelMsg && <p style={{ margin: '12px 0 0', fontWeight: 700, overflowWrap: 'anywhere', background: '#02040a', borderRadius: 10, padding: '9px 11px' }}>{panelMsg}</p>}
+
+            <div style={{ marginTop: 18 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><Palette size={17} /> 1 · MODIFICAR CORES — APLICA NA HORA EM TUDO</h3>
+              <div className="grid gap-3 md:grid-cols-2">
+                <div>{(['r', 'g', 'b'] as const).map(k => (<div key={k} style={{ marginTop: 8 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span style={{ color: k === 'r' ? '#FF2D55' : k === 'g' ? '#00FF88' : '#38BDF8' }}>{k.toUpperCase()}</span><span>{rgb[k]}</span></div><input type="range" min="0" max="255" step="1" value={rgb[k]} onChange={e => setRgb(prev => ({ ...prev, [k]: Number(e.target.value) }))} aria-label={`Painel Global canal ${k.toUpperCase()}`} /></div>))}
+                  <div className="grid gap-2 sm:grid-cols-2" style={{ marginTop: 10 }}><div><label className="label">COLAR QUALQUER COR HEX</label><input className="input" value={hexInput} onChange={e => { const v = e.target.value; setHexInput(v); const parsed = hexToRgb(v); if (parsed) setRgb(parsed); }} placeholder="#FF2D55" aria-label="Colar cor Hex no Painel Global" /></div><div><label className="label">PICKER</label><input className="input" type="color" value={baseHex} onChange={e => { const parsed = hexToRgb(e.target.value); if (parsed) setRgb(parsed); }} aria-label="Seletor de cor do Painel Global" style={{ height: 42, padding: 4, cursor: 'pointer' }} /></div></div>
+                  <div style={{ marginTop: 10 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>BRILHO</span><span>{Math.round(brightness * 100)}%</span></div><input type="range" min="0.35" max="1.35" step="0.01" value={brightness} onChange={e => setBrightness(Number(e.target.value))} aria-label="Brilho do Painel Global" /></div>
+                  <div style={{ marginTop: 8 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>VELOCIDADE DA FUSÃO / LOOP</span><span>{fusionSpeed.toFixed(1)}x</span></div><input type="range" min="0.2" max="1.8" step="0.1" value={fusionSpeed} onChange={e => setFusionSpeed(Number(e.target.value))} aria-label="Velocidade da fusão no Painel Global" /></div>
+                </div>
+                <div><div className="label">PRESETS — TOQUE PARA APLICAR EM TUDO</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>{PANEL_PRESETS.map(p => <button key={p.name} className="btn btn-ghost" onClick={() => { setRgb(p.rgb); setRgbMode('fusao'); setPanelMsg(`${p.name} aplicada em fundo, títulos, cards, botões, anel do colisor, núcleo, gráficos e badges.`); }}>{p.name}</button>)}</div>
+                  <div className="label" style={{ marginTop: 12 }}>PALETAS DO UNIVERSO — RÁPIDO</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>{UNIVERSE_COLORS.slice(0, 12).map(c => <button key={c.name} onClick={() => applyUniverseColor(c.hex, c.name)} aria-label={`Aplicar ${c.name} ${c.hex}`} title={`${c.name} ${c.hex}`} style={{ width: 34, height: 34, borderRadius: 10, background: c.hex, border: '2px solid #fff', cursor: 'pointer' }} />)}</div>
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}><button className="btn btn-neon" onClick={() => { setRgb({ r: 0, g: 255, b: 136 }); setPanelMsg('Cores restauradas para o padrão VERDE COLMEIA.'); }}>RESTAURAR CORES PADRÃO</button><button className="btn btn-ghost" onClick={savePanel} disabled={savingPanel}>{savingPanel ? 'SALVANDO…' : 'SALVAR TUDO'}</button></div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><Type size={17} /> 2 · MODIFICAR TEXTOS — DIGITOU, MUDOU NA HORA</h3>
+              <div className="grid gap-2 sm:grid-cols-2"><div><label className="label">TÍTULO PRINCIPAL</label><input className="input" value={texts.titulo} onChange={e => setTexts(p => ({ ...p, titulo: e.target.value }))} aria-label="Título principal" /></div><div><label className="label">SUBTÍTULO</label><input className="input" value={texts.subtitulo} onChange={e => setTexts(p => ({ ...p, subtitulo: e.target.value }))} aria-label="Subtítulo" /></div><div><label className="label">NOME DO PORTAL</label><input className="input" value={texts.nomePortal} onChange={e => setTexts(p => ({ ...p, nomePortal: e.target.value }))} aria-label="Nome do Portal" /></div><div><label className="label">TEXTO DO HERO</label><input className="input" value={texts.textoHero} onChange={e => setTexts(p => ({ ...p, textoHero: e.target.value }))} aria-label="Texto do Hero" /></div><div style={{ gridColumn: '1 / -1' }}><label className="label">AVISO DE CRIPTO</label><input className="input" value={texts.aviso} onChange={e => setTexts(p => ({ ...p, aviso: e.target.value }))} aria-label="Aviso de cripto" /></div></div>
+              <div className="label" style={{ marginTop: 12 }}>NOME DE CADA UMA DAS 12 SUBPASTAS</div><div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" style={{ marginTop: 6 }}>{texts.pastas.map((nome, i) => <div key={i}><label className="label">SUBPASTA {String(i + 1).padStart(2, '0')}</label><input className="input" value={nome} onChange={e => setTexts(p => ({ ...p, pastas: p.pastas.map((v, j) => j === i ? e.target.value : v) }))} aria-label={`Nome da subpasta ${i + 1}`} /></div>)}</div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}><span className="label">TAMANHO DA FONTE</span>{(['Pequena', 'Normal', 'Grande', 'Gigante'] as const).map(s => <button key={s} className="btn btn-ghost" style={{ borderColor: fontSizeChoice === s ? projectedHex : undefined, background: fontSizeChoice === s ? `${projectedHex}22` : undefined }} onClick={() => setFontSizeChoice(s)}>{s.toUpperCase()}</button>)}<span className="label">FONTE</span>{(['Orbitron', 'Rajdhani', 'System'] as const).map(f => <button key={f} className="btn btn-ghost" style={{ borderColor: fontChoice === f ? projectedHex : undefined, background: fontChoice === f ? `${projectedHex}22` : undefined }} onClick={() => setFontChoice(f)}>{f.toUpperCase()}</button>)}</div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}><button className="btn btn-neon" onClick={savePanel} disabled={savingPanel}>SALVAR TEXTOS</button><button className="btn btn-ghost" onClick={restorePanelDefaults}>RESTAURAR TEXTOS</button></div>
+              <p className="small muted" style={{ margin: '8px 0 0' }}>SALVAR TEXTOS guarda no registro do painel (records) — não é só nesta aba. Ao recarregar, o painel volta com o que foi salvo.</p>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><SlidersHorizontal size={17} /> 3 · MODIFICAR GRÁFICOS</h3>
+              <div className="grid gap-3 md:grid-cols-2">
+                <div><div className="label">GRÁFICO DO PORTAL — TIPO</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>{(['Candles', 'Linha', 'Barras'] as const).map(t => <button key={t} className="btn btn-ghost" style={{ borderColor: chartType === t ? projectedHex : undefined, background: chartType === t ? `${projectedHex}22` : undefined }} onClick={() => setChartType(t)}>{t.toUpperCase()}</button>)}</div>
+                  <div className="label" style={{ marginTop: 12 }}>MOEDA / TOKEN</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>{(['BTC', 'ETH', 'USDT', 'BNB', 'ICP', 'SHIBA', 'CRYPYCOIN'] as const).map(k => <button key={k} className="btn btn-ghost" style={{ borderColor: coin === k ? projectedHex : undefined, background: coin === k ? `${projectedHex}22` : undefined }} onClick={() => setCoin(k)}>{k}</button>)}</div>
+                  <div className="label" style={{ marginTop: 12 }}>PERÍODO</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>{(['1H', '24H', '7D', '30D'] as const).map(p => <button key={p} className="btn btn-ghost" style={{ borderColor: chartPeriod === p ? projectedHex : undefined, background: chartPeriod === p ? `${projectedHex}22` : undefined }} onClick={() => setChartPeriod(p)}>{p}</button>)}</div>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 12 }}><button className="btn btn-ghost" onClick={() => setShowOrderBook(v => !v)}>LIVRO DE ORDENS: {showOrderBook ? 'MOSTRANDO ✓' : 'OCULTO'}</button><button className="btn btn-ghost" onClick={() => setShowSupport(v => !v)}>LINHAS DE SUPORTE: {showSupport ? 'MOSTRANDO ✓' : 'OCULTAS'}</button></div>
+                  <div style={{ marginTop: 10 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>VELOCIDADE DE ATUALIZAÇÃO DO GRÁFICO</span><span>{updateSpeed}s</span></div><input type="range" min="2" max="30" step="1" value={updateSpeed} onChange={e => setUpdateSpeed(Number(e.target.value))} aria-label="Velocidade de atualização do gráfico" /></div>
+                </div>
+                <div><div className="label">COLISOR — VELOCIDADE</div><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>{speed.toFixed(2)}c {speed >= 1 ? '· VELOCIDADE DA LUZ' : ''}</span></div><input type="range" min="0.10" max="1" step="0.01" value={speed} onChange={e => setSpeed(Number(e.target.value))} aria-label="Velocidade do colisor no Painel Global" />
+                  <div style={{ marginTop: 10 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>PARTÍCULAS VISÍVEIS</span><span>{particleCount} / 13</span></div><input type="range" min="3" max="13" step="1" value={particleCount} onChange={e => setParticleCount(Number(e.target.value))} aria-label="Número de partículas visíveis" /></div>
+                  <div style={{ marginTop: 10 }}><div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800 }}><span>TAMANHO DO NÚCLEO</span><span>{coreSize}px</span></div><input type="range" min="80" max="160" step="2" value={coreSize} onChange={e => setCoreSize(Number(e.target.value))} aria-label="Tamanho do núcleo" /></div>
+                  <div className="label" style={{ marginTop: 12 }}>CONVERSOR — MODO</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>{(['RGB', 'HSL', 'CMYK'] as const).map(m => <button key={m} className="btn btn-ghost" style={{ borderColor: converterMode === m ? projectedHex : undefined, background: converterMode === m ? `${projectedHex}22` : undefined }} onClick={() => setConverterMode(m)}>MODO {m}</button>)}</div><p className="small muted" style={{ margin: '8px 0 0' }}>Modo atual do conversor: <strong style={{ color: '#fff' }}>{converterMode}</strong> · O conversor continua sempre ativo — este controle só muda o formato em destaque.</p>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><Newspaper size={17} /> 4 · NOTÍCIAS — PESQUISA NO GOOGLE</h3>
+              <p className="small muted" style={{ margin: '0 0 10px' }}>A pesquisa usa o Google Notícias via link de busca — não é uma API interna do Google. O link abre em nova aba.</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><input className="input" value={panelSearch} onChange={e => setPanelSearch(e.target.value)} placeholder="Digite qualquer termo, ex.: Bitcoin, CRYPY, Sinergia Quantum" aria-label="Pesquisar notícias no Google" style={{ flex: 1, minWidth: 200 }} /><a href={googleNewsUrl(panelSearch.trim() || 'criptomoeda')} target="_blank" rel="noopener" className="btn btn-neon" style={{ textDecoration: 'none' }}><Search size={14} /> PESQUISAR NO GOOGLE</a></div>
+              <div className="label" style={{ marginTop: 12 }}>BOTÕES RÁPIDOS — UM POR TOKEN</div><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>{NEWS_TOKENS.map(t => <a key={t} href={googleNewsUrl(t)} target="_blank" rel="noopener" className="btn btn-ghost" style={{ textDecoration: 'none' }}>{t} ↗</a>)}</div>
+              <div style={{ marginTop: 12 }}><div className="label">LISTA CLICÁVEL — CADA ITEM ABRE O GOOGLE NOTÍCIAS DAQUELE TOKEN</div>{NEWS_TOKENS.map(t => <a key={t} href={googleNewsUrl(t)} target="_blank" rel="noopener" style={{ display: 'flex', justifyContent: 'space-between', padding: '9px 6px', borderBottom: '1px solid rgba(255,255,255,.08)', color: '#fff', textDecoration: 'none', fontWeight: 700 }}><span>{t} · Notícias</span><span style={{ color: '#38bdf8' }}>Google Notícias ↗</span></a>)}</div>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><Cpu size={17} /> 5 · TECNOLOGIA VISUAL / ACELERAÇÃO</h3>
+              <p className="small muted" style={{ margin: '0 0 10px' }}>É aceleração visual do navegador (CSS/Canvas), não é instalação do SDK da NVIDIA nem driver real. Nenhum driver é instalado por esta página.</p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <button className="btn btn-ghost" onClick={() => setGpuOn(v => !v)}>ACELERAÇÃO GPU: {gpuOn ? 'LIGADA ✓' : 'DESLIGADA'}</button>
+                <button className="btn btn-ghost" onClick={() => setHdParticles(v => !v)}>PARTÍCULAS HD: {hdParticles ? 'LIGADAS ✓' : 'DESLIGADAS'}</button>
+                <button className="btn btn-ghost" onClick={() => setNeonShadows(v => !v)}>SOMBRAS NEON: {neonShadows ? 'LIGADAS ✓' : 'DESLIGADAS'}</button>
+                <button className="btn btn-ghost" onClick={() => setSmoothAnim(v => !v)}>ANIMAÇÃO SUAVE: {smoothAnim ? 'LIGADA ✓' : 'DESLIGADA'}</button>
+                <button className="btn btn-ghost" onClick={() => setPerfMode(v => !v)}>MODO PERFORMANCE: {perfMode ? 'LIGADO ✓ — EFEITOS PESADOS DESLIGADOS' : 'DESLIGADO'}</button>
+              </div>
+              <p className="small muted" style={{ margin: '8px 0 0' }}>GPU ligada = transformações aceleradas por hardware via CSS (translateZ). Performance ligado = sombras e partículas pesadas desligadas para rodar mais leve. Animação suave ligada = transições lentas e confortáveis, sem piscar rápido.</p>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><Layers size={17} /> 6 · PLUGINS / COMPONENTES — LIGA / DESLIGA</h3>
+              <p className="small muted" style={{ margin: '0 0 10px' }}>Desligar esconde o componente da página; ligar mostra de novo. Nenhum toggle desliga o Conversor de Cores, o Colisor ou o Loop — esses ficam sempre ativos e travados em LIGADO.</p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, grafico: !p.grafico }))}>GRÁFICO: {vis.grafico ? 'LIGADO ✓' : 'DESLIGADO'}</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, livro: !p.livro }))}>LIVRO DE ORDENS: {vis.livro ? 'LIGADO ✓' : 'DESLIGADO'}</button>
+                <button className="btn btn-ghost" disabled style={{ opacity: 1, cursor: 'not-allowed', borderColor: '#00ff88' }}>CONVERSOR RGB: LIGADO ✓ · TRAVADO — SEMPRE ATIVO</button>
+                <button className="btn btn-ghost" disabled style={{ opacity: 1, cursor: 'not-allowed', borderColor: '#00ff88' }}>COLISOR: LIGADO ✓ · TRAVADO — SEMPRE ATIVO</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, comeia: !p.comeia }))}>COMEIA: {vis.comeia ? 'LIGADA ✓' : 'DESLIGADA'}</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, conectores: !p.conectores }))}>13 CONECTORES: {vis.conectores ? 'LIGADOS ✓' : 'DESLIGADOS'}</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, ponte: !p.ponte }))}>PONTE: {vis.ponte ? 'LIGADA ✓' : 'DESLIGADA'}</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, noticias: !p.noticias }))}>NOTÍCIAS: {vis.noticias ? 'LIGADAS ✓' : 'DESLIGADAS'}</button>
+                <button className="btn btn-ghost" onClick={() => setVis(p => ({ ...p, paletas: !p.paletas }))}>PALETAS DO UNIVERSO: {vis.paletas ? 'LIGADAS ✓' : 'DESLIGADAS'}</button>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 20, borderTop: '1px solid rgba(255,255,255,.12)', paddingTop: 16 }}><h3 className="font-orbitron" style={{ margin: '0 0 8px', display: 'flex', gap: 8, alignItems: 'center' }}><FileJson size={17} /> 7 · BINÁRIOS / EXPORTAR — ARQUIVOS DE CONFIGURAÇÃO</h3>
+              <p className="small muted" style={{ margin: '0 0 10px' }}>São arquivos de configuração do painel (JSON), não executáveis binários reais. Nenhum programa é instalado.</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}><button className="btn btn-neon" onClick={exportPanel}><Download size={14} /> EXPORTAR CONFIGURAÇÃO (JSON)</button><button className="btn btn-blue" onClick={copyPanelConfig}><Copy size={14} /> COPIAR CONFIGURAÇÃO</button><button className="btn btn-ghost" onClick={savePanel} disabled={savingPanel}>SALVAR NO PAINEL</button></div>
+              <label className="label" style={{ display: 'block', marginTop: 12 }}>IMPORTAR CONFIGURAÇÃO — COLE O JSON EXPORTADO AQUI</label><textarea className="input" value={importJson} onChange={e => setImportJson(e.target.value)} placeholder='Cole aqui o JSON gerado por EXPORTAR CONFIGURAÇÃO…' rows={4} aria-label="Colar JSON para importar configuração" style={{ resize: 'vertical' }} />
+              <button className="btn btn-purple" style={{ marginTop: 8 }} onClick={applyImportJson}>APLICAR JSON COLADO</button>
+            </div>
+          </div>
+        </section>
 
         {/* 1 · HERO */}
         <section id="hero" aria-label="Hero RGB-QUANTUM — Núcleo RGB Final Selada">
@@ -461,9 +650,9 @@ export default function App() {
             </div>
             <div style={{ padding: 'clamp(18px,4vw,30px)' }}>
               <span className="badge" style={{ background: projectedHex, color: '#02150b', fontWeight: 800 }}>FOTO PRINCIPAL · NÚCLEO RGB — FINAL SELADA</span>
-              <h2 className="font-orbitron" style={{ fontSize: 'clamp(1.7rem,6vw,2.8rem)', lineHeight: 1.02, margin: '14px 0 10px', overflowWrap: 'anywhere' }}>RGB-<br /><span style={{ color: projectedHex }}>QUANTUM</span></h2>
-              <p style={{ fontSize: '1.08rem', fontWeight: 700, lineHeight: 1.35, margin: 0, overflowWrap: 'anywhere' }}>NÚCLEO FINAL SELADO — A FUSÃO DE TUDO</p>
-              <p className="muted" style={{ fontWeight: 600, margin: '8px 0 0' }}>PORTAL + COLISOR + COMEIA + 13 SENTINELAS + PONTE + RGB — uma fusão só.</p>
+              <h2 className="font-orbitron" style={{ fontSize: 'clamp(1.7rem,6vw,2.8rem)', lineHeight: 1.02, margin: '14px 0 10px', overflowWrap: 'anywhere' }}>{texts.titulo}</h2>
+              <p style={{ fontSize: '1.08rem', fontWeight: 700, lineHeight: 1.35, margin: 0, overflowWrap: 'anywhere' }}>{texts.subtitulo}</p>
+              <p className="muted" style={{ fontWeight: 600, margin: '8px 0 0', overflowWrap: 'anywhere' }}>{texts.textoHero}</p>
               <p className="muted" style={{ fontWeight: 600, margin: '10px 0 0' }}>Uma única página, em sequência. A cor do Painel RGB controla o portal, o colisor, a comeia e os conectores. Uma fusão só.</p>
               <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 16 }}>
                 {['FINAL SELADA', 'NÚCLEO 100%', 'FUSÃO: ATIVA', 'SEMPRE ATIVO', 'R + G + B = INFINITO'].map(b => <span key={b} className="badge" style={{ border: `1px solid ${projectedHex}88`, color: '#fff', background: `${projectedHex}1a` }}>{b}</span>)}
@@ -545,7 +734,7 @@ export default function App() {
               <div style={{ marginTop: 16, border: `1px solid ${projectedHex}66`, borderRadius: 14, padding: 12 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}><strong className="font-orbitron">CONVERSOR DE CORES · SEMPRE ATIVO</strong><span className="badge" style={{ background: '#00ff88', color: '#02150b', fontWeight: 800 }}>ATIVO — SEMPRE LIGADO — NÃO É POSSÍVEL DESLIGAR</span></div>
                 <p className="small muted" style={{ margin: '6px 0 10px' }}>Conversão real, na hora: mexa nos sliders, no picker ou na barra de matiz e todos os 5 formatos atualizam juntos. Copiar não desliga nada.</p>
-                {[{ label: 'RGB', value: projectedRgbText }, { label: 'HEX', value: projectedHex }, { label: 'HSL', value: projectedHslText }, { label: 'HSV / HSB', value: `${projectedHsvText} · ${projectedHsbText}` }, { label: 'CMYK', value: projectedCmykText }].map(f => (
+                {[{ label: 'RGB', value: projectedRgbText }, { label: 'HEX', value: projectedHex }, { label: 'HSL', value: projectedHslText }, { label: 'HSV / HSB', value: `${projectedHsvText} · ${projectedHsbText}` }, { label: 'CMYK', value: projectedCmykText }].filter(f => converterMode === 'RGB' ? (f.label === 'RGB' || f.label === 'HEX') : converterMode === 'HSL' ? (f.label === 'HSL' || f.label === 'HSV / HSB') : f.label === 'CMYK').map(f => (
                   <div key={f.label} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', background: '#02040a', borderRadius: 10, padding: '9px 10px', marginTop: 7 }}>
                     <div style={{ minWidth: 0 }}><span className="label">{f.label}</span><div style={{ fontWeight: 800, overflowWrap: 'anywhere' }}>{f.value}</div></div>
                     <button className="btn btn-ghost" style={{ padding: '.4rem .7rem', flexShrink: 0 }} onClick={() => copyText(f.value, f.label)}><Copy size={13} /> COPIAR {f.label}</button>
@@ -605,7 +794,7 @@ export default function App() {
         </section>
 
         {/* CORES DO UNIVERSO */}
-        <section id="universo" style={{ marginTop: 34 }}>
+        <section id="universo" style={{ marginTop: 34, display: vis.paletas ? undefined : 'none' }}>
           <SectionHead kicker="TODAS AS CORES · 2B" title={<><Rainbow size={22} /> TODAS AS CORES DO <span style={{ color: projectedHex }}>UNIVERSO</span></>} desc="42 cores em 7 famílias + espectro contínuo 0–360°. Toque em qualquer cor: ela vira a energia de todo o sistema na hora." />
           <div className="neon-card" style={{ padding: 18 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}><strong className="font-orbitron">ESPECTRO CONTÍNUO DO UNIVERSO</strong><strong style={{ color: projectedHex }}>{rgbToHex(hslToRgb(universeHue, 82, 58).r, hslToRgb(universeHue, 82, 58).g, hslToRgb(universeHue, 82, 58).b)}</strong></div>
@@ -626,7 +815,7 @@ export default function App() {
         </section>
 
         {/* 3 · COLISOR */}
-        <section id="colisor" style={{ marginTop: 34 }}>
+        <section id="colisor" style={{ marginTop: 34, display: vis.colisor ? undefined : 'none' }}>
           <SectionHead kicker="SEMPRE ATIVO · 3" title={<>COLISOR <span style={{ color: projectedHex }}>RGB-QUANTUM</span></>} desc="Experiência interativa. Sem botão para desligar ou pausar. O colisor é o Colisor da Sinergia Quantum dentro do universo do projeto." />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}><span className="badge" style={{ background: projectedHex, color: '#02150b', fontWeight: 800 }}><span className="dot-live" /> COLISOR ATIVO — SEMPRE LIGADO</span><span className="pill">Integridade <b style={{ color: projectedHex }}>100%</b></span><span className="pill">Contenção <b>ATIVA</b></span><span className="pill">Cor da energia <b>{projectedHex}</b></span></div>
           <div className="grid gap-3 lg:grid-cols-[1.15fr_.85fr]">
@@ -634,9 +823,9 @@ export default function App() {
               <div style={{ position: 'relative', width: 'min(100%, 380px)', aspectRatio: '1', borderRadius: '50%', border: `2px solid ${projectedHex}`, boxShadow: `0 0 45px ${projectedHex}55, inset 0 0 45px ${projectedHex}22`, transition: 'border-color 1.2s ease, box-shadow 1.2s ease' }}>
                 <div className="ring-dash" style={{ position: 'absolute', inset: 18, borderRadius: '50%', border: `1px dashed ${projectedHex}` }} />
                 <div className="ring-dash-rev" style={{ position: 'absolute', inset: 52, borderRadius: '50%', border: '1px dotted rgba(167,139,250,.6)' }} />
-                {PERSONAS.map((p, i) => { const rad = (angles[i] * Math.PI) / 180; const radius = i % 2 === 0 ? 40 : 31; const x = 50 + radius * Math.cos(rad); const y = 50 + radius * Math.sin(rad); const isFocus = focused === p.id; const connected = sentinels[p.id]?.status === 'CONECTADO'; return <button key={p.id} onClick={() => setFocused(p.id)} title={p.name} aria-label={`Focar ${p.name}`} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, transform: 'translate(-50%,-50%)', background: 'none', border: 'none', padding: 0, cursor: 'pointer', zIndex: isFocus ? 20 : 5 }}><div style={{ position: 'relative' }}>{connected && <span style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: `3px solid ${projectedHex}`, boxShadow: `0 0 14px ${projectedHex}`, zIndex: 1 }} />}{connected && <span style={{ position: 'absolute', top: -8, right: -6, background: projectedHex, color: '#02150b', fontSize: 9, fontWeight: 900, borderRadius: 99, padding: '1px 5px', zIndex: 3 }}>CONECTADA</span>}<Avatar src={p.img} name={p.name} color={p.color} size={isFocus ? 52 : 38} ring={connected} /></div></button>; })}
+                {PERSONAS.slice(0, particleCount).map((p, i) => { const rad = (angles[i] * Math.PI) / 180; const radius = i % 2 === 0 ? 40 : 31; const x = 50 + radius * Math.cos(rad); const y = 50 + radius * Math.sin(rad); const isFocus = focused === p.id; const connected = sentinels[p.id]?.status === 'CONECTADO'; return <button key={p.id} onClick={() => setFocused(p.id)} title={p.name} aria-label={`Focar ${p.name}`} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, transform: 'translate(-50%,-50%)', background: 'none', border: 'none', padding: 0, cursor: 'pointer', zIndex: isFocus ? 20 : 5 }}><div style={{ position: 'relative' }}>{connected && <span style={{ position: 'absolute', inset: -5, borderRadius: '50%', border: `3px solid ${projectedHex}`, boxShadow: `0 0 14px ${projectedHex}`, zIndex: 1 }} />}{connected && <span style={{ position: 'absolute', top: -8, right: -6, background: projectedHex, color: '#02150b', fontSize: 9, fontWeight: 900, borderRadius: 99, padding: '1px 5px', zIndex: 3 }}>CONECTADA</span>}<Avatar src={p.img} name={p.name} color={p.color} size={isFocus ? 52 : 38} ring={connected} /></div></button>; })}
                 {explosions.map(e => <div key={e.id} className="explosion" style={{ left: `${e.x}%`, top: `${e.y}%`, background: `radial-gradient(circle,#fff 0%,${projectedHex} 28%,#38bdf8 55%,transparent 72%)` }} />)}
-                <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 118, height: 118, borderRadius: '50%', background: `radial-gradient(circle, ${projectedHex}33, #000)`, border: `3px solid ${projectedHex}`, display: 'grid', placeItems: 'center', textAlign: 'center', boxShadow: `0 0 35px ${projectedHex}`, zIndex: 10, transition: 'border-color 1.2s ease, box-shadow 1.2s ease' }}><div><div className="font-orbitron" style={{ fontSize: '.62rem', color: projectedHex }}>NÚCLEO REFORÇADO</div><div className="font-orbitron" style={{ fontSize: '.78rem', lineHeight: 1.15 }}>CRYPY-WEB<br />3.1</div><div className="small" style={{ color: '#9fb3c8' }}>Força {core}% · {projectedHex}</div></div></div>
+                <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: coreSize, height: coreSize, borderRadius: '50%', background: `radial-gradient(circle, ${projectedHex}33, #000)`, border: `3px solid ${projectedHex}`, display: 'grid', placeItems: 'center', textAlign: 'center', boxShadow: neonShadows && !perfMode ? `0 0 35px ${projectedHex}` : 'none', zIndex: 10, transition: smoothAnim && !perfMode ? 'border-color 1.2s ease, box-shadow 1.2s ease, width .5s ease, height .5s ease' : 'none' }}><div><div className="font-orbitron" style={{ fontSize: '.62rem', color: projectedHex }}>NÚCLEO REFORÇADO</div><div className="font-orbitron" style={{ fontSize: '.78rem', lineHeight: 1.15 }}>CRYPY-WEB<br />3.1</div><div className="small" style={{ color: '#9fb3c8' }}>Força {core}% · {projectedHex}</div></div></div>
               </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -659,7 +848,7 @@ export default function App() {
         </section>
 
         {/* 4 · COMEIA */}
-        <section id="comeia" style={{ marginTop: 34 }}>
+        <section id="comeia" style={{ marginTop: 34, display: vis.comeia ? undefined : 'none' }}>
           <SectionHead kicker="ENXAME · 4" title={<>COMEIA <span style={{ color: projectedHex }}>QUÂNTICA I.A.</span></>} desc="Quatro cérebros, um enxame. Latência medida de verdade a cada teste. A cor do sistema é a cor da comeia." />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'end' }}><span className="badge" style={{ border: `1px solid ${projectedHex}`, color: '#fff', background: `${projectedHex}1a` }}><Hexagon size={14} /> CONSENSO {consensus}%</span><span className="badge" style={{ background: projectedHex, color: '#02150b', fontWeight: 800 }}>COR DA COMEIA {projectedHex}</span></div>
           <div className="neon-card" style={{ padding: 16, marginTop: 14, display: 'flex', gap: 13, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -677,7 +866,7 @@ export default function App() {
         </section>
 
         {/* 5 · SENTINELAS */}
-        <section id="sentinelas" style={{ marginTop: 34 }}>
+        <section id="sentinelas" style={{ marginTop: 34, display: vis.conectores ? undefined : 'none' }}>
           <SectionHead kicker="CONECTORES REAIS · 5" title={<>13 I.A. <span style={{ color: projectedHex }}>SENTINELA</span></>} desc="13 conectores reais ia01 até ia13. Status real da ponte WebSocket. Desconectar aqui nunca desliga o colisor." />
           <div className="neon-card" style={{ padding: 18, display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
             <div><p style={{ margin: 0 }}><strong style={{ fontSize: '1.2rem' }}>{connectedCount}/13 CONECTADAS</strong> · Cor dos conectores: {projectedHex}</p></div>
@@ -697,21 +886,21 @@ export default function App() {
 
         {/* 6 · PORTAL */}
         <section id="portal" style={{ marginTop: 34 }}>
-          <SectionHead kicker="CRYPY NEWS · 6" title={<>PORTAL <span style={{ color: projectedHex }}>CRYPY NEWS</span></>} desc="Home com gráfico configurável, relógio Brasília, 12 subpastas, História em 8 capítulos e Notícias Google. O portal segue a cor atual do Painel RGB." />
+          <SectionHead kicker="CRYPY NEWS · 6" title={<>{texts.nomePortal}</>} desc="Home com gráfico configurável, relógio Brasília, 12 subpastas, História em 8 capítulos e Notícias Google. O portal segue a cor atual do Painel RGB." />
           <div className="neon-card" style={{ overflow: 'hidden', display: 'grid', gridTemplateColumns: '1.25fr .75fr' }}>
             <div style={{ padding: 'clamp(16px,4vw,28px)' }}>
               <span className="badge" style={{ background: projectedHex, color: '#02150b', fontWeight: 800 }}>CRYPY MARKET NEWS · HOME</span>
               <h3 className="font-orbitron" style={{ fontSize: 'clamp(1.5rem,6vw,2.6rem)', lineHeight: 1.05, margin: '14px 0 8px', overflowWrap: 'anywhere' }}>O MERCADO, A COLMEIA<br />E A HISTÓRIA.<br /><span style={{ color: projectedHex }}>NUM SÓ LUGAR.</span></h3>
               <p className="muted" style={{ fontSize: '1.05rem', fontWeight: 600 }}>Notícia com contexto, educação sem pressa e alertas verificáveis. Abaixo: preços de referência, gráfico configurável e as 12 subpastas do portal.</p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}><button className="btn btn-neon" onClick={() => { setPortalFolder(0); document.getElementById('subpastas')?.scrollIntoView({ behavior: 'smooth' }); }}>EXPLORAR SUBPASTAS</button><a href="#colisor" className="btn btn-ghost" style={{ textDecoration: 'none' }}>VER O COLISOR <Zap size={14} /></a></div>
-              <p className="small muted" style={{ marginTop: 12 }}>Valores exibidos são referência editorial para estudo. Não é recomendação de investimento.</p>
+              <p className="small muted" style={{ marginTop: 12, overflowWrap: 'anywhere' }}>{texts.aviso}</p>
             </div>
             <div style={{ minHeight: 220, position: 'relative' }}><img src={studioImg} alt="Estúdio CRYPY NEWS" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /><div style={{ position: 'absolute', left: 12, bottom: 12, right: 12, background: 'rgba(0,0,0,.72)', border: `1px solid ${projectedHex}66`, borderRadius: 12, padding: 10, display: 'flex', gap: 10, alignItems: 'center' }}><Avatar src={reporterImg} name="CRYPY Apresentador" color={projectedHex} size={44} /><div><strong>13 CRYPY Apresentador</strong><div className="small muted">Do estúdio para a colmeia — notícia com rosto e contexto.</div></div></div></div>
           </div>
           <div className="grid gap-3 sm:grid-cols-3" style={{ marginTop: 14 }}>
             {(['BTC', 'ETH', 'USDT'] as const).map(k => { const c = COINS[k]; const up = c.change >= 0; return <div key={k} className="neon-card" style={{ padding: 14 }}><div style={{ display: 'flex', justifyContent: 'space-between' }}><strong className="font-orbitron">{k}</strong><span className="small muted">{c.label}</span></div><div className="font-orbitron" style={{ fontSize: 'clamp(1.1rem,5vw,1.55rem)', marginTop: 8, overflowWrap: 'anywhere' }}>${fmtPrice(c.price)}</div><div style={{ color: up ? projectedHex : '#ff5d7a', fontWeight: 700, display: 'flex', gap: 5, alignItems: 'center' }}>{up ? <TrendingUp size={15} /> : <TrendingDown size={15} />} {up ? '▲' : '▼'} {Math.abs(c.change).toFixed(2)}%</div><div className="small muted">Relógio Brasília ao vivo: {fmtBRL(now)}</div></div>; })}
           </div>
-          <div id="grafico" className="grid gap-3 lg:grid-cols-[1.6fr_.9fr]" style={{ marginTop: 14 }}>
+          <div id="grafico" className="grid gap-3 lg:grid-cols-[1.6fr_.9fr]" style={{ marginTop: 14, display: vis.grafico ? undefined : 'none' }}>
             <div className="neon-card" style={{ padding: 16 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}><h3 className="font-orbitron" style={{ margin: 0 }}>GRÁFICO · {coin}</h3><div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{(['BTC', 'ETH', 'BNB', 'SOL', 'USDT'] as const).map(k => <button key={k} className="pill" style={{ background: coin === k ? projectedHex : 'transparent', color: coin === k ? '#02150b' : '#fff', fontWeight: 800, cursor: 'pointer' }} onClick={() => setCoin(k)}>{k}</button>)}</div></div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12, alignItems: 'center' }}>
@@ -721,28 +910,30 @@ export default function App() {
               </div>
               <svg viewBox="0 0 600 220" style={{ width: '100%', height: 220, marginTop: 10, background: '#02040a', borderRadius: 12 }} role="img" aria-label={`Gráfico ${chartType} de ${coin}`}>
                 {[40, 90, 140, 190].map(y => <line key={y} x1="0" x2="600" y1={y} y2={y} stroke="rgba(255,255,255,.08)" />)}
+                {showSupport && [65, 115, 165].map(y => <line key={`sup-${y}`} x1="0" x2="600" y1={y} y2={y} stroke={projectedHex} strokeDasharray="8 6" strokeWidth="1.5" />)}
+                {showSupport && <text x="8" y="60" fill={projectedHex} fontSize="11" fontWeight="700">SUPORTE / RESISTÊNCIA — LINHAS DO PAINEL GLOBAL</text>}
                 {chartType === 'Linha' ? <polyline points={points} fill="none" stroke={projectedHex} strokeWidth="3" /> : visible.map((v, i) => { const x = (i / Math.max(1, visible.length - 1)) * 580 + 10; const y = 200 - ((v - min) / Math.max(0.00001, max - min)) * 170 - 12; const prev = visible[i - 1] ?? v; const up = v >= prev; return chartType === 'Candles' ? <g key={i}><line x1={x} x2={x} y1={y - 10} y2={y + 10} stroke={up ? projectedHex : '#ff5d7a'} strokeWidth="2" /><rect x={x - 6} y={Math.min(y, y + (up ? -7 : 7))} width="12" height="14" fill={up ? projectedHex : '#ff5d7a'} /></g> : <rect key={i} x={x - 4} y={y} width="8" height={212 - y} fill={up ? '#38bdf8' : '#a78bfa'} />; })}
               </svg>
               <div style={{ display: 'flex', justifyContent: 'space-between' }} className="small muted"><span>Mín. ${fmtPrice(min)}</span><span>Atual ${fmtPrice(COINS[coin].price)}</span><span>Máx. ${fmtPrice(max)}</span></div>
             </div>
-            <div className="neon-card neon-card-blue" style={{ padding: 16 }}><h3 className="font-orbitron" style={{ margin: 0, display: 'flex', gap: 8, alignItems: 'center' }}><BookOpen size={18} /> LIVRO DE ORDENS · {coin}</h3><p className="small muted">Experiência interativa de fila de compra e venda no Universo Sinergia Quantum.</p><div className="grid grid-cols-2 gap-2"><div><p className="label" style={{ color: '#ff5d7a' }}>VENDA / ASK</p>{orderBook.asks.map(a => <div key={a.price} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}><span style={{ color: '#ff8fa3' }}>${fmtPrice(a.price)}</span><span>{a.qty}</span></div>)}</div><div><p className="label">COMPRA / BID</p>{orderBook.bids.map(b => <div key={b.price} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}><span style={{ color: '#7dffc4' }}>${fmtPrice(b.price)}</span><span>{b.qty}</span></div>)}</div></div></div>
+            <div className="neon-card neon-card-blue" style={{ padding: 16, display: (showOrderBook && vis.livro) ? undefined : 'none' }}><h3 className="font-orbitron" style={{ margin: 0, display: 'flex', gap: 8, alignItems: 'center' }}><BookOpen size={18} /> LIVRO DE ORDENS · {coin}</h3><p className="small muted">Experiência interativa de fila de compra e venda no Universo Sinergia Quantum.</p><div className="grid grid-cols-2 gap-2"><div><p className="label" style={{ color: '#ff5d7a' }}>VENDA / ASK</p>{orderBook.asks.map(a => <div key={a.price} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}><span style={{ color: '#ff8fa3' }}>${fmtPrice(a.price)}</span><span>{a.qty}</span></div>)}</div><div><p className="label">COMPRA / BID</p>{orderBook.bids.map(b => <div key={b.price} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}><span style={{ color: '#7dffc4' }}>${fmtPrice(b.price)}</span><span>{b.qty}</span></div>)}</div></div></div>
           </div>
           <h3 id="subpastas" className="font-orbitron" style={{ margin: '24px 0 12px', fontSize: '1.25rem' }}>12 SUBPASTAS DO PORTAL</h3>
-          {portalFolder === null ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{FOLDERS.map((f, i) => <button key={f.n} className="neon-card" style={{ padding: 16, textAlign: 'left', color: '#fff', cursor: 'pointer' }} onClick={() => setPortalFolder(i)}><div className="font-orbitron" style={{ color: projectedHex }}>{f.n}</div><h4 className="font-orbitron" style={{ margin: '7px 0 5px', overflowWrap: 'anywhere' }}>{f.t}</h4><p className="small muted" style={{ margin: 0 }}>{f.d}</p><div style={{ marginTop: 10, color: '#38bdf8', fontWeight: 800 }}>ABRIR PÁGINA →</div></button>)}</div> : (
+          {portalFolder === null ? <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{FOLDERS.map((f, i) => <button key={f.n} className="neon-card" style={{ padding: 16, textAlign: 'left', color: '#fff', cursor: 'pointer' }} onClick={() => setPortalFolder(i)}><div className="font-orbitron" style={{ color: projectedHex }}>{f.n}</div><h4 className="font-orbitron" style={{ margin: '7px 0 5px', overflowWrap: 'anywhere' }}>{texts.pastas[i] || f.t}</h4><p className="small muted" style={{ margin: 0 }}>{f.d}</p><div style={{ marginTop: 10, color: '#38bdf8', fontWeight: 800 }}>ABRIR PÁGINA →</div></button>)}</div> : (
             <div className="neon-card" style={{ padding: 'clamp(14px,4vw,22px)' }}>
               <button className="btn btn-ghost" onClick={() => setPortalFolder(null)}><ChevronLeft size={15} /> VOLTAR PARA AS 12 SUBPASTAS</button>
-              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 14 }}><span className="font-orbitron" style={{ color: projectedHex, fontSize: '1.4rem' }}>{FOLDERS[portalFolder].n}</span><h3 className="font-orbitron" style={{ margin: 0, fontSize: 'clamp(1.2rem,5vw,1.7rem)' }}>{FOLDERS[portalFolder].t}</h3></div>
+              <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 14 }}><span className="font-orbitron" style={{ color: projectedHex, fontSize: '1.4rem' }}>{FOLDERS[portalFolder].n}</span><h3 className="font-orbitron" style={{ margin: 0, fontSize: 'clamp(1.2rem,5vw,1.7rem)', overflowWrap: 'anywhere' }}>{texts.pastas[portalFolder] || FOLDERS[portalFolder].t}</h3></div>
               {[['DESTAQUE', FOLDERS[portalFolder].destaque, projectedHex], ['ARTIGO', FOLDERS[portalFolder].artigo, '#38bdf8'], ['TUTORIAL', FOLDERS[portalFolder].tutorial, '#a78bfa'], ['ALERTA', FOLDERS[portalFolder].alerta, '#ffd166']].map(([label, text, color]) => <div key={label} style={{ marginTop: 14, borderLeft: `4px solid ${color}`, paddingLeft: 12 }}><span className="label" style={{ color }}>{label}</span><p style={{ margin: '5px 0 0', fontSize: '1.05rem', fontWeight: 600, overflowWrap: 'anywhere' }}>{text}</p></div>)}
             </div>
           )}
           <div className="grid gap-3 lg:grid-cols-[1.2fr_.8fr]" style={{ marginTop: 22 }}>
             <div className="neon-card" style={{ padding: 18 }}><h3 className="font-orbitron" style={{ marginTop: 0 }}><Newspaper size={18} /> HISTÓRIA DO CRYPY NEWS · 8 CAPÍTULOS</h3>{CHAPTERS.map(([t, d], i) => <div key={t} style={{ display: 'flex', gap: 12, padding: '11px 0', borderBottom: '1px solid rgba(255,255,255,.08)' }}><span className="font-orbitron" style={{ color: projectedHex, minWidth: 28 }}>{String(i + 1).padStart(2, '0')}</span><div><strong style={{ overflowWrap: 'anywhere' }}>{t}</strong><div className="muted">{d}</div></div></div>)}</div>
-            <div className="neon-card neon-card-purple" style={{ padding: 18 }}><h3 className="font-orbitron" style={{ marginTop: 0 }}><Globe size={18} /> NOTÍCIAS DA INTERNET</h3><p className="muted">Pesquisa no Google Notícias — abre em nova aba.</p>{NEWS_COINS.map(c => <a key={c} href={`https://news.google.com/search?q=${encodeURIComponent(c)}%20criptomoeda&hl=pt-BR&gl=BR&ceid=BR:pt-419`} target="_blank" rel="noopener" style={{ display: 'flex', justifyContent: 'space-between', padding: '11px 6px', borderBottom: '1px solid rgba(255,255,255,.09)', color: '#fff', textDecoration: 'none', fontWeight: 700 }}><span>{c} · Notícias</span><span style={{ color: '#38bdf8' }}>Google Notícias ↗</span></a>)}<p className="small muted" style={{ marginTop: 12 }}>A fonte externa abre fora do app. Dentro do portal, o conteúdo editorial é o das 12 subpastas.</p></div>
+            <div className="neon-card neon-card-purple" style={{ padding: 18, display: vis.noticias ? undefined : 'none' }}><h3 className="font-orbitron" style={{ marginTop: 0 }}><Globe size={18} /> NOTÍCIAS DA INTERNET</h3><p className="muted">Pesquisa no Google Notícias — abre em nova aba.</p>{NEWS_COINS.map(c => <a key={c} href={`https://news.google.com/search?q=${encodeURIComponent(c)}%20criptomoeda&hl=pt-BR&gl=BR&ceid=BR:pt-419`} target="_blank" rel="noopener" style={{ display: 'flex', justifyContent: 'space-between', padding: '11px 6px', borderBottom: '1px solid rgba(255,255,255,.09)', color: '#fff', textDecoration: 'none', fontWeight: 700 }}><span>{c} · Notícias</span><span style={{ color: '#38bdf8' }}>Google Notícias ↗</span></a>)}<p className="small muted" style={{ marginTop: 12 }}>A fonte externa abre fora do app. Dentro do portal, o conteúdo editorial é o das 12 subpastas.</p></div>
           </div>
         </section>
 
         {/* 7 · PONTE */}
-        <section id="ponte" style={{ marginTop: 34 }}>
+        <section id="ponte" style={{ marginTop: 34, display: vis.ponte ? undefined : 'none' }}>
           <SectionHead kicker="CONEXÃO GERAL · 7" title={<>PONTE <span style={{ color: projectedHex }}>COLMEIA</span></>} desc="Conexão geral. Modo REAL quando o servidor local responde; senão, retorno automático para o Modo Simulação." />
           <div className="grid gap-3 lg:grid-cols-[1.1fr_.9fr]">
             <div className="neon-card" style={{ padding: 18 }}>
