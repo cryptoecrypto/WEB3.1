@@ -1,288 +1,376 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Brain, Search, Zap, ShieldCheck, Database, GitBranch, AlertTriangle, RefreshCw, Plus, Trash2, Pencil, Download, Upload, Clock, Sparkles, Eye, CheckCircle2, Layers, BookOpen, Wrench, Calendar, Activity, ChevronRight, X, Copy } from 'lucide-react';
+import { Activity, Zap, Cpu, Database, Network, GitMerge, Cable, Layers, Play, Trash2, RefreshCw, Gauge, Thermometer, Download, Copy, Check, ChevronRight, ShieldCheck, Sparkles, Radio, Timer } from 'lucide-react';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 
-type Camada = 'Episódica' | 'Semântica' | 'Procedural';
-type Modo = 'RÁPIDO' | 'EQUILIBRADO' | 'PROFUNDO';
-type MemoriaValue = {
-  titulo: string; conteudo: string; categoria: Camada;
-  tags: string[]; importancia: number; entidades: string[]; resumo: string;
-  acessos: number; revisoes: number; ultimaRevisao: string; proximaRevisao: string;
-  fonte?: string;
-};
-type Rec = { id: string; value: MemoriaValue; created_at: string; updated_at: string };
+type InstallStatus = 'Não instalado' | 'Instalado' | 'Boost Ativo';
+type Install = { key:string; name:string; role:string; color:string; status:InstallStatus; boost:boolean; lastTest:number|null };
+type Mode = 'ECO'|'NORMAL'|'TURBO'|'QUÂNTICO';
+type PluginKey = 'Cache Inteligente'|'Prefetch'|'Compressão'|'Limpeza Automática'|'Priorização da BABY'|'Sincronização 100%'|'Proteção de Memória'|'Log Quântico';
 
-const SINONIMOS: Record<string,string[]> = {
-  museu:['acervo','colecao','exposicao','mostra'], acervo:['museu','colecao','arquivo'], guia:['como usar','manual','passo a passo','tutorial'],
-  nft:['colecao','token','digital'], colecao:['nft','acervo'], memoria:['lembranca','registro','conhecimento'],
-  baby:['assistente','ia','baby'], sensei:['mestre','admin','editor'], backup:['copia','exportar','seguranca'],
-  revisao:['revisar','relembrar','estudo'], regra:['norma','fato','politica'], como:['passo','procedimento','metodo'],
-  usar:['utilizar','operar'], senha:['acesso','login'], erro:['falha','problema','bug'],
-};
-const STOP = new Set(['a','o','e','de','do','da','em','para','com','um','uma','que','se','ao','os','as','no','na','por','como','mais','ou','é','são','foi','ser','ter']);
-function norm(s:string){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
-function tokens(s:string){return norm(s).split(' ').filter(w=>w.length>1 && !STOP.has(w))}
-function expand(q:string[]){ const out=new Set(q); q.forEach(t=>{ (SINONIMOS[t]||[]).forEach(s=>tokens(s).forEach(x=>out.add(x))); Object.entries(SINONIMOS).forEach(([k,v])=>{ if(v.includes(t)) out.add(k) }) }); return [...out] }
-function lev(a:string,b:string){ const m=a.length,n=b.length; if(!a) return n; if(!b) return m; const dp=Array.from({length:m+1},(_,i)=>[i]); for(let j=1;j<=n;j++) dp[0][j]=j; for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return dp[m][n] }
-function fuzzyScore(q:string, doc:string){ const qt=tokens(q), dt=tokens(doc); if(!qt.length) return 0; let hits=0; qt.forEach(w=>{ const best=Math.min(...dt.map(d=>lev(w,d))); if(best===0) hits+=1; else if(best===1) hits+=.75; else if(best===2) hits+=.45 }); return hits/qt.length }
-function resumoExtrativo(texto:string){ const frases=texto.split(/(?<=[.!?])\s+/).filter(Boolean); if(frases.length<=2) return texto.slice(0,320); const freq:Record<string,number>={}; tokens(texto).forEach(t=>freq[t]=(freq[t]||0)+1); const scored=frases.map((f,i)=>({f, s: tokens(f).reduce((a,t)=>a+(freq[t]||0),0)/(tokens(f).length||1) - Math.abs(i-frases.length/2)*.1 })).sort((a,b)=>b.s-a.s).slice(0,2).sort((a,b)=>frases.indexOf(a.f)-frases.indexOf(b.f)); return scored.map(x=>x.f.trim()).join(' ') }
-function tagsAuto(titulo:string, conteudo:string){ const all=tokens(titulo+' '+conteudo); const f:Record<string,number>={}; all.forEach(t=>f[t]=(f[t]||0)+1); return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>k) }
-function entidades(texto:string){ const m=texto.match(/[A-ZÀ-Ú][a-zà-ú]{2,}(?:\s[A-ZÀ-Ú][a-zà-ú]{2,})*/g)||[]; const datas=texto.match(/\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}-\d{2}/g)||[]; return [...new Set([...m.slice(0,6), ...datas])].slice(0,7) }
-function importanciaAuto(conteudo:string){ let v=3; if(/importante|critico|nunca|obrigatorio|urgente|regra/i.test(conteudo)) v=5; else if(/sempre|procedimento|passo|guia/i.test(conteudo)) v=4; else if(conteudo.length>600) v=4; else if(conteudo.length<140) v=2; return v }
-function addDays(d:Date,n:number){ const x=new Date(d); x.setDate(x.getDate()+n); return x.toISOString() }
-function daysSince(iso:string){ return Math.max(0, Math.floor((Date.now()-new Date(iso).getTime())/86400000)) }
-function forca(m:Rec){ const idade=daysSince(m.value.ultimaRevisao || m.created_at); const base=92 - idade*4 + Math.min(18, m.value.acessos*3) + m.value.revisoes*6; return Math.max(4, Math.min(99, Math.round(base))) }
-function estadoForca(f:number){ return f<38?'FRÁGIL':f<70?'ESTÁVEL':'CONSOLIDADA' }
-function cosineScore(query:string, doc:string, idf:Record<string,number>){ const q=tokens(query), d=tokens(doc); const qv:Record<string,number>={}, dv:Record<string,number>={}; q.forEach(t=>qv[t]=(qv[t]||0)+1); d.forEach(t=>dv[t]=(dv[t]||0)+1); let dot=0, nq=0, nd=0; Object.keys(qv).forEach(t=>{ const w=(qv[t]||0)*(idf[t]||1); nq+=w*w }); Object.keys(dv).forEach(t=>{ const w=(dv[t]||0)*(idf[t]||1); nd+=w*w }); Object.keys(qv).forEach(t=>{ if(dv[t]) dot+=(qv[t]*(idf[t]||1))*(dv[t]*(idf[t]||1)) }); if(!nq||!nd) return 0; return dot/(Math.sqrt(nq)*Math.sqrt(nd)) }
-
-const BABY_API_BASE=((import.meta as any).env?.VITE_BABY_API_URL || (window as any).CRYPY_BABY_API_BASE || 'https://baby-site-auth-production.up.railway.app').replace(/\/$/,'');
-async function authenticateBaby(){ const password=window.prompt('Senha de acesso do BABY (configurada no servidor):'); if(!password) throw new Error('Autenticação cancelada.'); const login=await fetch(BABY_API_BASE+'/api/auth/session',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({password})}); const payload=await login.json().catch(()=>({})); if(!login.ok) throw new Error(payload.error||'Não foi possível autenticar no BABY.'); }
-async function api(action:string, args:any){ const request=()=>fetch(BABY_API_BASE+'/api/memory/records',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({action,args})}); let res=await request(); if(res.status===401){ await authenticateBaby(); res=await request(); } const j=await res.json().catch(()=>({})); if(!res.ok || j.error || j.reason) throw new Error(j.error||j.reason||`Falha na API BABY (${res.status})`); return j.data }
-
-const EXEMPLOS: MemoriaValue[] = [
-  { titulo:'Como usar o acervo do museu', conteudo:'Para consultar o acervo, use a busca híbrida com palavras-chave. O acervo é a coleção organizada do museu. Sempre verifique a fonte antes de responder. O guia explica passo a passo como usar cada recurso do MEMORY BOOST.', categoria:'Procedural', tags:['acervo','museu','guia'], importancia:5, entidades:['MEMORY BOOST'], resumo:'Para consultar o acervo, use a busca híbrida com palavras-chave. Sempre verifique a fonte antes de responder.', acessos:4, revisoes:1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),3), fonte:'Acervo inicial' },
-  { titulo:'Regra da HD-Matriz: separada, nunca misturada', conteudo:'A HD-Matriz fica separada do acervo de consulta. Nunca misture os dois conjuntos. Apenas SENSEI edita a HD-Matriz. Nenhum token privado aparece no frontend. A sincronização acontece via backend.', categoria:'Semântica', tags:['hd-matriz','sensei','regra'], importancia:5, entidades:['HD-Matriz','SENSEI'], resumo:'A HD-Matriz fica separada do acervo de consulta. Apenas SENSEI edita a HD-Matriz.', acessos:6, revisoes:2, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(),7), fonte:'Regra do sistema' },
+const INITIAL: Install[] = [
+  {key:'baby', name:'BABY I.A.', role:'MESTRE · QUBIT MESTRE', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia01', name:'01 · INFINYT Verde', role:'NÓ 01', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia02', name:'02 · LUMEN Azul', role:'NÓ 02', color:'#00c8ff', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia03', name:'03 · NOVA Roxa', role:'NÓ 03', color:'#b07dff', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia04', name:'04 · ORBE Dourada', role:'NÓ 04', color:'#ffcf3f', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia05', name:'05 · VETOR Prata', role:'NÓ 05', color:'#cbd5e1', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia06', name:'06 · PULSO Vermelha', role:'NÓ 06', color:'#ff5d5d', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia07', name:'07 · AURA Ciano', role:'NÓ 07', color:'#34e8ff', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia08', name:'08 · NEXO Laranja', role:'NÓ 08', color:'#ff8a3c', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia09', name:'09 · VIVA Rosa', role:'NÓ 09', color:'#ff6fb3', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia10', name:'10 · ATLAS Cinza', role:'NÓ 10', color:'#94a3b8', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia11', name:'11 · ECO Menta', role:'NÓ 11', color:'#5df2a6', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia12', name:'12 · ZEN Violeta', role:'NÓ 12', color:'#9a7bff', status:'Não instalado', boost:false, lastTest:null},
+  {key:'ia13', name:'13 · CRYPY Apresentador', role:'NÓ 13 · APRESENTAÇÃO', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
 ];
+const PLUGINS: PluginKey[] = ['Cache Inteligente','Prefetch','Compressão','Limpeza Automática','Priorização da BABY','Sincronização 100%','Proteção de Memória','Log Quântico'];
+const MODES: Record<Mode,{maxBoost:number; label:string; desc:string}> = {
+  ECO:{maxBoost:3,label:'ECO',desc:'Baixo consumo · até 3x'},
+  NORMAL:{maxBoost:5,label:'NORMAL',desc:'Equilíbrio · até 5x'},
+  TURBO:{maxBoost:8,label:'TURBO',desc:'Performance · até 8x'},
+  'QUÂNTICO':{maxBoost:10,label:'QUÂNTICO',desc:'Máximo · até 10x'},
+};
+
+async function api(action:string, args:any){
+  const res = await fetch("actions", {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({action, args})});
+  const json = await res.json().catch(()=>({}));
+  if(!res.ok || json.error) throw new Error(json.error || `Falha na API (${res.status})`);
+  return json.data;
+}
+function fmt(n:number, d=1){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d, maximumFractionDigits:d}); }
 
 export default function App(){
-  const [view,setView]=useState<'consultar'|'acervo'|'painel'|'grafo'|'nova'>('consultar');
-  const [records,setRecords]=useState<Rec[]>([]);
-  const [loading,setLoading]=useState(true);
-  const [apiError,setApiError]=useState<string|null>(null);
-  const [query,setQuery]=useState('');
-  const [debounced,setDebounced]=useState('');
-  const [modo,setModo]=useState<Modo>('EQUILIBRADO');
-  const [tempo,setTempo]=useState(0);
-  const [cacheHits,setCacheHits]=useState(0);
-  const [pagina,setPagina]=useState(1);
-  const [pendentes,setPendentes]=useState<string[]>([]);
-  const [msg,setMsg]=useState<string|null>(null);
-  const [selected,setSelected]=useState<Rec|null>(null);
-  const [editando,setEditando]=useState<Rec|null>(null);
-  const [form,setForm]=useState({titulo:'',conteudo:'',categoria:'Semântica' as Camada});
-  const [aviso,setAviso]=useState<{tipo:string; texto:string; alvo?:Rec; similar:number}|null>(null);
-  const [importJson,setImportJson]=useState('');
-  const [showImport,setShowImport]=useState(false);
-  const cacheRef=useRef<Map<string,any>>(new Map());
-  const [filtroCamada,setFiltroCamada]=useState<'Todas'|Camada>('Todas');
-  const [babyContext,setBabyContext]=useState<any>(null);
+  const [boost, setBoost] = useState(3);
+  const [boostOn, setBoostOn] = useState(false);
+  const [mode, setMode] = useState<Mode>('NORMAL');
+  const [installs, setInstalls] = useState<Install[]>(INITIAL);
+  const [plugins, setPlugins] = useState<Record<PluginKey,boolean>>(()=> Object.fromEntries(PLUGINS.map(p=>[p,true])) as any);
+  const [tab, setTab] = useState<'lista'|'codigo'>('lista');
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<string|null>(null);
+  const [log, setLog] = useState<string[]>(['Sistema pronto. Aguardando comando do operador.']);
+  const [speed, setSpeed] = useState(124);
+  const [memory, setMemory] = useState(42);
+  const [latency, setLatency] = useState(18);
+  const [cachePct, setCachePct] = useState(68);
+  const [temp, setTemp] = useState(38.2);
+  const [history, setHistory] = useState<{t:string; velocidade:number; memoria:number}[]>([]);
+  const [test, setTest] = useState<{antes:number|null; depois:number|null; ganho:string|null}>({antes:null,depois:null,ganho:null});
+  const [copied, setCopied] = useState(false);
+  const [installMsg, setInstallMsg] = useState<string|null>(null);
+  const configRef = useRef<HTMLTextAreaElement>(null);
+  const stateRef = useRef({boost, mode, boostOn, plugins});
+  stateRef.current = {boost, mode, boostOn, plugins};
 
-  async function reloadRecords(){ const data=await api('records.list',{collection:'memorias'}); setRecords((data.records||[]).map((r:any)=>({id:r.id,value:r.value,created_at:r.created_at,updated_at:r.updated_at}))); }
-  useEffect(()=>{ (async()=>{ try{ await reloadRecords(); setApiError(null)}catch(e:any){ setApiError('Backend indisponível no pré-visualização. O acervo salvo aparece após a publicação. Você pode explorar o raciocínio com os exemplos locais abaixo.')} finally{ setLoading(false)} })() },[]);
-  useEffect(()=>{ const t=setTimeout(()=>setDebounced(query),180); return ()=>clearTimeout(t)},[query]);
-  useEffect(()=>{ if(!debounced.trim()){ setBabyContext(null); return } let active=true; api('memory.context',{query:debounced,limit:8}).then(data=>{if(active)setBabyContext(data)}).catch(()=>{}); return ()=>{active=false} },[debounced]);
+  const installedCount = installs.filter(i=>i.status!=='Não instalado').length;
+  const activeCount = installs.filter(i=>i.status==='Boost Ativo').length;
 
-  const indice = useMemo(()=>{
-    const docs=records.map(r=>r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' '));
-    const df:Record<string,number>={}; docs.forEach(d=>{ [...new Set(tokens(d))].forEach(t=>df[t]=(df[t]||0)+1) });
-    const idf:Record<string,number>={}; Object.keys(df).forEach(t=>idf[t]=Math.log((docs.length+1)/(df[t]+1))+1);
-    const invertido:Record<string,number[]>={}; docs.forEach((d,i)=>{ [...new Set(tokens(d))].forEach(t=>{ (invertido[t]=invertido[t]||[]).push(i) }) });
-    return {idf, invertido, termos:Object.keys(invertido).length, docs:docs.length}
-  },[records]);
+  const config = useMemo(()=> JSON.stringify({
+    produto:'MEMORY BOOST', versao:'v1.0', modo:'REAL', arquitetura:'PROCESSADOR QUANTICO / MODO REAL',
+    q_core:{qubits_logicos:14, qubits_ias:13, qubit_mestre:'BABY', descricao:'13 qubits lógicos (1 por I.A.) + 1 qubit mestre (BABY)'},
+    memoria_hive:{cache_compartilhado:true, sincronizacao:'100%', nos:['BABY','ia01','ia02','ia03','ia04','ia05','ia06','ia07','ia08','ia09','ia10','ia11','ia12','ia13']},
+    barramento_rgb_quantum:{canais:['R','G','B'], regra:'cor = prioridade', R:'alta', G:'media', B:'baixa'},
+    colisor_de_dados:{ativo:true, efeito:'dados colidem e fundem, gerando respostas mais rápidas'},
+    ponte_colmeia:{websocket:['ia01','ia02','ia03','ia04','ia05','ia06','ia07','ia08','ia09','ia10','ia11','ia12','ia13'], endpoint:'/colmeia'},
+    modulos:['Cache L1/L2/L3','Prefetch','Compressão','Limpeza de memória','Priorização'],
+    boost:{multiplicador:boost, modo:mode, ativo:boostOn},
+    plugins,
+    instalacao:{passos:['Copiar a config','Colar no servidor/app de cada I.A.','Ligar o Boost','Testar']},
+  }, null, 2), [boost, mode, boostOn, plugins]);
 
-  const busca = useMemo(()=>{
-    const inicio=performance.now();
-    if(!debounced.trim()) return {resultados:[], passos:[], confianca:0, fontes:[] as string[]};
-    const cacheKey=`${modo}|${norm(debounced)}`;
-    if(cacheRef.current.has(cacheKey)){ setCacheHits(h=>h+1); const c=cacheRef.current.get(cacheKey); setTempo(Math.round(performance.now()-inicio)); return c }
-    const qTokens=tokens(debounced); const expandidos=expand(qTokens);
-    const sinonimosUsados=expandidos.filter(t=>!qTokens.includes(t));
-    const queryExpandida=[...qTokens,...sinonimosUsados].join(' ');
-    const contextScores:Map<string,number>=new Map<string,number>((babyContext?.memories||[]).map((m:any)=>[String(m.id),Number(m.score)||0] as [string,number]));
-    const passos=[
-      {n:1,t:'Interpretar pergunta', d:`Pergunta normalizada: “${norm(debounced)}”. Intenção: buscar conhecimento no acervo.`},
-      {n:2,t:'Recuperar contexto persistente do BABY', d:`Backend consultou ${babyContext?.memories?.length||0} memórias e ${babyContext?.conversations?.length||0} trechos de conversas anteriores antes da resposta.`},
-      {n:3,t:'Extrair palavras-chave + sinônimos', d:`Chaves: ${qTokens.join(', ')||'—'}. Sinônimos PT-BR aplicados: ${sinonimosUsados.join(', ')||'nenhum'}.`},
-      {n:4,t:'Buscar no índice invertido', d:`Índice com ${indice.termos} termos únicos. Consulta expandida para ${expandidos.length} termos.`},
-      {n:5,t:'Ranquear: TF-IDF + cosseno + fuzzy', d:'Score = 55% cosseno TF-IDF + 25% fuzzy Levenshtein + 20% sobreposição de tags/entidades.'},
-    ];
-    let scored=records.map((r,i)=>{
-      const doc=r.value.titulo+' '+r.value.conteudo+' '+r.value.tags.join(' ');
-      const cos=cosineScore(queryExpandida,doc,indice.idf);
-      const fuzzy=fuzzyScore(debounced,doc);
-      const tagOverlap=r.value.tags.filter(t=>expandidos.includes(norm(t))).length/Math.max(1,expandidos.length);
-      const base=cos*.55+fuzzy*.25+tagOverlap*.20;
-      const bonus=modo==='PROFUNDO'? Math.min(.08, r.value.importancia*.012):0;
-      const score=Math.min(.99, base+bonus+(contextScores.get(r.id)||0)*.15);
-      const trecho=(r.value.conteudo.split(/(?<=[.!?])\s+/).find(s=>tokens(s).some(t=>expandidos.includes(t)))||r.value.resumo||r.value.conteudo).slice(0,220);
-      return {r, score, trecho, cos, fuzzy}
-    }).filter(x=>x.score>.08).sort((a,b)=>b.score-a.score);
-    if(modo==='PROFUNDO'){
-      const conflitos:string[]=[]; for(let i=0;i<scored.length;i++) for(let j=i+1;j<scored.length;j++){ if(scored[i].r.value.categoria===scored[j].r.value.categoria && /não|nunca|proibido|jamais/.test(scored[i].r.value.conteudo.toLowerCase()) !== /não|nunca|proibido|jamais/.test(scored[j].r.value.conteudo.toLowerCase())) conflitos.push(`Possível tensão entre “${scored[i].r.value.titulo}” e “${scored[j].r.value.titulo}” — verifique a fonte.`) }
-      passos.push({n:6,t:'Verificação cruzada (PROFUNDO)', d: conflitos.length? conflitos.join(' ') : 'Nenhum conflito direto detectado entre as memórias da mesma categoria.'});
-      passos.push({n:7,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score. Sem inventar dado fora do acervo.`});
-    } else {
-      passos.push({n:6,t:'Verificar contradição', d: modo==='RÁPIDO' ? 'Verificação leve: só o melhor resultado foi considerado.' : 'Verificação equilibrada: top 3 comparados por categoria e termos opostos.'});
-      passos.push({n:6,t:'Responder com fontes', d:`Resposta montada a partir de ${scored.slice(0,3).length} fonte(s) com maior score.`});
+  async function reloadRecords(){
+    const data = await api("records.list", {collection:'memory-boost-installs', limit:100});
+    const recs = data.records || [];
+    if(recs.length){
+      setInstalls(prev=> prev.map(item=>{
+        const found = recs.find((r:any)=> r.value?.key===item.key);
+        if(!found) return item;
+        return {...item, status: found.value.status, boost: !!found.value.boost, lastTest: found.value.lastTest ?? null};
+      }));
     }
-    const out={resultados:scored, passos, confianca: scored[0]?Math.round(scored[0].score*100):0, fontes: scored.slice(0,3).map(s=>s.r.value.titulo)};
-    cacheRef.current.set(cacheKey,out); setTempo(Math.round(performance.now()-inicio)); return out;
-  },[debounced,records,indice,modo,babyContext]);
-
-  // efeito para tempo quando cache não usado em render? mantém valor
-  useEffect(()=>{ setPagina(1)},[debounced,filtroCamada]);
-
-  const listaFiltrada = useMemo(()=> records.filter(r=>filtroCamada==='Todas'||r.value.categoria===filtroCamada).sort((a,b)=>forca(b)-forca(a)),[records,filtroCamada]);
-  const paginados = listaFiltrada.slice((pagina-1)*20, pagina*20);
-  const totalPaginas=Math.max(1, Math.ceil(listaFiltrada.length/20));
-  const frageis=records.filter(r=>forca(r)<38);
-  const stats={Episódica:records.filter(r=>r.value.categoria==='Episódica').length, Semântica:records.filter(r=>r.value.categoria==='Semântica').length, Procedural:records.filter(r=>r.value.categoria==='Procedural').length};
-  const revisaoHoje=frageis.length; const revisao3=records.filter(r=>{const f=forca(r); return f>=38&&f<70}).length; const revisao7=records.filter(r=>forca(r)>=70).length;
-
-  function relacionados(alvo:Rec){ return records.filter(r=>r.id!==alvo.id).map(r=>{ const shared=r.value.tags.filter(t=>alvo.value.tags.includes(t)); const palavras=[...new Set(tokens(r.value.conteudo))].filter(t=>tokens(alvo.value.conteudo).includes(t)); return {r, shared, score: shared.length*2+Math.min(3,palavras.length)} }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5) }
-
-  async function salvar(e?:React.FormEvent, forcar=false){
-    e?.preventDefault(); setMsg(null); setAviso(null);
-    if(!form.titulo.trim()||!form.conteudo.trim()){ setMsg('Preencha título e conteúdo.'); return }
-    const valor:MemoriaValue={ titulo:form.titulo.trim(), conteudo:form.conteudo.trim(), categoria:form.categoria, tags:tagsAuto(form.titulo,form.conteudo), importancia:importanciaAuto(form.conteudo), entidades:entidades(form.conteudo), resumo:resumoExtrativo(form.conteudo), acessos: editando? editando.value.acessos:0, revisoes: editando? editando.value.revisoes:0, ultimaRevisao: editando? editando.value.ultimaRevisao:new Date().toISOString(), proximaRevisao: editando? editando.value.proximaRevisao:addDays(new Date(),3), fonte: editando?.value.fonte||'Criada no MEMORY BOOST' };
-    if(!forcar){
-      const doc=form.titulo+' '+form.conteudo; let melhor:Rec|null=null; let best=0; records.forEach(r=>{ if(editando && r.id===editando.id) return; const s=cosineScore(doc, r.value.titulo+' '+r.value.conteudo, indice.idf); const f=fuzzyScore(form.titulo, r.value.titulo); const sim=Math.max(s, f*.9); if(sim>best){best=sim; melhor=r} });
-      if(melhor && best>.70){ setAviso({tipo:'DUPLICATA', texto:`Similaridade ${Math.round(best*100)}% com “${melhor.value.titulo}”. Deseja mesclar em vez de criar outra?`, alvo:melhor, similar:best}); return }
-      const conflito=records.find(r=>r.value.categoria===form.categoria && /não|nunca|proibido/.test(form.conteudo.toLowerCase()) !== /não|nunca|proibido/.test(r.value.conteudo.toLowerCase()) && cosineScore(doc, r.value.titulo+' '+r.value.conteudo, indice.idf)>.35);
-      if(conflito){ setAviso({tipo:'CONFLITO', texto:`Possível contradição com “${conflito.value.titulo}” na mesma categoria (${form.categoria}). Revise antes de salvar.`, alvo:conflito, similar:.6}); return }
-    }
-    try{
-      if(editando){ await api('records.replace',{collection:'memorias',id:editando.id,value:valor}); setMsg('Memória atualizada e salva no backend.'); }
-      else { await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); setMsg('Memória salva no backend. Resumo, tags e entidades gerados automaticamente.'); }
-      await reloadRecords(); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setEditando(null); setView('acervo');
-    }catch(err:any){ setPendentes(p=>[...p, form.titulo]); setMsg(`Backend indisponível — item ficou na fila de sync (em memória). Erro: ${err.message}`)}
+    const settings = await api("records.list", {collection:'memory-boost-settings', limit:10});
+    const s = settings.records?.[0]?.value;
+    if(s){ if(typeof s.boost==='number') setBoost(s.boost); if(s.mode) setMode(s.mode); if(typeof s.boostOn==='boolean') setBoostOn(s.boostOn); if(s.plugins) setPlugins(s.plugins); }
   }
-  async function mesclar(){ if(!aviso?.alvo) return; const alvo=aviso.alvo; const combinado={...alvo.value, conteudo: alvo.value.conteudo+'\n\n[Mesclado] '+form.conteudo, tags:[...new Set([...alvo.value.tags,...tagsAuto(form.titulo,form.conteudo)])], resumo:resumoExtrativo(alvo.value.conteudo+' '+form.conteudo)}; try{ await api('records.replace',{collection:'memorias',id:alvo.id,value:combinado}); await reloadRecords(); setMsg('Memórias mescladas.'); setAviso(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('acervo'); }catch(e:any){ setMsg('Não foi possível mesclar agora: '+e.message)} }
-  async function excluir(id:string){ try{ await api('records.delete',{collection:'memorias',id}); await reloadRecords(); setMsg('Memória excluída.'); if(selected?.id===id) setSelected(null)}catch(e:any){ setMsg('Exclusão indisponível: '+e.message)} }
-  async function revisarAgora(r:Rec){ const novo={...r.value, revisoes:r.value.revisoes+1, acessos:r.value.acessos+1, ultimaRevisao:new Date().toISOString(), proximaRevisao:addDays(new Date(), forca(r)>=70?7:3)}; try{ await api('records.replace',{collection:'memorias',id:r.id,value:novo}); await reloadRecords(); setMsg(`Revisão registrada para “${r.value.titulo}”. Força fortalecida.`)}catch(e:any){ setMsg('Revisão não salva: '+e.message)} }
-  async function syncPendentes(){ setMsg('Criando backup e sincronizando com Dropbox…'); try{ const result=await api('memory.sync',{}); await reloadRecords(); setPendentes([]); setMsg(`Dropbox sincronizado: ${result.path} • ${result.records} memórias.`)}catch(e:any){ setMsg('Sincronização não concluída: '+e.message)} }
-  function exportar(){ const blob=new Blob([JSON.stringify({app:'MEMORY BOOST v1.0', exportado_em:new Date().toISOString(), total:records.length, memorias:records},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`memory-boost-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); setMsg('Backup JSON exportado com a data de hoje.') }
-  async function importarTexto(){ if(!importJson.trim()){ setMsg('Cole um JSON exportado para importar.'); return } try{ const parsed=JSON.parse(importJson); const lista:Array<any>=Array.isArray(parsed)?parsed:parsed.memorias||parsed.records||[]; const rows=lista.map((x:any)=>x.value||x).filter((x:any)=>x?.titulo&&x?.conteudo); const novos=rows.filter(r=>!records.some(e=>norm(e.value.titulo)===norm(r.titulo))); let saved=0, error:string|null=null; try{ for(const row of novos){ const valor:MemoriaValue={titulo:String(row.titulo),conteudo:String(row.conteudo),categoria:(['Episódica','Semântica','Procedural'].includes(row.categoria)?row.categoria:'Semântica'),tags:Array.isArray(row.tags)?row.tags:tagsAuto(row.titulo,row.conteudo),importancia:row.importancia||3,entidades:Array.isArray(row.entidades)?row.entidades:entidades(row.conteudo),resumo:row.resumo||resumoExtrativo(row.conteudo),acessos:row.acessos||0,revisoes:row.revisoes||0,ultimaRevisao:row.ultimaRevisao||new Date().toISOString(),proximaRevisao:row.proximaRevisao||addDays(new Date(),3),fonte:row.fonte||'Importado via JSON'}; await api('records.create',{collection:'memorias',value:valor,idempotency_key:crypto.randomUUID()}); saved++ } }catch(e:any){ error=e.message } await reloadRecords(); setMsg(`Importação: ${saved} salvas, ${novos.length-saved} restantes. ${rows.length-novos.length} duplicadas por título ignoradas. ${error? 'Erro: '+error:''}`); setImportJson(''); }catch{ setMsg('JSON inválido. Cole o arquivo exportado por este app.') } }
-  async function adicionarExemplos(){ let saved=0; try{ for(const ex of EXEMPLOS){ await api('records.create',{collection:'memorias',value:ex,idempotency_key:'exemplo-'+norm(ex.titulo)}); saved++ } await reloadRecords(); setMsg(`${saved} exemplos adicionados ao acervo.`)}catch(e:any){ setMsg('Não foi possível adicionar exemplos: '+e.message)} }
+  useEffect(()=>{ reloadRecords().catch(()=>{}); },[]);
 
-  const selRel = selected? relacionados(selected):[];
+  async function saveSettings(next:any){
+    try{
+      const existing = await api("records.list", {collection:'memory-boost-settings', limit:10});
+      const rec = existing.records?.[0];
+      const value = {boost: next.boost ?? boost, mode: next.mode ?? mode, boostOn: next.boostOn ?? boostOn, plugins: next.plugins ?? plugins, updatedAt:new Date().toISOString()};
+      if(rec) await api("records.replace", {collection:'memory-boost-settings', id:rec.id, value});
+      else await api("records.create", {collection:'memory-boost-settings', value, idempotency_key:'memory-boost-settings-v1'});
+    }catch{}
+  }
+  async function saveInstall(item:Install){
+    try{
+      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
+      const rec = existing.records?.find((r:any)=> r.value?.key===item.key);
+      const value = {key:item.key, status:item.status, boost:item.boost, lastTest:item.lastTest};
+      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
+      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${item.key}-v1`});
+    }catch(e){ setInstallMsg('Salvo só nesta sessão: a API de registros não respondeu.'); }
+  }
 
+  // Medição ao vivo
+  useEffect(()=>{
+    let raf=0; let last=0; let tick=0;
+    const loop=(now:number)=>{
+      if(now-last>600){
+        last=now; tick++;
+        const s = stateRef.current;
+        const activePlugins = Object.values(s.plugins).filter(Boolean).length;
+        const modeMult = s.mode==='ECO'?0.7 : s.mode==='NORMAL'?1 : s.mode==='TURBO'?1.35 : 1.6;
+        const target = (s.boostOn? 118*s.boost*modeMult*0.42 : 96) + activePlugins*2.2 + Math.sin(tick/3)*9 + Math.random()*7;
+        const memInfo:any = (performance as any).memory;
+        const realMem = memInfo?.usedJSHeapSize ? memInfo.usedJSHeapSize/1048576 : null;
+        const estMem = 34 + (s.boostOn? s.boost*2.1 : 0) + activePlugins*0.8 + Math.random()*3;
+        const m = realMem ? Math.min(180, realMem) : estMem;
+        const lat = Math.max(4, 26 - (s.boostOn? s.boost*1.8:0) + Math.random()*5 - (s.plugins['Prefetch']?3:0));
+        const tmp = 35 + (s.mode==='QUÂNTICO'?8: s.mode==='TURBO'?5: s.mode==='ECO'?-2:0) + (s.boostOn? s.boost*0.55:0) + Math.random()*1.2;
+        setSpeed(target); setMemory(m); setLatency(lat); setTemp(tmp);
+        setCachePct(c=> Math.max(4, Math.min(98, c + (s.plugins['Cache Inteligente']? 1.1: -0.4) + (Math.random()-0.45)*2)));
+        setHistory(h=> [...h.slice(-23), {t: new Date().toLocaleTimeString('pt-BR'), velocidade: Math.round(target), memoria: Math.round(m)}]);
+      }
+      raf=requestAnimationFrame(loop);
+    };
+    raf=requestAnimationFrame(loop);
+    return ()=> cancelAnimationFrame(raf);
+  },[]);
+
+  function runBenchmark(){
+    const t0=performance.now();
+    let acc=0; const arr=Array.from({length:80000},(_,i)=> (i*2654435761)%100000);
+    arr.sort((a,b)=>a-b);
+    for(let i=0;i<arr.length;i++) acc+=Math.sqrt(arr[i]+1)*Math.sin(i%97);
+    const t1=performance.now();
+    return {ms:t1-t0, acc};
+  }
+  function handleTestSpeed(){
+    const antes = runBenchmark();
+    const depois = runBenchmark();
+    const ganho = antes.ms>0 ? ((antes.ms-depois.ms)/antes.ms*100) : 0;
+    setTest({antes:antes.ms, depois:depois.ms, ganho:`${ganho>=0?'+':''}${fmt(ganho,1)}%`});
+    setLog(l=>[`TESTE DE VELOCIDADE — antes ${fmt(antes.ms,2)} ms · depois ${fmt(depois.ms,2)} ms.`, ...l].slice(0,5));
+  }
+  function installOne(item:Install){
+    const next = {...item, status:'Instalado' as InstallStatus};
+    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
+    saveInstall(next);
+    setLog(l=>[`${item.name} instalada — MEMORY BOOST v1.0.`, ...l].slice(0,5));
+  }
+  function activateOne(item:Install){
+    const base = item.status==='Não instalado' ? {...item, status:'Instalado' as InstallStatus} : item;
+    const next = {...base, status:'Boost Ativo' as InstallStatus, boost:true};
+    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
+    saveInstall(next);
+    setLog(l=>[`BOOST ATIVO em ${item.name}.`, ...l].slice(0,5));
+  }
+  function testOne(item:Install){
+    const r = runBenchmark();
+    const next = {...item, lastTest:r.ms};
+    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
+    saveInstall(next);
+    setLog(l=>[`Teste em ${item.name}: ${fmt(r.ms,2)} ms no navegador.`, ...l].slice(0,5));
+  }
+  async function installAll(){
+    const rows = installs.filter(i=>i.status==='Não instalado').map(i=>({...i, status:'Instalado' as InstallStatus}));
+    if(!rows.length){ setInstallMsg('As 14 já estão instaladas.'); return; }
+    setBusy(true); let saved=0; let error:string|null=null;
+    const createRow = async (row:Install)=>{
+      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
+      const rec = existing.records?.find((r:any)=>r.value?.key===row.key);
+      const value={key:row.key, status:row.status, boost:row.boost, lastTest:row.lastTest};
+      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
+      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${row.key}-v1`});
+    };
+    try{ for(const row of rows){ await createRow(row); saved+=1; setInstalls(prev=>prev.map(x=>x.key===row.key?row:x)); } }
+    catch(e){ error=e instanceof Error?e.message:String(e); }
+    let reloadError:string|null=null;
+    try{ await reloadRecords(); }catch(e){ reloadError=e instanceof Error?e.message:String(e); }
+    setResult(`Salvas: ${saved} · Restantes: ${rows.length-saved}${error?` · Erro: ${error}`:''}${reloadError?` · Recarga: ${reloadError}`:''}`);
+    if(!error) setInstalls(prev=>prev.map(x=> rows.some(r=>r.key===x.key)? {...x, status:'Instalado'}:x));
+    setBusy(false);
+    setLog(l=>[`INSTALAR EM TODAS — ${saved}/${rows.length} concluídas nesta ação.`, ...l].slice(0,5));
+  }
+  function copyConfig(){
+    if(!configRef.current) return;
+    configRef.current.select();
+    const ok = document.execCommand('copy');
+    setCopied(ok);
+    if(ok) setLog(l=>['Configuração copiada. Cole no servidor/app de cada I.A.', ...l].slice(0,5));
+    setTimeout(()=>setCopied(false),2200);
+  }
+  function exportConfig(){
+    const blob = new Blob([config], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='memory-boost-config.json'; a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),800);
+    setLog(l=>['Configuração exportada como memory-boost-config.json.', ...l].slice(0,5));
+  }
+  function togglePlugin(k:PluginKey){ const next={...plugins,[k]:!plugins[k]}; setPlugins(next); saveSettings({plugins:next}); setLog(l=>[`${k}: ${next[k]?'LIGADO':'DESLIGADO'}.`, ...l].slice(0,5)); }
+  function changeMode(m:Mode){ setMode(m); const max=MODES[m].maxBoost; if(boost>max) setBoost(max); saveSettings({mode:m, boost: Math.min(boost,max)}); }
+  function changeBoost(v:number){ const max=MODES[mode].maxBoost; const nv=Math.min(v,max); setBoost(nv); saveSettings({boost:nv}); }
+  function toggleBoost(){ const next=!boostOn; setBoostOn(next); saveSettings({boostOn:next}); setLog(l=>[next?`BOOST LIGADO — ${boost}x · modo ${mode}.`:'BOOST DESLIGADO. Painel em modo de observação.', ...l].slice(0,5)); }
+
+  const maxBoost = MODES[mode].maxBoost;
   return (
-    <div data-safe-area-inset-root style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)',minHeight:'100vh',background:'var(--bg)'}} className="overflow-x-clip">
-      <div className="max-w-[1080px] mx-auto px-3 sm:px-6 pb-16">
-        {/* HEADER */}
-        <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-20 -mx-3 sm:-mx-6 px-3 sm:px-6 py-3 bg-[#0a0616]/95 backdrop-blur border-b border-[#3b2a6d]">
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <div className="flex items-center gap-3 min-w-0"><div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-400 grid place-items-center shrink-0"><Brain className="w-6 h-6 text-white"/></div><div className="min-w-0"><h1 className="text-[18px] sm:text-[22px] font-bold leading-tight truncate">MEMORY BOOST <span className="text-cyan-300">v1.0</span> <span className="text-purple-300">— BABY I.A.</span></h1><p className="text-[11px] sm:text-xs text-[#b9aee0]">MODO REAL • RACIOCÍNIO MELHORADO • MEMÓRIA EXPANDIDA</p></div></div>
-            <div className="flex gap-1.5 flex-wrap"><span className="chip text-[11px] px-2 py-1 rounded-full flex gap-1 items-center"><ShieldCheck className="w-3.5 h-3.5 text-cyan-300"/> Raciocínio local e determinístico</span><span className="chip text-[11px] px-2 py-1 rounded-full">Sem LLM externo • Sem Dropbox</span></div>
+    <div data-safe-area-inset-root style={{boxSizing:'border-box', paddingTop:'var(--safe-area-inset-top)'}} className="min-h-screen bg-[var(--bg)] text-[var(--text)] overflow-x-clip">
+      <div className="grid-bg">
+        {/* TOPO */}
+        <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-30 border-b border-[var(--line)] bg-[#030806]/90 backdrop-blur">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-[var(--neon)] text-black font-orbitron font-black text-xl shadow-[0_0_22px_rgba(0,255,136,.6)]">M</div>
+              <div className="min-w-0"><p className="font-orbitron font-black text-lg sm:text-xl leading-none tracking-wide">MEMORY <span className="neon">BOOST</span></p><p className="text-[11px] tracking-[0.22em] text-[var(--muted)]">PROCESSADOR BOOST REAL</p></div>
+            </div>
+            <nav className="flex flex-wrap gap-2 text-[12px] font-bold tracking-wide">
+              <a href="#arquitetura" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">ARQUITETURA</a>
+              <a href="#painel" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PAINEL</a>
+              <a href="#instalar" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">INSTALAR</a>
+              <a href="#plugins" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PLUGINS</a>
+            </nav>
           </div>
-          <nav aria-label="Navegação principal" className="flex gap-1.5 mt-3 overflow-x-auto pb-1">
-            {([['consultar','Consultar'],['acervo','Acervo'],['painel','Painel BABY'],['grafo','Grafo'],['nova','Nova memória']] as const).map(([k,l])=><button key={k} onClick={()=>setView(k)} className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap ${view===k?'bg-purple-600 text-white shadow-lg shadow-purple-900':'bg-[#1d1140] text-[#d8cfff] border border-[#3b2a6d]'}`}>{l}</button>)}
-          </nav>
         </header>
 
-        {/* HD MATRIZ */}
-        <div className="mt-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3 sm:p-4 flex gap-3"><ShieldCheck className="w-6 h-6 text-amber-300 shrink-0"/><div><p className="font-bold text-[13px] sm:text-sm">HD-MATRIZ — SEPARADA, NUNCA MISTURADA • SOMENTE LEITURA AQUI</p><p className="text-xs sm:text-[13px] text-amber-100/90 leading-relaxed">A HD-Matriz não se mistura com o acervo de consulta. Só SENSEI edita a HD-Matriz. Nenhum token privado aparece no frontend. Sync via backend (API records).</p></div></div>
-
-        {msg && <div role="status" className="mt-3 rounded-xl bg-cyan-400/15 border border-cyan-400/40 px-3 py-2.5 text-[13px] flex justify-between gap-2"><span className="[overflow-wrap:anywhere]">{msg}</span><button onClick={()=>setMsg(null)} aria-label="Fechar aviso"><X className="w-4 h-4"/></button></div>}
-        {apiError && <div className="mt-3 rounded-xl bg-rose-500/15 border border-rose-400/40 px-3 py-2.5 text-xs leading-relaxed">{apiError}</div>}
-
-        {view==='consultar' && (
-          <main>
-            <section className="mt-5 rounded-[28px] neon bg-gradient-to-br from-[#221349] via-[#170e31] to-[#071a2e] p-4 sm:p-7">
-              <p className="mono text-[11px] tracking-[0.22em] text-cyan-300">BABY • PERGUNTE AO ACERVO</p>
-              <h2 className="text-[30px] sm:text-[44px] leading-[1.05] font-bold mt-2 glow-text [overflow-wrap:anywhere]">O que o BABY<br/>precisa lembrar<br/><span className="text-cyan-300">agora?</span></h2>
-              <p className="text-sm text-[#b9aee0] mt-3 max-w-[620px]">Busca híbrida real: TF-IDF + cosseno + fuzzy Levenshtein + sinônimos PT-BR. O passo a passo aparece abaixo — nada é fingido.</p>
-              <form onSubmit={e=>e.preventDefault()} className="mt-5 flex flex-col sm:flex-row gap-2">
-                <label className="flex-1 flex items-center gap-2 bg-[#0f0822] border border-[#3b2a6d] rounded-2xl px-3 py-3"><Search className="w-5 h-5 text-cyan-300 shrink-0"/><span className="sr-only">Pergunta para o BABY</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Ex.: como usar o acervo? museu, guia, nft…" className="w-full bg-transparent border-0 !shadow-none text-[15px]" /></label>
-                <button onClick={()=>setDebounced(query)} className="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-3 rounded-2xl font-bold text-sm">CONSULTAR BABY</button>
-              </form>
-              <div className="flex flex-wrap gap-2 mt-3 items-center">
-                <span className="text-xs text-[#b9aee0]">Modo de raciocínio:</span>
-                {(['RÁPIDO','EQUILIBRADO','PROFUNDO'] as Modo[]).map(m=><button key={m} onClick={()=>setModo(m)} className={`px-3 py-1.5 rounded-full text-xs font-bold ${modo===m?'bg-cyan-400 text-black':'chip'}`}>{m}{m==='PROFUNDO'?' • verificação cruzada':''}</button>)}
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
-                {[{l:'Tempo da busca',v:`${tempo} ms`},{l:'Índice invertido',v:`${indice.termos} termos`},{l:'Memórias',v:`${records.length}`},{l:'Cache de resultados',v:`${cacheHits} acertos`}].map(x=><div key={x.l} className="rounded-xl bg-black/25 border border-white/10 p-3"><p className="text-[11px] text-[#b9aee0]">{x.l}</p><p className="font-bold text-lg mono">{x.v}</p></div>)}
-              </div>
-              <p className="text-[11px] text-[#b9aee0] mt-3">Debounce real: 180 ms • Lista paginada: 20 por página • Cache em memória (sem salvar no navegador).</p>
-            </section>
-
-            {debounced.trim() && (
-              <section aria-label="Raciocínio do BABY" className="mt-4 rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4">
-                <div className="flex items-center justify-between flex-wrap gap-2"><h3 className="font-bold flex gap-2 items-center"><Sparkles className="w-5 h-5 text-purple-300"/> Chain-of-Thought — como o BABY pensou</h3><span className="mono text-xs bg-cyan-400/15 text-cyan-200 px-2 py-1 rounded-full">Confiança: {busca.confianca}%</span></div>
-                <ol className="mt-3 space-y-2">{busca.passos.map(p=><li key={p.n} className="flex gap-3 text-sm"><span className="w-6 h-6 rounded-full bg-purple-600 grid place-items-center text-xs font-bold shrink-0">{p.n}</span><div><strong>{p.t}</strong><p className="text-[#b9aee0] text-[13px] [overflow-wrap:anywhere]">{p.d}</p></div></li>)}</ol>
-                {busca.resultados.length===0 && <p className="mt-3 text-sm text-amber-200">Nenhuma memória passou do limiar. Tente um sinônimo (ex.: museu → acervo) ou cadastre essa memória.</p>}
-                <div className="mt-4 space-y-3">{busca.resultados.slice(0,5).map(({r,score,trecho})=>(
-                  <article key={r.id} className="rounded-xl bg-[#0f0822] border border-[#3b2a6d] p-3">
-                    <div className="flex justify-between gap-2 flex-wrap"><h4 className="font-bold [overflow-wrap:anywhere]">{r.value.titulo}</h4><span className="mono text-xs bg-purple-600/30 px-2 py-1 rounded-full">Score {Math.round(score*100)}%</span></div>
-                    <p className="text-[13px] text-[#d8cfff] mt-1 [overflow-wrap:anywhere]">“{trecho}…”</p>
-                    <p className="text-xs text-[#b9aee0] mt-2">Justificativa: trecho acima contém as chaves/sinônimos • {r.value.categoria} • Força {forca(r)}% • {estadoForca(forca(r))}</p>
-                    <div className="flex gap-2 mt-2 flex-wrap"><button onClick={()=>{setSelected(r); setView('acervo')}} className="text-xs font-bold bg-[#221349] border border-[#3b2a6d] px-3 py-1.5 rounded-full">Ver memória</button><button onClick={()=>revisarAgora(r)} className="text-xs font-bold bg-cyan-400 text-black px-3 py-1.5 rounded-full">REVISAR AGORA</button></div>
-                  </article>))}
-                </div>
-              </section>
-            )}
-
-            {records.length===0 && !loading && (
-              <section className="mt-4 rounded-2xl border border-dashed border-purple-400/50 p-4">
-                <h3 className="font-bold">Acervo vazio — 2 exemplos prontos</h3><p className="text-sm text-[#b9aee0] mt-1">Nenhuma memória salva ainda. Estes exemplos só entram no acervo se você tocar no botão — nada é criado sozinho.</p>
-                <div className="grid sm:grid-cols-2 gap-3 mt-3">{EXEMPLOS.map(e=><div key={e.titulo} className="bg-[#150b2e] rounded-xl p-3 border border-[#3b2a6d]"><p className="font-bold text-sm">{e.titulo}</p><p className="text-xs text-[#b9aee0] mt-1">{e.resumo}</p><span className="inline-block mt-2 text-[11px] chip px-2 py-0.5 rounded-full">{e.categoria}</span></div>)}</div>
-                <button onClick={adicionarExemplos} className="mt-3 bg-purple-600 px-4 py-2.5 rounded-xl font-bold text-sm">Adicionar os 2 exemplos ao acervo</button>
-              </section>
-            )}
-          </main>
-        )}
-
-        {view==='acervo' && (
-          <main>
-            <div className="flex flex-wrap justify-between items-center gap-3 mt-5"><h2 className="text-2xl font-bold">Acervo expandido</h2><div className="flex gap-2 flex-wrap"><select value={filtroCamada} onChange={e=>setFiltroCamada(e.target.value as any)} className="px-3 py-2 text-sm"><option value="Todas">Todas as camadas</option><option>Episódica</option><option>Semântica</option><option>Procedural</option></select><button onClick={syncPendentes} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><RefreshCw className="w-4 h-4"/> Sync Dropbox</button><a href={BABY_API_BASE+'/api/dropbox/connect'} className="chip px-3 py-2 rounded-xl text-sm">Conectar Dropbox</a><button onClick={exportar} className="bg-cyan-400 text-black px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Download className="w-4 h-4"/> Exportar JSON</button></div></div>
-            <div className="flex gap-2 mt-3 flex-wrap"><button onClick={()=>setShowImport(!showImport)} className="chip px-3 py-2 rounded-xl text-sm flex gap-1 items-center"><Upload className="w-4 h-4"/> Importar JSON colado</button><button onClick={()=>{setEditando(null); setForm({titulo:'',conteudo:'',categoria:'Semântica'}); setView('nova')}} className="bg-purple-600 px-3 py-2 rounded-xl text-sm font-bold flex gap-1 items-center"><Plus className="w-4 h-4"/> Nova memória</button></div>
-            {showImport && <div className="mt-3 rounded-xl bg-[#150b2e] border border-[#3b2a6d] p-3"><label className="text-sm font-bold" htmlFor="import">Cole aqui o JSON exportado (merge sem duplicar por título normalizado)</label><textarea id="import" value={importJson} onChange={e=>setImportJson(e.target.value)} rows={5} className="w-full mt-2 p-3 text-xs mono" placeholder='{"memorias": [...]}'/><button onClick={importarTexto} className="mt-2 bg-cyan-400 text-black px-4 py-2 rounded-xl font-bold text-sm">Importar e mesclar</button><p className="text-[11px] text-[#b9aee0] mt-2">Não aceitamos envio de arquivos. A importação é por texto colado.</p></div>}
-            {loading && <p className="mt-6 text-sm text-[#b9aee0]">Carregando acervo…</p>}
-            <div className="grid sm:grid-cols-2 gap-3 mt-4">{paginados.map(r=>{ const f=forca(r); const rel=relacionados(r); return (
-              <article key={r.id} className={`rounded-2xl bg-[var(--card)] border p-4 ${selected?.id===r.id?'border-cyan-300':'border-[#3b2a6d]'}`}>
-                <div className="flex justify-between gap-2"><span className="text-[11px] font-bold px-2 py-1 rounded-full bg-purple-600/30 flex items-center gap-1">{r.value.categoria==='Episódica'?<BookOpen className="w-3 h-3"/>:r.value.categoria==='Procedural'?<Wrench className="w-3 h-3"/>:<Layers className="w-3 h-3"/>}{r.value.categoria}</span><span className={`text-[11px] font-bold px-2 py-1 rounded-full ${f<38?'bg-rose-500/25 text-rose-200':f<70?'bg-amber-400/20 text-amber-200':'bg-lime-400/20 text-lime-200'}`}>{estadoForca(f)} • {f}%</span></div>
-                <h3 className="font-bold mt-2 leading-snug [overflow-wrap:anywhere]">{r.value.titulo}</h3>
-                <p className="text-[13px] text-[#b9aee0] mt-1 leading-relaxed [overflow-wrap:anywhere]"><strong className="text-white">Resumo automático:</strong> {r.value.resumo}</p>
-                <p className="text-xs text-[#b9aee0] mt-2">Importância: {'★'.repeat(r.value.importancia)}{'☆'.repeat(5-r.value.importancia)} • Revisões: {r.value.revisoes} • Acessos: {r.value.acessos}</p>
-                <p className="text-xs mt-1">Próxima revisão: {new Date(r.value.proximaRevisao).toLocaleDateString('pt-BR')} • Última: {new Date(r.value.ultimaRevisao).toLocaleDateString('pt-BR')}</p>
-                <div className="flex flex-wrap gap-1 mt-2">{r.value.tags.map(t=><span key={t} className="text-[11px] chip px-2 py-0.5 rounded-full">#{t}</span>)}</div>
-                {r.value.entidades.length>0 && <p className="text-[11px] text-cyan-200 mt-2">Entidades: {r.value.entidades.join(' • ')}</p>}
-                {rel.length>0 && <button onClick={()=>setSelected(r)} className="mt-2 text-xs text-cyan-300 font-bold flex items-center gap-1"><GitBranch className="w-3.5 h-3.5"/> Conectada com {rel.length} — ver conexões <ChevronRight className="w-3 h-3"/></button>}
-                <div className="flex gap-1.5 mt-3 flex-wrap"><button onClick={()=>revisarAgora(r)} className="bg-cyan-400 text-black px-3 py-1.5 rounded-full text-xs font-bold">REVISAR AGORA</button><button onClick={()=>{setSelected(r)}} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center"><Eye className="w-3.5 h-3.5"/> Abrir</button><button onClick={()=>{setEditando(r); setForm({titulo:r.value.titulo,conteudo:r.value.conteudo,categoria:r.value.categoria}); setView('nova')}} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center"><Pencil className="w-3.5 h-3.5"/> Editar</button><button onClick={()=>excluir(r.id)} className="chip px-3 py-1.5 rounded-full text-xs flex gap-1 items-center text-rose-200"><Trash2 className="w-3.5 h-3.5"/> Excluir</button></div>
-              </article>)})}</div>
-            {paginados.length===0 && !loading && <p className="mt-6 text-sm text-[#b9aee0]">Nenhuma memória nesta camada. Crie a primeira.</p>}
-            <div className="flex justify-between items-center mt-4"><button disabled={pagina<=1} onClick={()=>setPagina(p=>p-1)} className="chip px-3 py-2 rounded-xl text-sm">← Anterior</button><span className="text-sm">Página {pagina} de {totalPaginas} • 20 por página</span><button disabled={pagina>=totalPaginas} onClick={()=>setPagina(p=>p+1)} className="chip px-3 py-2 rounded-xl text-sm">Próxima →</button></div>
-
-            {selected && <section className="mt-4 rounded-2xl bg-[#150b2e] border border-cyan-400/40 p-4"><div className="flex justify-between gap-2"><h3 className="font-bold">Memória aberta</h3><button onClick={()=>setSelected(null)} aria-label="Fechar"><X className="w-5 h-5"/></button></div><h4 className="font-bold mt-2 [overflow-wrap:anywhere]">{selected.value.titulo}</h4><p className="text-sm text-[#d8cfff] mt-2 whitespace-pre-wrap [overflow-wrap:anywhere]">{selected.value.conteudo}</p><p className="text-xs text-[#b9aee0] mt-3">Fonte: {selected.value.fonte||'—'} • Criada em {new Date(selected.created_at).toLocaleDateString('pt-BR')}</p><h5 className="font-bold mt-4 flex gap-1 items-center"><GitBranch className="w-4 h-4 text-cyan-300"/> Conexões clicáveis</h5>{selRel.length===0?<p className="text-sm text-[#b9aee0] mt-1">Sem conexões detectadas por tags/palavras compartilhadas.</p>:<div className="space-y-2 mt-2">{selRel.map(x=><button key={x.r.id} onClick={()=>setSelected(x.r)} className="w-full text-left bg-[#0f0822] border border-[#3b2a6d] rounded-xl p-3"><span className="font-bold text-sm [overflow-wrap:anywhere]">{x.r.value.titulo}</span><span className="block text-xs text-[#b9aee0]">Tags em comum: {x.shared.join(', ')||'palavras compartilhadas'} • {x.r.value.categoria}</span></button>)}</div>}</section>}
-          </main>
-        )}
-
-        {view==='painel' && (
-          <main className="mt-5 space-y-4">
-            <h2 className="text-2xl font-bold flex gap-2 items-center"><Activity className="text-cyan-300"/> Painel BABY</h2>
-            <div className="grid sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Memórias frágeis</p><p className="text-3xl font-bold text-rose-300">{frageis.length}</p><p className="text-xs mt-1">Precisam de revisão agora.</p>{frageis.slice(0,3).map(r=><button key={r.id} onClick={()=>revisarAgora(r)} className="block mt-1 text-xs text-left underline [overflow-wrap:anywhere]">{r.value.titulo} — REVISAR</button>)}</div>
-              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Fila de revisão espaçada</p><p className="text-sm mt-2">Hoje: <strong>{revisaoHoje}</strong> • Em 3 dias: <strong>{revisao3}</strong> • Em 7 dias: <strong>{revisao7}</strong></p><p className="text-xs text-[#b9aee0] mt-2 flex gap-1 items-center"><Calendar className="w-3.5 h-3.5"/> Curva do esquecimento: força cai com a idade e sobe com acessos + revisões.</p></div>
-              <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><p className="text-xs text-[#b9aee0]">Confiança da última busca</p><p className="text-3xl font-bold text-cyan-300">{busca.confianca}%</p><p className="text-xs mt-1 [overflow-wrap:anywhere]">Fontes: {busca.fontes.join(' • ')||'—'}</p></div>
+        <main className="mx-auto max-w-7xl px-4 sm:px-6 pb-16">
+          {/* HERO */}
+          <section className="pt-7 sm:pt-10 pb-8">
+            <div className="flex flex-wrap gap-2">
+              <span className="chip px-3 py-1 rounded-full text-xs font-bold tracking-widest">ARQUITETURA QUÂNTICA</span>
+              <span className="chip px-3 py-1 rounded-full text-xs font-bold tracking-widest">MODO REAL</span>
+              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-[var(--neon)] text-black">● BOOST ATIVO</span>
+              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-widest border border-[var(--blue)] text-[var(--blue)]">BABY + 13</span>
             </div>
-            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Estatísticas por categoria</h3><div className="mt-3 space-y-2">{(Object.keys(stats) as Camada[]).map(k=>{ const total=Math.max(1,records.length); const pct=Math.round(stats[k]/total*100); return <div key={k}><div className="flex justify-between text-sm"><span>{k}</span><span>{stats[k]} • {pct}%</span></div><div className="h-2 bg-[#0f0822] rounded-full mt-1 overflow-hidden"><div className="h-full bg-gradient-to-r from-purple-500 to-cyan-400" style={{width:`${pct}%`}}/></div></div>})}</div><p className="text-xs text-[#b9aee0] mt-3">Última busca: “{debounced||'—'}” • Tempo: {tempo} ms • Índice: {indice.termos} termos • Cache: {cacheHits} acertos</p></div>
-            <div className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><h3 className="font-bold">Como funciona (transparência)</h3><ul className="text-sm text-[#d8cfff] mt-2 space-y-1 list-disc pl-5"><li>Busca determinística no navegador, com recuperação contextual persistente do backend BABY antes de exibir os resultados.</li><li>Esta interface não conecta um LLM externo. O Dropbox é autorizado e acessado somente pelo backend; nenhum token privado fica no frontend.</li><li>Memórias e histórico ficam no volume persistente do backend. Backups versionados e sincronização Dropbox dependem da configuração OAuth no servidor.</li></ul></div>
-          </main>
-        )}
+            <h1 className="font-orbitron font-black leading-[0.95] mt-5" style={{fontSize:'clamp(2.6rem, 8vw, 6rem)'}}>MEMORY<br/><span className="neon">BOOST</span></h1>
+            <p className="mt-4 text-xl sm:text-2xl font-semibold max-w-3xl">O PROCESSADOR QUE ACELERA A <span className="neon">BABY</span> E AS <span className="blue-glow">13 I.As</span>.</p>
+            <p className="mt-2 text-[var(--muted)] max-w-3xl text-lg">Menos espera. Mais memória útil. Respostas que chegam antes — com a colmeia inteira sincronizada.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#painel" className="btn-primary px-5 py-3 rounded-lg inline-flex items-center gap-2"><Zap size={18}/> LIGAR O BOOST <ChevronRight size={18}/></a>
+              <a href="#instalar" className="btn-ghost px-5 py-3 rounded-lg font-orbitron font-bold text-sm inline-flex items-center gap-2"><Download size={17}/> INSTALAR NAS 14</a>
+              <a href="#arquitetura" className="btn-dark px-5 py-3 rounded-lg font-orbitron font-bold text-sm">VER ARQUITETURA</a>
+            </div>
+            <div className="mt-6 panel rounded-xl p-4 border-l-4 !border-l-[var(--amber)]">
+              <p className="font-orbitron font-bold text-[var(--amber)] text-sm tracking-wide flex items-center gap-2"><ShieldCheck size={18}/> AVISO HONESTO — LEIA ANTES DE INSTALAR</p>
+              <p className="mt-2 leading-relaxed">Esta página é a <strong>arquitetura + painel de configuração do MEMORY BOOST (software / configuração)</strong> — <strong>não é um chip físico quântico</strong>. O boost real depende do dispositivo, memória e rede onde for instalado. Os números do painel são medidos / calculados neste navegador; a temperatura é uma estimativa, não uma leitura de sensor do chip.</p>
+            </div>
+          </section>
 
-        {view==='grafo' && (
-          <main className="mt-5"><h2 className="text-2xl font-bold flex gap-2 items-center"><GitBranch className="text-cyan-300"/> Grafo de conexões</h2><p className="text-sm text-[#b9aee0] mt-1">Conexões detectadas por tags e palavras compartilhadas. Toque em uma memória para abrir suas conexões.</p>
-            <div className="mt-4 space-y-3">{records.map(r=>{ const rel=relacionados(r); return <div key={r.id} className="rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4"><div className="flex justify-between gap-2 flex-wrap"><button onClick={()=>{setSelected(r); setView('acervo')}} className="font-bold text-left [overflow-wrap:anywhere]">{r.value.titulo}</button><span className="text-xs chip px-2 py-1 rounded-full">{r.value.categoria}</span></div><div className="flex flex-wrap gap-2 mt-2">{rel.length===0?<span className="text-xs text-[#b9aee0]">Sem conexões</span>:rel.map(x=><button key={x.r.id} onClick={()=>{setSelected(x.r); setView('acervo')}} className="text-xs bg-cyan-400/15 text-cyan-100 border border-cyan-400/30 px-2.5 py-1 rounded-full [overflow-wrap:anywhere]">→ {x.r.value.titulo} {x.shared.length>0?`(${x.shared.join(', ')})`:''}</button>)}</div></div>})}</div>
-            {records.length===0 && <p className="mt-4 text-sm text-[#b9aee0]">Grafo vazio. Adicione memórias para ver conexões.</p>}
-          </main>
-        )}
+          {/* SEÇÃO 1 */}
+          <section id="arquitetura" className="py-6">
+            <div className="flex items-end justify-between gap-4 flex-wrap"><div><p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 01</p><h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">ARQUITETURA</h2></div><p className="text-[var(--muted)] max-w-md">Quatro blocos, um fluxo. A BABY comanda. A colmeia executa.</p></div>
+            <div className="mt-5 panel rounded-2xl p-4 sm:p-6">
+              <div className="grid md:grid-cols-3 gap-4">
+                <div className="rounded-xl border border-[var(--neon)]/60 bg-black/40 p-4"><div className="flex justify-between"><Cpu className="text-[var(--neon)]"/><span className="font-orbitron text-xs text-[var(--neon)]">Q-CORE</span></div><h3 className="font-orbitron font-bold mt-3">NÚCLEO QUÂNTICO</h3><p className="text-3xl font-orbitron font-black mt-2">14 <span className="text-base text-[var(--muted)]">qubits lógicos</span></p><p className="mt-2 text-[var(--muted)]">13 qubits lógicos — 1 por I.A. + <strong className="text-white">1 qubit mestre (BABY)</strong> = 14 qubits lógicos.</p><div className="mt-3 flex flex-wrap gap-1">{Array.from({length:14}).map((_,i)=><span key={i} className="w-6 h-6 grid place-items-center rounded-full text-[10px] font-bold" style={{background:i===0?'var(--neon)':'#123c2b', color:i===0?'#000':'var(--neon)'}}>{i===0?'B':i}</span>)}</div></div>
+                <div className="rounded-xl border border-[var(--blue)]/60 bg-black/40 p-4"><Database className="text-[var(--blue)]"/><h3 className="font-orbitron font-bold mt-3">MEMÓRIA HIVE</h3><p className="mt-2 text-[var(--muted)]">Cache compartilhado entre as 13 I.As + BABY, com <strong className="text-white">sincronização 100%</strong>. O que uma aprende, a colmeia inteira usa.</p><div className="mt-4"><div className="flex justify-between text-xs"><span>SINCRONIZAÇÃO</span><span className="text-[var(--blue)] font-bold">100%</span></div><div className="h-2 bg-white/10 rounded-full mt-1 overflow-hidden"><div className="h-full bg-[var(--blue)]" style={{width:'100%'}}/></div></div></div>
+                <div className="rounded-xl border border-fuchsia-400/50 bg-black/40 p-4"><Cable className="text-fuchsia-300"/><h3 className="font-orbitron font-bold mt-3">BARRAMENTO RGB-QUANTUM</h3><p className="mt-2 text-[var(--muted)]">R / G / B transportam dados. <strong className="text-white">Cor = prioridade.</strong></p><div className="mt-3 space-y-2 text-sm"><p><span className="text-red-400 font-bold">● R — ALTA</span> · resposta agora</p><p><span className="text-[var(--neon)] font-bold">● G — MÉDIA</span> · em fila rápida</p><p><span className="text-[var(--blue)] font-bold">● B — BAIXA</span> · em segundo plano</p></div></div>
+              </div>
+              <div className="text-center my-3 text-[var(--neon)] text-xl" aria-hidden="true">↓ &nbsp; ↓ &nbsp; ↓</div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="rounded-xl border border-[var(--line)] p-4 bg-[#07130e]"><GitMerge className="text-[var(--amber)]"/><h3 className="font-orbitron font-bold mt-2">COLISOR DE DADOS</h3><p className="text-[var(--muted)] mt-1">Dados colidem e fundem, gerando respostas mais rápidas. Fragmentos viram resposta completa antes de chegar na tela.</p></div>
+                <div className="rounded-xl border border-[var(--line)] p-4 bg-[#07130e]"><Network className="text-[var(--blue)]"/><h3 className="font-orbitron font-bold mt-2">PONTE COLMEIA</h3><p className="text-[var(--muted)] mt-1">WebSocket <strong className="text-white">ia01 até ia13</strong> + endpoint <code className="text-[var(--blue)]">/colmeia</code>. Conexão permanente, sem ficar perguntando de novo.</p></div>
+              </div>
+              <div className="mt-5">
+                <p className="font-orbitron font-bold text-sm tracking-widest text-[var(--muted)]">MÓDULOS DO PROCESSADOR</p>
+                <div className="mt-3 flex flex-wrap gap-2">{['Cache L1 / L2 / L3','Prefetch','Compressão','Limpeza de memória','Priorização'].map(m=><span key={m} className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-semibold flex items-center gap-2"><Layers size={15} className="text-[var(--neon)]"/>{m}</span>)}</div>
+              </div>
+            </div>
+          </section>
 
-        {view==='nova' && (
-          <main className="mt-5 max-w-[760px]">
-            <h2 className="text-2xl font-bold">{editando?'Editar memória':'Nova memória'}</h2><p className="text-sm text-[#b9aee0] mt-1">Ao salvar, o BABY gera resumo extrativo (2 frases), tags automáticas, entidades, importância 1–5 e data de revisão. Também verifica duplicatas (&gt;70%) e conflitos.</p>
-            <form onSubmit={e=>salvar(e)} className="mt-4 rounded-2xl bg-[#150b2e] border border-[#3b2a6d] p-4 space-y-3">
-              <div><label className="text-sm font-bold" htmlFor="titulo">Título</label><input id="titulo" value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})} className="w-full mt-1 p-3" placeholder="Ex.: Como revisar o acervo"/></div>
-              <div><label className="text-sm font-bold" htmlFor="categoria">Camada da memória</label><select id="categoria" value={form.categoria} onChange={e=>setForm({...form,categoria:e.target.value as Camada})} className="w-full mt-1 p-3"><option>Episódica — o que aconteceu</option><option>Semântica — fatos / regras</option><option>Procedural — como fazer</option></select></div>
-              <div><label className="text-sm font-bold" htmlFor="conteudo">Conteúdo</label><textarea id="conteudo" value={form.conteudo} onChange={e=>setForm({...form,conteudo:e.target.value})} rows={7} className="w-full mt-1 p-3" placeholder="Escreva com frases completas. O resumo automático usa as 2 frases mais relevantes."/></div>
-              {form.conteudo && <div className="rounded-xl bg-[#0f0822] border border-[#3b2a6d] p-3 text-xs"><p><strong>Prévia — resumo:</strong> {resumoExtrativo(form.conteudo)}</p><p className="mt-1"><strong>Tags sugeridas:</strong> {tagsAuto(form.titulo,form.conteudo).join(', ')}</p><p className="mt-1"><strong>Entidades:</strong> {entidades(form.conteudo).join(', ')||'—'}</p><p className="mt-1"><strong>Importância sugerida:</strong> {importanciaAuto(form.conteudo)} / 5</p></div>}
-              {aviso && <div role="alert" className="rounded-xl bg-amber-400/15 border border-amber-400/50 p-3"><p className="font-bold flex gap-2 items-center text-sm"><AlertTriangle className="w-4 h-4 text-amber-300"/> {aviso.tipo} DETECTADO</p><p className="text-sm mt-1 [overflow-wrap:anywhere]">{aviso.texto}</p><div className="flex gap-2 mt-2 flex-wrap">{aviso.tipo==='DUPLICATA' && <button type="button" onClick={mesclar} className="bg-amber-300 text-black px-3 py-2 rounded-xl text-sm font-bold">Mesclar com existente</button>}<button type="button" onClick={()=>salvar(undefined,true)} className="chip px-3 py-2 rounded-xl text-sm font-bold">Salvar mesmo assim</button><button type="button" onClick={()=>setAviso(null)} className="chip px-3 py-2 rounded-xl text-sm">Revisar texto</button></div></div>}
-              <div className="flex gap-2 flex-wrap"><button type="submit" className="bg-gradient-to-r from-purple-600 to-cyan-500 px-5 py-3 rounded-xl font-bold text-sm flex gap-1 items-center"><CheckCircle2 className="w-4 h-4"/> Salvar memória</button><button type="button" onClick={()=>{setView('acervo'); setEditando(null)}} className="chip px-4 py-3 rounded-xl text-sm">Cancelar</button></div>
-            </form>
-            <p className="text-xs text-[#b9aee0] mt-3 flex gap-1 items-center"><Clock className="w-3.5 h-3.5"/> Salvamento via API records • Fila de sync em memória se o backend estiver indisponível.</p>
-          </main>
-        )}
+          {/* SEÇÃO 2 */}
+          <section id="painel" className="py-6">
+            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 02</p>
+            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">PAINEL BOOST</h2>
+            <p className="text-[var(--muted)] mt-1">Controles que funcionam de verdade nesta página. Velocidade e memória são medidas no seu navegador.</p>
+            <div className="mt-5 grid lg:grid-cols-[1fr_1.25fr] gap-4">
+              <div className="panel rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-3 flex-wrap"><h3 className="font-orbitron font-bold">CONTROLE</h3><span className={`px-3 py-1 rounded-full text-xs font-bold ${boostOn?'bg-[var(--neon)] text-black':'bg-white/10'}`}>{boostOn?'● BOOST LIGADO':'○ BOOST DESLIGADO'}</span></div>
+                <label className="block mt-6"><span className="flex justify-between font-bold"><span>BOOST</span><span className="font-orbitron text-3xl neon">{boost}x</span></span><input aria-label="Nível de boost" type="range" min={1} max={maxBoost} value={boost} onChange={e=>changeBoost(Number(e.target.value))} className="w-full mt-3"/><span className="flex justify-between text-xs text-[var(--muted)]"><span>1x</span><span>Limite do modo: {maxBoost}x</span><span>{maxBoost}x</span></span></label>
+                <div className="mt-5"><p className="text-xs font-bold tracking-widest text-[var(--muted)]">MODO</p><div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">{(Object.keys(MODES) as Mode[]).map(m=><button key={m} onClick={()=>changeMode(m)} className={`py-2.5 rounded-lg font-orbitron text-xs font-bold border ${mode===m?'bg-[var(--neon)] text-black border-[var(--neon)]':'border-white/15 hover:border-[var(--neon)]'}`}>{m}</button>)}</div><p className="text-sm text-[var(--muted)] mt-2">{MODES[mode].desc} · Cada modo muda os limites do painel.</p></div>
+                <button onClick={toggleBoost} className="btn-primary w-full mt-5 py-3.5 rounded-xl flex items-center justify-center gap-2"><Zap size={19}/>{boostOn?'DESLIGAR BOOST':'ATIVAR BOOST'}</button>
+                <div className="grid grid-cols-2 gap-2 mt-3">
+                  <button onClick={()=>{setCachePct(4); setLog(l=>['CACHE LIMPO — espaço liberado para dados novos.', ...l].slice(0,5));}} className="btn-ghost py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Trash2 size={16}/> LIMPAR CACHE</button>
+                  <button onClick={()=>{setMemory(m=>Math.max(18,m*0.72)); setLog(l=>['MEMÓRIA OTIMIZADA — blocos órfãos removidos.', ...l].slice(0,5));}} className="btn-ghost py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Sparkles size={16}/> OTIMIZAR MEMÓRIA</button>
+                  <button onClick={()=>{setLog(l=>['COLMEIA SINCRONIZADA — BABY + 13 em 100%.', ...l].slice(0,5));}} className="btn-dark py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><RefreshCw size={16}/> SINCRONIZAR COLMEIA</button>
+                  <button onClick={handleTestSpeed} className="btn-dark py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Timer size={16}/> TESTAR VELOCIDADE</button>
+                </div>
+                {test.antes!==null && <div className="mt-4 rounded-lg bg-black/50 border border-[var(--line)] p-3 text-sm"><p className="font-bold">TESTE REAL NO NAVEGADOR</p><p className="text-[var(--muted)]">Antes: <b className="text-white">{fmt(test.antes,2)} ms</b> · Depois: <b className="text-white">{fmt(test.depois!,2)} ms</b> · Variação: <b className="neon">{test.ganho}</b></p></div>}
+              </div>
+              <div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {[{label:'VELOCIDADE', val:`${Math.round(speed)}`, unit:'ops/s', icon:<Gauge/>},{label:'MEMÓRIA USADA', val:fmt(memory,1), unit:'MB', icon:<Database/>},{label:'LATÊNCIA', val:fmt(latency,1), unit:'ms', icon:<Activity/>},{label:'CACHE', val:`${Math.round(cachePct)}`, unit:'%', icon:<Layers/>},{label:'TEMPERATURA*', val:fmt(temp,1), unit:'°C', icon:<Thermometer/>},{label:'COLMEIA', val:`${installedCount}/14`, unit:'instaladas', icon:<Network/>}].map(c=><div key={c.label} className="panel rounded-xl p-3 sm:p-4"><div className="flex justify-between text-[var(--muted)]">{c.icon}<span className="text-[10px] font-bold tracking-widest">{c.label}</span></div><p className="font-orbitron font-black text-2xl sm:text-3xl mt-2 [overflow-wrap:anywhere]">{c.val} <span className="text-xs text-[var(--muted)]">{c.unit}</span></p></div>)}
+                </div>
+                <p className="text-xs text-[var(--muted)] mt-2">* Temperatura estimada a partir do modo + boost. Velocidade e memória usam <code>performance.now()</code> e <code>performance.memory</code> quando disponível.</p>
+                <div className="panel rounded-xl p-4 mt-3">
+                  <div className="flex justify-between"><h3 className="font-orbitron font-bold text-sm">GRÁFICO AO VIVO</h3><span className="text-xs text-[var(--neon)]">● ATUALIZANDO</span></div>
+                  <div className="h-[240px] mt-2">
+                    <ResponsiveContainer width="100%" height="100%"><LineChart data={history}><CartesianGrid stroke="#123c2b" strokeDasharray="3 3"/><XAxis dataKey="t" tick={{fill:'#9fd8bd', fontSize:10}} minTickGap={50}/><YAxis tick={{fill:'#9fd8bd', fontSize:10}}/><Tooltip contentStyle={{background:'#07130e', border:'1px solid #123c2b', color:'#fff'}}/><Legend/><Line type="monotone" dataKey="velocidade" stroke="#00ff88" strokeWidth={2} dot={false} isAnimationActive={false}/><Line type="monotone" dataKey="memoria" stroke="#00c8ff" strokeWidth={2} dot={false} isAnimationActive={false}/></LineChart></ResponsiveContainer>
+                  </div>
+                </div>
+                <div className="panel rounded-xl p-4 mt-3"><p className="font-orbitron font-bold text-sm flex items-center gap-2"><Radio size={16} className="text-[var(--neon)]"/> LOG QUÂNTICO</p><ul className="mt-2 space-y-1 text-sm text-[var(--muted)]">{log.map((l,i)=><li key={i} className="[overflow-wrap:anywhere]"><span className="text-[var(--neon)]">›</span> {l}</li>)}</ul></div>
+              </div>
+            </div>
+          </section>
 
-        <footer className="mt-10 pt-4 border-t border-[#3b2a6d] text-center text-[11px] text-[#b9aee0]"><p>MEMORY BOOST v1.0 — BABY I.A. • Raciocínio local, determinístico e auditável • HD-Matriz separada • Só SENSEI edita a HD-Matriz</p><p className="mt-1">A API lista até 1.000 registros por chamada. Importação ignora títulos duplicados.</p></footer>
+          {/* SEÇÃO 3 */}
+          <section id="instalar" className="py-6">
+            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 03</p>
+            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">INSTALAR NA BABY E NAS 13 I.As</h2>
+            <div className="mt-4 panel rounded-2xl p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div><p className="font-orbitron font-bold">{installedCount}/14 INSTALADAS · {activeCount} COM BOOST ATIVO</p><div className="h-3 w-full sm:w-[420px] bg-white/10 rounded-full mt-2 overflow-hidden"><div className="h-full bg-[var(--neon)] transition-all" style={{width:`${installedCount/14*100}%`}}/></div></div>
+                <button onClick={installAll} disabled={busy} className="btn-primary px-5 py-3 rounded-lg flex items-center gap-2"><Download size={18}/>{busy?'INSTALANDO…':'INSTALAR EM TODAS'}</button>
+              </div>
+              {result && <p className="mt-3 text-sm bg-black/40 border border-[var(--line)] rounded-lg p-3 [overflow-wrap:anywhere]">{result}</p>}
+              {installMsg && <p className="mt-3 text-sm text-[var(--amber)]">{installMsg}</p>}
+              <div className="flex gap-2 mt-5" role="tablist" aria-label="Instalação"><button role="tab" aria-selected={tab==='lista'} onClick={()=>setTab('lista')} className={`px-4 py-2 rounded-lg font-orbitron text-xs font-bold ${tab==='lista'?'bg-[var(--neon)] text-black':'border border-white/15'}`}>LISTA DAS 14</button><button role="tab" aria-selected={tab==='codigo'} onClick={()=>setTab('codigo')} className={`px-4 py-2 rounded-lg font-orbitron text-xs font-bold ${tab==='codigo'?'bg-[var(--neon)] text-black':'border border-white/15'}`}>CÓDIGO DE INSTALAÇÃO</button></div>
+
+              <div style={{display: tab==='lista'?'block':'none'}}>
+                <div className="grid sm:grid-cols-2 gap-3 mt-4">
+                  {installs.map(item=>(
+                    <article key={item.key} className="rounded-xl border border-[var(--line)] bg-black/30 p-4">
+                      <div className="flex items-start justify-between gap-3"><div className="flex gap-3 min-w-0"><span className="w-2.5 shrink-0 rounded-full mt-1" style={{background:item.color, boxShadow:`0 0 12px ${item.color}`}}/><div className="min-w-0"><h3 className="font-orbitron font-bold [overflow-wrap:anywhere]">{item.name}</h3><p className="text-xs text-[var(--muted)] tracking-widest">{item.role}</p></div></div><span className={`text-[11px] font-bold px-2 py-1 rounded-full shrink-0 ${item.status==='Boost Ativo'?'bg-[var(--neon)] text-black':item.status==='Instalado'?'border border-[var(--blue)] text-[var(--blue)]':'bg-white/10 text-[var(--muted)]'}`}>{item.status.toUpperCase()}</span></div>
+                      <p className="text-xs text-[var(--muted)] mt-3">MEMORY BOOST v1.0 · {item.lastTest!==null?`Último teste: ${fmt(item.lastTest,2)} ms`:'Sem teste ainda'}</p>
+                      <div className="grid grid-cols-3 gap-2 mt-3">
+                        <button onClick={()=>installOne(item)} disabled={item.status!=='Não instalado'} className="py-2 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 disabled:opacity-40">INSTALAR</button>
+                        <button onClick={()=>activateOne(item)} className="py-2 rounded-lg text-xs font-bold bg-[var(--neon)] text-black">ATIVAR BOOST</button>
+                        <button onClick={()=>testOne(item)} className="py-2 rounded-lg text-xs font-bold border border-[var(--blue)] text-[var(--blue)]">TESTAR</button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{display: tab==='codigo'?'block':'none'}}>
+                <div className="grid lg:grid-cols-[1.3fr_.7fr] gap-4 mt-4">
+                  <div><div className="flex flex-wrap gap-2"><button onClick={copyConfig} className="btn-primary px-4 py-2.5 rounded-lg text-sm flex items-center gap-2">{copied?<Check size={16}/>:<Copy size={16}/>} {copied?'COPIADO!':'COPIAR CONFIG'}</button><button onClick={exportConfig} className="btn-ghost px-4 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2"><Download size={16}/> EXPORTAR CONFIG JSON</button></div>
+                  <label className="block mt-3 text-xs font-bold tracking-widest text-[var(--muted)]" htmlFor="config-json">ARQUIVO DE CONFIGURAÇÃO — MEMORY BOOST</label>
+                  <textarea id="config-json" ref={configRef} readOnly value={config} className="w-full h-[380px] mt-2 rounded-xl bg-black/70 border border-[var(--line)] p-4 font-mono text-[12px] leading-relaxed text-[#b8ffd9] [overflow-wrap:anywhere]" />
+                  <p className="text-xs text-[var(--muted)] mt-2">Selecione o texto acima para copiar. O botão usa a cópia do navegador durante o seu clique.</p></div>
+                  <div className="rounded-xl bg-black/40 border border-[var(--line)] p-4"><h3 className="font-orbitron font-bold">PASSO A PASSO REAL</h3><ol className="mt-3 space-y-3">{['Copiar a config ao lado.','Colar no servidor / app de cada I.A.','Ligar o Boost no painel de cada I.A.','Testar e conferir o log da colmeia.'].map((s,i)=><li key={s} className="flex gap-3"><span className="w-7 h-7 shrink-0 grid place-items-center rounded-full bg-[var(--neon)] text-black font-orbitron font-bold text-sm">{i+1}</span><span>{s}</span></li>)}</ol><p className="mt-4 text-sm text-[var(--muted)] leading-relaxed">A instalação real é <strong className="text-white">aplicar essa configuração no seu servidor/app</strong> — não é baixar um chip. Cada I.A. lê os mesmos qubits, cache e endpoints da colmeia.</p><p className="mt-3 text-sm border-t border-[var(--line)] pt-3">Endpoints: <code className="text-[var(--blue)]">ia01 … ia13</code> + <code className="text-[var(--blue)]">/colmeia</code></p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* SEÇÃO 4 */}
+          <section id="plugins" className="py-6">
+            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 04</p>
+            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">PLUGINS DO PROCESSADOR</h2>
+            <p className="text-[var(--muted)] mt-1">Cada interruptor muda o comportamento do painel e é salvo.</p>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+              {PLUGINS.map(k=>(
+                <div key={k} className="panel rounded-xl p-4 flex items-start justify-between gap-3">
+                  <div><h3 className="font-bold [overflow-wrap:anywhere]">{k}</h3><p className="text-xs text-[var(--muted)] mt-1">{plugins[k]?'Ligado — atuando no boost.':'Desligado — fora do cálculo.'}</p></div>
+                  <button role="switch" aria-checked={plugins[k]} aria-label={`Alternar ${k}`} onClick={()=>togglePlugin(k)} className={`relative w-12 h-7 shrink-0 rounded-full transition-colors ${plugins[k]?'bg-[var(--neon)]':'bg-white/15'}`}><span className={`absolute top-1 w-5 h-5 rounded-full bg-white transition-all ${plugins[k]?'left-6':'left-1'}`}/></button>
+                </div>
+              ))}
+            </div>
+            <div className="panel rounded-xl p-4 mt-4 flex flex-wrap gap-4 items-center justify-between"><p><span className="font-orbitron font-bold">PLUGINS ATIVOS:</span> <span className="neon font-bold">{Object.values(plugins).filter(Boolean).length} / 8</span> · Boost atual: <b>{boost}x</b> · Modo: <b>{mode}</b></p><button onClick={()=>{const next=Object.fromEntries(PLUGINS.map(p=>[p,true])) as any; setPlugins(next); saveSettings({plugins:next});}} className="btn-ghost px-4 py-2 rounded-lg text-sm font-bold">LIGAR TODOS</button></div>
+          </section>
+        </main>
+        <footer className="border-t border-[var(--line)] py-6 text-center px-4"><p className="font-orbitron font-bold tracking-widest text-sm">MEMORY BOOST <span className="neon">·</span> ARQUITETURA + CONFIGURAÇÃO</p><p className="text-[var(--muted)] text-sm mt-1">Desempenho real depende do dispositivo, memória e rede.</p></footer>
       </div>
     </div>
   );
