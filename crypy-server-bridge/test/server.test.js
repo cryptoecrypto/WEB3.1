@@ -6,8 +6,12 @@ import { fixture, write } from './helpers.js';
 
 describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   let f, server, base;
+  const testApiToken = 'test-api-token-with-more-than-32-bytes-0001';
+  let previousApiToken;
 
   before(async () => {
+    previousApiToken = process.env.CRYPY_MEMORY_API_TOKEN;
+    process.env.CRYPY_MEMORY_API_TOKEN = testApiToken;
     f = await fixture();
     const created = await createServer({ baby: f.baby });
     server = created.server;
@@ -18,15 +22,17 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   after(async () => {
     await new Promise((resolve) => server.close(resolve));
     await f.cleanup();
+    if (previousApiToken === undefined) delete process.env.CRYPY_MEMORY_API_TOKEN;
+    else process.env.CRYPY_MEMORY_API_TOKEN = previousApiToken;
   });
 
   const get = async (p) => {
-    const res = await fetch(base + p);
+    const res = await fetch(base + p, { headers: { authorization: `Bearer ${testApiToken}` } });
     const type = res.headers.get('content-type') || '';
     return { status: res.status, body: type.includes('json') ? await res.json() : await res.text() };
   };
   const post = async (p, obj) => {
-    const res = await fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(obj) });
+    const res = await fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${testApiToken}` }, body: JSON.stringify(obj) });
     return { status: res.status, body: await res.json() };
   };
 
@@ -50,10 +56,12 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
 
-  it('bloqueia leitura e gravação da memória operacional sem sessão', async () => {
-    const status = await get('/api/memory/status');
-    assert.equal(status.status, 401);
-    const write = await post('/api/memory/records', { action: 'records.list', args: {} });
+  it('bloqueia todas as rotas internas sem credencial', async () => {
+    for (const route of ['/api/status', '/api/tasks', '/api/ledger', '/api/memory/search?q=x', '/api/memory/relations', '/api/memory/history', '/api/vault/manifests', '/api/audit', '/api/evidence', '/api/memory/status']) {
+      const response = await fetch(base + route);
+      assert.equal(response.status, 401, route);
+    }
+    const write = await fetch(base + '/api/tasks/memory.index', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
     assert.equal(write.status, 401);
   });
 
