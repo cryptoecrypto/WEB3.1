@@ -1,377 +1,851 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Zap, Cpu, Database, Network, GitMerge, Cable, Layers, Play, Trash2, RefreshCw, Gauge, Thermometer, Download, Copy, Check, ChevronRight, ShieldCheck, Sparkles, Radio, Timer } from 'lucide-react';
-import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
+import { Hexagon, Map as MapIcon, Users, Camera, Zap, Cpu, Eye, Cuboid, Sparkles, Heart, MessageCircle, Share2, Flag, Plus, Play, X, ShieldCheck, Gamepad2, Palette, Leaf, Building2, Landmark, Trophy, Store, TowerControl, Home, Trees } from 'lucide-react';
 
-type InstallStatus = 'Não instalado' | 'Instalado' | 'Boost Ativo';
-type Install = { key:string; name:string; role:string; color:string; status:InstallStatus; boost:boolean; lastTest:number|null };
-type Mode = 'ECO'|'NORMAL'|'TURBO'|'QUÂNTICO';
-type PluginKey = 'Cache Inteligente'|'Prefetch'|'Compressão'|'Limpeza Automática'|'Priorização da BABY'|'Sincronização 100%'|'Proteção de Memória'|'Log Quântico';
+type PluginKey = string;
+type Tab = 'land' | 'kut' | 'shot';
+type KutTab = 'feed' | 'perfil' | 'scraps' | 'comunidades' | 'depoimentos';
 
-const INITIAL: Install[] = [
-  {key:'baby', name:'BABY I.A.', role:'MESTRE · QUBIT MESTRE', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia01', name:'01 · INFINYT Verde', role:'NÓ 01', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia02', name:'02 · LUMEN Azul', role:'NÓ 02', color:'#00c8ff', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia03', name:'03 · NOVA Roxa', role:'NÓ 03', color:'#b07dff', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia04', name:'04 · ORBE Dourada', role:'NÓ 04', color:'#ffcf3f', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia05', name:'05 · VETOR Prata', role:'NÓ 05', color:'#cbd5e1', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia06', name:'06 · PULSO Vermelha', role:'NÓ 06', color:'#ff5d5d', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia07', name:'07 · AURA Ciano', role:'NÓ 07', color:'#34e8ff', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia08', name:'08 · NEXO Laranja', role:'NÓ 08', color:'#ff8a3c', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia09', name:'09 · VIVA Rosa', role:'NÓ 09', color:'#ff6fb3', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia10', name:'10 · ATLAS Cinza', role:'NÓ 10', color:'#94a3b8', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia11', name:'11 · ECO Menta', role:'NÓ 11', color:'#5df2a6', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia12', name:'12 · ZEN Violeta', role:'NÓ 12', color:'#9a7bff', status:'Não instalado', boost:false, lastTest:null},
-  {key:'ia13', name:'13 · CRYPY Apresentador', role:'NÓ 13 · APRESENTAÇÃO', color:'#00ff88', status:'Não instalado', boost:false, lastTest:null},
-];
-const PLUGINS: PluginKey[] = ['Cache Inteligente','Prefetch','Compressão','Limpeza Automática','Priorização da BABY','Sincronização 100%','Proteção de Memória','Log Quântico'];
-const MODES: Record<Mode,{maxBoost:number; label:string; desc:string}> = {
-  ECO:{maxBoost:3,label:'ECO',desc:'Baixo consumo · até 3x'},
-  NORMAL:{maxBoost:5,label:'NORMAL',desc:'Equilíbrio · até 5x'},
-  TURBO:{maxBoost:8,label:'TURBO',desc:'Performance · até 8x'},
-  'QUÂNTICO':{maxBoost:10,label:'QUÂNTICO',desc:'Máximo · até 10x'},
-};
-
-async function api(action:string, args:any){
-  const res = await fetch("actions", {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({action, args})});
-  const json = await res.json().catch(()=>({}));
-  if(!res.ok || json.error) throw new Error(json.error || `Falha na API (${res.status})`);
+async function api(action: string, args: any) {
+  const res = await fetch("actions", { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json?.error) throw new Error(json?.error || `Falha na operação (${res.status})`);
   return json.data;
 }
-function fmt(n:number, d=1){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+function uid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+const PLUGINS: {key:string; name:string; desc:string; color:string}[] = [
+  {key:'render', name:'Render Core', desc:'Motor principal de renderização', color:'#39ff7a'},
+  {key:'ray', name:'Ray-Tracing Lite', desc:'Reflexos e luz simulados', color:'#38b6ff'},
+  {key:'gi', name:'Iluminação Global', desc:'Luz que rebate entre superfícies', color:'#ffd84d'},
+  {key:'shadow', name:'Sombras Ultra', desc:'Sombras mais nítidas e profundas', color:'#b44dff'},
+  {key:'tex8k', name:'Texturas 8K', desc:'Detalhes máximos nas superfícies', color:'#ff4fd8'},
+  {key:'aa', name:'Anti-Aliasing', desc:'Bordas mais suaves', color:'#39ff7a'},
+  {key:'upscale', name:'Upscaling estilo DLSS', desc:'Modo visual do navegador — não é o DLSS real da NVIDIA', color:'#38b6ff'},
+  {key:'motion', name:'Motion Blur', desc:'Desfoque de movimento estilizado', color:'#b44dff'},
+  {key:'bloom', name:'Bloom Neon', desc:'Brilho neon nas luzes', color:'#ff4fd8'},
+  {key:'particles', name:'Partículas HD', desc:'Faíscas, poeira e brilhos', color:'#ffd84d'},
+  {key:'physics', name:'Física', desc:'Movimento e colisão visual', color:'#39ff7a'},
+  {key:'audio3d', name:'Áudio 3D', desc:'Som com sensação de direção', color:'#38b6ff'},
+  {key:'webxr', name:'VR WebXR', desc:'Sessão imersiva no navegador', color:'#b44dff'},
+  {key:'ar', name:'AR', desc:'Camada aumentada sobre o mundo', color:'#ff4fd8'},
+  {key:'stereo', name:'Stereo 3D', desc:'Duas vistas lado a lado', color:'#38b6ff'},
+  {key:'res8k', name:'Resolução 8K', desc:'Densidade visual máxima', color:'#39ff7a'},
+  {key:'hdr', name:'HDR', desc:'Contraste e cores ampliados', color:'#ffd84d'},
+  {key:'fps', name:'FPS Boost', desc:'Prioriza fluidez da animação', color:'#39ff7a'},
+  {key:'vsync', name:'V-Sync', desc:'Sincroniza quadros com a tela', color:'#38b6ff'},
+  {key:'cloud', name:'Cloud Save', desc:'Progresso salvo no banco do app', color:'#b44dff'},
+];
+const PRESETS: Record<string, string[]> = {
+  'Celular': ['render','aa','bloom','particles','cloud'],
+  'PC Médio': ['render','gi','shadow','aa','upscale','bloom','particles','physics','audio3d','fps','vsync','cloud'],
+  'Ultra 8K': ['render','ray','gi','shadow','tex8k','aa','upscale','motion','bloom','particles','physics','audio3d','res8k','hdr','fps','vsync','cloud'],
+  'VR': ['render','ray','gi','shadow','aa','upscale','particles','physics','audio3d','webxr','stereo','hdr','fps','vsync','cloud'],
+  'AR': ['render','gi','aa','bloom','particles','physics','audio3d','ar','stereo','hdr','fps','cloud'],
+};
+const LOT_TYPES = [
+  {name:'Residencial', icon:'🏠', color:'#39ff7a'},
+  {name:'Comercial', icon:'🏪', color:'#38b6ff'},
+  {name:'Arena', icon:'🏟️', color:'#ff4fd8'},
+  {name:'Parque', icon:'🌳', color:'#2fd67a'},
+  {name:'Museu', icon:'🏛️', color:'#ffd84d'},
+  {name:'Academia', icon:'💪', color:'#ff7a3c'},
+  {name:'Fazenda', icon:'🌾', color:'#a8e063'},
+  {name:'Portal', icon:'🌀', color:'#b44dff'},
+];
+const BUILDINGS = [
+  {name:'Casa', icon:'🏠', color:'#39ff7a'},
+  {name:'Loja', icon:'🏪', color:'#38b6ff'},
+  {name:'Arena', icon:'🏟️', color:'#ff4fd8'},
+  {name:'Museu', icon:'🏛️', color:'#ffd84d'},
+  {name:'Jardim', icon:'🌷', color:'#2fd67a'},
+  {name:'Torre RGB', icon:'🗼', color:'#b44dff'},
+];
+type Lot = {id:number; row:number; col:number; name:string; type:string; typeColor:string; price:number; baseOwner:string; icon:string};
+function makeLots(): Lot[] {
+  const arr: Lot[] = [];
+  for(let r=0;r<12;r++) for(let c=0;c<12;c++){
+    const t = LOT_TYPES[(r*3+c)%8];
+    const id=r*12+c;
+    arr.push({id,row:r+1,col:c+1,name:`Lote ${String(r+1).padStart(2,'0')}-${String(c+1).padStart(2,'0')}`,type:t.name,typeColor:t.color,price:140+((r*7+c*13)%18)*45,baseOwner: id%17===0 ? 'Seu' : id%3===0 ? 'Colmeia' : 'Disponível',icon:t.icon});
+  }
+  return arr;
+}
+const INITIAL_POSTS = [
+  {id:'p1', author:'CryptoëCrypto', handle:'@crypy', color:'#39ff7a', text:'A Colmeia acordou com energia total! Hoje abrimos o Portal do Parque e a Torre RGB ficou linda ao pôr do sol digital.', likes:128, shares:24, reported:false, comments:[{who:'Nina', text:'Eu estava lá! Que visual!'}]},
+  {id:'p2', author:'Esquadrão das Cores', handle:'@cores', color:'#ff4fd8', text:'Nova paleta da semana: verde neon + roxo + azul. Qual construção combina mais com essa paleta? Conta pra gente!', likes:96, shares:31, reported:false, comments:[]},
+  {id:'p3', author:'CRYPY Academy', handle:'@academy', color:'#38b6ff', text:'Aula de hoje: como escolher um lote, planejar uma construção e cuidar da sua parte da Colmeia. Todo mundo pode começar devagar.', likes:214, shares:48, reported:false, comments:[{who:'Theo', text:'Aprendi muito! Obrigado.'}]},
+  {id:'p4', author:'Artcat', handle:'@artcat', color:'#b44dff', text:'Meu novo shot em 8K ficou pronto! Galáxia, neon e um jardim flutuante. Depois me digam o que acharam.', likes:187, shares:52, reported:false, comments:[]},
+];
+const COMMUNITIES = [
+  {name:'Colmeia', desc:'Comunidade principal do universo CRYPY', members:'12,4 mil', color:'#39ff7a', emoji:'🐝'},
+  {name:'Esquadrão das Cores', desc:'Cores, paletas, neon e arte digital', members:'8,1 mil', color:'#ff4fd8', emoji:'🎨'},
+  {name:'CRYPY Academy', desc:'Aprender, criar e construir juntos', members:'6,7 mil', color:'#38b6ff', emoji:'🎓'},
+  {name:'Gamers', desc:'Arenas, partidas e desafios da Colmeia', members:'9,3 mil', color:'#ffd84d', emoji:'🎮'},
+  {name:'Artcat', desc:'Arte, shots e mundos em 3D', members:'5,2 mil', color:'#b44dff', emoji:'🐱'},
+];
+const INITIAL_SHOTS = [
+  {id:'s1', title:'Neon na Colmeia', type:'Vídeo', filter:'Neon', views:12400, likes:842, desc:'Um passeio rápido pelas luzes da praça central.', grad:'linear-gradient(135deg,#052e16,#39ff7a,#38b6ff)', emoji:'🌃'},
+  {id:'s2', title:'Jardim Flutuante', type:'Fotos', filter:'Galáxia', views:9800, likes:721, desc:'Um jardim que flutua acima do parque, cheio de estrelas.', grad:'linear-gradient(135deg,#2b1055,#b44dff,#ff4fd8)', emoji:'🌸'},
+  {id:'s3', title:'Torre RGB em 8K', type:'8K', filter:'RGB', views:18200, likes:1204, desc:'Cada andar da torre muda de cor no ritmo da música.', grad:'linear-gradient(135deg,#021024,#38b6ff,#39ff7a)', emoji:'🗼'},
+  {id:'s4', title:'Portal em VR', type:'VR', filter:'Neon', views:15300, likes:986, desc:'Atravessando o portal com sensação de profundidade.', grad:'linear-gradient(135deg,#3b0066,#b44dff,#38b6ff)', emoji:'🌀'},
+  {id:'s5', title:'Arena em 3D', type:'3D', filter:'Normal', views:7600, likes:512, desc:'A arena vista por todos os ângulos.', grad:'linear-gradient(135deg,#3a0a2e,#ff4fd8,#ffd84d)', emoji:'🏟️'},
+  {id:'s6', title:'Cores da Fazenda', type:'Fotos', filter:'Cores', views:5400, likes:398, desc:'Plantação colorida no fim do dia.', grad:'linear-gradient(135deg,#123300,#a8e063,#ffd84d)', emoji:'🌾'},
+  {id:'s7', title:'Museu em Preto e Branco', type:'Vídeo', filter:'Preto e Branco', views:8900, likes:643, desc:'Um olhar clássico para as obras da Colmeia.', grad:'linear-gradient(135deg,#111,#888,#fff)', emoji:'🏛️'},
+  {id:'s8', title:'Pôr do sol 8K', type:'8K', filter:'Galáxia', views:21000, likes:1580, desc:'O céu da CRYPY LAND em sua hora mais bonita.', grad:'linear-gradient(135deg,#120033,#ff4fd8,#ffd84d)', emoji:'🌇'},
+];
+const EXAMPLE_SCRAPS = [
+  {name:'Nina', text:'Bem-vindos à Colmeia! Que bom ver todo mundo criando junto. 🐝', at:'Hoje'},
+  {name:'Theo', text:'Deixei um scrap no mural do parque. Alguém viu a Torre RGB de noite?', at:'Hoje'},
+];
+const EXAMPLE_TESTIMONIALS = [
+  {name:'Lia', text:'O universo é colorido, leve e fácil de explorar. Adorei montar meu primeiro lote.'},
+  {name:'Rafa', text:'A comunidade me ajudou a escolher minha primeira construção. Experiência muito acolhedora.'},
+];
 
 export default function App(){
-  const [boost, setBoost] = useState(3);
-  const [boostOn, setBoostOn] = useState(false);
-  const [mode, setMode] = useState<Mode>('NORMAL');
-  const [installs, setInstalls] = useState<Install[]>(INITIAL);
-  const [plugins, setPlugins] = useState<Record<PluginKey,boolean>>(()=> Object.fromEntries(PLUGINS.map(p=>[p,true])) as any);
-  const [tab, setTab] = useState<'lista'|'codigo'>('lista');
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<string|null>(null);
-  const [log, setLog] = useState<string[]>(['Sistema pronto. Aguardando comando do operador.']);
-  const [speed, setSpeed] = useState(124);
-  const [memory, setMemory] = useState(42);
-  const [latency, setLatency] = useState(18);
-  const [cachePct, setCachePct] = useState(68);
-  const [temp, setTemp] = useState(38.2);
-  const [history, setHistory] = useState<{t:string; velocidade:number; memoria:number}[]>([]);
-  const [test, setTest] = useState<{antes:number|null; depois:number|null; ganho:string|null}>({antes:null,depois:null,ganho:null});
-  const [copied, setCopied] = useState(false);
-  const [installMsg, setInstallMsg] = useState<string|null>(null);
-  const configRef = useRef<HTMLTextAreaElement>(null);
-  const stateRef = useRef({boost, mode, boostOn, plugins});
-  stateRef.current = {boost, mode, boostOn, plugins};
+  const [tab, setTab] = useState<Tab>('land');
+  const [kutTab, setKutTab] = useState<KutTab>('feed');
+  const [plugins, setPlugins] = useState<Record<string, boolean>>(()=>Object.fromEntries(PLUGINS.map(p=>[p.key, ['render','bloom','cloud','fps'].includes(p.key)])));
+  const [preset, setPreset] = useState('PC Médio');
+  const [fps, setFps] = useState(60);
+  const [quality, setQuality] = useState(100);
+  const [lots] = useState<Lot[]>(makeLots);
+  const [selected, setSelected] = useState<Lot>(()=>makeLots()[42]);
+  const [owned, setOwned] = useState<Record<number, boolean>>({});
+  const [built, setBuilt] = useState<Record<number, string>>({});
+  const [buildingChoice, setBuildingChoice] = useState('Casa');
+  const [history, setHistory] = useState<{label:string; amount:number; at:string}[]>([]);
+  const [landMsg, setLandMsg] = useState('');
+  const [balance, setBalance] = useState(12500);
+  const [posts, setPosts] = useState(INITIAL_POSTS);
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const [commentDraft, setCommentDraft] = useState<Record<string,string>>({});
+  const [joined, setJoined] = useState<string[]>(['Colmeia']);
+  const [scraps, setScraps] = useState<any[]>([]);
+  const [scrapName, setScrapName] = useState('');
+  const [scrapText, setScrapText] = useState('');
+  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [testiName, setTestiName] = useState('');
+  const [testiText, setTestiText] = useState('');
+  const [saving, setSaving] = useState('');
+  const [saveMsg, setSaveMsg] = useState('');
+  const [shots, setShots] = useState<any[]>(INITIAL_SHOTS);
+  const [shotFilter, setShotFilter] = useState('Todos');
+  const [showShotForm, setShowShotForm] = useState(false);
+  const [shotTitle, setShotTitle] = useState('');
+  const [shotDesc, setShotDesc] = useState('');
+  const [shotFilterChoice, setShotFilterChoice] = useState('Neon');
+  const [shotType, setShotType] = useState('Fotos');
+  const [openShot, setOpenShot] = useState<any>(null);
+  const [shotComment, setShotComment] = useState('');
+  const [shotComments, setShotComments] = useState<Record<string, {who:string; text:string}[]>>({});
+  const [shotLiked, setShotLiked] = useState<Record<string, boolean>>({});
+  const [vrMode, setVrMode] = useState<'off'|'side'|'xr'>('off');
+  const [vrMsg, setVrMsg] = useState('');
+  const [rotate, setRotate] = useState(true);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const angleRef = useRef(0);
 
-  const installedCount = installs.filter(i=>i.status!=='Não instalado').length;
-  const activeCount = installs.filter(i=>i.status==='Boost Ativo').length;
+  // ===== ENXAME DE ABELHAS =====
+  const [swarmOn, setSwarmOn] = useState(true);
+  const [beeCount, setBeeCount] = useState(80);
+  const [swarmSpeed, setSwarmSpeed] = useState(1);
+  const [swarmMode, setSwarmMode] = useState<'calmo' | 'rapido' | 'furioso'>('calmo');
+  const [pollen, setPollen] = useState(0);
+  const [honey, setHoney] = useState(0);
+  const [swarmRecordId, setSwarmRecordId] = useState<string | null>(null);
+  const [swarmLoaded, setSwarmLoaded] = useState(false);
+  const swarmCanvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth / 2 : 400, y: 200, down: false });
+  const queenRef = useRef({ x: typeof window !== 'undefined' ? window.innerWidth / 2 : 400, y: 200 });
+  const beesRef = useRef<{ x: number; y: number; vx: number; vy: number; phase: number; size: number }[]>([]);
+  const particlesRef = useRef<{ x: number; y: number; vx: number; vy: number; life: number; max: number; size: number }[]>([]);
+  const flowersRef = useRef<{ x: number; y: number; phase: number; cool: number }[]>([]);
+  const pollenRef = useRef(0);
+  const honeyRef = useRef(0);
+  const lastFlushedPollen = useRef(0);
+  const lastFlushedHoney = useRef(0);
+  const lastFlushAt = useRef(0);
+  const swarmOnRef = useRef(true);
+  const beeCountRef = useRef(80);
+  const speedRef = useRef(1);
+  const modeRef = useRef<'calmo' | 'rapido' | 'furioso'>('calmo');
+  const explosionRef = useRef(0);
+  const rainRemainingRef = useRef(0);
+  const broadcastRef = useRef<BroadcastChannel | null>(null);
+  const suppressSaveRef = useRef(false);
 
-  const config = useMemo(()=> JSON.stringify({
-    produto:'MEMORY BOOST', versao:'v1.0', modo:'REAL', arquitetura:'PROCESSADOR QUANTICO / MODO REAL',
-    q_core:{qubits_logicos:14, qubits_ias:13, qubit_mestre:'BABY', descricao:'13 qubits lógicos (1 por I.A.) + 1 qubit mestre (BABY)'},
-    memoria_hive:{cache_compartilhado:true, sincronizacao:'100%', nos:['BABY','ia01','ia02','ia03','ia04','ia05','ia06','ia07','ia08','ia09','ia10','ia11','ia12','ia13']},
-    barramento_rgb_quantum:{canais:['R','G','B'], regra:'cor = prioridade', R:'alta', G:'media', B:'baixa'},
-    colisor_de_dados:{ativo:true, efeito:'dados colidem e fundem, gerando respostas mais rápidas'},
-    ponte_colmeia:{websocket:['ia01','ia02','ia03','ia04','ia05','ia06','ia07','ia08','ia09','ia10','ia11','ia12','ia13'], endpoint:'/colmeia'},
-    modulos:['Cache L1/L2/L3','Prefetch','Compressão','Limpeza de memória','Priorização'],
-    boost:{multiplicador:boost, modo:mode, ativo:boostOn},
-    plugins,
-    instalacao:{passos:['Copiar a config','Colar no servidor/app de cada I.A.','Ligar o Boost','Testar']},
-  }, null, 2), [boost, mode, boostOn, plugins]);
+  useEffect(() => { swarmOnRef.current = swarmOn; }, [swarmOn]);
+  useEffect(() => { beeCountRef.current = beeCount; }, [beeCount]);
+  useEffect(() => { speedRef.current = swarmSpeed; }, [swarmSpeed]);
+  useEffect(() => { modeRef.current = swarmMode; }, [swarmMode]);
 
-  async function reloadRecords(){
-    const data = await api("records.list", {collection:'memory-boost-installs', limit:100});
-    const recs = data.records || [];
-    if(recs.length){
-      setInstalls(prev=> prev.map(item=>{
-        const found = recs.find((r:any)=> r.value?.key===item.key);
-        if(!found) return item;
-        return {...item, status: found.value.status, boost: !!found.value.boost, lastTest: found.value.lastTest ?? null};
-      }));
-    }
-    const settings = await api("records.list", {collection:'memory-boost-settings', limit:10});
-    const s = settings.records?.[0]?.value;
-    if(s){ if(typeof s.boost==='number') setBoost(s.boost); if(s.mode) setMode(s.mode); if(typeof s.boostOn==='boolean') setBoostOn(s.boostOn); if(s.plugins) setPlugins(s.plugins); }
+  function sendSwarmBroadcast(patch: Partial<{ quantidade: number; modo: string; velocidade: number; ligado: boolean }>) {
+    const value = { quantidade: patch.quantidade ?? beeCountRef.current, modo: patch.modo ?? modeRef.current, velocidade: patch.velocidade ?? speedRef.current, ligado: patch.ligado ?? swarmOnRef.current, polen: pollenRef.current, mel: honeyRef.current };
+    try { broadcastRef.current?.postMessage({ type: 'swarm', value }); } catch { /* sem sincronização entre abas neste navegador */ }
   }
-  useEffect(()=>{ reloadRecords().catch(()=>{}); },[]);
-
-  async function saveSettings(next:any){
-    try{
-      const existing = await api("records.list", {collection:'memory-boost-settings', limit:10});
-      const rec = existing.records?.[0];
-      const value = {boost: next.boost ?? boost, mode: next.mode ?? mode, boostOn: next.boostOn ?? boostOn, plugins: next.plugins ?? plugins, updatedAt:new Date().toISOString()};
-      if(rec) await api("records.replace", {collection:'memory-boost-settings', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-settings', value, idempotency_key:'memory-boost-settings-v1'});
-    }catch{}
-  }
-  async function saveInstall(item:Install){
-    try{
-      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
-      const rec = existing.records?.find((r:any)=> r.value?.key===item.key);
-      const value = {key:item.key, status:item.status, boost:item.boost, lastTest:item.lastTest};
-      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${item.key}-v1`});
-    }catch(e){ setInstallMsg('Salvo só nesta sessão: a API de registros não respondeu.'); }
+  function pollenRain() { rainRemainingRef.current += 140; }
+  function harvestHoney() {
+    if (honeyRef.current <= 0) { setSaveMsg('Ainda não há MEL para colher. Passe o enxame perto das flores do canvas para juntar pólen.'); return; }
+    const amount = honeyRef.current; honeyRef.current = 0; setHoney(0); lastFlushedHoney.current = 0;
+    setSaveMsg(`Você colheu ${amount} MEL da Colmeia! 🍯`);
   }
 
-  // Medição ao vivo
-  useEffect(()=>{
-    let raf=0; let last=0; let tick=0;
-    const loop=(now:number)=>{
-      if(now-last>600){
-        last=now; tick++;
-        const s = stateRef.current;
-        const activePlugins = Object.values(s.plugins).filter(Boolean).length;
-        const modeMult = s.mode==='ECO'?0.7 : s.mode==='NORMAL'?1 : s.mode==='TURBO'?1.35 : 1.6;
-        const target = (s.boostOn? 118*s.boost*modeMult*0.42 : 96) + activePlugins*2.2 + Math.sin(tick/3)*9 + Math.random()*7;
-        const memInfo:any = (performance as any).memory;
-        const realMem = memInfo?.usedJSHeapSize ? memInfo.usedJSHeapSize/1048576 : null;
-        const estMem = 34 + (s.boostOn? s.boost*2.1 : 0) + activePlugins*0.8 + Math.random()*3;
-        const m = realMem ? Math.min(180, realMem) : estMem;
-        const lat = Math.max(4, 26 - (s.boostOn? s.boost*1.8:0) + Math.random()*5 - (s.plugins['Prefetch']?3:0));
-        const tmp = 35 + (s.mode==='QUÂNTICO'?8: s.mode==='TURBO'?5: s.mode==='ECO'?-2:0) + (s.boostOn? s.boost*0.55:0) + Math.random()*1.2;
-        setSpeed(target); setMemory(m); setLatency(lat); setTemp(tmp);
-        setCachePct(c=> Math.max(4, Math.min(98, c + (s.plugins['Cache Inteligente']? 1.1: -0.4) + (Math.random()-0.45)*2)));
-        setHistory(h=> [...h.slice(-23), {t: new Date().toLocaleTimeString('pt-BR'), velocidade: Math.round(target), memoria: Math.round(m)}]);
+  useEffect(() => {
+    let alive = true;
+    try {
+      const ch = new BroadcastChannel('CRYPY_HIVE');
+      broadcastRef.current = ch;
+      ch.onmessage = (ev: MessageEvent) => {
+        const v = ev.data?.value;
+        if (ev.data?.type !== 'swarm' || !v) return;
+        suppressSaveRef.current = true;
+        if (typeof v.quantidade === 'number') setBeeCount(Math.min(300, Math.max(10, Math.round(v.quantidade))));
+        if (['calmo', 'rapido', 'furioso'].includes(v.modo)) setSwarmMode(v.modo);
+        if (typeof v.velocidade === 'number') setSwarmSpeed(v.velocidade);
+        if (typeof v.ligado === 'boolean') setSwarmOn(v.ligado);
+        if (typeof v.polen === 'number') { pollenRef.current = v.polen; setPollen(v.polen); lastFlushedPollen.current = v.polen; }
+        if (typeof v.mel === 'number') { honeyRef.current = v.mel; setHoney(v.mel); lastFlushedHoney.current = v.mel; }
+        window.setTimeout(() => { suppressSaveRef.current = false; }, 200);
+      };
+    } catch { /* BroadcastChannel indisponível */ }
+    (async () => {
+      try {
+        const list: any = await api('records.list', { collection: 'crypy_enxame' });
+        if (!alive) return;
+        const rec = (list?.records || [])[0];
+        if (rec?.value) {
+          const v = rec.value;
+          suppressSaveRef.current = true;
+          if (typeof v.quantidade === 'number') setBeeCount(Math.min(300, Math.max(10, Math.round(v.quantidade))));
+          if (['calmo', 'rapido', 'furioso'].includes(v.modo)) setSwarmMode(v.modo);
+          if (typeof v.velocidade === 'number') setSwarmSpeed(v.velocidade);
+          if (typeof v.ligado === 'boolean') setSwarmOn(v.ligado);
+          if (typeof v.polen === 'number') { pollenRef.current = v.polen; setPollen(v.polen); lastFlushedPollen.current = v.polen; }
+          if (typeof v.mel === 'number') { honeyRef.current = v.mel; setHoney(v.mel); lastFlushedHoney.current = v.mel; }
+          setSwarmRecordId(rec.id);
+          window.setTimeout(() => { suppressSaveRef.current = false; }, 200);
+        }
+      } catch { /* preview sem banco: usa padrões do enxame */ }
+      if (alive) setSwarmLoaded(true);
+    })();
+    return () => { alive = false; try { broadcastRef.current?.close(); } catch { /* noop */ } };
+  }, []);
+
+  useEffect(() => {
+    if (!swarmLoaded || suppressSaveRef.current) return;
+    const t = window.setTimeout(async () => {
+      const value = { quantidade: beeCount, modo: swarmMode, velocidade: swarmSpeed, polen: pollen, mel: honey, ligado: swarmOn, atualizado: new Date().toISOString() };
+      try {
+        if (swarmRecordId) await api('records.replace', { collection: 'crypy_enxame', id: swarmRecordId, value });
+        else {
+          const created: any = await api('records.create', { collection: 'crypy_enxame', value, idempotency_key: `enxame-${uid()}` });
+          if (created?.id) setSwarmRecordId(created.id);
+        }
+      } catch { /* mantém o enxame na tela mesmo sem salvar */ }
+    }, 900);
+    return () => window.clearTimeout(t);
+  }, [beeCount, swarmMode, swarmSpeed, swarmOn, pollen, honey, swarmLoaded, swarmRecordId]);
+
+  // Loop do enxame no canvas fixo
+  useEffect(() => {
+    let raf = 0;
+    const FLOWER_SPOTS = [[0.08, 0.82], [0.22, 0.16], [0.42, 0.88], [0.62, 0.14], [0.82, 0.84], [0.93, 0.32]];
+    const initFlowers = () => {
+      flowersRef.current = FLOWER_SPOTS.map(([fx, fy], i) => ({ x: fx * window.innerWidth, y: fy * window.innerHeight, phase: i * 1.1, cool: 0 }));
+    };
+    const resize = () => {
+      const cv = swarmCanvasRef.current; if (!cv) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+      cv.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+      cv.style.width = `${window.innerWidth}px`;
+      cv.style.height = `${window.innerHeight}px`;
+      if (flowersRef.current.length === 0) initFlowers();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const onMove = (e: MouseEvent) => { mouseRef.current.x = e.clientX; mouseRef.current.y = e.clientY; };
+    const onDown = (e: MouseEvent) => { mouseRef.current.down = true; mouseRef.current.x = e.clientX; mouseRef.current.y = e.clientY; explosionRef.current = performance.now(); };
+    const onUp = () => { mouseRef.current.down = false; };
+    const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (t) { mouseRef.current.x = t.clientX; mouseRef.current.y = t.clientY; } };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('touchstart', onTouch, { passive: true });
+
+    const drawBee = (ctx: CanvasRenderingContext2D, x: number, y: number, angle: number, size: number, flap: number, isQueen: boolean) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+      const s = isQueen ? 1.9 : size;
+      // asas batendo
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.beginPath(); ctx.ellipse(-2 * s, -5 * s, 5.5 * s, (2.2 + flap * 1.6) * s, -0.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-2 * s, 5 * s, 5.5 * s, (2.2 + flap * 1.6) * s, 0.6, 0, Math.PI * 2); ctx.fill();
+      // corpo listrado
+      ctx.fillStyle = '#ffd84d';
+      ctx.beginPath(); ctx.ellipse(0, 0, 7 * s, 4.6 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111';
+      ctx.fillRect(-1.5 * s, -4.6 * s, 2.4 * s, 9.2 * s);
+      ctx.fillRect(2.5 * s, -4.6 * s, 2.2 * s, 9.2 * s);
+      ctx.beginPath(); ctx.arc(7 * s, 0, 2.8 * s, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(8 * s, -1.2 * s, 0.9 * s, 0, Math.PI * 2); ctx.fill();
+      if (isQueen) {
+        ctx.fillStyle = '#ffd84d'; ctx.strokeStyle = '#b8860b'; ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(-4 * s, -4.6 * s); ctx.lineTo(-4 * s, -8 * s); ctx.lineTo(-2 * s, -6 * s); ctx.lineTo(0, -8.6 * s); ctx.lineTo(2 * s, -6 * s); ctx.lineTo(4 * s, -8 * s); ctx.lineTo(4 * s, -4.6 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ff4fd8';
+        ctx.beginPath(); ctx.arc(0, -6.4 * s, 1 * s, 0, Math.PI * 2); ctx.fill();
       }
-      raf=requestAnimationFrame(loop);
+      ctx.restore();
     };
-    raf=requestAnimationFrame(loop);
-    return ()=> cancelAnimationFrame(raf);
+
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      const cv = swarmCanvasRef.current; if (!cv) return;
+      const ctx = cv.getContext('2d'); if (!ctx) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (!swarmOnRef.current) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      const queen = queenRef.current; const mouse = mouseRef.current;
+      queen.x += (mouse.x - queen.x) * 0.09; queen.y += (mouse.y - queen.y) * 0.09;
+      const modeFactor = modeRef.current === 'calmo' ? 0.7 : modeRef.current === 'rapido' ? 1.3 : 2.0;
+      const maxSpeed = 2.3 * speedRef.current * modeFactor;
+      const exploding = now - explosionRef.current < 550;
+      const holding = mouse.down;
+
+      // ajustar quantidade
+      while (beesRef.current.length < beeCountRef.current) {
+        beesRef.current.push({ x: queen.x + (Math.random() - 0.5) * 90, y: queen.y + (Math.random() - 0.5) * 90, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, phase: Math.random() * Math.PI * 2, size: 0.8 + Math.random() * 0.45 });
+      }
+      if (beesRef.current.length > beeCountRef.current) beesRef.current.length = beeCountRef.current;
+
+      // rastro de pólen da rainha
+      if (Math.random() < 0.7) particlesRef.current.push({ x: queen.x + (Math.random() - 0.5) * 10, y: queen.y + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 0.5, vy: 0.4 + Math.random() * 0.5, life: 42, max: 42, size: 1.2 + Math.random() * 2.2 });
+      // chuva de pólen
+      if (rainRemainingRef.current > 0) {
+        for (let i = 0; i < 3; i++) { particlesRef.current.push({ x: Math.random() * W, y: -8, vx: (Math.random() - 0.5) * 0.6, vy: 1.2 + Math.random() * 1.6, life: 120, max: 120, size: 1.4 + Math.random() * 2.4 }); }
+        rainRemainingRef.current -= 3;
+      }
+      if (particlesRef.current.length > 500) particlesRef.current.splice(0, particlesRef.current.length - 500);
+
+      // flores + pólen
+      flowersRef.current.forEach((f) => {
+        if (f.cool > 0) f.cool -= 1;
+        const near = beesRef.current.some((b) => Math.hypot(b.x - f.x, b.y - f.y) < 62) || Math.hypot(queen.x - f.x, queen.y - f.y) < 62;
+        if (near && f.cool <= 0) {
+          f.cool = 80;
+          for (let i = 0; i < 10; i++) particlesRef.current.push({ x: f.x, y: f.y - 8, vx: (Math.random() - 0.5) * 1.6, vy: -0.6 - Math.random() * 1.2, life: 55, max: 55, size: 1.4 + Math.random() * 2 });
+          pollenRef.current += 1;
+          if (pollenRef.current % 20 === 0) honeyRef.current += 1;
+        }
+      });
+
+      // flocking
+      const bees = beesRef.current;
+      for (let i = 0; i < bees.length; i++) {
+        const b = bees[i];
+        let fx = 0, fy = 0, ax = 0, ay = 0, an = 0;
+        for (let j = 0; j < bees.length; j++) {
+          if (i === j) continue;
+          const o = bees[j]; const dx = b.x - o.x, dy = b.y - o.y; const d2 = dx * dx + dy * dy;
+          if (d2 < 484 && d2 > 0.01) { const d = Math.sqrt(d2); fx += (dx / d) * 0.22; fy += (dy / d) * 0.22; }
+          if (d2 < 3025) { ax += o.vx; ay += o.vy; an += 1; }
+        }
+        if (an > 0) { fx += (ax / an - b.vx) * 0.045; fy += (ay / an - b.vy) * 0.045; }
+        if (holding) {
+          const ang = (i / Math.max(1, bees.length)) * Math.PI * 2 + now * 0.0007;
+          const tx = queen.x + Math.cos(ang) * 78, ty = queen.y + Math.sin(ang) * 78;
+          fx += (tx - b.x) * 0.018; fy += (ty - b.y) * 0.018;
+        } else {
+          const qx = queen.x - b.x, qy = queen.y - b.y; const qd = Math.hypot(qx, qy) || 1;
+          if (qd > 100) { fx += (qx / qd) * 0.16; fy += (qy / qd) * 0.16; }
+          else if (qd < 28) { fx -= (qx / qd) * 0.06; fy -= (qy / qd) * 0.06; }
+          else { fx += (qx / qd) * 0.03; fy += (qy / qd) * 0.03; }
+        }
+        if (exploding) { const ex = b.x - queen.x, ey = b.y - queen.y; const ed = Math.hypot(ex, ey) || 1; fx += (ex / ed) * 1.6; fy += (ey / ed) * 1.6; }
+        fx += Math.sin(now * 0.004 + b.phase) * 0.07;
+        fy += Math.cos(now * 0.0035 + b.phase * 1.3) * 0.07;
+        b.vx += fx; b.vy += fy;
+        const sp = Math.hypot(b.vx, b.vy) || 1;
+        const cap = exploding ? maxSpeed * 2.2 : maxSpeed;
+        if (sp > cap) { b.vx = (b.vx / sp) * cap; b.vy = (b.vy / sp) * cap; }
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < 6) { b.x = 6; b.vx = Math.abs(b.vx); } if (b.x > W - 6) { b.x = W - 6; b.vx = -Math.abs(b.vx); }
+        if (b.y < 6) { b.y = 6; b.vy = Math.abs(b.vy); } if (b.y > H - 6) { b.y = H - 6; b.vy = -Math.abs(b.vy); }
+      }
+
+      // desenhar flores
+      flowersRef.current.forEach((f) => {
+        const sway = Math.sin(now * 0.0015 + f.phase) * 3;
+        ctx.strokeStyle = '#2fd67a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(f.x, f.y + 16); ctx.quadraticCurveTo(f.x + sway, f.y, f.x + sway, f.y - 14); ctx.stroke();
+        const petalColors = ['#ff4fd8', '#ffd84d', '#38b6ff', '#39ff7a', '#ff7a3c', '#b44dff'];
+        const pc = petalColors[Math.floor(f.phase) % petalColors.length];
+        ctx.fillStyle = pc;
+        for (let p = 0; p < 5; p++) { const a = (p / 5) * Math.PI * 2 + f.phase; ctx.beginPath(); ctx.arc(f.x + sway + Math.cos(a) * 8, f.y - 16 + Math.sin(a) * 8, 6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.fillStyle = '#ffd84d'; ctx.beginPath(); ctx.arc(f.x + sway, f.y - 16, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(f.x + sway - 2, f.y - 17, 0.8, 0, Math.PI * 2); ctx.arc(f.x + sway + 2, f.y - 17, 0.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // desenhar pólen
+      particlesRef.current = particlesRef.current.filter((p) => p.life > 0);
+      particlesRef.current.forEach((p) => {
+        p.x += p.vx; p.y += p.vy; p.life -= 1;
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.fillStyle = '#ffd84d'; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // desenhar abelhas e rainha
+      bees.forEach((b) => { const flap = Math.abs(Math.sin(now * 0.045 + b.phase)); drawBee(ctx, b.x, b.y, Math.atan2(b.vy, b.vx), b.size, flap, false); });
+      const qAngle = Math.atan2(mouse.y - queen.y, mouse.x - queen.x);
+      drawBee(ctx, queen.x, queen.y, Number.isFinite(qAngle) ? qAngle : 0, 1, Math.abs(Math.sin(now * 0.05)), true);
+      ctx.strokeStyle = 'rgba(255,216,77,0.55)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(queen.x, queen.y, 24 + Math.sin(now * 0.004) * 3, 0, Math.PI * 2); ctx.stroke();
+
+      if (now - lastFlushAt.current > 400 && (pollenRef.current !== lastFlushedPollen.current || honeyRef.current !== lastFlushedHoney.current)) {
+        lastFlushedPollen.current = pollenRef.current; lastFlushedHoney.current = honeyRef.current; lastFlushAt.current = now;
+        setPollen(pollenRef.current); setHoney(honeyRef.current);
+      }
+    };
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); window.removeEventListener('mousemove', onMove); window.removeEventListener('mousedown', onDown); window.removeEventListener('mouseup', onUp); window.removeEventListener('touchmove', onTouch); window.removeEventListener('touchstart', onTouch); };
+  }, []);
+
+  const activeCount = PLUGINS.filter(p=>plugins[p.key]).length;
+  const selectedOwner = owned[selected.id] ? 'Seu' : selected.baseOwner;
+  const selectedBuilding = built[selected.id];
+
+  useEffect(()=>{
+    let frames=0; let last=performance.now(); let raf=0;
+    const loop=(t:number)=>{ frames++; if(t-last>=500){ setFps(Math.round(frames*1000/(t-last))); frames=0; last=t; } raf=requestAnimationFrame(loop); };
+    raf=requestAnimationFrame(loop); return ()=>cancelAnimationFrame(raf);
   },[]);
+  useEffect(()=>{ setQuality(plugins.fps ? 100 : plugins.res8k ? 92 : 78); },[plugins]);
 
-  function runBenchmark(){
-    const t0=performance.now();
-    let acc=0; const arr=Array.from({length:80000},(_,i)=> (i*2654435761)%100000);
-    arr.sort((a,b)=>a-b);
-    for(let i=0;i<arr.length;i++) acc+=Math.sqrt(arr[i]+1)*Math.sin(i%97);
-    const t1=performance.now();
-    return {ms:t1-t0, acc};
-  }
-  function handleTestSpeed(){
-    const antes = runBenchmark();
-    const depois = runBenchmark();
-    const ganho = antes.ms>0 ? ((antes.ms-depois.ms)/antes.ms*100) : 0;
-    setTest({antes:antes.ms, depois:depois.ms, ganho:`${ganho>=0?'+':''}${fmt(ganho,1)}%`});
-    setLog(l=>[`TESTE DE VELOCIDADE — antes ${fmt(antes.ms,2)} ms · depois ${fmt(depois.ms,2)} ms.`, ...l].slice(0,5));
-  }
-  function installOne(item:Install){
-    const next = {...item, status:'Instalado' as InstallStatus};
-    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
-    saveInstall(next);
-    setLog(l=>[`${item.name} instalada — MEMORY BOOST v1.0.`, ...l].slice(0,5));
-  }
-  function activateOne(item:Install){
-    const base = item.status==='Não instalado' ? {...item, status:'Instalado' as InstallStatus} : item;
-    const next = {...base, status:'Boost Ativo' as InstallStatus, boost:true};
-    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
-    saveInstall(next);
-    setLog(l=>[`BOOST ATIVO em ${item.name}.`, ...l].slice(0,5));
-  }
-  function testOne(item:Install){
-    const r = runBenchmark();
-    const next = {...item, lastTest:r.ms};
-    setInstalls(prev=>prev.map(x=>x.key===item.key?next:x));
-    saveInstall(next);
-    setLog(l=>[`Teste em ${item.name}: ${fmt(r.ms,2)} ms no navegador.`, ...l].slice(0,5));
-  }
-  async function installAll(){
-    const rows = installs.filter(i=>i.status==='Não instalado').map(i=>({...i, status:'Instalado' as InstallStatus}));
-    if(!rows.length){ setInstallMsg('As 14 já estão instaladas.'); return; }
-    setBusy(true); let saved=0; let error:string|null=null;
-    const createRow = async (row:Install)=>{
-      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
-      const rec = existing.records?.find((r:any)=>r.value?.key===row.key);
-      const value={key:row.key, status:row.status, boost:row.boost, lastTest:row.lastTest};
-      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${row.key}-v1`});
+  // Canvas preview
+  useEffect(()=>{
+    let raf=0;
+    const draw=()=>{
+      const cv=canvasRef.current; if(!cv){ raf=requestAnimationFrame(draw); return; }
+      const ctx=cv.getContext('2d'); if(!ctx) return;
+      const W=cv.width, H=cv.height; ctx.clearRect(0,0,W,H);
+      const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#070a1c'); bg.addColorStop(1,'#0c1230'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      if(rotate) angleRef.current+=0.008;
+      const a=angleRef.current; const cx=W/2, cy=H/2+12;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(a*0.35); ctx.scale(1,0.52);
+      // grid
+      for(let i=-5;i<=5;i++){ ctx.strokeStyle= plugins.bloom ? 'rgba(57,255,122,.45)' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(i*28,-150); ctx.lineTo(i*28,150); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-150,i*28); ctx.lineTo(150,i*28); ctx.stroke(); }
+      // buildings
+      Object.entries(built).forEach(([id, name])=>{ const n=Number(id); const x=((n%12)-5.5)*24; const y=(Math.floor(n/12)-5.5)*24; const b=BUILDINGS.find(x=>x.name===name); ctx.fillStyle=b?.color||'#fff'; ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('⬢',x,y+5); });
+      ctx.restore();
+      ctx.fillStyle='#fff'; ctx.font='700 12px Rajdhani'; ctx.fillText('PREVIEW 3D • GIRE COM O BOTÃO',14,20);
+      ctx.fillStyle='#39ff7a'; ctx.fillText(`${Object.keys(built).length} construções visíveis`,14,H-14);
+      raf=requestAnimationFrame(draw);
     };
-    try{ for(const row of rows){ await createRow(row); saved+=1; setInstalls(prev=>prev.map(x=>x.key===row.key?row:x)); } }
-    catch(e){ error=e instanceof Error?e.message:String(e); }
-    let reloadError:string|null=null;
-    try{ await reloadRecords(); }catch(e){ reloadError=e instanceof Error?e.message:String(e); }
-    setResult(`Salvas: ${saved} · Restantes: ${rows.length-saved}${error?` · Erro: ${error}`:''}${reloadError?` · Recarga: ${reloadError}`:''}`);
-    if(!error) setInstalls(prev=>prev.map(x=> rows.some(r=>r.key===x.key)? {...x, status:'Instalado'}:x));
-    setBusy(false);
-    setLog(l=>[`INSTALAR EM TODAS — ${saved}/${rows.length} concluídas nesta ação.`, ...l].slice(0,5));
-  }
-  function copyConfig(){
-    if(!configRef.current) return;
-    configRef.current.select();
-    const ok = document.execCommand('copy');
-    setCopied(ok);
-    if(ok) setLog(l=>['Configuração copiada. Cole no servidor/app de cada I.A.', ...l].slice(0,5));
-    setTimeout(()=>setCopied(false),2200);
-  }
-  function exportConfig(){
-    const blob = new Blob([config], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a=document.createElement('a'); a.href=url; a.download='memory-boost-config.json'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),800);
-    setLog(l=>['Configuração exportada como memory-boost-config.json.', ...l].slice(0,5));
-  }
-  function togglePlugin(k:PluginKey){ const next={...plugins,[k]:!plugins[k]}; setPlugins(next); saveSettings({plugins:next}); setLog(l=>[`${k}: ${next[k]?'LIGADO':'DESLIGADO'}.`, ...l].slice(0,5)); }
-  function changeMode(m:Mode){ setMode(m); const max=MODES[m].maxBoost; if(boost>max) setBoost(max); saveSettings({mode:m, boost: Math.min(boost,max)}); }
-  function changeBoost(v:number){ const max=MODES[mode].maxBoost; const nv=Math.min(v,max); setBoost(nv); saveSettings({boost:nv}); }
-  function toggleBoost(){ const next=!boostOn; setBoostOn(next); saveSettings({boostOn:next}); setLog(l=>[next?`BOOST LIGADO — ${boost}x · modo ${mode}.`:'BOOST DESLIGADO. Painel em modo de observação.', ...l].slice(0,5)); }
+    raf=requestAnimationFrame(draw); return ()=>cancelAnimationFrame(raf);
+  },[built, rotate, plugins.bloom]);
 
-  const maxBoost = MODES[mode].maxBoost;
+  async function reloadAll(){
+    try{
+      const [s,t,sh,l,c] = await Promise.all([
+        api('records.list',{collection:'crypy_scraps'}),
+        api('records.list',{collection:'crypy_testimonials'}),
+        api('records.list',{collection:'crypy_shots'}),
+        api('records.list',{collection:'crypy_land'}),
+        api('records.list',{collection:'crypy_communities'}),
+      ]);
+      setScraps((s?.records||[]).map((r:any)=>r.value));
+      setTestimonials((t?.records||[]).map((r:any)=>r.value));
+      const savedShots=(sh?.records||[]).map((r:any)=>r.value);
+      if(savedShots.length) setShots([...savedShots, ...INITIAL_SHOTS]);
+      const landRecs=(l?.records||[]).map((r:any)=>r.value);
+      const o:Record<number,boolean>={}; const b:Record<number,string>={}; const h:any[]=[]; let spent=0;
+      landRecs.forEach((v:any)=>{ if(v.kind==='buy'){ o[v.lotId]=true; spent+=v.price||0; h.push({label:`Compra — ${v.lotName}`, amount:-(v.price||0), at:v.at||'Registrado'}); } if(v.kind==='build'){ b[v.lotId]=v.building; } });
+      if(landRecs.length){ setOwned(o); setBuilt(b); setHistory(h); setBalance(12500-spent); }
+      setJoined(['Colmeia', ...(c?.records||[]).map((r:any)=>r.value.name).filter((n:string)=>n!=='Colmeia')]);
+    }catch{ /* preview sem banco: mantém exemplos locais */ }
+  }
+  useEffect(()=>{ reloadAll(); },[]);
+
+  function togglePlugin(key:string){ setPlugins(p=>({...p,[key]:!p[key]})); setPreset('Personalizado'); }
+  function applyPreset(name:string){ setPreset(name); const keys=PRESETS[name]||[]; setPlugins(Object.fromEntries(PLUGINS.map(p=>[p.key, keys.includes(p.key)]))); }
+
+  async function buyLot(){
+    if(selectedOwner==='Colmeia'){ setLandMsg('Este lote pertence à Colmeia e não está à venda. Escolha um lote Disponível.'); return; }
+    if(selectedOwner==='Seu'){ setLandMsg('Este lote já é seu. Agora você pode construir nele.'); return; }
+    if(balance < selected.price){ setLandMsg('Saldo demonstrativo insuficiente para este lote.'); return; }
+    setSaving('land'); setLandMsg('');
+    try{
+      await api('records.create',{collection:'crypy_land', value:{kind:'buy', lotId:selected.id, lotName:selected.name, price:selected.price, at:new Date().toLocaleString('pt-BR')}, idempotency_key:`land-buy-${selected.id}-${uid()}`});
+      setOwned(o=>({...o,[selected.id]:true})); setBalance(b=>b-selected.price); setHistory(h=>[{label:`Compra — ${selected.name}`, amount:-selected.price, at:new Date().toLocaleString('pt-BR')}, ...h]); setLandMsg(`Parabéns! ${selected.name} agora é seu. Escolha uma construção no painel CONSTRUIR.`);
+    }catch(e:any){ setLandMsg(e.message||'Não foi possível salvar a compra.'); }
+    setSaving('');
+  }
+  async function buildOnLot(){
+    if(selectedOwner!=='Seu'){ setLandMsg('Para construir, primeiro compre um lote Disponível ou escolha um lote Seu.'); return; }
+    setSaving('build');
+    try{
+      await api('records.create',{collection:'crypy_land', value:{kind:'build', lotId:selected.id, lotName:selected.name, building:buildingChoice, at:new Date().toLocaleString('pt-BR')}, idempotency_key:`land-build-${selected.id}-${buildingChoice}-${uid()}`});
+      setBuilt(b=>({...b,[selected.id]:buildingChoice})); setLandMsg(`${buildingChoice} construída em ${selected.name}! Veja no preview 3D.`);
+    }catch(e:any){ setLandMsg(e.message||'Não foi possível salvar a construção.'); }
+    setSaving('');
+  }
+  function lotColor(lot:Lot){ if(owned[lot.id]) return '#39ff7a'; if(lot.baseOwner==='Colmeia') return '#b44dff'; return lot.typeColor; }
+  function lotOwnerLabel(lot:Lot){ return owned[lot.id] ? 'Seu' : lot.baseOwner; }
+
+  function likePost(id:string){ setLiked(s=>({...s,[id]:!s[id]})); setPosts(ps=>ps.map(p=>p.id===id?{...p, likes:p.likes+(liked[id]?-1:1)}:p)); }
+  function addComment(id:string){ const txt=(commentDraft[id]||'').trim(); if(!txt) return; setPosts(ps=>ps.map(p=>p.id===id?{...p, comments:[...p.comments,{who:'Você', text:txt}]}:p)); setCommentDraft(d=>({...d,[id]:''})); }
+  function reportPost(id:string){ setPosts(ps=>ps.map(p=>p.id===id?{...p, reported:true}:p)); }
+
+  async function saveScrap(){
+    if(!scrapName.trim()||!scrapText.trim()){ setSaveMsg('Escreva seu nome e o scrap antes de enviar.'); return; }
+    const value={name:scrapName.trim(), text:scrapText.trim(), at:new Date().toLocaleString('pt-BR')};
+    setSaving('scrap'); try{ await api('records.create',{collection:'crypy_scraps', value, idempotency_key:`scrap-${uid()}`}); setScraps(s=>[value,...s]); setScrapName(''); setScrapText(''); setSaveMsg('Scrap salvo no mural da Colmeia!'); }catch(e:any){ setSaveMsg(e.message||'Não foi possível salvar o scrap.'); } setSaving('');
+  }
+  async function saveTestimonial(){
+    if(!testiName.trim()||!testiText.trim()){ setSaveMsg('Escreva seu nome e o depoimento.'); return; }
+    const value={name:testiName.trim(), text:testiText.trim(), at:new Date().toLocaleString('pt-BR')};
+    setSaving('testi'); try{ await api('records.create',{collection:'crypy_testimonials', value, idempotency_key:`testi-${uid()}`}); setTestimonials(s=>[value,...s]); setTestiName(''); setTestiText(''); setSaveMsg('Depoimento salvo. Obrigado por compartilhar!'); }catch(e:any){ setSaveMsg(e.message||'Não foi possível salvar o depoimento.'); } setSaving('');
+  }
+  async function toggleCommunity(name:string){
+    const isIn=joined.includes(name);
+    if(isIn && name==='Colmeia') return;
+    setSaving('community');
+    try{
+      if(isIn){ const list:any=await api('records.list',{collection:'crypy_communities'}); const rec=(list?.records||[]).find((r:any)=>r.value.name===name); if(rec) await api('records.delete',{collection:'crypy_communities', id:rec.id}); setJoined(j=>j.filter(n=>n!==name)); }
+      else { await api('records.create',{collection:'crypy_communities', value:{name, at:new Date().toISOString()}, idempotency_key:`comm-${name}-${uid()}`}); setJoined(j=>[...j,name]); }
+      setSaveMsg(isIn?`Você saiu de ${name}.`:`Você entrou em ${name}!`);
+    }catch(e:any){ setSaveMsg(e.message||'Não foi possível atualizar a comunidade.'); }
+    setSaving('');
+  }
+  async function createShot(){
+    if(!shotTitle.trim()){ setSaveMsg('Dê um título para o seu shot.'); return; }
+    const value={id:`shot-${uid()}`, title:shotTitle.trim(), type:shotType, filter:shotFilterChoice, views:1, likes:0, desc:shotDesc.trim()||'Um novo shot criado na Colmeia.', grad:'linear-gradient(135deg,#0b3b2e,#39ff7a,#b44dff)', emoji:'✨'};
+    setSaving('shot'); try{ await api('records.create',{collection:'crypy_shots', value, idempotency_key:value.id}); setShots(s=>[value,...s]); setShotTitle(''); setShotDesc(''); setShowShotForm(false); setSaveMsg('Shot criado e salvo no grid!'); }catch(e:any){ setSaveMsg(e.message||'Não foi possível salvar o shot.'); } setSaving('');
+  }
+  async function tryXR(){
+    setVrMsg('Verificando suporte a WebXR neste dispositivo…');
+    const nav:any=navigator; if(!nav.xr){ setVrMsg('WebXR não disponível neste navegador/dispositivo. VR de verdade precisa de óculos compatível com WebXR.'); return; }
+    try{ const supported=await nav.xr.isSessionSupported('immersive-vr'); if(!supported){ setVrMsg('Este dispositivo não oferece sessão VR imersiva. Use o modo 3D lado a lado abaixo.'); return; } setVrMode('xr'); setVrMsg('Sessão VR pronta para iniciar em um dispositivo compatível.'); }catch{ setVrMsg('Não foi possível iniciar a sessão WebXR. Use o modo 3D lado a lado.'); }
+  }
+  const filteredShots = useMemo(()=> shotFilter==='Todos' ? shots : shotFilter==='Cores' ? shots.filter(s=>['Cores','RGB','Neon','Galáxia'].includes(s.filter)) : shots.filter(s=>s.type===shotFilter || s.filter===shotFilter), [shots, shotFilter]);
+  const filteredByType = (type:string)=> shots.filter(s=>s.type===type).length;
+
   return (
-    <div data-safe-area-inset-root style={{boxSizing:'border-box', paddingTop:'var(--safe-area-inset-top)'}} className="min-h-screen bg-[var(--bg)] text-[var(--text)] overflow-x-clip">
-      <div className="grid-bg">
-        {/* TOPO */}
-        <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-30 border-b border-[var(--line)] bg-[#030806]/90 backdrop-blur">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div data-safe-area-inset-root style={{boxSizing:'border-box', paddingTop:'var(--safe-area-inset-top)', minHeight:'100vh', background:'var(--bg)'}} className="overflow-x-clip">
+      <canvas id="enxame-canvas" ref={swarmCanvasRef} aria-hidden="true" style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', pointerEvents: 'none', zIndex: 9999 }} />
+      {/* TOPO */}
+      <header data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} className="sticky z-30 border-b border-[#242b4d] bg-[#05060d]/95 backdrop-blur">
+        <div className="mx-auto max-w-[1280px] px-3 sm:px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-[var(--neon)] text-black font-orbitron font-black text-xl shadow-[0_0_22px_rgba(0,255,136,.6)]">M</div>
-              <div className="min-w-0"><p className="font-orbitron font-black text-lg sm:text-xl leading-none tracking-wide">MEMORY <span className="neon">BOOST</span></p><p className="text-[11px] tracking-[0.22em] text-[var(--muted)]">PROCESSADOR BOOST REAL</p></div>
+              <div className="w-11 h-11 rounded-2xl grid place-items-center bg-[#39ff7a] text-black font-display font-black text-xl pulse shrink-0"><Hexagon size={28}/></div>
+              <div className="min-w-0">
+                <h1 className="font-display font-black leading-[1.05] text-[clamp(17px,4.6vw,30px)] tracking-wide text-white" style={{overflowWrap:'anywhere'}}>CRYPY<span className="neon">-GAME-ENGINE</span></h1>
+                <p className="text-[11px] sm:text-xs font-bold tracking-[0.12em] text-[#aab3d6] leading-snug" style={{overflowWrap:'anywhere'}}>O MOTOR QUE RODA CRYPY LAND • CRYPYKUT • CRYPYSHOT</p>
+              </div>
             </div>
-            <nav className="flex flex-wrap gap-2 text-[12px] font-bold tracking-wide">
-              <a href="#arquitetura" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">ARQUITETURA</a>
-              <a href="#painel" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PAINEL</a>
-              <a href="#instalar" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">INSTALAR</a>
-              <a href="#plugins" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PLUGINS</a>
-            </nav>
+            <div className="text-right">
+              <p><span className="chip inline-block" style={{borderColor:'#39ff7a',color:'#39ff7a',background:'#0d2a18'}}>ENGINE v1.0 • SEMPRE ATIVA</span></p>
+              <p className="small mt-1">Modelo demonstrativo • Sem publicação pública</p>
+            </div>
           </div>
-        </header>
+          <div className="flex flex-wrap gap-2 mt-3">
+            {['WEB3.1','VR','3D','8K','COLMEIA'].map(b=><span key={b} className="chip" style={{borderColor:'#39ff7a',color:'#39ff7a'}}>{b}</span>)}
+            <span className="chip">🐝 Colmeia ativa</span>
+          </div>
+          {/* Abas */}
+          <nav className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3" aria-label="Produtos CRYPY">
+            <button className={`tab-btn ${tab==='land'?'active':''}`} onClick={()=>setTab('land')}><MapIcon className="inline mr-1 align-[-2px]" size={14}/> CRYPY LAND</button>
+            <button className={`tab-btn ${tab==='kut'?'active':''}`} onClick={()=>setTab('kut')}><Users className="inline mr-1 align-[-2px]" size={14}/> CRYPYKUT</button>
+            <button className={`tab-btn ${tab==='shot'?'active':''}`} onClick={()=>setTab('shot')}><Camera className="inline mr-1 align-[-2px]" size={14}/> CRYPYSHOT</button>
+          </nav>
+        </div>
+      </header>
 
-        <main className="mx-auto max-w-7xl px-4 sm:px-6 pb-16">
-          {/* HERO */}
-          <section className="pt-7 sm:pt-10 pb-8">
-            <div className="flex flex-wrap gap-2">
-              <span className="chip px-3 py-1 rounded-full text-xs font-bold tracking-widest">ARQUITETURA QUÂNTICA</span>
-              <span className="chip px-3 py-1 rounded-full text-xs font-bold tracking-widest">MODO REAL</span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-widest bg-[var(--neon)] text-black">● BOOST ATIVO</span>
-              <span className="px-3 py-1 rounded-full text-xs font-bold tracking-widest border border-[var(--blue)] text-[var(--blue)]">BABY + 13</span>
+      <main className="mx-auto max-w-[1280px] px-3 sm:px-5 pb-10">
+        {/* FAIXA PLUGINS */}
+        <section className="card mt-4 p-4 sm:p-5" aria-label="Plugins de gráficos">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-display font-extrabold text-lg sm:text-xl flex items-center gap-2"><Cpu className="text-[#39ff7a]"/> PLUGINS DE GRÁFICOS <span className="text-[#38b6ff]">• LIGADOS AO MODELO</span></h2>
+              <p className="small mt-1 max-w-[720px]">Cada toggle muda o visual e o comportamento do modelo nesta página. Aviso honesto: VR de verdade precisa de óculos compatível com WebXR e 8K real depende da tela e da placa do dispositivo.</p>
             </div>
-            <h1 className="font-orbitron font-black leading-[0.95] mt-5" style={{fontSize:'clamp(2.6rem, 8vw, 6rem)'}}>MEMORY<br/><span className="neon">BOOST</span></h1>
-            <p className="mt-4 text-xl sm:text-2xl font-semibold max-w-3xl">O PROCESSADOR QUE ACELERA A <span className="neon">BABY</span> E AS <span className="blue-glow">13 I.As</span>.</p>
-            <p className="mt-2 text-[var(--muted)] max-w-3xl text-lg">Menos espera. Mais memória útil. Respostas que chegam antes — com a colmeia inteira sincronizada.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#painel" className="btn-primary px-5 py-3 rounded-lg inline-flex items-center gap-2"><Zap size={18}/> LIGAR O BOOST <ChevronRight size={18}/></a>
-              <a href="#instalar" className="btn-ghost px-5 py-3 rounded-lg font-orbitron font-bold text-sm inline-flex items-center gap-2"><Download size={17}/> INSTALAR NAS 14</a>
-              <a href="#arquitetura" className="btn-dark px-5 py-3 rounded-lg font-orbitron font-bold text-sm">VER ARQUITETURA</a>
+            <div className="flex gap-2">
+              <div className="card px-4 py-2 text-center"><div className="font-display text-2xl font-black text-[#39ff7a]">{fps} <span className="text-sm">FPS</span></div><div className="small">Medido de verdade</div></div>
+              <div className="card px-4 py-2 text-center"><div className="font-display text-2xl font-black text-[#b44dff]">{activeCount}<span className="text-sm text-white">/20</span></div><div className="small">Plugins ligados</div></div>
+              <div className="card px-4 py-2 text-center hidden sm:block"><div className="font-display text-2xl font-black text-[#38b6ff]">{quality}%</div><div className="small">Qualidade visual</div></div>
             </div>
-            <div className="mt-6 panel rounded-xl p-4 border-l-4 !border-l-[var(--amber)]">
-              <p className="font-orbitron font-bold text-[var(--amber)] text-sm tracking-wide flex items-center gap-2"><ShieldCheck size={18}/> AVISO HONESTO — LEIA ANTES DE INSTALAR</p>
-              <p className="mt-2 leading-relaxed">Esta página é a <strong>arquitetura + painel de configuração do MEMORY BOOST (software / configuração)</strong> — <strong>não é um chip físico quântico</strong>. O boost real depende do dispositivo, memória e rede onde for instalado. Os números do painel são medidos / calculados neste navegador; a temperatura é uma estimativa, não uma leitura de sensor do chip.</p>
-            </div>
-          </section>
+          </div>
+          <div className="flex flex-wrap gap-2 mt-4">
+            <span className="small font-bold pt-2">PRESETS:</span>
+            {Object.keys(PRESETS).map(n=><button key={n} onClick={()=>applyPreset(n)} className={`btn ${preset===n?'btn-primary':''}`}>{n}</button>)}
+            <button className="btn btn-ghost" onClick={()=>{setPlugins(Object.fromEntries(PLUGINS.map(p=>[p.key,false]))); setPreset('Personalizado');}}>Desligar tudo</button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mt-4">
+            {PLUGINS.map(p=>(
+              <div key={p.key} className="flex items-center justify-between gap-2 rounded-xl border border-[#242b4d] bg-[#0a0d1c] px-3 py-2">
+                <div className="min-w-0"><p className="font-bold leading-tight" style={{overflowWrap:'anywhere'}}>{p.name}</p><p className="small leading-tight">{p.desc}</p></div>
+                <button aria-label={`${plugins[p.key]?'Desligar':'Ligar'} ${p.name}`} onClick={()=>togglePlugin(p.key)} className={`toggle ${plugins[p.key]?'on':''}`} style={{boxShadow: plugins[p.key]?`0 0 12px ${p.color}`:'none'}} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {plugins.bloom && <span className="chip text-[#ff4fd8] border-[#ff4fd8]">✦ Bloom Neon ativo</span>}
+            {plugins.res8k && <span className="chip text-[#39ff7a]">⬢ Resolução 8K ativa (visual)</span>}
+            {plugins.webxr && <span className="chip text-[#b44dff]">🥽 WebXR ativo</span>}
+            {plugins.stereo && <span className="chip text-[#38b6ff]">👓 Stereo 3D ativo</span>}
+            {!plugins.render && <span className="chip text-[#ffd84d]">⚠ Render Core desligado — preview em modo leve</span>}
+          </div>
 
-          {/* SEÇÃO 1 */}
-          <section id="arquitetura" className="py-6">
-            <div className="flex items-end justify-between gap-4 flex-wrap"><div><p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 01</p><h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">ARQUITETURA</h2></div><p className="text-[var(--muted)] max-w-md">Quatro blocos, um fluxo. A BABY comanda. A colmeia executa.</p></div>
-            <div className="mt-5 panel rounded-2xl p-4 sm:p-6">
-              <div className="grid md:grid-cols-3 gap-4">
-                <div className="rounded-xl border border-[var(--neon)]/60 bg-black/40 p-4"><div className="flex justify-between"><Cpu className="text-[var(--neon)]"/><span className="font-orbitron text-xs text-[var(--neon)]">Q-CORE</span></div><h3 className="font-orbitron font-bold mt-3">NÚCLEO QUÂNTICO</h3><p className="text-3xl font-orbitron font-black mt-2">14 <span className="text-base text-[var(--muted)]">qubits lógicos</span></p><p className="mt-2 text-[var(--muted)]">13 qubits lógicos — 1 por I.A. + <strong className="text-white">1 qubit mestre (BABY)</strong> = 14 qubits lógicos.</p><div className="mt-3 flex flex-wrap gap-1">{Array.from({length:14}).map((_,i)=><span key={i} className="w-6 h-6 grid place-items-center rounded-full text-[10px] font-bold" style={{background:i===0?'var(--neon)':'#123c2b', color:i===0?'#000':'var(--neon)'}}>{i===0?'B':i}</span>)}</div></div>
-                <div className="rounded-xl border border-[var(--blue)]/60 bg-black/40 p-4"><Database className="text-[var(--blue)]"/><h3 className="font-orbitron font-bold mt-3">MEMÓRIA HIVE</h3><p className="mt-2 text-[var(--muted)]">Cache compartilhado entre as 13 I.As + BABY, com <strong className="text-white">sincronização 100%</strong>. O que uma aprende, a colmeia inteira usa.</p><div className="mt-4"><div className="flex justify-between text-xs"><span>SINCRONIZAÇÃO</span><span className="text-[var(--blue)] font-bold">100%</span></div><div className="h-2 bg-white/10 rounded-full mt-1 overflow-hidden"><div className="h-full bg-[var(--blue)]" style={{width:'100%'}}/></div></div></div>
-                <div className="rounded-xl border border-fuchsia-400/50 bg-black/40 p-4"><Cable className="text-fuchsia-300"/><h3 className="font-orbitron font-bold mt-3">BARRAMENTO RGB-QUANTUM</h3><p className="mt-2 text-[var(--muted)]">R / G / B transportam dados. <strong className="text-white">Cor = prioridade.</strong></p><div className="mt-3 space-y-2 text-sm"><p><span className="text-red-400 font-bold">● R — ALTA</span> · resposta agora</p><p><span className="text-[var(--neon)] font-bold">● G — MÉDIA</span> · em fila rápida</p><p><span className="text-[var(--blue)] font-bold">● B — BAIXA</span> · em segundo plano</p></div></div>
-              </div>
-              <div className="text-center my-3 text-[var(--neon)] text-xl" aria-hidden="true">↓ &nbsp; ↓ &nbsp; ↓</div>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-[var(--line)] p-4 bg-[#07130e]"><GitMerge className="text-[var(--amber)]"/><h3 className="font-orbitron font-bold mt-2">COLISOR DE DADOS</h3><p className="text-[var(--muted)] mt-1">Dados colidem e fundem, gerando respostas mais rápidas. Fragmentos viram resposta completa antes de chegar na tela.</p></div>
-                <div className="rounded-xl border border-[var(--line)] p-4 bg-[#07130e]"><Network className="text-[var(--blue)]"/><h3 className="font-orbitron font-bold mt-2">PONTE COLMEIA</h3><p className="text-[var(--muted)] mt-1">WebSocket <strong className="text-white">ia01 até ia13</strong> + endpoint <code className="text-[var(--blue)]">/colmeia</code>. Conexão permanente, sem ficar perguntando de novo.</p></div>
-              </div>
-              <div className="mt-5">
-                <p className="font-orbitron font-bold text-sm tracking-widest text-[var(--muted)]">MÓDULOS DO PROCESSADOR</p>
-                <div className="mt-3 flex flex-wrap gap-2">{['Cache L1 / L2 / L3','Prefetch','Compressão','Limpeza de memória','Priorização'].map(m=><span key={m} className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-sm font-semibold flex items-center gap-2"><Layers size={15} className="text-[var(--neon)]"/>{m}</span>)}</div>
-              </div>
-            </div>
-          </section>
-
-          {/* SEÇÃO 2 */}
-          <section id="painel" className="py-6">
-            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 02</p>
-            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">PAINEL BOOST</h2>
-            <p className="text-[var(--muted)] mt-1">Controles que funcionam de verdade nesta página. Velocidade e memória são medidas no seu navegador.</p>
-            <div className="mt-5 grid lg:grid-cols-[1fr_1.25fr] gap-4">
-              <div className="panel rounded-2xl p-5">
-                <div className="flex items-center justify-between gap-3 flex-wrap"><h3 className="font-orbitron font-bold">CONTROLE</h3><span className={`px-3 py-1 rounded-full text-xs font-bold ${boostOn?'bg-[var(--neon)] text-black':'bg-white/10'}`}>{boostOn?'● BOOST LIGADO':'○ BOOST DESLIGADO'}</span></div>
-                <label className="block mt-6"><span className="flex justify-between font-bold"><span>BOOST</span><span className="font-orbitron text-3xl neon">{boost}x</span></span><input aria-label="Nível de boost" type="range" min={1} max={maxBoost} value={boost} onChange={e=>changeBoost(Number(e.target.value))} className="w-full mt-3"/><span className="flex justify-between text-xs text-[var(--muted)]"><span>1x</span><span>Limite do modo: {maxBoost}x</span><span>{maxBoost}x</span></span></label>
-                <div className="mt-5"><p className="text-xs font-bold tracking-widest text-[var(--muted)]">MODO</p><div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">{(Object.keys(MODES) as Mode[]).map(m=><button key={m} onClick={()=>changeMode(m)} className={`py-2.5 rounded-lg font-orbitron text-xs font-bold border ${mode===m?'bg-[var(--neon)] text-black border-[var(--neon)]':'border-white/15 hover:border-[var(--neon)]'}`}>{m}</button>)}</div><p className="text-sm text-[var(--muted)] mt-2">{MODES[mode].desc} · Cada modo muda os limites do painel.</p></div>
-                <button onClick={toggleBoost} className="btn-primary w-full mt-5 py-3.5 rounded-xl flex items-center justify-center gap-2"><Zap size={19}/>{boostOn?'DESLIGAR BOOST':'ATIVAR BOOST'}</button>
-                <div className="grid grid-cols-2 gap-2 mt-3">
-                  <button onClick={()=>{setCachePct(4); setLog(l=>['CACHE LIMPO — espaço liberado para dados novos.', ...l].slice(0,5));}} className="btn-ghost py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Trash2 size={16}/> LIMPAR CACHE</button>
-                  <button onClick={()=>{setMemory(m=>Math.max(18,m*0.72)); setLog(l=>['MEMÓRIA OTIMIZADA — blocos órfãos removidos.', ...l].slice(0,5));}} className="btn-ghost py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Sparkles size={16}/> OTIMIZAR MEMÓRIA</button>
-                  <button onClick={()=>{setLog(l=>['COLMEIA SINCRONIZADA — BABY + 13 em 100%.', ...l].slice(0,5));}} className="btn-dark py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><RefreshCw size={16}/> SINCRONIZAR COLMEIA</button>
-                  <button onClick={handleTestSpeed} className="btn-dark py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2"><Timer size={16}/> TESTAR VELOCIDADE</button>
-                </div>
-                {test.antes!==null && <div className="mt-4 rounded-lg bg-black/50 border border-[var(--line)] p-3 text-sm"><p className="font-bold">TESTE REAL NO NAVEGADOR</p><p className="text-[var(--muted)]">Antes: <b className="text-white">{fmt(test.antes,2)} ms</b> · Depois: <b className="text-white">{fmt(test.depois!,2)} ms</b> · Variação: <b className="neon">{test.ganho}</b></p></div>}
-              </div>
+          {/* ENXAME DE ABELHAS */}
+          <div className="mt-5 rounded-2xl border border-[#ffd84d] bg-[#171204] p-4" aria-label="Controles do enxame de abelhas">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  {[{label:'VELOCIDADE', val:`${Math.round(speed)}`, unit:'ops/s', icon:<Gauge/>},{label:'MEMÓRIA USADA', val:fmt(memory,1), unit:'MB', icon:<Database/>},{label:'LATÊNCIA', val:fmt(latency,1), unit:'ms', icon:<Activity/>},{label:'CACHE', val:`${Math.round(cachePct)}`, unit:'%', icon:<Layers/>},{label:'TEMPERATURA*', val:fmt(temp,1), unit:'°C', icon:<Thermometer/>},{label:'COLMEIA', val:`${installedCount}/14`, unit:'instaladas', icon:<Network/>}].map(c=><div key={c.label} className="panel rounded-xl p-3 sm:p-4"><div className="flex justify-between text-[var(--muted)]">{c.icon}<span className="text-[10px] font-bold tracking-widest">{c.label}</span></div><p className="font-orbitron font-black text-2xl sm:text-3xl mt-2 [overflow-wrap:anywhere]">{c.val} <span className="text-xs text-[var(--muted)]">{c.unit}</span></p></div>)}
+                <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#ffd84d]">🐝 ENXAME DE ABELHAS <span className="text-white text-sm font-bold">• O CURSOR É A ABELHA-RAINHA</span></h3>
+                <p className="small mt-1 max-w-[720px]">Mova o mouse e o enxame segue a rainha. Clique para o enxame explodir e voltar. Segure o mouse para o enxame formar um círculo ao redor da rainha. Passe perto das 6 flores do canvas para soltar pólen.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <div className="card px-3 py-2 text-center"><div className="font-display font-black text-[#ffd84d]">ABELHAS: {beeCount}</div><div className="small">no enxame</div></div>
+                <div className="card px-3 py-2 text-center"><div className="font-display font-black text-[#ffd84d]">PÓLEN: {pollen}</div><div className="small">coletado</div></div>
+                <div className="card px-3 py-2 text-center"><div className="font-display font-black text-[#ffd84d]">MEL: {honey}</div><div className="small">a cada 20 pólen +1</div></div>
+              </div>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3 mt-4">
+              <label className="font-bold">Quantidade de abelhas — {beeCount}<input type="range" min={10} max={300} step={1} value={beeCount} onChange={(e) => { const v = Number(e.target.value); setBeeCount(v); sendSwarmBroadcast({ quantidade: v }); }} aria-label="Quantidade de abelhas" /></label>
+              <label className="font-bold">Velocidade — {swarmSpeed.toFixed(1)}x<input type="range" min={0.5} max={2.5} step={0.1} value={swarmSpeed} onChange={(e) => { const v = Number(e.target.value); setSwarmSpeed(v); sendSwarmBroadcast({ velocidade: v }); }} aria-label="Velocidade do enxame" /></label>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-3">
+              <button className={`btn ${swarmOn ? 'btn-primary' : ''}`} onClick={() => { const next = !swarmOn; setSwarmOn(next); sendSwarmBroadcast({ ligado: next }); }}>🐝 Enxame {swarmOn ? 'ON' : 'OFF'}</button>
+              <button className={`btn ${swarmMode === 'calmo' ? 'btn-primary' : ''}`} onClick={() => { setSwarmMode('calmo'); sendSwarmBroadcast({ modo: 'calmo' }); }}>Modo Calmo</button>
+              <button className={`btn ${swarmMode === 'rapido' ? 'btn-blue' : ''}`} onClick={() => { setSwarmMode('rapido'); sendSwarmBroadcast({ modo: 'rapido' }); }}>Modo Rápido</button>
+              <button className={`btn ${swarmMode === 'furioso' ? 'btn-purple' : ''}`} onClick={() => { setSwarmMode('furioso'); sendSwarmBroadcast({ modo: 'furioso' }); }}>Modo Furioso</button>
+              <button className="btn" onClick={pollenRain}>✨ Chuva de Pólen</button>
+              <button className="btn" style={{ background: '#ffd84d', color: '#231a00', borderColor: '#ffd84d' }} onClick={harvestHoney}>🍯 COLHER MEL</button>
+            </div>
+            <p className="small mt-3">Enxame interativo em canvas no navegador — abelhas desenhadas e animadas por código, não são abelhas reais na tela.</p>
+          </div>
+        </section>
+
+        {saveMsg && <div className="mt-4 rounded-xl border border-[#39ff7a] bg-[#0a2a18] px-4 py-3 font-bold" role="status">{saveMsg} <button className="float-right" onClick={()=>setSaveMsg('')} aria-label="Fechar aviso"><X size={16}/></button></div>}
+
+        {/* ABA LAND */}
+        {tab==='land' && (
+          <section className="mt-5">
+            <div className="grid lg:grid-cols-[1.35fr_.85fr] gap-4 items-start">
+              <div>
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div><p className="text-[#39ff7a] font-bold tracking-widest text-xs">MUNDO • TERRENOS</p><h2 className="font-display font-black text-[clamp(24px,5vw,38px)] leading-none">CRYPY LAND</h2><p className="small mt-1">12 × 12 lotes • Toque em um lote para explorar, comprar e construir.</p></div>
+                  <div className="card px-4 py-3 text-right"><p className="small">SEU SALDO DEMONSTRATIVO</p><p className="font-display text-2xl font-black text-[#39ff7a]">{balance.toLocaleString('pt-BR')} <span className="text-sm">CRYPYCOIN</span></p><p className="small">Valores demonstrativos dentro do app</p></div>
                 </div>
-                <p className="text-xs text-[var(--muted)] mt-2">* Temperatura estimada a partir do modo + boost. Velocidade e memória usam <code>performance.now()</code> e <code>performance.memory</code> quando disponível.</p>
-                <div className="panel rounded-xl p-4 mt-3">
-                  <div className="flex justify-between"><h3 className="font-orbitron font-bold text-sm">GRÁFICO AO VIVO</h3><span className="text-xs text-[var(--neon)]">● ATUALIZANDO</span></div>
-                  <div className="h-[240px] mt-2">
-                    <ResponsiveContainer width="100%" height="100%"><LineChart data={history}><CartesianGrid stroke="#123c2b" strokeDasharray="3 3"/><XAxis dataKey="t" tick={{fill:'#9fd8bd', fontSize:10}} minTickGap={50}/><YAxis tick={{fill:'#9fd8bd', fontSize:10}}/><Tooltip contentStyle={{background:'#07130e', border:'1px solid #123c2b', color:'#fff'}}/><Legend/><Line type="monotone" dataKey="velocidade" stroke="#00ff88" strokeWidth={2} dot={false} isAnimationActive={false}/><Line type="monotone" dataKey="memoria" stroke="#00c8ff" strokeWidth={2} dot={false} isAnimationActive={false}/></LineChart></ResponsiveContainer>
+                <div className="card mt-3 p-3">
+                  <div className="flex flex-wrap gap-2 mb-3">{LOT_TYPES.map(t=><span key={t.name} className="chip">{t.icon} {t.name}</span>)}<span className="chip" style={{color:'#b44dff'}}>🟣 Colmeia</span><span className="chip" style={{color:'#39ff7a'}}>🟢 Seu</span></div>
+                  <div className="grid grid-cols-12 gap-[4px] sm:gap-1" role="grid" aria-label="Mapa de lotes 12 por 12">
+                    {lots.map(lot=>(
+                      <button key={lot.id} onClick={()=>setSelected(lot)} className={`lot ${selected.id===lot.id?'selected':''}`} style={{background: lotColor(lot), opacity: lotOwnerLabel(lot)==='Colmeia'?0.78:1}} title={`${lot.name} • ${lot.type} • ${lot.price} CRYPYCOIN • ${lotOwnerLabel(lot)}`} aria-label={`${lot.name}, ${lot.type}, ${lotOwnerLabel(lot)}`}>
+                        <span>{lot.icon}</span>
+                        {built[lot.id] && <span className="absolute -top-0 -right-0 text-[10px] bg-black/70 rounded-bl-md px-1">⬢</span>}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap justify-between gap-2 mt-3 small"><span>🟣 Roxo = Colmeia</span><span>🟢 Verde forte = Seu lote</span><span>⬢ = Construção pronta</span><span>144 lotes</span></div>
+                </div>
+                <div className="card mt-3 overflow-hidden">
+                  <div className="flex items-center justify-between px-3 pt-3"><h3 className="font-display font-bold">MINI PREVIEW 3D</h3><button className="btn" onClick={()=>setRotate(r=>!r)}>{rotate?'⏸ Pausar giro':'▶ Girar'}</button></div>
+                  <canvas ref={canvasRef} width={760} height={300} className="w-full h-[240px] sm:h-[280px] block" aria-label="Preview 3D do terreno com construções" />
+                  <p className="small px-3 pb-3">O terreno gira e mostra suas construções como pontos brilhantes. {plugins.ray?'Ray-Tracing Lite deixa o brilho mais intenso.':''}</p>
+                </div>
+              </div>
+
+              <aside className="space-y-3 lg:sticky lg:top-[210px]">
+                <div className="card p-4">
+                  <p className="text-[#38b6ff] font-bold text-xs tracking-widest">LOTE SELECIONADO</p>
+                  <div className="flex items-center gap-3 mt-2"><span className="text-4xl">{selected.icon}</span><div><h3 className="font-display font-extrabold text-xl leading-tight">{selected.name}</h3><p className="small">{selected.type} • Linha {selected.row} • Coluna {selected.col}</p></div></div>
+                  <div className="grid grid-cols-2 gap-2 mt-3">
+                    <div className="rounded-xl bg-[#0a0d1c] border border-[#242b4d] p-3"><p className="small">PREÇO</p><p className="font-display font-bold text-[#ffd84d]">{selected.price} CRYPYCOIN</p></div>
+                    <div className="rounded-xl bg-[#0a0d1c] border border-[#242b4d] p-3"><p className="small">DONO</p><p className="font-display font-bold" style={{color: selectedOwner==='Seu'?'#39ff7a':selectedOwner==='Colmeia'?'#b44dff':'#fff'}}>{selectedOwner}</p></div>
+                  </div>
+                  <p className="small mt-2">Status: <b className="text-white">{selectedOwner==='Disponível'?'Disponível para compra':selectedOwner==='Seu'?'Seu lote — pronto para construir':'Território da Colmeia'}</b>{selectedBuilding?` • Construção: ${selectedBuilding}`:''}</p>
+                  {landMsg && <p className="mt-3 rounded-lg bg-[#12172e] border border-[#39ff7a] px-3 py-2 font-bold" role="status">{landMsg}</p>}
+                  <div className="grid grid-cols-2 gap-2 mt-3">
+                    <button className="btn btn-primary" disabled={saving==='land'} onClick={buyLot}>{saving==='land'?'Salvando…':'🛒 Comprar lote'}</button>
+                    <button className="btn btn-blue" onClick={()=>document.getElementById('construir')?.scrollIntoView({behavior:'smooth'})}>🔍 Ver detalhes</button>
                   </div>
                 </div>
-                <div className="panel rounded-xl p-4 mt-3"><p className="font-orbitron font-bold text-sm flex items-center gap-2"><Radio size={16} className="text-[var(--neon)]"/> LOG QUÂNTICO</p><ul className="mt-2 space-y-1 text-sm text-[var(--muted)]">{log.map((l,i)=><li key={i} className="[overflow-wrap:anywhere]"><span className="text-[var(--neon)]">›</span> {l}</li>)}</ul></div>
-              </div>
+
+                <div id="construir" className="card p-4">
+                  <h3 className="font-display font-bold flex items-center gap-2"><Building2 size={19} className="text-[#ffd84d]"/> PAINEL CONSTRUIR</h3>
+                  <p className="small mt-1">Escolha uma construção para {selected.name}. Ela aparece no lote e no preview 3D.</p>
+                  <div className="grid grid-cols-3 gap-2 mt-3">{BUILDINGS.map(b=><button key={b.name} onClick={()=>setBuildingChoice(b.name)} className={`rounded-xl border p-2 text-center ${buildingChoice===b.name?'border-[#39ff7a] bg-[#0d2a18]':'border-[#242b4d]'}`}><span className="text-2xl block">{b.icon}</span><span className="text-xs font-bold">{b.name}</span></button>)}</div>
+                  <button className="btn btn-purple w-full mt-3" disabled={saving==='build'} onClick={buildOnLot}>{saving==='build'?'Salvando…':`🏗 Construir ${buildingChoice}`}</button>
+                  {selectedBuilding && <p className="small mt-2">✅ Neste lote já existe: <b className="text-white">{selectedBuilding}</b></p>}
+                </div>
+
+                <div className="card p-4">
+                  <h3 className="font-display font-bold flex items-center gap-2"><Trophy size={18} className="text-[#ffd84d]"/> ECONOMIA • HISTÓRICO</h3>
+                  {history.length===0 ? <p className="small mt-2">Nenhuma compra registrada ainda. Suas compras aparecem aqui e ficam salvas no banco do app.</p> : <ul className="mt-2 space-y-2">{history.map((h,i)=><li key={i} className="flex justify-between gap-2 border-b border-[#242b4d] pb-2"><span className="font-semibold">{h.label}<span className="small block">{h.at}</span></span><span className="font-bold text-[#ff7a7a]">{h.amount} CC</span></li>)}</ul>}
+                  <div className="flex justify-between mt-3 font-bold"><span>Saldo atual</span><span className="text-[#39ff7a]">{balance.toLocaleString('pt-BR')} CRYPYCOIN</span></div>
+                </div>
+              </aside>
             </div>
           </section>
+        )}
 
-          {/* SEÇÃO 3 */}
-          <section id="instalar" className="py-6">
-            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 03</p>
-            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">INSTALAR NA BABY E NAS 13 I.As</h2>
-            <div className="mt-4 panel rounded-2xl p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div><p className="font-orbitron font-bold">{installedCount}/14 INSTALADAS · {activeCount} COM BOOST ATIVO</p><div className="h-3 w-full sm:w-[420px] bg-white/10 rounded-full mt-2 overflow-hidden"><div className="h-full bg-[var(--neon)] transition-all" style={{width:`${installedCount/14*100}%`}}/></div></div>
-                <button onClick={installAll} disabled={busy} className="btn-primary px-5 py-3 rounded-lg flex items-center gap-2"><Download size={18}/>{busy?'INSTALANDO…':'INSTALAR EM TODAS'}</button>
-              </div>
-              {result && <p className="mt-3 text-sm bg-black/40 border border-[var(--line)] rounded-lg p-3 [overflow-wrap:anywhere]">{result}</p>}
-              {installMsg && <p className="mt-3 text-sm text-[var(--amber)]">{installMsg}</p>}
-              <div className="flex gap-2 mt-5" role="tablist" aria-label="Instalação"><button role="tab" aria-selected={tab==='lista'} onClick={()=>setTab('lista')} className={`px-4 py-2 rounded-lg font-orbitron text-xs font-bold ${tab==='lista'?'bg-[var(--neon)] text-black':'border border-white/15'}`}>LISTA DAS 14</button><button role="tab" aria-selected={tab==='codigo'} onClick={()=>setTab('codigo')} className={`px-4 py-2 rounded-lg font-orbitron text-xs font-bold ${tab==='codigo'?'bg-[var(--neon)] text-black':'border border-white/15'}`}>CÓDIGO DE INSTALAÇÃO</button></div>
+        {/* ABA KUT */}
+        {tab==='kut' && (
+          <section className="mt-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div><p className="text-[#ff4fd8] font-bold tracking-widest text-xs">REDE SOCIAL DA COLMEIA</p><h2 className="font-display font-black text-[clamp(24px,5vw,38px)] leading-none">CRYPYKUT</h2><p className="small">Posts de exemplo do universo CRYPY. Nenhum post real de rede social.</p></div>
+              <div className="card px-4 py-2 flex gap-4 text-center"><div><p className="font-display font-bold">12,4 mil</p><p className="small">Seguidores</p></div><div><p className="font-display font-bold">843</p><p className="small">Seguindo</p></div><div><p className="font-display font-bold">{posts.length}</p><p className="small">Posts</p></div></div>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-4">{([['feed','Feed'],['perfil','Perfil'],['scraps','Scraps'],['comunidades','Comunidades'],['depoimentos','Depoimentos']] as [KutTab,string][]).map(([k,label])=><button key={k} onClick={()=>setKutTab(k)} className={`btn ${kutTab===k?'btn-primary':''}`}>{label}</button>)}</div>
 
-              <div style={{display: tab==='lista'?'block':'none'}}>
-                <div className="grid sm:grid-cols-2 gap-3 mt-4">
-                  {installs.map(item=>(
-                    <article key={item.key} className="rounded-xl border border-[var(--line)] bg-black/30 p-4">
-                      <div className="flex items-start justify-between gap-3"><div className="flex gap-3 min-w-0"><span className="w-2.5 shrink-0 rounded-full mt-1" style={{background:item.color, boxShadow:`0 0 12px ${item.color}`}}/><div className="min-w-0"><h3 className="font-orbitron font-bold [overflow-wrap:anywhere]">{item.name}</h3><p className="text-xs text-[var(--muted)] tracking-widest">{item.role}</p></div></div><span className={`text-[11px] font-bold px-2 py-1 rounded-full shrink-0 ${item.status==='Boost Ativo'?'bg-[var(--neon)] text-black':item.status==='Instalado'?'border border-[var(--blue)] text-[var(--blue)]':'bg-white/10 text-[var(--muted)]'}`}>{item.status.toUpperCase()}</span></div>
-                      <p className="text-xs text-[var(--muted)] mt-3">MEMORY BOOST v1.0 · {item.lastTest!==null?`Último teste: ${fmt(item.lastTest,2)} ms`:'Sem teste ainda'}</p>
-                      <div className="grid grid-cols-3 gap-2 mt-3">
-                        <button onClick={()=>installOne(item)} disabled={item.status!=='Não instalado'} className="py-2 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 disabled:opacity-40">INSTALAR</button>
-                        <button onClick={()=>activateOne(item)} className="py-2 rounded-lg text-xs font-bold bg-[var(--neon)] text-black">ATIVAR BOOST</button>
-                        <button onClick={()=>testOne(item)} className="py-2 rounded-lg text-xs font-bold border border-[var(--blue)] text-[var(--blue)]">TESTAR</button>
+            {kutTab==='feed' && (
+              <div className="grid lg:grid-cols-[1.4fr_.7fr] gap-4 mt-4 items-start">
+                <div className="space-y-3">
+                  {posts.map(p=>(
+                    <article key={p.id} className={`card p-4 ${p.reported?'opacity-75':''}`}>
+                      <div className="flex items-start justify-between gap-2"><div className="flex gap-3"><div className="w-11 h-11 rounded-full grid place-items-center font-display font-black text-black shrink-0" style={{background:p.color}}>{p.author[0]}</div><div><p className="font-bold leading-tight">{p.author} <span className="small">{p.handle}</span></p><p className="small">Colmeia • agora</p></div></div><button className="btn !py-1 !px-2 text-xs" onClick={()=>reportPost(p.id)}><Flag size={13}/> {p.reported?'Denunciado':'DENUNCIAR'}</button></div>
+                      <p className="mt-3 text-[17px] leading-snug" style={{overflowWrap:'anywhere'}}>{p.text}</p>
+                      {p.reported && <p className="mt-2 chip !text-[#ffd84d]">🛡 Este post foi marcado como denunciado e será revisado pelo BABY Moderador.</p>}
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        <button className={`btn ${liked[p.id]?'btn-primary':''}`} onClick={()=>likePost(p.id)}><Heart size={16} fill={liked[p.id]?'currentColor':'none'}/> Curtir • {p.likes}</button>
+                        <button className="btn" onClick={()=>setPosts(ps=>ps.map(x=>x.id===p.id?{...x, shares:x.shares+1}:x))}><Share2 size={16}/> Compartilhar • {p.shares}</button>
+                        <span className="btn btn-ghost cursor-default"><MessageCircle size={16}/> {p.comments.length} comentários</span>
                       </div>
+                      <div className="mt-3 space-y-2">{p.comments.map((c,i)=><p key={i} className="rounded-lg bg-[#0a0d1c] px-3 py-2"><b>{c.who}:</b> <span style={{overflowWrap:'anywhere'}}>{c.text}</span></p>)}</div>
+                      <div className="flex gap-2 mt-2"><input value={commentDraft[p.id]||''} onChange={e=>setCommentDraft(d=>({...d,[p.id]:e.target.value}))} placeholder="Escreva um comentário…" aria-label={`Comentar no post de ${p.author}`}/><button className="btn btn-blue !w-auto shrink-0" onClick={()=>addComment(p.id)}>Enviar</button></div>
                     </article>
                   ))}
                 </div>
+                <aside className="card p-4 lg:sticky lg:top-[210px]">
+                  <h3 className="font-display font-bold flex items-center gap-2"><ShieldCheck className="text-[#39ff7a]"/> BABY MODERADOR</h3>
+                  <p className="small mt-2 leading-relaxed">O BABY cuida da Colmeia com carinho e firmeza: ele revisa posts denunciados, protege conversas saudáveis e ajuda quem está começando. Denunciar não apaga ninguém na hora — marca o conteúdo para revisão.</p>
+                  <div className="mt-3 rounded-xl bg-[#0d2a18] border border-[#39ff7a] p-3"><p className="font-bold">🤖 BABY diz:</p><p className="small">“Aqui todo mundo pode criar. Se algo incomodar, use DENUNCIAR. A Colmeia cuida.”</p></div>
+                  <div className="grid grid-cols-2 gap-2 mt-3 text-center"><div className="rounded-lg bg-[#0a0d1c] p-2"><b>98%</b><p className="small">Conversas saudáveis</p></div><div className="rounded-lg bg-[#0a0d1c] p-2"><b>{posts.filter(p=>p.reported).length}</b><p className="small">Em revisão</p></div></div>
+                </aside>
               </div>
+            )}
 
-              <div style={{display: tab==='codigo'?'block':'none'}}>
-                <div className="grid lg:grid-cols-[1.3fr_.7fr] gap-4 mt-4">
-                  <div><div className="flex flex-wrap gap-2"><button onClick={copyConfig} className="btn-primary px-4 py-2.5 rounded-lg text-sm flex items-center gap-2">{copied?<Check size={16}/>:<Copy size={16}/>} {copied?'COPIADO!':'COPIAR CONFIG'}</button><button onClick={exportConfig} className="btn-ghost px-4 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2"><Download size={16}/> EXPORTAR CONFIG JSON</button></div>
-                  <label className="block mt-3 text-xs font-bold tracking-widest text-[var(--muted)]" htmlFor="config-json">ARQUIVO DE CONFIGURAÇÃO — MEMORY BOOST</label>
-                  <textarea id="config-json" ref={configRef} readOnly value={config} className="w-full h-[380px] mt-2 rounded-xl bg-black/70 border border-[var(--line)] p-4 font-mono text-[12px] leading-relaxed text-[#b8ffd9] [overflow-wrap:anywhere]" />
-                  <p className="text-xs text-[var(--muted)] mt-2">Selecione o texto acima para copiar. O botão usa a cópia do navegador durante o seu clique.</p></div>
-                  <div className="rounded-xl bg-black/40 border border-[var(--line)] p-4"><h3 className="font-orbitron font-bold">PASSO A PASSO REAL</h3><ol className="mt-3 space-y-3">{['Copiar a config ao lado.','Colar no servidor / app de cada I.A.','Ligar o Boost no painel de cada I.A.','Testar e conferir o log da colmeia.'].map((s,i)=><li key={s} className="flex gap-3"><span className="w-7 h-7 shrink-0 grid place-items-center rounded-full bg-[var(--neon)] text-black font-orbitron font-bold text-sm">{i+1}</span><span>{s}</span></li>)}</ol><p className="mt-4 text-sm text-[var(--muted)] leading-relaxed">A instalação real é <strong className="text-white">aplicar essa configuração no seu servidor/app</strong> — não é baixar um chip. Cada I.A. lê os mesmos qubits, cache e endpoints da colmeia.</p><p className="mt-3 text-sm border-t border-[var(--line)] pt-3">Endpoints: <code className="text-[var(--blue)]">ia01 … ia13</code> + <code className="text-[var(--blue)]">/colmeia</code></p></div>
-                </div>
+            {kutTab==='perfil' && (
+              <div className="card mt-4 p-5">
+                <div className="h-28 rounded-2xl" style={{background:'linear-gradient(90deg,#39ff7a,#38b6ff,#b44dff,#ff4fd8)'}} />
+                <div className="flex flex-wrap items-end gap-4 -mt-10 px-1"><div className="w-24 h-24 rounded-full border-4 border-[#0b0e1d] grid place-items-center font-display font-black text-4xl text-black floaty" style={{background:'linear-gradient(135deg,#39ff7a,#ffd84d)'}}>C</div><div className="pb-1"><h3 className="font-display font-black text-2xl">CryptoëCrypto</h3><p className="small">@crypy • Guardiã da Colmeia</p></div><div className="ml-auto flex gap-2 pb-1"><button className="btn btn-primary">Seguir</button><button className="btn">Editar perfil</button></div></div>
+                <p className="mt-3 text-lg leading-snug">🐝 Construindo mundos coloridos, uma colmeia de cada vez. LAND • KUT • SHOT. Todo mundo é bem-vindo para criar.</p>
+                <div className="flex gap-5 mt-3 font-bold"><span>12,4 mil <span className="small">seguidores</span></span><span>843 <span className="small">seguindo</span></span><span>{posts.length} <span className="small">posts</span></span></div>
+                <div className="grid sm:grid-cols-2 gap-3 mt-4">{posts.slice(0,2).map(p=><div key={p.id} className="rounded-xl border border-[#242b4d] p-3"><p style={{overflowWrap:'anywhere'}}>{p.text}</p><p className="small mt-2">❤ {p.likes} • ↗ {p.shares}</p></div>)}</div>
               </div>
+            )}
+
+            {kutTab==='scraps' && (
+              <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-4 mt-4 items-start">
+                <div className="card p-4"><h3 className="font-display font-bold">✍️ ESCREVER UM SCRAP</h3><p className="small mt-1">Seu scrap aparece no mural e fica salvo no banco do app.</p><label className="block mt-3 font-bold">Seu nome<input className="mt-1" value={scrapName} onChange={e=>setScrapName(e.target.value)} placeholder="Como quer assinar?"/></label><label className="block mt-3 font-bold">Scrap<textarea className="mt-1" rows={4} value={scrapText} onChange={e=>setScrapText(e.target.value)} placeholder="Deixe um recado para a Colmeia…"/></label><button className="btn btn-primary w-full mt-3" disabled={saving==='scrap'} onClick={saveScrap}>{saving==='scrap'?'Salvando…':'📌 Publicar scrap'}</button></div>
+                <div className="space-y-3"><h3 className="font-display font-bold">📌 MURAL DE SCRAPS</h3>{[...scraps, ...EXAMPLE_SCRAPS].map((s,i)=><div key={i} className="card p-4" style={{transform:`rotate(${i%2?0.4:-0.4}deg)`}}><p className="font-bold">💌 {s.name} <span className="small">• {s.at||'Exemplo da Colmeia'}</span></p><p className="mt-1 text-lg leading-snug" style={{overflowWrap:'anywhere'}}>{s.text}</p></div>)}{scraps.length===0 && <p className="small">Os scraps acima são exemplos. O seu será salvo e aparecerá no topo do mural.</p>}</div>
+              </div>
+            )}
+
+            {kutTab==='comunidades' && (
+              <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {COMMUNITIES.map(c=>{ const isIn=joined.includes(c.name); return <article key={c.name} className="card p-4"><div className="flex justify-between"><span className="text-3xl">{c.emoji}</span><span className="chip">{c.members} membros</span></div><h3 className="font-display font-bold mt-2">{c.name}</h3><p className="small">{c.desc}</p><button className={`btn w-full mt-3 ${isIn?'':'btn-primary'}`} disabled={saving==='community'} onClick={()=>toggleCommunity(c.name)}>{isIn?'✓ Você está dentro • Sair':'➕ Entrar'}</button></article>})}
+              </div>
+            )}
+
+            {kutTab==='depoimentos' && (
+              <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-4 mt-4 items-start">
+                <div className="card p-4"><h3 className="font-display font-bold">💬 DEIXAR DEPOIMENTO</h3><p className="small">Conte como foi sua experiência na Colmeia.</p><label className="block mt-3 font-bold">Seu nome<input className="mt-1" value={testiName} onChange={e=>setTestiName(e.target.value)} placeholder="Seu nome"/></label><label className="block mt-3 font-bold">Depoimento<textarea className="mt-1" rows={4} value={testiText} onChange={e=>setTestiText(e.target.value)} placeholder="O que você mais gostou?"/></label><button className="btn btn-purple w-full mt-3" disabled={saving==='testi'} onClick={saveTestimonial}>{saving==='testi'?'Salvando…':'Enviar depoimento'}</button></div>
+                <div className="space-y-3"><h3 className="font-display font-bold">⭐ DEPOIMENTOS DA COLMEIA</h3>{[...testimonials, ...EXAMPLE_TESTIMONIALS].map((t,i)=><blockquote key={i} className="card p-4"><p className="text-lg leading-snug" style={{overflowWrap:'anywhere'}}>“{t.text}”</p><footer className="small mt-2">— <b className="text-white">{t.name}</b> • {t.at||'Comunidade'}</footer></blockquote>)}</div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* ABA SHOT */}
+        {tab==='shot' && (
+          <section className="mt-5">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div><p className="text-[#38b6ff] font-bold tracking-widest text-xs">FOTOS • VÍDEOS CURTOS • VR • 3D • 8K</p><h2 className="font-display font-black text-[clamp(24px,5vw,38px)] leading-none">CRYPYSHOT</h2><p className="small">Shots criados com cores e gradientes — sem fotos externas.</p></div>
+              <button className="btn btn-primary !px-5 !py-3" onClick={()=>setShowShotForm(true)}><Plus size={18}/> CRIAR SHOT</button>
+            </div>
+
+            <div className="card mt-4 p-3">
+              <div className="flex flex-wrap gap-2">{['Todos','Fotos','Vídeos','VR','3D','8K','Cores'].map(f=><button key={f} onClick={()=>setShotFilter(f)} className={`btn ${shotFilter===f?'btn-blue':''}`}>{f}</button>)}</div>
+              <div className="flex flex-wrap gap-3 mt-3 small"><span>📸 Fotos: {filteredByType('Fotos')}</span><span>🎬 Vídeos: {filteredByType('Vídeo')}</span><span>🥽 VR: {filteredByType('VR')}</span><span>🧊 3D: {filteredByType('3D')}</span><span>⬢ 8K: {filteredByType('8K')}</span></div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+                {filteredShots.map(s=>(
+                  <article key={s.id} className="overflow-hidden rounded-2xl border border-[#242b4d] bg-[#0a0d1c] cursor-pointer hover:-translate-y-1 transition" onClick={()=>{setOpenShot(s); setVrMode('off'); setVrMsg(''); setShots(prev=>prev.map(x=>x.id===s.id?{...x, views:x.views+1}:x));}}>
+                    <div className="h-36 grid place-items-center relative" style={{background:s.grad}}><span className="text-5xl drop-shadow-lg">{s.emoji}</span><span className="absolute top-2 left-2 chip !bg-black/60">{s.type}</span><span className="absolute top-2 right-2 chip !bg-black/60">{s.filter}</span><span className="absolute bottom-2 right-2 chip !bg-black/60"><Play size={12}/> Ver</span></div>
+                    <div className="p-3"><h3 className="font-bold leading-tight" style={{overflowWrap:'anywhere'}}>{s.title}</h3><p className="small mt-1 line-clamp-2">{s.desc}</p><div className="flex justify-between mt-2 text-sm font-bold"><span>👁 {s.views.toLocaleString('pt-BR')}</span><span className={shotLiked[s.id]?'text-[#ff4fd8]':''}>❤ {s.likes + (shotLiked[s.id]?1:0)}</span><span>💬 {(shotComments[s.id]?.length||0)}</span></div></div>
+                  </article>
+                ))}
+              </div>
+              {filteredShots.length===0 && <p className="small mt-3">Nenhum shot neste filtro ainda. Crie o primeiro!</p>}
+            </div>
+
+            {showShotForm && (
+              <div className="card mt-4 p-4">
+                <div className="flex justify-between items-center"><h3 className="font-display font-bold">🎬 EDITOR • CRIAR SHOT</h3><button className="btn" onClick={()=>setShowShotForm(false)}><X size={16}/></button></div>
+                <div className="grid sm:grid-cols-2 gap-3 mt-3">
+                  <label className="font-bold">Título<input value={shotTitle} onChange={e=>setShotTitle(e.target.value)} placeholder="Ex.: Neon no parque"/></label>
+                  <label className="font-bold">Tipo<select value={shotType} onChange={e=>setShotType(e.target.value)}><option>Fotos</option><option>Vídeo</option><option>VR</option><option>3D</option><option>8K</option></select></label>
+                  <label className="font-bold sm:col-span-2">Descrição<textarea rows={3} value={shotDesc} onChange={e=>setShotDesc(e.target.value)} placeholder="Conte o que aparece no seu shot…"/></label>
+                  <div className="sm:col-span-2"><p className="font-bold mb-2">Filtro</p><div className="flex flex-wrap gap-2">{['Normal','Neon','RGB','Galáxia','Preto e Branco'].map(f=><button key={f} onClick={()=>setShotFilterChoice(f)} className={`btn ${shotFilterChoice===f?'btn-purple':''}`}>{f}</button>)}</div></div>
+                </div>
+                <div className="mt-3 rounded-2xl h-28 grid place-items-center text-5xl" style={{background: shotFilterChoice==='Neon'?'linear-gradient(90deg,#052e16,#39ff7a,#38b6ff)':shotFilterChoice==='RGB'?'linear-gradient(90deg,#ff4fd8,#38b6ff,#39ff7a)':shotFilterChoice==='Galáxia'?'linear-gradient(90deg,#2b1055,#b44dff,#ff4fd8)':shotFilterChoice==='Preto e Branco'?'linear-gradient(90deg,#111,#888,#eee)':'linear-gradient(90deg,#12172e,#242b4d)'}}>✨<span className="text-base font-bold ml-2 bg-black/50 px-3 py-1 rounded-full">Prévia: {shotFilterChoice}</span></div>
+                <button className="btn btn-primary w-full mt-3" disabled={saving==='shot'} onClick={createShot}>{saving==='shot'?'Salvando…':'✨ Publicar shot no grid'}</button>
+              </div>
+            )}
+
+            <div className="card mt-4 p-4">
+              <h3 className="font-display font-bold flex items-center gap-2"><Eye className="text-[#b44dff]"/> MODO VR / 3D</h3>
+              <p className="small mt-1">Experimente o shot em destaque. VR de verdade precisa de óculos compatível com WebXR.</p>
+              <div className="flex flex-wrap gap-2 mt-3">
+                <button className="btn btn-purple" onClick={tryXR}>🥽 VER EM VR (WebXR)</button>
+                <button className="btn btn-blue" onClick={()=>{setVrMode(vrMode==='side'?'off':'side'); setVrMsg(vrMode==='side'?'Modo 3D lado a lado desligado.':'Modo 3D lado a lado ativado — duas vistas do mesmo shot.');}}>👓 3D LADO A LADO {vrMode==='side'?'• LIGADO':'• DESLIGADO'}</button>
+                <button className="btn" onClick={()=>{setVrMode('off'); setVrMsg('');}}>Sair do modo VR/3D</button>
+              </div>
+              {vrMsg && <p className="mt-2 font-bold text-[#ffd84d]" role="status">{vrMsg}</p>}
+              {vrMode!=='off' && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {[0,1].map(i=><div key={i} className="rounded-2xl h-40 grid place-items-center text-5xl relative overflow-hidden" style={{background:'linear-gradient(135deg,#2b1055,#b44dff,#38b6ff)'}}><span>🌀</span><span className="absolute bottom-2 text-xs font-bold bg-black/60 px-2 py-1 rounded-full">{vrMode==='side'?'Olho '+(i+1):'Vista VR'} • Portal</span></div>)}
+                </div>
+              )}
             </div>
           </section>
+        )}
 
-          {/* SEÇÃO 4 */}
-          <section id="plugins" className="py-6">
-            <p className="text-[var(--blue)] font-orbitron font-bold tracking-[0.25em] text-xs">SEÇÃO 04</p>
-            <h2 className="font-orbitron font-black text-2xl sm:text-4xl mt-1">PLUGINS DO PROCESSADOR</h2>
-            <p className="text-[var(--muted)] mt-1">Cada interruptor muda o comportamento do painel e é salvo.</p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-              {PLUGINS.map(k=>(
-                <div key={k} className="panel rounded-xl p-4 flex items-start justify-between gap-3">
-                  <div><h3 className="font-bold [overflow-wrap:anywhere]">{k}</h3><p className="text-xs text-[var(--muted)] mt-1">{plugins[k]?'Ligado — atuando no boost.':'Desligado — fora do cálculo.'}</p></div>
-                  <button role="switch" aria-checked={plugins[k]} aria-label={`Alternar ${k}`} onClick={()=>togglePlugin(k)} className={`relative w-12 h-7 shrink-0 rounded-full transition-colors ${plugins[k]?'bg-[var(--neon)]':'bg-white/15'}`}><span className={`absolute top-1 w-5 h-5 rounded-full bg-white transition-all ${plugins[k]?'left-6':'left-1'}`}/></button>
-                </div>
-              ))}
-            </div>
-            <div className="panel rounded-xl p-4 mt-4 flex flex-wrap gap-4 items-center justify-between"><p><span className="font-orbitron font-bold">PLUGINS ATIVOS:</span> <span className="neon font-bold">{Object.values(plugins).filter(Boolean).length} / 8</span> · Boost atual: <b>{boost}x</b> · Modo: <b>{mode}</b></p><button onClick={()=>{const next=Object.fromEntries(PLUGINS.map(p=>[p,true])) as any; setPlugins(next); saveSettings({plugins:next});}} className="btn-ghost px-4 py-2 rounded-lg text-sm font-bold">LIGAR TODOS</button></div>
-          </section>
-        </main>
-        <footer className="border-t border-[var(--line)] py-6 text-center px-4"><p className="font-orbitron font-bold tracking-widest text-sm">MEMORY BOOST <span className="neon">·</span> ARQUITETURA + CONFIGURAÇÃO</p><p className="text-[var(--muted)] text-sm mt-1">Desempenho real depende do dispositivo, memória e rede.</p></footer>
-      </div>
+        {/* PLAYER */}
+        {openShot && (
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 pt-[max(1rem,var(--safe-area-inset-top))] pb-6 px-3" role="dialog" aria-modal="true" aria-label={`Player de ${openShot.title}`}>
+            <div className="min-h-full flex items-center justify-center"><div className="card w-full max-w-[760px] overflow-hidden">
+              <div className="flex justify-between items-center p-3"><h3 className="font-display font-bold">{openShot.title}</h3><button className="btn" onClick={()=>setOpenShot(null)}><X/> Fechar</button></div>
+              <div className={`h-64 sm:h-80 grid place-items-center text-7xl relative ${plugins.stereo?'':''}`} style={{background:openShot.grad}}><span>{openShot.emoji}</span>{vrMode==='side' && <span className="absolute inset-y-0 left-1/2 w-[2px] bg-white/70"/>}<span className="absolute bottom-3 chip !bg-black/60">{openShot.type} • {openShot.filter}</span></div>
+              {vrMode==='side' && <p className="small px-4 pt-2">Modo 3D lado a lado ativo para este shot.</p>}
+              <div className="p-4"><p className="text-lg leading-snug" style={{overflowWrap:'anywhere'}}>{openShot.desc}</p><p className="small mt-1">👁 {openShot.views.toLocaleString('pt-BR')} visualizações</p>
+                <div className="flex gap-2 mt-3"><button className={`btn ${shotLiked[openShot.id]?'btn-primary':''}`} onClick={()=>setShotLiked(s=>({...s,[openShot.id]:!s[openShot.id]}))}>❤ Curtir • {openShot.likes + (shotLiked[openShot.id]?1:0)}</button><button className="btn" onClick={tryXR}>🥽 VER EM VR</button><button className="btn" onClick={()=>{setVrMode(vrMode==='side'?'off':'side');}}>👓 3D lado a lado</button></div>
+                <div className="mt-4"><p className="font-bold">Comentários</p>{(shotComments[openShot.id]||[]).map((c,i)=><p key={i} className="mt-2 rounded-lg bg-[#0a0d1c] px-3 py-2"><b>{c.who}:</b> {c.text}</p>)}{(!shotComments[openShot.id]?.length) && <p className="small mt-1">Seja a primeira pessoa a comentar.</p>}<div className="flex gap-2 mt-2"><input value={shotComment} onChange={e=>setShotComment(e.target.value)} placeholder="Comente este shot…"/><button className="btn btn-blue !w-auto" onClick={()=>{ if(!shotComment.trim()) return; setShotComments(s=>({...s,[openShot.id]:[...(s[openShot.id]||[]),{who:'Você', text:shotComment.trim()}]})); setShotComment(''); }}>Enviar</button></div></div>
+              </div>
+            </div></div>
+          </div>
+        )}
+
+        <section className="grid sm:grid-cols-3 gap-3 mt-6">
+          <div className="card p-4"><Gamepad2 className="text-[#39ff7a]"/><h3 className="font-display font-bold mt-2">JOGAR E EXPLORAR</h3><p className="small">Compre lotes, construa e caminhe pela Colmeia no seu ritmo.</p></div>
+          <div className="card p-4"><Palette className="text-[#ff4fd8]"/><h3 className="font-display font-bold mt-2">CRIAR E COMPARTILHAR</h3><p className="small">Scraps, shots, depoimentos e comunidades feitas por quem vive o universo.</p></div>
+          <div className="card p-4"><Sparkles className="text-[#38b6ff]"/><h3 className="font-display font-bold mt-2">VER EM 3D / VR</h3><p className="small">Preview 3D, modo lado a lado e tentativa de sessão WebXR.</p></div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[#242b4d] mt-2">
+        <div className="mx-auto max-w-[1280px] px-3 sm:px-5 py-5 flex flex-wrap justify-between gap-3">
+          <p className="font-display font-bold" style={{overflowWrap:'anywhere'}}>CRYPY-GAME-ENGINE <span className="text-[#39ff7a]">·</span> <span className="small">Conteúdo demonstrativo.</span></p>
+          <p className="small max-w-[680px]">Funcionalidades financeiras e publicação pública só serão anunciadas quando implementadas e testadas. Valores em CRYPYCOIN neste app são demonstrativos.</p>
+        </div>
+      </footer>
     </div>
   );
 }
