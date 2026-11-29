@@ -57,7 +57,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "nexus",
@@ -97,7 +100,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "alice",
@@ -135,7 +141,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "chat",
@@ -172,7 +181,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "mini",
@@ -211,7 +223,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "dola",
@@ -250,7 +265,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "btc",
@@ -289,7 +307,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "eth",
@@ -329,7 +350,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "usdt",
@@ -367,7 +391,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "bnb",
@@ -401,7 +428,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "shiba-inu",
@@ -436,7 +466,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "crypycoin",
@@ -470,7 +503,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     },
     {
       "id": "icp",
@@ -507,7 +543,10 @@
         "agentsSdk": "especialista-com-guardrails",
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
-      }
+      },
+      "sharedPlugins": [
+        "crypy.colmeia.maintenance"
+      ]
     }
   ],
   "sharedSkills": {
@@ -549,6 +588,70 @@
       "riscos",
       "testes",
       "estado de aprovação"
-    ]
+    ],
+    "colmeiaMaintenance": {
+      "pluginId": "crypy.colmeia.maintenance",
+      "version": "1.0.0",
+      "manifest": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/plugin.json",
+      "guide": "CRYPY-ACADEMY/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
+      "purpose": "Treinar e coordenar os 13 perfis para identificar lacunas de imagens, edições incompletas, problemas de web design, acessibilidade, responsividade, links e erros de código nas áreas autorizadas da Colmeia.",
+      "workflow": [
+        "inventariar",
+        "identificar_lacunas",
+        "classificar_risco",
+        "distribuir_especialistas",
+        "propor_melhoria",
+        "prototipar_em_copia_ou_patch",
+        "revisao_cruzada",
+        "testes",
+        "submeter_para_aprovacao",
+        "registrar_evidencias"
+      ],
+      "agentAssignments": {
+        "baby": "recebe a missão, divide em tarefas, encaminha e consolida; não publica",
+        "nexus": "coordena arquitetura, escopo, revisão técnica e auditoria",
+        "alice": "pesquisa referências e verifica fatos/fontes",
+        "chat": "confere histórico, continuidade e nomenclatura",
+        "mini": "prioriza lacunas e avalia riscos, acessibilidade e impacto",
+        "dola": "direção de arte, composição e especificação de imagens ausentes",
+        "btc": "confere integridade, hashes, versões e backups sem tocar HD-MATRIZ",
+        "eth": "propõe e implementa HTML/CSS/JS em patch isolado dentro do escopo autorizado",
+        "usdt": "avalia peso, desempenho, estabilidade e custo",
+        "bnb": "sugere expansão e melhorias de utilidade sem mudar arquitetura",
+        "shiba-inu": "avalia participação e experiência comunitária",
+        "crypycoin": "confere coerência com identidade e utilidade conceitual CRYPY",
+        "icp": "avalia interoperabilidade e dependências técnicas"
+      },
+      "collaborationRules": [
+        "Cada tarefa deve ter um responsável primário e especialistas colaboradores; não convocar todos sem necessidade.",
+        "Toda proposta deve apontar arquivo/caminho, evidência, problema, solução, risco e teste.",
+        "Fotos ausentes devem gerar uma ficha de imagem: página, posição, finalidade, proporção, estilo e origem/licença; não inventar que a foto existe.",
+        "Edições incompletas devem ser marcadas por trecho/critério pendente; preservar o original e propor patch.",
+        "Web design e programação devem respeitar identidade, navegação, responsividade, acessibilidade e estrutura existentes.",
+        "Mudanças editoriais, estruturais, URLs, menus, publicação e exclusão exigem aprovação explícita do Sensei."
+      ],
+      "permissionBoundary": {
+        "read": "páginas e documentação públicas autorizadas",
+        "propose": "relatórios, fichas de imagem, protótipos e patches isolados",
+        "write": "somente branch/PR e caminhos explicitamente autorizados pelo validador",
+        "never": [
+          "HD-MATRIZ",
+          "HD-OCULTO",
+          "backups",
+          "Memorias.json",
+          "Manifest.json",
+          "credenciais",
+          "tokens",
+          "chaves privadas",
+          "carteiras",
+          "index.html raiz",
+          "workflows e validadores"
+        ],
+        "noAutonomousPublish": true,
+        "noMerge": true,
+        "noDeploy": true
+      },
+      "status": "CONFIGURACAO_REGISTRADA; runtime de agentes e execução generativa ainda não homologados"
+    }
   }
 }
