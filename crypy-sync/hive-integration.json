@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "integrationId": "CRYPY-COLMEIA-GLOBAL-V1",
+  "repository": "cryptoecrypto/WEB3.1",
+  "role": "public-client",
+  "authority": "WEB3.1",
+  "scope": [
+    "public interface",
+    "BABY client",
+    "13-profile catalogue and local collaboration bus",
+    "site modules"
+  ],
+  "permissions": {
+    "default": "read-only",
+    "allowedWrites": "Only public code and documented client integration; no secrets or private memory.",
+    "directPushToMain": false,
+    "requiresPullRequest": true,
+    "requiresHumanApproval": true
+  },
+  "centralControlPlane": "cryptoecrypto/LUCY-DEFENDER",
+  "centralRegistryPath": "config/crypy-hive-15.json",
+  "centralArchitecturePath": "docs/CRYPY-AUTONOMOUS-HIVE-15.md",
+  "peers": [
+    "cryptoecrypto/HD-MATRIZ",
+    "cryptoecrypto/CRYPY-SECURITY",
+    "cryptoecrypto/LOGO-OFICIAL",
+    "cryptoecrypto/CRYPY-LAND",
+    "cryptoecrypto/CRYPYKUT",
+    "cryptoecrypto/LUCY-DEFENDER",
+    "cryptoecrypto/CRYPY-SHOTS"
+  ],
+  "policyRef": "CRYPY-COLMEIA-GLOBAL-V1",
+  "status": "DOCUMENTED_PENDING_REVIEW_AND_RUNTIME_VALIDATION",
+  "privateDataReplication": false,
+  "destructiveSync": false,
+  "notes": [
+    "This file declares the repository's role in the integration; it does not activate a runtime connection.",
+    "No secrets, private memory, backups, sessions, evidence, HD-OCULTO or private HD-MATRIZ content may be copied.",
+    "Promote changes only by reviewed pull request; never push directly to main."
+  ]
+}
