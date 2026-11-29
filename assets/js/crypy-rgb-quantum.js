@@ -11,6 +11,6 @@ document.querySelectorAll(".crypy-menu-novo").forEach(n=>{
  if(!n.querySelector('a[href="/painel-rgb-quantum-global.html"]')){const a=document.createElement("a");a.href="/painel-rgb-quantum-global.html";a.textContent="PAINEL RGB QUANTUM";n.appendChild(a)}
 });window.addEventListener("storage",e=>{if(e.key===KEY){s=read();sync()}});const isPanel=location.pathname.endsWith("/painel-rgb-quantum.html");
 if(isPanel){let last="";new MutationObserver(()=>{const v=getComputedStyle(root).getPropertyValue("--neon").trim();if(s.mode==="manual"){if(root.style.getPropertyValue("--neon")!==s.color||root.style.getPropertyPriority("--neon")!=="important")root.style.setProperty("--neon",s.color,"important");return}if(/^#[0-9a-f]{6}$/i.test(v)&&v!==last){last=v;s.color=v;save();}}).observe(root,{attributes:true,attributeFilter:["style"]});}
-else if(s.mode==="auto"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden)return;s.i=(s.i+1)%P.length;s.color=P[s.i][1];sync()},7000);
+else if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(()=>{if(document.hidden||s.mode!=="auto")return;s.i=(s.i+1)%P.length;s.color=P[s.i][1];sync()},7000);
 sync();
 })();
