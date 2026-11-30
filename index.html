@@ -2043,6 +2043,36 @@ input:focus,select:focus{
   }
 }
 </style>
+<style id="crypy-iphone-music-style">
+#crypy-iphone-music{position:fixed;right:14px;bottom:16px;z-index:2147483002;width:min(276px,calc(100vw - 24px));padding:9px;border:2px solid #00ff88;border-radius:30px;background:linear-gradient(145deg,#17231b,#020805 45%,#101a13);box-shadow:0 12px 42px #000d,0 0 24px #00ff8840;color:#eafff1;font:12px/1.35 Inter,Segoe UI,Arial,sans-serif;touch-action:pan-y;user-select:none}
+#crypy-iphone-music .cp-phone-top{height:20px;display:flex;align-items:center;justify-content:center;position:relative;cursor:move;touch-action:none}
+#crypy-iphone-music .cp-phone-notch{width:64px;height:8px;border-radius:99px;background:#000;box-shadow:inset 0 1px 2px #555}
+#crypy-iphone-music .cp-phone-title{position:absolute;left:9px;right:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#00ff88;font-weight:900;font-size:10px;letter-spacing:.07em}
+#crypy-iphone-music button{border:1px solid #24794a;border-radius:8px;background:#07190e;color:#eafff1;padding:7px 9px;font-weight:800;font-size:11px;cursor:pointer}
+#crypy-iphone-music button:focus-visible,#crypy-iphone-music input:focus-visible{outline:2px solid #00ff88;outline-offset:2px}
+#crypy-iphone-music .cp-phone-min{position:absolute;right:0;top:0;padding:2px 7px;border-radius:50%;font-size:14px;line-height:17px}
+#crypy-iphone-music .cp-phone-screen{overflow:hidden;border:1px solid #164b2d;border-radius:17px;background:#000}
+#crypy-iphone-music .cp-phone-screen iframe{display:block;width:100%;height:142px;border:0;background:#000}
+#crypy-iphone-music .cp-track{padding:8px 4px 5px;text-align:center}
+#crypy-iphone-music .cp-track strong{display:block;color:#00ff88;font-size:12px}
+#crypy-iphone-music .cp-track span{color:#9fc5ad;font-size:10px}
+#crypy-iphone-music .cp-controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:3px 2px 7px}
+#crypy-iphone-music .cp-controls button{min-width:70px}
+#crypy-iphone-music .cp-volume{display:flex;align-items:center;gap:8px;padding:2px 5px 7px;color:#b8d8c4;font-size:10px}
+#crypy-iphone-music .cp-volume input{width:100%;accent-color:#00ff88;min-width:0}
+#crypy-iphone-music .cp-phone-hint{padding:0 6px 4px;color:#88aa96;font-size:9px;text-align:center}
+#crypy-iphone-music.cp-minimized{width:58px;height:58px;padding:5px;border-radius:50%;cursor:move}
+#crypy-iphone-music.cp-minimized .cp-phone-top{height:46px;cursor:move}
+#crypy-iphone-music.cp-minimized .cp-phone-title,#crypy-iphone-music.cp-minimized .cp-phone-notch,#crypy-iphone-music.cp-minimized .cp-phone-body{display:none}
+#crypy-iphone-music.cp-minimized .cp-phone-min{position:static;width:46px;height:46px;border-radius:50%;font-size:21px;padding:0}
+@media(max-width:600px){
+ #crypy-iphone-music{right:10px;bottom:12px;width:min(260px,calc(100vw - 20px))}
+ #crypy-iphone-music .cp-phone-screen iframe{height:128px}
+ #crypy-iphone-music.cp-minimized{width:54px;height:54px}
+ #crypy-iphone-music.cp-minimized .cp-phone-top{height:42px}
+ #crypy-iphone-music.cp-minimized .cp-phone-min{width:42px;height:42px}
+}
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -2175,15 +2205,15 @@ const official=[
  ["WHITE PAPER","CRYPY-COIN/white-paper.html"]
 ];
 const indexItems=[
- ["01 — INDEX BACKUP · HOME","index.html"],
+ ["01 — HOME PRINCIPAL","index.html"],
  ["02 — ESQUADRÃO DAS CORES","index2.html"],
  ["03 — CRYPY WEB3.1","index3.html"],
  ["04 — NFT HUB 3D","index4.html"],
- ["05 — CRYPY INFINYT · HOME MATRIX","index5.html"],
+ ["05 — CRYPY INFINYT","index5.html"],
  ["06 — CRYPY MARKET NEWS","index6.html"],
  ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
  ["08 — COLMEIA + WEB3.1","index8.html"],
- ["09 — DOCUMENTO PDF","index9.pdf"]
+ ["09 — CRYPY · WEB3.1","index9.html"]
 ];
 const labels={
  "CRYPY-INFINYT":"CRYPY INFINYT",
@@ -2243,8 +2273,8 @@ indexItems.forEach(([label,file])=>{
  box.type="button";
  box.className="cp-index-backup-box";
  box.textContent=label;
- box.title="index-backups/"+file;
- box.addEventListener("click",()=>openFile("index-backups/"+file,label));
+ box.title=file;
+ box.addEventListener("click",()=>openFile(file,label));
  indexBackupPanel.appendChild(box);
 });
 function closeIndexBackup(){
@@ -2284,19 +2314,10 @@ function isHiddenGlobalMenuPath(path){
   /^memory-boost(?:-baby)?\.html$/.test(file);
 }
 const menuGroups=[
- {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
- {label:"02 — NFT-COLLECTION",root:"NFT-COLLECTION"},
- {label:"03 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
- {label:"04 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
- {label:"05 — BIOGRAFIA",root:"BIOGRAFIA"},
- {label:"06 — CRYPY NEWS",root:"CRYPY-NEWS"},
- {label:"07 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
- {label:"08 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
- {label:"09 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
- {label:"10 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
- {label:"11 — BABY I.A.",root:"BABY-IA"},
- {label:"12 — WHITE PAPER",root:"CRYPY-COIN"},
- {label:"13 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]}
+ {label:"INDEX HTML · 9 PÁGINAS",paths:[
+  "index.html","index2.html","index3.html","index4.html","index5.html",
+  "index6.html","index7.html","index8.html","index9.html"
+ ]}
 ];
 menuGroups.forEach(group=>{
  const paths=group.paths||entries
@@ -2333,7 +2354,7 @@ document.addEventListener("click",e=>{
 });
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
 for(const entry of entries){
- if(isHiddenGlobalMenuPath(entry.path))continue;
+ if(entry.type!=="blob" || entry.path.includes("/") || !/^index(?:[2-9])?\.html$/i.test(entry.path))continue;
  const parts=entry.path.split("/");
  let parent=rootNode;
  for(let i=0;i<parts.length;i++){
@@ -2398,5 +2419,80 @@ initializePortal().catch(error=>{
 })();
 </script>
 <script src="https://cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js" defer></script>
+<aside id="crypy-iphone-music" aria-label="Player de música CRYPY">
+ <div class="cp-phone-top" id="crypy-phone-drag" aria-label="Arraste para mover o iPhone">
+  <span class="cp-phone-title">CRYPY MUSIC · BAD TIMES</span><span class="cp-phone-notch"></span>
+  <button class="cp-phone-min" id="crypy-phone-min" type="button" aria-label="Minimizar música">−</button>
+ </div>
+ <div class="cp-phone-body">
+  <div class="cp-phone-screen"><div id="crypy-youtube-player"></div></div>
+  <div class="cp-track"><strong>BAD TIMES</strong><span>Imael Angel · Reprodução em loop</span></div>
+  <div class="cp-controls">
+   <button id="crypy-music-play" type="button">Ⅱ PAUSAR</button>
+   <button id="crypy-music-sound" type="button">ATIVAR SOM</button>
+  </div>
+  <label class="cp-volume">VOLUME <input id="crypy-music-volume" type="range" min="0" max="100" value="35" step="1"><span id="crypy-music-volume-value">35%</span></label>
+  <div class="cp-phone-hint" id="crypy-music-hint">Início automático sem som; toque em ATIVAR SOM para liberar o áudio.</div>
+ </div>
+</aside>
+<script>
+(function(){
+ "use strict";
+ const box=document.getElementById("crypy-iphone-music");
+ const drag=document.getElementById("crypy-phone-drag");
+ const min=document.getElementById("crypy-phone-min");
+ const play=document.getElementById("crypy-music-play");
+ const sound=document.getElementById("crypy-music-sound");
+ const volume=document.getElementById("crypy-music-volume");
+ const volumeValue=document.getElementById("crypy-music-volume-value");
+ const hint=document.getElementById("crypy-music-hint");
+ let player=null,ready=false,playing=true,dragState=null;
+ const videoId="8PeU6AVPQVg";
+ function setPlayLabel(){play.textContent=playing?"Ⅱ PAUSAR":"▶ REPRODUZIR";}
+ window.onYouTubeIframeAPIReady=function(){
+  player=new YT.Player("crypy-youtube-player",{
+   width:"100%",height:"142",videoId:videoId,
+   playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,loop:1,playlist:videoId,playsinline:1,rel:0},
+   events:{
+    onReady:function(event){ready=true;event.target.mute();event.target.setVolume(Number(volume.value));event.target.playVideo();hint.textContent="Reprodução automática iniciada no modo silencioso. Toque em ATIVAR SOM para ouvir.";},
+    onStateChange:function(event){if(event.data===YT.PlayerState.PLAYING){playing=true;setPlayLabel();}else if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){playing=false;setPlayLabel();}}
+   }
+  });
+ };
+ const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";api.async=true;document.head.appendChild(api);
+ sound.addEventListener("click",function(){
+  if(!ready||!player)return;
+  player.unMute();player.setVolume(Number(volume.value)||35);player.playVideo();
+  sound.textContent="SOM ATIVO";hint.textContent="Som ativado. O vídeo repete em loop.";
+ });
+ play.addEventListener("click",function(){
+  if(!ready||!player)return;
+  if(playing){player.pauseVideo();}else{player.playVideo();}
+ });
+ volume.addEventListener("input",function(){
+  const v=Number(volume.value);volumeValue.textContent=v+"%";
+  if(ready&&player){player.setVolume(v);if(v>0){player.unMute();sound.textContent="SOM ATIVO";}else{player.mute();sound.textContent="ATIVAR SOM";}}
+ });
+ min.addEventListener("click",function(event){
+  event.stopPropagation();box.classList.toggle("cp-minimized");
+  min.textContent=box.classList.contains("cp-minimized")?"♫":"−";
+  min.setAttribute("aria-label",box.classList.contains("cp-minimized")?"Restaurar música":"Minimizar música");
+ });
+ drag.addEventListener("pointerdown",function(event){
+  if(event.target.closest("button"))return;
+  const rect=box.getBoundingClientRect();
+  dragState={x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
+  drag.setPointerCapture(event.pointerId);
+ });
+ drag.addEventListener("pointermove",function(event){
+  if(!dragState)return;
+  const left=Math.max(4,Math.min(window.innerWidth-box.offsetWidth-4,dragState.left+event.clientX-dragState.x));
+  const top=Math.max(4,Math.min(window.innerHeight-box.offsetHeight-4,dragState.top+event.clientY-dragState.y));
+  box.style.left=left+"px";box.style.top=top+"px";box.style.right="auto";box.style.bottom="auto";
+ });
+ function stopDrag(){dragState=null;}
+ drag.addEventListener("pointerup",stopDrag);drag.addEventListener("pointercancel",stopDrag);
+})();
+</script>
 </body>
 </html>
