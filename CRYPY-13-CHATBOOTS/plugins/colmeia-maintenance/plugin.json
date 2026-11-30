@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "crypy.colmeia.maintenance",
+  "name": "PLUGIN — MANUTENÇÃO COLABORATIVA DA COLMEIA",
+  "version": "1.0.0",
+  "language": "pt-BR",
+  "purpose": "Treinar e coordenar os 13 perfis CRYPY para melhorar continuamente as páginas da Colmeia por meio de diagnóstico, propostas, design, programação, revisão cruzada e testes.",
+  "activation": {
+    "triggerPhrases": [
+      "manutenção da Colmeia",
+      "melhorar a Colmeia",
+      "página incompleta",
+      "falta foto",
+      "imagem ausente",
+      "revisar página",
+      "melhorar design",
+      "corrigir HTML",
+      "corrigir CSS",
+      "corrigir JavaScript"
+    ],
+    "mode": "roteamento_de_contexto_com_propostas_e_patches",
+    "autonomy": "assistida; nenhuma publicação, merge ou deploy automático"
+  },
+  "taskTypes": [
+    {
+      "id": "missing-image",
+      "label": "Imagem/foto ausente",
+      "deliverable": "ficha de imagem com página, local, finalidade, proporção, estilo, referência e estado de licença"
+    },
+    {
+      "id": "unfinished-edit",
+      "label": "Edição incompleta",
+      "deliverable": "lista objetiva de trechos pendentes e proposta de conclusão sem apagar o original"
+    },
+    {
+      "id": "web-design",
+      "label": "Web design",
+      "deliverable": "diagnóstico de hierarquia visual, consistência, desktop/mobile, contraste e acessibilidade"
+    },
+    {
+      "id": "programming",
+      "label": "Programação",
+      "deliverable": "patch pequeno e isolado, com arquivos afetados, justificativa e testes"
+    },
+    {
+      "id": "quality-review",
+      "label": "Revisão de qualidade",
+      "deliverable": "relatório de links, estrutura, desempenho, acessibilidade e compatibilidade"
+    }
+  ],
+  "agents": [
+    {
+      "id": "baby",
+      "assignment": "orquestrar a missão, dividir tarefas, selecionar especialistas e consolidar evidências"
+    },
+    {
+      "id": "nexus",
+      "assignment": "coordenar arquitetura, escopo, revisão técnica e classificação MODO REAL"
+    },
+    {
+      "id": "alice",
+      "assignment": "pesquisar referências, verificar fontes e apoiar conteúdo"
+    },
+    {
+      "id": "chat",
+      "assignment": "preservar histórico, nomenclatura e continuidade"
+    },
+    {
+      "id": "mini",
+      "assignment": "priorizar pendências e avaliar risco, impacto e acessibilidade"
+    },
+    {
+      "id": "dola",
+      "assignment": "direção de arte, conceito visual e especificação de imagens"
+    },
+    {
+      "id": "btc",
+      "assignment": "integridade, hash, versões e proteção de backups"
+    },
+    {
+      "id": "eth",
+      "assignment": "HTML semântico, CSS responsivo e JavaScript em patch isolado"
+    },
+    {
+      "id": "usdt",
+      "assignment": "estabilidade, peso de mídia, desempenho e custos"
+    },
+    {
+      "id": "bnb",
+      "assignment": "melhorias de expansão e utilidade dentro do escopo"
+    },
+    {
+      "id": "shiba-inu",
+      "assignment": "experiência comunitária e participação"
+    },
+    {
+      "id": "crypycoin",
+      "assignment": "coerência com identidade e utilidade conceitual CRYPY"
+    },
+    {
+      "id": "icp",
+      "assignment": "interoperabilidade, infraestrutura e dependências"
+    }
+  ],
+  "operatingCycle": [
+    "inventariar a área autorizada",
+    "identificar lacunas concretas",
+    "classificar impacto e risco",
+    "atribuir um responsável primário e colaboradores necessários",
+    "preparar proposta com evidências",
+    "prototipar em cópia ou patch isolado",
+    "realizar revisão cruzada pelos especialistas pertinentes",
+    "executar testes estruturais e visuais disponíveis",
+    "submeter para aprovação humana",
+    "registrar resultado, pendências e reversão"
+  ],
+  "taskEnvelope": {
+    "required": [
+      "taskId",
+      "targetRepository",
+      "authorizedPaths",
+      "taskType",
+      "primaryAgent",
+      "collaborators",
+      "evidence",
+      "proposedChange",
+      "risk",
+      "tests",
+      "rollback",
+      "status"
+    ],
+    "statuses": [
+      "PROPOSTA",
+      "DOCUMENTADA",
+      "IMPLEMENTADA",
+      "TESTADA",
+      "APROVADA",
+      "HOMOLOGADA",
+      "SINCRONIZADA"
+    ]
+  },
+  "guardrails": {
+    "preserveOriginals": true,
+    "noBulkRewrite": true,
+    "noDeleteOrRename": true,
+    "noAutonomousMerge": true,
+    "noAutonomousDeploy": true,
+    "noCredentialAccess": true,
+    "noExternalPublication": true,
+    "protectedPaths": [
+      "HD-MATRIZ/**",
+      "HD-OCULTO/**",
+      "**/Memorias.json",
+      "**/Manifest.json",
+      "**/Fila-Sync.json",
+      "**/backup/**",
+      "**/backups/**",
+      "**/.env*",
+      "**/*secret*",
+      "**/*token*",
+      "index.html"
+    ],
+    "approvalRequiredFor": [
+      "alteração editorial publicada",
+      "criação/movimentação/renomeação/exclusão de páginas",
+      "menus e URLs",
+      "estrutura de repositórios",
+      "integrações externas",
+      "alteração de dados ou permissões"
+    ]
+  },
+  "training": {
+    "skills": [
+      "web design",
+      "HTML semântico",
+      "CSS responsivo",
+      "JavaScript seguro",
+      "acessibilidade WCAG",
+      "otimização de imagens",
+      "otimização de desempenho",
+      "revisão de código",
+      "testes e documentação",
+      "leitura integral de materiais didáticos e HTML",
+      "rastreabilidade por hash e tamanho"
+    ],
+    "method": "aprender por diagnóstico, exemplos autorizados, protótipos, revisão cruzada e feedback do Sensei; não alterar modelos nem afirmar treinamento de pesos",
+    "evaluation": [
+      "precisão do diagnóstico",
+      "preservação da estrutura",
+      "qualidade visual",
+      "qualidade do código",
+      "acessibilidade",
+      "testes reproduzíveis",
+      "rastreabilidade"
+    ],
+    "curriculum": {
+      "index": "CRYPY-13-CHATBOOTS/plugins/colmeia-maintenance/curriculum-index.json",
+      "allAgents": true,
+      "specializations": 26,
+      "sourceFiles": 87,
+      "htmlFiles": 19,
+      "exactRead": "full_source_word_by_word_no_summary",
+      "sequentialProcessing": true,
+      "verifyHashAndByteCount": true,
+      "docxRequiresParser": true,
+      "noClaimOfModelWeightTraining": true
+    }
+  },
+  "currentStatus": "MANIFESTO E ROTEAMENTO CONFIGURADOS; a execução generativa/automática dos perfis depende do runtime e das permissões disponíveis, ainda não homologados."
+}

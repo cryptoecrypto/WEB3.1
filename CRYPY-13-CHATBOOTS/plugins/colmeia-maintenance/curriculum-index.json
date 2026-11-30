@@ -1,0 +1,1242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "CRYPY-ACADEMY-CURRICULUM-FULL-001",
+  "repository": "cryptoecrypto/WEB3.1",
+  "sourceBranch": "main",
+  "sourceRoot": "CRYPY-ACADEMY/",
+  "authority": "Sensei",
+  "coordinator": "NEXUS",
+  "purpose": "Disponibilizar a matriz curricular e as fontes integrais da Academy aos 13 perfis para estudo orientado à manutenção da Colmeia.",
+  "curriculumStatus": "MATRIZ CURRICULAR 26 ESPECIALIDADES REGISTRADA; PRODUÇÃO E MINISTRAÇÃO DAS AULAS PENDENTES",
+  "declaredSpecializations": [
+    {
+      "id": "crypy-course-01",
+      "title": "Engenharia de Web Design e Experiência Digital",
+      "alias": "Web Design",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-02",
+      "title": "Web3, Protocolos Descentralizados e Arquitetura On-chain",
+      "alias": "Web3",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-03",
+      "title": "Cibersegurança, Criptografia Aplicada e Zero Trust",
+      "alias": "Cibersegurança",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-04",
+      "title": "Engenharia de Código para Inteligência Artificial",
+      "alias": "Código I.A.",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-05",
+      "title": "Arquitetura Interna do BABY I.A. e Sistemas Resilientes",
+      "alias": "Código BABY",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-06",
+      "title": "Fundamentos Binários, Arquitetura de Computadores e Sistemas",
+      "alias": "Código Binário",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-07",
+      "title": "Criptoativos, Economia Digital e Gestão de Risco",
+      "alias": "Criptoativos",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-08",
+      "title": "NFTs, Jogos Web3 e Economias de Jogos",
+      "alias": "NFT-Games",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-09",
+      "title": "Programação Completa e Engenharia de Software",
+      "alias": "Programação",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-10",
+      "title": "Física Quântica, Computação Quântica e Interfaces com IA",
+      "alias": "Física Quântica + I.A.",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-11",
+      "title": "Tecnologia da Informação, Cloud e Sistemas Distribuídos",
+      "alias": "T.I.",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-12",
+      "title": "História das Criptomoedas e Evolução do Dinheiro Digital",
+      "alias": "História Crypto",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-13",
+      "title": "Bitcoin: Protocolo, Economia, Segurança e Escalabilidade",
+      "alias": "BTC",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-14",
+      "title": "Ethereum: EVM, Solidity, DeFi e Camadas de Escala",
+      "alias": "ETH",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-15",
+      "title": "USDT e Stablecoins: Reservas, Paridade e Risco",
+      "alias": "USDT",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-16",
+      "title": "Internet Computer (ICP): Canisters e Computação On-chain",
+      "alias": "ICP",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-17",
+      "title": "Shiba Inu: Ecossistema, Tokenomics e Análise Crítica",
+      "alias": "SHIB",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-18",
+      "title": "BNB Chain: Infraestrutura, Ecossistema e Segurança",
+      "alias": "BNB",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-19",
+      "title": "Método Científico, Pesquisa Avançada e Escrita Doutoral",
+      "alias": "Pesquisa",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-20",
+      "title": "Edição Profissional de Imagens em HTML e Canvas — Photoshop Workflow",
+      "alias": "Imagem / HTML / Photoshop",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-21",
+      "title": "Produção e Edição Multimídia — Imagem, Áudio e Vídeo",
+      "alias": "Multimídia",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-22",
+      "title": "Criação de GIFs Animados e Motion Design para Web",
+      "alias": "GIF Animado",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-23",
+      "title": "Criação de Vídeos por Inteligência Artificial",
+      "alias": "Vídeo por IA",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-24",
+      "title": "Ingestão Segura de Arquivos de Imagem, Áudio e Vídeo",
+      "alias": "Arquivos Multimídia",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-25",
+      "title": "PowerShell, CMD e Automação Governada da Colmeia CRYPY",
+      "alias": "Administração / Automação BABY",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "id": "crypy-course-26",
+      "title": "Terminal de Engenharia Autônoma, MCP e Melhoria Contínua",
+      "alias": "Engenharia de Agentes / DevSecOps",
+      "levels": [
+        "iniciante",
+        "medio",
+        "avancado",
+        "cryptoecrypto-senior-phd"
+      ],
+      "source": "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    }
+  ],
+  "trackCount": 7,
+  "tracks": [
+    {
+      "id": "web3",
+      "title": "WEB3 · BLOCKCHAIN E CRYPTO",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "ciberseguranca",
+      "title": "CIBERSEGURANÇA",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "ti",
+      "title": "TECNOLOGIA DA INFORMAÇÃO · TI",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "web-design",
+      "title": "WEB DESIGN · UX/UI",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "title": "INTELIGÊNCIA ARTIFICIAL · IA",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "edicao",
+      "title": "EDIÇÃO DE IMAGENS E VÍDEOS",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    },
+    {
+      "id": "programacao",
+      "title": "PROGRAMAÇÃO E TERMINAIS",
+      "levels": [
+        {
+          "id": "iniciante",
+          "hours": 12,
+          "lessonsCount": 5
+        },
+        {
+          "id": "intermediario",
+          "hours": 16,
+          "lessonsCount": 5
+        },
+        {
+          "id": "avancado",
+          "hours": 20,
+          "lessonsCount": 5
+        },
+        {
+          "id": "phd",
+          "hours": 40,
+          "lessonsCount": 5
+        }
+      ]
+    }
+  ],
+  "sourceCounts": {
+    "total": 87,
+    "html": 19,
+    "other": 68,
+    "docx": 2
+  },
+  "htmlFiles": [
+    {
+      "path": "CRYPY-ACADEMY/academia.html",
+      "gitBlobSha": "b2212cba6feae97722726b9796735f68581430ee",
+      "bytes": 12080,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/chatboot-baby-ia.html",
+      "gitBlobSha": "e5e02b29b0188688c4c27693ad0bb1819e951a77",
+      "bytes": 62946,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/colmeia-conhecimento.html",
+      "gitBlobSha": "b226b8b3f0bfd1860781ffa421eafc33e2ecb0fe",
+      "bytes": 16240,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos.html",
+      "gitBlobSha": "0d0e2aa99563f652d69e03be96126a43550e0434",
+      "bytes": 14306,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/hd-baby-ia.html",
+      "gitBlobSha": "72c8fa7fc7eee6bcb7d2bfdd3c2be8fb36740c70",
+      "bytes": 767307,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/hd-memory.html",
+      "gitBlobSha": "d97c8b63bf67dfabaa28416700e4ccafaf6f7640",
+      "bytes": 715878,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/mapa-cursos.html",
+      "gitBlobSha": "dbba402bee56cd9de983114011be79c56ba875b3",
+      "bytes": 5078,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost-baby.html",
+      "gitBlobSha": "938b363481a90b14cb8b990508f7c4aa59d6a44f",
+      "bytes": 247587,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/baby-ia-agente.html",
+      "gitBlobSha": "c0d132d429635a533b22eb44732c291768a95a2b",
+      "bytes": 273691,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/baby-ia-conectado.html",
+      "gitBlobSha": "33f963988f43692c2dad11748ef65f443565feeb",
+      "bytes": 273767,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/chatboot-baby-ia.html",
+      "gitBlobSha": "864f8505afbc8d645ff7e8bc1cf523b99c16c57e",
+      "bytes": 62949,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/hd-baby-ia.html",
+      "gitBlobSha": "ef939983d5c68031df815f62b5d2fd7fe2c0f06d",
+      "bytes": 767306,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/hd-memory.html",
+      "gitBlobSha": "239a2b6b6cb688b16c8488e557fbd886e72e4c13",
+      "bytes": 715877,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/health.html",
+      "gitBlobSha": "2772351c7e8c28814db55826cdba4034e6720f76",
+      "bytes": 196939,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/pluguin.html",
+      "gitBlobSha": "919d0326b18e8fcfd6bd3e84e32f72bc585d99e2",
+      "bytes": 21208,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/pluguins-tuto.html",
+      "gitBlobSha": "95155a0e93e4256d191685aaec7000057e40d9e1",
+      "bytes": 7111,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/relogio-mundial.html",
+      "gitBlobSha": "14d680cfd46df524f059febe8032d2f4dc160a6e",
+      "bytes": 925,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/relogio-mundial.html",
+      "gitBlobSha": "dec4d91421749ccfb0c8a68af565731bce2f3071",
+      "bytes": 875,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/trilhas-completas.html",
+      "gitBlobSha": "f3948f229bcfe61cc627acee5e18543034ad9177",
+      "bytes": 39211,
+      "format": "html",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    }
+  ],
+  "courseAndReferenceFiles": [
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "38fa798c53fa35aa733d86c20709a6f43410dafc",
+      "bytes": 642,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2e95ddd278218e5a01307b84f37de021bdaf4659",
+      "bytes": 645,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "57c2769db5a79ef6522389743a082714c389e8f5",
+      "bytes": 629,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "14164e7e126055e227240d6412245ff832422581",
+      "bytes": 680,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "75663e6ebc4affe72fb1b999cd61cbd56a5247e6",
+      "bytes": 872,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/01-CRIACAO-DIGITAL/README.md",
+      "gitBlobSha": "5f001cedfa94bd4111a88e1bdb2b0345a53eace4",
+      "bytes": 563,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "38fa798c53fa35aa733d86c20709a6f43410dafc",
+      "bytes": 642,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2e95ddd278218e5a01307b84f37de021bdaf4659",
+      "bytes": 645,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "57c2769db5a79ef6522389743a082714c389e8f5",
+      "bytes": 629,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "14164e7e126055e227240d6412245ff832422581",
+      "bytes": 680,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "547c910189d1e5406de31d59cb0f95d5ef8ebba7",
+      "bytes": 879,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/02-TECNOLOGIA-FUNDAMENTAL/README.md",
+      "gitBlobSha": "57c9489347a3446fa26df7aab49ba9f627bce902",
+      "bytes": 540,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "38fa798c53fa35aa733d86c20709a6f43410dafc",
+      "bytes": 642,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2e95ddd278218e5a01307b84f37de021bdaf4659",
+      "bytes": 645,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "57c2769db5a79ef6522389743a082714c389e8f5",
+      "bytes": 629,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "14164e7e126055e227240d6412245ff832422581",
+      "bytes": 680,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "08d5586758ac9faaa835ed5b5fa519e74f1288ef",
+      "bytes": 879,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/03-PROGRAMACAO-ENGENHARIA/README.md",
+      "gitBlobSha": "8719f4dc0a5bc94b3f1d4c7134bd2f4cedd72dfe",
+      "bytes": 528,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "38fa798c53fa35aa733d86c20709a6f43410dafc",
+      "bytes": 642,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2e95ddd278218e5a01307b84f37de021bdaf4659",
+      "bytes": 645,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "57c2769db5a79ef6522389743a082714c389e8f5",
+      "bytes": 629,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "14164e7e126055e227240d6412245ff832422581",
+      "bytes": 680,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "7df3255a42b28ae8470bf713e6cb76d6186bf7df",
+      "bytes": 868,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/04-WEB3-CRIPTO/README.md",
+      "gitBlobSha": "7b4eca923b6510b49f0786623cceffea34a01513",
+      "bytes": 524,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/05-INTELIGENCIA-ARTIFICIAL/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "1a0f48411c5074dab078ab727358a6c673268dc3",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/05-INTELIGENCIA-ARTIFICIAL/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2986249a32ad23602c2d67caa8c9623f61b9711d",
+      "bytes": 383,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/05-INTELIGENCIA-ARTIFICIAL/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "0c337221a4bca116600f9b1d180c803a9e24a095",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/05-INTELIGENCIA-ARTIFICIAL/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "1e7d7f15cf6a91e977c57cafdccb99d421cd914e",
+      "bytes": 401,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/05-INTELIGENCIA-ARTIFICIAL/README.md",
+      "gitBlobSha": "5087e46d874d404cce4a1c9a4d4be39303d849e4",
+      "bytes": 524,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/06-SEGURANCA-INFRAESTRUTURA/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "1a0f48411c5074dab078ab727358a6c673268dc3",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/06-SEGURANCA-INFRAESTRUTURA/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2986249a32ad23602c2d67caa8c9623f61b9711d",
+      "bytes": 383,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/06-SEGURANCA-INFRAESTRUTURA/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "0c337221a4bca116600f9b1d180c803a9e24a095",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/06-SEGURANCA-INFRAESTRUTURA/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "1e7d7f15cf6a91e977c57cafdccb99d421cd914e",
+      "bytes": 401,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/06-SEGURANCA-INFRAESTRUTURA/README.md",
+      "gitBlobSha": "64435e7633fd25af593047ab56d5ea8f647dcad6",
+      "bytes": 497,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "1a0f48411c5074dab078ab727358a6c673268dc3",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2986249a32ad23602c2d67caa8c9623f61b9711d",
+      "bytes": 383,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "0c337221a4bca116600f9b1d180c803a9e24a095",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "1e7d7f15cf6a91e977c57cafdccb99d421cd914e",
+      "bytes": 401,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "b7a4fb95f68da7dfa5419b9b96f8def3fce3b869",
+      "bytes": 268,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/07-PESQUISA-METODOLOGIA/README.md",
+      "gitBlobSha": "cd9574d7cb22ceecf9bf627fac500bbf6bf43c4b",
+      "bytes": 511,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/CURSO-COMPLETO/01-INICIANTE/README.md",
+      "gitBlobSha": "1a0f48411c5074dab078ab727358a6c673268dc3",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/CURSO-COMPLETO/02-INTERMEDIARIO/README.md",
+      "gitBlobSha": "2986249a32ad23602c2d67caa8c9623f61b9711d",
+      "bytes": 383,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/CURSO-COMPLETO/03-AVANCADO/README.md",
+      "gitBlobSha": "0c337221a4bca116600f9b1d180c803a9e24a095",
+      "bytes": 378,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/CURSO-COMPLETO/04-CRYPTOECRYPTO-SENIOR-PHD/README.md",
+      "gitBlobSha": "1e7d7f15cf6a91e977c57cafdccb99d421cd914e",
+      "bytes": 401,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/CURSO-COMPLETO/README.md",
+      "gitBlobSha": "0cac889d053f4b5ae520f7c4d019b770e8dd5516",
+      "bytes": 263,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/08-SISTEMA-COLMEIA/README.md",
+      "gitBlobSha": "844a79fcd5b531b1307a405f556fe9c7fee2a671",
+      "bytes": 514,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/backend/README.md",
+      "gitBlobSha": "7eb7c5798c6f16839ac836fe968085e022dae177",
+      "bytes": 1876,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/CURSOS-ATIVOS.docx",
+      "gitBlobSha": "52f06a8106a5848f66b099006fff718b75fd493f",
+      "bytes": 30734,
+      "format": "docx",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "PENDENTE_PARSER_DOCX"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md",
+      "gitBlobSha": "0b7331cccb317da027384b4acdfa0c17b6335b59",
+      "bytes": 6796,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md",
+      "gitBlobSha": "77422483a5e25d82863c093f6ef816f52c468d85",
+      "bytes": 25836,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/INDICE DETALHADO CURSOS WEB 3.1.docx",
+      "gitBlobSha": "d844d1334a9d1c8819f578357a8b49c4af53fcf2",
+      "bytes": 29523,
+      "format": "docx",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "PENDENTE_PARSER_DOCX"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/INVENTARIO-EDUCACIONAL-001.md",
+      "gitBlobSha": "a850a26f11b1ddb82e04ba371515309bd8b56ab3",
+      "bytes": 3118,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md",
+      "gitBlobSha": "cdcc78930a624742702e6d48f09c3c34008d1359",
+      "bytes": 1678,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/catalogo-cursos.json",
+      "gitBlobSha": "166d793cd0a9dde024beecccf571fff7fa1de5ca",
+      "bytes": 40517,
+      "format": "json",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/ABECEDARIO-BINARIO-BABY-IA.txt",
+      "gitBlobSha": "90ca7f8bdc2174b5b3a1a67be8f9a17dd05ef9c8",
+      "bytes": 3489,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/CRYPY-COLMEIA-BASE-CONHECIMENTO-001.md",
+      "gitBlobSha": "6b7c13d7e742787e61d69310d2d6b576288acfe0",
+      "bytes": 12506,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/CRYPY-SERVER-README.md",
+      "gitBlobSha": "60d96eecb1d87621eef88ad17024fdd242611a3b",
+      "bytes": 2944,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md",
+      "gitBlobSha": "193e302886b7c002b1cbf0de9c849bbab508500b",
+      "bytes": 10713,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
+      "gitBlobSha": "8640ab9325c142918d49dc650a469987c7c2d4b5",
+      "bytes": 8025,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/GUIA-PLUGINS-CRYPY.txt",
+      "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd",
+      "bytes": 1464,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/GUIA-SEGURANCA-DIGITAL-CRYPY.md",
+      "gitBlobSha": "3376dbe391fd1ce1b20b65a5befcb33500b9fe24",
+      "bytes": 1634,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/cursos/fontes/TERMINAL-CENTRAL-README.md",
+      "gitBlobSha": "d011ac8f7199f3543f4a0da37f4cd4fbeabea9a1",
+      "bytes": 1523,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost-baby.txt",
+      "gitBlobSha": "938b363481a90b14cb8b990508f7c4aa59d6a44f",
+      "bytes": 247587,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/Pluguin.txt",
+      "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8",
+      "bytes": 29105,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/autoconfig.txt",
+      "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6",
+      "bytes": 48644,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/leiame.txt",
+      "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf",
+      "bytes": 1541,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/pluguin-tuto.txt",
+      "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd",
+      "bytes": 1464,
+      "format": "txt",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    },
+    {
+      "path": "CRYPY-ACADEMY/memory-boost/readme.md",
+      "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+      "bytes": 465,
+      "format": "md",
+      "ingestion": "ler_arquivo_completo_na_fonte_original",
+      "status": "FONTE_INDEXADA_PARA_LEITURA"
+    }
+  ],
+  "exactReadingProtocol": {
+    "instruction": "Cada agente deve ler o conteúdo integral de cada fonte, palavra por palavra, sem resumo, sem omitir linhas, sem substituir por títulos ou snippets.",
+    "sequence": "um arquivo por vez, na ordem registrada; só avançar após registrar leitura completa",
+    "integrity": "registrar caminho, gitBlobSha, tamanho recebido, tamanho esperado e resultado da leitura",
+    "html": "tratar cada HTML separadamente; distinguir página de curso, interface operacional, cópia/espelho e conteúdo didático",
+    "duplicates": "não eliminar cópias; registrar equivalência por hash e ainda verificar o caminho individual",
+    "docx": "DOCX requer extração textual integral por parser compatível antes de marcar como lido; hash sozinho não comprova leitura",
+    "incomplete": "se o conteúdo estiver truncado, indisponível ou não puder ser extraído, marcar PENDENTE e não declarar concluído",
+    "learning": "a leitura fornece contexto recuperável ao agente; não modifica pesos do modelo nem prova treinamento de modelo"
+  },
+  "application": {
+    "all13Profiles": true,
+    "method": "acesso compartilhado ao índice curricular; roteamento por especialidade e colaboração cruzada",
+    "noAutomaticCertification": true,
+    "noAutomaticPublication": true,
+    "approvalAuthority": "Sensei"
+  },
+  "protectedFilesNotIncluded": [
+    "CRYPY-ACADEMY/Manifest.json",
+    "CRYPY-ACADEMY/Memorias.json",
+    "CRYPY-ACADEMY/Fila-Sync.json",
+    "CRYPY-ACADEMY/memory-boost/Manifest.json",
+    "CRYPY-ACADEMY/memory-boost/Memorias.json",
+    "CRYPY-ACADEMY/memory-boost/Fila-Sync.json"
+  ],
+  "status": "INDICE CURRICULAR E FONTES REGISTRADOS; leitura integral sequencial e aplicação no runtime ainda dependem de execução comprovada."
+}
