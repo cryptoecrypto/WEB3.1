@@ -2178,15 +2178,15 @@ const official=[
  ["WHITE PAPER","CRYPY-COIN/white-paper.html"]
 ];
 const indexItems=[
- ["01 — INDEX BACKUP · HOME","index.html"],
+ ["01 — HOME · PORTAL COLMEIA","index.html"],
  ["02 — ESQUADRÃO DAS CORES","index2.html"],
- ["03 — CRYPY WEB3.1","index3.html"],
+ ["03 — CRYPY WEB3.1 · SISTEMA","index3.html"],
  ["04 — NFT HUB 3D","index4.html"],
  ["05 — CRYPY INFINYT · HOME MATRIX","index5.html"],
- ["06 — CRYPY MARKET NEWS","index6.html"],
- ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
+ ["06 — CRYPY MARKET NEWS · GRÁFICO ILUSTRATIVO","index6.html"],
+ ["07 — REACT ARTIFACT · EXPORTAÇÃO","index7.html"],
  ["08 — COLMEIA + WEB3.1","index8.html"],
- ["09 — DOCUMENTO PDF","index9.pdf"]
+ ["09 — DOCUMENTO PDF · CONTEÚDO A CONFIRMAR","index9.pdf"]
 ];
 const labels={
  "CRYPY-INFINYT":"CRYPY INFINYT",
@@ -2228,13 +2228,13 @@ tree.addEventListener("click",event=>{
 const indexBackupToggle=document.createElement("button");
 indexBackupToggle.id="crypy-index-backup-toggle";
 indexBackupToggle.type="button";
-indexBackupToggle.textContent="INDEX BACKUP  ＋";
+indexBackupToggle.textContent="ÍNDICES PRINCIPAIS  ＋";
 indexBackupToggle.setAttribute("aria-expanded","false");
 const indexBackupPanel=document.createElement("aside");
 indexBackupPanel.id="crypy-index-backup-panel";
-indexBackupPanel.setAttribute("aria-label","Menu de nove índices de backup");
+indexBackupPanel.setAttribute("aria-label","Menu de nove arquivos INDEX da raiz");
 const indexBackupTitle=document.createElement("h3");
-indexBackupTitle.textContent="INDEX BACKUP · 9 ARQUIVOS";
+indexBackupTitle.textContent="ÍNDICES PRINCIPAIS · 9 ARQUIVOS";
 const indexBackupClose=document.createElement("button");
 indexBackupClose.id="crypy-index-backup-close";
 indexBackupClose.type="button";
@@ -2246,8 +2246,8 @@ indexItems.forEach(([label,file])=>{
  box.type="button";
  box.className="cp-index-backup-box";
  box.textContent=label;
- box.title="index-backups/"+file;
- box.addEventListener("click",()=>openFile("index-backups/"+file,label));
+ box.title=file;
+ box.addEventListener("click",()=>openFile(file,label));
  indexBackupPanel.appendChild(box);
 });
 function closeIndexBackup(){
@@ -2336,7 +2336,7 @@ document.addEventListener("click",e=>{
 });
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
 for(const entry of entries){
- if(isHiddenGlobalMenuPath(entry.path))continue;
+ if(entry.type!=="blob"||!/\.html?$/i.test(entry.path))continue;
  const parts=entry.path.split("/");
  let parent=rootNode;
  for(let i=0;i<parts.length;i++){
@@ -2366,7 +2366,8 @@ function makeNode(node){
  }
  const b=document.createElement("button");
  b.type="button";
- const displayName=node.path==="CRYPY-COIN/white-paper.html"?"WHITE PAPER":node.name;
+ const indexDisplayLabels={"index.html":"INDEX 01 — HOME · PORTAL COLMEIA","index2.html":"INDEX 02 — ESQUADRÃO DAS CORES","index3.html":"INDEX 03 — CRYPY WEB3.1 · SISTEMA","index4.html":"INDEX 04 — NFT HUB 3D","index5.html":"INDEX 05 — CRYPY INFINYT · HOME MATRIX","index6.html":"INDEX 06 — CRYPY MARKET NEWS","index7.html":"INDEX 07 — REACT ARTIFACT","index8.html":"INDEX 08 — COLMEIA + WEB3.1"};
+ const displayName=indexDisplayLabels[node.path]||(node.path==="CRYPY-COIN/white-paper.html"?"WHITE PAPER":node.name);
  b.textContent=(node.name.toLowerCase().endsWith(".pdf")?"📕 ":"")+displayName;
  b.title=node.path;
  if(node.path==="index.html")b.classList.add("cp-active");
