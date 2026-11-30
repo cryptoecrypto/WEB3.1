@@ -51,7 +51,7 @@ q.addEventListener('input',()=>{let visible=0;items.forEach(g=>{const s=q.value.
   if(!main)return;
   function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function slug(v){return String(v||"grupo").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"")||"grupo";}
-  fetch(new URL("assets/data/crypy-page-index.json",document.baseURI).href,{cache:"no-cache"})
+  fetch(new URL("../assets/data/crypy-page-index.json",document.baseURI).href,{cache:"no-cache"})
     .then(function(r){if(!r.ok)throw new Error("Índice HTTP "+r.status);return r.json();})
     .then(function(data){
       var pages=Array.isArray(data.pages)?data.pages:[];
@@ -65,7 +65,7 @@ q.addEventListener('input',()=>{let visible=0;items.forEach(g=>{const s=q.value.
         html+='<section class="group" id="'+esc(slug(k))+'"><h2>'+esc(k)+' <small>'+arr.length+' páginas</small></h2><div class="links">';
         arr.forEach(function(p){
           var label=p.label||p.path.split("/").pop();
-          var href=p.path.split("/").map(encodeURIComponent).join("/");
+          var href="../"+p.path.split("/").map(encodeURIComponent).join("/");
           html+='<a class="page" href="'+esc(href)+'"><span>'+esc(label)+'</span><small>'+esc(p.path)+'</small></a>';
         });
         html+='</div></section>';
