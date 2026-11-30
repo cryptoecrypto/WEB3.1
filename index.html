@@ -2137,6 +2137,13 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-menu-button{padding:9px 9px;font-size:10px}
  #crypy-portal-current{font-size:9px}
 }
+
+/* CORREÇÃO: ocultar completamente o Explorador/Regedit da HOME */
+#crypy-portal-sidebar{display:none!important;}
+#crypy-portal-tree-toggle{display:none!important;}
+#crypy-portal-shell{grid-template-columns:minmax(0,1fr)!important;}
+#crypy-portal-topbar{grid-column:1!important;}
+#crypy-portal-stage{grid-column:1!important;}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
