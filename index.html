@@ -2138,12 +2138,11 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-current{font-size:9px}
 }
 
-/* CORREÇÃO: ocultar completamente o Explorador/Regedit da HOME */
-#crypy-portal-sidebar{display:none!important;}
-#crypy-portal-tree-toggle{display:none!important;}
-#crypy-portal-shell{grid-template-columns:minmax(0,1fr)!important;}
-#crypy-portal-topbar{grid-column:1!important;}
-#crypy-portal-stage{grid-column:1!important;}
+/* NOVA ÁRVORE: painel lateral com diretórios que contêm arquivos HTML */
+#crypy-portal-sidebar{display:flex!important;}
+#crypy-portal-shell{grid-template-columns:292px minmax(0,1fr)!important;}
+#crypy-portal-topbar{grid-column:2!important;}
+#crypy-portal-stage{grid-column:2!important;}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
@@ -2207,7 +2206,7 @@ const labels={
 };
 const shell=document.createElement("div");
 shell.id="crypy-portal-shell";
-shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">EXPLORADOR · REGEDIT</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
+shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
 document.body.insertBefore(shell,document.body.firstChild);
 const home=document.getElementById("crypy-portal-home");
 const frame=document.getElementById("crypy-portal-frame");
@@ -2343,15 +2342,18 @@ document.addEventListener("click",e=>{
  }
 });
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
-for(const entry of entries){
- if(isHiddenGlobalMenuPath(entry.path))continue;
+const htmlEntries=entries.filter(entry=>entry.type==="blob"&&/\.html?$/i.test(entry.path));
+for(const entry of htmlEntries){
  const parts=entry.path.split("/");
  let parent=rootNode;
  for(let i=0;i<parts.length;i++){
   const part=parts[i],path=parts.slice(0,i+1).join("/");
   let node=parent.children.get(part);
-  if(!node){node={name:part,path,kind:i===parts.length-1?entry.type:"tree",children:new Map()};parent.children.set(part,node);}
-  if(i===parts.length-1)node.kind=entry.type;
+  if(!node){
+   node={name:part,path,kind:i===parts.length-1?"blob":"tree",children:new Map()};
+   parent.children.set(part,node);
+  }
+  if(i===parts.length-1)node.kind="blob";
   parent=node;
  }
 }
@@ -2361,7 +2363,7 @@ function makeNode(node){
   d.open=false;
   d.dataset.path=node.path;
   const s=document.createElement("summary");
-  s.textContent="📁 "+(labels[node.name]||node.name);
+  s.textContent="📁 "+node.name;
   d.appendChild(s);
   const kids=document.createElement("div");kids.className="cp-children";
   const children=[...node.children.values()].sort((a,b)=>{
@@ -2374,8 +2376,8 @@ function makeNode(node){
  }
  const b=document.createElement("button");
  b.type="button";
- const displayName=node.path==="CRYPY-COIN/white-paper.html"?"WHITE PAPER":node.name;
- b.textContent=(node.name.toLowerCase().endsWith(".pdf")?"📕 ":"")+displayName;
+ const displayName=node.name;
+ b.textContent=displayName;
  b.title=node.path;
  if(node.path==="index.html")b.classList.add("cp-active");
  b.addEventListener("click",()=>{
