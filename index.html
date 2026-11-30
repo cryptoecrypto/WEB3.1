@@ -2138,11 +2138,20 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-current{font-size:9px}
 }
 
-/* NOVA ÁRVORE: painel lateral com diretórios que contêm arquivos HTML */
-#crypy-portal-sidebar{display:flex!important;}
-#crypy-portal-shell{grid-template-columns:292px minmax(0,1fr)!important;}
-#crypy-portal-topbar{grid-column:2!important;}
-#crypy-portal-stage{grid-column:2!important;}
+/* NOVA ÁRVORE: painel lateral em desktop; preservar a HUD mobile */
+@media(min-width:761px){
+ #crypy-portal-sidebar{display:flex!important;}
+ #crypy-portal-shell{grid-template-columns:292px minmax(0,1fr)!important;}
+ #crypy-portal-topbar{grid-column:2!important;}
+ #crypy-portal-stage{grid-column:2!important;}
+}
+@media(max-width:760px){
+ #crypy-portal-shell{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:58px minmax(0,1fr)!important;}
+ #crypy-portal-sidebar{position:absolute!important;z-index:10;top:58px;bottom:0;left:0;width:min(310px,86vw);grid-column:auto;grid-row:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 34px #000d;}
+ #crypy-portal-shell.cp-tree-open #crypy-portal-sidebar{transform:translateX(0);}
+ #crypy-portal-topbar{grid-column:1!important;grid-row:1!important;}
+ #crypy-portal-stage{grid-column:1!important;grid-row:2!important;}
+}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
