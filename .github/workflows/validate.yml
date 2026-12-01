@@ -26,6 +26,18 @@ jobs:
         with:
           node-version: 20
 
+      - name: Auditoria somente leitura de todos os HTMLs do WEB3.1
+        working-directory: ${{ github.workspace }}
+        run: node scripts/auditar-web31-html.mjs
+
+      - name: Publicar relatório da auditoria HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web31-html-audit-${{ github.run_id }}
+          path: artifacts/web31-html-audit.json
+          if-no-files-found: warn
+
       - name: Instalar dependencias
         run: npm install --ignore-scripts --no-audit --no-fund
 
