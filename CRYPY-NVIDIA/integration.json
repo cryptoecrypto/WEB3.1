@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "authority": "cryptoecrypto/HD-MATRIZ",
+  "repository": "WEB3.1",
+  "role": "public-web-client",
+  "status": "proposal",
+  "integration": {
+    "browserGraphics": [
+      "WebGPU quando disponível",
+      "WebGL fallback"
+    ],
+    "gpuIdentity": "Não presumir NVIDIA; o navegador pode ocultar fabricante/modelo do adaptador.",
+    "serverCompute": "CUDA apenas em serviço nativo separado, autenticado e hospedado em host NVIDIA compatível.",
+    "fallback": [
+      "WebGL",
+      "CPU"
+    ],
+    "forbidden": [
+      "drivers no navegador",
+      "tokens no frontend",
+      "execução CUDA no GitHub Pages"
+    ]
+  },
+  "policy": {
+    "directPushToMain": false,
+    "driversCommitted": false,
+    "credentialsCommitted": false,
+    "hardwareCompatibilityRequired": true,
+    "productionActivationRequiresTests": true
+  }
+}
