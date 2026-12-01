@@ -53,6 +53,20 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     assert.equal((await res.json()).code, 'UNAUTHORIZED');
   });
 
+  it('GET /repositories entrega o painel do espelho global', async () => {
+    const r = await get('/repositories');
+    assert.equal(r.status, 200);
+    assert.match(r.body, /ESPELHO GLOBAL DA COLMEIA/);
+  });
+
+  it('GET /api/repositories/status lista os oito repositórios sem afirmar sincronização', async () => {
+    const r = await get('/api/repositories/status');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.repositoryCount, 8);
+    assert.equal(r.body.repositories.length, 8);
+    assert.ok(r.body.repositories.every((item) => item.state === 'not-synced'));
+  });
+
   it('GET /api/status traz as cinco capacidades e a saúde ao vivo', async () => {
     const r = await get('/api/status');
     assert.equal(r.status, 200);

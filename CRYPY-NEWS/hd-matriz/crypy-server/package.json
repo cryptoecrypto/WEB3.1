@@ -21,7 +21,9 @@
     "snapshot": "node bin/baby.js snapshot",
     "verify": "node bin/baby.js verify",
     "review": "node bin/baby.js review",
-    "evidence": "node bin/baby.js evidence"
+    "evidence": "node bin/baby.js evidence",
+    "mirror": "node bin/baby.js mirror",
+    "mirror:status": "node bin/baby.js mirror-status"
   },
   "engines": {
     "node": ">=20.0.0"

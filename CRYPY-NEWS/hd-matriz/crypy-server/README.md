@@ -36,6 +36,12 @@ npm run inventory
 - `tooling/node-shims/` — cópias históricas de scripts auxiliares do Node/npm; não são necessárias para executar o projeto.
 - `server-config.example.json` — exemplo sem credenciais.
 
+## Espelho Global da Colmeia
+
+O painel do espelho está em `/repositories`. Ele cobre os oito repositórios oficiais, indexa árvores e conteúdo textual autorizado e oferece busca local para BABY. A sincronização é somente leitura; consulte `docs/REPOSITORY-MIRROR.md` para comandos, limites e critérios de homologação.
+
+O host precisa ter `CRYPY_GITHUB_READ_TOKEN` com leitura dos repositórios privados. O segredo fica somente nas variáveis do serviço; nunca no navegador ou no Git. Sem esse token, os repositórios privados aparecem como inacessíveis, sem simular sucesso.
+
 ## Integração com WEB3.1
 
 Os arquivos de conexão do site permanecem na raiz do repositório. O workflow de validação permanece em `.github/workflows/validate.yml`, pois o GitHub Actions exige esse caminho; ele executa os comandos dentro deste diretório do HD MATRIZ.

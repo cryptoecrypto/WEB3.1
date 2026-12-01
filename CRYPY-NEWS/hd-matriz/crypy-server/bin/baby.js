@@ -24,6 +24,18 @@ function approval() {
 
 switch (cmd) {
   case 'status': out(await baby.status()); break;
+  case 'mirror': {
+    out(await baby.run('repositories.sync', {}));
+    break;
+  }
+  case 'mirror-status': {
+    out(await baby.repositories.status());
+    break;
+  }
+  case 'mirror-search': {
+    out(await baby.run('repositories.search', { query: positional.join(' '), limit: Number(flags.limit || 30) }));
+    break;
+  }
   case 'index': out(await baby.run('memory.index', { root: flags.root, label: flags.label || 'cli' })); break;
   case 'matrix-index': out(await baby.run('memory.index-matriz', { root: flags.root, label: flags.label || 'hd-matriz' })); break;
   case 'search': out(await baby.memory.search(positional.join(' '), { limit: Number(flags.limit || 10) })); break;
@@ -57,6 +69,9 @@ switch (cmd) {
 Uso: node bin/baby.js <comando> [opções]
 
   status                          estado das 5 capacidades + saúde ao vivo
+  mirror                          sincroniza o espelho read-only dos 8 repositórios
+  mirror-status                   estado atual do espelho da Colmeia
+  mirror-search <termos>          busca no conteúdo espelhado
   index [--root DIR]              inventário + SHA-256 + diff do corpus padrão
   matrix-index [--root DIR]       indexa a HD MATRIZ (somente leitura)
   search <termos> [--limit N]     busca em nomes e conteúdo
