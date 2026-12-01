@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // CLI do BABY — as mesmas operações do servidor, com a mesma política e a mesma trilha.
 import { createBaby } from '../src/baby.js';
-import { RepositoryMirror } from '../src/repository-mirror.js';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const flags = {};
@@ -26,18 +25,15 @@ function approval() {
 switch (cmd) {
   case 'status': out(await baby.status()); break;
   case 'mirror': {
-    const mirror = new RepositoryMirror({ dataDir: baby.config.dataDir });
-    out(await mirror.sync());
+    out(await baby.repositories.sync());
     break;
   }
   case 'mirror-status': {
-    const mirror = new RepositoryMirror({ dataDir: baby.config.dataDir });
-    out(await mirror.status());
+    out(await baby.repositories.status());
     break;
   }
   case 'mirror-search': {
-    const mirror = new RepositoryMirror({ dataDir: baby.config.dataDir });
-    out(await mirror.search(positional.join(' '), { limit: Number(flags.limit || 30) }));
+    out(await baby.repositories.search(positional.join(' '), { limit: Number(flags.limit || 30) }));
     break;
   }
   case 'index': out(await baby.run('memory.index', { root: flags.root, label: flags.label || 'cli' })); break;
