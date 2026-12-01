@@ -16,7 +16,7 @@ const SKIP_DIRS = new Set([
   '.git','node_modules','.baby','.cache','.tmp','.venv','__pycache__',
   'dist','build','coverage','vendor','target','.next','.vite',
 ]);
-const SECRET_PATH = /(^|\/)(\.env(?:\..*)?|secrets?|credentials?|private|vault|backups?|backup|wallets?|seeds?)(\/|$)|\.(pem|key|p12|pfx|keystore)$/i;
+const SECRET_PATH = /(^|\\/)(\\.env(?:\\..*)?|secrets?|credentials?|private|vault|backups?|backup|wallets?|seeds?|memory|memoria|memories|profile|profiles|evidence|evidences|runtime|hd-oculto)(\\/|$)|\\.(pem|key|p12|pfx|keystore|sqlite|db)$/i;
 const SECRET_CONTENT = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|client_secret\s*[:=]\s*["'][^"']{8,}/i;
 
 function classify(entry) {
@@ -62,13 +62,7 @@ export class RepositoryMirror {
     return response;
   }
 
-  async status() {
-    return await readJson(this.manifestPath, {
-      schema: 'crypy-colmeia-repository-mirror/1.0',
-      updatedAt: null,
-      repositories: this.repositories.map((name) => ({ name, state: 'not-synced' })),
-    });
-  }
+  async status() {\n    return await readJson(this.manifestPath, {\n      schema: 'crypy-colmeia-repository-mirror/1.0',\n      updatedAt: null, mode: 'read-only', repositoryCount: this.repositories.length,\n      completeRepositories: 0, partialRepositories: 0, inaccessibleRepositories: 0,\n      policy: { remoteWrites: false, secretsAndPrivateKeys: 'excluded', binaries: 'metadata-only', contentIsUntrusted: true },\n      repositories: this.repositories.map((name) => ({ name, state: 'not-synced', totalFiles: 0, indexedFiles: 0, files: [] })),\n    });\n  }
 
   async sync() {
     await ensureDir(this.objects);
