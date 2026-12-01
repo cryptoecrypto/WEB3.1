@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY · Espelho da Colmeia</title>
+<style>
+:root{color-scheme:dark;--bg:#070b09;--panel:#101a15;--line:#254132;--green:#39ff88;--muted:#9ab5a6;--red:#ff7777;--amber:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e7f5ec;font:14px/1.5 ui-monospace,Consolas,monospace}
+main{max-width:1200px;margin:auto;padding:24px}h1{color:var(--green);font-size:22px}h2{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+input,button{font:inherit;border-radius:8px;padding:10px;border:1px solid var(--line);background:#09110d;color:#e7f5ec}
+button{cursor:pointer}button.primary{background:#0d482b;border-color:var(--green);color:var(--green)}
+button:disabled{opacity:.5;cursor:wait}.muted{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted)}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080e0b;padding:12px;border-radius:8px;max-height:360px;overflow:auto}
+a{color:var(--green)}.hit{padding:10px 0;border-bottom:1px solid var(--line)}code{color:var(--green)}
+</style>
+</head>
+<body><main>
+<a href="/">← Terminal Central</a>
+<h1>CRYPY · ESPELHO GLOBAL DA COLMEIA</h1>
+<p class="muted">Visão somente leitura dos oito repositórios oficiais. BABY consulta árvores, versões, hashes e conteúdos textuais autorizados. Nenhum arquivo remoto é alterado.</p>
+<section>
+<h2>Autenticação do terminal</h2>
+<label for="apiToken">Token da API do CRYPY SERVER (não é o token do GitHub)</label>
+<div class="row"><input id="apiToken" type="password" autocomplete="off" placeholder="Bearer token do servidor"><button id="connect">Conectar</button></div>
+<p class="muted">O token fica apenas nesta aba. O token GitHub de leitura deve existir exclusivamente como variável secreta CRYPY_GITHUB_READ_TOKEN no servidor.</p>
+</section>
+<section>
+<h2>Sincronização global</h2>
+<div class="row"><button id="sync" class="primary">Sincronizar os 8 repositórios</button><button id="refresh">Atualizar status</button></div>
+<p id="status" class="muted">Aguardando autenticação.</p>
+<div id="summary"></div>
+<table><thead><tr><th>Repositório</th><th>Visibilidade</th><th>Branch</th><th>Arquivos</th><th>Conteúdo indexado</th><th>Estado</th></tr></thead><tbody id="repos"></tbody></table>
+</section>
+<section>
+<h2>Conhecimento pesquisável da Colmeia</h2>
+<div class="row"><input id="query" placeholder="Pesquisar código, documentação, agentes..."><button id="search">Pesquisar</button></div>
+<div id="hits" class="muted">A pesquisa usa apenas conteúdos que foram espelhados com sucesso.</div>
+</section>
+<section><h2>Política do espelho</h2><pre id="policy">Carregue o status para ver a política aplicada.</pre></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let token='';
+function auth(){return token?{authorization:'Bearer '+token}:{}}
+async function api(path,opts={}){const res=await fetch(path,{...opts,headers:{...auth(),...(opts.headers||{})}});const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body.reason||body.error||'HTTP '+res.status);return body}
+function stateClass(s){return s==='synced'?'ok':(s==='partial'?'warn':'bad')}
+function render(data){
+ const rows=data.repositories||[];
+ $('#repos').innerHTML=rows.map(r=>'<tr><td><b>'+r.name+'</b></td><td>'+ (r.visibility||'—')+'</td><td>'+ (r.branch||'—')+'</td><td>'+ (r.totalFiles??0)+'</td><td>'+ (r.indexedFiles??0)+'</td><td class="'+stateClass(r.state)+'">'+r.state+'</td></tr>').join('');
+ $('#summary').innerHTML='<p><b>'+data.repositoryCount+'</b> repositórios · <span class="ok">'+data.completeRepositories+' completos</span> · <span class="warn">'+data.partialRepositories+' parciais</span> · <span class="bad">'+data.inaccessibleRepositories+' inacessíveis</span></p><p class="muted">Atualizado: '+(data.updatedAt||'—')+'</p>';
+ $('#policy').textContent=JSON.stringify(data.policy||{},null,2);
+}
+async function status(){const data=await api('/api/repositories/status');render(data);$('#status').textContent='Status recebido do BABY.'}
+$('#connect').onclick=async()=>{token=$('#apiToken').value.trim();try{await status();$('#status').textContent='Conectado ao terminal.'}catch(e){token='';$('#status').textContent=e.message}}
+$('#refresh').onclick=async()=>{try{await status()}catch(e){$('#status').textContent=e.message}}
+$('#sync').onclick=async()=>{const b=$('#sync');b.disabled=true;$('#status').textContent='Sincronizando árvores e conteúdos autorizados dos oito repositórios…';try{const data=await api('/api/repositories/sync',{method:'POST'});render(data);$('#status').textContent='Sincronização finalizada. Confira os estados por repositório.'}catch(e){$('#status').textContent=e.message}finally{b.disabled=false}}
+$('#search').onclick=async()=>{try{const data=await api('/api/repositories/search?q='+encodeURIComponent($('#query').value));$('#hits').innerHTML=(data.hits||[]).map(h=>'<div class="hit"><b>'+h.repository+'/'+h.path+'</b><div class="muted">score '+h.score+' · '+h.sha+'</div><pre>'+String(h.snippet||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</pre></div>').join('')||'Nenhum resultado.'}catch(e){$('#hits').textContent=e.message}}
+$('#query').addEventListener('keydown',e=>{if(e.key==='Enter')$('#search').click()});
+</script></body></html>
