@@ -17,6 +17,14 @@ const serviceEntrypoints = new Set([
   "crypy-news/hd-matriz/crypy-server-bridge/public/index.html"
 ]);
 const navAsset = "assets/js/crypy-global-nav.js";
+
+// Proteção crítica: nunca injete referências a um módulo que não existe.
+// A sincronização --apply altera HTMLs e índices no checkout local; não envia
+// arquivos ao BABY nem publica alterações no GitHub por conta própria.
+if (applyChanges && !fs.existsSync(path.join(root, navAsset))) {
+  console.error("ABORTADO: " + navAsset + " não existe. Nenhuma página ou índice foi alterado.");
+  process.exit(1);
+}
 const indexPath = path.join(root,"assets","data","crypy-page-index.json");
 const fileIndexPath = path.join(root,"assets","data","crypy-file-index.json");
 const fileIndexRelative = "assets/data/crypy-file-index.json";
