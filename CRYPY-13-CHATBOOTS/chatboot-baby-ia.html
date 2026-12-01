@@ -89,7 +89,7 @@ var chatBox=document.getElementById("chatBox");
 var inp=document.getElementById("inp");
 var esp=document.getElementById("espelho");
 var fab=document.getElementById("fab");
-var babyLastPrompt="",babyLastPlan=null,babyAgentStatus=null;
+var babyLastPrompt="",babyLastPlan=null,babyAgentStatus=null,babyHiveStatus=null;
 function babyApiBase(){
   var raw="https://baby-site-auth-production.up.railway.app";
   try{raw=localStorage.getItem("crypy_server_url")||raw;}catch(e){}
@@ -119,15 +119,19 @@ async function babyRefreshStatus(){
     if(result.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="LOGIN NECESSÁRIO";babyRenderStatus("Servidor BABY online. Informe a senha administrativa para consultar os 13 agentes.");return;}
     if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
     babyAgentStatus=result.data;
+    try{var hive=await babyApi("/api/bridge/status");if(hive.response.ok)babyHiveStatus=hive.data;}catch(e){babyHiveStatus=null;}
     var names=(result.data.agents||[]).map(function(a){return a.name+": "+a.status;}).join("\n");
     var resilience=result.data.resilience||{};
+    var hiveNames=babyHiveStatus?(babyHiveStatus.participants||[]).map(function(p){return p.repository+": "+(p.online?"ONLINE":p.registered?"RECENTE/AGUARDANDO":"SEM HEARTBEAT");}).join("\n"):"Ponte global aguardando autenticação";
     var text="Servidor BABY: ONLINE · versão "+(result.data.version||health.data.version||"—")+
       "\nPerfis carregados: "+(result.data.profilesLoaded||0)+"/13"+
       "\nMotores configurados: "+(result.data.generativeEnginesConfigured||0)+"/13"+
       "\nMotores verificados por chamada real: "+(result.data.generativeEnginesVerified||0)+"/13"+
       "\nExecução de modelos: "+(result.data.executionGate?"LIBERADA NO SERVIDOR":"BLOQUEADA POR PADRÃO")+
       "\nCamada de resiliência: "+(resilience.ok?"ATIVA":"AGUARDANDO")+
-      "\n\n"+names;
+      "\nRepositórios Colmeia com heartbeat recente: "+(babyHiveStatus?babyHiveStatus.onlineRepositories:0)+"/8"+
+      "\n\nMÓDULOS DA COLMEIA\n"+hiveNames+
+      "\n\nAGENTES\n"+names;
     if(badge)badge.textContent="BABY ONLINE";
     babyRenderStatus(text);
   }catch(error){babyAgentStatus=null;if(badge)badge.textContent="NÃO CONFIRMADO";babyRenderStatus("Não foi possível consultar o servidor BABY: "+error.message+"\nVerifique a URL e a origem permitida no Railway.");}
