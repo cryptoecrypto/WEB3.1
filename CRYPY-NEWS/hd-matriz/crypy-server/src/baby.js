@@ -12,6 +12,7 @@ import { Registry } from './registry.js';
 import { TASKS, taskList } from './tasks.js';
 import { ensureDir, hashObject, nowIso } from './util.js';
 import { Vault } from './vault.js';
+import { RepositoryMirror } from './repository-mirror.js';
 
 export const VERSION = '0.1.0';
 
@@ -28,8 +29,9 @@ export async function createBaby(overrides = {}) {
   const ledger = await new Ledger({ dir: config.dataDir, projectRoot: config.projectRoot, policy, audit, vault }).init();
   const registry = await new Registry({ dir: config.dataDir, projectRoot: config.projectRoot, policy, audit }).init();
   const bus = await new Bus({ dir: path.join(config.dataDir, 'bus'), registry, policy, audit }).init();
+  const repositories = new RepositoryMirror({ dataDir: config.dataDir });
 
-  const ctx = { config, policy, audit, memory, vault, ledger, registry, bus };
+  const ctx = { config, policy, audit, memory, vault, ledger, registry, bus, repositories };
   const startedAt = nowIso();
 
   async function run(taskId, opts = {}) {
@@ -66,8 +68,8 @@ export async function createBaby(overrides = {}) {
   }
 
   async function status() {
-    const [ledgerStatus, auditV, idx, roots, squadron, busV] = await Promise.all([
-      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(),
+    const [ledgerStatus, auditV, idx, roots, squadron, busV, repositoryStatus] = await Promise.all([
+      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(), repositories.status(),
     ]);
     const latestManifest = await vault.latest();
     const vaultV = latestManifest ? await vault.verify(latestManifest.id, { quiet: true }) : { ok: false, reason: 'cofre vazio' };
@@ -80,7 +82,7 @@ export async function createBaby(overrides = {}) {
         vault: vaultV,
         memory: idx ? { indexId: idx.indexId, ts: idx.ts, root: idx.root, fileCount: idx.fileCount, rootHash: idx.rootHash, totalBytes: idx.totalBytes } : null,
       },
-      squadron, bus: busV, goldenRule: 'Uma inteligência pode colaborar com outra, mas nenhuma assume a identidade ou as permissões da outra.',
+      squadron, bus: busV, repositoryMirror: { updatedAt: repositoryStatus.updatedAt, repositoryCount: repositoryStatus.repositoryCount, completeRepositories: repositoryStatus.completeRepositories, partialRepositories: repositoryStatus.partialRepositories, inaccessibleRepositories: repositoryStatus.inaccessibleRepositories, repositories: (repositoryStatus.repositories || []).map((r) => ({ name: r.name, state: r.state, totalFiles: r.totalFiles || 0, indexedFiles: r.indexedFiles || 0, branch: r.branch || null })) }, goldenRule: 'Uma inteligência pode colaborar com outra, mas nenhuma assume a identidade ou as permissões da outra.',
       roots, adapters: config.adapters, tasks: taskList(),
       paths: { projectRoot: config.projectRoot, dataDir: config.dataDir, targetRoot: config.targetRoot, sandboxDir: config.sandboxDir, evidenceDir: config.evidenceDir },
     };
