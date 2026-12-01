@@ -9,7 +9,6 @@ import { LedgerError } from './ledger.js';
 import { PolicyError } from './policy.js';
 import { RegistryError } from './registry.js';
 import { BusError } from './bus.js';
-import { RepositoryMirror } from './repository-mirror.js';
 
 const MAX_BODY = 1024 * 1024;
 
@@ -38,7 +37,7 @@ async function readBody(req) {
 export async function createServer({ baby = null, ...overrides } = {}) {
   const b = baby || (await createBaby(overrides));
   const indexFile = path.join(b.config.projectRoot, 'public', 'index.html');
-  const repositoryMirror = new RepositoryMirror({ dataDir: b.config.dataDir });
+  const repositoryMirror = b.repositories;
 
   const allowedOrigins = new Set((process.env.CRYPY_ALLOWED_ORIGINS || 'https://cryptoecrypto.github.io')
     .split(',').map((origin) => origin.trim()).filter(Boolean));
