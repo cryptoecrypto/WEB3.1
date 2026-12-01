@@ -48,7 +48,22 @@ html,body{height:100%;background:#000;color:#eafff3;font-family:system-ui,-apple
 <body>
 <div id="topo"><div class="logo">B</div><div><b>BABY I.A</b><span>● Online • Aprendendo com você</span></div></div>
 <div id="status">Carregando BABY e a Colmeia…</div>
-<section id="colmeia-console" aria-label="Conexão da Colmeia"><div class="cc-head"><b>🐝 COLMEIA CRYPY · 13 PERFIS</b><span id="colmeia-status">INICIALIZANDO</span></div><div class="cc-note" id="colmeia-note">Perfis e encaminhamento local. Modelos generativos externos dependem de backend e credenciais.</div><div id="colmeia-agents"></div><div id="baby-world-clock"></div></section>
+<section id="colmeia-console" aria-label="Conexão da Colmeia"><div class="cc-head"><b>🐝 COLMEIA CRYPY · 13 PERFIS</b><span id="colmeia-status">INICIALIZANDO</span></div><div class="cc-note" id="colmeia-note">Perfis e encaminhamento local. O estado dos motores é confirmado pelo servidor BABY.</div>
+<div id="baby-live-panel" style="margin:8px 0;padding:10px;border:1px solid #145c38;border-radius:10px;background:#031008;color:#d9ffea;font-size:11px">
+  <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><b>CONEXÃO REAL · BABY V13</b><span id="baby-api-status">VERIFICANDO</span></div>
+  <div style="display:flex;gap:6px;margin:7px 0;flex-wrap:wrap">
+    <input id="baby-admin-password" type="password" autocomplete="current-password" placeholder="Senha administrativa BABY" style="flex:1;min-width:160px;background:#020805;color:#eafff3;border:1px solid #24543a;border-radius:7px;padding:8px">
+    <button id="baby-login" type="button" style="background:#0b2a19;color:#00ff88;border:1px solid #00ff88;border-radius:7px;padding:7px 10px">Conectar</button>
+    <button id="baby-refresh" type="button" style="background:#07150d;color:#b9fbd4;border:1px solid #24543a;border-radius:7px;padding:7px 10px">Atualizar</button>
+  </div>
+  <div id="baby-agent-status" aria-live="polite" style="white-space:pre-wrap;color:#a4cbb5">Aguardando verificação autenticada.</div>
+  <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px">
+    <label style="display:flex;gap:5px;align-items:center"><input id="baby-cost-confirm" type="checkbox"> Confirmo possível custo desta chamada</label>
+    <button id="baby-run-agents" type="button" disabled style="background:#07150d;color:#00ff88;border:1px solid #24543a;border-radius:7px;padding:7px 10px">Executar especialistas</button>
+  </div>
+  <div id="baby-agent-result" aria-live="polite" style="margin-top:7px;color:#d9ffea"></div>
+</div>
+<div id="colmeia-agents"></div><div id="baby-world-clock"></div></section>
 <div id="espelho"></div>
 <div id="msgs"></div>
 
@@ -74,6 +89,92 @@ var chatBox=document.getElementById("chatBox");
 var inp=document.getElementById("inp");
 var esp=document.getElementById("espelho");
 var fab=document.getElementById("fab");
+var babyLastPrompt="",babyLastPlan=null,babyAgentStatus=null;
+function babyApiBase(){
+  var raw="https://baby-site-auth-production.up.railway.app";
+  try{raw=localStorage.getItem("crypy_server_url")||raw;}catch(e){}
+  var u=new URL(raw);
+  if(u.protocol!=="https:"&&u.hostname!=="localhost"&&u.hostname!=="127.0.0.1")throw new Error("O servidor BABY precisa usar HTTPS.");
+  return u.origin;
+}
+async function babyApi(path,options){
+  options=options||{};
+  options.credentials="include";options.cache="no-store";
+  options.headers=Object.assign({"Accept":"application/json"},options.headers||{});
+  var response=await fetch(babyApiBase()+path,options);
+  var data={};try{data=await response.json();}catch(e){}
+  return {response:response,data:data};
+}
+function babyRenderStatus(message){
+  var el=document.getElementById("baby-agent-status");if(el)el.textContent=message;
+  var btn=document.getElementById("baby-run-agents");
+  if(btn)btn.disabled=!(babyAgentStatus&&babyAgentStatus.executionGate&&babyLastPrompt&&babyLastPlan&&babyLastPlan.selectedAgents&&babyLastPlan.selectedAgents.length>0&&babyLastPlan.selectedAgents.length<=3&&document.getElementById("baby-cost-confirm").checked);
+}
+async function babyRefreshStatus(){
+  var badge=document.getElementById("baby-api-status");if(badge)badge.textContent="VERIFICANDO…";
+  try{
+    var health=await babyApi("/health");
+    if(!health.response.ok||health.data.ok!==true)throw new Error("Health-check HTTP "+health.response.status);
+    var result=await babyApi("/api/agents/status");
+    if(result.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="LOGIN NECESSÁRIO";babyRenderStatus("Servidor BABY online. Informe a senha administrativa para consultar os 13 agentes.");return;}
+    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
+    babyAgentStatus=result.data;
+    var names=(result.data.agents||[]).map(function(a){return a.name+": "+a.status;}).join("\n");
+    var resilience=result.data.resilience||{};
+    var text="Servidor BABY: ONLINE · versão "+(result.data.version||health.data.version||"—")+
+      "\nPerfis carregados: "+(result.data.profilesLoaded||0)+"/13"+
+      "\nMotores configurados: "+(result.data.generativeEnginesConfigured||0)+"/13"+
+      "\nMotores verificados por chamada real: "+(result.data.generativeEnginesVerified||0)+"/13"+
+      "\nExecução de modelos: "+(result.data.executionGate?"LIBERADA NO SERVIDOR":"BLOQUEADA POR PADRÃO")+
+      "\nCamada de resiliência: "+(resilience.ok?"ATIVA":"AGUARDANDO")+
+      "\n\n"+names;
+    if(badge)badge.textContent="BABY ONLINE";
+    babyRenderStatus(text);
+  }catch(error){babyAgentStatus=null;if(badge)badge.textContent="NÃO CONFIRMADO";babyRenderStatus("Não foi possível consultar o servidor BABY: "+error.message+"\nVerifique a URL e a origem permitida no Railway.");}
+}
+async function babyLogin(){
+  var input=document.getElementById("baby-admin-password"),password=input.value;
+  if(!password){babyRenderStatus("Informe a senha administrativa BABY.");return;}
+  try{
+    var result=await babyApi("/api/auth/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password})});
+    input.value="";
+    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
+    await babyRefreshStatus();
+  }catch(error){input.value="";babyRenderStatus("Falha no login BABY: "+error.message);}
+}
+async function babyPlanAgents(prompt){
+  babyLastPrompt=prompt;babyLastPlan=null;
+  try{
+    var result=await babyApi("/api/agents/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request:prompt})});
+    if(result.response.status===401)return;
+    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
+    babyLastPlan=result.data;
+    var names=(result.data.selectedAgents||[]).join(", ")||"nenhum";
+    var out=document.getElementById("baby-agent-result");
+    if(out)out.textContent="Plano BABY preparado · agentes sugeridos: "+names+". Nenhum modelo foi chamado.";
+  }catch(error){var out=document.getElementById("baby-agent-result");if(out)out.textContent="Plano remoto indisponível: "+error.message;}
+  babyRenderStatus(document.getElementById("baby-agent-status").textContent);
+}
+async function babyRunAgents(){
+  var confirm=document.getElementById("baby-cost-confirm");
+  if(!confirm.checked||!babyLastPrompt||!babyLastPlan)return;
+  var button=document.getElementById("baby-run-agents");button.disabled=true;button.textContent="Processando…";
+  try{
+    var result=await babyApi("/api/agents/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request:babyLastPrompt,agentIds:babyLastPlan.selectedAgents.slice(0,3),confirmCost:true})});
+    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
+    var responses=(result.data.results||[]).filter(function(x){return x.ok;}).map(function(x){return x.agentName||x.agentId+": "+x.response;}).join("\n\n");
+    var message="BABY RECEBEU O RETORNO · "+(result.data.executedAgents||[]).length+" agente(s)\n"+responses;
+    addMsg(message,"baby");
+    var out=document.getElementById("baby-agent-result");if(out)out.textContent="Execução concluída e retorno entregue ao BABY · "+result.data.correlationId;
+    confirm.checked=false;
+  }catch(error){var out=document.getElementById("baby-agent-result");if(out)out.textContent="Execução não concluída: "+error.message;}
+  finally{button.textContent="Executar especialistas";babyRenderStatus(document.getElementById("baby-agent-status").textContent);}
+}
+document.getElementById("baby-login").addEventListener("click",babyLogin);
+document.getElementById("baby-refresh").addEventListener("click",babyRefreshStatus);
+document.getElementById("baby-run-agents").addEventListener("click",babyRunAgents);
+document.getElementById("baby-cost-confirm").addEventListener("change",function(){babyRenderStatus(document.getElementById("baby-agent-status").textContent);});
+babyRefreshStatus();
 function addMsg(texto, tipo){
   var d=document.createElement("div"); d.className="msg "+tipo; d.textContent=texto;
   msgsEl.appendChild(d); msgsEl.scrollTop=msgsEl.scrollHeight;
@@ -106,6 +207,7 @@ function enviar(){
   var v=(inp.value||"").trim();
   if(!v) return;
   addMsg(v,"user");
+  babyPlanAgents(v);
   inp.value=""; esp.classList.remove("on"); esp.textContent="";
   setTimeout(async function(){
     var r="", route=null;
