@@ -162,7 +162,7 @@ async function babyRunAgents(){
   try{
     var result=await babyApi("/api/agents/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request:babyLastPrompt,agentIds:babyLastPlan.selectedAgents.slice(0,3),confirmCost:true})});
     if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
-    var responses=(result.data.results||[]).filter(function(x){return x.ok;}).map(function(x){return x.agentName||x.agentId+": "+x.response;}).join("\n\n");
+    var responses=(result.data.results||[]).filter(function(x){return x.ok;}).map(function(x){return (x.agentName||x.agentId)+": "+x.response;}).join("\n\n");
     var message="BABY RECEBEU O RETORNO · "+(result.data.executedAgents||[]).length+" agente(s)\n"+responses;
     addMsg(message,"baby");
     var out=document.getElementById("baby-agent-result");if(out)out.textContent="Execução concluída e retorno entregue ao BABY · "+result.data.correlationId;
@@ -181,6 +181,15 @@ function addMsg(texto, tipo){
   var d2=document.createElement("div"); d2.className="msg "+tipo; d2.textContent=texto;
   chatMsgs.appendChild(d2); chatMsgs.scrollTop=chatMsgs.scrollHeight;
   return d;
+}
+function calcularSeguro(expr){
+  var tokens=String(expr||"").match(/\\d+(?:\\.\\d+)?|[()+\\-*/]/g);
+  if(!tokens||tokens.join("")!==String(expr||"").replace(/\\s+/g,""))return null;
+  var i=0;
+  function factor(){var t=tokens[i++];if(t==="+")return factor();if(t==="-")return -factor();if(t==="("){var v=expression();if(tokens[i++]!==")")throw new Error("Parênteses inválidos");return v;}if(!t||!/^(?:\\d+(?:\\.\\d+)?)$/.test(t))throw new Error("Número inválido");return Number(t);}
+  function term(){var v=factor();while(tokens[i]==="*"||tokens[i]==="/"){var op=tokens[i++],n=factor();if(op==="/"&&n===0)throw new Error("Divisão por zero");v=op==="*"?v*n:v/n;}return v;}
+  function expression(){var v=term();while(tokens[i]==="+"||tokens[i]==="-"){var op=tokens[i++],n=term();v=op==="+"?v+n:v-n;}return v;}
+  try{var value=expression();return i===tokens.length&&Number.isFinite(value)?value:null;}catch(e){return null;}
 }
 function raciocinar(q){
   var s=(q||"").toLowerCase();
