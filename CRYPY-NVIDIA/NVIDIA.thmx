@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ThemesPackage>
+  <AccentColorLists>
+    <AccentColorList id="default">
+      <AccentColors>
+        <AccentColor value="118,185,0">
+          <Names>
+            <Name language="en">NVIDIA</Name>
+          </Names>
+        </AccentColor>
+      </AccentColors>
+    </AccentColorList>
+  </AccentColorLists>
+  <Themes>
+    <Theme id="nvidia" sortID="50" priority="2">
+      <Names>
+        <Name language="en">NVIDIA</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="118,185,0" />
+        <Color name="ThemeAccentForeground" value="255,255,255" />
+        <Color name="ThemeBackground" value="24,28,32" />
+        <Color name="ThemeBackgroundContrast" value="255,255,255" />
+        <Color name="ThemeText" value="240,240,240" />
+        <Color name="ThemeAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.35" />
+        <Color name="ThemeAccentBackground" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.9" />
+        <Color name="ThemeAccentBackgroundBorder" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.8" />
+        <Color name="ThemeControlBackground" value="32,36,39" />
+        <Color name="ThemeControlBorder" value="44,48,54" />
+        <Color name="ThemeControlDimmedBorder" value="21,24,27" />
+        <Color name="ThemeDimmedAccent" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.2" />
+        <Color name="ThemeDimmedAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.55" />
+        <Color name="ThemeDimmedAccentForeground" value="ThemeAccentForeground" blendColor="ThemeAccent" blendFactor="0.05" />
+        <Color name="ThemeDimmedBackgroundContrast" value="163,173,177" />
+        <Color name="ButtonCheckedBorder" value="ThemeDimmedAccentBorder" />
+        <Color name="ButtonCheckedHighlight" value="ThemeDimmedAccent" />
+        <Color name="ButtonCheckedImage" value="ThemeDimmedAccentForeground" />
+        <Color name="ButtonCheckedSelectedBorder" value="ThemeAccentBorder" />
+        <Color name="ButtonCheckedSelectedHighlight" value="ThemeAccent" />
+        <Color name="ButtonCheckedSelectedImage" value="ThemeAccentForeground" />
+        <Color name="ButtonImage" value="ThemeDimmedBackgroundContrast" />
+        <Color name="ButtonSelectedBorder" value="ThemeAccentBorder" />
+        <Color name="ButtonSelectedHighlight" value="ThemeAccent" />
+        <Color name="ButtonSelectedImage" value="ThemeAccentForeground" />
+        <Color name="ButtonPressedBorder" value="ThemeDimmedAccentBorder" />
+        <Color name="ButtonPressedHighlight" value="ThemeDimmedAccent" />
+        <Color name="ButtonPressedImage" value="ThemeDimmedAccentForeground" />
+        <Color name="CheckBackground" value="ThemeAccent" />
+        <Color name="CheckImage" value="ThemeDimmedAccentForeground" />
+        <Color name="CheckSelectedBackground" value="ThemeAccent" />
+        <Color name="CheckSelectedImage" value="ThemeAccentForeground" />
+        <Color name="ImageMargin" value="ThemeControlBackground" />
+        <Color name="Label" value="ThemeText" />
+        <Color name="MenuBorder" value="ThemeControlBackground" />
+        <Color name="MenuItemBorder" value="ThemeAccentBorder" />
+        <Color name="MenuItemPressed" value="ThemeAccent" />
+        <Color name="MenuItemPressedBorder" value="ThemeAccentBorder" />
+        <Color name="MenuItemPressedBottomBorder" value="MenuItemBorder" />
+        <Color name="MenuItemSelected" value="ThemeAccent" />
+        <Color name="MenuText" value="ThemeText" />
+        <Color name="MenuSelectedText" value="ThemeAccentForeground" />
+        <Color name="SeparatorDark" value="ThemeControlBorder" />
+        <Color name="SeparatorLight" value="Transparent" />
+        <Color name="TabBorder" value="ThemeControlDimmedBorder" />
+        <Color name="TrackBar" value="ThemeDimmedBackgroundContrast" />
+        <Color name="TrackBarBackground" value="ThemeControlBackground" />
+        <Color name="TrackBarBorder" value="ThemeControlBorder" />
+        <Color name="TrackBarBackgroundBorder" value="ThemeControlBorder" />
+        <Color name="TrackBarDisabled" value="ThemeControlBackground" />
+        <Color name="TrackBarDisabledBorder" value="ThemeControlDimmedBorder" />
+        <Color name="TrackBarSelected" value="ThemeAccent" />
+        <Color name="TrackBarSelectedBackground" value="ThemeAccentBackground" />
+        <Color name="TrackBarSelectedBackgroundBorder" value="ThemeAccentBackgroundBorder" />
+        <Color name="TrackBarSelectedBorder" value="ThemeAccentBorder" />
+        <Color name="ThemePreviewOuterRect" value="ThemeBackground" />
+        <Color name="ThemePreviewInnerRect" value="ThemeAccent" />
+        <Color name="ToolStripDropDownBackground" value="ThemeBackground" />
+        <Color name="WindowBackground" value="ThemeBackground" />
+      </Colors>
+    </Theme>
+  </Themes>
+</ThemesPackage>

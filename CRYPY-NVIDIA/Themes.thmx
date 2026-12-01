@@ -1,0 +1,458 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ThemesPackage>
+  <AccentColorLists>
+    <AccentColorList id="default">
+      <AccentColors>
+        <AccentColor value="119, 0, 255" />
+        <AccentColor value="91, 0, 196" />
+        <AccentColor value="59, 0, 128" />
+        <AccentColor value="137, 64, 255" />
+        <AccentColor value="72, 0, 196" />
+        <AccentColor value="47, 0, 128" />
+        <AccentColor value="93, 0, 255" />
+        <AccentColor value="64, 0, 255" />
+        <AccentColor value="32, 0, 128" />
+        <AccentColor value="49, 0, 196" />
+        <AccentColor value="70, 64, 255" />
+        <AccentColor value="0, 0, 255" />
+        <AccentColor value="0, 0, 128" />
+        <AccentColor value="0, 0, 196" />
+        <AccentColor value="0, 57, 255" />
+        <AccentColor value="0, 44, 196" />
+        <AccentColor value="0, 29, 128" />
+        <AccentColor value="70, 124, 255" />
+        <AccentColor value="0, 42, 128" />
+        <AccentColor value="0, 84, 255" />
+        <AccentColor value="0, 65, 196" />
+        <AccentColor value="0, 82, 196" />
+        <AccentColor value="0, 107, 255" />
+        <AccentColor value="0, 54, 128" />
+        <AccentColor value="70, 156, 255" />
+        <AccentColor value="0, 64, 128" />
+        <AccentColor value="0, 99, 196" />
+        <AccentColor value="0, 129, 255" />
+        <AccentColor value="0, 75, 128" />
+        <AccentColor value="0, 116, 196" />
+        <AccentColor value="0, 151, 255" />
+        <AccentColor value="70, 187, 255" />
+        <AccentColor value="0, 173, 255" />
+        <AccentColor value="0, 133, 196" />
+        <AccentColor value="0, 87, 128" />
+        <AccentColor value="0, 151, 196" />
+        <AccentColor value="0, 197, 255" />
+        <AccentColor value="0, 99, 128" />
+        <AccentColor value="70, 224, 255" />
+        <AccentColor value="0, 112, 128" />
+        <AccentColor value="0, 172, 196" />
+        <AccentColor value="0, 224, 255" />
+        <AccentColor value="0, 112, 112" />
+        <AccentColor value="0, 172, 172" />
+        <AccentColor value="0, 224, 224" />
+        <AccentColor value="70, 224, 213" />
+        <AccentColor value="0, 112, 99" />
+        <AccentColor value="0, 224, 197" />
+        <AccentColor value="0, 172, 151" />
+        <AccentColor value="0, 112, 86" />
+        <AccentColor value="0, 172, 132" />
+        <AccentColor value="0, 224, 171" />
+        <AccentColor value="70, 224, 178" />
+        <AccentColor value="0, 172, 113" />
+        <AccentColor value="0, 224, 147" />
+        <AccentColor value="0, 112, 73" />
+        <AccentColor value="0, 172, 94" />
+        <AccentColor value="0, 112, 61" />
+        <AccentColor value="0, 224, 122" />
+        <AccentColor value="70, 224, 141" />
+        <AccentColor value="0, 172, 74" />
+        <AccentColor value="0, 112, 48" />
+        <AccentColor value="0, 224, 96" />
+        <AccentColor value="0, 112, 33" />
+        <AccentColor value="0, 172, 50" />
+        <AccentColor value="0, 224, 65" />
+        <AccentColor value="70, 224, 72" />
+        <AccentColor value="0, 112, 0" />
+        <AccentColor value="0, 172, 0" />
+        <AccentColor value="0, 224, 0" />
+        <AccentColor value="49, 172, 0" />
+        <AccentColor value="32, 112, 0" />
+        <AccentColor value="64, 224, 0" />
+        <AccentColor value="93, 224, 0" />
+        <AccentColor value="72, 172, 0" />
+        <AccentColor value="47, 112, 0" />
+        <AccentColor value="137, 224, 72" />
+        <AccentColor value="59, 112, 0" />
+        <AccentColor value="91, 172, 0" />
+        <AccentColor value="119, 224, 0" />
+        <AccentColor value="71, 112, 0" />
+        <AccentColor value="143, 224, 0" />
+        <AccentColor value="110, 172, 0" />
+        <AccentColor value="173, 224, 72" />
+        <AccentColor value="83, 112, 0" />
+        <AccentColor value="128, 172, 0" />
+        <AccentColor value="167, 224, 0" />
+        <AccentColor value="147, 172, 0" />
+        <AccentColor value="96, 112, 0" />
+        <AccentColor value="192, 224, 0" />
+        <AccentColor value="208, 224, 72" />
+        <AccentColor value="109, 112, 0" />
+        <AccentColor value="218, 224, 0" />
+        <AccentColor value="168, 172, 0" />
+        <AccentColor value="190, 172, 0" />
+        <AccentColor value="124, 112, 0" />
+        <AccentColor value="248, 224, 0" />
+        <AccentColor value="248, 224, 72" />
+        <AccentColor value="124, 99, 0" />
+        <AccentColor value="190, 151, 0" />
+        <AccentColor value="248, 197, 0" priority="1" />
+        <AccentColor value="124, 87, 0" />
+        <AccentColor value="190, 133, 0" />
+        <AccentColor value="248, 173, 0" />
+        <AccentColor value="248, 187, 72" />
+        <AccentColor value="190, 116, 0" />
+        <AccentColor value="248, 151, 0" />
+        <AccentColor value="124, 75, 0" />
+        <AccentColor value="190, 99, 0" />
+        <AccentColor value="248, 129, 0" />
+        <AccentColor value="124, 64, 0" />
+        <AccentColor value="248, 156, 72" />
+        <AccentColor value="124, 54, 0" />
+        <AccentColor value="190, 82, 0" />
+        <AccentColor value="248, 107, 0" />
+        <AccentColor value="190, 65, 0" />
+        <AccentColor value="124, 42, 0" />
+        <AccentColor value="248, 84, 0" />
+        <AccentColor value="248, 124, 72" />
+        <AccentColor value="124, 29, 0" />
+        <AccentColor value="190, 44, 0" />
+        <AccentColor value="248, 57, 0" />
+        <AccentColor value="124, 0, 0" />
+        <AccentColor value="190, 0, 0" />
+        <AccentColor value="248, 0, 0" />
+        <AccentColor value="248, 64, 72" />
+        <AccentColor value="248, 0, 65" />
+        <AccentColor value="190, 0, 50" />
+        <AccentColor value="124, 0, 33" />
+        <AccentColor value="124, 0, 48" />
+        <AccentColor value="248, 0, 96" />
+        <AccentColor value="190, 0, 74" />
+        <AccentColor value="248, 64, 141" />
+        <AccentColor value="124, 0, 61" />
+        <AccentColor value="248, 0, 122" />
+        <AccentColor value="190, 0, 94" />
+        <AccentColor value="124, 0, 73" />
+        <AccentColor value="248, 0, 147" />
+        <AccentColor value="190, 0, 113" />
+        <AccentColor value="248, 64, 178" />
+        <AccentColor value="248, 0, 171" />
+        <AccentColor value="124, 0, 86" />
+        <AccentColor value="190, 0, 132" />
+        <AccentColor value="248, 0, 197" />
+        <AccentColor value="190, 0, 151" />
+        <AccentColor value="124, 0, 99" />
+        <AccentColor value="248, 64, 213" />
+        <AccentColor value="124, 0, 112" />
+        <AccentColor value="248, 0, 224" />
+        <AccentColor value="190, 0, 172" />
+        <AccentColor value="248, 0, 255" />
+        <AccentColor value="190, 0, 196" />
+        <AccentColor value="124, 0, 128" />
+        <AccentColor value="248, 64, 255" />
+        <AccentColor value="168, 0, 196" />
+        <AccentColor value="218, 0, 255" />
+        <AccentColor value="109, 0, 128" />
+        <AccentColor value="208, 64, 255" />
+        <AccentColor value="192, 0, 255" />
+        <AccentColor value="96, 0, 128" />
+        <AccentColor value="147, 0, 196" />
+        <AccentColor value="167, 0, 255" />
+        <AccentColor value="128, 0, 196" />
+        <AccentColor value="83, 0, 128" />
+        <AccentColor value="173, 64, 255" />
+        <AccentColor value="110, 0, 196" />
+        <AccentColor value="143, 0, 255" />
+        <AccentColor value="71, 0, 128" />
+      </AccentColors>
+    </AccentColorList>
+  </AccentColorLists>
+  <Themes>
+    <Theme id="gray-dark-borders" translationID="2" sortID="1000">
+      <Names>
+        <Name language="en">Gray, Dark</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="255,255,255" />
+        <Color name="ThemeAccentForeground" value="0,0,0" />
+        <ColorTemplateRef id="source-dark" />
+        <ColorTemplateRef id="blending-dark" />
+        <Color name="ThemeDimmedAccent" value="ThemeDimmedBackgroundContrast" overwrite="1" />
+        <Color name="ThemeDimmedAccentBorder" value="ThemeDimmedBackgroundContrastBorder" overwrite="1" />
+        <ColorTemplateRef id="controls-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="gray-dark-simple" translationID="3" sortID="1010">
+      <Names>
+        <Name language="en">Gray, Dark, Elegant</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="255,255,255" />
+        <Color name="ThemeAccentForeground" value="0,0,0" />
+        <ColorTemplateRef id="source-dark" />
+        <ColorTemplateRef id="blending-dark" />
+        <Color name="ThemeDimmedAccent" value="ThemeDimmedBackgroundContrast" overwrite="1" />
+        <ColorTemplateRef id="controls-gray" />
+      </Colors>
+    </Theme>
+    <Theme id="gray-light-borders" translationID="4" sortID="1020">
+      <Names>
+        <Name language="en">Gray, Light</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="30,30,30" />
+        <Color name="ThemeAccentForeground" value="240,240,240" />
+        <ColorTemplateRef id="source-light" />
+        <ColorTemplateRef id="blending-light" />
+        <Color name="ThemeDimmedAccent" value="ThemeDimmedBackgroundContrast" overwrite="1" />
+        <Color name="ThemeDimmedAccentBorder" value="ThemeDimmedBackgroundContrastBorder" overwrite="1" />
+        <ColorTemplateRef id="controls-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="gray-light-simple" translationID="5" sortID="1030">
+      <Names>
+        <Name language="en">Gray, Light, Elegant</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="30,30,30" />
+        <Color name="ThemeAccentForeground" value="240,240,240" />
+        <ColorTemplateRef id="source-light" />
+        <ColorTemplateRef id="blending-light" />
+        <Color name="ThemeDimmedAccent" value="ThemeDimmedBackgroundContrast" overwrite="1" />
+        <ColorTemplateRef id="controls-gray" />
+      </Colors>
+    </Theme>
+    <Theme id="custom-dark-borders" translationID="6" sortID="2000" accentColorList="default">
+      <Names>
+        <Name language="en">Accent Color, Dark</Name>
+      </Names>
+      <Colors>
+        <Color name="ThemeAccentForeground" value="255,255,255" />
+        <ColorTemplateRef id="dark-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="custom-dark-simple" translationID="7" sortID="2010" accentColorList="default">
+      <Names>
+        <Name language="en">Accent Color, Dark, Elegant</Name>
+      </Names>
+      <Colors>
+        <Color name="ThemeAccentForeground" value="255,255,255" />
+        <ColorTemplateRef id="dark-simple" />
+      </Colors>
+    </Theme>
+    <Theme id="custom-light-borders" translationID="8" sortID="2020" accentColorList="default">
+      <Names>
+        <Name language="en">Accent Color, Light</Name>
+      </Names>
+      <Colors>
+        <Color name="ThemeAccentForeground" value="255,255,255" />
+        <ColorTemplateRef id="light-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="custom-light-simple" translationID="9" sortID="2030" accentColorList="default">
+      <Names>
+        <Name language="en">Accent Color, Light, Elegant</Name>
+      </Names>
+      <Colors>
+        <Color name="ThemeAccentForeground" value="255,255,255" />
+        <ColorTemplateRef id="light-simple" />
+      </Colors>
+    </Theme>
+    <Theme id="windows-dark-borders" translationID="10" sortID="3000">
+      <Names>
+        <Name language="en">Windows Theme, Dark</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="WindowTitleBar" />
+        <Color name="ThemeAccentForeground" value="WindowTitleBarText" />
+        <ColorTemplateRef id="dark-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="windows-dark-simple" translationID="11" sortID="3010">
+      <Names>
+        <Name language="en">Windows Theme, Dark, Elegant</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="WindowTitleBar" />
+        <Color name="ThemeAccentForeground" value="WindowTitleBarText" />
+        <ColorTemplateRef id="dark-simple" />
+      </Colors>
+    </Theme>
+    <Theme id="windows-light-borders" translationID="12" sortID="3020">
+      <Names>
+        <Name language="en">Windows Theme, Light</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="WindowTitleBar" />
+        <Color name="ThemeAccentForeground" value="WindowTitleBarText" />
+        <ColorTemplateRef id="light-borders" />
+      </Colors>
+    </Theme>
+    <Theme id="windows-light-simple" translationID="13" sortID="3030">
+      <Names>
+        <Name language="en">Windows Theme, Light, Elegant</Name> 
+      </Names>
+      <Colors>
+        <Color name="ThemeAccent" value="WindowTitleBar" />
+        <Color name="ThemeAccentForeground" value="WindowTitleBarText" />
+        <ColorTemplateRef id="light-simple" />
+      </Colors>
+    </Theme>
+  </Themes>
+  <ColorTemplates>
+    <ColorTemplate id="blending-dark">
+      <Color name="ThemeAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.3" />
+      <Color name="ThemeAccentBackground" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.9" />
+      <Color name="ThemeAccentBackgroundBorder" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.8" />
+      <Color name="ThemeControlBackground" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.05" />
+      <Color name="ThemeControlBorder" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.2" />
+      <Color name="ThemeControlDimmedBorder" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.1" />
+      <Color name="ThemeDimmedBackgroundContrastBorder" value="ThemeControlBorder" />
+      <Color name="ThemeDimmedAccent" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.2" />
+      <Color name="ThemeDimmedAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.5" />
+      <Color name="ThemeDimmedAccentForeground" value="ThemeAccentForeground" blendColor="ThemeAccent" blendFactor="0.05" />
+      <Color name="ThemeDimmedBackgroundContrast" value="ThemeBackgroundContrast" blendColor="ThemeBackground" blendFactor="0.35" />
+    </ColorTemplate>
+    <ColorTemplate id="blending-light">
+      <Color name="ThemeAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.1" />
+      <Color name="ThemeAccentBackground" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.8" />
+      <Color name="ThemeAccentBackgroundBorder" value="ThemeAccent" blendColor="ThemeBackground" blendFactor="0.6" />
+      <Color name="ThemeControlBackground" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.1" />
+      <Color name="ThemeControlBorder" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.4" />
+      <Color name="ThemeControlDimmedBorder" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.2" />
+      <Color name="ThemeDimmedBackgroundContrastBorder" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.8" />
+      <Color name="ThemeDimmedAccent" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.1" />
+      <Color name="ThemeDimmedAccentBorder" value="ThemeAccent" blendColor="0,0,0" blendFactor="0.2" />
+      <Color name="ThemeDimmedAccentForeground" value="ThemeAccentForeground" blendColor="ThemeAccent" blendFactor="0.075" />
+      <Color name="ThemeDimmedBackgroundContrast" value="ThemeBackgroundContrast" blendColor="ThemeBackground" blendFactor="0.25" />
+    </ColorTemplate>
+    <ColorTemplate id="controls-shared">
+      <Color name="ButtonImage" value="ThemeDimmedBackgroundContrast" />
+      <Color name="ButtonCheckedHighlight" value="ThemeDimmedAccent" />
+      <Color name="ButtonCheckedImage" value="ThemeDimmedAccentForeground" />
+      <Color name="ButtonCheckedSelectedHighlight" value="ThemeAccent" />
+      <Color name="ButtonCheckedSelectedImage" value="ThemeAccentForeground" />
+      <Color name="CheckBackground" value="ThemeAccent" />
+      <Color name="CheckImage" value="ThemeDimmedAccentForeground" />
+      <Color name="CheckSelectedBackground" value="ThemeAccent" />
+      <Color name="CheckSelectedImage" value="ThemeAccentForeground" />
+      <Color name="ImageMargin" value="ThemeBackground" blendColor="ThemeBackgroundContrast" blendFactor="0.025" />
+      <Color name="Label" value="ThemeText" />
+      <Color name="MenuItemPressed" value="ThemeAccent" />
+      <Color name="MenuItemPressedBottomBorder" value="MenuItemBorder" />
+      <Color name="MenuItemSelected" value="ThemeAccent" />
+      <Color name="MenuText" value="ThemeText" />
+      <Color name="MenuSelectedText" value="ThemeAccentForeground" />
+      <Color name="SeparatorLight" value="Transparent" />
+      <Color name="ThemePreviewOuterRect" value="ThemeBackground" />
+      <Color name="ThemePreviewInnerRect" value="ThemeAccent" />
+      <Color name="TrackBar" value="ThemeDimmedBackgroundContrast" />
+      <Color name="TrackBarBackground" value="ThemeControlBackground" />
+      <Color name="TrackBarDisabled" value="ThemeControlBackground" />
+      <Color name="TrackBarSelected" value="ThemeAccent" />
+      <Color name="TrackBarSelectedBackground" value="ThemeAccentBackground" />
+      <Color name="ToolStripDropDownBackground" value="ThemeBackground" />
+      <Color name="WindowBackground" value="ThemeBackground" />
+    </ColorTemplate>
+    <ColorTemplate id="controls-borders">
+      <Color name="ButtonCheckedBorder" value="ThemeDimmedAccentBorder" />
+      <Color name="ButtonCheckedSelectedBorder" value="ThemeAccentBorder" />
+      <Color name="ButtonSelectedBorder" value="ThemeAccentBorder" />
+      <Color name="ButtonSelectedHighlight" value="ThemeAccent" />
+      <Color name="ButtonSelectedImage" value="ThemeAccentForeground" />
+      <Color name="ButtonPressedBorder" value="ThemeDimmedAccentBorder" />
+      <Color name="ButtonPressedHighlight" value="ThemeDimmedAccent" />
+      <Color name="ButtonPressedImage" value="ThemeDimmedAccentForeground" />
+      <Color name="MenuBorder" value="ThemeControlDimmedBorder" />
+      <Color name="MenuItemBorder" value="ThemeAccentBorder" />
+      <Color name="MenuItemPressedBorder" value="ThemeAccentBorder" />
+      <Color name="SeparatorDark" value="ThemeControlDimmedBorder" />
+      <Color name="TabBorder" value="ThemeControlDimmedBorder" />
+      <Color name="TrackBarBorder" value="ThemeDimmedBackgroundContrastBorder" />
+      <Color name="TrackBarBackgroundBorder" value="ThemeControlDimmedBorder" />
+      <Color name="TrackBarDisabledBorder" value="ThemeControlDimmedBorder" />
+      <Color name="TrackBarSelectedBackgroundBorder" value="ThemeAccentBackgroundBorder" />
+      <Color name="TrackBarSelectedBorder" value="ThemeAccentBorder" />
+      <ColorTemplateRef id="controls-shared" />
+    </ColorTemplate>
+    <ColorTemplate id="controls-simple">
+      <Color name="ButtonCheckedBorder" value="Transparent" />
+      <Color name="ButtonCheckedSelectedBorder" value="Transparent" />
+      <Color name="ButtonSelectedBorder" value="Transparent" />
+      <Color name="ButtonSelectedHighlight" value="ThemeAccent" />
+      <Color name="ButtonSelectedImage" value="ThemeAccentForeground" />
+      <Color name="ButtonPressedBorder" value="Transparent" />
+      <Color name="ButtonPressedHighlight" value="ThemeDimmedAccent" />
+      <Color name="ButtonPressedImage" value="ThemeDimmedAccentForeground" />
+      <Color name="MenuBorder" value="ThemeBackground" />
+      <Color name="MenuItemBorder" value="Transparent" />
+      <Color name="MenuItemPressedBorder" value="ThemeBackground" />
+      <Color name="SeparatorDark" value="Transparent" />
+      <Color name="TabBorder" value="Transparent" />
+      <Color name="TrackBarBorder" value="ThemeBackground" />
+      <Color name="TrackBarBackgroundBorder" value="ThemeBackground" />
+      <Color name="TrackBarDisabledBorder" value="ThemeBackground" />
+      <Color name="TrackBarSelectedBackgroundBorder" value="ThemeBackground" />
+      <Color name="TrackBarSelectedBorder" value="ThemeBackground" />
+      <ColorTemplateRef id="controls-shared" />
+    </ColorTemplate>
+    <ColorTemplate id="controls-gray">
+      <Color name="ButtonCheckedBorder" value="Transparent" />
+      <Color name="ButtonCheckedSelectedBorder" value="Transparent" />
+      <Color name="ButtonSelectedBorder" value="Transparent" />
+      <Color name="ButtonSelectedHighlight" value="Transparent" />
+      <Color name="ButtonSelectedImage" value="ThemeAccent" />
+      <Color name="ButtonPressedBorder" value="Transparent" />
+      <Color name="ButtonPressedHighlight" value="Transparent" />
+      <Color name="ButtonPressedImage" value="ThemeAccent" />
+      <Color name="MenuBorder" value="ThemeBackground" />
+      <Color name="MenuItemBorder" value="Transparent" />
+      <Color name="MenuItemPressedBorder" value="ThemeBackground" />
+      <Color name="SeparatorDark" value="Transparent" />
+      <Color name="TabBorder" value="Transparent" />
+      <Color name="TrackBarBorder" value="ThemeBackground" />
+      <Color name="TrackBarBackgroundBorder" value="ThemeBackground" />
+      <Color name="TrackBarDisabledBorder" value="ThemeBackground" />
+      <Color name="TrackBarSelectedBackgroundBorder" value="ThemeBackground" />
+      <Color name="TrackBarSelectedBorder" value="ThemeBackground" />
+      <ColorTemplateRef id="controls-shared" />
+    </ColorTemplate>
+    <ColorTemplate id="source-dark">
+      <Color name="ThemeBackground" value="20,20,20" />
+      <Color name="ThemeBackgroundContrast" value="255,255,255" />
+      <Color name="ThemeText" value="240,240,240" />
+    </ColorTemplate>
+    <ColorTemplate id="source-light">
+      <Color name="ThemeBackground" value="250,250,250" />
+      <Color name="ThemeBackgroundContrast" value="0,0,0" />
+      <Color name="ThemeText" value="30,30,30" />
+    </ColorTemplate>
+    <ColorTemplate id="dark-simple">
+      <ColorTemplateRef id="source-dark" />
+      <ColorTemplateRef id="blending-dark" />
+      <ColorTemplateRef id="controls-simple" />
+    </ColorTemplate>
+    <ColorTemplate id="dark-borders">
+      <ColorTemplateRef id="source-dark" />
+      <ColorTemplateRef id="blending-dark" />
+      <ColorTemplateRef id="controls-borders" />
+    </ColorTemplate>
+    <ColorTemplate id="light-simple">
+      <ColorTemplateRef id="source-light" />
+      <ColorTemplateRef id="blending-light" />
+      <ColorTemplateRef id="controls-simple" />
+    </ColorTemplate>
+    <ColorTemplate id="light-borders">
+      <ColorTemplateRef id="source-light" />
+      <ColorTemplateRef id="blending-light" />
+      <ColorTemplateRef id="controls-borders" />
+    </ColorTemplate>
+  </ColorTemplates>
+</ThemesPackage>
