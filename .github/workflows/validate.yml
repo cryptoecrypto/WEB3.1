@@ -30,6 +30,10 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: node scripts/auditar-web31-html.mjs
 
+      - name: Testar bloqueio contra sincronização insegura
+        working-directory: ${{ github.workspace }}
+        run: node --test scripts/test-sincronizar-guard.test.mjs
+
       - name: Publicar relatório da auditoria HTML
         if: always()
         uses: actions/upload-artifact@v4
