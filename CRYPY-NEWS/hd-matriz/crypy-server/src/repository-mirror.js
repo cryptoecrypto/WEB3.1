@@ -16,7 +16,7 @@ const SKIP_DIRS = new Set([
   '.git','node_modules','.baby','.cache','.tmp','.venv','__pycache__',
   'dist','build','coverage','vendor','target','.next','.vite',
 ]);
-const SECRET_PATH = /(^|\\/)(\\.env(?:\\..*)?|secrets?|credentials?|private|vault|backups?|backup|wallets?|seeds?|memory|memoria|memories|profile|profiles|evidence|evidences|runtime|hd-oculto)(\\/|$)|\\.(pem|key|p12|pfx|keystore|sqlite|db)$/i;
+const SECRET_PATH = /(^|\\/)(\\.env(?:\\..*)?|secrets?|credentials?|private|vault|backups?|backup|wallets?|seeds?|memory|memoria|memories|profile|profiles|evidence|evidences|runtime|hd-oculto)(\\/|$)|(^|\\/)(Memorias|Manifest)\\.json$|\\.(pem|key|p12|pfx|keystore|sqlite|db)$/i;
 const SECRET_CONTENT = /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|client_secret\s*[:=]\s*["'][^"']{8,}/i;
 
 function classify(entry) {
