@@ -2,8 +2,26 @@ name: CRYPY — sincronização e auditoria global segura
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "App.tsx"
+      - "assets/data/crypy-page-index.json"
+      - "scripts/sincronizar-crypy-global.mjs"
+      - "scripts/validar-crypy-global.mjs"
+      - "scripts/validar-baby-chat-inline.mjs"
+      - "assets/js/**"
+      - "dev/micro-clock.js"
   pull_request:
     branches: [main]
+    paths:
+      - "index.html"
+      - "App.tsx"
+      - "assets/data/crypy-page-index.json"
+      - "scripts/sincronizar-crypy-global.mjs"
+      - "scripts/validar-crypy-global.mjs"
+      - "scripts/validar-baby-chat-inline.mjs"
+      - "assets/js/**"
+      - "dev/micro-clock.js"
   workflow_dispatch:
 permissions:
   contents: read
