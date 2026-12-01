@@ -46,10 +46,10 @@ a{color:var(--green)}.hit{padding:10px 0;border-bottom:1px solid var(--line)}cod
 const $=s=>document.querySelector(s);let token='';
 function auth(){return token?{authorization:'Bearer '+token}:{}}
 async function api(path,opts={}){const res=await fetch(path,{...opts,headers:{...auth(),...(opts.headers||{})}});const body=await res.json().catch(()=>({}));if(!res.ok)throw new Error(body.reason||body.error||'HTTP '+res.status);return body}
-function stateClass(s){return s==='synced'?'ok':(s==='partial'?'warn':'bad')}
+function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]))}\nfunction stateClass(s){return s==='synced'?'ok':(s==='partial'?'warn':'bad')}
 function render(data){
  const rows=data.repositories||[];
- $('#repos').innerHTML=rows.map(r=>'<tr><td><b>'+r.name+'</b></td><td>'+ (r.visibility||'—')+'</td><td>'+ (r.branch||'—')+'</td><td>'+ (r.totalFiles??0)+'</td><td>'+ (r.indexedFiles??0)+'</td><td class="'+stateClass(r.state)+'">'+r.state+'</td></tr>').join('');
+ $('#repos').innerHTML=rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.visibility||'—')+'</td><td>'+esc(r.branch||'—')+'</td><td>'+ (r.totalFiles??0)+'</td><td>'+ (r.indexedFiles??0)+'</td><td class="'+stateClass(r.state)+'">'+esc(r.state)+'</td></tr>').join('');
  $('#summary').innerHTML='<p><b>'+data.repositoryCount+'</b> repositórios · <span class="ok">'+data.completeRepositories+' completos</span> · <span class="warn">'+data.partialRepositories+' parciais</span> · <span class="bad">'+data.inaccessibleRepositories+' inacessíveis</span></p><p class="muted">Atualizado: '+(data.updatedAt||'—')+'</p>';
  $('#policy').textContent=JSON.stringify(data.policy||{},null,2);
 }
@@ -57,6 +57,6 @@ async function status(){const data=await api('/api/repositories/status');render(
 $('#connect').onclick=async()=>{token=$('#apiToken').value.trim();try{await status();$('#status').textContent='Conectado ao terminal.'}catch(e){token='';$('#status').textContent=e.message}}
 $('#refresh').onclick=async()=>{try{await status()}catch(e){$('#status').textContent=e.message}}
 $('#sync').onclick=async()=>{const b=$('#sync');b.disabled=true;$('#status').textContent='Sincronizando árvores e conteúdos autorizados dos oito repositórios…';try{const data=await api('/api/repositories/sync',{method:'POST'});render(data);$('#status').textContent='Sincronização finalizada. Confira os estados por repositório.'}catch(e){$('#status').textContent=e.message}finally{b.disabled=false}}
-$('#search').onclick=async()=>{try{const data=await api('/api/repositories/search?q='+encodeURIComponent($('#query').value));$('#hits').innerHTML=(data.hits||[]).map(h=>'<div class="hit"><b>'+h.repository+'/'+h.path+'</b><div class="muted">score '+h.score+' · '+h.sha+'</div><pre>'+String(h.snippet||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</pre></div>').join('')||'Nenhum resultado.'}catch(e){$('#hits').textContent=e.message}}
+$('#search').onclick=async()=>{try{const data=await api('/api/repositories/search?q='+encodeURIComponent($('#query').value));$('#hits').innerHTML=(data.hits||[]).map(h=>'<div class="hit"><b>'+esc(h.repository)+'/'+esc(h.path)+'</b><div class="muted">score '+h.score+' · '+esc(h.sha)+'</div><pre>'+esc(h.snippet||'')+'</pre></div>').join('')||'Nenhum resultado.'}catch(e){$('#hits').textContent=e.message}}
 $('#query').addEventListener('keydown',e=>{if(e.key==='Enter')$('#search').click()});
 </script></body></html>
