@@ -82,9 +82,11 @@ export class RepositoryMirror {
         const branch = repo.default_branch || 'main';
         const treeResponse = await this.github(`https://api.github.com/repos/cryptoecrypto/${encodeURIComponent(name)}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
         const tree = await treeResponse.json();
+        const previousFiles = new Map((prior?.files || []).map((file) => [file.sha, file]));
         const entries = (tree.tree || []).filter((entry) => entry.type === 'blob').map((entry) => {
           const policy = classify(entry);
-          return { path: entry.path, sha: entry.sha, size: Number(entry.size || 0), indexed: policy.indexed, reason: policy.reason };
+          const old = previousFiles.get(entry.sha);
+          return { path: entry.path, sha: entry.sha, size: Number(entry.size || 0), indexed: policy.indexed, reason: policy.reason, contentStored: !!old?.contentStored };
         });
         const pending = entries.filter((entry) => entry.indexed && !(prior?.files || []).some((old) => old.sha === entry.sha && old.contentStored));
         const failures = [];
