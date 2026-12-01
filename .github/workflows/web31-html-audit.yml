@@ -1,0 +1,34 @@
+name: WEB3.1 — auditoria integral HTML (somente leitura)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/auditar-web31-html.mjs"
+      - ".github/workflows/web31-html-audit.yml"
+      - "**/*.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Auditar todos os HTMLs e referências locais
+        run: node scripts/auditar-web31-html.mjs
+      - name: Publicar relatório completo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web31-html-audit-${{ github.run_id }}
+          path: artifacts/web31-html-audit.json
+          if-no-files-found: error
+          retention-days: 14
