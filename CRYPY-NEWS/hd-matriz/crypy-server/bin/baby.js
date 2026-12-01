@@ -25,7 +25,7 @@ function approval() {
 switch (cmd) {
   case 'status': out(await baby.status()); break;
   case 'mirror': {
-    out(await baby.repositories.sync());
+    out(await baby.run('repositories.sync', {}));
     break;
   }
   case 'mirror-status': {
@@ -33,7 +33,7 @@ switch (cmd) {
     break;
   }
   case 'mirror-search': {
-    out(await baby.repositories.search(positional.join(' '), { limit: Number(flags.limit || 30) }));
+    out(await baby.run('repositories.search', { query: positional.join(' '), limit: Number(flags.limit || 30) }));
     break;
   }
   case 'index': out(await baby.run('memory.index', { root: flags.root, label: flags.label || 'cli' })); break;
