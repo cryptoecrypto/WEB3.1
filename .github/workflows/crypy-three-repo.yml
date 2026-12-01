@@ -6,7 +6,6 @@ on:
     paths:
       - "crypy-server-bridge/**"
       - "crypy-sync/manifest.json"
-      - ".github/workflows/crypy-three-repo.yml"
   pull_request:
     branches: [main]
     paths:
