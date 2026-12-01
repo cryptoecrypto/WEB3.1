@@ -3,8 +3,15 @@ name: CRYPY three-repository integration checks
 on:
   push:
     branches: [main, "feat/**"]
+    paths:
+      - "crypy-server-bridge/**"
+      - "crypy-sync/manifest.json"
   pull_request:
     branches: [main]
+    paths:
+      - "crypy-server-bridge/**"
+      - "crypy-sync/manifest.json"
+      - ".github/workflows/crypy-three-repo.yml"
   workflow_dispatch:
 
 permissions:

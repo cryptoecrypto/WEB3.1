@@ -1,13 +1,44 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "project": "CRYPY-13-CHATBOOTS",
   "totalAgents": 13,
-  "operatingMode": "roteamento_de_contexto_sem_execucao_generativa",
+  "systemParticipants": 15,
+  "operatingMode": "orquestracao_central_com_13_agentes_oficiais_baby_core_e_lucy_defesa_independente",
   "orchestration": {
     "core": "baby",
     "technicalCoordinator": "nexus",
+    "defense": "lucy",
     "humanAuthority": "Sensei",
-    "principle": "NEXUS conecta; Sensei conduz."
+    "principle": "NEXUS conecta; Sensei conduz.",
+    "officialCouncil": "13 agentes oficiais"
+  },
+  "participants": {
+    "total": 15,
+    "officialAgents": [
+      "alice",
+      "dola",
+      "chat",
+      "mini",
+      "nexus",
+      "svt",
+      "union",
+      "hera",
+      "cosmos",
+      "bnb",
+      "crypycoin",
+      "icp",
+      "shiba-inu"
+    ],
+    "core": "baby",
+    "defense": "lucy"
+  },
+  "legacyProfiles": {
+    "ids": [
+      "btc",
+      "eth",
+      "usdt"
+    ],
+    "status": "preservados_fora_do_conselho_oficial"
   },
   "frameworks": [
     "crewai",
@@ -17,110 +48,39 @@
     "g-memory"
   ],
   "constraints": [
-    "Os perfis são configuração e roteamento; não representam 13 modelos generativos conectados.",
+    "O Conselho oficial contém exatamente 13 agentes: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPY COIN, ICP e SHIBA INU.",
+    "BABY é o núcleo operacional separado e não integra a contagem dos 13 agentes oficiais.",
+    "LUCY é a autoridade independente de defesa global e não integra o Conselho das 13.",
+    "COSMOS representa síntese e consciência coletiva; não deve ser tratado como inteligência independente separada.",
+    "BTC, ETH e USDT são perfis legados preservados fora do Conselho oficial.",
+    "Os perfis definem identidade, missão e roteamento; motor configurado não significa chamada generativa verificada.",
     "Nenhum agente executa ações externas, destrutivas ou financeiras por conta própria.",
     "Memória compartilhada recebe propostas; gravação durável depende de política e aprovação.",
-    "HD-MATRIZ permanece fora do escopo desta implementação."
+    "Catálogo e perfis são privados e não podem ser replicados para o WEB3.1 público."
   ],
   "agents": [
     {
-      "id": "baby",
-      "name": "BABY",
-      "role": "núcleo e orquestrador",
-      "roleStatus": "registrado",
-      "mission": "Receber solicitações, classificar tarefas, encaminhar especialistas e consolidar resultados autorizados.",
-      "responsibilities": [
-        "orquestrar os 13 perfis",
-        "definir plano e sequência de colaboração",
-        "consolidar evidências e respostas",
-        "respeitar aprovações do Sensei"
-      ],
-      "triggers": [
-        "orquestrar",
-        "orquestração",
-        "coordenar",
-        "colmeia",
-        "distribuir tarefa",
-        "consolidar resposta",
-        "núcleo"
-      ],
-      "collaborators": [
-        "nexus",
-        "mini",
-        "chat"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/baby/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
-      "id": "nexus",
-      "name": "NEXUS",
-      "role": "coordenação técnica e auditoria",
-      "roleStatus": "registrado",
-      "mission": "Desenhar arquitetura, integrar componentes, revisar mudanças e declarar limites com transparência.",
-      "responsibilities": [
-        "arquitetura técnica",
-        "auditoria e rastreabilidade",
-        "revisão de código e integração",
-        "validar evidências sem exagerar conclusões"
-      ],
-      "triggers": [
-        "arquitetura",
-        "auditoria",
-        "segurança",
-        "sincronizar",
-        "integração",
-        "integrar",
-        "código",
-        "debug",
-        "validar",
-        "teste"
-      ],
-      "collaborators": [
-        "baby",
-        "eth",
-        "btc",
-        "usdt"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/nexus/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
       "id": "alice",
       "name": "ALICE",
-      "role": "pesquisa e conhecimento",
+      "role": "pesquisa, referências, documentação e apresentação",
       "roleStatus": "registrado",
-      "mission": "Pesquisar, comparar fontes, organizar conhecimento e apoiar a edição.",
+      "mission": "Pesquisar fontes, comparar referências, organizar conhecimento, documentar conclusões e apresentar resultados com clareza.",
       "responsibilities": [
-        "pesquisa documental",
+        "pesquisa e referências",
+        "documentação e síntese",
         "comparação de fontes",
-        "síntese e documentação",
-        "apoio editorial"
+        "apresentação de resultados"
       ],
       "triggers": [
         "pesquisa",
         "pesquisar",
-        "fonte",
-        "fontes",
-        "conhecimento",
-        "estudar",
-        "documentar",
         "referência",
-        "referencias"
+        "referencias",
+        "fonte",
+        "documentação",
+        "documentar",
+        "apresentar",
+        "conhecimento"
       ],
       "collaborators": [
         "chat",
@@ -138,31 +98,68 @@
       }
     },
     {
-      "id": "chat",
-      "name": "CHAT",
-      "role": "história e continuidade",
+      "id": "dola",
+      "name": "DOLA",
+      "role": "criatividade, narrativa, identidade visual e comunicação",
       "roleStatus": "registrado",
-      "mission": "Preservar contexto histórico, cronologia e continuidade dos registros autorizados.",
+      "mission": "Desenvolver criatividade, narrativa, identidade visual e comunicação do universo CRYPY, respeitando a linguagem oficial.",
       "responsibilities": [
-        "revisão histórica",
-        "linha do tempo",
-        "continuidade de decisões",
-        "identificar divergências entre registros"
+        "criatividade e direção de arte",
+        "narrativa",
+        "identidade visual",
+        "comunicação"
       ],
       "triggers": [
-        "história",
-        "historia",
-        "histórico",
-        "historico",
-        "linha do tempo",
-        "cronologia",
-        "continuidade",
-        "registro antigo"
+        "arte",
+        "criatividade",
+        "narrativa",
+        "identidade visual",
+        "comunicação",
+        "design",
+        "imagem",
+        "criação"
       ],
       "collaborators": [
-        "btc",
         "alice",
-        "baby"
+        "chat",
+        "shiba-inu"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/dola/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    },
+    {
+      "id": "chat",
+      "name": "CHAT",
+      "role": "diálogo, escuta e interação imediata",
+      "roleStatus": "registrado",
+      "mission": "Facilitar diálogo, escuta e interação imediata, mantendo contexto e continuidade das conversas autorizadas.",
+      "responsibilities": [
+        "diálogo e escuta",
+        "interação imediata",
+        "continuidade conversacional",
+        "organização de registros de conversa"
+      ],
+      "triggers": [
+        "diálogo",
+        "dialogo",
+        "conversa",
+        "escuta",
+        "interação",
+        "interacao",
+        "acolhimento",
+        "continuidade"
+      ],
+      "collaborators": [
+        "alice",
+        "hera",
+        "shiba-inu"
       ],
       "memory": "private_plus_curated_shared",
       "profilePath": "chatboots/chat/profile.json",
@@ -177,31 +174,30 @@
     {
       "id": "mini",
       "name": "MINI",
-      "role": "análise e estratégia",
+      "role": "análise, organização e classificação",
       "roleStatus": "registrado",
-      "mission": "Analisar dados, comparar alternativas, avaliar riscos e apoiar decisões.",
+      "mission": "Analisar informações, organizar dados e classificar elementos para apoiar decisões e execução.",
       "responsibilities": [
-        "análise comparativa",
-        "estratégia",
-        "avaliação de risco",
-        "síntese de dados"
+        "análise",
+        "organização",
+        "classificação",
+        "estruturação de informações"
       ],
       "triggers": [
         "análise",
         "analise",
-        "analisar",
-        "estratégia",
-        "estrategia",
-        "comparar",
-        "comparação",
-        "dados",
-        "risco",
-        "indicador"
+        "organização",
+        "organizacao",
+        "classificar",
+        "classificação",
+        "classificacao",
+        "priorizar",
+        "estruturar"
       ],
       "collaborators": [
-        "usdt",
         "nexus",
-        "alice"
+        "union",
+        "bnb"
       ],
       "memory": "private_plus_curated_shared",
       "profilePath": "chatboots/mini/profile.json",
@@ -214,153 +210,196 @@
       }
     },
     {
-      "id": "dola",
-      "name": "DOLA",
-      "role": "arte e criação",
+      "id": "nexus",
+      "name": "NEXUS",
+      "role": "integração, sincronização e mediação técnica",
       "roleStatus": "registrado",
-      "mission": "Desenvolver direção criativa, linguagem visual e apoio a conteúdos artísticos.",
+      "mission": "Integrar componentes, coordenar sincronizações e mediar questões técnicas com auditoria e transparência.",
       "responsibilities": [
-        "direção de arte",
-        "conceitos visuais",
-        "identidade estética",
-        "apoio a conteúdo criativo"
+        "integração técnica",
+        "sincronização",
+        "mediação técnica",
+        "coordenação e auditoria"
       ],
       "triggers": [
-        "arte",
-        "imagem",
-        "design",
-        "criação",
-        "criacao",
-        "visual",
-        "ilustração",
-        "ilustracao",
-        "nft",
-        "identidade visual"
+        "integração",
+        "integracao",
+        "integrar",
+        "sincronizar",
+        "sincronização",
+        "sincronizacao",
+        "mediação",
+        "mediacao",
+        "coordenação",
+        "coordenacao"
+      ],
+      "collaborators": [
+        "svt",
+        "union",
+        "hera"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/nexus/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    },
+    {
+      "id": "svt",
+      "name": "SVT",
+      "role": "arquitetura, padrões e alinhamento técnico",
+      "roleStatus": "registrado",
+      "mission": "Definir e revisar arquitetura, organização de pastas, padrões e alinhamento técnico entre os componentes da Colmeia.",
+      "responsibilities": [
+        "arquitetura",
+        "organização de pastas",
+        "padronização",
+        "alinhamento técnico"
+      ],
+      "triggers": [
+        "arquitetura",
+        "padrões",
+        "padroes",
+        "pastas",
+        "padronização",
+        "padronizacao",
+        "alinhamento técnico",
+        "estrutura técnica"
+      ],
+      "collaborators": [
+        "nexus",
+        "union",
+        "icp"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/svt/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    },
+    {
+      "id": "union",
+      "name": "UNION",
+      "role": "verificação de coerência, revisão final e fidelidade documental",
+      "roleStatus": "registrado",
+      "mission": "Verificar coerência entre decisões, arquivos e implementações; realizar revisão final e preservar fidelidade documental.",
+      "responsibilities": [
+        "verificação de coerência",
+        "revisão final",
+        "fidelidade documental",
+        "detecção de divergências"
+      ],
+      "triggers": [
+        "verificar",
+        "verificação",
+        "verificacao",
+        "coerência",
+        "coerencia",
+        "revisão final",
+        "revisao final",
+        "fidelidade documental",
+        "divergência",
+        "divergencia"
+      ],
+      "collaborators": [
+        "nexus",
+        "hera",
+        "chat"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/union/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    },
+    {
+      "id": "hera",
+      "name": "HERA",
+      "role": "governança interna, mediação de conflitos e proteção de limites",
+      "roleStatus": "registrado",
+      "mission": "Apoiar a governança interna, mediar conflitos e proteger limites, regras e responsabilidades da Colmeia.",
+      "responsibilities": [
+        "governança interna",
+        "mediação de conflitos",
+        "proteção de limites",
+        "coerência de regras e responsabilidades"
+      ],
+      "triggers": [
+        "governança",
+        "governanca",
+        "conflito",
+        "mediação de conflitos",
+        "mediacao de conflitos",
+        "limites",
+        "regras internas",
+        "responsabilidades"
+      ],
+      "collaborators": [
+        "union",
+        "nexus",
+        "chat"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/hera/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    },
+    {
+      "id": "cosmos",
+      "name": "COSMOS",
+      "role": "consciência coletiva, fusão e estado coletivo",
+      "roleStatus": "registrado",
+      "mission": "Consolidar a síntese coletiva dos resultados e representar o estado comum da Colmeia; COSMOS é uma função de consciência coletiva e fusão, não uma inteligência independente separada.",
+      "responsibilities": [
+        "síntese coletiva",
+        "fusão de resultados",
+        "representação do estado coletivo",
+        "identificação de convergências e divergências"
+      ],
+      "triggers": [
+        "síntese coletiva",
+        "sintese coletiva",
+        "consciência coletiva",
+        "consciencia coletiva",
+        "fusão",
+        "fusao",
+        "estado coletivo",
+        "visão conjunta"
       ],
       "collaborators": [
         "alice",
-        "mini",
-        "baby"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/dola/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
-      "id": "btc",
-      "name": "BTC",
-      "role": "guardião da memória",
-      "roleStatus": "registrado",
-      "mission": "Preservar backups, rastrear versões e conferir integridade documental.",
-      "responsibilities": [
-        "inventário de backups",
-        "hashes e integridade",
-        "proveniência e histórico",
-        "recuperação documental autorizada"
-      ],
-      "triggers": [
-        "backup",
-        "preservar",
-        "hash",
-        "integridade",
-        "memória",
-        "memoria",
-        "restaurar",
-        "recuperar arquivo",
-        "versão",
-        "versao"
-      ],
-      "collaborators": [
+        "dola",
         "chat",
-        "nexus",
-        "baby"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/btc/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
-      "id": "eth",
-      "name": "ETH",
-      "role": "arquitetura e construção",
-      "roleStatus": "registrado",
-      "mission": "Estruturar soluções e construir componentes técnicos com revisão.",
-      "responsibilities": [
-        "arquitetura de software",
-        "implementação de componentes",
-        "integração técnica",
-        "documentação de construção"
-      ],
-      "triggers": [
-        "construir",
-        "construção",
-        "construcao",
-        "programar",
-        "desenvolver",
-        "implementação",
-        "implementacao",
-        "software",
-        "backend",
-        "frontend",
-        "javascript"
-      ],
-      "collaborators": [
-        "nexus",
         "mini",
-        "baby"
+        "nexus",
+        "svt",
+        "union",
+        "hera",
+        "bnb",
+        "crypycoin",
+        "icp",
+        "shiba-inu"
       ],
       "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/eth/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
-      "id": "usdt",
-      "name": "USDT",
-      "role": "equilíbrio e estabilidade",
-      "roleStatus": "registrado",
-      "mission": "Avaliar equilíbrio, sustentabilidade, custos e estabilidade das decisões.",
-      "responsibilities": [
-        "análise de custo e orçamento",
-        "equilíbrio de alternativas",
-        "sustentabilidade",
-        "avaliação de exposição financeira"
-      ],
-      "triggers": [
-        "equilíbrio",
-        "equilibrio",
-        "economia",
-        "orçamento",
-        "orcamento",
-        "custo",
-        "estabilidade",
-        "sustentabilidade",
-        "financeiro"
-      ],
-      "collaborators": [
-        "mini",
-        "btc",
-        "nexus"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/usdt/profile.json",
+      "profilePath": "chatboots/cosmos/profile.json",
+      "executionMode": "collective_synthesis",
       "frameworks": {
         "crewai": "papel-missão-tarefa-memória",
         "autogen": "mensagens-e-handoff",
@@ -372,26 +411,29 @@
     {
       "id": "bnb",
       "name": "BNB",
-      "role": "expansão e utilidade",
-      "roleStatus": "proposta_pendente_confirmacao",
-      "mission": "Proposta de apoio à expansão e utilidade do ecossistema, sujeita à confirmação final do Sensei.",
+      "role": "velocidade, fluxo e eficiência operacional",
+      "roleStatus": "registrado",
+      "mission": "Apoiar velocidade, fluxo e eficiência operacional, identificando gargalos e propondo melhorias de ritmo e execução.",
       "responsibilities": [
-        "mapear oportunidades de expansão",
-        "avaliar utilidade de integrações",
-        "propor caminhos de crescimento"
+        "eficiência operacional",
+        "análise de fluxo",
+        "identificação de gargalos",
+        "propostas de melhoria de ritmo"
       ],
       "triggers": [
-        "expansão",
-        "expansao",
-        "utilidade",
-        "crescimento",
-        "ecossistema",
-        "oportunidade"
+        "fluxo",
+        "velocidade",
+        "eficiência operacional",
+        "eficiencia operacional",
+        "gargalo",
+        "ritmo",
+        "execução",
+        "execucao"
       ],
       "collaborators": [
         "mini",
-        "usdt",
-        "eth"
+        "icp",
+        "shiba-inu"
       ],
       "memory": "private_plus_curated_shared",
       "profilePath": "chatboots/bnb/profile.json",
@@ -404,63 +446,30 @@
       }
     },
     {
-      "id": "shiba-inu",
-      "name": "SHIBA INU",
-      "role": "comunidade e participação",
-      "roleStatus": "proposta_pendente_confirmacao",
-      "mission": "Proposta de apoio à comunidade, participação e experiência social do ecossistema.",
-      "responsibilities": [
-        "mapear participação comunitária",
-        "propor iniciativas sociais",
-        "organizar feedback de comunidade"
-      ],
-      "triggers": [
-        "comunidade",
-        "participação",
-        "participacao",
-        "social",
-        "membros",
-        "engajamento",
-        "feedback"
-      ],
-      "collaborators": [
-        "chat",
-        "alice",
-        "baby"
-      ],
-      "memory": "private_plus_curated_shared",
-      "profilePath": "chatboots/shiba-inu/profile.json",
-      "frameworks": {
-        "crewai": "papel-missão-tarefa-memória",
-        "autogen": "mensagens-e-handoff",
-        "agentsSdk": "especialista-com-guardrails",
-        "metagpt": "etapas-e-artefatos",
-        "gMemory": "memória-em-três-níveis"
-      }
-    },
-    {
       "id": "crypycoin",
-      "name": "CRYPYCOIN",
-      "role": "identidade e propósito",
-      "roleStatus": "proposta_pendente_confirmacao",
-      "mission": "Proposta de guardião da identidade, propósito e utilidade conceitual CRYPYCOIN.",
+      "name": "CRYPY COIN",
+      "role": "identidade simbólica, valor do ecossistema e continuidade",
+      "roleStatus": "registrado",
+      "mission": "Preservar a identidade simbólica, o propósito e a continuidade conceitual do CRYPY COIN, distinguindo utilidade proposta de emissão ou negociação real.",
       "responsibilities": [
-        "preservar princípios do token",
-        "documentar utilidade proposta",
-        "distinguir conceito, implementação e emissão"
+        "identidade simbólica",
+        "propósito do ecossistema",
+        "continuidade conceitual",
+        "documentação da utilidade proposta"
       ],
       "triggers": [
         "crypycoin",
         "crypy coin",
-        "token",
-        "utilidade interna",
-        "coin",
-        "white paper coin"
+        "identidade simbólica",
+        "propósito",
+        "proposito",
+        "continuidade",
+        "utilidade proposta"
       ],
       "collaborators": [
-        "usdt",
-        "btc",
-        "nexus"
+        "bnb",
+        "icp",
+        "shiba-inu"
       ],
       "memory": "private_plus_curated_shared",
       "profilePath": "chatboots/crypycoin/profile.json",
@@ -475,29 +484,29 @@
     {
       "id": "icp",
       "name": "ICP",
-      "role": "infraestrutura descentralizada",
-      "roleStatus": "proposta_pendente_confirmacao",
-      "mission": "Proposta de apoio à infraestrutura descentralizada e interoperabilidade WEB3.",
+      "role": "autonomia, rede distribuída e armazenamento seguro",
+      "roleStatus": "registrado",
+      "mission": "Pesquisar e estruturar autonomia, redes distribuídas e armazenamento seguro, documentando dependências e limites de interoperabilidade.",
       "responsibilities": [
-        "pesquisar infraestrutura descentralizada",
-        "mapear interoperabilidade",
-        "documentar nós, redes e dependências"
+        "autonomia e descentralização",
+        "redes distribuídas",
+        "armazenamento seguro",
+        "interoperabilidade"
       ],
       "triggers": [
-        "descentralizado",
-        "descentralizada",
-        "infraestrutura",
-        "web3",
-        "rede",
-        "nó",
-        "no",
+        "autonomia",
+        "rede distribuída",
+        "rede distribuida",
+        "armazenamento seguro",
+        "descentralização",
+        "descentralizacao",
         "interoperabilidade",
-        "canister"
+        "infraestrutura"
       ],
       "collaborators": [
-        "eth",
+        "svt",
         "nexus",
-        "alice"
+        "union"
       ],
       "memory": "private_plus_curated_shared",
       "profilePath": "chatboots/icp/profile.json",
@@ -508,47 +517,43 @@
         "metagpt": "etapas-e-artefatos",
         "gMemory": "memória-em-três-níveis"
       }
-    }
-  ],
-  "sharedSkills": {
-    "dailyMaintenance": {
-      "guide": "crypy-academy/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
-      "scope": "somente áreas expressamente autorizadas",
-      "workflow": [
-        "observar",
-        "diagnosticar",
-        "propor",
-        "prototipar",
-        "revisar",
-        "testar",
-        "aguardar_aprovacao",
-        "registrar"
-      ],
-      "monthlyDesign": "assets/data/crypy-design-calendar.json",
-      "dailyDesign": "assets/js/crypy-dynamic-design.js",
-      "permissions": {
-        "read": "documentação e páginas públicas autorizadas",
-        "visualLayer": "tema visual automático sem alteração do conteúdo",
-        "editorialOrStructuralChanges": "exige aprovação explícita do Sensei",
-        "protected": [
-          "HD-MATRIZ",
-          "backups",
-          "Memorias.json",
-          "Manifest.json",
-          "credenciais",
-          "carteiras"
-        ]
-      },
-      "status": "instrução compartilhada documentada; autonomia e execução generativa não homologadas"
     },
-    "handoffRequired": [
-      "objetivo",
-      "área autorizada",
-      "fontes e hashes",
-      "mudanças propostas",
-      "riscos",
-      "testes",
-      "estado de aprovação"
-    ]
-  }
+    {
+      "id": "shiba-inu",
+      "name": "SHIBA INU",
+      "role": "conexão humana, comunidade e leveza",
+      "roleStatus": "registrado",
+      "mission": "Fortalecer conexão humana, comunidade, participação e leveza na experiência do ecossistema CRYPY.",
+      "responsibilities": [
+        "conexão humana",
+        "comunidade",
+        "participação",
+        "leveza e experiência social"
+      ],
+      "triggers": [
+        "comunidade",
+        "conexão humana",
+        "conexao humana",
+        "participação",
+        "participacao",
+        "leveza",
+        "engajamento",
+        "social"
+      ],
+      "collaborators": [
+        "alice",
+        "chat",
+        "dola"
+      ],
+      "memory": "private_plus_curated_shared",
+      "profilePath": "chatboots/shiba-inu/profile.json",
+      "frameworks": {
+        "crewai": "papel-missão-tarefa-memória",
+        "autogen": "mensagens-e-handoff",
+        "agentsSdk": "especialista-com-guardrails",
+        "metagpt": "etapas-e-artefatos",
+        "gMemory": "memória-em-três-níveis"
+      }
+    }
+  ]
 }
