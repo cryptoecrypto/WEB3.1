@@ -26,4 +26,4 @@ test("API global do relógio resolve o fuso por identificador",()=>{const value=
 
 const babyConsole=await readFile(new URL("../chatboot-baby-ia.html",import.meta.url),"utf8");
 test("painel BABY chama API autenticada e mantém custo sob confirmação",()=>{assert.match(babyConsole,/\/api\/agents\/status/);assert.match(babyConsole,/\/api\/agents\/plan/);assert.match(babyConsole,/\/api\/agents\/run/);assert.match(babyConsole,/confirmCost:true/);assert.doesNotMatch(babyConsole,/new Function\s*\(|Function\s*\(/);});
-test("todos os scripts inline do painel têm sintaxe válida",()=>{const scripts=[...babyConsole.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];for(const [,code] of scripts){if(code.trim())new vm.Script(code);}});
+test("todos os scripts inline do painel têm sintaxe válida",()=>{const scripts=[...babyConsole.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];for(const [,code] of scripts){if(code.trim())new vm.Script(code);}});
