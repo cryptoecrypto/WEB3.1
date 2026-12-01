@@ -2179,13 +2179,14 @@ async function loadRepositoryEntries(){
 async function initializePortal(){
  const entries=await loadRepositoryEntries();
 const official=[
+ ["CRYPY QUANTUM","comeia-quantum-ia.html"],
  ["CRYPY INFINYT","CRYPY-INFINYT"],
  ["CRYPY NEWS","CRYPY-NEWS"],
  ["ESQUADRÃO DAS CORES","ESQUADRÃO-DAS-CORES"],
  ["CRYPY ACADEMY","CRYPY-ACADEMY"],
  ["BIOGRAFIA","BIOGRAFIA"],
  ["MUSEU DIGITAL","MUSEU-DIGITAL"],
- ["ART FIGURE/MARKETPLACE","ART-FIGURE-MARKETPLACE"],
+ ["ART FIGURE / MARKETPLACE","ART-FIGURE-MARKETPLACE"],
  ["NFT COLLECTION","NFT-COLLECTION"],
  ["CRYPY-GAMES-ARCADE","CRYPY-GAMES-ARCADE"],
  ["BABY-IA","BABY-IA"],
@@ -2303,19 +2304,20 @@ function isHiddenGlobalMenuPath(path){
   /^memory-boost(?:-baby)?\.html$/.test(file);
 }
 const menuGroups=[
- {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
- {label:"02 — NFT-COLLECTION",root:"NFT-COLLECTION"},
- {label:"03 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
- {label:"04 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
- {label:"05 — BIOGRAFIA",root:"BIOGRAFIA"},
- {label:"06 — CRYPY NEWS",root:"CRYPY-NEWS"},
+ {label:"01 — CRYPY QUANTUM",paths:["comeia-quantum-ia.html","PROCESSOR-QUANTUM.html","QUANTUM-COLIDER.html","colisor-quantum.html","SSD-QUANTUM.html","painel-rgb-quantum.html","quantum-binarie.html"]},
+ {label:"02 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
+ {label:"03 — CRYPY NEWS",root:"CRYPY-NEWS"},
+ {label:"04 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
+ {label:"05 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
+ {label:"06 — BIOGRAFIA",root:"BIOGRAFIA"},
  {label:"07 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
- {label:"08 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
- {label:"09 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
- {label:"10 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
- {label:"11 — BABY I.A.",root:"BABY-IA"},
- {label:"12 — WHITE PAPER",root:"CRYPY-COIN"},
- {label:"13 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]}
+ {label:"08 — ART FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"09 — NFT COLLECTION",root:"NFT-COLLECTION"},
+ {label:"10 — CRYPY-GAMES-ARCADE",root:"CRYPY-GAMES-ARCADE"},
+ {label:"11 — BABY-IA",root:"BABY-IA"},
+ {label:"12 — CRYPY-COIN",root:"CRYPY-COIN",exclude:["CRYPY-COIN/white-paper.html"]},
+ {label:"13 — CONTATO",root:"CONTATO"},
+ {label:"14 — WHITE PAPER",paths:["CRYPY-COIN/white-paper.html"]}
 ];
 menuGroups.forEach(group=>{
  const paths=group.paths||entries
