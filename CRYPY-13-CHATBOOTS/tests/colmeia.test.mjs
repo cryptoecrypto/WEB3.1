@@ -9,7 +9,7 @@ const registry=JSON.parse(await readFile(new URL("../config/agents.json",import.
 test("catálogo contém exatamente as 13 identidades oficiais",()=>{assert.equal(registry.agents.length,13);assert.equal(new Set(registry.agents.map(a=>a.id)).size,13);assert.deepEqual(registry.agents.map(a=>a.id).sort(),["alice","dola","chat","mini","nexus","svt","union","hera","cosmos","bnb","crypycoin","icp","shiba-inu"].sort());assert.equal(registry.systemParticipants,15);assert.equal(registry.participants.core,"baby");assert.equal(registry.participants.defense,"lucy");assert.equal(validateRegistry(registry),true);});
 test("BABY e LUCY ficam fora dos 13; NEXUS coordena o Conselho",()=>{const router=createRouter(registry);const r=router.route("");assert.equal(r.orchestrator.id,"baby");assert.equal(r.coordinator.id,"nexus");assert.equal(r.defenseAuthority.id,"lucy");assert.equal(router.list().some(a=>a.id==="baby"||a.id==="lucy"),false);assert.equal(router.list().length,13);});
 test("pesquisa encaminha para ALICE",()=>{assert.equal(createRouter(registry).route("pesquisar fontes e documentar conhecimento").primary.id,"alice");});
-test("história encaminha para CHAT",()=>{assert.equal(createRouter(registry).route("linha do tempo e histórico").primary.id,"chat");});
+test("conversa e diálogo encaminham para CHAT",()=>{assert.equal(createRouter(registry).route("conversa e diálogo").primary.id,"chat");});
 test("armazenamento seguro encaminha para ICP",()=>{assert.equal(createRouter(registry).route("armazenamento seguro e rede distribuída").primary.id,"icp");});
 test("criação visual encaminha para DOLA",()=>{assert.equal(createRouter(registry).route("criar imagem e design").primary.id,"dola");});
 
