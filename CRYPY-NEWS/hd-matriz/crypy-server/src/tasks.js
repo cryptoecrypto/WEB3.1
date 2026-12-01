@@ -35,6 +35,24 @@ export const TASKS = {
     },
   },
 
+  'repositories.sync': {
+    capability: 'C2', destructive: false,
+    description: 'Sincroniza em modo somente leitura os oito repositórios oficiais da Colmeia.',
+    async run(ctx) {
+      const result = await ctx.repositories.sync();
+      return { ok: result.completeRepositories + result.partialRepositories > 0, summary: `${result.completeRepositories} completos, ${result.partialRepositories} parciais, ${result.inaccessibleRepositories} inacessíveis de ${result.repositoryCount}`, data: result };
+    },
+  },
+
+  'repositories.search': {
+    capability: 'C1', destructive: false,
+    description: 'Pesquisa conteúdo textual autorizado no espelho global dos repositórios.',
+    async run(ctx, opts) {
+      const result = await ctx.repositories.search(opts.query || '', { limit: opts.limit || 30 });
+      return { ok: !result.reason, summary: `${result.total || 0} resultados no espelho da Colmeia`, data: result };
+    },
+  },
+
   'memory.relations': {
     capability: 'C1', destructive: false,
     description: 'Extrai o grafo de dependências entre módulos (import/require/script src).',
