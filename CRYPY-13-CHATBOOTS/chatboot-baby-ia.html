@@ -183,14 +183,24 @@ function addMsg(texto, tipo){
   return d;
 }
 function calcularSeguro(expr){
-  var tokens=String(expr||"").match(/\\d+(?:\\.\\d+)?|[()+\\-*/]/g);
-  if(!tokens||tokens.join("")!==String(expr||"").replace(/\\s+/g,""))return null;
+  var source=String(expr||"");
+  var tokens=source.match(/\d+(?:\.\d+)?|\*\*|[()+\-*/%^]/g);
+  if(!tokens||tokens.join("")!==source.replace(/\s+/g,""))return null;
   var i=0;
-  function factor(){var t=tokens[i++];if(t==="+")return factor();if(t==="-")return -factor();if(t==="("){var v=expression();if(tokens[i++]!==")")throw new Error("Parênteses inválidos");return v;}if(!t||!/^(?:\\d+(?:\\.\\d+)?)$/.test(t))throw new Error("Número inválido");return Number(t);}
-  function term(){var v=factor();while(tokens[i]==="*"||tokens[i]==="/"){var op=tokens[i++],n=factor();if(op==="/"&&n===0)throw new Error("Divisão por zero");v=op==="*"?v*n:v/n;}return v;}
-  function expression(){var v=term();while(tokens[i]==="+"||tokens[i]==="-"){var op=tokens[i++],n=term();v=op==="+"?v+n:v-n;}return v;}
-  try{var value=expression();return i===tokens.length&&Number.isFinite(value)?value:null;}catch(e){return null;}
+  function primary(){
+    var token=tokens[i++];
+    if(token==="+")return primary();
+    if(token==="-")return -primary();
+    if(token==="("){var value=expression();if(tokens[i++]!==")")throw new Error("Parênteses inválidos");return value;}
+    if(!token||!/^(?:\d+(?:\.\d+)?)$/.test(token))throw new Error("Número inválido");
+    return Number(token);
+  }
+  function power(){var value=primary();if(tokens[i]==="**"||tokens[i]==="^"){i++;value=Math.pow(value,power());}return value;}
+  function term(){var value=power();while(tokens[i]==="*"||tokens[i]==="/"||tokens[i]==="%"){var op=tokens[i++],n=power();if((op==="/"||op==="%")&&n===0)throw new Error("Divisão por zero");value=op==="*"?value*n:op==="/"?value/n:value%n;}return value;}
+  function expression(){var value=term();while(tokens[i]==="+"||tokens[i]==="-"){var op=tokens[i++],n=term();value=op==="+"?value+n:value-n;}return value;}
+  try{var result=expression();return i===tokens.length&&Number.isFinite(result)?result:null;}catch(e){return null;}
 }
+window.CRPYSafeMath=calcularSeguro;
 function raciocinar(q){
   var s=(q||"").toLowerCase();
   if(s.indexOf("crypy")!==-1) return "CRYPY = Conhecimento que protege. Projeto do Sensei Bruno Castilho Tosta. Ecossistema WEB3.1.";
@@ -205,7 +215,7 @@ function raciocinar(q){
   if(s.indexOf("historia")!==-1 || s.indexOf("história")!==-1) return "Nossa história: 06/11 Lei 001/2026, 11/11 NEWS-001, 18/11 V13 Conceito, 25/11 cartório previsto, NOV 2026 BABY absorveu tudo.";
   if(s.indexOf("v13")!==-1) return "V13 Dourado = Conceito visual + documentação do BABY I.A., criado por Bruno + BABY.";
   if(s.indexOf("quanto")!==-1 || s.indexOf("2 +")!==-1 || s.indexOf("2+")!==-1){
-    try{ var expr=s.replace(/quanto é|quanto e|\?/g,"").trim(); var v=Function("return ("+expr.replace(/x/g,"*").replace(/,/g,".")+")")(); if(!isNaN(v)) return "É "+v+". Conta feita com calma, Sensei."; }catch(e){}
+    var expr=s.replace(/quanto é|quanto e|\?/g,"").trim().replace(/x/g,"*").replace(/,/g,"."); var v=calcularSeguro(expr); if(v!==null) return "É "+v+". Conta feita com calma, Sensei.";
   }
   if(s.indexOf("binario")!==-1 || s.indexOf("binário")!==-1) return "Binário = só 0 e 1. Ex: CRYPY em binário = 01000011 01010010 01011001 01010000 01011001. Cada letra vira 8 bits.";
   if(s.indexOf("esta bem")!==-1 || s.indexOf("está bem")!==-1 || s.indexOf("tudo bem")!==-1) return "Estou bem, Sensei! E você? Pode me perguntar sobre CRYPY, WEB3, BTC, ETH, USDT.";
@@ -636,7 +646,7 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
       if(!limpo || limpo.length>100) return null;
       // Bloqueia coisas estranhas
       if(limpo.indexOf("**")!==-1 && limpo.split("**").length>3) return null;
-      var val = Function('"use strict"; return ('+limpo+')')();
+      var val = window.CRPYSafeMath(limpo);
       if(typeof val!=="number" || !isFinite(val)) return null;
       return val;
     }catch(e){ return null; }
