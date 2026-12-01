@@ -48,7 +48,7 @@ html,body{height:100%;background:#000;color:#eafff3;font-family:system-ui,-apple
 <body>
 <div id="topo"><div class="logo">B</div><div><b>BABY I.A</b><span>● Online • Aprendendo com você</span></div></div>
 <div id="status">Carregando BABY e a Colmeia…</div>
-<section id="colmeia-console" aria-label="Conexão da Colmeia"><div class="cc-head"><b>🐝 COLMEIA CRYPY · 13 PERFIS</b><span id="colmeia-status">INICIALIZANDO</span></div><div class="cc-note" id="colmeia-note">Perfis e encaminhamento local. Modelos generativos externos dependem de backend e credenciais.</div><div id="colmeia-agents"></div><div id="baby-world-clock"></div></section>
+<section id="colmeia-console" aria-label="Conexão da Colmeia"><div class="cc-head"><b>🐝 COLMEIA CRYPY · 13 PERFIS</b><span id="colmeia-status">INICIALIZANDO</span></div><div class="cc-note" id="colmeia-note">Perfis e encaminhamento local. Modelos generativos externos dependem de backend e credenciais.</div><div id="baby-server-health" role="status" aria-live="polite" style="font-size:10px;color:#a4cbb5;margin:5px 0">BABY SERVER: AGUARDANDO VERIFICAÇÃO</div><div id="colmeia-agents"></div><div id="baby-world-clock"></div></section>
 <div id="espelho"></div>
 <div id="msgs"></div>
 
@@ -65,6 +65,7 @@ html,body{height:100%;background:#000;color:#eafff3;font-family:system-ui,-apple
 <script src="CRYPY-13-CHATBOOTS/baby-core/browser-adapter.js"></script>
 <script src="CRYPY-13-CHATBOOTS/collaboration-bus.js"></script>
 <script src="CRYPY-13-CHATBOOTS/world-clock.js"></script>
+<script src="CRYPY-13-CHATBOOTS/baby-core/server-connection.js"></script>
 <script src="assets/js/baby-knowledge-sync.js"></script>
 <script>(function(){ "use strict"; var status=document.getElementById("colmeia-status"),note=document.getElementById("colmeia-note"),list=document.getElementById("colmeia-agents"); function start(){var api=window.CRPYColmeia;if(!api||api.state!=="pronto"||!window.CRPYColmeiaBus||!window.BABYWorldClock){if(status)status.textContent="AGUARDANDO COMPONENTES";return;}var profiles=api.list();window.CRPYColmeiaBusInstance=window.CRPYColmeiaBus.createBus({agents:profiles});if(list){list.textContent="";profiles.forEach(function(p){var tag=document.createElement("span");tag.textContent=p.name+" · perfil";tag.title=p.role;list.appendChild(tag);});}var s=window.CRPYColmeiaBusInstance.status();if(status)status.textContent=s.connectedProfiles+"/13 PERFIS NO BARRAMENTO";if(note)note.textContent="Barramento local ativo; distribuição lógica para os 13 perfis. Modelos independentes: "+s.modelEndpointsConnected+"/13 conectados. Perfil carregado não significa IA generativa ativa.";var clock=document.getElementById("baby-world-clock");if(clock&&!clock.dataset.mounted){window.BABYWorldClock.mount(clock);clock.dataset.mounted="1";}window.dispatchEvent(new CustomEvent("crypy:colmeia:ready",{detail:s}));}if(window.CRPYColmeia&&window.CRPYColmeia.ready)window.CRPYColmeia.ready.then(start);else window.addEventListener("load",start,{once:true});})();</script>
 <script>
