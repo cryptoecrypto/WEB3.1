@@ -9,6 +9,7 @@ import { LedgerError } from './ledger.js';
 import { PolicyError } from './policy.js';
 import { RegistryError } from './registry.js';
 import { BusError } from './bus.js';
+import { RepositoryMirror } from './repository-mirror.js';
 
 const MAX_BODY = 1024 * 1024;
 
@@ -37,6 +38,7 @@ async function readBody(req) {
 export async function createServer({ baby = null, ...overrides } = {}) {
   const b = baby || (await createBaby(overrides));
   const indexFile = path.join(b.config.projectRoot, 'public', 'index.html');
+  const repositoryMirror = new RepositoryMirror({ dataDir: b.config.dataDir });
 
   const allowedOrigins = new Set((process.env.CRYPY_ALLOWED_ORIGINS || 'https://cryptoecrypto.github.io')
     .split(',').map((origin) => origin.trim()).filter(Boolean));
@@ -67,6 +69,11 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       if (a.length !== e.length || !timingSafeEqual(a, e)) return json(res, 401, { ok: false, code: 'UNAUTHORIZED', reason: 'Token de acesso ausente ou inválido.' });
     }
     try {
+      if (req.method === 'GET' && p === '/repositories') {
+        const html = await fsp.readFile(path.join(b.config.projectRoot, 'public', 'repositories.html'), 'utf8');
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+        return res.end(html);
+      }
       if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
         const html = await fsp.readFile(indexFile, 'utf8');
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
@@ -74,6 +81,15 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       }
       if (req.method === 'GET' && p === '/health') return json(res, 200, { ok: true, version: b.version, now: new Date().toISOString() });
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
+      if (req.method === 'GET' && p === '/api/repositories/status') return json(res, 200, await repositoryMirror.status());
+      if (req.method === 'GET' && p === '/api/repositories/search') {
+        return json(res, 200, await repositoryMirror.search(url.searchParams.get('q') || '', { limit: Number(url.searchParams.get('limit') || 30) }));
+      }
+      if (req.method === 'POST' && p === '/api/repositories/sync') {
+        const result = await repositoryMirror.sync();
+        await b.audit.append({ action: 'repositories.sync', target: 'colmeia', ok: true, detail: { repositoryCount: result.repositoryCount, complete: result.completeRepositories, partial: result.partialRepositories, inaccessible: result.inaccessibleRepositories } });
+        return json(res, 200, result);
+      }
       if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
       if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
       if (req.method === 'GET' && p === '/api/memory/search') {
