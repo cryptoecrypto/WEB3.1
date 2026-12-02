@@ -12,14 +12,14 @@
   var canvas = document.createElement("canvas");
   canvas.id = "crypy-quantum-data-collider";
   canvas.setAttribute("aria-hidden", "true");
-  canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48";
+  canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.48";
   var style = document.createElement("style");
   style.id = "crypy-quantum-data-collider-style";
   style.textContent = [
     "html{background:#020805!important}",
     "body{position:relative;isolation:isolate;background-color:transparent!important}",
-    "body>*:not(#crypy-quantum-data-collider){position:relative;z-index:1}",
-    "#crypy-quantum-data-collider{z-index:0!important}",
+    "/* Camada decorativa isolada: nao altera position, z-index ou fluxo dos filhos do body. */",
+    "#crypy-quantum-data-collider{z-index:-1!important}",
     "@media(prefers-reduced-motion:reduce){#crypy-quantum-data-collider{opacity:.22}}"
   ].join("");
   (document.head || document.documentElement).appendChild(style);
