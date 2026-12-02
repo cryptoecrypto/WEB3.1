@@ -29,6 +29,14 @@
     dynamicDesign.async = true;
     (document.head || document.documentElement).appendChild(dynamicDesign);
   }
+  // Colisor visual de dados da Colmeia: fluxo binário, partículas e colisões.
+  if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
+    var collider = document.createElement("script");
+    collider.src = new URL("assets/js/crypy-quantum-data-collider.js", siteRoot).href;
+    collider.dataset.crypyQuantumCollider = "true";
+    collider.async = true;
+    (document.head || document.documentElement).appendChild(collider);
+  }
   // Calendário 3D compartilhado: datas especiais e avisos editoriais pré-programados do BABY.
   if (window.top === window.self && !document.querySelector('script[data-crypy-3d-calendar="true"]')) {
     var calendarScript = document.createElement("script");
