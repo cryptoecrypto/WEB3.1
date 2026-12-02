@@ -30,7 +30,7 @@ function safePublicPath(value) {
   const segments=normalized.toLowerCase().split("/");
   if(segments.some(part=>protectedSegments.includes(part))) return false;
   const base=segments[segments.length-1];
-  if(/^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i.test(base)) return false;
+  if(/^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i.test(base)||/(?:pluguin|relogio-mundial|memory-boost|momory-boost)/i.test(base)) return false;
   return true;
 }
 function validateEntries(entries,label,extensionCheck) {
