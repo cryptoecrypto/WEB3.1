@@ -13,6 +13,14 @@
     runtime.dataset.crypyGlobalRuntime = "true";
     (document.head || document.documentElement).appendChild(runtime);
   }
+  // Menu superior: conecta-se ao botão MENU existente, sem criar outro botão na HOME.
+  if (!document.querySelector('script[data-crypy-top-menu="14"]')) {
+    var topMenu = document.createElement("script");
+    topMenu.src = new URL("assets/js/crypy-menu-superior-13-html.js", siteRoot).href;
+    topMenu.dataset.crypyTopMenu = "14";
+    topMenu.async = true;
+    (document.head || document.documentElement).appendChild(topMenu);
+  }
   // Camada visual dinâmica compartilhada: tema mensal + variação diária.
   if (!document.querySelector('script[data-crypy-dynamic-design="true"]')) {
     var dynamicDesign = document.createElement("script");
@@ -55,17 +63,17 @@
   var manifestUrl = new URL("assets/data/crypy-page-index.json", siteRoot);
   var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","crypy-coin/white-paper.html","contato/contato-oficial.html","BLOG/blog.html"];
   var categories = [
-    {label:"CRYPY INFINYT", groups:["crypy-infinyt"]},
+    {label:"CRYPY INFINYT", groups:["crypy-infinyt","album-crypy-arvore-da-vida","crypy-quantun","crypy-nvidia"]},
     {label:"NFT-COLLECTION", groups:["nft-collection"]},
     {label:"ESQUADRÃO DAS CORES", groups:["esquadrao-das-cores"]},
-    {label:"CRYPY ACADEMY-WEB3.1", groups:["crypy-academy","web3.1"]},
+    {label:"CRYPY ACADEMY", groups:["crypy-academy","web3.1"]},
     {label:"BIOGRAFIA", groups:["biografia"]},
-    {label:"CRYPY NEWS", groups:["crypy-news"]},
+    {label:"CRYPY NEWS", groups:["crypy-news","calendar-infinit","crypy-market-news"]},
     {label:"MUSEU DIGITAL", groups:["museu-digital"]},
     {label:"ART-FIGURE / MARKETPLACE", groups:["art-figure-marketplace","marketing"]},
-    {label:"CRYPY GAMES-DESAFIO", groups:["crypy-games-desafios"]},
+    {label:"CRYPY GAMES-ARCADE", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
     {label:"CRYPY-SOCIAL", groups:["social-crypykut","crypy-shots"]},
-    {label:"BABY I.A.", groups:["baby-ia","RAIZ","memory-boost","padrao","pluguin","sincronizacao"]},
+    {label:"BABY I.A.", groups:["baby-ia"]},
     {label:"WHITE PAPER / CRYPY COIN", groups:["crypy-coin","white-paper"]},
     {label:"CONTATO", groups:["contato"]},
     {label:"BLOG", groups:["blog"]}
@@ -81,9 +89,11 @@
     return item;
   }
   function categoryFor(page) {
-    var group = String(page.group || "").toLowerCase();
+    var group = String(page.group || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     var pagePath = String(page.path || "").replace(/\\\\/g, "/").toLowerCase();
     var pathGroup = pagePath.split("/")[0];
+    var rootPages = {"13-ia-sentinela.html":categories[10],"baby-ia.html":categories[10],"baby-ia-agente.html":categories[10],"baby-ia-conectado.html":categories[10],"comeia-quantum-ia.html":categories[10],"cpu-baby-quantum.html":categories[10],"ssd-quantum.html":categories[10],"quantum-colider.html":categories[0],"processor-quantum.html":categories[0],"colisor-quantum.html":categories[0],"quantum-binarie.html":categories[0],"painel-rgb-quantum.html":categories[0],"rgb-quantum.htm":categories[0],"crypy-game-engine.html":categories[8],"crypy-game-engine-bee.html":categories[8]};
+    if (pagePath.indexOf("/") === -1 && rootPages[pagePath]) return rootPages[pagePath];
 
     // Exceções de classificação: estas páginas vivem em grupos técnicos,
     // mas pertencem a categorias editoriais próprias do menu oficial.
@@ -168,6 +178,8 @@
 
   function mount() {
     if (!document.body || document.getElementById("crypy-global-navigation")) return;
+    var existingHeader = document.querySelector("header");
+    if (existingHeader && Array.prototype.some.call(existingHeader.querySelectorAll("button"), function(button){return (button.textContent || "").replace(/\s+/g," ").trim().toUpperCase()==="MENU";})) return;
     var root = node("div", {id:"crypy-global-navigation"});
     var style = node("style");
     style.textContent = [
@@ -353,7 +365,7 @@
       list.appendChild(grid);
     }
     search.addEventListener("input",function(){selected=null;render();});
-    fetch(manifestUrl.href,{cache:"no-cache"}).then(function(response){
+    fetch(manifestUrl.href,{cache:"default",credentials:"same-origin"}).then(function(response){
       if(!response.ok)throw new Error("HTTP "+response.status);
       return response.json();
     }).then(function(data){
@@ -367,15 +379,15 @@
         var pageLabel=normalized(page.label);
         // BABY ChatBoot permanece acessível pelo endereço direto e pelo widget,
         // mas não aparece como destino em nenhum menu da Colmeia.
-        if (fileName === "chatboot-baby-ia.html" || /chatboot baby ia/.test(pageLabel)) return true;
-        var hiddenGroups=["memory-boost","padrao","pluguin","sincronizacao"];
+        if (fileName === "chatboot-baby-ia.html" || fileName === "chatboot-live.html" || /chatboot baby ia/.test(pageLabel)) return true;
+        var hiddenGroups=["memory-boost","padrao","pluguin","sincronizacao","crypy-13-chatboots","crypy-server-bridge","crypy-sync","backup-geral","hd-knowledge"];
         var pathSegments=String(page.path||"").split("/").map(normalized);
-        var hiddenPathSegments=["memory-boost","momory-boost","padrao","pluguin","sincronizacao"];
+        var hiddenPathSegments=["memory-boost","momory-boost","padrao","pluguin","sincronizacao","hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-13-chatboots","crypy-server-bridge","crypy-sync","backup-geral","hd-knowledge"];
         if (hiddenGroups.indexOf(group)!==-1 || pathSegments.some(function(segment){return hiddenPathSegments.indexOf(segment)!==-1;})) return true;
         var rawPath=String(page.path||"").toLowerCase();
         // Exceções aprovadas: estes dois HTMLs novos devem aparecer nas categorias BABY e CRYPY COIN.
         if (rawPath === "baby-ia/memory-boost-baby.html" || rawPath === "crypy-coin/memory-boost-baby.html") return false;
-        if (rawPath.indexOf("crypy-13-chatboots/") === 0) return true;
+        if (rawPath.indexOf("crypy-13-chatboots/") === 0 || rawPath.indexOf("crypy-server-bridge/") === 0 || rawPath.indexOf("crypy-sync/") === 0) return true;
         // Páginas operacionais/conta nunca entram no menu público.
         var restrictedPathRules=[
           /(^|\/)auto[-_ ]?config(?:\/|$|[-_])/,
