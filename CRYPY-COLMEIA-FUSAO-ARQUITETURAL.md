@@ -38,6 +38,10 @@ Não copiar quatro sistemas inteiros para dentro do WEB3.1. Implementar adaptado
 
 Os contratos devem ser versionados e validados antes de conectar qualquer implementação externa.
 
+## Artefato de contratos v1
+
+Foi criado `CRYPY-13-CHATBOOTS/contracts/colmeia-v1.schema.json`, com esquemas versionados para `AgentTask`, `KnowledgeRecord`, `MemoryEvent`, `PermissionGrant`, `AuditEvent` e `AgentMessage`. O arquivo define formatos e limites de interoperabilidade; não executa tarefas, não concede permissões e não conecta serviços. A validação automatizada do esquema e os testes de contrato permanecem pendentes.
+
 ## Segurança e licenças
 
 - BuckyOS informa licença AGPL-3.0 para o código principal. Avaliar obrigações de distribuição e disponibilização do código-fonte antes de incorporar ou distribuir derivados.
@@ -81,5 +85,6 @@ Testes unitários, integração, segurança independente, revisão de código, P
 ## Estado real desta entrega
 - Criada uma branch de trabalho a partir de `main`.
 - Esta especificação registra a arquitetura proposta e o plano de integração.
+- Criado o primeiro artefato técnico: esquema JSON versionado de contratos em `CRYPY-13-CHATBOOTS/contracts/colmeia-v1.schema.json`.
 - Não foram copiados repositórios externos, instalados serviços, conectadas contas, alteradas credenciais, modificada a HOME, executados testes de integração ou realizados deploys.
 - A confirmação do repositório/licença de taOS e o inventário técnico do WEB3.1 são pré-requisitos para avançar da especificação para código executável.
