@@ -1,7 +1,7 @@
 {
-  "version": "2.1",
-  "generated_at": "2026-12-02T00:45:11.877Z",
-  "total": 314,
+  "version": "2.2",
+  "generated_at": "2026-12-02T01:10:58.364Z",
+  "total": 88,
   "pages": [
     {
       "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -29,63 +29,8 @@
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/health.html",
-      "label": "Health",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "BABY-IA/auto-config.html",
-      "label": "Auto Config",
-      "group": "BABY-IA"
-    },
-    {
       "path": "BABY-IA/baby-agente-cons.html",
       "label": "Baby Agente Cons",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
       "group": "BABY-IA"
     },
     {
@@ -99,88 +44,8 @@
       "group": "BABY-IA"
     },
     {
-      "path": "BABY-IA/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/padrao/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
       "path": "BABY-IA/comeia-quantum-ia.html",
       "label": "Comeia Quantum Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/esquadrao-auto-config.html",
-      "label": "Esquadrao Auto Config",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/health.html",
-      "label": "Health",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/health.html",
-      "label": "Health",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/pluguin-tuto.html",
-      "label": "Pluguin Tuto",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "BABY-IA"
     },
     {
@@ -194,33 +59,8 @@
       "group": "BIOGRAFIA"
     },
     {
-      "path": "BIOGRAFIA/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/health.html",
-      "label": "Health",
-      "group": "BIOGRAFIA"
-    },
-    {
       "path": "BIOGRAFIA/historia.html",
       "label": "Historia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "BIOGRAFIA"
     },
     {
@@ -244,223 +84,13 @@
       "group": "calendar-infinit"
     },
     {
-      "path": "CONTATO/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CONTATO"
-    },
-    {
       "path": "CONTATO/CONTATO.html",
       "label": "CONTATO",
       "group": "CONTATO"
     },
     {
-      "path": "CONTATO/momory-boost/health.html",
-      "label": "Health",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/baby-ia.html",
-      "label": "Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html",
-      "label": "Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/pluguin/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/sincronizacao/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/health.html",
-      "label": "Health",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/health.html",
-      "label": "Health",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/mapa-colmeia.html",
-      "label": "Mapa Colmeia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/pluguin/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/sincronizacao/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
-      "label": "SSD QUANTUM",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
       "path": "CRYPY-ACADEMY/academia.html",
       "label": "Academia",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
       "group": "CRYPY-ACADEMY"
     },
     {
@@ -474,38 +104,8 @@
       "group": "CRYPY-ACADEMY"
     },
     {
-      "path": "CRYPY-ACADEMY/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
       "path": "CRYPY-ACADEMY/mapa-cursos.html",
       "label": "Mapa Cursos",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "CRYPY-ACADEMY"
     },
     {
@@ -514,58 +114,8 @@
       "group": "CRYPY-ACADEMY"
     },
     {
-      "path": "CRYPY-COIN/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-COIN"
-    },
-    {
       "path": "CRYPY-COIN/Crypy-Coin.html",
       "label": "Crypy Coin",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "CRYPY-COIN"
     },
     {
@@ -579,16 +129,6 @@
       "group": "crypy-game-engine"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/pluguin/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
       "path": "CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
       "label": "Crypy Games Desafios",
       "group": "CRYPY-GAMES-ARCADE"
@@ -599,23 +139,8 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
       "path": "CRYPY-GAMES-ARCADE/pluguin.html",
       "label": "Pluguin",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/pluguin/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/pluguin/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
@@ -624,63 +149,13 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-INFINYT"
-    },
-    {
       "path": "CRYPY-INFINYT/crypy-infinity.html",
       "label": "Crypy Infinity",
       "group": "CRYPY-INFINYT"
     },
     {
-      "path": "CRYPY-INFINYT/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-INFINYT"
-    },
-    {
       "path": "CRYPY-INFINYT/portal.html",
       "label": "Portal",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "CRYPY-INFINYT"
     },
     {
@@ -694,108 +169,8 @@
       "group": "crypy-market-news"
     },
     {
-      "path": "CRYPY-NEWS/crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/crypy-sync/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/baby-ia.html",
-      "label": "Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-NEWS"
-    },
-    {
       "path": "CRYPY-NEWS/calendar-infinity.html",
       "label": "Calendar Infinity",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/pluguin/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/crypy-sync/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
       "group": "CRYPY-NEWS"
     },
     {
@@ -824,128 +199,8 @@
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/hd-matriz/health.html",
-      "label": "Health",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/crypy-server/public/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/pluguin/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/pluguin/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-NEWS"
-    },
-    {
       "path": "CRYPY-NEWS/portal-crypy-news.html",
       "label": "Portal Crypy News",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/sincronizacao/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "CRYPY-NEWS"
     },
     {
@@ -984,63 +239,8 @@
       "group": "CRYPY-QUANTUN"
     },
     {
-      "path": "crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "crypy-server-bridge"
-    },
-    {
-      "path": "crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "crypy-server-bridge"
-    },
-    {
-      "path": "crypy-sync/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "crypy-sync"
-    },
-    {
-      "path": "crypy-sync/crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "crypy-sync"
-    },
-    {
-      "path": "crypy-sync/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "crypy-sync"
-    },
-    {
-      "path": "crypy-sync/crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "crypy-sync"
-    },
-    {
-      "path": "crypy-sync/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "crypy-sync"
-    },
-    {
       "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
       "label": "13 Ia Sentinela",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
@@ -1059,18 +259,8 @@
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
-      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
       "path": "ESQUADRÃO-DAS-CORES/index.html",
       "label": "Página inicial",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
@@ -1079,79 +269,9 @@
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
-      "path": "memory-boost/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/health.html",
-      "label": "Health",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost-active.html",
-      "label": "Memory Boost Active",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "memory-boost"
-    },
-    {
       "path": "MUSEU-DIGITAL/museu-digital-live.html",
       "label": "Museu Digital Live",
       "group": "MUSEU-DIGITAL"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "NFT-COLLECTION"
     },
     {
       "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
@@ -1176,16 +296,6 @@
     {
       "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
       "label": "Genesis Collection2",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/health.html",
-      "label": "Health",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
       "group": "NFT-COLLECTION"
     },
     {
@@ -1219,106 +329,6 @@
       "group": "NFT-COLLECTION"
     },
     {
-      "path": "NFT-COLLECTION/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "padrao/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/health.html",
-      "label": "Health",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "padrao"
-    },
-    {
-      "path": "pluguin/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/health.html",
-      "label": "Health",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/pluguin.html",
-      "label": "Pluguin",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "pluguin"
-    },
-    {
       "path": "13-ia-sentinela.html",
       "label": "13 Ia Sentinela",
       "group": "RAIZ"
@@ -1336,11 +346,6 @@
     {
       "path": "baby-ia-conectado.html",
       "label": "Baby Ia Conectado",
-      "group": "RAIZ"
-    },
-    {
-      "path": "chatboot-live.html",
-      "label": "Chatboot Live",
       "group": "RAIZ"
     },
     {
@@ -1409,16 +414,6 @@
       "group": "RAIZ"
     },
     {
-      "path": "memory-boost-active.html",
-      "label": "Memory Boost Active",
-      "group": "RAIZ"
-    },
-    {
-      "path": "memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "RAIZ"
-    },
-    {
       "path": "painel-rgb-quantum.html",
       "label": "Painel Rgb Quantum",
       "group": "RAIZ"
@@ -1439,11 +434,6 @@
       "group": "RAIZ"
     },
     {
-      "path": "relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "RAIZ"
-    },
-    {
       "path": "rgb-quantum.htm",
       "label": "Rgb Quantum",
       "group": "RAIZ"
@@ -1452,126 +442,6 @@
       "path": "SSD-QUANTUM.html",
       "label": "SSD QUANTUM",
       "group": "RAIZ"
-    },
-    {
-      "path": "sincronizacao/crypy-server-bridge/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/crypy-server-bridge/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/health.html",
-      "label": "Health",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/crypy-server-bridge/public/index.html",
-      "label": "Página inicial",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "web3.1/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/comeia-quantum-ia.html",
-      "label": "Comeia Quantum Ia",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/health.html",
-      "label": "Health",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/memory-boost-baby.html",
-      "label": "Memory Boost Baby",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "web3.1"
     }
   ]
 }
