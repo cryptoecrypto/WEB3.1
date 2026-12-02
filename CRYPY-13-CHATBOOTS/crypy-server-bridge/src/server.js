@@ -113,6 +113,19 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       }
       if (req.method === 'GET' && p === '/health') return json(res, 200, { ok: true, version: b.version, now: new Date().toISOString() });
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
+      if (req.method === 'GET' && p === '/api/colmeia/status') return json(res, 200, { ok: true, colmeia: b.colmeia.status(), agents: b.colmeia.listAgents() });
+      if (req.method === 'POST' && p === '/api/colmeia/dispatch') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        if (typeof body.message !== 'string' || !body.message.trim()) return json(res, 400, { ok: false, error: 'message obrigatório' });
+        try {
+          const result = await b.dispatchToColmeia(body.message, { requester: 'sensei', correlationId: body.correlationId || null });
+          return json(res, 200, result);
+        } catch (err) {
+          if (err instanceof TypeError || err instanceof RangeError) return json(res, 400, { ok: false, error: err.message });
+          throw err;
+        }
+      }
       if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
       if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
       if (req.method === 'POST' && p === '/api/baby/prepare-response') {
