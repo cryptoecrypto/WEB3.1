@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030907">
+<meta name="description" content="CRYPY WEB3.1 COLISOR QUANTUM — fusão documental e simulação visual contínua da Colmeia.">
+<title>CRYPY WEB3.1 COLISOR QUANTUM</title>
+<style>
+:root{--bg:#030907;--panel:#07140f;--line:#16452f;--green:#32ff91;--cyan:#4deaff;--gold:#ffd36a;--purple:#b68cff;--muted:#9ab7a8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123a28 0,transparent 45%),var(--bg);color:#eafff2;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:var(--cyan)}header{padding:28px 5vw 18px;border-bottom:1px solid #1a4933;position:relative;overflow:hidden}
+.kicker{font:800 11px/1.4 ui-monospace,monospace;letter-spacing:.24em;color:var(--green)}
+h1{font-size:clamp(2rem,7vw,5.4rem);line-height:.98;letter-spacing:-.055em;margin:12px 0;color:white;max-width:1100px}
+h1 span{color:var(--green);text-shadow:0 0 24px #32ff9166}
+.lead{max-width:850px;color:#c4dfd0;font-size:clamp(1rem,2vw,1.2rem)}
+.statusline{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{border:1px solid #236744;background:#071b12;color:#b8ffd4;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:850;letter-spacing:.08em}
+.pill.live{color:#07130b;background:var(--green);border-color:var(--green)}
+main{width:min(1180px,92vw);margin:auto}
+section{padding:34px 0;border-bottom:1px solid #173b2b}
+h2{font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.05;margin:0 0 12px}
+h2 em{font-style:normal;color:var(--green)}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.card{background:linear-gradient(145deg,#0a1d14,#050d09);border:1px solid #1b4c33;border-radius:16px;padding:16px;min-width:0}
+.card h3{margin:0 0 7px;font-size:1.02rem;color:#e9fff1}
+.card p{margin:0;color:#b5cfc0;font-size:.92rem}
+.num{font:900 12px ui-monospace,monospace;color:var(--green);letter-spacing:.12em;margin-bottom:8px}
+#accelerator{height:340px;position:relative;border:1px solid #1a5938;border-radius:20px;overflow:hidden;background:radial-gradient(circle at center,#103b27 0,#06140d 38%,#020604 76%)}
+#beam{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:14px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hudbox{background:#020906c9;border:1px solid #2a8855;border-radius:12px;padding:9px 12px;font:800 11px/1.5 ui-monospace,monospace;color:#b9ffd5;backdrop-filter:blur(5px)}
+.hudbox strong{display:block;color:var(--green);font-size:17px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+.readout{border:1px solid #1c5035;background:#06130c;border-radius:12px;padding:12px}
+.readout small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;font-weight:800}
+.readout b{font:900 1.25rem ui-monospace,monospace;color:var(--green)}
+.timeline{display:grid;gap:10px;counter-reset:chapter}
+.chapter{display:grid;grid-template-columns:55px 1fr;gap:13px;padding:14px;border:1px solid #1a4931;border-radius:14px;background:#06120c}
+.chapter:before{counter-increment:chapter;content:"0" counter(chapter);font:900 22px ui-monospace,monospace;color:var(--green)}
+.chapter h3{margin:0 0 4px;font-size:1rem}.chapter p{margin:0;color:#b6cfc0;font-size:.92rem}
+.sources{width:100%;border-collapse:collapse;font-size:.88rem}
+.sources th,.sources td{padding:10px 8px;text-align:left;border-bottom:1px solid #19432e;vertical-align:top}
+.sources th{color:var(--green);font-size:10px;letter-spacing:.12em}
+.sources td:first-child{overflow-wrap:anywhere}
+.agentlist{display:flex;flex-wrap:wrap;gap:7px}.agent{border:1px solid #256443;background:#081b11;border-radius:10px;padding:8px 10px;font-size:.84rem;color:#d9ffea}
+.callout{border-left:3px solid var(--gold);padding:12px 15px;background:#211a0a66;color:#f7e8bd;border-radius:0 12px 12px 0}
+footer{padding:26px 5vw 45px;text-align:center;color:#8fac9b;font-size:.8rem}
+code{color:#9fffc3;overflow-wrap:anywhere}
+@media(max-width:600px){header{padding:24px 4vw 16px}main{width:92vw}#accelerator{height:270px}.hud{inset:8px}.hudbox{font-size:9px;padding:7px 8px}.sources{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="kicker">WEB3.1 · CRYPY-QUANTUN · SÍNTESE DOS 7 HTMLs</div>
+<h1>CRYPY WEB3.1 <span>COLISOR QUANTUM</span></h1>
+<p class="lead">Um núcleo de fusão documental da Colmeia: BABY recebe, LUCY protege, as inteligências especializadas analisam, e os resultados retornam ao núcleo. O colisor abaixo transforma essa arquitetura em uma simulação visual contínua.</p>
+<div class="statusline"><span class="pill live">SIMULAÇÃO VISUAL CONTÍNUA</span><span class="pill">CORPUS CONSOLIDADO</span><span class="pill">SEM BOTÃO DE PAUSA</span><span class="pill">MODO REAL · LIMITES EXPLÍCITOS</span></div>
+</header>
+<main>
+<section>
+<div class="kicker">01 / NÚCLEO DE FUSÃO</div>
+<h2>O BIG COLISOR <em>DA COLMEIA</em></h2>
+<p class="muted">Os sete documentos foram lidos como HTML completo. O material textual, a arquitetura, os fluxos, as funções e a narrativa foram consolidados aqui. Imagens embutidas e bibliotecas compiladas permanecem nos arquivos de origem; não são reprocessadas como conhecimento novo.</p>
+<div id="accelerator" aria-label="Simulação visual contínua do colisor quantum">
+<canvas id="beam"></canvas>
+<div class="hud">
+<div class="hudbox">ESTADO<strong>COLIDINDO</strong>LOOP VISUAL CONTÍNUO</div>
+<div class="hudbox">ESCALA DE VELOCIDADE<strong>1.00c*</strong>*SIMULADA</div>
+</div>
+</div>
+<div class="readouts">
+<div class="readout"><small>FONTES HTML LIDAS</small><b>07 / 07</b></div>
+<div class="readout"><small>CAMADAS INTEGRADAS</small><b>07</b></div>
+<div class="readout"><small>VELOCIDADE VISUAL</small><b>1.00c*</b></div>
+<div class="readout"><small>CICLO</small><b id="cycles">000001</b></div>
+</div>
+<p class="muted" style="font-size:.8rem;margin-top:10px">*1.00c é uma referência gráfica de velocidade. Não representa velocidade física, aceleração de partículas reais, computação quântica nem uso de GPU dedicada.</p>
+</section>
+<section>
+<div class="kicker">02 / A HISTÓRIA COMPLETA</div>
+<h2>DA PRIMEIRA FAÍSCA À <em>COLMEIA QUANTUM</em></h2>
+<div class="timeline">
+<article class="chapter"><div><h3>A faísca</h3><p>O projeto nasce da vontade de explicar cripto com clareza: uma bancada, um estúdio e a construção de uma identidade própria para comunicar, aprender e criar.</p></div></article>
+<article class="chapter"><div><h3>O portal nasce</h3><p>CRYPY NEWS torna-se a casa de notícias, educação e comunidade. O portal organiza conteúdos e aproxima tecnologia, informação e pessoas.</p></div></article>
+<article class="chapter"><div><h3>A Colmeia chega</h3><p>As inteligências passam a representar especialidades diferentes. A ideia central deixa de ser uma única voz e passa a ser cooperação, revisão e retorno de resultados ao núcleo.</p></div></article>
+<article class="chapter"><div><h3>O colisor acende</h3><p>Partículas, anéis, energia, eventos e fusões tornam-se um laboratório visual. A colisão representa o encontro de informações, não um acelerador físico.</p></div></article>
+<article class="chapter"><div><h3>A ponte</h3><p>Os documentos preveem comunicação por WebSocket entre portal, colisor e sentinelas. Quando o servidor local não responde, a experiência retorna ao Modo Sinergia simulado.</p></div></article>
+<article class="chapter"><div><h3>A defesa independente</h3><p>LUCY assume a função de anticorpo: observar, filtrar, identificar riscos, isolar ameaças e proteger a integridade do fluxo antes que a informação alcance o núcleo.</p></div></article>
+<article class="chapter"><div><h3>O estúdio e a identidade RGB</h3><p>Apresentação, roteiro, criação visual e o Painel RGB passam a compor a mesma experiência. As cores, o anel do colisor, o núcleo e os conectores compartilham uma identidade visual.</p></div></article>
+<article class="chapter"><div><h3>Sinergia Quantum</h3><p>Portal, colisor, Colmeia, sentinelas e ponte convergem em uma página. A ambição final é um circuito organizado: produzir, analisar, proteger, devolver ao BABY e registrar a evolução.</p></div></article>
+</div>
+</section>
+<section>
+<div class="kicker">03 / O ORGANISMO</div>
+<h2>BABY → LUCY → 13 IAs → <em>BABY</em></h2>
+<div class="grid">
+<article class="card"><div class="num">NÚCLEO CENTRAL</div><h3>BABY V13</h3><p>Memória, interpretação, coordenação e continuidade. Recebe a informação, decide o encaminhamento e integra os resultados autorizados.</p></article>
+<article class="card"><div class="num">DEFESA INDEPENDENTE</div><h3>LUCY-DEFENDER</h3><p>Anticorpo da Colmeia. Filtra conteúdo, verifica riscos, cria registros de defesa e mantém a segurança como função separada do Conselho.</p></article>
+<article class="card"><div class="num">CIRCUITO DE RETORNO</div><h3>13 AGENTES</h3><p>Especialidades cooperam na análise. As respostas voltam ao BABY para síntese, registro e próximo encaminhamento.</p></article>
+</div>
+<p class="callout" style="margin-top:14px">Regra de integridade: a página representa a arquitetura desejada. A animação não prova que BABY, LUCY, agentes, memória persistente ou servidores estejam conectados em produção.</p>
+<h3 style="margin:22px 0 10px">13 agentes — referência oficial do Conselho</h3>
+<div class="agentlist">
+<span class="agent">ALICE</span><span class="agent">DOLA</span><span class="agent">CHAT</span><span class="agent">MINI</span><span class="agent">NEXUS</span><span class="agent">SVT</span><span class="agent">UNION</span><span class="agent">HERA</span><span class="agent">COSMOS</span><span class="agent">BNB</span><span class="agent">CRYPYCOIN</span><span class="agent">ICP</span><span class="agent">SHIBA INU</span>
+</div>
+<p class="muted" style="font-size:.82rem;margin-top:10px">Nota documental: versões dos HTMLs também usam nomes de personagens, tokens e funções diferentes para representar as 13 personalidades. A lista acima preserva o Conselho oficial definido para o projeto; divergências antigas não são apagadas nem tratadas como conexão técnica.</p>
+</section>
+<section>
+<div class="kicker">04 / O QUE FOI ABSORVIDO</div>
+<h2>SETE CAMADAS EM <em>UMA FUSÃO</em></h2>
+<div class="grid">
+<article class="card"><div class="num">CAMADA 01</div><h3>Sentinelas e organismo</h3><p>Recepção do BABY, filtragem da LUCY, ciclo das 13 IAs, evolução por geração, memória, anticorpos e exportação de registros.</p></article>
+<article class="card"><div class="num">CAMADA 02</div><h3>CRYPY-QUANTUM</h3><p>Neural Shell, Fair-P Torus, Model-Book Edge Oscillator e State-Space Estimator como metáforas visuais de circulação, oscilação e estimação de estado.</p></article>
+<article class="card"><div class="num">CAMADA 03</div><h3>Colisor Quantum</h3><p>Anel circular, partículas, colisões, fusão, integridade, log de eventos, conectores e payload JSON. O próprio arquivo identifica a experiência como simulação educacional.</p></article>
+<article class="card"><div class="num">CAMADA 04</div><h3>Painel RGB</h3><p>Conversor de cores, paletas, brilho, presets, controle visual do portal, do núcleo, do colisor e dos conectores; loop de cor contínuo.</p></article>
+<article class="card"><div class="num">CAMADA 05</div><h3>Quantum binário</h3><p>Conversão de texto em bits, comparação de sequências, detecção de colisões binárias, faíscas e fusão temporária em escala gráfica.</p></article>
+<article class="card"><div class="num">CAMADA 06</div><h3>RGB Quantum</h3><p>Convergência visual do portal, colisor, Colmeia, sentinelas e ponte. A experiência de cor é local ao navegador.</p></article>
+<article class="card"><div class="num">CAMADA 07</div><h3>Sinergia Quantum</h3><p>História em oito capítulos, cinco frentes integradas, agentes, núcleo, LUCY e tentativa de ponte WebSocket com fallback visual.</p></article>
+</div>
+</section>
+<section>
+<div class="kicker">05 / INVENTÁRIO E FIDELIDADE</div>
+<h2>FONTES <em>CONFERIDAS</em></h2>
+<div style="overflow-x:auto">
+<table class="sources">
+<thead><tr><th>ARQUIVO</th><th>LINHAS</th><th>CONTEÚDO INCORPORADO</th></tr></thead>
+<tbody>
+<tr><td>13-ia-sentinela.html</td><td>2.082</td><td>Organismo BABY/LUCY/13 IAs, memória, defesa, ciclos e narrativa.</td></tr>
+<tr><td>CRYPY-QUANTUM.html</td><td>2.417</td><td>Arquitetura Quantum, Colmeia, agentes, módulos e história.</td></tr>
+<tr><td>colisor-quantum.html</td><td>2.203</td><td>Simulação de colisões, integridade, logs, conectores e limites físicos.</td></tr>
+<tr><td>painel-rgb-quantum.html</td><td>1.751</td><td>Painel RGB, cores, presets, loop e controle visual.</td></tr>
+<tr><td>quantum-binarie.html</td><td>382</td><td>Bits, conversão binária e colisão visual.</td></tr>
+<tr><td>rgb-quantum.htm</td><td>1.747</td><td>Versão RGB relacionada, convergência de cor e núcleo visual.</td></tr>
+<tr><td>sinergia-quantum.html</td><td>1.470</td><td>Sinergia, ponte, agentes e oito capítulos da história.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted" style="font-size:.82rem;margin-top:10px">Os sete arquivos foram recuperados integralmente do branch main para inspeção. Os arquivos RGB compartilham grande parte da estrutura e da função, mas foram mantidos como duas fontes distintas no inventário.</p>
+</section>
+<section>
+<div class="kicker">06 / MODO REAL</div>
+<h2>O QUE ESTÁ ATIVO <em>DE VERDADE</em></h2>
+<div class="grid">
+<article class="card"><h3>Ativo nesta página</h3><p>Canvas animado contínuo, velocidade visual configurada no máximo da escala gráfica, contador local de ciclos e síntese textual das sete fontes.</p></article>
+<article class="card"><h3>Não conectado por esta página</h3><p>Não há chamada automática ao BABY, Railway, Dropbox, Cloudflare R2, GitHub Actions, WebSocket externo ou aos 13 agentes. Nenhum dado é enviado para fora.</p></article>
+<article class="card"><h3>Sem botão de desligar</h3><p>O colisor visual inicia automaticamente e não oferece controle de pausa ou desligamento na interface. Fechar a aba ou encerrar o navegador interrompe a animação local.</p></article>
+</div>
+</section>
+</main>
+<footer>CRYPY WEB3.1 COLISOR QUANTUM · FUSÃO DOCUMENTAL DAS FONTES CRYPY-QUANTUN · SIMULAÇÃO VISUAL, NÃO FÍSICA</footer>
+<script>
+(function(){
+"use strict";
+const canvas=document.getElementById("beam"),ctx=canvas.getContext("2d"),cycleEl=document.getElementById("cycles");
+let w=0,h=0,dpr=1,frame=0,last=0,cycle=1;
+const particles=Array.from({length:84},(_,i)=>({a:Math.random()*Math.PI*2,r:.18+Math.random()*.34,s:.35+Math.random()*1.25,phase:Math.random()*6.28,size:1+Math.random()*2.2,dir:i%2?1:-1}));
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+function draw(t){
+const dt=Math.min((t-last)/1000||.016,.05);last=t;frame+=dt;cycle+=dt*4;
+ctx.clearRect(0,0,w,h);
+const cx=w/2,cy=h/2,base=Math.min(w,h)*.36;
+for(let ring=0;ring<4;ring++){ctx.beginPath();ctx.ellipse(cx,cy,base*(.58+ring*.15),base*(.24+ring*.08),-.18+ring*.12,0,Math.PI*2);ctx.strokeStyle="rgba(50,255,145,"+(.22-ring*.035)+")";ctx.lineWidth=1.1;ctx.stroke()}
+const pulse=.5+.5*Math.sin(frame*2.1);
+const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,base*.72);glow.addColorStop(0,"rgba(77,234,255,"+(.16+pulse*.1)+")");glow.addColorStop(.35,"rgba(50,255,145,.08)");glow.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+particles.forEach((p,i)=>{p.a+=dt*p.s*1.55*p.dir;const x=cx+Math.cos(p.a+p.phase)*base*p.r*1.8;const y=cy+Math.sin(p.a+p.phase)*base*p.r*.72;ctx.beginPath();ctx.arc(x,y,p.size,0,Math.PI*2);ctx.fillStyle=i%3===0?"#4deaff":i%3===1?"#32ff91":"#ffd36a";ctx.shadowBlur=10;ctx.shadowColor=ctx.fillStyle;ctx.fill();ctx.shadowBlur=0});
+for(let k=0;k<6;k++){const a=frame*(.7+k*.07)+k*Math.PI/3;const x=cx+Math.cos(a)*base*.45,y=cy+Math.sin(a)*base*.18;ctx.beginPath();ctx.arc(x,y,2.2+pulse*1.5,0,Math.PI*2);ctx.fillStyle="#fff";ctx.shadowBlur=15;ctx.shadowColor="#32ff91";ctx.fill();ctx.shadowBlur=0}
+ctx.beginPath();ctx.arc(cx,cy,7+pulse*5,0,Math.PI*2);ctx.fillStyle="#eafff2";ctx.shadowBlur=30;ctx.shadowColor="#32ff91";ctx.fill();ctx.shadowBlur=0;
+if(cycle>1){cycle=0;const n=String(++frame).padStart(6,"0");cycleEl.textContent=n}
+requestAnimationFrame(draw)
+}
+new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
