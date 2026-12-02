@@ -50,6 +50,30 @@ footer{padding:26px 5vw 45px;text-align:center;color:#8fac9b;font-size:.8rem}
 code{color:#9fffc3;overflow-wrap:anywhere}
 @media(max-width:600px){header{padding:24px 4vw 16px}main{width:92vw}#accelerator{height:270px}.hud{inset:8px}.hudbox{font-size:9px;padding:7px 8px}.sources{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ACADEMIA QUANTUM — catálogo científico */
+.academy-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.academy-kpi{border:1px solid #246342;background:#06150d;border-radius:14px;padding:14px}
+.academy-kpi strong{display:block;font:900 clamp(1.5rem,4vw,2.1rem) ui-monospace,monospace;color:var(--green)}
+.academy-kpi span{color:var(--muted);font-size:.78rem}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:14px 0}
+.level-card{border:1px solid #1b5035;border-radius:12px;padding:12px;background:#06130c}
+.level-card b{display:block;color:var(--green);font-size:.92rem}.level-card small{color:var(--muted)}
+.academy-controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px;margin:18px 0}
+.academy-controls input,.academy-controls select{width:100%;min-width:0;border:1px solid #286344;border-radius:10px;background:#041009;color:#eafff2;padding:11px;font:inherit}
+.dossier-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.dossier{border:1px solid #1b4c33;background:linear-gradient(145deg,#0a1d14,#050d09);border-radius:13px;padding:13px;min-width:0}
+.dossier .dossier-id{font:800 10px ui-monospace,monospace;color:var(--green);letter-spacing:.08em}
+.dossier h4{font-size:.95rem;line-height:1.35;margin:7px 0;color:#effff4}
+.dossier p{font-size:.82rem;color:#b5cfc0;margin:0}
+.dossier-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dossier-meta span{font-size:10px;border:1px solid #28563d;border-radius:999px;padding:4px 7px;color:#c9efda}
+.academy-actions{display:flex;justify-content:center;margin:16px 0}
+.academy-actions button{border:1px solid #2d8854;border-radius:999px;background:#0a2918;color:#caffdc;padding:10px 18px;font-weight:800}
+#academy-status{color:var(--muted);font-size:.82rem;margin:10px 0}
+@media(max-width:700px){.academy-controls{grid-template-columns:1fr 1fr}.academy-controls input{grid-column:1/-1}}
+@media(max-width:420px){.academy-controls{grid-template-columns:1fr}.academy-controls input{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -140,6 +164,45 @@ code{color:#9fffc3;overflow-wrap:anywhere}
 </div>
 <p class="muted" style="font-size:.82rem;margin-top:10px">Os sete arquivos foram recuperados integralmente do branch main para inspeção. Os arquivos RGB compartilham grande parte da estrutura e da função, mas foram mantidos como duas fontes distintas no inventário.</p>
 </section>
+
+<section id="quantum-academy">
+<div class="kicker">07 / ACADEMIA CIENTÍFICA · CATÁLOGO COMPLETO</div>
+<h2>800 DOSSIÊS <em>QUANTUM + IA</em></h2>
+<p class="muted">O catálogo reúne 600 trilhas de estudo e 200 dossiês históricos. Cada registro possui identificador, nível, objetivos e estado editorial. Os dossiês estão planejados e catalogados; pesquisa bibliográfica, desenvolvimento integral, checagem de fontes e aprovação científica precisam ser concluídos individualmente antes de serem considerados estudos finalizados.</p>
+<div class="academy-kpis">
+<div class="academy-kpi"><strong id="kpi-total">800</strong><span>Dossiês planejados</span></div>
+<div class="academy-kpi"><strong id="kpi-studies">600</strong><span>Estudos científicos</span></div>
+<div class="academy-kpi"><strong id="kpi-histories">200</strong><span>Histórias e casos reais a documentar</span></div>
+<div class="academy-kpi"><strong>400 + 400</strong><span>Física Quântica + Inteligência Artificial</span></div>
+</div>
+<div class="grid">
+<article class="card"><div class="num">FÍSICA QUÂNTICA · 400</div><h3>300 estudos + 100 histórias</h3><p>Mecânica quântica, medição, emaranhamento, informação, computação, óptica, matéria condensada e experimentos históricos.</p></article>
+<article class="card"><div class="num">INTELIGÊNCIA ARTIFICIAL · 400</div><h3>300 estudos + 100 histórias</h3><p>Fundamentos, matemática, machine learning, redes neurais, transformers, agentes, robótica, segurança e marcos históricos.</p></article>
+</div>
+<h3 style="margin:22px 0 8px">Os sete níveis de formação</h3>
+<div class="level-grid">
+<div class="level-card"><b>01 · Iniciante</b><small>40 estudos por disciplina</small></div>
+<div class="level-card"><b>02 · Básico</b><small>60 estudos por disciplina</small></div>
+<div class="level-card"><b>03 · Intermediário</b><small>60 estudos por disciplina</small></div>
+<div class="level-card"><b>04 · Avançado</b><small>50 estudos por disciplina</small></div>
+<div class="level-card"><b>05 · Mestrado</b><small>50 estudos por disciplina</small></div>
+<div class="level-card"><b>06 · PhD</b><small>40 estudos por disciplina</small></div>
+<div class="level-card"><b>07 · Senior Research</b><small>Projeto integrador, reprodução, revisão independente e defesa científica; etapa final sem duplicar a contagem dos 800.</small></div>
+</div>
+<div class="callout">Regra científica: “história real” exige fonte primária ou institucional, cronologia, protagonistas, evidência, controvérsias e legado. Nenhuma hipótese, simulação ou alegação não verificada será apresentada como descoberta comprovada.</div>
+<h3 style="margin:22px 0 8px">Explorador dos 800 dossiês</h3>
+<div class="academy-controls">
+<input id="dossier-search" type="search" placeholder="Buscar assunto, título ou código..." aria-label="Buscar dossiês">
+<select id="dossier-domain" aria-label="Filtrar disciplina"><option value="">Todas as disciplinas</option><option>Física Quântica</option><option>Inteligência Artificial</option></select>
+<select id="dossier-type" aria-label="Filtrar tipo"><option value="">Estudos e histórias</option><option value="study">Estudos científicos</option><option value="history">Histórias reais</option></select>
+<select id="dossier-level" aria-label="Filtrar nível"><option value="">Todos os níveis</option><option value="1">Iniciante</option><option value="2">Básico</option><option value="3">Intermediário</option><option value="4">Avançado</option><option value="5">Mestrado</option><option value="6">PhD</option><option value="7">Senior Research</option></select>
+</div>
+<p id="academy-status" role="status">Carregando catálogo científico de 800 dossiês…</p>
+<div id="dossier-list" class="dossier-list"></div>
+<div class="academy-actions"><button id="dossier-more" type="button" hidden>Carregar mais dossiês</button></div>
+<p class="muted" style="font-size:.8rem">O catálogo completo também está versionado em <code>QUANTUM-SCIENCE-DOSSIERS.json</code>. Os itens começam com estado “planejado”; a contagem do catálogo não significa que 800 pesquisas completas já tenham sido escritas, verificadas ou estudadas pelo BABY.</p>
+</section>
+
 <section>
 <div class="kicker">06 / MODO REAL</div>
 <h2>O QUE ESTÁ ATIVO <em>DE VERDADE</em></h2>
@@ -174,5 +237,54 @@ requestAnimationFrame(draw)
 new ResizeObserver(resize).observe(canvas);resize();requestAnimationFrame(draw);
 })();
 </script>
+
+<script>
+(function(){
+"use strict";
+const list=document.getElementById("dossier-list");
+if(!list)return;
+const search=document.getElementById("dossier-search");
+const domain=document.getElementById("dossier-domain");
+const type=document.getElementById("dossier-type");
+const level=document.getElementById("dossier-level");
+const status=document.getElementById("academy-status");
+const more=document.getElementById("dossier-more");
+let all=[],filtered=[],shown=0;
+const PAGE=24;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(reset){
+ if(reset){shown=0;list.innerHTML=""}
+ const batch=filtered.slice(shown,shown+PAGE);
+ batch.forEach(d=>{
+  const el=document.createElement("article");el.className="dossier";
+  el.innerHTML='<div class="dossier-id">'+esc(d.id)+'</div><h4>'+esc(d.title)+'</h4><p>'+esc(d.summary)+'</p><div class="dossier-meta"><span>'+esc(d.domain)+'</span><span>'+esc(d.type==="study"?"Estudo científico":"História/caso real")+'</span><span>'+esc(d.level_name)+'</span><span>'+esc(d.status)+'</span></div>';
+  list.appendChild(el);
+ });
+ shown+=batch.length;
+ more.hidden=shown>=filtered.length;
+ status.textContent=filtered.length+" dossiê(s) encontrados · exibindo "+shown+" de "+filtered.length+".";
+}
+function filter(){
+ const q=search.value.trim().toLocaleLowerCase("pt-BR");
+ filtered=all.filter(d=>(!domain.value||d.domain===domain.value)&&(!type.value||d.type===type.value)&&(!level.value||String(d.level)===level.value)&&(!q||(d.title+" "+d.id+" "+d.summary+" "+d.domain).toLocaleLowerCase("pt-BR").includes(q)));
+ render(true);
+}
+Promise.all([
+ fetch("./QUANTUM-SCIENCE-DOSSIERS.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+]).then(([data])=>{
+ if(!data||!Array.isArray(data.dossiers)||data.dossiers.length!==800)throw new Error("O catálogo não contém exatamente 800 registros.");
+ all=data.dossiers;
+ document.getElementById("kpi-total").textContent=data.counts.total;
+ document.getElementById("kpi-studies").textContent=data.counts.studies;
+ document.getElementById("kpi-histories").textContent=data.counts.histories;
+ [search,domain,type,level].forEach(el=>el.addEventListener("input",filter));
+ more.addEventListener("click",()=>render(false));
+ filter();
+}).catch(err=>{
+ status.textContent="Não foi possível carregar o catálogo: "+err.message+". Verifique se o JSON está publicado junto desta página.";
+});
+})();
+</script>
+
 </body>
 </html>
