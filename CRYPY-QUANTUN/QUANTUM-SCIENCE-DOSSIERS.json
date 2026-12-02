@@ -13673,5 +13673,23 @@
       "evidence_grade": "pendente de verificação documental",
       "status": "planejado"
     }
-  ]
+  ],
+  "binary_quantum_encoding": {
+    "version": "1.0.0",
+    "canonical_source": "QUANTUM-SCIENCE-DOSSIERS.json",
+    "binary_representation": {
+      "charset": "UTF-8",
+      "byte_order": "network-order",
+      "conversion": "UTF-8 bytes represented as unsigned 8-bit octets; bit display is MSB-first",
+      "index_code": "Each dossier receives a stable zero-based ordinal from its array position, encoded as an unsigned 10-bit integer (0–799).",
+      "note": "This is a classical digital binary representation, not quantum hardware execution."
+    },
+    "symbolic_quantum_representation": {
+      "notation": "Dirac ket basis labels |i⟩",
+      "mapping": "Dossier at zero-based position i maps to symbolic basis label |i⟩; this is an index notation only, not a prepared physical quantum state or probability amplitude.",
+      "scope": "Mathematical labeling and educational representation; no quantum processor is invoked."
+    },
+    "collision_rule": "Deterministic catalog merge by dossier ID; duplicate IDs are rejected, and source records remain intact.",
+    "integrity": "SHA-256 over exact UTF-8 bytes of the canonical JSON is checked in the browser using Web Crypto when available."
+  }
 }
