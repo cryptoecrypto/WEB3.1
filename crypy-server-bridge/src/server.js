@@ -78,6 +78,11 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       res.writeHead(204);
       return res.end();
     }
+    // MODO REAL: todas as rotas /api/* exigem sessão, exceto início de sessão e callback OAuth.
+    const publicApiRoutes = new Set(['/api/auth/session', '/api/dropbox/callback']);
+    if (p.startsWith('/api/') && !publicApiRoutes.has(p) && !authorized(req, sessions)) {
+      return json(res, 401, { ok: false, error: 'sessão BABY necessária' });
+    }
     try {
       if (req.method === 'POST' && p === '/api/auth/session') {
         const body = await readBody(req);
@@ -120,6 +125,16 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         const body = await readBody(req);
         const context = await b.prepareContext(body.query || '', { limit: Math.min(Number(body.limit || 8), 20) });
         return json(res, 200, { ok: true, context });
+      }
+      if (req.method === 'POST' && p === '/api/baby/chat') {
+        const body = await readBody(req);
+        try {
+          const result = await b.chat(body.message || '');
+          return json(res, 200, result);
+        } catch (err) {
+          const code = err.code === 'MODEL_NOT_CONFIGURED' ? 503 : 502;
+          return json(res, code, { ok: false, code: err.code || 'MODEL_ERROR', reason: err.message });
+        }
       }
       if (req.method === 'POST' && p === '/api/baby/capture') {
         if (!requireSession(req, res, sessions)) return;
