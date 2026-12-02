@@ -20,6 +20,7 @@ const serviceEntrypoints = new Set([
 ]);
 const navAsset = "assets/js/crypy-global-nav.js";
 const indexPath = path.join(root,"assets","data","crypy-page-index.json");
+const menuManifestPath = path.join(root,"assets","data","crypy-menu-superior-13-html.json");
 const fileIndexPath = path.join(root,"assets","data","crypy-file-index.json");
 const fileIndexRelative = "assets/data/crypy-file-index.json";
 
@@ -50,6 +51,38 @@ function label(file) {
   return /^index$/i.test(base) ? (file.includes("/") ? "Página inicial" : "HOME")
     : base.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toLocaleUpperCase("pt-BR"));
 }
+const menuCategories = [
+  {id:"m01",name:"CRYPY INFINYT",folder:"CRYPY-INFINYT",roots:["CRYPY-INFINYT","ALBUM-CRYPY-ARVORE-DA-VIDA","CRYPY-QUANTUN","CRYPY-NVIDIA"],rootFiles:["QUANTUM-COLIDER.html","PROCESSOR-QUANTUM.html","colisor-quantum.html","quantum-binarie.html","painel-rgb-quantum.html","rgb-quantum.htm"]},
+  {id:"m02",name:"NFT-COLLECTION",folder:"NFT-COLLECTION",roots:["NFT-COLLECTION"],rootFiles:[]},
+  {id:"m03",name:"ESQUADRÃO DAS CORES",folder:"ESQUADRÃO-DAS-CORES",roots:["ESQUADRÃO-DAS-CORES"],rootFiles:[]},
+  {id:"m04",name:"CRYPY ACADEMY",folder:"CRYPY-ACADEMY",roots:["CRYPY-ACADEMY"],rootFiles:[]},
+  {id:"m05",name:"BIOGRAFIA",folder:"BIOGRAFIA",roots:["BIOGRAFIA"],rootFiles:[]},
+  {id:"m06",name:"CRYPY NEWS",folder:"CRYPY-NEWS",roots:["CRYPY-NEWS","calendar-infinit","crypy-market-news"],rootFiles:[]},
+  {id:"m07",name:"MUSEU DIGITAL",folder:"MUSEU-DIGITAL",roots:["MUSEU-DIGITAL"],rootFiles:[]},
+  {id:"m08",name:"ART-FIGURE / MARKETPLACE",folder:"ART-FIGURE-MARKETPLACE",roots:["ART-FIGURE-MARKETPLACE"],rootFiles:[]},
+  {id:"m09",name:"CRYPY GAMES-ARCADE",folder:"CRYPY-GAMES-ARCADE",roots:["CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","crypy-game-engine"],rootFiles:["crypy-game-engine.html","crypy-game-engine-bee.html"]},
+  {id:"m10",name:"CRYPY-SOCIAL",folder:"CRYPY-SOCIAL",roots:["CRYPY-SOCIAL"],rootFiles:[]},
+  {id:"m11",name:"BABY I.A.",folder:"BABY-IA",roots:["BABY-IA"],rootFiles:["baby-ia.html","baby-ia-agente.html","baby-ia-conectado.html","comeia-quantum-ia.html","CPU-BABY-QUANTUM.html","SSD-QUANTUM.html","13-ia-sentinela.html"]},
+  {id:"m12",name:"WHITE PAPER / CRYPY COIN",folder:"CRYPY-COIN",roots:["CRYPY-COIN"],rootFiles:[]},
+  {id:"m13",name:"CONTATO",folder:"CONTATO",roots:["CONTATO"],rootFiles:[]},
+  {id:"m14",name:"BLOG",folder:"BLOG",roots:["BLOG"],rootFiles:[]}
+];
+function buildMenuManifest(pages) {
+  const groups=menuCategories.map(category=>{
+    const selected=pages.filter(page=>{
+      const rootName=page.path.includes("/")?page.path.split("/")[0]:null;
+      return (rootName&&category.roots.includes(rootName))||(!rootName&&category.rootFiles.includes(page.path));
+    });
+    const menuPages=selected.map(page=>{
+      const rootName=page.path.includes("/")?page.path.split("/")[0]:null;
+      const section=rootName?(page.path.split("/").slice(1,-1).join(" / ")||rootName):"RAIZ";
+      return {path:page.path,label:page.label,section};
+    }).sort((a,b)=>a.label.localeCompare(b.label,"pt-BR")||a.path.localeCompare(b.path,"pt-BR"));
+    return {id:category.id,name:category.name,folder:category.folder,count:menuPages.length,pages:menuPages};
+  });
+  return {version:"2.0",generated_at:new Date().toISOString(),categoryCount:groups.length,total:groups.reduce((sum,group)=>sum+group.count,0),groups};
+}
+
 function isProtected(file) {
   const base=path.posix.basename(file).toLowerCase();
   return file==="index.html"||protectedNames.has(base)||protectedPaths.some(pattern=>pattern.test(file));
@@ -154,6 +187,11 @@ if(applyChanges){
   fs.mkdirSync(path.dirname(indexPath),{recursive:true});
   fs.writeFileSync(indexPath,JSON.stringify({version:"2.2",generated_at:new Date().toISOString(),total:pages.length,pages},null,2)+"\n");
 }
+const menuManifest=buildMenuManifest(pages);
+if(applyChanges){
+  fs.mkdirSync(path.dirname(menuManifestPath),{recursive:true});
+  fs.writeFileSync(menuManifestPath,JSON.stringify(menuManifest,null,2)+"\n");
+}
 const fileIndex=buildFileIndex();
 if(applyChanges){
   fs.writeFileSync(fileIndexPath,JSON.stringify(fileIndex,null,2)+"\n");
@@ -167,7 +205,7 @@ console.log("Modo:",indexOnly?"ÍNDICES (sem alterar HTML)":applyChanges?"APLICA
   "| preservadas:",preserved,
   "| entradas de servidor excluídas:",excluded,
   "| inválidas:",invalid,
-  "| arquivos no inventário:",fileIndex.total,
+  "| HTMLs no menu:",menuManifest.total,"| arquivos no inventário:",fileIndex.total,
   "| ocultos:",fileIndex.hiddenFiles,
   "| protegidos:",fileIndex.protectedFiles,
   "| restritos:",fileIndex.restrictedFiles,
