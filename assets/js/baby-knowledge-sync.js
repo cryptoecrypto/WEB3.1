@@ -23,20 +23,18 @@
   var dbName = "crypy_baby_knowledge_v1";
   var storeName = "documents";
   var fixedFiles = [
-    "crypy-academy/cursos/fontes/ABECEDARIO-BINARIO-BABY-IA.txt",
-    "crypy-academy/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
-    "crypy-academy/cursos/fontes/CRYPY-COLMEIA-BASE-CONHECIMENTO-001.md",
-    "crypy-academy/cursos/fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md",
-    "crypy-academy/cursos/fontes/TERMINAL-CENTRAL-README.md",
-    "crypy-academy/cursos/fontes/CRYPY-SERVER-README.md",
-    "crypy-academy/cursos/fontes/GUIA-PLUGINS-CRYPY.txt",
-    "crypy-academy/cursos/fontes/GUIA-SEGURANCA-DIGITAL-CRYPY.md",
-    "crypy-academy/cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md",
-    "crypy-academy/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md",
-    "crypy-academy/cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md",
-    "crypy-academy/cursos/catalogo-cursos.json",
-    "web3.1/auto-config-baby.txt",
-    "web3.1/instruncao.txt",
+    "CRYPY-ACADEMY/cursos/fontes/ABECEDARIO-BINARIO-BABY-IA.txt",
+    "CRYPY-ACADEMY/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
+    "CRYPY-ACADEMY/cursos/fontes/CRYPY-COLMEIA-BASE-CONHECIMENTO-001.md",
+    "CRYPY-ACADEMY/cursos/fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md",
+    "CRYPY-ACADEMY/cursos/fontes/TERMINAL-CENTRAL-README.md",
+    "CRYPY-ACADEMY/cursos/fontes/CRYPY-SERVER-README.md",
+    "CRYPY-ACADEMY/cursos/fontes/GUIA-PLUGINS-CRYPY.txt",
+    "CRYPY-ACADEMY/cursos/fontes/GUIA-SEGURANCA-DIGITAL-CRYPY.md",
+    "CRYPY-ACADEMY/cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md",
+    "CRYPY-ACADEMY/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md",
+    "CRYPY-ACADEMY/cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md",
+    "CRYPY-ACADEMY/cursos/catalogo-cursos.json",
     "assets/data/crypy-design-calendar.json",
     "assets/js/crypy-dynamic-design.js"
   ];
@@ -97,6 +95,18 @@
     });
   }
 
+  function getDoc(path) {
+    return openDb().then(function (db) {
+      if (!db) return memoryDocs.find(function (item) { return item.path === path; }) || null;
+      return new Promise(function (resolve) {
+        var tx = db.transaction(storeName, "readonly");
+        var req = tx.objectStore(storeName).get(path);
+        req.onsuccess = function () { resolve(req.result || null); };
+        req.onerror = function () { resolve(null); };
+      });
+    });
+  }
+
   function extract(path, raw) {
     if (/\.html?$/i.test(path)) {
       var parsed = new DOMParser().parseFromString(raw, "text/html");
@@ -122,22 +132,30 @@
     return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 80);
   }
 
-  function fetchAndIndex(path) {
-    var url = new URL(path.split("/").map(encodeURIComponent).join("/"), root);
-    return fetch(url.href, { cache: "no-cache", credentials: "same-origin" }).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.text();
-    }).then(function (raw) {
-      var extracted = extract(path, raw);
-      if (!extracted.text) throw new Error("arquivo sem texto extraível");
-      var doc = {
-        path: path, title: extracted.title, text: extracted.text,
-        keywords: keywordsFor(extracted.text), indexedAt: new Date().toISOString(),
-        chars: extracted.text.length, sourceBytes: raw.length
-      };
-      return saveDoc(doc).then(function () {
+  function fetchAndIndex(path, sourceMeta) {
+    return getDoc(path).then(function (existing) {
+      var sourceSha = sourceMeta && sourceMeta.gitBlobSha || null;
+      if (existing && sourceSha && existing.sourceSha === sourceSha) {
         progress.indexed += 1;
-        progress.chars += doc.chars;
+        progress.chars += Number(existing.chars || 0);
+        return;
+      }
+      var url = new URL(path.split("/").map(encodeURIComponent).join("/"), root);
+      return fetch(url.href, { cache: "default", credentials: "same-origin" }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.text();
+      }).then(function (raw) {
+        var extracted = extract(path, raw);
+        if (!extracted.text) throw new Error("arquivo sem texto extraível");
+        var doc = {
+          path: path, title: extracted.title, text: extracted.text,
+          keywords: keywordsFor(extracted.text), indexedAt: new Date().toISOString(),
+          chars: extracted.text.length, sourceBytes: raw.length, sourceSha: sourceSha
+        };
+        return saveDoc(doc).then(function () {
+          progress.indexed += 1;
+          progress.chars += doc.chars;
+        });
       });
     });
   }
@@ -161,7 +179,7 @@
     };
     failures = [];
     updateButton();
-    return fetch(fileIndexUrl.href, { cache: "no-cache" }).then(function (res) {
+    return fetch(fileIndexUrl.href, { cache: "default", credentials: "same-origin" }).then(function (res) {
       if (!res.ok) throw new Error("Inventário de arquivos HTTP " + res.status);
       return res.json();
     }).then(function (registry) {
@@ -197,7 +215,7 @@
       function worker() {
         if (cursor >= paths.length) return Promise.resolve();
         var path = paths[cursor++];
-        return fetchAndIndex(path).catch(function (err) {
+        return fetchAndIndex(path, allowedByPath.get(path)).catch(function (err) {
           progress.errors += 1;
           failures.push({ path: path, error: String(err && err.message || err) });
         }).then(function () {
@@ -215,16 +233,17 @@
       });
     }).catch(function (inventoryError) {
       // Fallback temporário e conservador enquanto o inventário completo aguarda revisão/publicação.
-      return fetch(indexUrl.href, { cache: "no-cache" }).then(function (res) {
+      return fetch(indexUrl.href, { cache: "default", credentials: "same-origin" }).then(function (res) {
         if (!res.ok) throw new Error("Catálogo HTML HTTP " + res.status);
         return res.json();
       }).then(function (catalog) {
         function safeFallbackPath(path) {
           var base = String(path || "").split("/").pop().toLowerCase();
           if (path === "index.html") return false;
-          if (/^crypy-news\/hd-matriz\//i.test(path) || /^crypy-server-bridge\//i.test(path)) return false;
-          if (/(^|\/)hd-(?:oculto|matriz)(\/|$)/i.test(path)) return false;
-          if (["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html"].indexOf(base) !== -1) return false;
+          var segments = String(path || "").toLowerCase().split("/");
+          var hiddenSegments = ["hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge","crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"];
+          if (segments.some(function (segment) { return hiddenSegments.indexOf(segment) !== -1; })) return false;
+          if (["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html"].indexOf(base) !== -1) return false;
           if (/(memoria|memory|fila-sync|manifest|backup|vault|wallet|seed|secret|credential|token|private[-_]?key|auto[-_]?config|(^|[-_])config|(^|[-_])auth)/i.test(base)) return false;
           return true;
         }
