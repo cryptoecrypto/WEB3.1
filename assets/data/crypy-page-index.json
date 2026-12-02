@@ -1,8 +1,18 @@
 {
   "version": "2.1",
-  "generated_at": "2026-11-29T01:16:09.744Z",
-  "total": 430,
+  "generated_at": "2026-12-02T00:45:11.877Z",
+  "total": 314,
   "pages": [
+    {
+      "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "ALBUM-CRYPY-ARVORE-DA-VIDA"
+    },
+    {
+      "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html",
+      "label": "Wallpaper",
+      "group": "ALBUM-CRYPY-ARVORE-DA-VIDA"
+    },
     {
       "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
       "label": "Art Figure",
@@ -11,6 +21,11 @@
     {
       "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao.html",
       "label": "Art Figure Esquadrao",
+      "group": "ART-FIGURE-MARKETPLACE"
+    },
+    {
+      "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentilena.html",
+      "label": "Art Figure Esquadrao Sentilena",
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
@@ -24,43 +39,8 @@
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
-      "path": "ART-FIGURE-MARKETPLACE/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
       "path": "ART-FIGURE-MARKETPLACE/memory-boost/health.html",
       "label": "Health",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/marketplace.html",
-      "label": "Marketplace",
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
@@ -75,11 +55,6 @@
     },
     {
       "path": "ART-FIGURE-MARKETPLACE/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "ART-FIGURE-MARKETPLACE"
-    },
-    {
-      "path": "ART-FIGURE-MARKETPLACE/relogio-mundial.html",
       "label": "Relogio Mundial",
       "group": "ART-FIGURE-MARKETPLACE"
     },
@@ -149,58 +124,13 @@
       "group": "BABY-IA"
     },
     {
+      "path": "BABY-IA/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "BABY-IA"
+    },
+    {
       "path": "BABY-IA/esquadrao-auto-config.html",
       "label": "Esquadrao Auto Config",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/padrao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/padrao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "BABY-IA"
-    },
-    {
-      "path": "BABY-IA/sincronizacao/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
       "group": "BABY-IA"
     },
     {
@@ -254,19 +184,9 @@
       "group": "BABY-IA"
     },
     {
-      "path": "BIOGRAFIA/baby.ia.chatboot.html",
-      "label": "Baby.Ia.Chatboot",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/biografia.html",
-      "label": "Biografia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/biografia-esquadrao.html",
-      "label": "Biografia Esquadrao",
-      "group": "BIOGRAFIA"
+      "path": "BABY-IA/SSD-QUANTUM.html",
+      "label": "SSD QUANTUM",
+      "group": "BABY-IA"
     },
     {
       "path": "BIOGRAFIA/biografia-sensei.html",
@@ -274,33 +194,8 @@
       "group": "BIOGRAFIA"
     },
     {
-      "path": "BIOGRAFIA/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "BIOGRAFIA"
-    },
-    {
       "path": "BIOGRAFIA/memory-boost/chatboot-baby-ia.html",
       "label": "Chatboot Baby Ia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
       "group": "BIOGRAFIA"
     },
     {
@@ -329,11 +224,6 @@
       "group": "BIOGRAFIA"
     },
     {
-      "path": "BIOGRAFIA/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "BIOGRAFIA"
-    },
-    {
       "path": "BLOG/blog.html",
       "label": "Blog",
       "group": "BLOG"
@@ -344,13 +234,13 @@
       "group": "calendar-infinit"
     },
     {
-      "path": "calendar-infinit/Crypy-Calendar-Infinity-3D-PURO.html",
-      "label": "Crypy Calendar Infinity 3D PURO",
+      "path": "calendar-infinit/crypy-calendar-Infinity.html",
+      "label": "Crypy Calendar Infinity",
       "group": "calendar-infinit"
     },
     {
-      "path": "calendar-infinit/Crypy-Calendar-Infinity-PURO.html",
-      "label": "Crypy Calendar Infinity PURO",
+      "path": "calendar-infinit/crypy-calendar-Infinity2.html",
+      "label": "Crypy Calendar Infinity2",
       "group": "calendar-infinit"
     },
     {
@@ -374,43 +264,13 @@
       "group": "CONTATO"
     },
     {
-      "path": "CONTATO/contato-oficial.html",
-      "label": "Contato Oficial",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/crypykut.html",
-      "label": "Crypykut",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "CONTATO/CONTATO.html",
+      "label": "CONTATO",
       "group": "CONTATO"
     },
     {
       "path": "CONTATO/momory-boost/health.html",
       "label": "Health",
-      "group": "CONTATO"
-    },
-    {
-      "path": "CONTATO/index.html",
-      "label": "Página inicial",
       "group": "CONTATO"
     },
     {
@@ -429,7 +289,22 @@
       "group": "CONTATO"
     },
     {
+      "path": "CRYPY-13-CHATBOOTS/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
       "path": "CRYPY-13-CHATBOOTS/baby-ia.html",
+      "label": "Baby Ia",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html",
       "label": "Baby Ia",
       "group": "CRYPY-13-CHATBOOTS"
     },
@@ -444,12 +319,22 @@
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html",
+      "label": "Baby Ia Agente",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
       "path": "CRYPY-13-CHATBOOTS/baby-ia-conectado.html",
       "label": "Baby Ia Conectado",
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
       "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/baby-ia-conectado.html",
+      "label": "Baby Ia Conectado",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html",
       "label": "Baby Ia Conectado",
       "group": "CRYPY-13-CHATBOOTS"
     },
@@ -474,53 +359,13 @@
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
-      "path": "CRYPY-13-CHATBOOTS/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
+      "path": "CRYPY-13-CHATBOOTS/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/padrao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/pluguin/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/sincronizacao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/memory-boost/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/padrao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/pluguin/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-13-CHATBOOTS"
-    },
-    {
-      "path": "CRYPY-13-CHATBOOTS/sincronizacao/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
@@ -534,6 +379,11 @@
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/health.html",
+      "label": "Health",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
       "path": "CRYPY-13-CHATBOOTS/mapa-colmeia.html",
       "label": "Mapa Colmeia",
       "group": "CRYPY-13-CHATBOOTS"
@@ -541,6 +391,11 @@
     {
       "path": "CRYPY-13-CHATBOOTS/memory-boost-baby.html",
       "label": "Memory Boost Baby",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/crypy-server-bridge/public/index.html",
+      "label": "Página inicial",
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
@@ -571,6 +426,16 @@
     {
       "path": "CRYPY-13-CHATBOOTS/sincronizacao/relogio-mundial.html",
       "label": "Relogio Mundial",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html",
+      "label": "Relogio Mundial",
+      "group": "CRYPY-13-CHATBOOTS"
+    },
+    {
+      "path": "CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
+      "label": "SSD QUANTUM",
       "group": "CRYPY-13-CHATBOOTS"
     },
     {
@@ -606,26 +471,6 @@
     {
       "path": "CRYPY-ACADEMY/cursos.html",
       "label": "Cursos",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-ACADEMY/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
       "group": "CRYPY-ACADEMY"
     },
     {
@@ -694,26 +539,6 @@
       "group": "CRYPY-COIN"
     },
     {
-      "path": "CRYPY-COIN/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-COIN"
-    },
-    {
       "path": "CRYPY-COIN/memory-boost/health.html",
       "label": "Health",
       "group": "CRYPY-COIN"
@@ -721,11 +546,6 @@
     {
       "path": "CRYPY-COIN/memory-boost-baby.html",
       "label": "Memory Boost Baby",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/index.html",
-      "label": "Página inicial",
       "group": "CRYPY-COIN"
     },
     {
@@ -754,87 +574,12 @@
       "group": "CRYPY-COIN"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/arena.html",
-      "label": "Arena",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/baby-ia.html",
-      "label": "Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/batalha-esquadrao.html",
-      "label": "Batalha Esquadrao",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-DUNGEONS/batalha-esquadrao.html",
-      "label": "Batalha Esquadrao",
-      "group": "CRYPY-GAMES-ARCADE"
+      "path": "crypy-game-engine/crypy-game-engine.html",
+      "label": "Crypy Game Engine",
+      "group": "crypy-game-engine"
     },
     {
       "path": "CRYPY-GAMES-ARCADE/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/pluguin/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/sincronizacao/chatboot-baby-ia.html",
       "label": "Chatboot Baby Ia",
       "group": "CRYPY-GAMES-ARCADE"
     },
@@ -844,83 +589,8 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/collection-crypy-nft.html",
-      "label": "Collection Crypy Nft",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/crypy-collection-crypypasta.html",
-      "label": "Crypy Collection Crypypasta",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-DEFENDER-GLOBAL.html",
-      "label": "CRYPY DEFENDER GLOBAL",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
       "path": "CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
       "label": "Crypy Games Desafios",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/crypy-genesis.html",
-      "label": "Crypy Genesis",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/crypy-land.html",
-      "label": "Crypy Land",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-3D-FINAL.html",
-      "label": "CRYPY LAND 3D FINAL",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-3D-GAME.html",
-      "label": "CRYPY LAND 3D GAME",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/crypy-land-3d-vivo.html",
-      "label": "Crypy Land 3d Vivo",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/crypy-land-cidade-viva.html",
-      "label": "Crypy Land Cidade Viva",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-FINAL-SALVO.html",
-      "label": "CRYPY LAND FINAL SALVO",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-GAME-NFT-TERRENO.html",
-      "label": "CRYPY LAND GAME NFT TERRENO",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-GAME-NFT-TERRENO-CCG.html",
-      "label": "CRYPY LAND GAME NFT TERRENO CCG",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-MODELO-BASE-SALVO.html",
-      "label": "CRYPY LAND MODELO BASE SALVO",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/CRYPY-LAND/CRYPY-LAND-REAL-100-TERRENOS.html",
-      "label": "CRYPY LAND REAL 100 TERRENOS",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/crypy-nft-edition.html",
-      "label": "Crypy Nft Edition",
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
@@ -929,188 +599,8 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/crypy-pac-crypyman.html",
-      "label": "Crypy Pac Crypyman",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-DUNGEONS/dungeon-crypy.html",
-      "label": "Dungeon Crypy",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/dungeon-crypy.html",
-      "label": "Dungeon Crypy",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-DUNGEONS/dungeon-crypy-v2.html",
-      "label": "Dungeon Crypy V2",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/dungeon-crypy-v2.html",
-      "label": "Dungeon Crypy V2",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/galeria.html",
-      "label": "Galeria",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/padrao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/pluguin/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/sincronizacao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/pluguin/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/padrao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/pluguin/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/sincronizacao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/pluguin/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/health.html",
-      "label": "Health",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/health.html",
-      "label": "Health",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/mapa-colmeia.html",
-      "label": "Mapa Colmeia",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-DUNGEONS/Masmorra dos Três Pilares.html",
-      "label": "Masmorra Dos TrêS Pilares",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
       "path": "CRYPY-GAMES-ARCADE/memory-boost-baby.html",
       "label": "Memory Boost Baby",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/nft-colection-edition.html",
-      "label": "Nft Colection Edition",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/nft-darkness.html",
-      "label": "Nft Darkness",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/nft-genesis.html",
-      "label": "Nft Genesis",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/pluguin/pluguin.html",
-      "label": "Pluguin",
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
@@ -1124,16 +614,6 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
       "path": "CRYPY-GAMES-ARCADE/pluguin/pluguins-tuto.html",
       "label": "Pluguins Tuto",
       "group": "CRYPY-GAMES-ARCADE"
@@ -1141,31 +621,6 @@
     {
       "path": "CRYPY-GAMES-ARCADE/pluguins-tuto.html",
       "label": "Pluguins Tuto",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/momory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/nft-collection/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "CRYPY-GAMES-ARCADE"
-    },
-    {
-      "path": "CRYPY-GAMES-ARCADE/CRYPY-LAND/sincronizacao/relogio-mundial.html",
-      "label": "Relogio Mundial",
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
@@ -1199,26 +654,6 @@
       "group": "CRYPY-INFINYT"
     },
     {
-      "path": "CRYPY-INFINYT/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-INFINYT"
-    },
-    {
-      "path": "CRYPY-INFINYT/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-INFINYT"
-    },
-    {
       "path": "CRYPY-INFINYT/memory-boost/health.html",
       "label": "Health",
       "group": "CRYPY-INFINYT"
@@ -1249,19 +684,24 @@
       "group": "CRYPY-INFINYT"
     },
     {
+      "path": "CRYPY-LEGENDS/Crypy Legends.html",
+      "label": "Crypy Legends",
+      "group": "CRYPY-LEGENDS"
+    },
+    {
       "path": "crypy-market-news/grafico-7-ativos.html",
       "label": "Grafico 7 Ativos",
       "group": "crypy-market-news"
     },
     {
-      "path": "crypy-market-news/grafico-real.html",
-      "label": "Grafico Real",
-      "group": "crypy-market-news"
+      "path": "CRYPY-NEWS/crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "CRYPY-NEWS"
     },
     {
-      "path": "crypy-market-news/index7.html",
-      "label": "Index7",
-      "group": "crypy-market-news"
+      "path": "CRYPY-NEWS/crypy-sync/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "CRYPY-NEWS"
     },
     {
       "path": "CRYPY-NEWS/hd-matriz/baby-ia.html",
@@ -1279,12 +719,32 @@
       "group": "CRYPY-NEWS"
     },
     {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/baby-ia-agente.html",
+      "label": "Baby Ia Agente",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-agente.html",
+      "label": "Baby Ia Agente",
+      "group": "CRYPY-NEWS"
+    },
+    {
       "path": "CRYPY-NEWS/hd-matriz/baby-ia-conectado.html",
       "label": "Baby Ia Conectado",
       "group": "CRYPY-NEWS"
     },
     {
       "path": "CRYPY-NEWS/hd-matriz/memory-boost/baby-ia-conectado.html",
+      "label": "Baby Ia Conectado",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/baby-ia-conectado.html",
+      "label": "Baby Ia Conectado",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-conectado.html",
       "label": "Baby Ia Conectado",
       "group": "CRYPY-NEWS"
     },
@@ -1309,13 +769,43 @@
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/Crypy-Calendar-Infinity-3D-PURO.html",
-      "label": "Crypy Calendar Infinity 3D PURO",
+      "path": "CRYPY-NEWS/memory-boost/chatboot-baby-ia.html",
+      "label": "Chatboot Baby Ia",
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/Crypy-Calendar-Infinity-PURO.html",
-      "label": "Crypy Calendar Infinity PURO",
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/chatboot-baby-ia.html",
+      "label": "Chatboot Baby Ia",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/chatboot-baby-ia.html",
+      "label": "Chatboot Baby Ia",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/chatboot-baby-ia.html",
+      "label": "Chatboot Baby Ia",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/crypy-sync/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
+      "label": "Crypy Calendar Infinity",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
+      "label": "Crypy Calendar Infinity 3d",
       "group": "CRYPY-NEWS"
     },
     {
@@ -1324,48 +814,13 @@
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/crypy-news-market-painel/crypy-news-market-painel.html",
+      "path": "CRYPY-NEWS/crypy-news-market-painel.html",
       "label": "Crypy News Market Painel",
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/hd-matriz/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/pluguin/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-babyia.html",
-      "label": "Hd Babyia",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-matriz/pluguin/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "CRYPY-NEWS/crypy-news-market-painel/crypy-news-market-painel.html",
+      "label": "Crypy News Market Painel",
       "group": "CRYPY-NEWS"
     },
     {
@@ -1379,8 +834,28 @@
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-NEWS/museu.html",
-      "label": "Museu",
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/health.html",
+      "label": "Health",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/health.html",
+      "label": "Health",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost-baby.html",
+      "label": "Memory Boost Baby",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost-baby.html",
+      "label": "Memory Boost Baby",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/crypy-server-bridge/public/index.html",
+      "label": "Página inicial",
       "group": "CRYPY-NEWS"
     },
     {
@@ -1390,11 +865,6 @@
     },
     {
       "path": "CRYPY-NEWS/hd-matriz/crypy-server/public/index.html",
-      "label": "Página inicial",
-      "group": "CRYPY-NEWS"
-    },
-    {
-      "path": "CRYPY-NEWS/index.html",
       "label": "Página inicial",
       "group": "CRYPY-NEWS"
     },
@@ -1409,12 +879,32 @@
       "group": "CRYPY-NEWS"
     },
     {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/pluguin.html",
+      "label": "Pluguin",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/pluguin.html",
+      "label": "Pluguin",
+      "group": "CRYPY-NEWS"
+    },
+    {
       "path": "CRYPY-NEWS/hd-matriz/memory-boost/pluguins-tuto.html",
       "label": "Pluguins Tuto",
       "group": "CRYPY-NEWS"
     },
     {
       "path": "CRYPY-NEWS/hd-matriz/pluguin/pluguins-tuto.html",
+      "label": "Pluguins Tuto",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/pluguins-tuto.html",
+      "label": "Pluguins Tuto",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/pluguins-tuto.html",
       "label": "Pluguins Tuto",
       "group": "CRYPY-NEWS"
     },
@@ -1434,9 +924,109 @@
       "group": "CRYPY-NEWS"
     },
     {
+      "path": "CRYPY-NEWS/memory-boost/memory-boost/relogio-mundial.html",
+      "label": "Relogio Mundial",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/memory-boost/relogio-mundial.html",
+      "label": "Relogio Mundial",
+      "group": "CRYPY-NEWS"
+    },
+    {
       "path": "CRYPY-NEWS/relogio-mundial.html",
       "label": "Relogio Mundial",
       "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/memory-boost/relogio-mundial.html",
+      "label": "Relogio Mundial",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-NEWS/sincronizacao/relogio-mundial.html",
+      "label": "Relogio Mundial",
+      "group": "CRYPY-NEWS"
+    },
+    {
+      "path": "CRYPY-QUANTUN/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/colisor-quantum.html",
+      "label": "Colisor Quantum",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/CRYPY-QUANTUM.html",
+      "label": "CRYPY QUANTUM",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/painel-rgb-quantum.html",
+      "label": "Painel Rgb Quantum",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/quantum-binarie.html",
+      "label": "Quantum Binarie",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/rgb-quantum.htm",
+      "label": "Rgb Quantum",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "CRYPY-QUANTUN/sinergia-quantum.html",
+      "label": "Sinergia Quantum",
+      "group": "CRYPY-QUANTUN"
+    },
+    {
+      "path": "crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "crypy-server-bridge"
+    },
+    {
+      "path": "crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "crypy-server-bridge"
+    },
+    {
+      "path": "crypy-sync/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "crypy-sync"
+    },
+    {
+      "path": "crypy-sync/crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "crypy-sync"
+    },
+    {
+      "path": "crypy-sync/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "crypy-sync"
+    },
+    {
+      "path": "crypy-sync/crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "crypy-sync"
+    },
+    {
+      "path": "crypy-sync/crypy-server-bridge/public/index.html",
+      "label": "Página inicial",
+      "group": "crypy-sync"
+    },
+    {
+      "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "ESQUADRÃO-DAS-CORES"
+    },
+    {
+      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "ESQUADRÃO-DAS-CORES"
     },
     {
       "path": "ESQUADRÃO-DAS-CORES/chatboot-baby-ia.html",
@@ -1446,6 +1036,11 @@
     {
       "path": "ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html",
       "label": "Chatboot Baby Ia",
+      "group": "ESQUADRÃO-DAS-CORES"
+    },
+    {
+      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
@@ -1464,23 +1059,8 @@
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
-      "path": "ESQUADRÃO-DAS-CORES/hq-collection/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/hd-babyia.html",
-      "label": "Hd Babyia",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/hq-collection/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html",
+      "label": "Página inicial",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
@@ -1497,116 +1077,6 @@
       "path": "ESQUADRÃO-DAS-CORES/web-comeia.html",
       "label": "Web Comeia",
       "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "index-backups/index2.html",
-      "label": "Index2",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index3.html",
-      "label": "Index3",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index4.html",
-      "label": "Index4",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index5.html",
-      "label": "Index5",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index6.html",
-      "label": "Index6",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index7.html",
-      "label": "Index7",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index8.html",
-      "label": "Index8",
-      "group": "index-backups"
-    },
-    {
-      "path": "index-backups/index.html",
-      "label": "Página inicial",
-      "group": "index-backups"
-    },
-    {
-      "path": "marketing/memory-boost/baby-ia-agente.html",
-      "label": "Baby Ia Agente",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/baby-ia-conectado.html",
-      "label": "Baby Ia Conectado",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/chatboot-baby-ia.html",
-      "label": "Chatboot Baby Ia",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/health.html",
-      "label": "Health",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/marketing.html",
-      "label": "Marketing",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/pluguin.html",
-      "label": "Pluguin",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/pluguins-tuto.html",
-      "label": "Pluguins Tuto",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/memory-boost/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "marketing"
-    },
-    {
-      "path": "marketing/relogio-mundial.html",
-      "label": "Relogio Mundial",
-      "group": "marketing"
     },
     {
       "path": "memory-boost/memory-boost/baby-ia-agente.html",
@@ -1629,28 +1099,13 @@
       "group": "memory-boost"
     },
     {
-      "path": "memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "memory-boost"
-    },
-    {
-      "path": "memory-boost/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "memory-boost"
-    },
-    {
       "path": "memory-boost/memory-boost/health.html",
       "label": "Health",
+      "group": "memory-boost"
+    },
+    {
+      "path": "memory-boost/memory-boost-active.html",
+      "label": "Memory Boost Active",
       "group": "memory-boost"
     },
     {
@@ -1714,11 +1169,6 @@
       "group": "NFT-COLLECTION"
     },
     {
-      "path": "NFT-COLLECTION/galeria.html",
-      "label": "Galeria",
-      "group": "NFT-COLLECTION"
-    },
-    {
       "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
       "label": "Genesis Colection",
       "group": "NFT-COLLECTION"
@@ -1726,26 +1176,6 @@
     {
       "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
       "label": "Genesis Collection2",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "NFT-COLLECTION/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
       "group": "NFT-COLLECTION"
     },
     {
@@ -1824,26 +1254,6 @@
       "group": "padrao"
     },
     {
-      "path": "padrao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "padrao"
-    },
-    {
-      "path": "padrao/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "padrao"
-    },
-    {
       "path": "padrao/momory-boost/health.html",
       "label": "Health",
       "group": "padrao"
@@ -1884,26 +1294,6 @@
       "group": "pluguin"
     },
     {
-      "path": "pluguin/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "pluguin"
-    },
-    {
-      "path": "pluguin/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "pluguin"
-    },
-    {
       "path": "pluguin/memory-boost/health.html",
       "label": "Health",
       "group": "pluguin"
@@ -1929,6 +1319,11 @@
       "group": "pluguin"
     },
     {
+      "path": "13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "RAIZ"
+    },
+    {
       "path": "baby-ia.html",
       "label": "Baby Ia",
       "group": "RAIZ"
@@ -1949,13 +1344,28 @@
       "group": "RAIZ"
     },
     {
-      "path": "hd-baby-ia.html",
-      "label": "Hd Baby Ia",
+      "path": "colisor-quantum.html",
+      "label": "Colisor Quantum",
       "group": "RAIZ"
     },
     {
-      "path": "hd-memory.html",
-      "label": "Hd Memory",
+      "path": "comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
+      "group": "RAIZ"
+    },
+    {
+      "path": "CPU-BABY-QUANTUM.html",
+      "label": "CPU BABY QUANTUM",
+      "group": "RAIZ"
+    },
+    {
+      "path": "crypy-game-engine.html",
+      "label": "Crypy Game Engine",
+      "group": "RAIZ"
+    },
+    {
+      "path": "crypy-game-engine-bee.html",
+      "label": "Crypy Game Engine Bee",
       "group": "RAIZ"
     },
     {
@@ -1999,14 +1409,54 @@
       "group": "RAIZ"
     },
     {
+      "path": "memory-boost-active.html",
+      "label": "Memory Boost Active",
+      "group": "RAIZ"
+    },
+    {
       "path": "memory-boost-baby.html",
       "label": "Memory Boost Baby",
+      "group": "RAIZ"
+    },
+    {
+      "path": "painel-rgb-quantum.html",
+      "label": "Painel Rgb Quantum",
+      "group": "RAIZ"
+    },
+    {
+      "path": "PROCESSOR-QUANTUM.html",
+      "label": "PROCESSOR QUANTUM",
+      "group": "RAIZ"
+    },
+    {
+      "path": "quantum-binarie.html",
+      "label": "Quantum Binarie",
+      "group": "RAIZ"
+    },
+    {
+      "path": "QUANTUM-COLIDER.html",
+      "label": "QUANTUM COLIDER",
       "group": "RAIZ"
     },
     {
       "path": "relogio-mundial.html",
       "label": "Relogio Mundial",
       "group": "RAIZ"
+    },
+    {
+      "path": "rgb-quantum.htm",
+      "label": "Rgb Quantum",
+      "group": "RAIZ"
+    },
+    {
+      "path": "SSD-QUANTUM.html",
+      "label": "SSD QUANTUM",
+      "group": "RAIZ"
+    },
+    {
+      "path": "sincronizacao/crypy-server-bridge/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "sincronizacao"
     },
     {
       "path": "sincronizacao/memory-boost/baby-ia-agente.html",
@@ -2029,33 +1479,8 @@
       "group": "sincronizacao"
     },
     {
-      "path": "sincronizacao/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/sinc/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/memory-boost/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "sincronizacao"
-    },
-    {
-      "path": "sincronizacao/sinc/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "sincronizacao/crypy-server-bridge/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
       "group": "sincronizacao"
     },
     {
@@ -2066,6 +1491,11 @@
     {
       "path": "sincronizacao/memory-boost-baby.html",
       "label": "Memory Boost Baby",
+      "group": "sincronizacao"
+    },
+    {
+      "path": "sincronizacao/crypy-server-bridge/public/index.html",
+      "label": "Página inicial",
       "group": "sincronizacao"
     },
     {
@@ -2089,6 +1519,11 @@
       "group": "sincronizacao"
     },
     {
+      "path": "web3.1/13-ia-sentinela.html",
+      "label": "13 Ia Sentinela",
+      "group": "web3.1"
+    },
+    {
       "path": "web3.1/momory-boost/baby-ia-agente.html",
       "label": "Baby Ia Agente",
       "group": "web3.1"
@@ -2109,23 +1544,8 @@
       "group": "web3.1"
     },
     {
-      "path": "web3.1/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/hd-baby-ia.html",
-      "label": "Hd Baby Ia",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/hd-memory.html",
-      "label": "Hd Memory",
-      "group": "web3.1"
-    },
-    {
-      "path": "web3.1/momory-boost/hd-memory.html",
-      "label": "Hd Memory",
+      "path": "web3.1/comeia-quantum-ia.html",
+      "label": "Comeia Quantum Ia",
       "group": "web3.1"
     },
     {
