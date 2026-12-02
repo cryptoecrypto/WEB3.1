@@ -243,7 +243,7 @@
           var segments = String(path || "").toLowerCase().split("/");
           var hiddenSegments = ["hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge","crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"];
           if (segments.some(function (segment) { return hiddenSegments.indexOf(segment) !== -1; })) return false;
-          if (["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html"].indexOf(base) !== -1) return false;
+          if (["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html"].indexOf(base) !== -1 || /pluguin|relogio-mundial|memory-boost|momory-boost/i.test(base)) return false;
           if (/(memoria|memory|fila-sync|manifest|backup|vault|wallet|seed|secret|credential|token|private[-_]?key|auto[-_]?config|(^|[-_])config|(^|[-_])auth)/i.test(base)) return false;
           return true;
         }
