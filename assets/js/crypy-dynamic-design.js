@@ -107,7 +107,7 @@
   ensureWidget(message,theme,{name:palette.name,effect:skin.effect||"prism"});
  }
  function boot(){
-  fetch(configUrl.href,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(apply).catch(function(){apply(fallback);});
+  fetch(configUrl.href,{cache:"default",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(apply).catch(function(){apply(fallback);});
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
  var midnightTimer=null;
