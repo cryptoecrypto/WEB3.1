@@ -38,7 +38,7 @@ function validateEntries(entries,label,extensionCheck) {
   for(const item of entries||[]) {
     const file=typeof item==="string"?item:item.path;
     if(!safePublicPath(file)) { errors.push(label+" contém caminho privado/inseguro: "+file); continue; }
-    if(extensionCheck&&!/\.(?:html?|)$/i.test(file)) errors.push(label+" contém arquivo que não é HTML: "+file);
+    if(extensionCheck&&!/\.(?:html|htm)$/i.test(file)) errors.push(label+" contém arquivo que não é HTML: "+file);
     if(seen.has(file)) errors.push(label+" contém caminho duplicado: "+file);
     seen.add(file);
     const target=path.resolve(root,file);
