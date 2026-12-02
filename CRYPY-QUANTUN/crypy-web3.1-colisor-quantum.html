@@ -92,16 +92,16 @@ code{color:#9fffc3;overflow-wrap:anywhere}
 <canvas id="beam"></canvas>
 <div class="hud">
 <div class="hudbox">ESTADO<strong>COLIDINDO</strong>LOOP VISUAL CONTÍNUO</div>
-<div class="hudbox">ESCALA DE VELOCIDADE<strong>1.00c*</strong>*SIMULADA</div>
+<div class="hudbox">ESCALA DE VELOCIDADE<strong>MAX FRAME*</strong>*SIMULADA</div>
 </div>
 </div>
 <div class="readouts">
 <div class="readout"><small>FONTES HTML LIDAS</small><b>07 / 07</b></div>
 <div class="readout"><small>CAMADAS INTEGRADAS</small><b>07</b></div>
-<div class="readout"><small>VELOCIDADE VISUAL</small><b>1.00c*</b></div>
+<div class="readout"><small>RENDERIZAÇÃO</small><b>MAX FRAME*</b></div>
 <div class="readout"><small>CICLO</small><b id="cycles">000001</b></div>
 </div>
-<p class="muted" style="font-size:.8rem;margin-top:10px">*1.00c é uma referência gráfica de velocidade. Não representa velocidade física, aceleração de partículas reais, computação quântica nem uso de GPU dedicada.</p>
+<p class="muted" style="font-size:.8rem;margin-top:10px">*MAX FRAME usa requestAnimationFrame e o limite de atualização permitido pelo navegador/dispositivo; não representa velocidade física ou computação quântica.</p>
 </section>
 <section>
 <div class="kicker">02 / A HISTÓRIA COMPLETA</div>
@@ -203,6 +203,12 @@ code{color:#9fffc3;overflow-wrap:anywhere}
 <p class="muted" style="font-size:.8rem">O catálogo completo também está versionado em <code>QUANTUM-SCIENCE-DOSSIERS.json</code>. Os itens começam com estado “planejado”; a contagem do catálogo não significa que 800 pesquisas completas já tenham sido escritas, verificadas ou estudadas pelo BABY.</p>
 </section>
 
+<section id="quantum-binary-seal">
+<div class="kicker">08 / CODIFICAÇÃO · BINÁRIO + NOTAÇÃO QUÂNTICA</div><h2>COLISÃO <em>BINÁRIA E QUÂNTICA</em></h2>
+<p class="muted">O catálogo canônico é convertido em bytes UTF-8 e bits clássicos (8 bits por byte). Cada dossiê recebe um rótulo matemático de base de Dirac |i⟩, apenas como índice simbólico. Isso não prepara estados físicos nem executa computação quântica real.</p>
+<div class="readouts"><div class="readout"><small>DOSSIÊS CODIFICADOS</small><b id="binary-count">—</b></div><div class="readout"><small>BYTES UTF-8</small><b id="binary-bytes">—</b></div><div class="readout"><small>BITS CLÁSSICOS</small><b id="binary-bits">—</b></div><div class="readout"><small>ÍNDICE QUÂNTICO</small><b>|i⟩</b></div></div>
+<div class="card" style="margin-top:12px"><div class="num">TRADUTOR DE REPRESENTAÇÃO</div><p id="binary-sample" class="muted">Preparando representação binária e rótulos de Dirac…</p><p id="seal-status" class="muted" style="margin-top:10px">Verificando integridade do catálogo…</p><p class="muted" style="font-size:.78rem;margin-top:10px">SHA-256 verifica integridade; não criptografa os dados nem prova conexão com BABY/agentes.</p></div></section>
+
 <section>
 <div class="kicker">06 / MODO REAL</div>
 <h2>O QUE ESTÁ ATIVO <em>DE VERDADE</em></h2>
@@ -269,9 +275,8 @@ function filter(){
  filtered=all.filter(d=>(!domain.value||d.domain===domain.value)&&(!type.value||d.type===type.value)&&(!level.value||String(d.level)===level.value)&&(!q||(d.title+" "+d.id+" "+d.summary+" "+d.domain).toLocaleLowerCase("pt-BR").includes(q)));
  render(true);
 }
-Promise.all([
- fetch("./QUANTUM-SCIENCE-DOSSIERS.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
-]).then(([data])=>{
+window.CRPY_QUANTUM_DATA_PROMISE = window.CRPY_QUANTUM_DATA_PROMISE || fetch("./QUANTUM-SCIENCE-DOSSIERS.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.arrayBuffer()}).then(buffer=>{const bytes=new Uint8Array(buffer);return {bytes,data:JSON.parse(new TextDecoder().decode(bytes))}});
+window.CRPY_QUANTUM_DATA_PROMISE.then(({data})=>{
  if(!data||!Array.isArray(data.dossiers)||data.dossiers.length!==800)throw new Error("O catálogo não contém exatamente 800 registros.");
  all=data.dossiers;
  document.getElementById("kpi-total").textContent=data.counts.total;
@@ -286,5 +291,6 @@ Promise.all([
 })();
 </script>
 
+<script>(function(){"use strict";const $=id=>document.getElementById(id),p=window.CRPY_QUANTUM_DATA_PROMISE;if(!p)return;p.then(async({bytes,data})=>{$("binary-count").textContent=data.dossiers.length;$("binary-bytes").textContent=bytes.length.toLocaleString("pt-BR");$("binary-bits").textContent=(bytes.length*8).toLocaleString("pt-BR");$("binary-sample").textContent=data.dossiers.slice(0,3).map((d,i)=>d.id+" → "+i.toString(2).padStart(10,"0")+" → |"+i+"⟩").join(" · ");try{if(!window.crypto||!crypto.subtle)throw Error("Web Crypto indisponível");const digest=await crypto.subtle.digest("SHA-256",bytes),hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join(""),r=await fetch("./QUANTUM-COLISOR-SEAL.json",{cache:"no-cache"});if(!r.ok)throw Error("Manifesto não encontrado");const seal=await r.json(),valid=hash===seal.catalog_sha256;$("seal-status").textContent=valid?"SELO ÍNTEGRO · SHA-256 CONFERE · "+hash:"ALERTA · HASH DO CATÁLOGO NÃO CONFERE";$("seal-status").style.color=valid?"#32ff91":"#ff7777"}catch(e){$("seal-status").textContent="Verificação criptográfica indisponível: "+e.message}}).catch(e=>{$("seal-status").textContent="Falha na codificação: "+e.message})})();</script>
 </body>
 </html>
