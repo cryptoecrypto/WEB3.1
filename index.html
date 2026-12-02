@@ -2159,19 +2159,16 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 if(window.__CRYPY_WEB31_PORTAL__)return;
 window.__CRYPY_WEB31_PORTAL__=true;
 async function loadRepositoryEntries(){
- const cacheKey="crypy-web31-tree-main-v1";
+ const cacheKey="crypy-web31-menu-index-v2";
  try{
   const cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null");
-  if(cached&&Array.isArray(cached.entries)&&Date.now()-cached.savedAt<120000)return cached.entries;
+  if(cached&&Array.isArray(cached.entries)&&Date.now()-cached.savedAt<600000)return cached.entries;
  }catch(_){}
- const response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/git/trees/main?recursive=1",{
-  headers:{Accept:"application/vnd.github+json"}
- });
- if(!response.ok)throw new Error("GitHub respondeu HTTP "+response.status);
+ const response=await fetch("./assets/data/crypy-menu-index.json",{cache:"force-cache"});
+ if(!response.ok)throw new Error("Índice de navegação respondeu HTTP "+response.status);
  const data=await response.json();
- if(data.truncated)throw new Error("GitHub retornou uma árvore incompleta; a sincronização foi interrompida.");
- if(!Array.isArray(data.tree))throw new Error("Resposta da árvore do GitHub inválida.");
- const current=data.tree.filter(item=>(item.type==="tree"||item.type==="blob")&&typeof item.path==="string")
+ if(!Array.isArray(data.entries))throw new Error("Índice de navegação inválido.");
+ const current=data.entries.filter(item=>item&&item.type==="blob"&&typeof item.path==="string")
   .map(item=>({path:item.path,type:item.type}));
  try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),entries:current}));}catch(_){}
  return current;
