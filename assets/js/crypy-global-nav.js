@@ -160,7 +160,16 @@
     if (document.getElementById("crypy-global-rgb-skin")) return;
     var skin = node("style", {id:"crypy-global-rgb-skin"});
     skin.textContent = [
-      ":root{--crypy-rgb-green:#00ff88;--crypy-rgb-blue:#269cff;--crypy-rgb-red:#ff3a58;--crypy-rgb-gold:#ffd35a}",
+      ":root{--crypy-rgb-green:#00ff88;--crypy-rgb-blue:#269cff;--crypy-rgb-red:#ff3a58;--crypy-rgb-gold:#ffd35a;--crypy-layout-gutter:clamp(12px,3vw,32px)}",
+      "*,*::before,*::after{box-sizing:border-box}",
+      "html{width:100%;max-width:100%;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}",
+      "body{width:100%;max-width:100%;min-width:0;overflow-x:clip}",
+      "img,video,iframe,canvas,svg{max-width:100%}",
+      "pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}",
+      "table{max-width:100%;border-collapse:collapse}",
+      "button,input,select,textarea{max-width:100%;font:inherit}",
+      "@media(max-width:767px){:root{--crypy-layout-gutter:12px}body{min-width:0!important}main,header,footer,section,article,.container,.wrapper,.content,.dashboard{max-width:100%}img,video,iframe,canvas{height:auto;max-width:100%}button,[role=button],input,select,textarea{min-height:42px}table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}pre{overflow-x:auto;-webkit-overflow-scrolling:touch}}",
+      "@media(min-width:768px){body{min-width:0}main,.container,.wrapper,.content,.dashboard{margin-left:auto;margin-right:auto}}",
       "html,body{margin:0!important;padding:0!important;border:0!important}",
       "#fusion-top,.modulo,.modulo-corpo,.modulo-titulo,#nexus-banner{border:0!important;box-shadow:none!important;outline:0!important}",
       ".modulo,.modulo-corpo{padding:0!important;margin:0!important;background:transparent!important}",
@@ -174,6 +183,18 @@
       "@media(prefers-reduced-motion:reduce){button,a,:where(article,.card,.panel,.tile,.hive-card,.team-card,.module-card,.feature-card){transition:none!important}}"
     ].join("\n");
     (document.head || document.documentElement).appendChild(skin);
+    // Modo de layout automático: breakpoint de viewport, sem duplicar páginas ou conteúdo.
+    var layoutRoot = document.documentElement;
+    var mobileViewport = window.matchMedia("(max-width: 767px)");
+    function syncLayoutMode() {
+      var mode = mobileViewport.matches ? "mobile" : "pc";
+      layoutRoot.setAttribute("data-crypy-layout-mode", mode);
+      layoutRoot.classList.toggle("crypy-mobile-mode", mode === "mobile");
+      layoutRoot.classList.toggle("crypy-pc-mode", mode === "pc");
+    }
+    syncLayoutMode();
+    if (mobileViewport.addEventListener) mobileViewport.addEventListener("change", syncLayoutMode);
+    else if (mobileViewport.addListener) mobileViewport.addListener(syncLayoutMode);
   }
 
   function mount() {
