@@ -49,6 +49,16 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     assert.ok(r.body.principle.includes('trabalhar dentro do CRYPY'));
   });
 
+  it('GET /api/colmeia/status confirma os 13 perfis e os quatro adaptadores em modo de referência', async () => {
+    const r = await get('/api/colmeia/status');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.colmeia.officialAgentCount, 13);
+    assert.equal(r.body.colmeia.participants, 15);
+    assert.equal(r.body.colmeia.defense.id, 'lucy');
+    assert.equal(r.body.colmeia.referenceAdapters.length, 4);
+    assert.equal(r.body.colmeia.bus.modelEndpointsConnected, 0);
+  });
+
 
   it('bloqueia leitura e gravação da memória operacional sem sessão', async () => {
     const status = await get('/api/memory/status');
@@ -65,6 +75,12 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
       assert.equal(login.status, 200);
       const cookie = (login.headers.get('set-cookie') || '').split(';')[0];
       assert.ok(cookie.startsWith('baby_session='));
+      const dispatch = await fetch(base + '/api/colmeia/dispatch', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ message: 'pesquisar arquitetura e documentar' }) });
+      assert.equal(dispatch.status, 200);
+      const dispatchBody = await dispatch.json();
+      assert.equal(dispatchBody.route.primary, 'alice');
+      assert.equal(dispatchBody.envelope.recipientCount, 13);
+      assert.equal(dispatchBody.executionAllowed, false);
       const create = await fetch(base + '/api/memory/records', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ action: 'records.create', args: { value: { titulo: 'Memória API', conteudo: 'Gravação persistente autenticada.', categoria: 'Semântica' } } }) });
       assert.equal(create.status, 200);
       const payload = await create.json();
