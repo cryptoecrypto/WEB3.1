@@ -119,5 +119,5 @@
   }
   scheduleMidnight();
  }
- fetch(dataUrl.href,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(mount).catch(function(){mount({fixedEvents:[],movableEvents:[]});});
+ fetch(dataUrl.href,{cache:"default",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(mount).catch(function(){mount({fixedEvents:[],movableEvents:[]});});
 })();
