@@ -8,6 +8,7 @@ import { Ledger } from './ledger.js';
 import { Memory } from './memory.js';
 import { OperationalMemory } from './operational-memory.js';
 import { DropboxMemorySync } from './dropbox-memory-sync.js';
+import { createColmeia } from './colmeia.js';
 import { Policy } from './policy.js';
 import { TASKS, taskList } from './tasks.js';
 import { ensureDir, hashObject, nowIso } from './util.js';
@@ -23,6 +24,7 @@ export async function createBaby(overrides = {}) {
 
   const policy = new Policy({ roots: config.roots, approvalToken: config.approvalToken });
   const audit = await new AuditLog({ dir: path.join(config.dataDir, 'audit') }).init();
+  const colmeia = createColmeia({ audit });
   const memory = await new Memory({ dir: path.join(config.dataDir, 'memory'), policy, audit }).init();
   const operationalMemory = await new OperationalMemory({ dir: config.memoryDir, legacyFile: config.legacyMemoryFile, legacyManifestFile: config.legacyManifestFile, legacyQueueFile: config.legacyQueueFile, legacyTimelineFile: config.legacyTimelineFile, audit }).init();
   const dropbox = new DropboxMemorySync({ dir: config.dataDir });
@@ -83,7 +85,7 @@ export async function createBaby(overrides = {}) {
         memoryBoost: memoryBoostStatus,
         dropbox: dropboxStatus,
       },
-      roots, adapters: config.adapters, tasks: taskList(),
+      roots, adapters: config.adapters, tasks: taskList(), colmeia: colmeia.status(),
       paths: { projectRoot: config.projectRoot, dataDir: config.dataDir, targetRoot: config.targetRoot, sandboxDir: config.sandboxDir, evidenceDir: config.evidenceDir },
     };
   }
@@ -94,5 +96,5 @@ export async function createBaby(overrides = {}) {
     return result;
   }
 
-  return { ...ctx, run, status, prepareContext, version: VERSION, startedAt, taskList };
+  return { ...ctx, colmeia, run, status, prepareContext, dispatchToColmeia: colmeia.dispatch, version: VERSION, startedAt, taskList };
 }
