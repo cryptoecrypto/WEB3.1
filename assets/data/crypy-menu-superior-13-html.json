@@ -1,8 +1,8 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-02T01:13:09.468Z",
+  "generated_at": "2026-12-02T01:14:39.607Z",
   "categoryCount": 14,
-  "total": 80,
+  "total": 78,
   "groups": [
     {
       "id": "m01",
@@ -352,7 +352,7 @@
       "id": "m09",
       "name": "CRYPY GAMES-ARCADE",
       "folder": "CRYPY-GAMES-ARCADE",
-      "count": 8,
+      "count": 6,
       "pages": [
         {
           "path": "crypy-game-engine.html",
@@ -383,16 +383,6 @@
           "path": "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
           "label": "Crypy Pac Crypyman",
           "section": "CRYPY-MANPAC"
-        },
-        {
-          "path": "CRYPY-GAMES-ARCADE/pluguin.html",
-          "label": "Pluguin",
-          "section": "CRYPY-GAMES-ARCADE"
-        },
-        {
-          "path": "CRYPY-GAMES-ARCADE/pluguins-tuto.html",
-          "label": "Pluguins Tuto",
-          "section": "CRYPY-GAMES-ARCADE"
         }
       ]
     },
