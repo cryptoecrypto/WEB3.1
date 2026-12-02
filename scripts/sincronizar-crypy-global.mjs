@@ -112,7 +112,7 @@ function buildFileIndex() {
     duplicateGroups:Object.values(counts).filter(count=>count>1).length,
     duplicateEntries:records.filter(item=>item.duplicateCount>1).length,
     byExtension,
-    exclusions:[".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite"],
+    exclusions:[".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite","crypy-server-bridge","crypy-sync","crypy-13-chatboots","hd-matriz","hd-oculto","hd-knowledge","backup-geral","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1","config","auth","vault","private","secrets","seed","wallet","memoria","memory","backup","backups","credentials","tokens"],
     selfReferenceExcluded:true,
     files:records
   };
@@ -152,7 +152,7 @@ for(const file of files) {
 pages.sort((a,b)=>a.group.localeCompare(b.group,"pt-BR")||a.label.localeCompare(b.label,"pt-BR")||a.path.localeCompare(b.path,"pt-BR"));
 if(applyChanges){
   fs.mkdirSync(path.dirname(indexPath),{recursive:true});
-  fs.writeFileSync(indexPath,JSON.stringify({version:"2.1",generated_at:new Date().toISOString(),total:pages.length,pages},null,2)+"\n");
+  fs.writeFileSync(indexPath,JSON.stringify({version:"2.2",generated_at:new Date().toISOString(),total:pages.length,pages},null,2)+"\n");
 }
 const fileIndex=buildFileIndex();
 if(applyChanges){
