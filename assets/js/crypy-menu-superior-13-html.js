@@ -4,7 +4,9 @@
   if (window.__CRYPY_MENU_SUPERIOR_13_HTML__) return;
   window.__CRYPY_MENU_SUPERIOR_13_HTML__ = true;
 
-  var manifestUrl = new URL("assets/data/crypy-menu-superior-13-html.json", document.baseURI);
+  var scriptUrl = document.currentScript && document.currentScript.src;
+  var siteRoot = new URL("../../", scriptUrl || document.baseURI);
+  var manifestUrl = new URL("assets/data/crypy-menu-superior-13-html.json", siteRoot);
   var panelId = "crypy-menu-superior-13-html-panel";
   var stylesId = "crypy-menu-superior-13-html-styles";
   var panel = null;
@@ -116,7 +118,7 @@
       group.pages.forEach(function (page) {
         var link = document.createElement("a");
         link.className = "crypy-menu-link";
-        link.href = page.path.split("/").map(encodeURIComponent).join("/");
+        link.href = new URL(page.path.split("/").map(encodeURIComponent).join("/"), siteRoot).href;
         link.textContent = page.label;
         var sub = document.createElement("small");
         sub.textContent = page.section || group.folder;
@@ -168,7 +170,7 @@
     if (panel && panel.style.display === "block") placePanel(trigger && trigger.closest("header"));
   }, true);
 
-  fetch(manifestUrl.href, {cache:"no-store"})
+  fetch(manifestUrl.href, {cache:"default",credentials:"same-origin"})
     .then(function (response) {
       if (!response.ok) throw new Error("Catálogo do menu indisponível: HTTP " + response.status);
       return response.json();
