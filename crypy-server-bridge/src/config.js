@@ -28,7 +28,7 @@ export function loadConfig(overrides = {}) {
   ];
 
   return {
-    projectRoot, workspaceRoot, dataDir, memoryDir, legacyMemoryFile, legacyManifestFile, legacyQueueFile, legacyTimelineFile, targetRoot, evidenceDir, sandboxDir, approvalToken,
+    projectRoot, workspaceRoot, dataDir, memoryDir, legacyMemoryFile, legacyManifestFile, legacyQueueFile, legacyTimelineFile, targetRoot, evidenceDir, sandboxDir, approvalToken, roots,
     host: overrides.host || env.CRYPY_HOST || '0.0.0.0',
     port: Number(overrides.port || env.CRYPY_PORT || env.PORT || 8787),
     // Adaptadores declarados como PLANEJADOS — não existem implementações fingindo existir.
