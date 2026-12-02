@@ -85,5 +85,10 @@ if(!babyChat.includes("BABY-IA/chatboot-baby-ia.html")) errors.push("Widget BABY
 if(!babyKnowledge.includes("crypy-file-index.json")||!babyKnowledge.includes("existing.sourceSha === sourceSha")) errors.push("Indexador BABY não usa inventário público e cache incremental.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das páginas legadas não carrega a navegação global.");
 if(!fs.existsSync(path.join(root,"index.html"))) errors.push("HOME oficial index.html ausente.");
+const indexPages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
+for(const file of indexPages) if(!fs.existsSync(path.join(root,file))) errors.push("Índice oficial ausente: "+file);
+for(const file of indexPages) if(!nav.includes('file:"'+file+'"')) errors.push("Navegação não lista o índice: "+file);
+if(!nav.includes('name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true')) errors.push("A reserva de LUCY deve ser exibida sem link quebrado.");
+
 if(errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, runtime, design, calendário e BABY conectados.");
+console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML, reserva LUCY, runtime, design, calendário e BABY conectados.");
