@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COLMEIA · VISÃO E MEMÓRIA VISUAL</title>
+<style>
+:root{color-scheme:dark;--bg:#050907;--panel:#0b1510;--line:#1b4a31;--green:#65ff9b;--muted:#9ab5a3;--yellow:#f4d35e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#10271a,#050907 48%);color:#e9fff0;font:15px/1.5 system-ui,Segoe UI,sans-serif}header{padding:28px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}h1{margin:0;color:var(--green);letter-spacing:.08em;font-size:clamp(22px,4vw,34px)}p{color:var(--muted)}main{padding:24px clamp(16px,4vw,48px);max-width:1500px;margin:auto}.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.btn{background:#123b25;border:1px solid #34764c;color:#eafff0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}.stat,.panel{background:linear-gradient(145deg,#0d1b13,#09100c);border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;color:var(--green);font-size:26px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:16px}.tile{background:#0a130e;border:1px solid #1b3928;border-radius:12px;overflow:hidden}.tile img{width:100%;height:150px;object-fit:contain;background:#030604}.meta{padding:12px}.name{font-weight:700;overflow-wrap:anywhere}.tag{display:inline-block;border:1px solid #326747;color:#b9ffd0;border-radius:20px;padding:2px 8px;font-size:11px;margin:6px 4px 0 0}.warn{color:var(--yellow)}small{color:var(--muted)}input{background:#07100a;border:1px solid var(--line);border-radius:8px;padding:10px;color:white;min-width:220px}.status{padding:12px 0;color:var(--yellow)}a{color:var(--green)}.empty{border:1px dashed #b48a34;background:#171307;border-radius:10px;padding:12px;margin:8px 0}.hidden{display:none}
+</style></head>
+<body>
+<header><h1>COLMEIA · VISÃO E MEMÓRIA VISUAL</h1><p>Inventário de imagens, leitura de contexto, cores predominantes e auditoria de quadros sem fotografia · WEB3.1 / main</p></header>
+<main>
+<div class="bar"><button class="btn" id="scan">INICIAR VARREDURA</button><button class="btn" id="export" disabled>EXPORTAR INVENTÁRIO JSON</button><input id="filter" placeholder="Filtrar por nome ou categoria…"></div>
+<div id="status" class="status">Pronto para analisar o repositório público WEB3.1. Esta ferramenta não altera arquivos nem publica imagens.</div>
+<div class="stats"><div class="stat"><b id="nImages">—</b><small>Imagens encontradas</small></div><div class="stat"><b id="nPages">—</b><small>Páginas HTML examinadas</small></div><div class="stat"><b id="nEmpty">—</b><small>Quadros sem imagem detectados</small></div><div class="stat"><b id="nReview">—</b><small>Associações para revisão</small></div></div>
+<section class="panel"><h2>Quadros que precisam de fotografia</h2><p>Detectados por imagens sem src, src vazio, placeholders ou atributo data-image-slot. A ferramenta apenas aponta; não modifica a página.</p><div id="emptyList"><small>A varredura ainda não foi executada.</small></div></section>
+<h2>Biblioteca visual encontrada</h2><p>As categorias abaixo são sugestões baseadas no nome e no caminho do arquivo. A cor é estimada pela amostragem da miniatura. Isso não equivale a reconhecimento semântico por um modelo de visão.</p>
+<div id="images" class="grid"></div>
+</main>
+<script>
+(()=> {
+const OWNER='cryptoecrypto',REPO='WEB3.1',BRANCH='main',API='https://api.github.com';
+let inventory=[],frames=[];
+const $=id=>document.getElementById(id);
+const say=t=>$('status').textContent=t;
+const classify=s=>{
+ const t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const rules=[['BABY-IA',['baby','ia','chatboot','lucy']],['QUANTUM',['quantum','binarie','rgb']],['NFT / COLEÇÃO',['nft','collection','colecao','genesis']],['CRYPY-LAND',['land','game','jogo','cityville','construcao']],['CRYPY-COIN',['coin','token','moeda','bnb','bitcoin']],['CRYPY NEWS',['news','noticia','blog','market']],['IDENTIDADE CRYPY',['crypy','logo','marca','arvore-da-vida']]];
+ for(const [label,keys] of rules)if(keys.some(k=>t.includes(k)))return label;
+ return 'SEM CLASSIFICAÇÃO';
+};
+const isImage=p=>/\.(png|jpe?g|gif|webp|avif|svg)$/i.test(p);
+const isHtml=p=>/\.html?$/i.test(p);
+async function getJson(url){const r=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('GitHub API '+r.status+' em '+url);return r.json()}
+function sampleColor(url){return new Promise(resolve=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=16){if(d[i+3]>100){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}resolve(n?'#'+[r/n,g/n,b/n].map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''):'indisponível')}catch{resolve('indisponível')}};im.onerror=()=>resolve('indisponível');im.src=url})}
+async function scan(){
+ $('scan').disabled=true;$('export').disabled=true;$('images').innerHTML='';$('emptyList').innerHTML='';inventory=[];frames=[];
+ try{
+ say('Lendo árvore completa do GitHub…');
+ const tree=await getJson(API+'/repos/'+OWNER+'/'+REPO+'/git/trees/'+BRANCH+'?recursive=1');
+ if(tree.truncated)throw Error('A árvore retornada pelo GitHub veio truncada; inventário incompleto interrompido.');
+ const blobs=tree.tree.filter(x=>x.type==='blob');
+ const pics=blobs.filter(x=>isImage(x.path));
+ const pages=blobs.filter(x=>isHtml(x.path)&&x.size<900000).slice(0,160);
+ say('Encontradas '+pics.length+' imagens. Examinando até '+pages.length+' páginas HTML…');
+ const raw='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/';
+ inventory=pics.map(x=>({path:x.path,name:x.path.split('/').pop(),url:raw+encodeURI(x.path).replace(/#/g,'%23'),category:classify(x.path),sha:x.sha,size:x.size,color:null}));
+ let cursor=0,done=0;
+ async function worker(){while(cursor<pages.length){const item=pages[cursor++];try{const res=await fetch(raw+encodeURI(item.path));if(!res.ok)continue;const html=await res.text();const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('img').forEach((im,i)=>{const src=(im.getAttribute('src')||'').trim(),alt=im.getAttribute('alt')||'',slot=im.hasAttribute('data-image-slot');if(!src||/placeholder|no-image|sem-imagem|\.\/\s*$/i.test(src)||slot&&(!src||src.startsWith('data:')))frames.push({page:item.path,element:'img['+i+']',alt,reason:!src?'src ausente':slot?'slot declarado sem imagem':'possível placeholder'});});doc.querySelectorAll('[data-image-slot]').forEach((el,i)=>{if(!el.querySelector('img[src]'))frames.push({page:item.path,element:'data-image-slot['+i+']',alt:el.getAttribute('aria-label')||el.textContent.trim().slice(0,70),reason:'slot sem img'});});}catch{}done++;say('Examinando páginas HTML: '+done+'/'+pages.length)}}
+ await Promise.all(Array.from({length:8},worker));
+ say('Calculando cores predominantes das miniaturas…');
+ let colorCursor=0;async function colorWorker(){while(colorCursor<inventory.length){const x=inventory[colorCursor++];x.color=await sampleColor(x.url)}}
+ await Promise.all(Array.from({length:5},colorWorker));
+ render();$('nImages').textContent=inventory.length;$('nPages').textContent=pages.length;$('nEmpty').textContent=frames.length;$('nReview').textContent=inventory.filter(x=>x.category==='SEM CLASSIFICAÇÃO').length;$('export').disabled=false;
+ say('Varredura concluída. '+inventory.length+' imagens catalogadas; '+frames.length+' possíveis quadros vazios. Nenhum arquivo foi alterado.');
+ }catch(e){say('Falha na varredura: '+e.message)}
+ finally{$('scan').disabled=false}
+}
+function render(){
+ const q=$('filter').value.toLowerCase();
+ $('images').innerHTML=inventory.filter(x=>(x.path+' '+x.category).toLowerCase().includes(q)).map(x=>'<article class="tile"><img loading="lazy" src="'+x.url+'" alt="'+x.name.replace(/"/g,'&quot;')+'"><div class="meta"><div class="name">'+x.name+'</div><span class="tag">'+x.category+'</span><span class="tag">'+x.color+'</span><small> '+Math.round(x.size/1024)+' KB</small><div><a href="https://github.com/'+OWNER+'/'+REPO+'/blob/'+BRANCH+'/'+encodeURI(x.path)+'" target="_blank" rel="noopener">Abrir no GitHub</a></div></div></article>').join('');
+ $('emptyList').innerHTML=frames.length?frames.map(f=>'<div class="empty"><b>'+f.page+'</b><br>'+f.element+' · '+f.reason+(f.alt?' · contexto: '+f.alt:'')+'</div>').join(''):'<small>Nenhum quadro vazio detectável nos HTMLs examinados. Isso não garante que todos os componentes visuais estejam preenchidos.</small>';
+}
+$('scan').addEventListener('click',scan);$('filter').addEventListener('input',render);
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({repository:OWNER+'/'+REPO,branch:BRANCH,generatedAt:new Date().toISOString(),images:inventory,emptyFrames:frames,limitations:'Categorias inferidas por nomes/caminhos; cor estimada por pixels. Não há modelo de visão semântico nem alterações automáticas nas páginas.'},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='colmeia-inventario-visual.json';a.click();URL.revokeObjectURL(a.href)});
+})();
+</script></body></html>
