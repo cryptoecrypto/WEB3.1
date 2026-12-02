@@ -318,14 +318,14 @@
         if (selected === "ÍNDICES DA COLMEIA") {
           var indexes = [
             {file:"index.html",name:"PORTAL",desc:"Entrada principal"},
-            {file:"index2.html",name:"RESERVA 02",desc:"Arquivo vazio",empty:true},
-            {file:"lucy-pdf.pdf",name:"LUCY",desc:"Documento PDF · arquivo oficial"},
-            {file:"BLOG/blog.html",name:"BLOG",desc:"Blog da Colmeia CRYPY"},
+            {file:"index2.html",name:"ÍNDICE 02",desc:"Página oficial index2.html"},
+            {file:"index3.html",name:"ÍNDICE 03",desc:"Página oficial index3.html"},
+            {file:"index4.html",name:"ÍNDICE 04",desc:"Página oficial index4.html"},
             {file:"index5.html",name:"MATRIX",desc:"Home Matrix"},
             {file:"index6.html",name:"COLMEIA",desc:"Sistema"},
             {file:"index7.html",name:"NOTÍCIAS",desc:"Atalho editorial"},
             {file:"index8.html",name:"INFINYT",desc:"Home Infinyt"},
-            {file:"index9.html",name:"CATÁLOGO",desc:"Catálogo de páginas"}
+            {file:"",name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true}
           ];
           var indexWrap = node("div",{className:"crypy-nav-detail"});
           indexWrap.appendChild(node("div",{className:"crypy-nav-group-title"},"9 ÍNDICES · PORTAS DA COLMEIA"));
