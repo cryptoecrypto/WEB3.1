@@ -39,7 +39,8 @@
     frame.id = "crypy-baby-global-frame";
     frame.title = "BABY I.A — ChatBoot CRYPY";
     frame.loading = "lazy";
-    frame.src = new URL("../../chatboot-baby-ia.html?embed=1", widgetScriptUrl || document.baseURI).href;
+    var siteRoot = new URL("../../", widgetScriptUrl || document.baseURI);
+    frame.src = new URL("BABY-IA/chatboot-baby-ia.html?embed=1", siteRoot).href;
     frame.referrerPolicy = "same-origin";
     panel.appendChild(frame);
 
