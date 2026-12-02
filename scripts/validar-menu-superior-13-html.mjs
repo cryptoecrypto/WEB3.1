@@ -32,7 +32,7 @@ let total=0;
   total+=group.pages.length;
   for(const page of group.pages) {
     const file=page&&page.path;
-    if(typeof file!=="string"||!/\.(?:html?|)$/i.test(file)) { errors.push("Entrada não HTML em "+group.name); continue; }
+    if(typeof file!=="string"||!/\.(?:html|htm)$/i.test(file)) { errors.push("Entrada não HTML em "+group.name); continue; }
     const normalized=file.replace(/\\/g,"/");
     const segments=normalized.toLowerCase().split("/");
     if(normalized.startsWith("/")||segments.includes("..")||segments.some(part=>hidden.includes(part))) errors.push("Caminho privado/inseguro: "+normalized);
