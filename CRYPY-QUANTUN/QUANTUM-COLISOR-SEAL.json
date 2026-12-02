@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CRYPY WEB3.1 COLISOR QUANTUM",
+  "repository": "cryptoecrypto/WEB3.1",
+  "branch": "main",
+  "status": "INTEGRITY_SEAL_CREATED",
+  "catalog": {
+    "path": "CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json",
+    "encoding": "UTF-8 JSON; binary byte/bit representation is computed in browser",
+    "sha256": "f20d054d05fa99cf7edbc21130699b24dcc9d4f26189b3c850f365228eac40da",
+    "github_blob_sha": "d7f4f87d38b089da9d419afc770d39cf17e49043",
+    "dossier_count": 800,
+    "note": "SHA-256 is the integrity digest of the exact UTF-8 catalog file."
+  },
+  "page": {
+    "path": "CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html",
+    "github_blob_sha": "1572246bcfb2e85696f2dc88bfe1e5aa159afaf7",
+    "commit": "16e421179a36529d37703a656585284f186408ac"
+  },
+  "encoding": {
+    "classical_binary": "UTF-8 bytes; 8 bits per byte; dossier ordinal encoded as 10-bit unsigned index",
+    "symbolic_quantum": "Dirac basis label |i⟩ for dossier ordinal i; symbolic mathematical notation only, not physical qubits or quantum execution"
+  },
+  "performance": {
+    "animation": "requestAnimationFrame at browser/device-supported refresh rate",
+    "claim": "Maximum available frame cadence; no claim of light-speed computation or hardware acceleration",
+    "constraints": "Browser, display refresh rate, device thermals, power settings and network remain limiting factors"
+  },
+  "verification": {
+    "browser_runtime": "Web Crypto SHA-256 comparison against catalog_sha256",
+    "last_repository_readback": "pending final read-back",
+    "browser_visual_test": "not performed in this operation",
+    "baby_and_agents_runtime_connection": "not implemented or verified"
+  }
+}
