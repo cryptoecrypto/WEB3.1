@@ -91,7 +91,7 @@
   function categoryFor(page) {
     var group = String(page.group || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     var pagePath = String(page.path || "").replace(/\\\\/g, "/").toLowerCase();
-    var pathGroup = pagePath.split("/")[0];
+    var pathGroup = pagePath.split("/")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     var rootPages = {"13-ia-sentinela.html":categories[10],"baby-ia.html":categories[10],"baby-ia-agente.html":categories[10],"baby-ia-conectado.html":categories[10],"comeia-quantum-ia.html":categories[10],"cpu-baby-quantum.html":categories[10],"ssd-quantum.html":categories[10],"quantum-colider.html":categories[0],"processor-quantum.html":categories[0],"colisor-quantum.html":categories[0],"quantum-binarie.html":categories[0],"painel-rgb-quantum.html":categories[0],"rgb-quantum.htm":categories[0],"crypy-game-engine.html":categories[8],"crypy-game-engine-bee.html":categories[8]};
     if (pagePath.indexOf("/") === -1 && rootPages[pagePath]) return rootPages[pagePath];
 
@@ -380,13 +380,11 @@
         // BABY ChatBoot permanece acessível pelo endereço direto e pelo widget,
         // mas não aparece como destino em nenhum menu da Colmeia.
         if (fileName === "chatboot-baby-ia.html" || fileName === "chatboot-live.html" || /chatboot baby ia/.test(pageLabel)) return true;
-        var hiddenGroups=["memory-boost","padrao","pluguin","sincronizacao","crypy-13-chatboots","crypy-server-bridge","crypy-sync","backup-geral","hd-knowledge"];
+        var hiddenGroups=["memory-boost","padrao","pluguin","sincronizacao","crypy-13-chatboots","crypy-server-bridge","crypy-sync","backup-geral","hd-knowledge","web3.1","config","auth","vault","private","secrets","seed","wallet","memoria","memory","backup","backups","credentials","tokens"];
         var pathSegments=String(page.path||"").split("/").map(normalized);
         var hiddenPathSegments=["memory-boost","momory-boost","padrao","pluguin","sincronizacao","hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-13-chatboots","crypy-server-bridge","crypy-sync","backup-geral","hd-knowledge"];
         if (hiddenGroups.indexOf(group)!==-1 || pathSegments.some(function(segment){return hiddenPathSegments.indexOf(segment)!==-1;})) return true;
         var rawPath=String(page.path||"").toLowerCase();
-        // Exceções aprovadas: estes dois HTMLs novos devem aparecer nas categorias BABY e CRYPY COIN.
-        if (rawPath === "baby-ia/memory-boost-baby.html" || rawPath === "crypy-coin/memory-boost-baby.html") return false;
         if (rawPath.indexOf("crypy-13-chatboots/") === 0 || rawPath.indexOf("crypy-server-bridge/") === 0 || rawPath.indexOf("crypy-sync/") === 0) return true;
         // Páginas operacionais/conta nunca entram no menu público.
         var restrictedPathRules=[
