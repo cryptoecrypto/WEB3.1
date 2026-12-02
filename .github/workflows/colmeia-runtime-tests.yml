@@ -1,0 +1,45 @@
+name: CRYPY Colmeia Runtime — validation
+on:
+  push:
+    branches:
+      - feat/colmeia-fusao-arquitetural
+    paths:
+      - "CRYPY-13-CHATBOOTS/contracts/**"
+      - "CRYPY-13-CHATBOOTS/crypy-server-bridge/**"
+      - "CRYPY-13-CHATBOOTS/baby-core/**"
+      - "CRYPY-13-CHATBOOTS/collaboration-bus.js"
+      - "CRYPY-13-CHATBOOTS/config/agents.json"
+      - ".github/workflows/colmeia-runtime-tests.yml"
+  pull_request:
+    paths:
+      - "CRYPY-13-CHATBOOTS/contracts/**"
+      - "CRYPY-13-CHATBOOTS/crypy-server-bridge/**"
+      - "CRYPY-13-CHATBOOTS/baby-core/**"
+      - "CRYPY-13-CHATBOOTS/collaboration-bus.js"
+      - "CRYPY-13-CHATBOOTS/config/agents.json"
+      - ".github/workflows/colmeia-runtime-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CRYPY-13-CHATBOOTS/crypy-server-bridge
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/colmeia.js
+          node --check src/baby.js
+          node --check src/server.js
+      - name: Validate contracts JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('../contracts/colmeia-v1.schema.json','utf8'))"
+      - name: Run BABY and Colmeia test suite
+        run: npm test
