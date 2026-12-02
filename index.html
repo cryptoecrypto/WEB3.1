@@ -2152,6 +2152,8 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-topbar{grid-column:1!important;grid-row:1!important;}
  #crypy-portal-stage{grid-column:1!important;grid-row:2!important;}
 }
+
+#crypy-portal-tree summary,#crypy-portal-tree button{text-transform:uppercase}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
@@ -2215,7 +2217,7 @@ const labels={
 };
 const shell=document.createElement("div");
 shell.id="crypy-portal-shell";
-shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
+shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · COLMEIA WEB3.1</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
 document.body.insertBefore(shell,document.body.firstChild);
 const home=document.getElementById("crypy-portal-home");
 const frame=document.getElementById("crypy-portal-frame");
@@ -2261,7 +2263,7 @@ indexItems.forEach(([label,file])=>{
  const box=document.createElement("button");
  box.type="button";
  box.className="cp-index-backup-box";
- box.textContent=label;
+ box.textContent=label.toLocaleUpperCase("pt-BR");
  box.title="index-backups/"+file;
  box.addEventListener("click",()=>openFile("index-backups/"+file,label));
  indexBackupPanel.appendChild(box);
@@ -2283,7 +2285,7 @@ function showHome(){
  frame.classList.remove("cp-visible");
  home.classList.remove("cp-hidden");
  frame.removeAttribute("src");
- current.textContent="HOME · INDEX.HTML";
+ current.textContent="HOME · COLMEIA WEB3.1";
 }
 function openFile(path,label){
  if(path==="index.html"){showHome();return;}
@@ -2325,14 +2327,15 @@ menuGroups.forEach(group=>{
  const details=document.createElement("details");
  details.className="cp-menu-group";
  const summary=document.createElement("summary");
- summary.textContent=group.label+" ("+paths.length+" HTML)";
+ summary.textContent=group.label+" ("+paths.length+" PÁGINAS)";
  details.appendChild(summary);
  const list=document.createElement("div");
  list.className="cp-menu-pages";
  paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
   const button=document.createElement("button");
   button.type="button";
-  button.textContent=group.root?path.slice(group.root.length+1):path;
+  const rawLabel=group.root?path.slice(group.root.length+1):path.split("/").pop();
+  button.textContent=rawLabel.replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
   button.title=path;
   button.setAttribute("role","menuitem");
   button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
@@ -2404,7 +2407,7 @@ function makeNode(node){
  b.title=node.path;
  if(node.path==="index.html")b.classList.add("cp-active");
  b.addEventListener("click",()=>{
-  openFile(node.path,node.path);
+  openFile(node.path,displayName);
   tree.querySelectorAll(".cp-active").forEach(x=>x.classList.remove("cp-active"));
   b.classList.add("cp-active");
  });
