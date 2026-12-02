@@ -82,9 +82,21 @@ Testes unitários, integração, segurança independente, revisão de código, P
 - Logs permitem reconstruir quem pediu, quem executou e quem aprovou.
 - Nenhum deploy ou merge de produção sem aprovação explícita.
 
+## Integração local BABY — runtime v1
+
+O módulo `CRYPY-13-CHATBOOTS/crypy-server-bridge/src/colmeia.js` conecta o núcleo BABY ao roteador determinístico e ao barramento local dos 13 perfis. O servidor expõe:
+- `GET /api/colmeia/status`: estado do runtime, catálogo dos perfis, papel de LUCY e situação dos adaptadores de referência.
+- `POST /api/colmeia/dispatch`: distribuição autenticada de envelope de tarefa aos 13 perfis, com registro na trilha de auditoria.
+
+Este runtime ativa somente o roteamento e a entrega lógica local. Não chama LLMs, não executa ações externas e não prova que 13 modelos estejam conectados. LUCY está representada por um gate local de política, não por uma inferência independente de modelo. Os quatro adaptadores permanecem em referência arquitetural, sem endpoints nem credenciais configurados; taOS continua bloqueado até validação de repositório/licença.
+
+Foi adicionado teste automatizado em `crypy-server-bridge/test/colmeia.test.js` e workflow `.github/workflows/colmeia-runtime-tests.yml`. Os testes ainda precisam executar no GitHub Actions para que o resultado seja considerado aprovado.
+
 ## Estado real desta entrega
 - Criada uma branch de trabalho a partir de `main`.
 - Esta especificação registra a arquitetura proposta e o plano de integração.
-- Criado o primeiro artefato técnico: esquema JSON versionado de contratos em `CRYPY-13-CHATBOOTS/contracts/colmeia-v1.schema.json`.
+- Criado o esquema JSON versionado de contratos em `CRYPY-13-CHATBOOTS/contracts/colmeia-v1.schema.json`.
+- Criado o runtime local BABY/Colmeia e as rotas autenticadas de status e distribuição de envelopes.
+- Criados testes e workflow CI; execução e aprovação do workflow ainda pendentes.
 - Não foram copiados repositórios externos, instalados serviços, conectadas contas, alteradas credenciais, modificada a HOME, executados testes de integração ou realizados deploys.
 - A confirmação do repositório/licença de taOS e o inventário técnico do WEB3.1 são pré-requisitos para avançar da especificação para código executável.
