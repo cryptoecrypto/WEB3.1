@@ -61,6 +61,7 @@ function isSensitive(file) {
 }
 function isHiddenPath(file) {
   const segments=file.toLowerCase().split("/");
+  if(segments.some(part=>part.startsWith("."))) return true;
   const hiddenSegments=["hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge","crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"];
   if(segments.some(part=>hiddenSegments.includes(part))) return true;
   const base=path.posix.basename(file).toLowerCase();
