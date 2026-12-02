@@ -12,6 +12,14 @@
     ? script.src
     : new URL("dev/baby-chat-widget.js", location.href).href;
   const chatUrl = new URL("../chatboot-live.html", scriptUrl).href;
+  // HOME oficial preservada: o widget existente também aciona o fundo QUANTUM.
+  if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
+    const collider = document.createElement("script");
+    collider.src = new URL("../assets/js/crypy-quantum-data-collider.js", scriptUrl).href;
+    collider.dataset.crypyQuantumCollider = "true";
+    collider.async = true;
+    (document.head || document.documentElement).appendChild(collider);
+  }
   const existingHomeButton = 'button[aria-label*="chat grande com BABY"]';
 
   const style = document.createElement("style");
