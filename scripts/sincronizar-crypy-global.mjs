@@ -6,7 +6,7 @@ const root = process.cwd();
 const indexOnly = process.argv.includes("--index-only");
 const applyChanges = process.argv.includes("--apply") || indexOnly;
 const injectNavigation = applyChanges && !indexOnly;
-const skip = new Set([".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite","crypy-server-bridge","crypy-sync","crypy-13-chatboots","hd-matriz","hd-oculto","hd-knowledge","backup-geral","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"]);
+const skip = new Set([".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite","crypy-server-bridge","crypy-sync","crypy-13-chatboots","hd-matriz","hd-oculto","hd-knowledge","backup-geral","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1","config","auth","vault","private","secrets","seed","wallet","memoria","memory","backup","backups","credentials","tokens"]);
 const protectedNames = new Set(["index.htm","hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html"]);
 const protectedPaths = [
   /^crypy-news\/hd-matriz\//i,
@@ -64,7 +64,7 @@ function isHiddenPath(file) {
   const hiddenSegments=["hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge","crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"];
   if(segments.some(part=>hiddenSegments.includes(part))) return true;
   const base=path.posix.basename(file).toLowerCase();
-  return ["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html"].includes(base);
+  return ["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html","auto-config.html","esquadrao-auto-config.html"].includes(base);
 }
 function extension(file) {
   const ext=path.posix.extname(file).replace(/^\./,"").toLowerCase();
@@ -104,9 +104,10 @@ function buildFileIndex() {
     repository:"cryptoecrypto/WEB3.1",
     branch:"main",
     total:records.length,
-    hiddenFiles:records.filter(item=>item.hidden).length,
-    protectedFiles:records.filter(item=>item.protected).length,
-    restrictedFiles:records.filter(item=>item.sensitive).length,
+    hiddenFiles:0,
+    protectedFiles:0,
+    restrictedFiles:0,
+    publicOnly:true,
     duplicateGroups:Object.values(counts).filter(count=>count>1).length,
     duplicateEntries:records.filter(item=>item.duplicateCount>1).length,
     byExtension,
