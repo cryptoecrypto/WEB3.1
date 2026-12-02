@@ -991,6 +991,7 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
      }
      if(route)response+="\n\nEncaminhamento local sugerido: "+route.primary.name+". Isso não significa que um modelo especialista tenha sido executado.";
      if(pending&&pending.parentNode)pending.remove();
+     var visiblePending=document.getElementById("chatMsgs");if(visiblePending&&visiblePending.lastElementChild&&visiblePending.lastElementChild.textContent==="Estou consultando a Colmeia e verificando fontes confiáveis…")visiblePending.lastElementChild.remove();
      addMsg(response,"baby");
      if(!sources.length&&window.BabyResearch)addResearchLinks(v,[]);
    }catch(error){
@@ -1009,7 +1010,7 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
      if(!Number.isFinite(serverMs))throw new Error("hora inválida");
      window.BABY_INTERNET_TIME_OFFSET=serverMs-received;
      function render(){var now=new Date(Date.now()+window.BABY_INTERNET_TIME_OFFSET);timeNode.textContent="Horário de Brasília sincronizado pela internet · "+new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"medium",timeZone:"America/Sao_Paulo"}).format(now);}
-     render();setTimeout(render,1000);
+     render();window.setInterval(render,1000);
    }catch(e){timeNode.textContent="Horário de internet indisponível · exibindo o relógio do aparelho, sem confirmação de sincronização.";}
  }
  syncClock();
