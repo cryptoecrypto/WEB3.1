@@ -12,6 +12,7 @@ import { Policy } from './policy.js';
 import { TASKS, taskList } from './tasks.js';
 import { ensureDir, hashObject, nowIso } from './util.js';
 import { Vault } from './vault.js';
+import { createModelAdapter } from './model-adapter.js';
 
 export const VERSION = '0.1.0';
 
@@ -28,6 +29,7 @@ export async function createBaby(overrides = {}) {
   const dropbox = new DropboxMemorySync({ dir: config.dataDir });
   const vault = await new Vault({ dir: path.join(config.dataDir, 'vault'), policy, audit }).init();
   const ledger = await new Ledger({ dir: config.dataDir, projectRoot: config.projectRoot, policy, audit, vault }).init();
+  const model = createModelAdapter();
 
   const ctx = { config, policy, audit, memory, operationalMemory, dropbox, vault, ledger };
   const startedAt = nowIso();
@@ -83,7 +85,7 @@ export async function createBaby(overrides = {}) {
         memoryBoost: memoryBoostStatus,
         dropbox: dropboxStatus,
       },
-      roots, adapters: config.adapters, tasks: taskList(),
+      roots, adapters: config.adapters, model: model.status(), tasks: taskList(),
       paths: { projectRoot: config.projectRoot, dataDir: config.dataDir, targetRoot: config.targetRoot, sandboxDir: config.sandboxDir, evidenceDir: config.evidenceDir },
     };
   }
@@ -94,5 +96,13 @@ export async function createBaby(overrides = {}) {
     return result;
   }
 
-  return { ...ctx, run, status, prepareContext, version: VERSION, startedAt, taskList };
+  async function chat(message) {
+    const prompt = String(message || '').trim();
+    const context = await prepareContext(prompt, { limit: 8 });
+    const result = await model.chat({ message: prompt, context });
+    await audit.append({ action: 'model.chat', target: 'BABY', ok: true, detail: { model: result.model, messageLength: prompt.length, contextMemories: context.memories?.length || 0, contextConversations: context.conversations?.length || 0 } });
+    return { ...result, context: { memories: context.memories?.length || 0, conversations: context.conversations?.length || 0 } };
+  }
+
+  return { ...ctx, run, status, prepareContext, chat, version: VERSION, startedAt, taskList };
 }
