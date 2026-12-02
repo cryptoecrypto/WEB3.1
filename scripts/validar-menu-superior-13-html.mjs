@@ -36,7 +36,7 @@ let total=0;
     const normalized=file.replace(/\\/g,"/");
     const segments=normalized.toLowerCase().split("/");
     if(normalized.startsWith("/")||segments.includes("..")||segments.some(part=>hidden.includes(part))) errors.push("Caminho privado/inseguro: "+normalized);
-    if(/^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i.test(segments[segments.length-1])) errors.push("Página restrita no menu: "+normalized);
+    if(/^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i.test(segments[segments.length-1])||/(?:pluguin|relogio-mundial|memory-boost|momory-boost)/i.test(segments[segments.length-1])) errors.push("Página restrita no menu: "+normalized);
     if(seen.has(normalized)) errors.push("HTML duplicado no menu: "+normalized);
     seen.add(normalized);
     const target=path.resolve(root,normalized);
