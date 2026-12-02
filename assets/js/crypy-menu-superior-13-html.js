@@ -18,7 +18,7 @@
     var style = document.createElement("style");
     style.id = stylesId;
     style.textContent = [
-      "#" + panelId + "{position:fixed;z-index:2147483000;display:none;box-sizing:border-box;max-height:78vh;overflow:auto;padding:14px;background:#061009;color:#e9fff1;border:1px solid rgba(0,255,136,.48);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.65);font:14px/1.45 system-ui,sans-serif}",
+      "#" + panelId + "{position:fixed;z-index:2147483000;display:none;box-sizing:border-box;max-height:78vh;overflow:auto;padding:14px;background-color:#061009;background-image:radial-gradient(circle at 50% 50%,rgba(0,255,136,.10) 0 2px,transparent 3px),linear-gradient(30deg,transparent 48%,rgba(0,255,136,.07) 49%,rgba(0,255,136,.07) 51%,transparent 52%),linear-gradient(150deg,transparent 48%,rgba(0,255,136,.07) 49%,rgba(0,255,136,.07) 51%,transparent 52%);background-size:34px 40px,34px 40px,34px 40px;color:#e9fff1;border:1px solid rgba(0,255,136,.65);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.65),0 0 24px rgba(0,255,136,.12);font:14px/1.45 system-ui,sans-serif}",
       "#" + panelId + " *{box-sizing:border-box}",
       "#" + panelId + " .crypy-menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}",
       "#" + panelId + " .crypy-menu-title{font-weight:900;letter-spacing:.08em;color:#00ff88}",
@@ -105,7 +105,7 @@
       details.dataset.menuGroup = group.id;
       var summary = document.createElement("summary");
       var title = document.createElement("span");
-      title.textContent = String(index + 1).padStart(2, "0") + " · " + group.name;
+      title.textContent = String(index + 1).padStart(2, "0") + " · " + String(group.name || "").toLocaleUpperCase("pt-BR");
       var count = document.createElement("span");
       count.textContent = group.pages.length + " HTML";
       count.style.cssText = "font-size:11px;color:#00ff88;white-space:nowrap";
@@ -115,14 +115,11 @@
 
       var list = document.createElement("div");
       list.className = "crypy-menu-pages";
-      group.pages.forEach(function (page) {
+      group.pages.slice().sort(function(a,b){var aq=/^QUANTUM-COLIDER\\.html?$/i.test(a.path)?0:1;var bq=/^QUANTUM-COLIDER\\.html?$/i.test(b.path)?0:1;return aq-bq||String(a.label||"").localeCompare(String(b.label||""),"pt-BR");}).forEach(function (page) {
         var link = document.createElement("a");
         link.className = "crypy-menu-link";
         link.href = new URL(page.path.split("/").map(encodeURIComponent).join("/"), siteRoot).href;
-        link.textContent = page.label;
-        var sub = document.createElement("small");
-        sub.textContent = page.section || group.folder;
-        link.appendChild(sub);
+        link.textContent = String(page.label || page.path.split("/").pop().replace(/\\.html?$/i, "")).replace(/\\.html?$/i, "").toLocaleUpperCase("pt-BR");
         link.dataset.search = (group.name + " " + page.label + " " + page.path + " " + (page.section || "")).toLocaleLowerCase("pt-BR");
         list.appendChild(link);
       });
