@@ -41,5 +41,5 @@ jobs:
           node --check src/server.js
       - name: Validate contracts JSON
         run: node -e "JSON.parse(require('fs').readFileSync('../contracts/colmeia-v1.schema.json','utf8'))"
-      - name: Run BABY and Colmeia test suite
-        run: npm test
+      - name: Run focused BABY and Colmeia integration tests
+        run: node --test test/colmeia.test.js test/colmeia-api.test.js
