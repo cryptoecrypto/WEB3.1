@@ -90,7 +90,7 @@ O módulo `CRYPY-13-CHATBOOTS/crypy-server-bridge/src/colmeia.js` conecta o núc
 
 Este runtime ativa somente o roteamento e a entrega lógica local. Não chama LLMs, não executa ações externas e não prova que 13 modelos estejam conectados. LUCY está representada por um gate local de política, não por uma inferência independente de modelo. Os quatro adaptadores permanecem em referência arquitetural, sem endpoints nem credenciais configurados; taOS continua bloqueado até validação de repositório/licença.
 
-Foi adicionado teste automatizado em `crypy-server-bridge/test/colmeia.test.js` e workflow `.github/workflows/colmeia-runtime-tests.yml`. Os testes focados de integração passaram no GitHub Actions (run 46829167981): sintaxe dos módulos, JSON dos contratos, runtime BABY/13 perfis/LUCY e API HTTP autenticada. Uma execução inicial de `npm test` falhou em 23 testes da suíte ampla por erros preexistentes de raízes de teste/permissões e indexação; esses testes não foram corrigidos nem declarados aprovados.
+Foi adicionado teste automatizado em `crypy-server-bridge/test/colmeia.test.js` e workflow `.github/workflows/colmeia-runtime-tests.yml`. Os testes focados de integração passaram no GitHub Actions (run 46829167981): sintaxe dos módulos, JSON dos contratos, runtime BABY/13 perfis/LUCY e API HTTP autenticada. Uma execução inicial de `npm test` falhou em 23 testes da suíte ampla, com erros observados de resolução de raízes/permissões e indexação. Ainda não foi feita comparação com a branch-base para determinar se essas falhas já existiam; não foram corrigidas nem declaradas aprovadas.
 
 ## Estado real desta entrega
 - Criada uma branch de trabalho a partir de `main`.
@@ -98,6 +98,6 @@ Foi adicionado teste automatizado em `crypy-server-bridge/test/colmeia.test.js` 
 - Criado o esquema JSON versionado de contratos em `CRYPY-13-CHATBOOTS/contracts/colmeia-v1.schema.json`.
 - Criado o runtime local BABY/Colmeia e as rotas autenticadas de status e distribuição de envelopes.
 - Criados testes focados e workflow CI; validação focada concluída com sucesso no GitHub Actions.
-- A suíte ampla `npm test` continua com falhas preexistentes a investigar; não declarar regressão global aprovada.
+- A suíte ampla `npm test` continua com 23 falhas observadas a investigar; ainda não foi estabelecido se são anteriores à branch ou regressões.
 - Não foram copiados repositórios externos, instalados serviços, conectadas contas, alteradas credenciais, modificada a HOME, executados testes de integração ou realizados deploys.
 - A confirmação do repositório/licença de taOS e o inventário técnico do WEB3.1 são pré-requisitos para avançar da especificação para código executável.
