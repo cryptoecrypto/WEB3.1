@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.cryptoecrypto.com.br/schemas/colmeia-v1.schema.json",
+  "title": "CRYPY Colmeia Contracts v1",
+  "description": "Contratos de interoperabilidade da Colmeia WEB3.1. Especifica envelopes e registros; não concede permissões nem ativa integrações.",
+  "oneOf": [
+    { "$ref": "#/$defs/AgentTask" },
+    { "$ref": "#/$defs/KnowledgeRecord" },
+    { "$ref": "#/$defs/MemoryEvent" },
+    { "$ref": "#/$defs/PermissionGrant" },
+    { "$ref": "#/$defs/AuditEvent" },
+    { "$ref": "#/$defs/AgentMessage" }
+  ],
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "Timestamp": { "type": "string", "format": "date-time" },
+    "AgentTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "task_id", "requester", "agent_id", "capability", "created_at", "status", "approval_required"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "AgentTask" },
+        "task_id": { "$ref": "#/$defs/Identifier" },
+        "requester": { "$ref": "#/$defs/Identifier" },
+        "agent_id": { "enum": ["baby", "alice", "dola", "chat", "mini", "nexus", "svt", "union", "hera", "cosmos", "bnb", "crypycoin", "icp", "shiba-inu"] },
+        "capability": { "$ref": "#/$defs/Identifier" },
+        "input_ref": { "type": "string", "maxLength": 2048 },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "deadline": { "$ref": "#/$defs/Timestamp" },
+        "status": { "enum": ["queued", "accepted", "running", "waiting_approval", "succeeded", "failed", "cancelled"] },
+        "approval_required": { "type": "boolean" },
+        "approval_ref": { "type": "string", "maxLength": 512 },
+        "correlation_id": { "$ref": "#/$defs/Identifier" }
+      }
+    },
+    "KnowledgeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "record_id", "source_repo", "path", "commit_sha", "content_hash", "extraction_status"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "KnowledgeRecord" },
+        "record_id": { "$ref": "#/$defs/Identifier" },
+        "source_repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 2048 },
+        "commit_sha": { "type": "string", "pattern": "^[a-f0-9]{7,64}$" },
+        "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "mime_type": { "type": "string", "maxLength": 160 },
+        "extraction_status": { "enum": ["pending", "extracted", "indexed", "unsupported", "failed"] },
+        "indexed_at": { "$ref": "#/$defs/Timestamp" },
+        "error": { "type": "string", "maxLength": 4000 }
+      }
+    },
+    "MemoryEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "event_id", "origin", "timestamp", "idempotency_key", "sensitivity", "retention"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "MemoryEvent" },
+        "event_id": { "$ref": "#/$defs/Identifier" },
+        "origin": { "$ref": "#/$defs/Identifier" },
+        "subject": { "type": "string", "maxLength": 512 },
+        "payload_ref": { "type": "string", "maxLength": 2048 },
+        "timestamp": { "$ref": "#/$defs/Timestamp" },
+        "idempotency_key": { "$ref": "#/$defs/Identifier" },
+        "sensitivity": { "enum": ["public", "internal", "confidential", "restricted"] },
+        "retention": { "enum": ["session", "30d", "1y", "until_revoked", "policy_defined"] }
+      }
+    },
+    "PermissionGrant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "principal", "resource", "actions", "scope", "expires_at", "approved_by"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "PermissionGrant" },
+        "principal": { "$ref": "#/$defs/Identifier" },
+        "resource": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "actions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["read", "write", "execute", "publish", "delete", "deploy"] } },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 1024 },
+        "expires_at": { "$ref": "#/$defs/Timestamp" },
+        "approved_by": { "const": "sensei" },
+        "revocable": { "type": "boolean", "default": true }
+      }
+    },
+    "AuditEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "event_id", "actor", "action", "target", "result", "timestamp", "correlation_id"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "AuditEvent" },
+        "event_id": { "$ref": "#/$defs/Identifier" },
+        "actor": { "$ref": "#/$defs/Identifier" },
+        "action": { "$ref": "#/$defs/Identifier" },
+        "target": { "type": "string", "maxLength": 2048 },
+        "result": { "enum": ["allowed", "denied", "success", "failure", "pending_approval"] },
+        "timestamp": { "$ref": "#/$defs/Timestamp" },
+        "correlation_id": { "$ref": "#/$defs/Identifier" },
+        "evidence_ref": { "type": "string", "maxLength": 2048 }
+      }
+    },
+    "AgentMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "kind", "message_id", "sender", "recipient", "message_type", "created_at", "correlation_id"],
+      "properties": {
+        "contract_version": { "const": "1.0.0" },
+        "kind": { "const": "AgentMessage" },
+        "message_id": { "$ref": "#/$defs/Identifier" },
+        "sender": { "$ref": "#/$defs/Identifier" },
+        "recipient": { "$ref": "#/$defs/Identifier" },
+        "message_type": { "enum": ["task", "handoff", "result", "review_request", "approval_request", "status"] },
+        "payload_ref": { "type": "string", "maxLength": 2048 },
+        "created_at": { "$ref": "#/$defs/Timestamp" },
+        "expires_at": { "$ref": "#/$defs/Timestamp" },
+        "correlation_id": { "$ref": "#/$defs/Identifier" }
+      }
+    }
+  }
+}
