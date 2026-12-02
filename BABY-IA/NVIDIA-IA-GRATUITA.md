@@ -1,6 +1,6 @@
 # NVIDIA GRATUITA NA COLMEIA — BABY V13
 
-**Estado:** especificação registrada em branch de trabalho; integração executável ainda não realizada.  
+**Estado:** portal de recursos criado em `NVIDIA-COLMEIA.html` na branch de trabalho; integração de APIs com BABY ainda não realizada.  
 **Escopo:** somente WEB3.1 / BABY-IA.  
 **Orçamento autorizado:** R$ 0,00.  
 **Hardware de referência:** Intel Core i3-2100, 8 GB RAM, Intel integrada, sem GPU NVIDIA, Windows 10.
@@ -83,3 +83,12 @@ O cliente WEB3.1 nunca deve chamar a API NVIDIA diretamente com uma chave secret
 - [ ] Homologação e aprovação de produção.
 
 **Importante:** registrar esta especificação não ativa os serviços, não cria conta, não gera chave, não conecta BABY e não altera o computador do Sensei.
+
+
+## Portal instalado na Colmeia
+
+Foi criado `BABY-IA/NVIDIA-COLMEIA.html`, um painel estático com três atalhos externos: NVIDIA AI Catalog, NVIDIA Developer Program e GeForce NOW Brasil (ABYA). O painel não instala software no computador, não cria contas, não ativa serviços automaticamente e não contém chaves API.
+
+- [NVIDIA-COLMEIA.html](./NVIDIA-COLMEIA.html)
+
+A página foi adicionada à branch `feat/nvidia-gratuita-colmeia`; não foi feito merge na `main` nem deploy.
