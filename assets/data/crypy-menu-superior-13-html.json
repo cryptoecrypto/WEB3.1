@@ -1,8 +1,8 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-02T00:00:00.000Z",
+  "generated_at": "2026-12-02T01:13:09.468Z",
   "categoryCount": 14,
-  "total": 84,
+  "total": 80,
   "groups": [
     {
       "id": "m01",
@@ -202,13 +202,8 @@
       "id": "m04",
       "name": "CRYPY ACADEMY",
       "folder": "CRYPY-ACADEMY",
-      "count": 7,
+      "count": 5,
       "pages": [
-        {
-          "path": "web3.1/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "web3.1"
-        },
         {
           "path": "CRYPY-ACADEMY/academia.html",
           "label": "Academia",
@@ -218,11 +213,6 @@
           "path": "CRYPY-ACADEMY/colmeia-conhecimento.html",
           "label": "Colmeia Conhecimento",
           "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "web3.1/comeia-quantum-ia.html",
-          "label": "Comeia Quantum Ia",
-          "section": "web3.1"
         },
         {
           "path": "CRYPY-ACADEMY/cursos.html",
@@ -417,17 +407,12 @@
       "id": "m11",
       "name": "BABY I.A.",
       "folder": "BABY-IA",
-      "count": 14,
+      "count": 12,
       "pages": [
         {
           "path": "13-ia-sentinela.html",
           "label": "13 Ia Sentinela",
           "section": "RAIZ"
-        },
-        {
-          "path": "BABY-IA/auto-config.html",
-          "label": "Auto Config",
-          "section": "BABY-IA"
         },
         {
           "path": "BABY-IA/baby-agente-cons.html",
@@ -473,11 +458,6 @@
           "path": "CPU-BABY-QUANTUM.html",
           "label": "CPU BABY QUANTUM",
           "section": "RAIZ"
-        },
-        {
-          "path": "BABY-IA/esquadrao-auto-config.html",
-          "label": "Esquadrao Auto Config",
-          "section": "BABY-IA"
         },
         {
           "path": "BABY-IA/SSD-QUANTUM.html",
