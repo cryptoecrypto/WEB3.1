@@ -115,11 +115,11 @@
 
       var list = document.createElement("div");
       list.className = "crypy-menu-pages";
-      group.pages.slice().sort(function(a,b){var aq=/^QUANTUM-COLIDER\\.html?$/i.test(a.path)?0:1;var bq=/^QUANTUM-COLIDER\\.html?$/i.test(b.path)?0:1;return aq-bq||String(a.label||"").localeCompare(String(b.label||""),"pt-BR");}).forEach(function (page) {
+      group.pages.slice().sort(function(a,b){var aq=/^QUANTUM-COLIDER\.html?$/i.test(a.path)?0:1;var bq=/^QUANTUM-COLIDER\.html?$/i.test(b.path)?0:1;return aq-bq||String(a.label||"").localeCompare(String(b.label||""),"pt-BR");}).forEach(function (page) {
         var link = document.createElement("a");
         link.className = "crypy-menu-link";
         link.href = new URL(page.path.split("/").map(encodeURIComponent).join("/"), siteRoot).href;
-        link.textContent = String(page.label || page.path.split("/").pop().replace(/\\.html?$/i, "")).replace(/\\.html?$/i, "").toLocaleUpperCase("pt-BR");
+        link.textContent = String(page.label || page.path.split("/").pop().replace(/\.html?$/i, "")).replace(/\.html?$/i, "").toLocaleUpperCase("pt-BR");
         link.dataset.search = (group.name + " " + page.label + " " + page.path + " " + (page.section || "")).toLocaleLowerCase("pt-BR");
         list.appendChild(link);
       });
