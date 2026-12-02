@@ -48,8 +48,8 @@ function walkFiles(dir,out=[]) {
 }
 function label(file) {
   const base = path.posix.basename(file).replace(/\.html?$/i,"");
-  return /^index$/i.test(base) ? (file.includes("/") ? "Página inicial" : "HOME")
-    : base.replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toLocaleUpperCase("pt-BR"));
+  return (/^index$/i.test(base) ? (file.includes("/") ? "PAGINA INICIAL" : "HOME")
+    : base.replace(/[-_]+/g," ")).toLocaleUpperCase("pt-BR");
 }
 const menuCategories = [
   {id:"m01",name:"CRYPY INFINYT",folder:"CRYPY-INFINYT",roots:["CRYPY-INFINYT","ALBUM-CRYPY-ARVORE-DA-VIDA","CRYPY-QUANTUN","CRYPY-NVIDIA"],rootFiles:["QUANTUM-COLIDER.html","PROCESSOR-QUANTUM.html","colisor-quantum.html","quantum-binarie.html","painel-rgb-quantum.html","rgb-quantum.htm"]},
