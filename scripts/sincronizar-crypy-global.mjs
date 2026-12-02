@@ -3,8 +3,10 @@ import path from "node:path";
 import crypto from "node:crypto";
 
 const root = process.cwd();
-const applyChanges = process.argv.includes("--apply");
-const skip = new Set([".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite"]);
+const indexOnly = process.argv.includes("--index-only");
+const applyChanges = process.argv.includes("--apply") || indexOnly;
+const injectNavigation = applyChanges && !indexOnly;
+const skip = new Set([".git","node_modules",".baby",".tmp",".cache",".venv","__pycache__","dist","build","coverage","out","target",".next",".vite","crypy-server-bridge","crypy-sync","crypy-13-chatboots","hd-matriz","hd-oculto","hd-knowledge","backup-geral","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"]);
 const protectedNames = new Set(["index.htm","hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html"]);
 const protectedPaths = [
   /^crypy-news\/hd-matriz\//i,
@@ -24,9 +26,10 @@ const fileIndexRelative = "assets/data/crypy-file-index.json";
 function walk(dir,out=[]) {
   for (const entry of fs.readdirSync(dir,{withFileTypes:true})) {
     if (entry.isDirectory()) {
-      if (!skip.has(entry.name)) walk(path.join(dir,entry.name),out);
+      if (!skip.has(entry.name.toLowerCase())) walk(path.join(dir,entry.name),out);
     } else if (entry.isFile() && /\.html?$/i.test(entry.name)) {
-      out.push(path.relative(root,path.join(dir,entry.name)).split(path.sep).join("/"));
+      const relative=path.relative(root,path.join(dir,entry.name)).split(path.sep).join("/");
+      if (!isHiddenPath(relative)) out.push(relative);
     }
   }
   return out;
@@ -34,7 +37,7 @@ function walk(dir,out=[]) {
 function walkFiles(dir,out=[]) {
   for (const entry of fs.readdirSync(dir,{withFileTypes:true})) {
     if (entry.isDirectory()) {
-      if (!skip.has(entry.name)) walkFiles(path.join(dir,entry.name),out);
+      if (!skip.has(entry.name.toLowerCase())) walkFiles(path.join(dir,entry.name),out);
     } else if (entry.isFile()) {
       const relative=path.relative(root,path.join(dir,entry.name)).split(path.sep).join("/");
       if (relative!==fileIndexRelative) out.push(relative);
@@ -56,12 +59,20 @@ function isSensitive(file) {
   return /(memoria|memory|fila-sync|manifest|backup|vault|wallet|seed|secret|credential|token|private[-_]?key|auto[-_]?config|(^|[-_])config|(^|[-_])auth)/i.test(base)
     || /(^|\/)\.env(?:\.|$)/i.test(file);
 }
+function isHiddenPath(file) {
+  const segments=file.toLowerCase().split("/");
+  const hiddenSegments=["hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge","crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge","memory-boost","momory-boost","padrao","pluguin","sincronizacao","web3.1"];
+  if(segments.some(part=>hiddenSegments.includes(part))) return true;
+  const base=path.posix.basename(file).toLowerCase();
+  return ["hd-baby-ia.html","hd-babyia.html","hd-memory.html","hd-baby-ia-completo-tudo.html","memory-boost-active.html","memory-boost-baby.html","chatboot-baby-ia.html","chatboot-live.html","relogio-mundial.html"].includes(base);
+}
 function extension(file) {
   const ext=path.posix.extname(file).replace(/^\./,"").toLowerCase();
   return ext||"[sem-extensão]";
 }
 function buildFileIndex() {
-  const paths=walkFiles(root).sort();
+  const allPaths=walkFiles(root).sort();
+  const paths=allPaths.filter(file=>!isProtected(file)&&!isSensitive(file)&&!isHiddenPath(file)&&["html","htm","md","txt","js","mjs","css","json","yml","yaml","tsx","svg"].includes(extension(file))&&fs.statSync(path.join(root,file)).size<=900000);
   const records=paths.map(file=>{
     const buffer=fs.readFileSync(path.join(root,file));
     const gitBlobSha=crypto.createHash("sha1").update("blob "+buffer.length+"\0").update(buffer).digest("hex");
@@ -133,7 +144,7 @@ for(const file of files) {
     : /<\/html\s*>/i.test(clean)
       ? clean.replace(/<\/html\s*>/i,tag+"\n</html>")
       : clean+"\n"+tag+"\n";
-  if(applyChanges){fs.writeFileSync(absolute,next,"utf8");updated++;if(matches.length)repaired++;}
+  if(injectNavigation){fs.writeFileSync(absolute,next,"utf8");updated++;if(matches.length)repaired++;}
   else{planned++;if(matches.length)repaired++;}
 }
 pages.sort((a,b)=>a.group.localeCompare(b.group,"pt-BR")||a.label.localeCompare(b.label,"pt-BR")||a.path.localeCompare(b.path,"pt-BR"));
@@ -145,7 +156,7 @@ const fileIndex=buildFileIndex();
 if(applyChanges){
   fs.writeFileSync(fileIndexPath,JSON.stringify(fileIndex,null,2)+"\n");
 }
-console.log("Modo:",applyChanges?"APLICAÇÃO":"SIMULAÇÃO (padrão)",
+console.log("Modo:",indexOnly?"ÍNDICES (sem alterar HTML)":applyChanges?"APLICAÇÃO":"SIMULAÇÃO (padrão)",
   "| páginas catalogadas:",pages.length,
   "| atualizadas:",updated,
   "| alterações planejadas:",planned,
