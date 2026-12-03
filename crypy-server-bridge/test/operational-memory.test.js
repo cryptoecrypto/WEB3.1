@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { OperationalMemory } from '../src/operational-memory.js';
+import { hashObject } from '../src/util.js';
 
 describe('MEMORY BOOST operacional persistente', () => {
   it('importa o legado sem apagar as fontes e mantém CRUD, contexto, fila e timeline', async (t) => {
@@ -34,9 +35,10 @@ describe('MEMORY BOOST operacional persistente', () => {
     assert.match(replaced.value.conteudo, /histórico persistente/);
 
     await memory.captureConversation({ user: 'Como o BABY consulta a Colmeia?', assistant: 'Ele recupera memórias e conversas anteriores antes de compor a resposta.' });
+    await memory.captureConversation({ user: 'Como o BABY mantém o histórico?', assistant: 'O histórico é guardado em linhas JSON independentes.' });
     const context = await memory.context('BABY consulta Colmeia');
     assert.ok(context.memories.length >= 1);
-    assert.equal(context.conversations.length, 1);
+    assert.equal(context.conversations.length, 2);
 
     const backup = await memory.backup();
     assert.equal((await fsp.stat(backup.file)).isFile(), true);
@@ -58,6 +60,10 @@ describe('MEMORY BOOST operacional persistente', () => {
     assert.equal(manifest.legacyManifest.total, 2);
     assert.equal(manifest.legacyQueue.status, 'PRONTO_PARA_SINCRONIZACAO_REAL');
     assert.equal(await fsp.readFile(legacyFile, 'utf8').then((x) => JSON.parse(x).memorias.length), 2);
+    const conversations = (await fsp.readFile(path.join(root, 'persistent', 'conversations.jsonl'), 'utf8')).split('\n').filter(Boolean).map((line) => JSON.parse(line));
+    const records = JSON.parse(await fsp.readFile(path.join(root, 'persistent', 'records.json'), 'utf8')).records;
+    assert.equal(manifest.conversationCount, 3);
+    assert.equal(manifest.contentHash, hashObject({ records, conversations }));
   });
 
   it('recusa armazenar conteúdo com aparência de credencial', async (t) => {
