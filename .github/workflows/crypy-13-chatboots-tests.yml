@@ -31,6 +31,16 @@ jobs:
           node --check CRYPY-13-CHATBOOTS/baby-core/browser-adapter.js
           node --check CRYPY-13-CHATBOOTS/collaboration-bus.js
           node --check CRYPY-13-CHATBOOTS/world-clock.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/knowledge-audit.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/plugins.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/crypto-education.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/self-protection.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/alice-recognition.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/mathematics-course.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/web-design-course.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/cybersecurity-course.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/knowledge-sync.js
+          node --check CRYPY-13-CHATBOOTS/baby-core/unlocked-topics.js
       - name: Executar testes dos 13 perfis
         run: node --test CRYPY-13-CHATBOOTS/tests/colmeia.test.mjs
       - name: Validar JSONs do catálogo e da memória
