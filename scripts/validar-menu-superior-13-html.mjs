@@ -8,10 +8,10 @@ const script=read("assets/js/crypy-menu-superior-13-html.js");
 const nav=read("assets/js/crypy-global-nav.js");
 const loader=read("dev/micro-clock.js");
 const expected=[
-  "CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
-  "BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE",
-  "CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.",
-  "WHITE PAPER / CRYPY COIN","CONTATO","BLOG"
+  "CRYPY Infinyt","NFT Collection","Esquadrão das Cores","CRYPY Academy",
+  "Biografia","CRYPY News","Museu Digital","Art Figure Marketplace",
+  "CRYPY Games-Arcade","CRYPY-Social","BABY I.A.",
+  "White Paper / CRYPY Coin","Contato","Blog"
 ];
 const hidden=[
   "hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge",
