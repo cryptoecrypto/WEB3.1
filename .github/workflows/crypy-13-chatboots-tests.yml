@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - "CRYPY-13-CHATBOOTS/**"
+      - ".github/workflows/crypy-13-chatboots-tests.yml"
       - "chatboot-baby-ia.html"
       - "assets/js/baby-knowledge-sync.js"
   workflow_dispatch:
