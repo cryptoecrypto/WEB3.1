@@ -47,10 +47,10 @@ function walkFiles(dir,out=[]) {
   return out;
 }
 function label(file) {
-  const base = path.posix.basename(file).replace(/\\.html?$/i,"");
+  const base = path.posix.basename(file).replace(/\.html?$/i,"");
   const raw = /^index$/i.test(base) ? (file.includes("/") ? "Página Inicial" : "Home") : base.replace(/[-_]+/g," ");
   const acronyms = new Set(["CRYPY","NFT","IA","BABY","WEB3.1","HQ","RGB","CCG","3D"]);
-  return raw.split(/\\s+/).map(word=>acronyms.has(word.toUpperCase())?word.toUpperCase():(word.charAt(0).toLocaleUpperCase("pt-BR")+word.slice(1).toLocaleLowerCase("pt-BR"))).join(" ");
+  return raw.split(/\s+/).map(word=>acronyms.has(word.toUpperCase())?word.toUpperCase():(word.charAt(0).toLocaleUpperCase("pt-BR")+word.slice(1).toLocaleLowerCase("pt-BR"))).join(" ");
 }
 const menuCategories = [
   {id:"m01",name:"CRYPY Infinyt",folder:"CRYPY-INFINYT",roots:["CRYPY-INFINYT"],rootFiles:[]},
