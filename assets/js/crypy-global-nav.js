@@ -69,7 +69,7 @@
     }
   }
   var manifestUrl = new URL("assets/data/crypy-page-index.json", siteRoot);
-  var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","crypy-coin/white-paper.html","contato/contato-oficial.html","BLOG/BLOG.html"];
+  var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html","contato/contato-oficial.html","BLOG/BLOG.html"];
   var categories = [
     {label:"CRYPY INFINYT", groups:["crypy-infinyt","album-crypy-arvore-da-vida","crypy-quantun","crypy-nvidia"]},
     {label:"NFT-COLLECTION", groups:["nft-collection"]},
@@ -82,7 +82,7 @@
     {label:"CRYPY GAMES-ARCADE", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
     {label:"CRYPY-SOCIAL", groups:["social-crypykut","crypy-shots"]},
     {label:"BABY I.A.", groups:["baby-ia"]},
-    {label:"WHITE PAPER / CRYPY COIN", groups:["crypy-coin","white-paper"]},
+    {label:"WHITE PAPER · CRYPY COIN + CCG", groups:["crypy-coin","white-paper"]},
     {label:"CONTATO", groups:["contato"]},
     {label:"BLOG", groups:["blog"]}
   ];;
@@ -106,7 +106,7 @@
     // Exceções de classificação: estas páginas vivem em grupos técnicos,
     // mas pertencem a categorias editoriais próprias do menu oficial.
     if (pagePath === "crypy-news/museu.html") return categories[6];
-    if (pagePath === "crypy-coin/white-paper.html" || pagePath === "crypy-coin/crypy-coin.html") return categories[11];
+    if (pagePath === "crypy-coin/white-paper-duas-moedas.html") return categories[11];
     if (pagePath.indexOf("crypy-games-desafios/crypy-land/") === 0) return categories[9];
 
     for (var i = 0; i < categories.length; i++) {
