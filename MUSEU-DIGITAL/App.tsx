@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Sparkles, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle, FolderOpen } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle, FolderOpen } from "lucide-react";
 import imgV1 from "container:///mnt/data/src/assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
 import imgV2 from "container:///mnt/data/src/assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
 import imgV3 from "container:///mnt/data/src/assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
@@ -35,7 +35,6 @@ const BASE: Piece[] = [
 ];
 
 const FILTERS = ["TODAS", "V1–V8", "V12", "LUCY", "BABY", "LEGION"] as const;
-const nowLabel = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
 async function api(action: string, args: Record<string, unknown>) {
   const response = await fetch("actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
@@ -59,7 +58,6 @@ export default function App() {
   const [localImages, setLocalImages] = useState<LocalImage[]>([]);
   const [scanTime, setScanTime] = useState<string | null>(null);
   const [scanMessage, setScanMessage] = useState("Nenhuma pasta foi lida nesta sessão.");
-  const queueRef = useRef(0);
 
   const queue = useMemo(() => {
     const extra = added.map((entry) => BASE.find((p) => p.id === entry.pieceId)).filter(Boolean) as Piece[];
