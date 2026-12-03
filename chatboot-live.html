@@ -108,7 +108,7 @@ $('chatForm').addEventListener('submit',async e=>{
    if(!reply)throw new Error('O modelo não retornou uma resposta textual.');
    pending.querySelector('.bubble').textContent=reply;
    history.push({role:'assistant',content:reply});
-   try{await post('/api/baby/capture',{userMessage:text,assistantMessage:reply,source:'chatboot-live'});}
+   try{await post('/api/baby/capture',{user:text,assistant:reply,source:'chatboot-live'});}
    catch(_){/* A resposta continua visível; a captura pode exigir configuração adicional. */}
  }catch(err){
    pending.querySelector('.bubble').textContent='Não consegui gerar uma resposta agora. '+err.message;
