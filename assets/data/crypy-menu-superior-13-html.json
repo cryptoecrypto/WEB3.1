@@ -1,8 +1,8 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-02T01:14:39.607Z",
+  "generated_at": "2026-12-03T00:00:00.000Z",
   "categoryCount": 14,
-  "total": 78,
+  "total": 77,
   "groups": [
     {
       "id": "m01",
@@ -463,18 +463,13 @@
     },
     {
       "id": "m12",
-      "name": "WHITE PAPER / CRYPY COIN",
+      "name": "WHITE PAPER · CRYPY COIN + CCG",
       "folder": "CRYPY-COIN",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
-          "path": "CRYPY-COIN/Crypy-Coin.html",
-          "label": "Crypy Coin",
-          "section": "CRYPY-COIN"
-        },
-        {
-          "path": "CRYPY-COIN/white-paper.html",
-          "label": "White Paper",
+          "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
+          "label": "White Paper — Duas Moedas",
           "section": "CRYPY-COIN"
         }
       ]
