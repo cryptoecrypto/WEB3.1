@@ -1,122 +1,42 @@
 {
-  "version": "2.0",
-  "generated_at": "2026-12-03T00:00:00.000Z",
+  "version": "3.0",
+  "generated_at": "2026-12-03T21:00:00.000Z",
   "categoryCount": 14,
-  "total": 77,
+  "total": 46,
   "groups": [
     {
       "id": "m01",
-      "name": "CRYPY INFINYT",
+      "name": "CRYPY Infinyt",
       "folder": "CRYPY-INFINYT",
-      "count": 17,
+      "count": 3,
       "pages": [
         {
-          "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
-        },
-        {
-          "path": "CRYPY-QUANTUN/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "colisor-quantum.html",
-          "label": "Colisor Quantum",
+          "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+          "label": "CRYPY Infinit O Início",
           "section": "RAIZ"
         },
         {
-          "path": "CRYPY-QUANTUN/colisor-quantum.html",
-          "label": "Colisor Quantum",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "CRYPY-INFINYT/crypy-infinity.html",
-          "label": "Crypy Infinity",
-          "section": "CRYPY-INFINYT"
-        },
-        {
-          "path": "CRYPY-QUANTUN/CRYPY-QUANTUM.html",
-          "label": "CRYPY QUANTUM",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "CRYPY-QUANTUN/painel-rgb-quantum.html",
-          "label": "Painel Rgb Quantum",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "painel-rgb-quantum.html",
-          "label": "Painel Rgb Quantum",
+          "path": "CRYPY-INFINYT/HISTORY.html",
+          "label": "History",
           "section": "RAIZ"
         },
         {
-          "path": "CRYPY-INFINYT/portal.html",
-          "label": "Portal",
-          "section": "CRYPY-INFINYT"
-        },
-        {
-          "path": "PROCESSOR-QUANTUM.html",
-          "label": "PROCESSOR QUANTUM",
+          "path": "CRYPY-INFINYT/INFINIT.html",
+          "label": "Infinit",
           "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/quantum-binarie.html",
-          "label": "Quantum Binarie",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "quantum-binarie.html",
-          "label": "Quantum Binarie",
-          "section": "RAIZ"
-        },
-        {
-          "path": "QUANTUM-COLIDER.html",
-          "label": "QUANTUM COLIDER",
-          "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/rgb-quantum.htm",
-          "label": "Rgb Quantum",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "rgb-quantum.htm",
-          "label": "Rgb Quantum",
-          "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/sinergia-quantum.html",
-          "label": "Sinergia Quantum",
-          "section": "CRYPY-QUANTUN"
-        },
-        {
-          "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html",
-          "label": "Wallpaper",
-          "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
         }
       ]
     },
     {
       "id": "m02",
-      "name": "NFT-COLLECTION",
+      "name": "NFT Collection",
       "folder": "NFT-COLLECTION",
       "count": 11,
       "pages": [
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
-          "label": "Collection Crypy Nft",
-          "section": "NFT-CRYPY-DARKNESS"
-        },
-        {
           "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
-          "label": "Crypy Nft Edition",
+          "label": "CRYPY NFT Edition",
           "section": "NFT-CRYPY-COIN-GENESIS"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
-          "label": "Crypypasta Darkness",
-          "section": "NFT-CRYPY-DARKNESS"
         },
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
@@ -129,266 +49,216 @@
           "section": "NFT-CRYPY-COIN-GENESIS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
-          "label": "Nft Colection Edition",
-          "section": "NFT-CRYPY-DARKNESS"
-        },
-        {
           "path": "NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
-          "label": "Nft Colors Collection",
+          "label": "NFT Colors Collection",
           "section": "NFT-CRYPY-COLLECTION"
         },
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html",
-          "label": "Nft Colors Deluxe",
+          "label": "NFT Colors Deluxe",
           "section": "NFT-CRYPY-COLORS"
         },
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html",
-          "label": "Nft Crypy Colors",
+          "label": "NFT CRYPY Colors",
           "section": "NFT-CRYPY-COLORS"
         },
         {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+          "label": "Collection CRYPY NFT",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
+          "label": "Crypypasta Darkness",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
+          "label": "NFT Colection Edition",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
           "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
-          "label": "Nft Crypy Darkness",
+          "label": "NFT CRYPY Darkness",
           "section": "NFT-CRYPY-DARKNESS"
         },
         {
           "path": "NFT-COLLECTION/nft-hub.html",
-          "label": "Nft Hub",
-          "section": "NFT-COLLECTION"
+          "label": "NFT Hub",
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m03",
-      "name": "ESQUADRÃO DAS CORES",
+      "name": "Esquadrão das Cores",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 6,
+      "count": 4,
       "pages": [
         {
-          "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "ESQUADRÃO-DAS-CORES"
+          "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+          "label": "13 Sentinelas",
+          "section": "RAIZ"
         },
         {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao.html",
-          "label": "Esquadrao",
-          "section": "ESQUADRÃO-DAS-CORES"
+          "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
+          "label": "Esquadrão Especial HQ",
+          "section": "RAIZ"
         },
         {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao-das-cores.html",
-          "label": "Esquadrao Das Cores",
-          "section": "ESQUADRÃO-DAS-CORES"
+          "path": "ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html",
+          "label": "Team Sentilena",
+          "section": "RAIZ"
         },
         {
           "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
           "label": "Esquadrao Das Cores",
           "section": "hq-collection"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/index.html",
-          "label": "Página inicial",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/web-comeia.html",
-          "label": "Web Comeia",
-          "section": "ESQUADRÃO-DAS-CORES"
         }
       ]
     },
     {
       "id": "m04",
-      "name": "CRYPY ACADEMY",
+      "name": "CRYPY Academy",
       "folder": "CRYPY-ACADEMY",
       "count": 5,
       "pages": [
         {
           "path": "CRYPY-ACADEMY/academia.html",
           "label": "Academia",
-          "section": "CRYPY-ACADEMY"
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-ACADEMY/colmeia-conhecimento.html",
           "label": "Colmeia Conhecimento",
-          "section": "CRYPY-ACADEMY"
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-ACADEMY/cursos.html",
           "label": "Cursos",
-          "section": "CRYPY-ACADEMY"
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-ACADEMY/mapa-cursos.html",
           "label": "Mapa Cursos",
-          "section": "CRYPY-ACADEMY"
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-ACADEMY/trilhas-completas.html",
           "label": "Trilhas Completas",
-          "section": "CRYPY-ACADEMY"
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m05",
-      "name": "BIOGRAFIA",
+      "name": "Biografia",
       "folder": "BIOGRAFIA",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
-          "path": "BIOGRAFIA/biografia-sensei.html",
-          "label": "Biografia Sensei",
-          "section": "BIOGRAFIA"
-        },
-        {
-          "path": "BIOGRAFIA/historia.html",
-          "label": "Historia",
-          "section": "BIOGRAFIA"
+          "path": "BIOGRAFIA/BIOGRAFIA.html",
+          "label": "Biografia",
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m06",
-      "name": "CRYPY NEWS",
+      "name": "CRYPY News",
       "folder": "CRYPY-NEWS",
-      "count": 11,
+      "count": 7,
       "pages": [
-        {
-          "path": "calendar-infinit/calendar-infinity.html",
-          "label": "Calendar Infinity",
-          "section": "calendar-infinit"
-        },
         {
           "path": "CRYPY-NEWS/calendar-infinity.html",
           "label": "Calendar Infinity",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "calendar-infinit/crypy-calendar-Infinity.html",
-          "label": "Crypy Calendar Infinity",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
-          "label": "Crypy Calendar Infinity",
-          "section": "CRYPY-NEWS"
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
-          "label": "Crypy Calendar Infinity 3d",
-          "section": "CRYPY-NEWS"
+          "label": "CRYPY Calendar Infinity 3D",
+          "section": "RAIZ"
         },
         {
-          "path": "calendar-infinit/crypy-calendar-Infinity2.html",
-          "label": "Crypy Calendar Infinity2",
-          "section": "calendar-infinit"
+          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
+          "label": "CRYPY Calendar Infinity",
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-NEWS/crypy-news-market-live.html",
-          "label": "Crypy News Market Live",
-          "section": "CRYPY-NEWS"
+          "label": "CRYPY News Market Live",
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-NEWS/crypy-news-market-painel.html",
-          "label": "Crypy News Market Painel",
-          "section": "CRYPY-NEWS"
+          "label": "CRYPY News Market Painel",
+          "section": "RAIZ"
         },
         {
           "path": "CRYPY-NEWS/crypy-news-market-painel/crypy-news-market-painel.html",
-          "label": "Crypy News Market Painel",
+          "label": "CRYPY News Market Painel",
           "section": "crypy-news-market-painel"
         },
         {
-          "path": "crypy-market-news/grafico-7-ativos.html",
-          "label": "Grafico 7 Ativos",
-          "section": "crypy-market-news"
-        },
-        {
           "path": "CRYPY-NEWS/portal-crypy-news.html",
-          "label": "Portal Crypy News",
-          "section": "CRYPY-NEWS"
+          "label": "Portal CRYPY News",
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m07",
-      "name": "MUSEU DIGITAL",
+      "name": "Museu Digital",
       "folder": "MUSEU-DIGITAL",
       "count": 1,
       "pages": [
         {
           "path": "MUSEU-DIGITAL/museu-digital-live.html",
           "label": "Museu Digital Live",
-          "section": "MUSEU-DIGITAL"
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m08",
-      "name": "ART-FIGURE / MARKETPLACE",
+      "name": "Art Figure Marketplace",
       "folder": "ART-FIGURE-MARKETPLACE",
       "count": 3,
       "pages": [
         {
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO SENTINELA.html",
+          "label": "Esquadrão Sentinela",
+          "section": "RAIZ"
+        },
+        {
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+          "label": "Esquadrão",
+          "section": "RAIZ"
+        },
+        {
           "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
           "label": "Art Figure",
-          "section": "ART-FIGURE-MARKETPLACE"
-        },
-        {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao.html",
-          "label": "Art Figure Esquadrao",
-          "section": "ART-FIGURE-MARKETPLACE"
-        },
-        {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentilena.html",
-          "label": "Art Figure Esquadrao Sentilena",
-          "section": "ART-FIGURE-MARKETPLACE"
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m09",
-      "name": "CRYPY GAMES-ARCADE",
+      "name": "CRYPY Games-Arcade",
       "folder": "CRYPY-GAMES-ARCADE",
-      "count": 6,
+      "count": 1,
       "pages": [
         {
-          "path": "crypy-game-engine.html",
-          "label": "Crypy Game Engine",
-          "section": "RAIZ"
-        },
-        {
-          "path": "crypy-game-engine/crypy-game-engine.html",
-          "label": "Crypy Game Engine",
-          "section": "crypy-game-engine"
-        },
-        {
-          "path": "crypy-game-engine-bee.html",
-          "label": "Crypy Game Engine Bee",
-          "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
-          "label": "Crypy Games Desafios",
-          "section": "CRYPY-GAMES-ARCADE"
-        },
-        {
-          "path": "CRYPY-LEGENDS/Crypy Legends.html",
-          "label": "Crypy Legends",
-          "section": "CRYPY-LEGENDS"
-        },
-        {
           "path": "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
-          "label": "Crypy Pac Crypyman",
+          "label": "CRYPY Pac Crypyman",
           "section": "CRYPY-MANPAC"
         }
       ]
     },
     {
       "id": "m10",
-      "name": "CRYPY-SOCIAL",
+      "name": "CRYPY-Social",
       "folder": "CRYPY-SOCIAL",
       "count": 0,
       "pages": []
@@ -397,106 +267,81 @@
       "id": "m11",
       "name": "BABY I.A.",
       "folder": "BABY-IA",
-      "count": 12,
+      "count": 5,
       "pages": [
         {
-          "path": "13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
+          "path": "BABY-IA/SSD-QUANTUM.html",
+          "label": "Ssd Quantum",
           "section": "RAIZ"
         },
         {
           "path": "BABY-IA/baby-agente-cons.html",
-          "label": "Baby Agente Cons",
-          "section": "BABY-IA"
-        },
-        {
-          "path": "baby-ia.html",
-          "label": "Baby Ia",
-          "section": "RAIZ"
-        },
-        {
-          "path": "baby-ia-agente.html",
-          "label": "Baby Ia Agente",
-          "section": "RAIZ"
-        },
-        {
-          "path": "baby-ia-conectado.html",
-          "label": "Baby Ia Conectado",
+          "label": "BABY Agente Cons",
           "section": "RAIZ"
         },
         {
           "path": "BABY-IA/baby-readme/baby-readme.html",
-          "label": "Baby Readme",
+          "label": "BABY Readme",
           "section": "baby-readme"
         },
         {
           "path": "BABY-IA/centro.html",
           "label": "Centro",
-          "section": "BABY-IA"
+          "section": "RAIZ"
         },
         {
           "path": "BABY-IA/comeia-quantum-ia.html",
-          "label": "Comeia Quantum Ia",
-          "section": "BABY-IA"
-        },
-        {
-          "path": "comeia-quantum-ia.html",
-          "label": "Comeia Quantum Ia",
-          "section": "RAIZ"
-        },
-        {
-          "path": "CPU-BABY-QUANTUM.html",
-          "label": "CPU BABY QUANTUM",
-          "section": "RAIZ"
-        },
-        {
-          "path": "BABY-IA/SSD-QUANTUM.html",
-          "label": "SSD QUANTUM",
-          "section": "BABY-IA"
-        },
-        {
-          "path": "SSD-QUANTUM.html",
-          "label": "SSD QUANTUM",
+          "label": "Comeia Quantum IA",
           "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m12",
-      "name": "WHITE PAPER · CRYPY COIN + CCG",
+      "name": "White Paper / CRYPY Coin",
       "folder": "CRYPY-COIN",
-      "count": 1,
+      "count": 3,
       "pages": [
         {
+          "path": "CRYPY-COIN/Crypy-Coin.html",
+          "label": "CRYPY Coin",
+          "section": "RAIZ"
+        },
+        {
           "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
-          "label": "White Paper — Duas Moedas",
-          "section": "CRYPY-COIN"
+          "label": "White Paper Duas Moedas",
+          "section": "RAIZ"
+        },
+        {
+          "path": "CRYPY-COIN/white-paper.html",
+          "label": "White Paper",
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m13",
-      "name": "CONTATO",
+      "name": "Contato",
       "folder": "CONTATO",
       "count": 1,
       "pages": [
         {
           "path": "CONTATO/CONTATO.html",
-          "label": "CONTATO",
-          "section": "CONTATO"
+          "label": "Contato",
+          "section": "RAIZ"
         }
       ]
     },
     {
       "id": "m14",
-      "name": "BLOG",
+      "name": "Blog",
       "folder": "BLOG",
       "count": 1,
       "pages": [
         {
           "path": "BLOG/BLOG.html",
           "label": "Blog",
-          "section": "BLOG"
+          "section": "RAIZ"
         }
       ]
     }
