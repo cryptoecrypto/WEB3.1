@@ -2316,7 +2316,8 @@ const menuGroups=[
  {label:"12 — BABY I.A.",root:"BABY-IA"},
  {label:"13 — WHITE PAPER",root:"CRYPY-COIN"},
  {label:"14 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]},
- {label:"15 — CRYPY GOD OF MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]}
+ {label:"15 — CRYPY GOD OF MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]},
+ {label:"16 — BLOG",paths:["BLOG/BLOG.html"]}
 ];
 menuGroups.forEach(group=>{
  const paths=group.paths||entries
@@ -2364,7 +2365,8 @@ const indexLabels={
  "painel-rgb-quantum.html":"09 — PAINEL RGB QUANTUM",
  "quantum-binarie.html":"10 — QUANTUM BINARIE",
  "relogio-mundial.html":"11 — RELÓGIO MUNDIAL",
- "CRYPY-GOD OF MATRIX.html":"CRYPY GOD OF MATRIX"
+ "CRYPY-GOD OF MATRIX.html":"CRYPY GOD OF MATRIX",
+ "BLOG/BLOG.html":"BLOG"
 };
 const indexOrder=Object.keys(indexLabels);
 const htmlEntries=entries.filter(entry=>entry.type==="blob"&&(indexOrder.includes(entry.path)||entry.path==="CRYPY-GOD OF MATRIX.html"));
