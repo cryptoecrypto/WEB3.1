@@ -51,7 +51,7 @@ body{background:#030806;color:#eafff2}
 <div class="wp-kicker">Documento oficial consolidado · WEB3.1</div>
 <h1>WHITE PAPER<br>CRYPY COIN + CCG</h1>
 <p>Dois ativos diferentes. Uma comunidade. Quatro plataformas conectadas. Este documento reúne e reorganiza os registros úteis das páginas anteriores, separando fatos documentados, registros históricos, objetivos e funcionalidades que ainda dependem de implementação e validação.</p>
-<div class="wp-meta"><span class="wp-tag">VERSÃO 2.0</span><span class="wp-tag">ATUALIZADO EM 03/12/2026</span><span class="wp-tag">CRYPY · WEB3.1</span><span class="wp-tag">DOCUMENTO INFORMATIVO</span></div>
+<div class="wp-meta"><span class="wp-tag">VERSÃO 2.1</span><span class="wp-tag">ATUALIZADO EM 03/12/2026</span><span class="wp-tag">CRYPY · WEB3.1</span><span class="wp-tag">DOCUMENTO INFORMATIVO</span></div>
 </header>
 <nav class="wp-nav" aria-label="Índice do White Paper"><a href="#visao">Visão geral</a><a href="#crypy-coin">CRYPY COIN</a><a href="#ccg">CCG</a><a href="#comunidade">Quatro plataformas</a><a href="#governanca">Governança</a><a href="#roadmap">Roadmap</a><a href="#riscos">Riscos</a></nav>
 <section id="visao" class="wp-grid">
@@ -89,27 +89,78 @@ body{background:#030806;color:#eafff2}
 </section>
 <section id="ccg" class="wp-section">
 <h2>03 · CCG — CRYPY COIN GAME</h2>
-<p>CCG significa <b>CRYPY COIN GAME</b>. É a moeda de utilidade concebida para conectar a atividade econômica interna da comunidade CRYPY. O sufixo GAME identifica sua função de circulação e uso nas experiências da comunidade; não cria um segundo token CRYPY COIN nem uma comunidade separada.</p>
-<h3>Oferta e situação operacional</h3>
+<p>CCG significa <b>CRYPY COIN GAME</b>. No âmbito desta especificação CCG-001, trata-se de crédito virtual interno, fechado e de uso exclusivo no CRYPY LAND. Não é token blockchain, não depende de MetaMask ou carteira externa e não é uma segunda versão da CRYPY COIN.</p>
+<div class="wp-status"><b>Escopo normativo:</b> o CCG-001 versão 1.0, de 26/11/2026, rege a economia virtual fechada do CRYPY LAND. A concepção comunitária mais ampla do CCG não autoriza, por si só, circulação em CRYPY-SHOTS, CRYPYKUT ou CRYPY ACADEMY. Qualquer expansão para outra plataforma exige especificação própria, integração, autorização e homologação.</div>
+<h3>Emissão inicial autorizada no modelo</h3>
 <div class="wp-grid">
-<article class="wp-card"><div class="wp-label">OBJETIVO DOCUMENTADO</div><div class="wp-number">1 QUADRILHÃO</div><p>Quantidade que apareceu como referência de planejamento em protótipo/documentação. Não significa que a oferta tenha sido emitida, cunhada ou depositada.</p></article>
-<article class="wp-card"><div class="wp-label">LEDGER REAL CONFIRMADO NA AUDITORIA</div><div class="wp-number">0 CCG</div><p>Não foi comprovada emissão, depósito ou saldo em ledger operacional na auditoria do código consultado.</p></article>
+<article class="wp-card"><div class="wp-label">LIMITE MÁXIMO DO MODELO</div><div class="wp-number">1.000.000.000.000.000</div><p>Um quadrilhão de CCG, em unidades inteiras, sem casas decimais. É o limite autorizado pela especificação, não prova de emissão realizada.</p></article>
+<article class="wp-card"><div class="wp-label">ESTADO REAL CONFIRMADO NA AUDITORIA ANTERIOR</div><div class="wp-number">0 CCG</div><p>Não foi comprovada emissão, depósito ou saldo em ledger operacional na auditoria do código consultado. O estado só muda com evidência no banco de dados e auditoria.</p></article>
 </div>
-<div class="wp-status wp-warning"><b>Estado real:</b> a interface anterior de CRYPY-LAND apresentava saldos e operações simuladas no próprio cliente. O saldo inicial exibido no protótipo (250.000 unidades com nomenclatura legada CMG) não é depósito bancário, não é saldo real de CCG e não comprova transação. O ledger central e a circulação integrada ainda precisam ser implementados, testados e homologados.</div>
-<h3>Função pretendida</h3>
-<ul><li>Servir como unidade de utilidade interna da comunidade CRYPY.</li><li>Conectar experiências e serviços entre as quatro plataformas, sem criar moedas independentes por plataforma.</li><li>Ter regras claras de emissão, distribuição, saldo, transferência, resgate, expiração e resolução de disputas antes de qualquer ativação econômica.</li><li>Manter histórico auditável e controles antifraude, com registros consistentes entre as plataformas.</li></ul>
-<p>Até que as regras e a infraestrutura estejam aprovadas e operacionais, valores, saldos, transferências e recompensas exibidos em protótipos devem ser tratados como simulação.</p>
+<ul>
+<li><b>Modalidade prevista:</b> emissão integral inicial, em uma única operação controlada.</li>
+<li><b>Destino inicial:</b> CCG-TREASURY, tesouro central do CRYPY LAND.</li>
+<li><b>Unidade:</b> inteiro, sem casas decimais.</li>
+<li><b>Limite absoluto:</b> 1.000.000.000.000.000 CCG; nenhuma emissão acima desse teto.</li>
+<li><b>Condição para reconhecer emissão:</b> transação confirmada no banco de dados, com lançamento correspondente no ledger e auditoria verificável. Até então, a emissão permanece planejada.</li>
+</ul>
+<div class="wp-status wp-warning"><b>Importante:</b> a quantidade de 1 quadrilhão é uma autorização de projeto, não saldo atual. A interface/protótipo anterior de CRYPY-LAND exibia 250.000 unidades com nomenclatura legada CMG; esse valor era simulado no cliente, não era depósito, não era emissão e não é saldo real de CCG.</div>
+<h3>Arquitetura obrigatória — CCG-001</h3>
+<div class="wp-grid">
+<article class="wp-card"><h2>CCG-WALLET</h2><p>Gerencia as contas internas dos jogadores, seus saldos e históricos de recebimentos e gastos.</p></article>
+<article class="wp-card"><h2>CCG-TREASURY</h2><p>Tesouro central: mantém os créditos ainda não distribuídos aos jogadores e registra sua movimentação.</p></article>
+<article class="wp-card"><h2>CCG-LEDGER</h2><p>Livro-razão de todas as movimentações, com registros auditáveis e sem exclusão ou alteração silenciosa.</p></article>
+<article class="wp-card"><h2>CCG-ENGINE</h2><p>Motor servidor de validação e execução de transações, recompensas, custos e despesas do jogo.</p></article>
+<article class="wp-card"><h2>CCG-AUDIT</h2><p>Módulo de auditoria, reconciliação e detecção de divergências entre tesouro, contas e total emitido.</p></article>
+</div>
+<h3>Regras econômicas do sistema fechado</h3>
+<ol>
+<li>CCG não é investimento e não oferece promessa de valorização, lucro ou retorno.</li>
+<li>Não há saque ou resgate em dinheiro.</li>
+<li>Não há conversão para CRYPY COIN.</li>
+<li>Não há negociação em mercados externos.</li>
+<li>Não há transferência para carteiras blockchain nem uso de MetaMask neste módulo.</li>
+<li>O uso é limitado às funcionalidades autorizadas do CRYPY LAND.</li>
+</ol>
+<h3>Segurança, integridade e autoridade do servidor</h3>
+<ul>
+<li>O servidor é a única autoridade para criar contas, autorizar emissão e alterar saldos por meio de transações válidas.</li>
+<li>O jogador não pode editar saldo nem determinar o resultado de uma transação pelo navegador.</li>
+<li>Toda movimentação concluída gera registro no CCG-LEDGER, com identificador, origem, destino, valor, motivo, horário e referência de autorização.</li>
+<li>O ledger não permite exclusão nem alteração silenciosa. Correções são feitas por lançamentos compensatórios, mantendo o histórico original.</li>
+<li>Débitos, créditos e atualização dos saldos devem ocorrer atomicamente, com proteção contra duplicidade e concorrência.</li>
+<li>O sistema deve impedir saldo negativo, emissão excedente e transações sem autorização do servidor.</li>
+<li>Ações administrativas exigem autenticação, privilégio mínimo e trilha de auditoria.</li>
+<li>Segredos, chaves e credenciais nunca podem ser incluídos no código público executado no navegador.</li>
+</ul>
+<h3>Reconciliação e equação de conservação</h3>
+<p>Após a emissão inicial confirmada, o total contabilizado deve permanecer igual ao total emitido, considerando tesouro central, saldos dos jogadores e unidades formalmente retiradas de circulação por procedimento auditável:</p>
+<div class="wp-status"><b>Tesouro + soma dos saldos dos jogadores + unidades formalmente retiradas = total emitido confirmado.</b><br>Antes da emissão, o total emitido confirmado é zero. Depois da emissão inicial, não se admite criação adicional acima do limite autorizado. Transferências entre tesouro e jogadores não alteram o total emitido.</div>
+<h3>Homologação obrigatória antes da ativação</h3>
+<ul>
+<li>Conferência do limite total e bloqueio de emissão excedente.</li>
+<li>Teste de criação de contas e integridade de identidades.</li>
+<li>Testes de crédito, débito, transferências e lançamentos compensatórios.</li>
+<li>Teste de concorrência com operações simultâneas.</li>
+<li>Teste de tentativa de saldo negativo e de edição pelo cliente.</li>
+<li>Teste de idempotência para impedir duplicação de transações.</li>
+<li>Teste de backup, restauração e recuperação.</li>
+<li>Reconciliação integral entre tesouro, saldos, ledger e total emitido.</li>
+<li>Revisão de permissões administrativas, registros de auditoria e proteção de segredos.</li>
+</ul>
+<h3>Critério de aprovação</h3>
+<p>A economia só poderá ser homologada quando comprovar matematicamente a conservação dos créditos, a integridade do ledger, a autoridade exclusiva do servidor, a segurança das transações e a recuperação confiável dos dados. A emissão só será considerada realizada após confirmação no banco de dados e auditoria da operação inicial.</p>
+<div class="wp-status wp-warning"><b>Status CCG-001 v1.0:</b> PLANEJADO — aguardando implementação e homologação. A especificação define arquitetura e regras; não declara carteira, tesouro, ledger ou emissão como operacionais.</div>
 </section>
 <section id="comunidade" class="wp-section">
 <h2>04 · Uma comunidade, quatro plataformas</h2>
-<p>A CCG foi concebida para atender uma única comunidade CRYPY, composta por quatro plataformas conectadas:</p>
+<p>A visão comunitária da CCG prevê quatro plataformas conectadas. Entretanto, a especificação CCG-001 v1.0 atualmente incorporada a este White Paper autoriza o sistema fechado apenas no CRYPY LAND. As demais plataformas não estão autorizadas a operar essa carteira nem a movimentar seus créditos sem nova especificação, autorização e homologação. As quatro plataformas da visão geral são:</p>
 <div class="wp-grid">
 <article class="wp-card"><h2>CRYPY-LAND</h2><p>Experiência de jogo e mundo digital da comunidade.</p></article>
 <article class="wp-card"><h2>CRYPY-SHOTS</h2><p>Experiência social e de conteúdo, com participação de criadores.</p></article>
 <article class="wp-card"><h2>CRYPYKUT</h2><p>Espaço social e comunitário integrado à Colmeia.</p></article>
 <article class="wp-card"><h2>CRYPY ACADEMY</h2><p>Ambiente educacional, cursos e trilhas de aprendizagem.</p></article>
 </div>
-<div class="wp-status">Quatro plataformas, uma comunidade e uma CCG compartilhada. A arquitetura pretendida é comum; a integração técnica efetiva entre os quatro ambientes ainda depende de implementação e validação.</div>
+<div class="wp-status">Visão comunitária: quatro plataformas. Regra operacional vigente do CCG-001 v1.0: uso restrito ao CRYPY LAND. A extensão para os outros ambientes não está ativa nem autorizada por esta especificação.</div>
 </section>
 <section id="governanca" class="wp-section">
 <h2>05 · Governança, segurança e transparência</h2>
