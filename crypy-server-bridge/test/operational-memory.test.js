@@ -60,7 +60,7 @@ describe('MEMORY BOOST operacional persistente', () => {
     assert.equal(manifest.legacyManifest.total, 2);
     assert.equal(manifest.legacyQueue.status, 'PRONTO_PARA_SINCRONIZACAO_REAL');
     assert.equal(await fsp.readFile(legacyFile, 'utf8').then((x) => JSON.parse(x).memorias.length), 2);
-    const conversations = (await fsp.readFile(path.join(root, 'persistent', 'conversations.jsonl'), 'utf8')).split('\\n').filter(Boolean).map((line) => JSON.parse(line));
+    const conversations = (await fsp.readFile(path.join(root, 'persistent', 'conversations.jsonl'), 'utf8')).split('\n').filter(Boolean).map((line) => JSON.parse(line));
     const records = JSON.parse(await fsp.readFile(path.join(root, 'persistent', 'records.json'), 'utf8')).records;
     assert.equal(manifest.conversationCount, 3);
     assert.equal(manifest.contentHash, hashObject({ records, conversations }));
