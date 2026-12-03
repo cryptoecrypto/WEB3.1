@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Sparkles, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle } from "lucide-react";
+import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Sparkles, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle, FolderOpen } from "lucide-react";
 import imgV1 from "container:///mnt/data/src/assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
 import imgV2 from "container:///mnt/data/src/assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
 import imgV3 from "container:///mnt/data/src/assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
@@ -15,7 +15,7 @@ import imgLegion1 from "container:///mnt/data/src/assets/25971ff14b091062-image_
 import imgLegion2 from "container:///mnt/data/src/assets/78ee6af5772c8d70-image_20261127_173324.webp";
 
 type Piece = { id: string; name: string; group: string; tags: string[]; confidence: number; era: string; src: string; note: string };
-type FeedItem = { id: string; text: string; confidence: number; time: string };
+type LocalImage = { name: string; format: string; size: number; lastModified: number };
 type AddedEntry = { recordId: string; pieceId: string; at: string };
 
 const BASE: Piece[] = [
@@ -56,7 +56,9 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState<string | null>(null);
   const [resultError, setResultError] = useState<string | null>(null);
-  const [feed, setFeed] = useState<FeedItem[]>([]);
+  const [localImages, setLocalImages] = useState<LocalImage[]>([]);
+  const [scanTime, setScanTime] = useState<string | null>(null);
+  const [scanMessage, setScanMessage] = useState("Nenhuma pasta foi lida nesta sessão.");
   const queueRef = useRef(0);
 
   const queue = useMemo(() => {
@@ -85,16 +87,24 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [index, paused, fullscreen, queue.length]);
 
-  useEffect(() => {
-    if (queueRef.current === index && feed.length) return;
-    queueRef.current = index;
-    const piece = queue[index] ?? BASE[0];
-    setFeed((old) => [{ id: `${Date.now()}-${index}`, text: `I.A. reconheceu: ${piece.name} • ${piece.tags.join(" • ")}`, confidence: piece.confidence, time: nowLabel() }, ...old].slice(0, 6));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, queue.length]);
+
 
   const next = () => setIndex((v) => (v + 1) % queue.length);
   const prev = () => setIndex((v) => (v - 1 + queue.length) % queue.length);
+
+  function scanFolder(event: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    const supported = new Set(["jpg", "jpeg", "png", "gif", "webp", "avif", "svg"]);
+    const found = files.flatMap((file) => {
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+      return supported.has(ext) ? [{ name: file.name, format: ext.toUpperCase(), size: file.size, lastModified: file.lastModified }] : [];
+    });
+    setLocalImages(found);
+    const stamp = new Date().toISOString();
+    setScanTime(stamp);
+    setScanMessage(`Leitura local concluída: ${found.length} imagem(ns) identificada(s) pelo formato; ${files.length - found.length} arquivo(s) ignorado(s). IA e sincronização externa não foram executadas.`);
+    event.target.value = "";
+  }
 
   async function addPhoto() {
     const piece = BASE.find((p) => p.id === selected);
@@ -144,7 +154,7 @@ export default function App() {
               <div><p className="text-[10px] font-extrabold tracking-[0.3em] text-[var(--gold)]">MUSEU DIGITAL</p><h1 className="font-display text-xl font-bold leading-none sm:text-2xl">COLMEIA <span className="text-[var(--gold-2)]">•</span> CRYPY</h1></div>
             </div>
             <div className="flex flex-wrap gap-2 text-[10px] font-bold sm:text-[11px]">
-              <span className="flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-emerald-300"><span className="pulse-dot h-2 w-2 rounded-full bg-[var(--green)]" />I.A. RECONHECIMENTO: ATIVO</span>
+              <span className="flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-amber-200"><span className="h-2 w-2 rounded-full bg-amber-400" />I.A.: NÃO CONECTADA</span>
               <span className="rounded-full border border-[var(--gold)]/50 bg-[#1d1a08] px-3 py-1.5 text-[var(--gold-2)]">QUADRO: {paused ? "PAUSADO" : "PASSANDO SOZINHO"}</span>
             </div>
           </div>
@@ -155,13 +165,13 @@ export default function App() {
             <div>
               <p className="mb-2 text-[11px] font-bold tracking-[0.3em] text-[var(--green)]">O MUSEU ESTÁ ABERTO</p>
               <h2 className="font-display text-[clamp(2.4rem,6vw,4.4rem)] font-semibold leading-[0.9]">A Colmeia guarda.<br /><span className="italic text-[var(--gold-2)]">O Quadro mostra.</span></h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">Você não precisa atualizar nada. Cada foto entra na Colmeia, a I.A. reconhece, o Museu organiza e a parede do Museu passa tudo sozinha, em loop infinito.</p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">Este acervo exibe imagens já incluídas no projeto. A leitura de pastas locais identifica arquivos e formatos; reconhecimento por IA e sincronização com Dropbox/GitHub ainda dependem de integrações reais.</p>
               <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] font-bold sm:text-xs">
                 {["COLMEIA GUARDA", "I.A. RECONHECE", "MUSEU ORGANIZA", "QUADRO MOSTRA"].map((s, i) => <span key={s} className="flex items-center gap-2"><span className="rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-2">{s}</span>{i < 3 && <span className="text-[var(--gold)]">→</span>}</span>)}
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 self-center">
-              {[{ icon: Images, label: "TOTAL FOTOS NA COLMEIA", value: String(queue.length) }, { icon: ScanEye, label: "RECONHECIDAS PELA I.A.", value: String(queue.length) }, { icon: Frame, label: "NO QUADRO AGORA", value: `${index + 1} / ${queue.length}` }, { icon: Clock3, label: "ÚLTIMA ATUALIZAÇÃO", value: "AUTOMÁTICA" }].map(({ icon: Icon, label, value }) => (
+              {[{ icon: Images, label: "ACERVO + LEITURA LOCAL", value: String(queue.length + localImages.length) }, { icon: ScanEye, label: "RECONHECIDAS POR IA", value: "0 • NÃO ATIVO" }, { icon: Frame, label: "NO QUADRO AGORA", value: `${index + 1} / ${queue.length}` }, { icon: Clock3, label: "ÚLTIMA LEITURA LOCAL", value: scanTime ? new Date(scanTime).toLocaleString("pt-BR") : "NÃO REGISTRADA" }].map(({ icon: Icon, label, value }) => (
                 <article key={label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4"><Icon className="text-[var(--gold)]" size={20} /><p className="mt-4 text-[10px] font-bold tracking-wider text-[var(--muted)]">{label}</p><p className="mt-1 font-display text-[clamp(1.25rem,5vw,1.9rem)] font-semibold leading-tight text-white [overflow-wrap:anywhere]">{value}</p></article>
               ))}
             </div>
@@ -172,7 +182,7 @@ export default function App() {
               {frame()}
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div key={`${index}-${paused}`} className={`h-full bg-[var(--green)] shadow-[0_0_12px_var(--green)] ${paused ? "" : "progress-run"}`} style={paused ? { width: "100%" } : undefined} /></div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div><p className="text-sm text-[var(--muted)]">Agora no quadro: <strong className="text-white">{current.name}</strong></p><p className="mt-1 flex items-start gap-2 text-sm text-[var(--green)]"><Sparkles size={17} className="mt-0.5 shrink-0" /><span className="[overflow-wrap:anywhere]">I.A. diz: Reconheci: {current.tags.join(" • ")} • Confiança {current.confidence}%</span></p></div>
+                <div><p className="text-sm text-[var(--muted)]">Agora no quadro: <strong className="text-white">{current.name}</strong></p><p className="mt-1 flex items-start gap-2 text-sm text-amber-200"><AlertCircle size={17} className="mt-0.5 shrink-0" /><span className="[overflow-wrap:anywhere]">Identificação por nome/tag do catálogo; reconhecimento por IA ainda não executado.</span></p></div>
                 <div className="flex flex-wrap gap-2">
                   <button onClick={prev} className="flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs font-bold hover:border-[var(--gold)]"><ChevronLeft size={16} />ANTERIOR</button>
                   <button onClick={() => setPaused((v) => !v)} className="flex items-center gap-1.5 rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-extrabold text-black hover:bg-[var(--gold-2)]">{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "RETOMAR" : "PAUSAR QUADRO"}</button>
@@ -184,26 +194,37 @@ export default function App() {
 
             <aside className="flex flex-col gap-4">
               <section className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
-                <div className="flex items-center justify-between"><h3 className="font-display text-2xl font-semibold">I.A. em tempo real</h3><span className="pulse-dot h-2.5 w-2.5 rounded-full bg-[var(--green)]" /></div>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">A leitura muda junto com o quadro. Nada precisa ser marcado à mão.</p>
-                <div className="mt-4 space-y-2">
-                  {feed.map((item) => <div key={item.id} className="rise rounded-xl border border-white/5 bg-black/25 p-3"><p className="text-[11px] font-bold text-[var(--green)]">{item.time} • {item.confidence}%</p><p className="mt-1 text-sm font-semibold leading-snug [overflow-wrap:anywhere]">{item.text}</p></div>)}
-                  {!feed.length && <p className="text-sm text-[var(--muted)]">Aguardando a próxima leitura…</p>}
+                <div className="flex items-center justify-between"><h3 className="font-display text-2xl font-semibold">Estado das integrações</h3><span className="h-2.5 w-2.5 rounded-full bg-amber-400" /></div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">Estado real das funções, sem declarar como concluído o que ainda não está conectado.</p>
+                <div className="mt-4 space-y-2 text-sm">
+                  <p className="rounded-xl border border-white/5 bg-black/25 p-3">Leitura de pasta local: <strong className="text-emerald-300">disponível sob seleção</strong></p>
+                  <p className="rounded-xl border border-white/5 bg-black/25 p-3">Identificação de formatos: <strong className="text-emerald-300">ativa na leitura local</strong></p>
+                  <p className="rounded-xl border border-white/5 bg-black/25 p-3">Reconhecimento por IA: <strong className="text-amber-200">não conectado</strong></p>
+                  <p className="rounded-xl border border-white/5 bg-black/25 p-3">Dropbox / GitHub: <strong className="text-amber-200">sincronização pendente</strong></p>
                 </div>
               </section>
 
               <section className="rounded-2xl border border-[var(--gold)]/40 bg-[#17140a] p-4 sm:p-5">
-                <p className="text-[10px] font-extrabold tracking-[0.24em] text-[var(--gold)]">NOVA CHEGADA • SIMULAÇÃO</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight">Adicionar foto na Colmeia</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Escolha uma foto do acervo para simular uma nova entrada. Ela é registrada, reconhecida e entra no loop do quadro.</p>
-                <label className="mt-4 block text-xs font-bold" htmlFor="nova-foto">Foto que acabou de chegar</label>
+                <p className="text-[10px] font-extrabold tracking-[0.24em] text-[var(--gold)]">LEITURA LOCAL • PASTA DE IMAGENS</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold leading-tight">Ler uma pasta do dispositivo</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Selecione uma pasta. O navegador identifica formatos nesta sessão; não envia imagens para servidor, não executa IA e não sincroniza Dropbox/GitHub.</p>
+                <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--gold)]/50 bg-black/30 px-4 py-3 text-sm font-extrabold text-[var(--gold-2)] hover:bg-black/50"><FolderOpen size={18} />SELECIONAR PASTA DE IMAGENS<input className="sr-only" type="file" multiple accept="image/*" {...({ webkitdirectory: "", directory: "" } as any)} onChange={scanFolder} /></label>
+                <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">{scanMessage}</p>
+                {localImages.length > 0 && <div className="mt-3 rounded-xl border border-white/10 bg-black/25 p-3"><p className="text-sm font-bold text-white">{localImages.length} imagem(ns) identificada(s) por formato</p><p className="mt-1 text-xs text-[var(--muted)]">{Array.from(new Set(localImages.map((x) => x.format))).sort().join(" • ")} • {(localImages.reduce((n, x) => n + x.size, 0) / 1024 / 1024).toFixed(2)} MB</p><ul className="mt-2 max-h-28 overflow-auto text-[11px] text-[var(--muted)]">{localImages.slice(0, 20).map((x) => <li key={x.name}>{x.name} ({x.format})</li>)}</ul></div>}
+                <p className="mt-3 border-t border-white/10 pt-3 text-[11px] text-[var(--muted)]">Última leitura: <strong className="text-white">{scanTime ? new Date(scanTime).toLocaleString("pt-BR") : "não realizada"}</strong></p>
+              </section>
+              <section className="rounded-2xl border border-white/10 bg-[var(--surface)] p-4 sm:p-5">
+                <p className="text-[10px] font-extrabold tracking-[0.24em] text-[var(--muted)]">REGISTRO DE CATÁLOGO</p>
+                <h3 className="mt-2 font-display text-xl font-semibold">Entradas demonstrativas</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">O registro abaixo apenas marca um item já catalogado. Não representa upload de arquivo nem reconhecimento por IA.</p>
+                <label className="mt-4 block text-xs font-bold" htmlFor="nova-foto">Item do catálogo</label>
                 <select id="nova-foto" value={selected} onChange={(e) => setSelected(e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[#090a08] px-3 py-3 text-sm text-white">
                   {BASE.map((p) => <option key={p.id} value={p.id}>{p.name} • {p.tags.join(" • ")}</option>)}
                 </select>
                 <button onClick={addPhoto} disabled={busy || loading} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green)] px-4 py-3 text-sm font-extrabold text-black disabled:opacity-50 hover:bg-[#7dff96]"><Plus size={18} />{busy ? "GUARDANDO NA COLMEIA…" : "ADICIONAR FOTO NA COLMEIA"}</button>
                 {result && <p className="mt-3 flex gap-2 text-xs leading-relaxed text-emerald-300"><CheckCircle2 size={17} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{result}</span></p>}
                 {resultError && <p className="mt-3 flex gap-2 text-xs leading-relaxed text-rose-300"><AlertCircle size={17} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{resultError}</span></p>}
-                <p className="mt-3 border-t border-white/10 pt-3 text-[11px] text-[var(--muted)]">Entradas registradas nesta visita: <strong className="text-white">{added.length}</strong> • O quadro tem agora {queue.length} fotos.</p>
+                <p className="mt-3 border-t border-white/10 pt-3 text-[11px] text-[var(--muted)]">Registros demonstrativos nesta visita: <strong className="text-white">{added.length}</strong> • Não são novos arquivos de imagem.</p>
               </section>
             </aside>
           </section>
@@ -222,7 +243,7 @@ export default function App() {
             </div> : <div className="mt-6 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-10 text-center"><p className="font-display text-3xl">Nenhuma peça nesta sala, ainda.</p><p className="mt-2 text-sm text-[var(--muted)]">A Colmeia ainda não guardou uma foto com esse filtro. Experimente outra coleção ou limpe a busca.</p><button onClick={() => { setFilter("TODAS"); setSearch(""); }} className="mt-4 rounded-full bg-[var(--gold)] px-5 py-2 text-xs font-extrabold text-black">VER TODO O ACERVO</button></div>}
           </section>
         </main>
-        <footer className="border-t border-[var(--line)] bg-black/30"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs font-bold tracking-wide text-[var(--muted)] sm:flex-row sm:px-6 sm:text-left"><span>COLMEIA • MUSEU DIGITAL • CRYPY</span><span className="text-[var(--gold-2)]">Colmeia guarda • I.A. reconhece • Museu organiza • Quadro mostra</span></div></footer>
+        <footer className="border-t border-[var(--line)] bg-black/30"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs font-bold tracking-wide text-[var(--muted)] sm:flex-row sm:px-6 sm:text-left"><span>COLMEIA • MUSEU DIGITAL • CRYPY</span><span className="text-[var(--gold-2)]">Acervo catalogado • Leitura local • IA e sincronização pendentes</span></div></footer>
       </div>
 
       {fullscreen && <div className="fixed inset-0 z-50 overflow-y-auto bg-black/95 pt-[max(1rem,var(--safe-area-inset-top))] pb-6" role="dialog" aria-modal="true" aria-label="Quadro em tela cheia"><div className="mx-auto flex min-h-full w-full max-w-6xl flex-col items-center justify-center px-3 sm:px-6"><div className="flex w-full items-center justify-between py-3 text-xs font-bold tracking-widest text-white"><span>QUADRO • TELA CHEIA</span><button onClick={() => setFullscreen(false)} className="flex items-center gap-2 rounded-full border border-white/30 px-3 py-2 hover:bg-white hover:text-black"><X size={16} />FECHAR</button></div><div className="w-full">{frame(true)}</div><div className="mt-4 flex flex-wrap justify-center gap-2"><button onClick={prev} className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-black"><ChevronLeft size={16} />ANTERIOR</button><button onClick={next} className="flex items-center gap-1 rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-extrabold text-black">PRÓXIMA<ChevronRight size={16} /></button></div><p className="mt-3 text-center text-sm text-white/70">Agora no quadro: <strong className="text-white">{current.name}</strong> • I.A. reconheceu com {current.confidence}% de confiança</p></div></div>}
