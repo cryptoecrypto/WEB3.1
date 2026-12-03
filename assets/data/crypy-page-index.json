@@ -1,7 +1,7 @@
 {
   "version": "2.2",
-  "generated_at": "2026-12-02T01:14:31.278Z",
-  "total": 85,
+  "generated_at": "2026-12-03T00:00:00.000Z",
+  "total": 84,
   "pages": [
     {
       "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -112,16 +112,6 @@
       "path": "CRYPY-ACADEMY/trilhas-completas.html",
       "label": "Trilhas Completas",
       "group": "CRYPY-ACADEMY"
-    },
-    {
-      "path": "CRYPY-COIN/Crypy-Coin.html",
-      "label": "Crypy Coin",
-      "group": "CRYPY-COIN"
-    },
-    {
-      "path": "CRYPY-COIN/white-paper.html",
-      "label": "White Paper",
-      "group": "CRYPY-COIN"
     },
     {
       "path": "crypy-game-engine/crypy-game-engine.html",
@@ -427,6 +417,11 @@
       "path": "SSD-QUANTUM.html",
       "label": "SSD QUANTUM",
       "group": "RAIZ"
+    },
+    {
+      "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
+      "label": "White Paper — Duas Moedas",
+      "group": "CRYPY-COIN"
     }
   ]
 }
