@@ -71,20 +71,20 @@
   var manifestUrl = new URL("assets/data/crypy-page-index.json", siteRoot);
   var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html","contato/contato-oficial.html","BLOG/BLOG.html"];
   var categories = [
-    {label:"CRYPY INFINYT", groups:["crypy-infinyt","album-crypy-arvore-da-vida","crypy-quantun","crypy-nvidia"]},
-    {label:"NFT-COLLECTION", groups:["nft-collection"]},
-    {label:"ESQUADRÃO DAS CORES", groups:["esquadrao-das-cores"]},
-    {label:"CRYPY ACADEMY", groups:["crypy-academy","web3.1"]},
-    {label:"BIOGRAFIA", groups:["biografia"]},
-    {label:"CRYPY NEWS", groups:["crypy-news","calendar-infinit","crypy-market-news"]},
-    {label:"MUSEU DIGITAL", groups:["museu-digital"]},
-    {label:"ART-FIGURE / MARKETPLACE", groups:["art-figure-marketplace","marketing"]},
-    {label:"CRYPY GAMES-ARCADE", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
-    {label:"CRYPY-SOCIAL", groups:["social-crypykut","crypy-shots"]},
+    {label:"CRYPY Infinyt", groups:["crypy-infinyt","album-crypy-arvore-da-vida","crypy-quantun","crypy-nvidia"]},
+    {label:"NFT Collection", groups:["nft-collection"]},
+    {label:"Esquadrão das Cores", groups:["esquadrao-das-cores"]},
+    {label:"CRYPY Academy", groups:["crypy-academy","web3.1"]},
+    {label:"Biografia", groups:["biografia"]},
+    {label:"CRYPY News", groups:["crypy-news","calendar-infinit","crypy-market-news"]},
+    {label:"Museu Digital", groups:["museu-digital"]},
+    {label:"Art Figure Marketplace", groups:["art-figure-marketplace","marketing"]},
+    {label:"CRYPY Games-Arcade", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
+    {label:"CRYPY-Social", groups:["social-crypykut","crypy-shots"]},
     {label:"BABY I.A.", groups:["baby-ia"]},
-    {label:"WHITE PAPER · CRYPY COIN + CCG", groups:["crypy-coin","white-paper"]},
-    {label:"CONTATO", groups:["contato"]},
-    {label:"BLOG", groups:["blog"]}
+    {label:"White Paper / CRYPY Coin", groups:["crypy-coin","white-paper"]},
+    {label:"Contato", groups:["contato"]},
+    {label:"Blog", groups:["blog"]}
   ];;
 
   function node(tag, attrs, value) {
