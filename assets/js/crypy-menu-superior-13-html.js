@@ -105,7 +105,7 @@
       details.dataset.menuGroup = group.id;
       var summary = document.createElement("summary");
       var title = document.createElement("span");
-      title.textContent = String(index + 1).padStart(2, "0") + " · " + String(group.name || "").toLocaleUpperCase("pt-BR");
+      title.textContent = String(index + 1).padStart(2, "0") + " · " + String(group.name || "");
       var count = document.createElement("span");
       count.textContent = group.pages.length + " HTML";
       count.style.cssText = "font-size:11px;color:#00ff88;white-space:nowrap";

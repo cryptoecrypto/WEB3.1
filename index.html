@@ -2195,13 +2195,13 @@ const official=[
 ];
 const indexItems=[
  ["01 — INDEX BACKUP · HOME","index.html"],
- ["02 — ESQUADRÃO DAS CORES","index2.html"],
+ ["02 — Esquadrão das Cores","index2.html"],
  ["03 — CRYPY WEB3.1","index3.html"],
  ["04 — NFT HUB 3D","index4.html"],
  ["05 — CRYPY INFINYT · HOME MATRIX","index5.html"],
  ["06 — CRYPY MARKET NEWS","index6.html"],
- ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
- ["08 — COLMEIA + WEB3.1","index8.html"],
+ ["07 — CRYPY Infinyt · Edição 2","index7.html"],
+ ["08 — Colmeia + WEB3.1","index8.html"],
  ["09 — DOCUMENTO PDF","index9.pdf"]
 ];
 const labels={
@@ -2297,32 +2297,38 @@ function openFile(path,label){
 function isHiddenGlobalMenuPath(path){
  const parts=path.toLowerCase().split("/");
  const file=parts[parts.length-1]||"";
- return parts.some(part=>part==="memory-boost"||part==="momory-boost") ||
-  /^relogio-mundial(?:\.html)?$/.test(file) ||
-  /^hd-baby(?:-ia)?\.html$/.test(file) ||
-  /^memory-boost(?:-baby)?\.html$/.test(file);
+ return parts.some(part=>["memory-boost","momory-boost","pluguin","pluguins-tuto"].includes(part)) ||
+  /^(chatboot-baby-ia|pluguin|pluguin-tuto|pluguins-tuto|relogio-mundial|health|baby-ia-agente|baby-ia-conectado|baby-ia|memory-boost-baby)\.html$/.test(file) ||
+  /^hd-baby(?:-ia)?\.html$/.test(file);
 }
+const menuPageLabels={
+ "NFT-COLLECTION/nft-hub.html":"NFT HUB 3D",
+ "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html":"13 IA SENTINELA",
+ "ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html":"COLMEIA QUANTUM IA",
+ "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html":"HQ COLLECTION",
+ "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html":"CRYPY-Manpac",
+ "CRYPY-COIN/white-paper.html":"WHITE PAPER",
+ "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html":"WHITE PAPER · CRYPY COIN"
+};
 const menuGroups=[
- {label:"01 — CRYPY QUANTUM",root:"CRYPY-QUANTUN"},{label:"02 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
- {label:"03 — NFT-COLLECTION",root:"NFT-COLLECTION"},
- {label:"04 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
- {label:"05 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
- {label:"06 — BIOGRAFIA",root:"BIOGRAFIA"},
- {label:"07 — CRYPY NEWS",root:"CRYPY-NEWS"},
- {label:"08 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
- {label:"09 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
- {label:"10 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
- {label:"11 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
- {label:"12 — BABY I.A.",root:"BABY-IA"},
- {label:"13 — WHITE PAPER",root:"CRYPY-COIN"},
- {label:"14 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]},
- {label:"15 — CRYPY GOD OF MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]},
- {label:"16 — BLOG",paths:["BLOG/BLOG.html"]}
+ {label:"01 — CRYPY Infinyt",root:"CRYPY-INFINYT"},
+ {label:"02 — CRYPY News",root:"CRYPY-NEWS"},
+ {label:"03 — NFT Hub 3D",root:"NFT-COLLECTION"},
+ {label:"04 — Esquadrão das Cores",root:"ESQUADRÃO-DAS-CORES"},
+ {label:"05 — CRYPY Academy",root:"CRYPY-ACADEMY"},
+ {label:"06 — Biografia",root:"BIOGRAFIA"},
+ {label:"07 — Museu Digital",root:"MUSEU-DIGITAL"},
+ {label:"08 — Art Figure Marketplace",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"09 — CRYPY-Manpac",paths:["CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html"]},
+ {label:"10 — BABY-IA",root:"BABY-IA"},
+ {label:"11 — CRYPY-COIN",root:"CRYPY-COIN",exclude:["CRYPY-COIN/white-paper.html","CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html"]},
+ {label:"12 — Contato",root:"CONTATO"},
+ {label:"13 — White Paper",paths:["CRYPY-COIN/white-paper.html","CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html"]},
+ {label:"14 — CRYPY God of Matrix",paths:["CRYPY-GOD OF MATRIX.html"]},
+ {label:"15 — Blog",paths:["BLOG/BLOG.html"]}
 ];
 menuGroups.forEach(group=>{
- const paths=group.paths||entries
-  .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
-  .map(entry=>entry.path)
+ const paths=(group.paths||entries.filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path)).map(entry=>entry.path))
   .filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
  const details=document.createElement("details");
  details.className="cp-menu-group";
@@ -2334,7 +2340,10 @@ menuGroups.forEach(group=>{
  paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
   const button=document.createElement("button");
   button.type="button";
-  button.textContent=(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
+  const baseName=(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").split("/").pop();
+  const rawLabel=menuPageLabels[path]||baseName.replace(/[-_]+/g," ");
+  const acronyms=new Set(["CRYPY","NFT","IA","BABY","WEB3.1","HQ","RGB","CCG","3D"]);
+  button.textContent=rawLabel.split(/\s+/).map(word=>acronyms.has(word.toUpperCase())?word.toUpperCase():(word.charAt(0).toLocaleUpperCase("pt-BR")+word.slice(1).toLocaleLowerCase("pt-BR"))).join(" ");
   button.title=path;
   button.setAttribute("role","menuitem");
   button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
@@ -2352,82 +2361,37 @@ document.addEventListener("click",e=>{
   menu.classList.remove("cp-open");menuButton.setAttribute("aria-expanded","false");
  }
 });
-const rootNode={name:"",path:"",kind:"tree",children:new Map()};
-const indexLabels={
- "index.html":"01 — HOME OFICIAL · COLMEIA WEB3.1",
- "index2.html":"02 — ESQUADRÃO DAS CORES",
- "index3.html":"03 — CRYPY WEB3.1",
- "index4.html":"04 — NFT HUB 3D",
- "index5.html":"05 — CRYPY INFINYT · HOME MATRIX",
- "index6.html":"06 — CRYPY MARKET NEWS",
- "index7.html":"07 — CRYPY INFINYT · EDIÇÃO 2",
- "index8.html":"08 — COLMEIA + WEB3.1",
- "painel-rgb-quantum.html":"09 — PAINEL RGB QUANTUM",
- "relogio-mundial.html":"11 — RELÓGIO MUNDIAL",
- "CRYPY-GOD OF MATRIX.html":"CRYPY GOD OF MATRIX",
- "BLOG/BLOG.html":"BLOG"
-};
-const indexOrder=Object.keys(indexLabels);
-const htmlEntries=entries.filter(entry=>entry.type==="blob"&&(indexOrder.includes(entry.path)||entry.path==="CRYPY-GOD OF MATRIX.html"));
-for(const entry of htmlEntries){
- const parts=entry.path.split("/");
- let parent=rootNode;
- for(let i=0;i<parts.length;i++){
-  const part=parts[i],path=parts.slice(0,i+1).join("/");
-  let node=parent.children.get(part);
-  if(!node){
-   node={name:part,path,kind:i===parts.length-1?"blob":"tree",children:new Map()};
-   parent.children.set(part,node);
-  }
-  if(i===parts.length-1)node.kind="blob";
-  parent=node;
- }
-}
-function makeNode(node){
- if(node.kind==="tree"){
-  const d=document.createElement("details");
-  d.open=false;
-  d.dataset.path=node.path;
-  const s=document.createElement("summary");
-  s.textContent="📁 "+node.name;
-  d.appendChild(s);
-  const kids=document.createElement("div");kids.className="cp-children";
-  const children=[...node.children.values()].sort((a,b)=>{
-   if(a.kind!==b.kind)return a.kind==="tree"?-1:1;
-   return a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"});
-  });
-  children.forEach(child=>kids.appendChild(makeNode(child)));
-  d.appendChild(kids);
-  return d;
- }
- const b=document.createElement("button");
- b.type="button";
- const displayName=indexLabels[node.path]||node.name;
- b.textContent=displayName;
- b.title=node.path;
- if(node.path==="index.html")b.classList.add("cp-active");
- b.addEventListener("click",()=>{
-  openFile(node.path,node.path);
-  tree.querySelectorAll(".cp-active").forEach(x=>x.classList.remove("cp-active"));
-  b.classList.add("cp-active");
+const treeEntries=[
+ ["01 — Home oficial · Colmeia WEB3.1","index.html"],
+ ["02 — ESQUADRÃO DAS CORES","index2.html"],
+ ["03 — CRYPY WEB3.1","index3.html"],
+ ["04 — CRYPY Infinyt · Home Matrix","index5.html"],
+ ["05 — NFT Hub 3D","index4.html"],
+ ["06 — CRYPY News","index6.html"],
+ ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
+ ["08 — COLMEIA + WEB3.1","index8.html"],
+ ["09 — Painel RGB Quantum","painel-rgb-quantum.html"],
+ ["10 — CRYPY God of Matrix","CRYPY-GOD OF MATRIX.html"],
+ ["11 — Blog","BLOG/BLOG.html"],
+ ["12 — 13 IA Sentinela","ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html"],
+ ["13 — Colmeia Quantum IA","ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html"],
+ ["14 — CRYPY-Manpac","CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html"]
+];
+for(const [label,path] of treeEntries){
+ const entry=entries.find(item=>item.type==="blob"&&item.path===path);
+ if(!entry)continue;
+ const button=document.createElement("button");
+ button.type="button";
+ button.textContent=label;
+ button.title=path;
+ if(path==="index.html")button.classList.add("cp-active");
+ button.addEventListener("click",()=>{
+  openFile(path,label);
+  tree.querySelectorAll(".cp-active").forEach(item=>item.classList.remove("cp-active"));
+  button.classList.add("cp-active");
  });
- return b;
+ tree.appendChild(button);
 }
-const topChildren=[...rootNode.children.values()].sort((a,b)=>{
- return indexOrder.indexOf(a.path)-indexOrder.indexOf(b.path);
-});
-topChildren.forEach(node=>tree.appendChild(makeNode(node)));
-official.forEach(([label,path])=>{
- const details=tree.querySelector('details[data-path="'+CSS.escape(path)+'"]');
- if(details){
-  details.dataset.official="true";
-  const summary=details.querySelector(":scope > summary");
-  if(summary)summary.title="Área oficial: "+label;
-  return;
- }
- const fileButton=[...tree.querySelectorAll("button[title]")].find(b=>b.title===path);
- if(fileButton)fileButton.title="Área oficial: "+label+" · "+path;
-});
 }
 initializePortal().catch(error=>{
  const target=document.getElementById("crypy-portal-tree");
