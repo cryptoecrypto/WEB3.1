@@ -116,7 +116,7 @@ export class OperationalMemory {
       schemaVersion: 1, system: 'CRYPY MEMORY BOOST / BABY',
       updatedAt: nowIso(), recordCount: data.records?.length || 0,
       conversationCount: (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean).length,
-      contentHash: hashObject({ records: data.records || [], conversations: (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean) }),
+      contentHash: hashObject({ records: data.records || [], conversations: (await fsp.readFile(this.conversationsFile, 'utf8').catch((e) => e.code === 'ENOENT' ? '' : Promise.reject(e))).split('\n').filter(Boolean).map((line) => JSON.parse(line)) }),
       storage: 'persistent-server-volume', legacyImported: previous.legacyImported || !!extra.importedLegacy,
       lastAction: extra.lastAction || 'initialize', ...extra,
     };
