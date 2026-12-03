@@ -54,10 +54,10 @@ for(const item of fileIndex.files||[]) {
   if(!fs.existsSync(path.resolve(root,item.path))) errors.push("Inventário aponta para arquivo ausente: "+item.path);
 }
 const expected=[
-  "CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
-  "BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE",
-  "CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.",
-  "WHITE PAPER / CRYPY COIN","CONTATO","BLOG"
+  "CRYPY Infinyt","NFT Collection","Esquadrão das Cores","CRYPY Academy",
+  "Biografia","CRYPY News","Museu Digital","Art Figure Marketplace",
+  "CRYPY Games-Arcade","CRYPY-Social","BABY I.A.",
+  "White Paper / CRYPY Coin","Contato","Blog"
 ];
 if(menuManifest.categoryCount!==14||!Array.isArray(menuManifest.groups)||menuManifest.groups.length!==14) errors.push("Catálogo superior não possui 14 categorias.");
 let previous=-1,total=0;
@@ -81,7 +81,7 @@ if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.include
 if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
 if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
 if(!calendar.includes("crypy-events-calendar.json")) errors.push("Calendário global não está ligado aos eventos.");
-if(!babyChat.includes("BABY-IA/chatboot-baby-ia.html")) errors.push("Widget BABY aponta para destino inexistente.");
+if(!babyChat.includes("CRYPY-13-CHATBOOTS/chatboot-baby-ia.html")||!fs.existsSync(path.join(root,"CRYPY-13-CHATBOOTS/chatboot-baby-ia.html"))) errors.push("Widget BABY aponta para destino inexistente.");
 if(!babyKnowledge.includes("crypy-file-index.json")||!babyKnowledge.includes("existing.sourceSha === sourceSha")) errors.push("Indexador BABY não usa inventário público e cache incremental.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das páginas legadas não carrega a navegação global.");
 if(!fs.existsSync(path.join(root,"index.html"))) errors.push("HOME oficial index.html ausente.");
