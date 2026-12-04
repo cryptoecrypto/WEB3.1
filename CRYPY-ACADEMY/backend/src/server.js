@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import pg from "pg";
+import { handleAcademyAuth } from "./auth.js";
 
 const PORT = Number(process.env.PORT || 8080);
 const APP_ORIGIN = (process.env.APP_ORIGIN || "https://cryptoecrypto.github.io").replace(/\/$/, "");
@@ -34,7 +35,7 @@ const allowedOrigin = (req) => {
 };
 const cors = (req) => {
   const origin = req.headers.origin;
-  return origin && allowedOrigin(req) ? { "access-control-allow-origin": origin, "vary": "Origin", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,authorization" } : {};
+  return origin && allowedOrigin(req) ? { "access-control-allow-origin": origin, "vary": "Origin", "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type,authorization", "access-control-allow-credentials": "true" } : {};
 };
 const readToken = async () => {
   try { return JSON.parse(await fs.readFile(TOKEN_FILE, "utf8")); }
@@ -88,6 +89,8 @@ const server = http.createServer(async (req, res) => {
       return send(res, 503, { ok: false, database: { configured: true, reachable: false, error: "DATABASE_CONNECTION_FAILED" } }, headers);
     }
   }
+  if (await handleAcademyAuth(req, res, url, dbPool)) return;
+
   if (req.method === "GET" && url.pathname === "/auth/dropbox/start") {
     if (!configReady()) return send(res, 503, { ok: false, error: "DROPBOX_CONFIGURATION_MISSING", required: ["DROPBOX_APP_KEY", "DROPBOX_REDIRECT_URI"] }, headers);
     const state = crypto.randomBytes(32).toString("hex");
