@@ -2,6 +2,7 @@ import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import pg from "pg";
 
 const PORT = Number(process.env.PORT || 8080);
 const APP_ORIGIN = (process.env.APP_ORIGIN || "https://cryptoecrypto.github.io").replace(/\/$/, "");
@@ -9,6 +10,9 @@ const DROPBOX_APP_KEY = process.env.DROPBOX_APP_KEY || "";
 const DROPBOX_REDIRECT_URI = process.env.DROPBOX_REDIRECT_URI || "";
 const TOKEN_FILE = process.env.DROPBOX_TOKEN_FILE || "/data/dropbox-token.json";
 const SYNC_KEY = process.env.ACADEMY_SYNC_KEY || "";
+const DATABASE_URL = process.env.DATABASE_URL || "";
+const { Pool } = pg;
+const dbPool = DATABASE_URL ? new Pool({ connectionString: DATABASE_URL, max: 2, connectionTimeoutMillis: 5000, idleTimeoutMillis: 10000 }) : null;
 const MAX_BODY = 2 * 1024 * 1024;
 const oauthStates = new Map();
 
@@ -73,7 +77,16 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/api/status") {
     let authorized = false;
     try { authorized = Boolean((await readToken())?.refresh_token); } catch {}
-    return send(res, 200, { ok: true, service: "crypy-academy-api", dropbox: { configured: configReady(), authorized }, syncEndpoint: Boolean(SYNC_KEY), storage: TOKEN_FILE.startsWith("/data/") ? "persistent-volume-required" : "custom" }, headers);
+    return send(res, 200, { ok: true, service: "crypy-academy-api", database: { configured: Boolean(dbPool) }, dropbox: { configured: configReady(), authorized }, syncEndpoint: Boolean(SYNC_KEY), storage: TOKEN_FILE.startsWith("/data/") ? "persistent-volume-required" : "custom" }, headers);
+  }
+  if (req.method === "GET" && url.pathname === "/api/database/health") {
+    if (!dbPool) return send(res, 503, { ok: false, database: { configured: false, reachable: false } }, headers);
+    try {
+      const result = await dbPool.query("SELECT 1 AS connectivity_check");
+      return send(res, 200, { ok: true, database: { configured: true, reachable: result.rows?.[0]?.connectivity_check === 1, check: "read-only SELECT 1" } }, headers);
+    } catch {
+      return send(res, 503, { ok: false, database: { configured: true, reachable: false, error: "DATABASE_CONNECTION_FAILED" } }, headers);
+    }
   }
   if (req.method === "GET" && url.pathname === "/auth/dropbox/start") {
     if (!configReady()) return send(res, 503, { ok: false, error: "DROPBOX_CONFIGURATION_MISSING", required: ["DROPBOX_APP_KEY", "DROPBOX_REDIRECT_URI"] }, headers);
@@ -116,3 +129,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, "0.0.0.0", () => console.log("CRYPY Academy API listening on " + PORT));
 process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err?.message || "unknown"));
+process.on("SIGTERM", async () => { await dbPool?.end().catch(() => {}); server.close(() => process.exit(0)); });
+process.on("SIGINT", async () => { await dbPool?.end().catch(() => {}); server.close(() => process.exit(0)); });
