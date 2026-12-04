@@ -13,6 +13,14 @@
     runtime.dataset.crypyGlobalRuntime = "true";
     (document.head || document.documentElement).appendChild(runtime);
   }
+  // Núcleo Quantum: referência temporal e saúde dos dados compartilhada.
+  if (!document.querySelector('script[data-crypy-quantum-sync="true"]')) {
+    var quantumSync = document.createElement("script");
+    quantumSync.src = new URL("assets/js/crypy-quantum-sync.js", siteRoot).href;
+    quantumSync.defer = true;
+    quantumSync.dataset.crypyQuantumSync = "true";
+    (document.head || document.documentElement).appendChild(quantumSync);
+  }
   // Menu superior: conecta-se ao botão MENU existente, sem criar outro botão na HOME.
   if (!document.querySelector('script[data-crypy-top-menu="14"]')) {
     var topMenu = document.createElement("script");
