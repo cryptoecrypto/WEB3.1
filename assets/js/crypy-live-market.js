@@ -260,10 +260,11 @@
         complete[coin.id] = payload[coin.id];
       });
       render(complete, false);
+      // A atualização válida deve ser distribuída mesmo se o armazenamento local estiver bloqueado.
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: complete }));
-        window.dispatchEvent(new CustomEvent("crypy:market-updated", { detail: complete }));
       } catch (error) {}
+      window.dispatchEvent(new CustomEvent("crypy:market-updated", { detail: complete }));
       retryMs = REFRESH_MS;
       schedule(REFRESH_MS);
     }).catch(function (error) {
