@@ -26,7 +26,7 @@
     ].join("\n");
     var panel=document.createElement("section");panel.id="crypy-baby-global-panel";panel.dataset.open="false";panel.setAttribute("aria-label","Chat do BABY I.A");
     var frame=document.createElement("iframe");frame.id="crypy-baby-global-frame";frame.title="BABY I.A — ChatBoot CRYPY";frame.loading="lazy";
-    var siteRoot=new URL("../../",widgetScriptUrl||document.baseURI);frame.src=new URL("CRYPY-13-CHATBOOTS/chatboot-baby-ia.html?embed=1",siteRoot).href;frame.referrerPolicy="same-origin";panel.appendChild(frame);
+    var siteRoot=new URL("../../",widgetScriptUrl||document.baseURI);frame.src=new URL("BABY-IA/chatboot-baby-ia.html?embed=1",siteRoot).href;frame.referrerPolicy="same-origin";panel.appendChild(frame);
     var button=document.createElement("button");button.id="crypy-baby-global-toggle";button.type="button";button.textContent="🤖";button.setAttribute("aria-label","Abrir conversa com BABY I.A");button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls",panel.id);
     function setOpen(open){panel.dataset.open=open?"true":"false";button.setAttribute("aria-expanded",open?"true":"false");button.setAttribute("aria-label",open?"Fechar conversa com BABY I.A":"Abrir conversa com BABY I.A");button.textContent=open?"×":"🤖";if(open&&frame.dataset.loaded!=="true")frame.dataset.loaded="true";}
     button.addEventListener("click",function(){setOpen(panel.dataset.open!=="true");});

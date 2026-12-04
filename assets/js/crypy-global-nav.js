@@ -13,6 +13,30 @@
     runtime.dataset.crypyGlobalRuntime = "true";
     (document.head || document.documentElement).appendChild(runtime);
   }
+  // Núcleo Quantum: referência temporal e saúde dos dados compartilhada.
+  if (!document.querySelector('script[data-crypy-quantum-sync="true"]')) {
+    var quantumSync = document.createElement("script");
+    quantumSync.src = new URL("assets/js/crypy-quantum-sync.js", siteRoot).href;
+    quantumSync.defer = true;
+    quantumSync.dataset.crypyQuantumSync = "true";
+    (document.head || document.documentElement).appendChild(quantumSync);
+  }
+  // Barramento BABY: registro dos 13 agentes e LUCY, com permissões fechadas por padrão.
+  if (!document.querySelector('script[data-baby-colony-orchestrator="true"]')) {
+    var colonyBus = document.createElement("script");
+    colonyBus.src = new URL("assets/js/baby-colony-orchestrator.js", siteRoot).href;
+    colonyBus.defer = true;
+    colonyBus.dataset.babyColonyOrchestrator = "true";
+    (document.head || document.documentElement).appendChild(colonyBus);
+  }
+  // Feed público CRYPY NEWS: dados produzidos pelo coletor agendado do repositório.
+  if (!document.querySelector('script[data-crypy-news-feed="true"]')) {
+    var newsFeed = document.createElement("script");
+    newsFeed.src = new URL("assets/js/crypy-news-feed.js", siteRoot).href;
+    newsFeed.defer = true;
+    newsFeed.dataset.crypyNewsFeed = "true";
+    (document.head || document.documentElement).appendChild(newsFeed);
+  }
   // Menu superior: conecta-se ao botão MENU existente, sem criar outro botão na HOME.
   if (!document.querySelector('script[data-crypy-top-menu="14"]')) {
     var topMenu = document.createElement("script");
@@ -82,7 +106,7 @@
     {label:"CRYPY GAMES-ARCADE", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
     {label:"CRYPY-SOCIAL", groups:["social-crypykut","crypy-shots"]},
     {label:"BABY I.A.", groups:["baby-ia"]},
-    {label:"WHITE PAPER · CRYPY COIN + CCG", groups:["crypy-coin","white-paper"]},
+    {label:"WHITE PAPER / CRYPY COIN", groups:["crypy-coin","white-paper"]},
     {label:"CONTATO", groups:["contato"]},
     {label:"BLOG", groups:["blog"]}
   ];;

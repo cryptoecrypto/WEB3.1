@@ -25,6 +25,13 @@
  function mount(config){
   if(document.getElementById("crypy-3d-calendar"))return;
   var events=buildEvents(config,new Date().getFullYear()),now=new Date(),view=new Date(now.getFullYear(),now.getMonth(),1),selected=key(now);
+  // O núcleo Quantum é a fonte compartilhada; o calendário redesenha quando ela atualiza.
+  window.addEventListener("crypy:quantum:calendar",function(event){
+   var fresh=event&&event.detail;
+   if(!fresh||!Array.isArray(fresh.fixedEvents)||!Array.isArray(fresh.movableEvents))return;
+   config=fresh;events=buildEvents(config,view.getFullYear());updateToggleAnnouncement();
+   showSelected(new Date(now.getFullYear(),now.getMonth(),now.getDate()));
+  });
   var host=node("aside",{id:"crypy-3d-calendar","aria-label":"Calendário 3D CRYPY"});
   var style=node("style",{});
   style.textContent=`
@@ -119,5 +126,6 @@
   }
   scheduleMidnight();
  }
- fetch(dataUrl.href,{cache:"default",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(mount).catch(function(){mount({fixedEvents:[],movableEvents:[]});});
+ if(window.CRPY_QUANTUM_CALENDAR){mount(window.CRPY_QUANTUM_CALENDAR);}
+ else{fetch(dataUrl.href,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(mount).catch(function(error){if(window.console&&console.warn)console.warn("[CRYPY calendar]",error);mount({fixedEvents:[],movableEvents:[]});});}
 })();

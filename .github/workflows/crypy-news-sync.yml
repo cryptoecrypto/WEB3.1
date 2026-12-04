@@ -1,0 +1,52 @@
+name: CRYPY NEWS · atualização automática
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypy-news-sync
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout WEB3.1
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Coletar e validar feeds RSS públicos
+        run: node scripts/sync-crypy-news.mjs
+      - name: Preparar atualização isolada do feed público
+        run: |
+          mkdir -p /tmp/crypy-news
+          cp assets/data/crypy-news-feed.json /tmp/crypy-news/crypy-news-feed.json
+          git fetch origin crypy-news-feed || true
+          if git show-ref --verify --quiet refs/remotes/origin/crypy-news-feed; then
+            git checkout -B crypy-news-feed origin/crypy-news-feed
+          else
+            git checkout --orphan crypy-news-feed
+            git rm -rf . || true
+          fi
+          mkdir -p assets/data
+          cp /tmp/crypy-news/crypy-news-feed.json assets/data/crypy-news-feed.json
+          git add assets/data/crypy-news-feed.json
+          if git diff --cached --quiet; then
+            echo "Feed sem alterações; nenhum commit necessário."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(news): atualizar feed público CRYPY NEWS"
+          git push origin HEAD:refs/heads/crypy-news-feed
