@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: crypy-news-sync
@@ -27,14 +28,16 @@ jobs:
           node-version: "22"
       - name: Coletar e validar feeds RSS públicos
         run: node scripts/sync-crypy-news.mjs
-      - name: Publicar somente se houver alteração
-        run: |
-          if git diff --quiet -- assets/data/crypy-news-feed.json; then
-            echo "Nenhuma alteração nas notícias."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/crypy-news-feed.json
-          git commit -m "chore(news): atualizar feed público CRYPY NEWS"
-          git push origin HEAD:main
+      - name: Criar ou atualizar PR de notícias (sem escrita automática na main)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/crypy-news-feed
+          delete-branch: false
+          commit-message: "chore(news): atualizar feed público CRYPY NEWS"
+          title: "CRYPY NEWS · atualização automática do feed"
+          body: |
+            Atualização automatizada dos feeds RSS públicos.
+            Revisar fontes, horários e itens antes do merge.
+            Nenhuma alteração é aplicada diretamente à main.
+          add-paths: assets/data/crypy-news-feed.json
