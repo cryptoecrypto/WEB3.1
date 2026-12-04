@@ -2,23 +2,18 @@
   "version": "2.0",
   "generated_at": "2026-12-03T00:00:00.000Z",
   "categoryCount": 14,
-  "total": 77,
+  "total": 69,
   "groups": [
     {
       "id": "m01",
       "name": "CRYPY INFINYT",
       "folder": "CRYPY-INFINYT",
-      "count": 17,
+      "count": 15,
       "pages": [
         {
           "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
           "label": "13 Ia Sentinela",
           "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
-        },
-        {
-          "path": "CRYPY-QUANTUN/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "CRYPY-QUANTUN"
         },
         {
           "path": "colisor-quantum.html",
@@ -31,7 +26,7 @@
           "section": "CRYPY-QUANTUN"
         },
         {
-          "path": "CRYPY-INFINYT/crypy-infinity.html",
+          "path": "CRYPY-INFINYT/INFINIT.html",
           "label": "Crypy Infinity",
           "section": "CRYPY-INFINYT"
         },
@@ -51,7 +46,7 @@
           "section": "RAIZ"
         },
         {
-          "path": "CRYPY-INFINYT/portal.html",
+          "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
           "label": "Portal",
           "section": "CRYPY-INFINYT"
         },
@@ -59,11 +54,6 @@
           "path": "PROCESSOR-QUANTUM.html",
           "label": "PROCESSOR QUANTUM",
           "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/quantum-binarie.html",
-          "label": "Quantum Binarie",
-          "section": "CRYPY-QUANTUN"
         },
         {
           "path": "quantum-binarie.html",
@@ -164,36 +154,16 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 6,
+      "count": 2,
       "pages": [
         {
-          "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
+          "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
           "label": "13 Ia Sentinela",
           "section": "ESQUADRÃO-DAS-CORES"
         },
         {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao.html",
-          "label": "Esquadrao",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao-das-cores.html",
-          "label": "Esquadrao Das Cores",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
           "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
-          "label": "Esquadrao Das Cores",
-          "section": "hq-collection"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/index.html",
-          "label": "Página inicial",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/web-comeia.html",
-          "label": "Web Comeia",
+          "label": "Esquadrao",
           "section": "ESQUADRÃO-DAS-CORES"
         }
       ]
@@ -235,16 +205,11 @@
       "id": "m05",
       "name": "BIOGRAFIA",
       "folder": "BIOGRAFIA",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
-          "path": "BIOGRAFIA/biografia-sensei.html",
+          "path": "BIOGRAFIA/BIOGRAFIA.html",
           "label": "Biografia Sensei",
-          "section": "BIOGRAFIA"
-        },
-        {
-          "path": "BIOGRAFIA/historia.html",
-          "label": "Historia",
           "section": "BIOGRAFIA"
         }
       ]
@@ -337,12 +302,12 @@
           "section": "ART-FIGURE-MARKETPLACE"
         },
         {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao.html",
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
           "label": "Art Figure Esquadrao",
           "section": "ART-FIGURE-MARKETPLACE"
         },
         {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentilena.html",
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO SENTINELA.html",
           "label": "Art Figure Esquadrao Sentilena",
           "section": "ART-FIGURE-MARKETPLACE"
         }
@@ -463,16 +428,10 @@
     },
     {
       "id": "m12",
-      "name": "WHITE PAPER · CRYPY COIN + CCG",
+      "name": "WHITE PAPER / CRYPY COIN",
       "folder": "CRYPY-COIN",
-      "count": 1,
-      "pages": [
-        {
-          "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
-          "label": "White Paper — Duas Moedas",
-          "section": "CRYPY-COIN"
-        }
-      ]
+      "count": 0,
+      "pages": []
     },
     {
       "id": "m13",
