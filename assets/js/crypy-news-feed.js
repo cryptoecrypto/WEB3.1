@@ -5,7 +5,7 @@
   var script=document.currentScript;
   var root=new URL("../../",script&&script.src?script.src:document.baseURI);
   var endpoint=new URL("assets/data/crypy-news-feed.json",root);
-  var liveEndpoint="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/automation/crypy-news-feed/assets/data/crypy-news-feed.json";
+  var liveEndpoint="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/crypy-news-feed/assets/data/crypy-news-feed.json";
   var CACHE_KEY="crypy.news.feed.cache.v1";
   var LEASE_KEY="crypy.news.feed.leader.v1";
   var LEASE_MS=45000;
