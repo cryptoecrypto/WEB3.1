@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-04T20:28:11.640Z",
+  "status": "OK",
+  "sourceCount": 3,
+  "successfulSources": ["google-news-crypto-br", "coindesk", "cointelegraph"],
+  "failedSources": [],
+  "itemCount": 10,
+  "items": [
+    {
+      "id": "https://www.coindesk.com/markets/2026/12/04/bitcoin-s-plunge-raises-liquidation-risk-for-trump-media-s-usd200-million-loan",
+      "title": "Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan",
+      "url": "https://www.coindesk.com/markets/2026/12/04/bitcoin-s-plunge-raises-liquidation-risk-for-trump-media-s-usd200-million-loan",
+      "description": "The agreement gives Blockchain.com discretion to sell collateral or take additional bitcoin. Public disclosures do not establish whether it has exercised those rights.",
+      "publishedAt": "2026-12-04T20:22:40.000Z",
+      "source": "CoinDesk",
+      "sourceId": "coindesk"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOM0xubnBsWnQwWnBLN1RiQm05STVOcUJYRlZlYnV6VjNZQkQ2dmdvRWJDSWFubFBUaXg0V2FBUHJrY0hrWm1wMl9RNFV1VHJPT25sMlRiVmczWjJoRmM1X3l5OEp0RDBoQThwd1lmY3lsQTdZUEhyLTU3bHJ6T2N6ODJnMnpzOTJEMXA3WEZteTdieThrR1FwLXhjMVJmX0p1dkNmeXQ2TFg1dXhXMmJHXzJYMVNZckZEVmwxbUNxNFJJaGRDVEoyd2ctQ2RqeTBzZnYwU1ROZkRsWEN2OGpsMjNpcW5WazhmemJYZ2lpLUZwWnFkemhyeXV3RGtMUnNsNnNkZzhTbzNrNjNhTXlMZWZWTk0xdHM?oc=5",
+      "title": "Bitcoin cai abaixo de US$ 50 mil pela primeira vez em dois anos. Alerta sobre inteligência artificial e computação quântica aumenta temor dos investidores - ADVFN",
+      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOM0xubnBsWnQwWnBLN1RiQm05STVOcUJYRlZlYnV6VjNZQkQ2dmdvRWJDSWFubFBUaXg0V2FBUHJrY0hrWm1wMl9RNFV1VHJPT25sMlRiVmczWjJoRmM1X3l5OEp0RDBoQThwd1lmY3lsQTdZUEhyLTU3bHJ6T2N6ODJnMnpzOTJEMXA3WEZteTdieThrR1FwLXhjMVJmX0p1dkNmeXQ2TFg1dXhXMmJHXzJYMVNZckZEVmwxbUNxNFJJaGRDVEoyd2ctQ2RqeTBzZnYwU1ROZkRsWEN2OGpsMjNpcW5WazhmemJYZ2lpLUZwWnFkemhyeXV3RGtMUnNsNnNkZzhTbzNrNjNhTXlMZWZWTk0xdHM?oc=5",
+      "description": "Bitcoin cai abaixo de US$ 50 mil pela primeira vez em dois anos. Alerta sobre IA e computação quântica aumenta temor dos investidores.",
+      "publishedAt": "2026-12-04T20:18:35.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    },
+    {
+      "id": "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Bitcoin exchange inflows reach highest level since FTX collapse",
+      "url": "https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "description": "Bitcoin fell below $50,000 as exchange inflows surged and investors recorded losses amid quantum security fears.",
+      "publishedAt": "2026-12-04T20:15:03.000Z",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQM2JLOFlqdlRzeWptTDloX3kwS3FFRTV6TS1qdklOWE04c1hkeDZDcmxUeVJHQnZhNU1UdHFjVlBkdlVscEctMFZBRUFoazV4bERyVmJSVUJxYUtldldQcmNPbVhnMFBTc2VITDFDLU5MaHlJTWJnNVdGcElHMGNrbXpWc3BWLUs5VVlFdXFKdGxtU2Fubkg2bTdlUDFnZlN6VVpkQ3o2YU9NclRkQVJVeHMzQXRZZVAwNkRCQVZMZVZ2bUFrZWdTS1A2NlFZbHkxOVdrZG5rRWVoOUt5eGlyS0h30gHwAUFVX3lxTFBCS1NxcWxwRjJCU2hYZEJEZjl5aGdyRU1tMEtKX3JoRnJKLUFpaVVCMUR6aTEtUEtCOHIwbmd2ZF9oSjNpcGE1SVV1TGYzRm9WTEwzdDRxNGNMNHM5b09EQ1NQWi1kVi1yU056Z19xWFlnaFVwSFVwLUhGZHBSX2xIQ2NRdXg2TmdmaDZUWTJPQ0ZaSEFkNHUzempZdXAtSWVGQVo0Z0REUV9pNXlrNnpRZ1E5cDV4TFpIX0xxZFdoRFhjYmw0SUx3MlFIdFpya2xUM1IzcXp5RHBVQWFzVFJDQTFyWlhZSnJ6NW1lNFhDQQ?oc=5",
+      "title": "Bitcoin cai abaixo de US$ 50 mil em meio a temores relacionados à segurança da IA - O GLOBO",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQM2JLOFlqdlRzeWptTDloX3kwS3FFRTV6TS1qdklOWE04c1hkeDZDcmxUeVJHQnZhNU1UdHFjVlBkdlVscEctMFZBRUFoazV4bERyVmJSVUJxYUtldldQcmNPbVhnMFBTc2VITDFDLU5MaHlJTWJnNVdGcElHMGNrbXpWc3BWLUs5VVlFdXFKdGxtU2Fubkg2bTdlUDFnZlN6VVpkQ3o2YU9NclRkQVJVeHMzQXRZZVAwNkRCQVZMZVZ2bUFrZWdTS1A2NlFZbHkxOVdrZG5rRWVoOUt5eGlyS0h30gHwAUFVX3lxTFBCS1NxcWxwRjJCU2hYZEJEZjl5aGdyRU1tMEtKX3JoRnJKLUFpaVVCMUR6aTEtUEtCOHIwbmd2ZF9oSjNpcGE1SVV1TGYzRm9WTEwzdDRxNGNMNHM5b09EQ1NQWi1kVi1yU056Z19xWFlnaFVwSFVwLUhGZHBSX2xIQ2NRdXg2TmdmaDZUWTJPQ0ZaSEFkNHUzempZdXAtSWVGQVo0Z0REUV9pNXlrNnpRZ1E5cDV4TFpIX0xxZFdoRFhjYmw0SUx3MlFIdFpya2xUM1IzcXp5RHBVQWFzVFJDQTFyWlhZSnJ6NW1lNFhDQQ?oc=5",
+      "description": "Bitcoin cai abaixo de US$ 50 mil em meio a temores relacionados à segurança da IA.",
+      "publishedAt": "2026-12-04T20:07:11.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CSWdxdHZ1RmQ2QV9Sa0t4bVBtQWpuZVV3Yk1aMHN1MFhObDBmclZfbFlpeXpmdF9lWHhyX0xDaG1neExRbEVhUWdsWVZCZUhzVGk2MGMwampQbXdVbU1WTDRZeXpTdw?oc=5",
+      "title": "Resumo da Noite: Preocupações com receita da OpenAI aumentam, Bitcoin cai abaixo de $50K - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CSWdxdHZ1RmQ2QV9Sa0t4bVBtQWpuZVV3Yk1aMHN1MFhObDBmclZfbFlpeXpmdF9lWHhyX0xDaG1neExRbEVhUWdsWVZCZUhzVGk2MGMwampQbXdVbU1WTDRZeXpTdw?oc=5",
+      "description": "Resumo da Noite: Preocupações com receita da OpenAI aumentam, Bitcoin cai abaixo de $50K.",
+      "publishedAt": "2026-12-04T20:02:47.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1wZmRWZmJxWXpGTzg1UEJlZzcxWkZFcThEaXBYY2tTbHlTNzNWaUdGNjEzcm1ZQnlVMTlpbVVqNHpUMDJ1T2w1djFiZnZ0NDVrZlFhZ1hXeWMzTUhCZ3BjMUpjZ3NPWEU4bE1uYWNLZw?oc=5",
+      "title": "Token Terminal vai adquirir o negócio de dados de criptomoedas da Artemis - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1wZmRWZmJxWXpGTzg1UEJlZzcxWkZFcThEaXBYY2tTbHlTNzNWaUdGNjEzcm1ZQnlVMTlpbVVqNHpUMDJ1T2w1djFiZnZ0NDVrZlFhZ1hXeWMzTUhCZ3BjMUpjZ3NPWEU4bE1uYWNLZw?oc=5",
+      "description": "Token Terminal vai adquirir o negócio de dados de criptomoedas da Artemis.",
+      "publishedAt": "2026-12-04T19:52:10.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    },
+    {
+      "id": "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title": "Token Terminal to acquire Artemis’ crypto data business",
+      "url": "https://cointelegraph.com/news/token-terminal-acquire-artemis-crypto-data-business?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "description": "Artemis will focus on AI-powered investment research across asset classes, with its crypto data customers moving to Token Terminal.",
+      "publishedAt": "2026-12-04T19:52:10.000Z",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbTU3b05RQUp3VzR0MWVaaDFvQjFzai1rQzFONU9XRG5QMnliUzM0VjZ0amF2eXpZUmVoc2o2YXhlNEVaejhVdm5sTGsyVzJTTWdtNFRkenBzdnJWMkp4MF9nSkVTMk5temYxaF9ZUDlublZOZTRONloycG9Sbng3aEVQNWlBRG1VM2pXRTZR?oc=5",
+      "title": "Bitcoin amplia queda com alerta sobre IA e segurança - Monitor Mercantil",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPbTU3b05RQUp3VzR0MWVaaDFvQjFzai1rQzFONU9XRG5QMnliUzM0VjZ0amF2eXpZUmVoc2o2YXhlNEVaejhVdm5sTGsyVzJTTWdtNFRkenBzdnJWMkp4MF9nSkVTMk5temYxaF9ZUDlublZOZTRONloycG9Sbng3aEVQNWlBRG1VM2pXRTZR?oc=5",
+      "description": "Bitcoin amplia queda com alerta sobre IA e segurança.",
+      "publishedAt": "2026-12-04T19:30:36.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    },
+    {
+      "id": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaWR4SkdoNlF1VXEtOHZtMHQ4aHN3XzZ6SDViZnFoSjgtdEsza2dqNk40ZTJnVnE1SkJ6NGVWdjdDcF9ZQ2RlRnNjSlZseUFhZFZDeXFwYS1ycVdWMzZSVDg0bG1EdzVBS2p3X09tdDdOZUxVUVVuaHBuVEt1RnpsSEl5a1FiN1Ffa1FuVHhwakY0bGtIQzl3cF8yalltM2c1ZkV4YVdRQi13cFNGVzhjM3ltNjNINmJQdEx0eWd30gHDAUFVX3lxTE9WVUJfS3ZFMXZaX3pROC10NWh4cThiX2RzbjJha0J2NERSd0g0RzBqeHpSU2gxeXF5b0oxWmtHY2p4Yk1LNzFDQ3BXMXA5VF9FYWtMSThScFpJZ1YxUVhKdmlmRlZRZW1SaXhPNmxTcFI4bjNnMDVzYkpINzFuN1VneGVQRE14dmtQWWJMQ21sTGpKTmN2SElSbzliRWRZZk1rUkQ3Rk4tZlB2X2p1cmNGNy1ObjZrb0x1QjRqRjhDMm9Rdw?oc=5",
+      "title": "Bitcoin estende perdas e cai abaixo dos US$ 50 mil com temores sobre criptografia - InfoMoney",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNaWR4SkdoNlF1VXEtOHZtMHQ4aHN3XzZ6SDViZnFoSjgtdEsza2dqNk40ZTJnVnE1SkJ6NGVWdjdDcF9ZQ2RlRnNjSlZseUFhZFZDeXFwYS1ycVdWMzZSVDg0bG1EdzVBS2p3X09tdDdOZUxVUVVuaHBuVEt1RnpsSEl5a1FiN1Ffa1FuVHhwakY0bGtIQzl3cF8yalltM2c1ZkV4YVdRQi13cFNGVzhjM3ltNjNINmJQdEx0eWd30gHDAUFVX3lxTE9WVUJfS3ZFMXZaX3pROC10NWh4cThiX2RzbjJha0J2NERSd0g0RzBqeHpSU2gxeXF5b0oxWmtHY2p4Yk1LNzFDQ3BXMXA5VF9FYWtMSThScFpJZ1YxUVhKdmlmRlZRZW1SaXhPNmxTcFI4bjNnMDVzYkpINzFuN1VneGVQRE14dmtQWWJMQ21sTGpKTmN2SElSbzliRWRZZk1rUkQ3Rk4tZlB2X2p1cmNGNy1ObjZrb0x1QjRqRjhDMm9Rdw?oc=5",
+      "description": "Bitcoin estende perdas e cai abaixo dos US$ 50 mil com temores sobre criptografia.",
+      "publishedAt": "2026-12-04T19:11:41.000Z",
+      "source": "Google Notícias · Cripto BR",
+      "sourceId": "google-news-crypto-br"
+    }
+  ]
+}
