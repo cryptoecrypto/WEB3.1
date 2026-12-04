@@ -1,0 +1,39 @@
+name: CRYPY NEWS · validação e coleta de teste
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/sync-crypy-news.mjs"
+      - "scripts/lib/crypy-news-parser.mjs"
+      - "scripts/test-crypy-news-parser.mjs"
+      - ".github/workflows/crypy-news-validate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout WEB3.1
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validar sintaxe e parser
+        run: |
+          node --check scripts/sync-crypy-news.mjs
+          node --check scripts/lib/crypy-news-parser.mjs
+          node --test scripts/test-crypy-news-parser.mjs
+      - name: Testar coleta real sem publicar na main
+        run: node scripts/sync-crypy-news.mjs
+      - name: Guardar feed de teste como evidência
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-news-feed-test
+          path: assets/data/crypy-news-feed.json
+          if-no-files-found: error
+          retention-days: 3
