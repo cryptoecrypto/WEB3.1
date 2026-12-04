@@ -49,7 +49,7 @@
     catch(_){storageAvailable=false;return null;}
   }
   function claimLeadership(){
-    if(!storageAvailable)return false;
+    if(!storageAvailable){leader=true;state.distribution="LIDER_LOCAL_SEM_COORDENACAO";return true;}
     var now=Date.now(),lease=readLease();
     if(lease&&lease.owner!==tabId&&Number(lease.expiresAt)>now){leader=false;return false;}
     try{
@@ -60,6 +60,7 @@
     }catch(_){storageAvailable=false;leader=false;return false;}
   }
   function renewLeadership(){
+    if(!storageAvailable){leader=true;return;}
     if(!leader){claimLeadership();return;}
     try{
       var lease=readLease();
