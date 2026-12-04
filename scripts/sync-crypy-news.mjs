@@ -61,6 +61,10 @@ const payload = {
   itemCount: items.length,
   items
 };
+if (!items.length) {
+  console.error("Nenhuma notícia válida recebida; preservando o último feed publicado.");
+  process.exit(1);
+}
 await mkdir(dirname(OUTPUT), { recursive: true });
 let previous = "";
 try { previous = await readFile(OUTPUT, "utf8"); } catch {}
@@ -71,4 +75,3 @@ if (previous !== next) {
 } else {
   console.log("CRYPY NEWS sem alterações de conteúdo.");
 }
-if (!items.length) process.exitCode = 1;
