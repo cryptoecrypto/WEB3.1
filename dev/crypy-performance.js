@@ -60,7 +60,7 @@
 
   // Register a conservative static-asset cache. HTML and API responses are never cached.
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !saveData) {
-    const register = () => navigator.serviceWorker.register('/dev/crypy-performance-sw.js', { scope: '/' })
+    const register = () => navigator.serviceWorker.register('/crypy-performance-sw.js', { scope: '/' })
       .catch((error) => console.warn('[CRYPY performance] Service worker unavailable:', error));
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register, { once: true });
