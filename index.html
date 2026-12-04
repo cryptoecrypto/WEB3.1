@@ -2152,6 +2152,31 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-topbar{grid-column:1!important;grid-row:1!important;}
  #crypy-portal-stage{grid-column:1!important;grid-row:2!important;}
 }
+
+/* COLMEIA: quadro do Museu abaixo da árvore + dock vertical de widgets */
+#crypy-portal-sidebar{flex:0 0 292px;min-height:0}
+#crypy-portal-tree{flex:1 1 auto;min-height:120px}
+#crypy-museum-widget{flex:0 0 218px;min-height:0;margin:0 9px 10px;border:1px solid #1e8b59;border-radius:10px;overflow:hidden;background:#020805;box-shadow:0 0 18px #00ff8830}
+#crypy-museum-widget-head{height:29px;padding:7px 9px;background:#092014;color:#69ffb5;font-size:10px;font-weight:900;letter-spacing:.1em}
+#crypy-museum-widget-frame{display:block;width:100%;height:calc(100% - 29px);border:0;background:#020805}
+#crypy-portal-stage{padding-right:106px}
+#crypy-portal-home,#crypy-portal-frame{right:106px;width:calc(100% - 106px)}
+#crypy-widget-rail{position:absolute;z-index:4;right:0;top:0;bottom:0;width:98px;padding:10px 7px;display:flex;flex-direction:column;gap:9px;overflow:auto;background:linear-gradient(180deg,#07170e,#020805);border-left:1px solid #17653b;box-shadow:-8px 0 22px #0008}
+.crypy-widget-card{min-height:78px;padding:9px 5px;border:1px solid #205d3c;border-radius:9px;background:#0a1b11;color:#d9ffea;text-align:center;font:800 9px/1.35 Inter,Segoe UI,Arial,sans-serif;letter-spacing:.04em;cursor:pointer;overflow-wrap:anywhere}
+.crypy-widget-card:before{content:"";display:block;width:23px;height:23px;margin:0 auto 7px;border:1px solid #46df91;border-radius:7px;background:radial-gradient(circle,#42ffad 0 2px,transparent 3px),linear-gradient(135deg,#123d27,#06130b)}
+.crypy-widget-card:hover{border-color:#00ff88;background:#10321e;color:#70ffb8;box-shadow:0 0 15px #00ff8830}
+.crypy-widget-rail-title{color:#f5c84c;text-align:center;font-size:9px;font-weight:900;letter-spacing:.13em;padding:2px 0 5px}
+@media(max-width:760px){
+ #crypy-portal-stage{padding-right:0}
+ #crypy-portal-home,#crypy-portal-frame{right:0;width:100%}
+ #crypy-widget-rail{display:none}
+ #crypy-museum-widget{flex-basis:200px;margin-top:8px}
+}
+@media(max-height:650px) and (min-width:761px){
+ #crypy-museum-widget{flex-basis:165px}
+ #crypy-widget-rail{gap:5px;padding:6px 5px}
+ .crypy-widget-card{min-height:65px;padding:6px 4px}
+}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
@@ -2215,7 +2240,7 @@ const labels={
 };
 const shell=document.createElement("div");
 shell.id="crypy-portal-shell";
-shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
+shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div><section id="crypy-museum-widget"><div id="crypy-museum-widget-head">MUSEU DIGITAL · ACERVO VIVO</div><iframe id="crypy-museum-widget-frame" src="./MUSEU-DIGITAL/museu-digital-reconstruido.html?widget=1" title="Fotos do Museu Digital" loading="lazy"></iframe></section></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe><aside id="crypy-widget-rail"><div class="crypy-widget-rail-title">WIDGETS</div><button class="crypy-widget-card" type="button" data-path="MUSEU-DIGITAL/museu-digital-reconstruido.html" data-label="MUSEU DIGITAL">MUSEU DIGITAL</button><button class="crypy-widget-card" type="button" data-path="BLOG/BLOG.html" data-label="BLOG">BLOG</button><button class="crypy-widget-card" type="button" data-path="CRYPY-NEWS/index.html" data-label="CRYPY NEWS">CRYPY NEWS</button><button class="crypy-widget-card" type="button" data-path="ESQUADRÃO-DAS-CORES/esquadrao.html" data-label="ESQUADRÃO DAS CORES">ESQUADRÃO DAS CORES</button></aside></main>';
 document.body.insertBefore(shell,document.body.firstChild);
 const home=document.getElementById("crypy-portal-home");
 const frame=document.getElementById("crypy-portal-frame");
@@ -2294,6 +2319,10 @@ function openFile(path,label){
  menu.classList.remove("cp-open");
  menuButton.setAttribute("aria-expanded","false");
 }
+
+document.querySelectorAll(".crypy-widget-card[data-path]").forEach(button=>{
+ button.addEventListener("click",()=>openFile(button.dataset.path,button.dataset.label||button.textContent.trim()));
+});
 function isHiddenGlobalMenuPath(path){
  const parts=path.toLowerCase().split("/");
  const file=parts[parts.length-1]||"";
