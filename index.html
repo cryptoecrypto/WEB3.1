@@ -2353,69 +2353,45 @@ document.addEventListener("click",e=>{
  }
 });
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
-const indexLabels={
- "index.html":"01 — HOME OFICIAL · COLMEIA WEB3.1",
- "index2.html":"02 — ESQUADRÃO DAS CORES",
- "index3.html":"03 — CRYPY WEB3.1",
- "index4.html":"04 — NFT HUB 3D",
- "index5.html":"05 — CRYPY INFINYT · HOME MATRIX",
- "index6.html":"06 — CRYPY MARKET NEWS",
- "index7.html":"07 — CRYPY INFINYT · EDIÇÃO 2",
- "index8.html":"08 — COLMEIA + WEB3.1",
- "painel-rgb-quantum.html":"09 — PAINEL RGB QUANTUM",
- "relogio-mundial.html":"11 — RELÓGIO MUNDIAL",
- "CRYPY-GOD OF MATRIX.html":"CRYPY GOD OF MATRIX",
- "BLOG/BLOG.html":"BLOG"
-};
-const indexOrder=Object.keys(indexLabels);
-const htmlEntries=entries.filter(entry=>entry.type==="blob"&&(indexOrder.includes(entry.path)||entry.path==="CRYPY-GOD OF MATRIX.html"));
-for(const entry of htmlEntries){
- const parts=entry.path.split("/");
- let parent=rootNode;
- for(let i=0;i<parts.length;i++){
-  const part=parts[i],path=parts.slice(0,i+1).join("/");
-  let node=parent.children.get(part);
-  if(!node){
-   node={name:part,path,kind:i===parts.length-1?"blob":"tree",children:new Map()};
-   parent.children.set(part,node);
-  }
-  if(i===parts.length-1)node.kind="blob";
-  parent=node;
- }
+const officialTreeItems=[
+ ["CRYPY INFINYT","CRYPY-QUANTUN/CRYPY-QUANTUM.html"],
+ ["CRYPY NEWS","CRYPY-NEWS/crypy-news-market-live.html"],
+ ["ESQUADRÃO DAS CORES","index2.html"],
+ ["CRYPY ACADEMY","CRYPY-ACADEMY/academia.html"],
+ ["BIOGRAFIA","__UNAVAILABLE_BIOGRAFIA__"],
+ ["MUSEU DIGITAL","MUSEU-DIGITAL/museu-digital-live.html"],
+ ["ART FIGURE / MARKETPLACE","ART-FIGURE-MARKETPLACE/art-figure.html"],
+ ["NFT COLLECTION","NFT-COLLECTION/nft-hub.html"],
+ ["CRYPY GAMES","CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],
+ ["BABY IA","BABY-IA/centro.html"],
+ ["CRYPY COIN","__UNAVAILABLE_CRYPY_COIN__"],
+ ["CONTATO","CONTATO/CONTATO.html"],
+ ["WHITE PAPER","__UNAVAILABLE_WHITE_PAPER__"]
+];
+const indexLabels=Object.fromEntries(officialTreeItems.map(([label,path])=>[path,label]));
+const indexOrder=officialTreeItems.map(([,path])=>path);
+for(const [label,path] of officialTreeItems){
+ const unavailable=path.startsWith("__UNAVAILABLE_");
+ const node={name:label,path,kind:"blob",children:new Map(),unavailable};
+ rootNode.children.set(path,node);
 }
 function makeNode(node){
- if(node.kind==="tree"){
-  const d=document.createElement("details");
-  d.open=false;
-  d.dataset.path=node.path;
-  const s=document.createElement("summary");
-  s.textContent="📁 "+node.name;
-  d.appendChild(s);
-  const kids=document.createElement("div");kids.className="cp-children";
-  const children=[...node.children.values()].sort((a,b)=>{
-   if(a.kind!==b.kind)return a.kind==="tree"?-1:1;
-   return a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"});
-  });
-  children.forEach(child=>kids.appendChild(makeNode(child)));
-  d.appendChild(kids);
-  return d;
- }
  const b=document.createElement("button");
  b.type="button";
- const displayName=indexLabels[node.path]||node.name;
- b.textContent=displayName;
- b.title=node.path;
- if(node.path==="index.html")b.classList.add("cp-active");
- b.addEventListener("click",()=>{
-  openFile(node.path,node.path);
-  tree.querySelectorAll(".cp-active").forEach(x=>x.classList.remove("cp-active"));
-  b.classList.add("cp-active");
- });
+ b.textContent=indexLabels[node.path]||node.name;
+ b.title=node.unavailable?"HTML oficial ainda não localizado no repositório":node.path;
+ if(node.unavailable){b.disabled=true;b.setAttribute("aria-disabled","true");b.title+=" · item mantido na lista oficial, sem destino clicável";}
+ else{
+  if(node.path==="CRYPY-NEWS/crypy-news-market-live.html")b.classList.add("cp-market-live");
+  b.addEventListener("click",()=>{
+   openFile(node.path,node.path);
+   tree.querySelectorAll(".cp-active").forEach(x=>x.classList.remove("cp-active"));
+   b.classList.add("cp-active");
+  });
+ }
  return b;
 }
-const topChildren=[...rootNode.children.values()].sort((a,b)=>{
- return indexOrder.indexOf(a.path)-indexOrder.indexOf(b.path);
-});
+const topChildren=[...rootNode.children.values()];
 topChildren.forEach(node=>tree.appendChild(makeNode(node)));
 official.forEach(([label,path])=>{
  const details=tree.querySelector('details[data-path="'+CSS.escape(path)+'"]');
