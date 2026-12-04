@@ -2477,9 +2477,11 @@ initializePortal().catch(error=>{
 <script id="crypy-zodiac-browser-runtime">
 (function(){
 "use strict";
+function boot(){
 const shell=document.getElementById("crypy-portal-shell");
 const topbar=document.getElementById("crypy-portal-topbar");
-if(!shell||!topbar||window.__CRYPY_ZODIAC_BROWSER__)return;
+if(!shell||!topbar)return false;
+if(window.__CRYPY_ZODIAC_BROWSER__)return true;
 window.__CRYPY_ZODIAC_BROWSER__=true;
 const zodiac=[
  ["ÁRIES","aries","#f04438","#160908"],["TOURO","taurus","#64c47a","#07150b"],
@@ -2524,6 +2526,12 @@ const frameObserver=new MutationObserver(syncTab);if(frame)frameObserver.observe
 const tree=document.getElementById("crypy-portal-tree");if(tree){new MutationObserver(shortenMenus).observe(tree,{childList:true,subtree:true});}
 const menu=document.getElementById("crypy-portal-menu-list");if(menu){new MutationObserver(shortenMenus).observe(menu,{childList:true,subtree:true});}
 shortenMenus();
+return true;
+}
+if(!boot()){
+ const watcher=new MutationObserver(()=>{if(boot())watcher.disconnect();});
+ watcher.observe(document.documentElement,{childList:true,subtree:true});
+}
 })();
 </script>
 
