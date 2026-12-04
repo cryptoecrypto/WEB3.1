@@ -10,36 +10,15 @@ const FEEDS = [
 const MAX_PER_FEED = 30;
 const TIMEOUT_MS = 12000;
 
-function decodeXml(value = "") {
-  return String(value).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
-function tag(block, name) {
-  const re = new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i");
-  const match = block.match(re);
-  return match ? decodeXml(match[1]) : "";
-}
-function parseItems(xml, source) {
-  return [...xml.matchAll(/<item(?:\\s[^>]*)?>([\\s\\S]*?)<\\/item>/gi)].slice(0, MAX_PER_FEED).map(match => {
-    const block = match[1];
-    const title = tag(block, "title");
-    const link = tag(block, "link") || ((block.match(/<link[^>]+href=["']([^"']+)/i) || [])[1] || "");
-    const dateRaw = tag(block, "pubDate") || tag(block, "published") || tag(block, "updated");
-    const timestamp = dateRaw ? Date.parse(dateRaw) : NaN;
-    const description = tag(block, "description") || tag(block, "summary") || "";
-    if (!title || !/^https?:\\/\\//i.test(link)) return null;
-    return { id: link, title, url: link, description: description.slice(0, 420), publishedAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null, source: source.name, sourceId: source.id };
-  }).filter(Boolean);
-}
+import { parseRssItems } from "./lib/crypy-news-parser.mjs";
+
 async function fetchFeed(source) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const response = await fetch(source.url, { signal: controller.signal, headers: { "user-agent": "CRYPY-WEB3.1-NewsBot/1.0", accept: "application/rss+xml, application/xml, text/xml" } });
     if (!response.ok) throw new Error("HTTP " + response.status);
-    return { source: source.id, ok: true, items: parseItems(await response.text(), source) };
+    return { source: source.id, ok: true, items: parseRssItems(await response.text(), source, MAX_PER_FEED) };
   } catch (error) {
     return { source: source.id, ok: false, error: String(error?.message || error), items: [] };
   } finally { clearTimeout(timer); }
