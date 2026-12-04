@@ -5,6 +5,7 @@
   var script=document.currentScript;
   var root=new URL("../../",script&&script.src?script.src:document.baseURI);
   var endpoint=new URL("assets/data/crypy-news-feed.json",root);
+  var liveEndpoint="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/automation/crypy-news-feed/assets/data/crypy-news-feed.json";
   var CACHE_KEY="crypy.news.feed.cache.v1";
   var LEASE_KEY="crypy.news.feed.leader.v1";
   var LEASE_MS=45000;
@@ -71,18 +72,28 @@
   async function refresh(){
     if(!leader&&!claimLeadership())return {state:Object.assign({},state),items:items.slice()};
     try{
-      var response=await fetch(endpoint.href,{cache:"no-store",credentials:"same-origin"});
-      if(!response.ok)throw new Error("Feed HTTP "+response.status);
+      var response=await fetch(liveEndpoint,{cache:"no-store",mode:"cors"});
+      if(!response.ok)throw new Error("Feed ao vivo HTTP "+response.status);
       var data=await response.json();
-      if(!validPayload(data))throw new Error("Estrutura de feed inválida");
+      if(!validPayload(data))throw new Error("Estrutura de feed ao vivo inválida");
       accept(data,false);
       return {state:Object.assign({},state),items:items.slice()};
-    }catch(error){
-      state.status="FONTE_INDISPONIVEL";
-      state.error=String(error&&error.message||error);
-      state.distribution="FALHA_NO_LIDER";
-      emit();
-      return {state:Object.assign({},state),items:items.slice()};
+    }catch(liveError){
+      try{
+        var fallback=await fetch(endpoint.href,{cache:"no-store",credentials:"same-origin"});
+        if(!fallback.ok)throw new Error("Feed local HTTP "+fallback.status);
+        var localData=await fallback.json();
+        if(!validPayload(localData))throw new Error("Estrutura do feed local inválida");
+        accept(localData,false);
+        state.distribution="FALLBACK_LOCAL";
+        return {state:Object.assign({},state),items:items.slice()};
+      }catch(localError){
+        state.status="FONTE_INDISPONIVEL";
+        state.error=String(liveError&&liveError.message||localError&&localError.message||"falha de feed");
+        state.distribution="FALHA_NO_LIDER";
+        emit();
+        return {state:Object.assign({},state),items:items.slice()};
+      }
     }
   }
   window.CRPY_NEWS_FEED={getState:function(){return Object.assign({},state);},getItems:function(){return items.slice();},refresh:refresh};
