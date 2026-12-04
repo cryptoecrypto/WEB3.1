@@ -47,6 +47,8 @@ jobs:
           node --check scripts/lib/crypy-news-parser.mjs
           node --check scripts/test-crypy-news-parser.mjs
           node --check assets/js/crypy-global-nav.js
+          node --check assets/js/crypy-quantum-sync.js
+          node --check assets/js/crypy-news-feed.js
           node --check assets/js/crypy-global-runtime.js
           node --check assets/js/baby-global-chat.js
           node --check assets/js/baby-research.js
