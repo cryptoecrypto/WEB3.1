@@ -12,6 +12,14 @@
     ? script.src
     : new URL("dev/baby-chat-widget.js", location.href).href;
   const chatUrl = new URL("../chatboot-live.html", scriptUrl).href;
+  // Carrega o núcleo Quantum pela dependência existente da HOME, sem editar index.html.
+  if (!document.querySelector('script[data-crypy-quantum-sync="true"]')) {
+    const quantumSync = document.createElement("script");
+    quantumSync.src = new URL("../assets/js/crypy-quantum-sync.js", scriptUrl).href;
+    quantumSync.dataset.crypyQuantumSync = "true";
+    quantumSync.defer = true;
+    (document.head || document.documentElement).appendChild(quantumSync);
+  }
   // HOME oficial preservada: o widget existente também aciona o fundo QUANTUM.
   if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
     const collider = document.createElement("script");
