@@ -2152,6 +2152,22 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
  #crypy-portal-topbar{grid-column:1!important;grid-row:1!important;}
  #crypy-portal-stage{grid-column:1!important;grid-row:2!important;}
 }
+
+/* TEMAS QUANTUM · CONTROLES DA COLMEIA */
+#crypy-portal-shell{--cp-bg:#050907;--cp-panel:#101a15;--cp-panel2:#17251d;--cp-text:#eafff0;--cp-accent:#39f58a;--cp-border:#28553a;background:var(--cp-bg)!important;color:var(--cp-text)!important}
+#crypy-portal-shell #crypy-portal-sidebar,#crypy-portal-shell #crypy-portal-topbar,#crypy-portal-shell #crypy-portal-menu-list,#crypy-portal-shell .cp-menu-group{background:var(--cp-panel)!important;color:var(--cp-text)!important;border-color:var(--cp-border)!important}
+#crypy-portal-shell #crypy-portal-stage{background:var(--cp-bg)!important}
+#crypy-portal-shell button,#crypy-portal-shell summary{color:var(--cp-text)}
+#crypy-portal-shell #crypy-portal-menu-button,#crypy-theme-open{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
+#crypy-theme-panel{position:fixed;z-index:2147483000;right:16px;top:68px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow:auto;display:none;padding:16px;background:var(--cp-panel);color:var(--cp-text);border:1px solid var(--cp-accent);border-radius:15px;box-shadow:0 18px 55px #000b;font:13px system-ui,sans-serif}
+#crypy-theme-panel.cp-open{display:block}
+#crypy-theme-panel h3{margin:0 0 12px;font-size:15px}
+#crypy-theme-panel label{display:grid;gap:5px;margin:10px 0;color:var(--cp-text);font-size:11px;font-weight:700}
+#crypy-theme-panel select,#crypy-theme-panel input[type=color]{width:100%;min-height:36px;padding:6px;background:var(--cp-panel2);color:var(--cp-text);border:1px solid var(--cp-border);border-radius:8px}
+#crypy-theme-panel .cp-theme-actions{display:flex;gap:8px;margin-top:12px}
+#crypy-theme-panel button{flex:1;padding:9px;border:1px solid var(--cp-border);border-radius:8px;background:var(--cp-panel2);color:var(--cp-text);font-weight:800;cursor:pointer}
+#crypy-theme-panel .cp-theme-close{position:absolute;right:10px;top:8px;flex:0 0 32px;width:32px;height:32px;padding:0;font-size:22px}
+@media(max-width:760px){#crypy-theme-panel{right:8px;top:62px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 72px)}}
 </style>
 <script id="crypy-portal-shell-script">
 (function(){
@@ -2179,7 +2195,7 @@ async function loadRepositoryEntries(){
 async function initializePortal(){
  const entries=await loadRepositoryEntries();
 const official=[
- ["CRYPY QUANTUM","CRYPY-QUANTUN"],["CRYPY INFINYT","CRYPY-INFINYT"],
+ ["CRYPY INFINYT","CRYPY-INFINYT"],
  ["CRYPY NEWS","CRYPY-NEWS"],
  ["ESQUADRÃO DAS CORES","ESQUADRÃO-DAS-CORES"],
  ["CRYPY ACADEMY","CRYPY-ACADEMY"],
@@ -2194,7 +2210,7 @@ const official=[
  ["WHITE PAPER","CRYPY-COIN/white-paper.html"]
 ];
 const indexItems=[
- ["01 — INDEX BACKUP · HOME","index.html"],
+ ["01 — HOME OFICIAL · COLMEIA WEB3.1","index.html"],
  ["02 — ESQUADRÃO DAS CORES","index2.html"],
  ["03 — CRYPY WEB3.1","index3.html"],
  ["04 — NFT HUB 3D","index4.html"],
@@ -2202,7 +2218,7 @@ const indexItems=[
  ["06 — CRYPY MARKET NEWS","index6.html"],
  ["07 — CRYPY INFINYT · EDIÇÃO 2","index7.html"],
  ["08 — COLMEIA + WEB3.1","index8.html"],
- ["09 — DOCUMENTO PDF","index9.pdf"]
+ ["09 — LUCY-DETECT-LIVE · PDF","index9.pdf"]
 ];
 const labels={
  "CRYPY-INFINYT":"CRYPY INFINYT",
@@ -2224,6 +2240,37 @@ const menu=document.getElementById("crypy-portal-menu-list");
 const menuButton=document.getElementById("crypy-portal-menu-button");
 const tree=document.getElementById("crypy-portal-tree");
 const topbar=document.getElementById("crypy-portal-topbar");
+const themeOpen=document.createElement("button");
+themeOpen.id="crypy-theme-open";themeOpen.type="button";themeOpen.textContent="TEMAS ⚙";
+topbar.appendChild(themeOpen);
+const themePanel=document.createElement("section");
+themePanel.id="crypy-theme-panel";themePanel.setAttribute("aria-label","PAINEL RGB QUANTUM · TEMAS");
+themePanel.innerHTML='<button type="button" class="cp-theme-close" aria-label="Fechar temas">×</button><h3>PAINEL RGB QUANTUM</h3><label>PREDEFINIÇÃO<select id="cp-theme-preset"><option value="quantum">QUANTUM NEON</option><option value="matrix">MATRIX VERDE</option><option value="ocean">OCEANO AZUL</option><option value="violet">VIOLETA</option><option value="fire">SOLAR</option><option value="light">CLARO</option><option value="midnight">MEIA-NOITE</option><option value="emerald">ESMERALDA</option><option value="rose">ROSA</option><option value="amber">ÂMBAR</option><option value="ice">GELO</option><option value="carbon">CARBONO</option></select></label><label>FUNDO<input id="cp-theme-bg" type="color" value="#050907"></label><label>PAINEL<input id="cp-theme-panel" type="color" value="#101a15"></label><label>TEXTO<input id="cp-theme-text" type="color" value="#eafff0"></label><label>DESTAQUE<input id="cp-theme-accent" type="color" value="#39f58a"></label><div class="cp-theme-actions"><button type="button" id="cp-theme-reset">PADRÃO</button><button type="button" id="cp-theme-save">SALVAR</button></div>';
+document.body.appendChild(themePanel);
+const themePresets={
+ quantum:["#050907","#101a15","#eafff0","#39f58a"],matrix:["#020805","#071b0d","#d9ffe1","#00ff66"],
+ ocean:["#06111c","#102638","#e4f5ff","#35b8ff"],violet:["#10091b","#241438","#f4eaff","#bd79ff"],
+ fire:["#1b0b05","#32180b","#fff0df","#ff8b35"],light:["#f2f7f3","#ffffff","#17251c","#16834b"],
+ midnight:["#080b18","#141a2c","#edf0ff","#879bff"],emerald:["#04130f","#0b2920","#e1fff4","#00d6a0"],
+ rose:["#190b13","#301827","#fff0f7","#ff72b6"],amber:["#171106","#2a210c","#fff7df","#ffc247"],
+ ice:["#07151a","#122b33","#e9fcff","#73e6f5"],carbon:["#090909","#202020","#f4f4f4","#b9c2bd"]
+};
+function applyTheme(colors){
+ const root=document.getElementById("crypy-portal-shell");if(!root)return;
+ ["--cp-bg","--cp-panel","--cp-text","--cp-accent"].forEach((key,i)=>root.style.setProperty(key,colors[i]));
+ root.style.setProperty("--cp-panel2",colors[1]);root.style.setProperty("--cp-border",colors[3]);
+ document.getElementById("cp-theme-bg").value=colors[0];document.getElementById("cp-theme-panel").value=colors[1];
+ document.getElementById("cp-theme-text").value=colors[2];document.getElementById("cp-theme-accent").value=colors[3];
+}
+function currentTheme(){return [document.getElementById("cp-theme-bg").value,document.getElementById("cp-theme-panel").value,document.getElementById("cp-theme-text").value,document.getElementById("cp-theme-accent").value]}
+themeOpen.addEventListener("click",()=>themePanel.classList.toggle("cp-open"));
+themePanel.querySelector(".cp-theme-close").addEventListener("click",()=>themePanel.classList.remove("cp-open"));
+document.getElementById("cp-theme-preset").addEventListener("change",e=>applyTheme(themePresets[e.target.value]||themePresets.quantum));
+["bg","panel","text","accent"].forEach(key=>document.getElementById("cp-theme-"+key).addEventListener("input",()=>applyTheme(currentTheme())));
+document.getElementById("cp-theme-reset").addEventListener("click",()=>{try{localStorage.removeItem("crypy-web31-theme-v2")}catch(_){}document.getElementById("cp-theme-preset").value="quantum";applyTheme(themePresets.quantum)});
+document.getElementById("cp-theme-save").addEventListener("click",()=>{try{localStorage.setItem("crypy-web31-theme-v2",JSON.stringify(currentTheme()));themeOpen.textContent="SALVO ✓";setTimeout(()=>themeOpen.textContent="TEMAS ⚙",1400)}catch(_){alert("NÃO FOI POSSÍVEL SALVAR O TEMA NESTE NAVEGADOR")}});
+try{const saved=JSON.parse(localStorage.getItem("crypy-web31-theme-v2")||"null");if(Array.isArray(saved)&&saved.length===4)applyTheme(saved);else applyTheme(themePresets.quantum)}catch(_){applyTheme(themePresets.quantum)}
+
 const treeToggle=document.createElement("button");
 treeToggle.id="crypy-portal-tree-toggle";
 treeToggle.type="button";
@@ -2262,8 +2309,8 @@ indexItems.forEach(([label,file])=>{
  box.type="button";
  box.className="cp-index-backup-box";
  box.textContent=label;
- box.title="index-backups/"+file;
- box.addEventListener("click",()=>openFile("index-backups/"+file,label));
+ box.title=file;
+ box.addEventListener("click",()=>openFile(file,label));
  indexBackupPanel.appendChild(box);
 });
 function closeIndexBackup(){
@@ -2303,21 +2350,19 @@ function isHiddenGlobalMenuPath(path){
   /^memory-boost(?:-baby)?\.html$/.test(file);
 }
 const menuGroups=[
- {label:"01 — CRYPY QUANTUM",root:"CRYPY-QUANTUN"},{label:"02 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
- {label:"03 — NFT-COLLECTION",root:"NFT-COLLECTION"},
- {label:"04 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
- {label:"05 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
- {label:"06 — BIOGRAFIA",root:"BIOGRAFIA"},
- {label:"07 — CRYPY NEWS",root:"CRYPY-NEWS"},
- {label:"08 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
- {label:"09 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
- {label:"10 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
- {label:"11 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
- {label:"12 — BABY I.A.",root:"BABY-IA"},
- {label:"13 — WHITE PAPER",root:"CRYPY-COIN"},
- {label:"14 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]},
- {label:"15 — CRYPY GOD OF MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]},
- {label:"16 — BLOG",paths:["BLOG/BLOG.html"]}
+ {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
+ {label:"02 — CRYPY NEWS",root:"CRYPY-NEWS"},
+ {label:"03 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
+ {label:"04 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
+ {label:"05 — BIOGRAFIA",root:"BIOGRAFIA"},
+ {label:"06 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
+ {label:"07 — ART FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"08 — NFT COLLECTION",root:"NFT-COLLECTION"},
+ {label:"09 — CRYPY-GAMES-ARCADE",root:"CRYPY-GAMES-ARCADE"},
+ {label:"10 — BABY-IA",root:"BABY-IA"},
+ {label:"11 — CRYPY-COIN",root:"CRYPY-COIN",exclude:["CRYPY-COIN/white-paper.html"]},
+ {label:"12 — CONTATO",root:"CONTATO"},
+ {label:"13 — WHITE PAPER",paths:["CRYPY-COIN/white-paper.html"]}
 ];
 menuGroups.forEach(group=>{
  const paths=group.paths||entries
@@ -2362,8 +2407,8 @@ const indexLabels={
  "index6.html":"06 — CRYPY MARKET NEWS",
  "index7.html":"07 — CRYPY INFINYT · EDIÇÃO 2",
  "index8.html":"08 — COLMEIA + WEB3.1",
- "painel-rgb-quantum.html":"09 — PAINEL RGB QUANTUM",
- "relogio-mundial.html":"11 — RELÓGIO MUNDIAL",
+ "painel-rgb-quantum.html":"PAINEL RGB QUANTUM",
+ "relogio-mundial.html":"RELÓGIO MUNDIAL",
  "CRYPY-GOD OF MATRIX.html":"CRYPY GOD OF MATRIX",
  "BLOG/BLOG.html":"BLOG"
 };
