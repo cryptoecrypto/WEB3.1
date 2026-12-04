@@ -2302,47 +2302,83 @@ function isHiddenGlobalMenuPath(path){
   /^hd-baby(?:-ia)?\.html$/.test(file) ||
   /^memory-boost(?:-baby)?\.html$/.test(file);
 }
-const menuGroups=[
- {label:"01 — CRYPY QUANTUM",root:"CRYPY-QUANTUN"},{label:"02 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
- {label:"03 — NFT-COLLECTION",root:"NFT-COLLECTION"},
- {label:"04 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
+const sideGroups=[
+ {label:"01 — CRYPY QUANTUM",root:"CRYPY-QUANTUN"},
+ {label:"02 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
+ {label:"03 — NFT COLLECTION",root:"NFT-COLLECTION"},
+ {label:"04 — ESQUADRÃO CORES",root:"ESQUADRÃO-DAS-CORES"},
  {label:"05 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
  {label:"06 — BIOGRAFIA",root:"BIOGRAFIA"},
  {label:"07 — CRYPY NEWS",root:"CRYPY-NEWS"},
  {label:"08 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
- {label:"09 — ART-FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
- {label:"10 — CRYPY GAMES-DESAFIO",root:"CRYPY-GAMES-ARCADE"},
- {label:"11 — SOCIAL-CRYPYKUT",paths:["CONTATO/crypykut.html"]},
- {label:"12 — BABY I.A.",root:"BABY-IA"},
- {label:"13 — WHITE PAPER",root:"CRYPY-COIN"},
+ {label:"09 — ART FIGURE",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"10 — CRYPY GAMES",root:"CRYPY-GAMES-ARCADE"},
+ {label:"11 — SOCIAL",paths:["CONTATO/crypykut.html"]},
+ {label:"12 — BABY IA",root:"BABY-IA"},
+ {label:"13 — WHITE PAPER",root:"CRYPY-COIN",match:/white[-_ ]?paper.*\.html?$/i},
  {label:"14 — CONTATO",root:"CONTATO",exclude:["CONTATO/crypykut.html"]},
- {label:"15 — CRYPY GOD OF MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]},
+ {label:"15 — GOD MATRIX",paths:["CRYPY-GOD OF MATRIX.html"]},
  {label:"16 — BLOG",paths:["BLOG/BLOG.html"]}
 ];
-menuGroups.forEach(group=>{
- const paths=group.paths||entries
-  .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
-  .map(entry=>entry.path)
-  .filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
- const details=document.createElement("details");
- details.className="cp-menu-group";
- const summary=document.createElement("summary");
- summary.textContent=group.label+" ("+paths.length+" HTML)";
- details.appendChild(summary);
- const list=document.createElement("div");
- list.className="cp-menu-pages";
- paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
-  button.title=path;
-  button.setAttribute("role","menuitem");
-  button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
-  list.appendChild(button);
+const topGroups=[
+ {label:"01 — CRYPY INFINYT",root:"CRYPY-INFINYT"},
+ {label:"02 — CRYPY NEWS",root:"CRYPY-NEWS"},
+ {label:"03 — ESQUADRÃO DAS CORES",root:"ESQUADRÃO-DAS-CORES"},
+ {label:"04 — CRYPY ACADEMY",root:"CRYPY-ACADEMY"},
+ {label:"05 — BIOGRAFIA",root:"BIOGRAFIA"},
+ {label:"06 — MUSEU DIGITAL",root:"MUSEU-DIGITAL"},
+ {label:"07 — ART FIGURE / MARKETPLACE",root:"ART-FIGURE-MARKETPLACE"},
+ {label:"08 — NFT COLLECTION",root:"NFT-COLLECTION"},
+ {label:"09 — CRYPY GAMES",root:"CRYPY-GAMES-ARCADE"},
+ {label:"10 — BABY IA",root:"BABY-IA"},
+ {label:"11 — CRYPY COIN",root:"CRYPY-COIN"},
+ {label:"12 — CONTATO",root:"CONTATO"},
+ {label:"13 — WHITE PAPER",match:/white[-_ ]?paper.*\.html?$/i}
+];
+function pathsForGroup(group){
+ let paths;
+ if(group.paths) paths=group.paths.filter(path=>entries.some(entry=>entry.type==="blob"&&entry.path===path));
+ else paths=entries.filter(entry=>entry.type==="blob"&&
+   (group.root?entry.path.startsWith(group.root+"/"):true)&&
+   (!group.match||group.match.test(entry.path))&&/\.html?$/i.test(entry.path))
+   .map(entry=>entry.path);
+ return paths.filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
+}
+function populateTree(container,groups,style){
+ container.replaceChildren();
+ groups.forEach(group=>{
+  const paths=pathsForGroup(group);
+  const details=document.createElement("details");
+  details.className=style==="sidebar"?"cp-side-group":"cp-menu-group";
+  const summary=document.createElement("summary");
+  summary.textContent=group.label+" ("+paths.length+" HTML)";
+  details.appendChild(summary);
+  const list=document.createElement("div");
+  list.className=style==="sidebar"?"cp-children":"cp-menu-pages";
+  paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
+   const button=document.createElement("button");
+   button.type="button";
+   const relative=group.root&&path.startsWith(group.root+"/")?path.slice(group.root.length+1):path;
+   button.textContent=relative.replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
+   button.title=path;
+   if(style!=="sidebar")button.setAttribute("role","menuitem");
+   button.addEventListener("click",()=>{
+    openFile(path,group.label+" · "+button.textContent);
+    container.querySelectorAll(".cp-active").forEach(item=>item.classList.remove("cp-active"));
+    button.classList.add("cp-active");
+    if(style==="sidebar"){
+     shell.classList.remove("cp-tree-open");
+     treeToggle.setAttribute("aria-expanded","false");
+    }
+   });
+   list.appendChild(button);
+  });
+  details.appendChild(list);
+  container.appendChild(details);
  });
- details.appendChild(list);
- menu.appendChild(details);
-});
+}
+populateTree(tree,sideGroups,"sidebar");
+populateTree(menu,topGroups,"menu");
 menuButton.addEventListener("click",()=>{
  const open=menu.classList.toggle("cp-open");
  menuButton.setAttribute("aria-expanded",String(open));
@@ -2352,59 +2388,7 @@ document.addEventListener("click",e=>{
   menu.classList.remove("cp-open");menuButton.setAttribute("aria-expanded","false");
  }
 });
-const rootNode={name:"",path:"",kind:"tree",children:new Map()};
-const officialTreeItems=[
- ["CRYPY INFINYT","index5.html"],
- ["CRYPY NEWS","CRYPY-NEWS/crypy-news-market-live.html"],
- ["ESQUADRÃO DAS CORES","index2.html"],
- ["CRYPY ACADEMY","CRYPY-ACADEMY/academia.html"],
- ["BIOGRAFIA","__UNAVAILABLE_BIOGRAFIA__"],
- ["MUSEU DIGITAL","MUSEU-DIGITAL/museu-digital-live.html"],
- ["ART FIGURE / MARKETPLACE","ART-FIGURE-MARKETPLACE/art-figure.html"],
- ["NFT COLLECTION","NFT-COLLECTION/nft-hub.html"],
- ["CRYPY GAMES","CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],
- ["BABY IA","BABY-IA/centro.html"],
- ["CRYPY COIN","__UNAVAILABLE_CRYPY_COIN__"],
- ["CONTATO","CONTATO/CONTATO.html"],
- ["WHITE PAPER","__UNAVAILABLE_WHITE_PAPER__"]
-];
-const indexLabels=Object.fromEntries(officialTreeItems.map(([label,path])=>[path,label]));
-const indexOrder=officialTreeItems.map(([,path])=>path);
-for(const [label,path] of officialTreeItems){
- const unavailable=path.startsWith("__UNAVAILABLE_");
- const node={name:label,path,kind:"blob",children:new Map(),unavailable};
- rootNode.children.set(path,node);
-}
-function makeNode(node){
- const b=document.createElement("button");
- b.type="button";
- b.textContent=indexLabels[node.path]||node.name;
- b.title=node.unavailable?"HTML oficial ainda não localizado no repositório":node.path;
- if(node.unavailable){b.disabled=true;b.setAttribute("aria-disabled","true");b.title+=" · item mantido na lista oficial, sem destino clicável";}
- else{
-  if(node.path==="CRYPY-NEWS/crypy-news-market-live.html")b.classList.add("cp-market-live");
-  b.addEventListener("click",()=>{
-   openFile(node.path,node.path);
-   tree.querySelectorAll(".cp-active").forEach(x=>x.classList.remove("cp-active"));
-   b.classList.add("cp-active");
-  });
- }
- return b;
-}
-const topChildren=[...rootNode.children.values()];
-topChildren.forEach(node=>tree.appendChild(makeNode(node)));
-official.forEach(([label,path])=>{
- const details=tree.querySelector('details[data-path="'+CSS.escape(path)+'"]');
- if(details){
-  details.dataset.official="true";
-  const summary=details.querySelector(":scope > summary");
-  if(summary)summary.title="Área oficial: "+label;
-  return;
- }
- const fileButton=[...tree.querySelectorAll("button[title]")].find(b=>b.title===path);
- if(fileButton)fileButton.title="Área oficial: "+label+" · "+path;
-});
-}
+
 initializePortal().catch(error=>{
  const target=document.getElementById("crypy-portal-tree");
  if(target){const message=document.createElement("div");message.style.cssText="padding:12px;color:#ffb4a2;font-size:11px;white-space:normal";message.textContent="FALHA AO SINCRONIZAR COM GITHUB: "+error.message;target.replaceChildren(message);}
