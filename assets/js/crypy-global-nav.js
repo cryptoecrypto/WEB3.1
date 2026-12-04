@@ -21,6 +21,22 @@
     quantumSync.dataset.crypyQuantumSync = "true";
     (document.head || document.documentElement).appendChild(quantumSync);
   }
+  // Barramento BABY: registro dos 13 agentes e LUCY, com permissões fechadas por padrão.
+  if (!document.querySelector('script[data-baby-colony-orchestrator="true"]')) {
+    var colonyBus = document.createElement("script");
+    colonyBus.src = new URL("assets/js/baby-colony-orchestrator.js", siteRoot).href;
+    colonyBus.defer = true;
+    colonyBus.dataset.babyColonyOrchestrator = "true";
+    (document.head || document.documentElement).appendChild(colonyBus);
+  }
+  // Feed público CRYPY NEWS: dados produzidos pelo coletor agendado do repositório.
+  if (!document.querySelector('script[data-crypy-news-feed="true"]')) {
+    var newsFeed = document.createElement("script");
+    newsFeed.src = new URL("assets/js/crypy-news-feed.js", siteRoot).href;
+    newsFeed.defer = true;
+    newsFeed.dataset.crypyNewsFeed = "true";
+    (document.head || document.documentElement).appendChild(newsFeed);
+  }
   // Menu superior: conecta-se ao botão MENU existente, sem criar outro botão na HOME.
   if (!document.querySelector('script[data-crypy-top-menu="14"]')) {
     var topMenu = document.createElement("script");
