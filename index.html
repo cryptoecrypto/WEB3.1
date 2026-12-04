@@ -2291,13 +2291,13 @@ tree.addEventListener("click",event=>{
 const indexBackupToggle=document.createElement("button");
 indexBackupToggle.id="crypy-index-backup-toggle";
 indexBackupToggle.type="button";
-indexBackupToggle.textContent="INDEX BACKUP  ＋";
+indexBackupToggle.textContent="PÁGINAS  ＋";
 indexBackupToggle.setAttribute("aria-expanded","false");
 const indexBackupPanel=document.createElement("aside");
 indexBackupPanel.id="crypy-index-backup-panel";
-indexBackupPanel.setAttribute("aria-label","Menu de nove índices de backup");
+indexBackupPanel.setAttribute("aria-label","Menu das nove páginas principais");
 const indexBackupTitle=document.createElement("h3");
-indexBackupTitle.textContent="INDEX BACKUP · 9 ARQUIVOS";
+indexBackupTitle.textContent="PÁGINAS PRINCIPAIS · 9 ARQUIVOS";
 const indexBackupClose=document.createElement("button");
 indexBackupClose.id="crypy-index-backup-close";
 indexBackupClose.type="button";
@@ -2362,7 +2362,7 @@ const menuGroups=[
  {label:"10 — BABY-IA",root:"BABY-IA"},
  {label:"11 — CRYPY-COIN",root:"CRYPY-COIN",exclude:["CRYPY-COIN/white-paper.html"]},
  {label:"12 — CONTATO",root:"CONTATO"},
- {label:"13 — WHITE PAPER",paths:["CRYPY-COIN/white-paper.html"]}
+ {label:"13 — WHITE PAPER",paths:["CRYPY-COIN/white-paper.html"],itemLabels:{"CRYPY-COIN/white-paper.html":"WHITE PAPER"}}
 ];
 menuGroups.forEach(group=>{
  const paths=group.paths||entries
@@ -2379,7 +2379,7 @@ menuGroups.forEach(group=>{
  paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
   const button=document.createElement("button");
   button.type="button";
-  button.textContent=(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
+  button.textContent=(group.itemLabels&&group.itemLabels[path])||(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
   button.title=path;
   button.setAttribute("role","menuitem");
   button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
