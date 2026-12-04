@@ -50,6 +50,7 @@ jobs:
           node --check assets/js/baby-global-chat.js
           node --check assets/js/baby-research.js
           node --check assets/js/baby-knowledge-sync.js
+          node --check assets/js/baby-colony-orchestrator.js
           node --check dev/micro-clock.js
       - name: Testar núcleo BABY, permissões e pesquisa externa
         run: node --test crypy-server-bridge/test/ CRYPY-13-CHATBOOTS/tests/
