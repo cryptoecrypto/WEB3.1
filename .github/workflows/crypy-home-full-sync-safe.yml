@@ -9,6 +9,9 @@ on:
       - "scripts/sincronizar-crypy-global.mjs"
       - "scripts/validar-crypy-global.mjs"
       - "scripts/validar-baby-chat-inline.mjs"
+      - "scripts/sync-crypy-news.mjs"
+      - "scripts/lib/crypy-news-parser.mjs"
+      - "scripts/test-crypy-news-parser.mjs"
       - "assets/js/**"
       - "dev/micro-clock.js"
   pull_request:
@@ -39,6 +42,9 @@ jobs:
           node --check scripts/sincronizar-crypy-global.mjs
           node --check scripts/validar-crypy-global.mjs
           node --check scripts/validar-baby-chat-inline.mjs
+          node --check scripts/sync-crypy-news.mjs
+          node --check scripts/lib/crypy-news-parser.mjs
+          node --check scripts/test-crypy-news-parser.mjs
           node --check assets/js/crypy-global-nav.js
           node --check assets/js/crypy-global-runtime.js
           node --check assets/js/baby-global-chat.js
@@ -47,6 +53,8 @@ jobs:
           node --check dev/micro-clock.js
       - name: Testar núcleo BABY, permissões e pesquisa externa
         run: node --test crypy-server-bridge/test/ CRYPY-13-CHATBOOTS/tests/
+      - name: Testar parser e filtros de notícias
+        run: node --test scripts/test-crypy-news-parser.mjs
       - name: Aplicar sincronização global com proteção das HDs
         run: node scripts/sincronizar-crypy-global.mjs --index-only
       - name: Validar scripts inline do BABY
