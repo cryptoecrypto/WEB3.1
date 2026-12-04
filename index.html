@@ -2433,6 +2433,21 @@ initializePortal().catch(error=>{
 #crypy-portal-shell.zodiac-layout-pisces{--z-radius:26px}
 #crypy-portal-shell .crypy-zodiac-tab,#crypy-portal-shell #crypy-zodiac-theme-open{border-radius:var(--z-radius)}
 @media(max-width:760px){#crypy-zodiac-tabs{order:5;flex-basis:100%;max-width:100%}#crypy-zodiac-theme-panel{top:12px;right:10px}}
+
+/* Fechar painel de temas e guias individuais */
+#crypy-zodiac-theme-panel{padding-top:48px}
+#crypy-zodiac-theme-panel .crypy-theme-close{position:absolute;right:10px;top:8px;width:34px;height:34px;border:1px solid var(--z-border);border-radius:9px;background:var(--z-panel2);color:var(--z-text);font-size:25px;line-height:1;cursor:pointer;z-index:2}
+#crypy-zodiac-tabs .crypy-zodiac-tab-wrap{display:inline-flex;align-items:stretch;flex:0 0 auto;max-width:220px;border:1px solid var(--z-border);border-radius:10px 10px 3px 3px;overflow:hidden}
+#crypy-zodiac-tabs .crypy-zodiac-tab-wrap .crypy-zodiac-tab{border:0;border-radius:0;min-width:0;max-width:185px}
+#crypy-zodiac-tabs .crypy-zodiac-tab-close{flex:0 0 30px;border:0;border-left:1px solid var(--z-border);background:var(--z-panel2);color:var(--z-text);font-size:21px;line-height:1;cursor:pointer;touch-action:manipulation}
+#crypy-zodiac-tabs .crypy-zodiac-tab-close:hover,#crypy-zodiac-theme-panel .crypy-theme-close:hover{background:var(--z-accent);color:#07130c}
+#crypy-zodiac-tabs .crypy-zodiac-tab[aria-current=true]{background:var(--z-accent);color:#07130c}
+@media(max-width:760px){
+ #crypy-zodiac-tabs{min-width:0;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+ #crypy-zodiac-tabs .crypy-zodiac-tab-close{min-width:34px;min-height:38px}
+ #crypy-zodiac-theme-panel{max-height:calc(100dvh - 24px);padding-top:48px}
+}
+
 </style>
 <script id="crypy-zodiac-browser-runtime">
 (function(){
@@ -2455,8 +2470,9 @@ const tabs=document.createElement("nav");tabs.id="crypy-zodiac-tabs";tabs.setAtt
 const themeOpen=document.createElement("button");themeOpen.id="crypy-zodiac-theme-open";themeOpen.type="button";themeOpen.textContent="TEMAS ⚙";
 topbar.append(tabs,themeOpen);
 const panel=document.createElement("section");panel.id="crypy-zodiac-theme-panel";panel.setAttribute("aria-label","PERSONALIZAR TEMA");
+const panelClose=document.createElement("button");panelClose.type="button";panelClose.className="crypy-theme-close";panelClose.textContent="×";panelClose.setAttribute("aria-label","Fechar painel de temas");panelClose.title="Fechar";panelClose.addEventListener("click",()=>panel.classList.remove("open"));
 panel.innerHTML='<h2>PERSONALIZAR WEB3.1</h2><label>LAYOUT ZODIACAL<select id="zodiac-layout"></select></label><label>TEMA<select id="zodiac-mode"><option value="dark">ESCURO</option><option value="light">CLARO</option><option value="custom">PERSONALIZADO</option></select></label><div class="zodiac-colors"><label>FUNDO<input id="zodiac-bg" type="color" value="#070b0a"></label><label>PAINÉIS<input id="zodiac-panel" type="color" value="#101816"></label><label>TEXTO<input id="zodiac-text" type="color" value="#e8fff2"></label><label>DESTAQUE<input id="zodiac-accent" type="color" value="#37f58b"></label></div><label>FONTE<select id="zodiac-font"><option value="system-ui,sans-serif">PADRÃO</option><option value="Arial,sans-serif">ARIAL</option><option value="Georgia,serif">GEORGIA</option><option value="Verdana,sans-serif">VERDANA</option><option value="monospace">MONO</option></select></label><div class="zodiac-actions"><button type="button" id="zodiac-reset">RESTAURAR</button><button type="button" class="primary" id="zodiac-save">SALVAR TEMA</button></div>';
-document.body.appendChild(panel);
+panel.prepend(panelClose);document.body.appendChild(panel);
 const $=id=>document.getElementById(id);
 zodiac.forEach(([label,key])=>{const o=document.createElement("option");o.value=key;o.textContent=label; $("zodiac-layout").appendChild(o)});
 function setVars(v){const root=document.documentElement;root.style.setProperty("--z-bg",v.bg);root.style.setProperty("--z-panel",v.panel);root.style.setProperty("--z-panel2",v.panel2||v.panel);root.style.setProperty("--z-text",v.text);root.style.setProperty("--z-accent",v.accent);root.style.setProperty("--z-border",v.border||v.accent);root.style.setProperty("--z-font",v.font||"system-ui,sans-serif");}
@@ -2474,12 +2490,32 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")panel.classList.remo
 try{const saved=JSON.parse(localStorage.getItem("crypy-web31-user-theme-v1")||"null");apply(saved&&saved.layout? saved:preset("taurus"));}catch(e){apply(preset("taurus"));}
 const menuNames={"01 — CRYPY QUANTUM":"CRYPY QUANTUM","02 — CRYPY INFINYT":"CRYPY INFINYT","03 — NFT-COLLECTION":"NFT COLLECTION","04 — ESQUADRÃO DAS CORES":"ESQUADRÃO CORES","05 — CRYPY ACADEMY":"CRYPY ACADEMY","06 — BIOGRAFIA":"BIOGRAFIA","07 — CRYPY NEWS":"CRYPY NEWS","08 — MUSEU DIGITAL":"MUSEU DIGITAL","09 — ART-FIGURE / MARKETPLACE":"ART FIGURE","10 — CRYPY GAMES-DESAFIO":"CRYPY GAMES","11 — SOCIAL-CRYPYKUT":"SOCIAL","12 — BABY I.A.":"BABY IA","13 — WHITE PAPER":"WHITE PAPER","14 — CONTATO":"CONTATO","15 — CRYPY GOD OF MATRIX":"GOD MATRIX","16 — BLOG":"BLOG"};
 function shortenMenus(){document.querySelectorAll("#crypy-portal-menu-list summary").forEach(el=>{const t=el.textContent.replace(/ \(\d+ HTML\)$/,"");if(menuNames[t])el.textContent=menuNames[t];});document.querySelectorAll("#crypy-portal-tree button").forEach(el=>{const t=el.textContent.trim();if(t==="01 — HOME OFICIAL · COLMEIA WEB3.1")el.textContent="HOME WEB3.1";else if(t==="02 — ESQUADRÃO DAS CORES")el.textContent="ESQUADRÃO CORES";else if(t==="03 — CRYPY WEB3.1")el.textContent="CRYPY WEB3.1";else if(t==="04 — NFT HUB 3D")el.textContent="NFT HUB";else if(t==="05 — CRYPY INFINYT · HOME MATRIX")el.textContent="INFINYT MATRIX";else if(t==="06 — CRYPY MARKET NEWS")el.textContent="MARKET NEWS";else if(t==="07 — CRYPY INFINYT · EDIÇÃO 2")el.textContent="INFINYT 2";else if(t==="08 — COLMEIA + WEB3.1")el.textContent="COLMEIA WEB3.1";else if(t==="09 — PAINEL RGB QUANTUM")el.textContent="PAINEL RGB";});}
-const homeTab=()=>{const existing=tabs.querySelector('[data-home="1"]');if(existing)return existing;const b=document.createElement("button");b.className="crypy-zodiac-tab";b.textContent="HOME";b.dataset.home="1";b.setAttribute("aria-current","true");b.addEventListener("click",()=>{const home=document.getElementById("crypy-portal-home"),frame=document.getElementById("crypy-portal-frame");if(home&&frame){frame.classList.remove("cp-visible");home.classList.remove("cp-hidden");frame.removeAttribute("src");}document.getElementById("crypy-portal-current").textContent="HOME · INDEX.HTML";activate(b);});tabs.appendChild(b);return b;};
-function activate(btn){tabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-current",String(x===btn)));}
+function makeTab(label,isHome){
+ const wrap=document.createElement("span");wrap.className="crypy-zodiac-tab-wrap";
+ const b=document.createElement("button");b.className="crypy-zodiac-tab";b.textContent=label;b.dataset.home=isHome?"1":"0";b.setAttribute("aria-current","false");
+ if(!isHome){b.dataset.label=label;b.title=label;}
+ b.addEventListener("click",()=>{
+  if(isHome){const home=document.getElementById("crypy-portal-home");if(frame){frame.classList.remove("cp-visible");frame.removeAttribute("src");}if(home)home.classList.remove("cp-hidden");current.textContent="HOME · INDEX.HTML";}
+  else if(b.dataset.src){frame.src=b.dataset.src;document.getElementById("crypy-portal-home").classList.add("cp-hidden");frame.classList.add("cp-visible");}
+  activate(b);
+ });
+ const close=document.createElement("button");close.type="button";close.className="crypy-zodiac-tab-close";close.textContent="×";close.setAttribute("aria-label","Fechar guia "+label);close.title="Fechar guia";
+ close.addEventListener("click",e=>{e.stopPropagation();const wasActive=b.getAttribute("aria-current")==="true";wrap.remove();if(wasActive)homeTab().click();});
+ wrap.append(b,close);tabs.appendChild(wrap);return b;
+}
+const homeTab=()=>tabs.querySelector('[data-home="1"]')||makeTab("HOME",true);
+function activate(btn){tabs.querySelectorAll(".crypy-zodiac-tab").forEach(x=>x.setAttribute("aria-current",String(x===btn)));}
 homeTab();
 const current=document.getElementById("crypy-portal-current");
 const frame=document.getElementById("crypy-portal-frame");
-function syncTab(){if(!current)return;const label=(current.textContent||"PÁGINA").split(" · ").pop().trim().toLocaleUpperCase("pt-BR");let b=[...tabs.querySelectorAll("button")].find(x=>x.dataset.label===label);if(!b){b=document.createElement("button");b.className="crypy-zodiac-tab";b.dataset.label=label;b.textContent=label.split(/\s+/).slice(0,2).join(" ");b.title=label;b.addEventListener("click",()=>{if(b.dataset.home==="1"){homeTab().click();return;}if(b.dataset.src){frame.src=b.dataset.src;document.getElementById("crypy-portal-home").classList.add("cp-hidden");frame.classList.add("cp-visible");}activate(b);});tabs.appendChild(b);}if(frame&&frame.getAttribute("src"))b.dataset.src=frame.getAttribute("src");activate(b);}
+function syncTab(){
+ if(!current)return;
+ const label=(current.textContent||"PÁGINA").split(" · ").pop().trim().toLocaleUpperCase("pt-BR");
+ let b=[...tabs.querySelectorAll(".crypy-zodiac-tab")].find(x=>x.dataset.label===label);
+ if(!b)b=makeTab(label,false);
+ if(frame&&frame.getAttribute("src"))b.dataset.src=frame.getAttribute("src");
+ activate(b);
+}
 const observer=new MutationObserver(()=>{shortenMenus();if(frame&&frame.classList.contains("cp-visible"))syncTab();});
 observer.observe(current,{childList:true,subtree:true,characterData:true});
 const frameObserver=new MutationObserver(syncTab);if(frame)frameObserver.observe(frame,{attributes:true,attributeFilter:["src","class"]});
