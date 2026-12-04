@@ -32,11 +32,11 @@ jobs:
         run: |
           mkdir -p /tmp/crypy-news
           cp assets/data/crypy-news-feed.json /tmp/crypy-news/crypy-news-feed.json
-          git fetch origin automation/crypy-news-feed || true
-          if git show-ref --verify --quiet refs/remotes/origin/automation/crypy-news-feed; then
-            git checkout -B automation/crypy-news-feed origin/automation/crypy-news-feed
+          git fetch origin crypy-news-feed || true
+          if git show-ref --verify --quiet refs/remotes/origin/crypy-news-feed; then
+            git checkout -B crypy-news-feed origin/crypy-news-feed
           else
-            git checkout --orphan automation/crypy-news-feed
+            git checkout --orphan crypy-news-feed
             git rm -rf . || true
           fi
           mkdir -p assets/data
@@ -49,4 +49,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(news): atualizar feed público CRYPY NEWS"
-          git push origin HEAD:refs/heads/automation/crypy-news-feed
+          git push origin HEAD:refs/heads/crypy-news-feed
