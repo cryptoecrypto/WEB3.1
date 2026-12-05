@@ -2176,24 +2176,38 @@ if(window.__CRYPY_WEB31_PORTAL__)return;
 window.__CRYPY_WEB31_PORTAL__=true;
 async function loadRepositoryEntries(){
  const cacheKey="crypy-web31-tree-main-v1";
+ let cachedEntries=null;
  try{
   const cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null");
-  if(cached&&Array.isArray(cached.entries)&&Date.now()-cached.savedAt<120000)return cached.entries;
+  if(cached&&Array.isArray(cached.entries)){
+   cachedEntries=cached.entries;
+   if(Date.now()-cached.savedAt<120000)return cachedEntries;
+  }
  }catch(_){}
- const response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/git/trees/main?recursive=1",{
-  headers:{Accept:"application/vnd.github+json"}
- });
- if(!response.ok)throw new Error("GitHub respondeu HTTP "+response.status);
- const data=await response.json();
- if(data.truncated)throw new Error("GitHub retornou uma árvore incompleta; a sincronização foi interrompida.");
- if(!Array.isArray(data.tree))throw new Error("Resposta da árvore do GitHub inválida.");
- const current=data.tree.filter(item=>(item.type==="tree"||item.type==="blob")&&typeof item.path==="string")
-  .map(item=>({path:item.path,type:item.type}));
- try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),entries:current}));}catch(_){}
- return current;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),7000);
+ try{
+  const response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/git/trees/main?recursive=1",{
+   headers:{Accept:"application/vnd.github+json"},
+   signal:controller.signal
+  });
+  if(!response.ok)throw new Error("GitHub respondeu HTTP "+response.status);
+  const data=await response.json();
+  if(data.truncated)throw new Error("GitHub retornou uma árvore incompleta; a sincronização foi interrompida.");
+  if(!Array.isArray(data.tree))throw new Error("Resposta da árvore do GitHub inválida.");
+  const current=data.tree.filter(item=>(item.type==="tree"||item.type==="blob")&&typeof item.path==="string")
+   .map(item=>({path:item.path,type:item.type}));
+  try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),entries:current}));}catch(_){}
+  return current;
+ }catch(error){
+  if(cachedEntries)return cachedEntries;
+  throw new Error(error&&error.name==="AbortError"?"Tempo limite ao sincronizar a árvore do GitHub (7s).":error.message);
+ }finally{
+  clearTimeout(timeout);
+ }
 }
 async function initializePortal(){
- const entries=await loadRepositoryEntries();
+ let entries=[];
 const official=[
  ["CRYPY INFINYT","CRYPY-INFINYT"],
  ["CRYPY NEWS","CRYPY-NEWS"],
@@ -2326,6 +2340,14 @@ document.body.append(indexBackupToggle,indexBackupPanel);
 
 const originalRoot=document.getElementById("root");
 if(originalRoot)home.appendChild(originalRoot);
+try{
+ entries=await loadRepositoryEntries();
+}catch(error){
+ const fallbackPaths=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
+ entries=fallbackPaths.map(path=>({path,type:"blob"}));
+ current.textContent="HOME · INDEX.HTML · MODO DE CONTINGÊNCIA";
+ current.title="A árvore do GitHub não respondeu: "+error.message;
+}
 function showHome(){
  frame.classList.remove("cp-visible");
  home.classList.remove("cp-hidden");
