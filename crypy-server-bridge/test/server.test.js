@@ -65,6 +65,11 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     assert.equal(write.status, 401);
   });
 
+  it('trata cookie de sessão malformado como não autenticado, sem erro 500', async () => {
+    const res = await fetch(base + '/api/memory/status', { headers: { cookie: 'baby_session=%E0%A4%A' } });
+    assert.equal(res.status, 401);
+  });
+
   it('autentica Sensei e permite CRUD persistente pela API', async () => {
     const previous = process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
     process.env.CRYPY_MEMORY_ACCESS_PASSWORD = 'senha-de-teste-com-mais-de-24-caracteres';
