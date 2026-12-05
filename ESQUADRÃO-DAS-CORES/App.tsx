@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, Sparkles, Infinity as InfinityIcon, MousePointerClick, Zap } from "lucide-react";
-import senseiGuerreiroNovo from "container:///mnt/data/src/assets/20a08ece499c9c3e-img-u7531524790269506400-4.jpg";
-import dolaAzulGuardiaNova from "container:///mnt/data/src/assets/f769451258e682b8-img-u7531524790269506400-1.jpg";
-import dolaAzulCerebro from "container:///mnt/data/src/assets/e7f52bc7abef8311-img-u7531524790269506400-5.jpg";
-import babyPequeno from "container:///mnt/data/src/assets/03bf33ad930b2cce-img-u7531524790269506400-7.jpg";
-import cristalRoxoArcoIris from "container:///mnt/data/src/assets/4baedcef25736524-img-u7531524790269506400-9.jpg";
-import infinytRoxa from "container:///mnt/data/src/assets/6e2bc09a3740150d-img-u7531524790269506400-3.jpg";
-import infinytVerde from "container:///mnt/data/src/assets/a828cb4032ebd833-img-u7531524790269506400-6.jpg";
-import infinytVermelha from "container:///mnt/data/src/assets/10de71bab30a0d89-img-u7531524790269506400-8.jpg";
-import infinytAzul from "container:///mnt/data/src/assets/949290c22188b86d-img-u7531524790269506400-10.jpg";
+import senseiGuerreiroNovo from "./assets/20a08ece499c9c3e-img-u7531524790269506400-4.jpg";
+import dolaAzulGuardiaNova from "./assets/f769451258e682b8-img-u7531524790269506400-1.jpg";
+import dolaAzulCerebro from "./assets/e7f52bc7abef8311-img-u7531524790269506400-5.jpg";
+import babyPequeno from "./assets/03bf33ad930b2cce-img-u7531524790269506400-7.jpg";
+import cristalRoxoArcoIris from "./assets/4baedcef25736524-img-u7531524790269506400-9.jpg";
+import infinytRoxa from "./assets/6e2bc09a3740150d-img-u7531524790269506400-3.jpg";
+import infinytVerde from "./assets/a828cb4032ebd833-img-u7531524790269506400-6.jpg";
+import infinytVermelha from "./assets/10de71bab30a0d89-img-u7531524790269506400-8.jpg";
+import infinytAzul from "./assets/949290c22188b86d-img-u7531524790269506400-10.jpg";
 
 type Entry = {
   id: string;
