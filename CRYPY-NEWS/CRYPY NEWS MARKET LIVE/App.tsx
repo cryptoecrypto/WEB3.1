@@ -106,8 +106,23 @@ function formatEdition(iso: string) {
   const d = new Date(iso + "T12:00:00");
   return d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 }
+// BABY — rota real do núcleo (crypy-server-bridge/src/server.js: POST /api/memory/records).
+// Antes: fetch("actions") — endpoint que não existe em nenhum repo.
+// Base e token seguem o padrão do widget baby-server-bridge.js: URL em
+// localStorage "crypy_server_url" (padrão: Railway do HD-MATRIZ) e token em
+// sessionStorage "crypy_server_token". Sem sessão/token o servidor responde
+// 401 e o erro segue o fluxo existente. Limite conhecido: records.list
+// retorna toda a memória — o servidor ainda não filtra por coleção.
+function babyApiBase() {
+  const saved = typeof localStorage !== "undefined" ? localStorage.getItem("crypy_server_url") : null;
+  return (saved || "https://baby-site-auth-production.up.railway.app").replace(/\/+$/, "");
+}
+function babyApiToken() {
+  return typeof sessionStorage !== "undefined" ? sessionStorage.getItem("crypy_server_token") || "" : "";
+}
 async function api(action: string, args: Record<string, unknown>) {
-  const res = await fetch("actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
+  const token = babyApiToken();
+  const res = await fetch(babyApiBase() + "/api/memory/records", { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, credentials: "include", body: JSON.stringify({ action, args }) });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json.error) throw new Error(json.error || `Falha ao salvar (${res.status})`);
   return json.data;
@@ -389,10 +404,16 @@ export default function App() {
 
             <section className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
               <h2 className="font-semibold">Perfis</h2>
+              {/* Perfis oficiais — URLs verificadas em CONTATO/App.tsx. YouTube não tem URL no repo e segue sem link. */}
               <div className="mt-3 flex justify-between gap-2">
-                {[{ label: "YouTube", icon: <Youtube className="h-5 w-5" />, color: "#ea4335" }, { label: "X", icon: <Twitter className="h-5 w-5" />, color: "#e8eaed" }, { label: "Instagram", icon: <Instagram className="h-5 w-5" />, color: "#e1306c" }, { label: "Facebook", icon: <Facebook className="h-5 w-5" />, color: "#8ab4f8" }].map((p) => (
-                  <button key={p.label} onClick={() => setProfile(`Perfil selecionado: ${p.label}`)} className="flex flex-col items-center gap-1"><span className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line)]" style={{ color: p.color }}>{p.icon}</span><span className="text-xs text-[var(--muted)]">{p.label}</span></button>
-                ))}
+                {[{ label: "YouTube", icon: <Youtube className="h-5 w-5" />, color: "#ea4335", href: null }, { label: "X", icon: <Twitter className="h-5 w-5" />, color: "#e8eaed", href: "https://x.com/cryptosubc" }, { label: "Instagram", icon: <Instagram className="h-5 w-5" />, color: "#e1306c", href: "https://www.instagram.com/cryptoecryptosubc" }, { label: "Facebook", icon: <Facebook className="h-5 w-5" />, color: "#8ab4f8", href: "https://www.facebook.com/profile.php?id=61596597954094" }].map((p) => {
+                  const inner = (<><span className="grid h-12 w-12 place-items-center rounded-full border border-[var(--line)]" style={{ color: p.color }}>{p.icon}</span><span className="text-xs text-[var(--muted)]">{p.label}</span></>);
+                  return p.href ? (
+                    <a key={p.label} href={p.href} target="_blank" rel="noreferrer" onClick={() => setProfile(`Perfil oficial: ${p.label}`)} className="flex flex-col items-center gap-1">{inner}</a>
+                  ) : (
+                    <button key={p.label} onClick={() => setProfile(`Perfil selecionado: ${p.label}`)} className="flex flex-col items-center gap-1">{inner}</button>
+                  );
+                })}
               </div>
               <p className="mt-3 text-sm text-[var(--muted)]">{profile}</p>
               <div className="mt-3 flex gap-3 text-xs text-[var(--muted)]"><span className="flex items-center gap-1"><Eye className="h-3 w-3" /> Edição diária</span><span className="flex items-center gap-1"><MessageSquare className="h-3 w-3" /> Comentários na página</span></div>
