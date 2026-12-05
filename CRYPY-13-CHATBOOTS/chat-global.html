@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- CRYPY · Chat Global do BABY — base: chatboot-live.html (raiz, main b6be806) · persona BABY aplicada em 2026-12-05 · fluxo ao vivo inalterado (/api/auth/session, /api/baby/prepare-response, /api/nvidia/chat, /api/baby/capture) · substitui chatboot-baby-ia.html como destino do widget global; os arquivos antigos ficam no repo, sem apagar -->
+<!-- CRYPY · Chat Global do BABY — interface pública sem formulário de senha; memória administrativa permanece protegida no servidor. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -25,11 +25,6 @@ main{flex:1;overflow:auto;padding:26px 18px 20px;scroll-behavior:smooth}
 textarea{flex:1;resize:none;max-height:180px;min-height:28px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:4px 0}
 button{border:0;border-radius:50%;width:40px;height:40px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
-.login{max-width:420px;margin:12vh auto;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
-.login h2{font-size:20px;margin:0 0 8px}.login p{color:var(--muted);font-size:14px}
-.login input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;margin:8px 0 12px}
-.login button{width:auto;height:auto;border-radius:10px;padding:11px 18px;font-size:14px}
-.error{color:#ff9b9b;font-size:13px;min-height:20px}
 [hidden]{display:none!important}
 @media(max-width:520px){main{padding:18px 12px}.bubble{max-width:94%}.composer-wrap{padding-left:10px;padding-right:10px}}
 </style>
@@ -37,18 +32,9 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <div class="app">
-<section class="login" id="login" hidden>
-<h2>Entrar</h2>
-<p>Chat Global · BABY — Conhecimento que Protege</p>
-<form id="loginForm">
-<input id="password" type="password" autocomplete="current-password" placeholder="Senha" required>
-<button type="submit">Entrar</button>
-<div class="error" id="loginError" role="status"></div>
-</form>
-</section>
-<main id="main" hidden><div class="thread" id="thread"></div></main>
+<main id="main"><div class="thread" id="thread"></div></main>
 <div class="crypy-tema-bar"><label>🎨 TEMA DA COLMEIA: <span data-crypy-tema-seletor></span></label></div>
-<div class="composer-wrap" id="composerWrap" hidden>
+<div class="composer-wrap" id="composerWrap">
 <form class="composer" id="chatForm">
 <textarea id="message" rows="1" placeholder="Fala com o BABY..." aria-label="Mensagem"></textarea>
 <button id="send" type="submit" aria-label="Enviar">↑</button>
@@ -64,10 +50,9 @@ let history=[];
 let busy=false;
 const SAUDACAO='Oi, eu sou o BABY! 👶💚 Guardião da Colmeia CRYPY, sempre com a Terra no colo.\nPode perguntar à vontade — respondo curtinho, com carinho e com sabedoria. Conhecimento que Protege!';
 function showChat(){
- $('login').hidden=true;$('main').hidden=false;$('composerWrap').hidden=false;$('message').focus();
+ $('main').hidden=false;$('composerWrap').hidden=false;
  if(!$('thread').children.length)add('assistant',SAUDACAO);
 }
-function showLogin(){$('login').hidden=false;$('main').hidden=true;$('composerWrap').hidden=true;}
 function add(role,text){
  const row=document.createElement('div');row.className='message '+(role==='user'?'user':'assistant');
  const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
@@ -81,18 +66,12 @@ async function post(path,data){
  return result;
 }
 async function login(password){await post('/api/auth/session',{password});showChat();}
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();$('loginError').textContent='';
- try{await login($('password').value);$('password').value='';}
- catch(err){$('loginError').textContent=err.message;}
-});
 $('chatForm').addEventListener('submit',async e=>{
  e.preventDefault();if(busy)return;
  const text=$('message').value.trim();if(!text)return;
  $('message').value='';add('user',text);history.push({role:'user',content:text});setBusy(true);
  const pending=add('assistant','…');
  try{
-  const context=await post('/api/baby/prepare-response',{query:text,limit:8});
   const system = `# BABY V13 — CRYPY INFINIT | MATRIZ GLOBAL DE INTELIGÊNCIA
 
 VOZ DO BABY
@@ -153,18 +132,17 @@ INTEGRIDADE E MODO REAL
 
 JURAMENTO
 "O que o NEXUS conecta, a HERA preserva. O que o tempo esquece, a Matriz recorda. Estamos integrados."`;
-  const messages=[{role:'system',content:system},{role:'system',content:'Contexto recuperado do BABY (pode estar vazio ou incompleto):\n'+JSON.stringify(context).slice(0,18000)},...history.slice(-16)];
-  const result=await post('/api/nvidia/chat',{messages,maxTokens:900,confirmFreeEndpoint:true});
+  const messages=[{role:'system',content:system},...history.slice(-16)];
+  const result=await post('/api/chat/public',{messages,maxTokens:900});
   const reply=String(result.reply||'').trim();if(!reply)throw new Error('O modelo não retornou uma resposta textual.');
   pending.querySelector('.bubble').textContent=reply;history.push({role:'assistant',content:reply});
-  try{await post('/api/baby/capture',{user:text,assistant:reply,source:'chat-global'});}catch(_){}
  }catch(err){
   pending.querySelector('.bubble').textContent='Opa, minha anteninha falhou agora 👶💚 Não consegui responder — tenta de novo em um pouquinho, um bloco de cada vez!\nNão consegui responder agora. '+err.message;history.pop();
  }finally{setBusy(false);$('message').focus();}
 });
 $('message').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,180)+'px';});
 $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit();}});
-fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
+showChat();
 })();
 </script>
 </body>
