@@ -81,7 +81,7 @@ if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.include
 if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
 if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
 if(!calendar.includes("crypy-events-calendar.json")) errors.push("Calendário global não está ligado aos eventos.");
-if(!babyChat.includes("BABY-IA/chatboot-baby-ia.html")) errors.push("Widget BABY aponta para destino inexistente.");
+if(!babyChat.includes("CRYPY-13-CHATBOOTS/chat-global.html")) errors.push("Widget BABY aponta para destino inexistente.");
 if(!babyKnowledge.includes("crypy-file-index.json")||!babyKnowledge.includes("existing.sourceSha === sourceSha")) errors.push("Indexador BABY não usa inventário público e cache incremental.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das páginas legadas não carrega a navegação global.");
 if(!fs.existsSync(path.join(root,"index.html"))) errors.push("HOME oficial index.html ausente.");

@@ -50,9 +50,10 @@
     listeners.slice().forEach(function (fn) { try { fn(data); } catch (_) {} });
   }
 
+  // O widget global abre o Chat Global do BABY; os chats antigos não são injetados.
   function loadBabyChat() {
     var path = String(location.pathname || "").toLowerCase();
-    var isBabyChat = /\/chatboot-baby-ia\.html$/.test(path);
+    var isBabyChat = /\/(chatboot-baby-ia|chat-global)\.html$/.test(path);
     if (isBabyChat || new URLSearchParams(location.search).get("embed") === "1") return;
     if (document.querySelector('script[data-crypy-baby-chat="true"]')) return;
     var chat = document.createElement("script");

@@ -49,7 +49,7 @@
     "nft-crypy-colecao-completa.html": "collection-crypy-nft.html",
     "CRYPYPASTA_NFT_EXHIBITION_COMPLEMENT.html": "crypy-nft-edition.html",
     "crypypasta-darkness.html": "nft-darkness.html",
-    "baby-consulta.html": "chatboot-baby-ia.html",
+    "baby-consulta.html": "../CRYPY-13-CHATBOOTS/chat-global.html",
     "baby.html": "../baby-ia/centro.html",
     "hd_oculto_baby_v13.html": "hd-baby-ia.html",
     "biografia.html": "../biografia/historia.html",
