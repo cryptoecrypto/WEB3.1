@@ -10,11 +10,13 @@ import { PolicyError } from './policy.js';
 
 const MAX_BODY = 1024 * 1024;
 const SESSION_TTL = 8 * 60 * 60 * 1000;
+const MAX_SESSIONS = 5000;
 
 function cookieValue(req, name) {
   const raw = req.headers.cookie || '';
   const part = raw.split(';').map((x) => x.trim()).find((x) => x.startsWith(name + '='));
-  return part ? decodeURIComponent(part.slice(name.length + 1)) : null;
+  if (!part) return null;
+  try { return decodeURIComponent(part.slice(name.length + 1)); } catch { return null; }
 }
 
 function authorized(req, sessions) {
@@ -87,8 +89,11 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         const a = Buffer.from(supplied);
         const z = Buffer.from(expected);
         if (a.length !== z.length || !timingSafeEqual(a, z)) return json(res, 401, { ok: false, error: 'senha BABY inválida' });
+        const now = Date.now();
+        for (const [id, expires] of sessions) if (expires <= now) sessions.delete(id);
+        if (sessions.size >= MAX_SESSIONS) return json(res, 503, { ok: false, error: 'limite temporário de sessões atingido; tente novamente' });
         const sid = randomBytes(32).toString('hex');
-        sessions.set(sid, Date.now() + SESSION_TTL);
+        sessions.set(sid, now + SESSION_TTL);
         const crossOrigin = !!(origin && allowedOrigin && origin === allowedOrigin);
         const secure = crossOrigin || req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
         const sameSite = crossOrigin ? 'None' : 'Lax';
@@ -113,8 +118,8 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       }
       if (req.method === 'GET' && p === '/health') return json(res, 200, { ok: true, version: b.version, now: new Date().toISOString() });
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
-      if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
-      if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
+      if (req.method === 'GET' && p === '/api/tasks') { if (!requireSession(req, res, sessions)) return; return json(res, 200, { tasks: b.taskList() }); }
+      if (req.method === 'GET' && p === '/api/ledger') { if (!requireSession(req, res, sessions)) return; return json(res, 200, { capabilities: await b.ledger.status() }); }
       if (req.method === 'POST' && p === '/api/baby/prepare-response') {
         if (!requireSession(req, res, sessions)) return;
         const body = await readBody(req);
@@ -157,19 +162,22 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         return json(res, 200, { ok: true, data });
       }
       if (req.method === 'GET' && p === '/api/memory/search') {
+        if (!requireSession(req, res, sessions)) return;
         const q = url.searchParams.get('q') || '';
         const limit = Math.min(Number(url.searchParams.get('limit') || 10), 50);
         return json(res, 200, await b.memory.search(q, { limit }));
       }
-      if (req.method === 'GET' && p === '/api/memory/relations') return json(res, 200, await b.memory.relations());
-      if (req.method === 'GET' && p === '/api/memory/history') return json(res, 200, { history: await b.memory.history({ limit: 20 }) });
-      if (req.method === 'GET' && p === '/api/vault/manifests') return json(res, 200, { manifests: await b.vault.manifests() });
+      if (req.method === 'GET' && p === '/api/memory/relations') { if (!requireSession(req, res, sessions)) return; return json(res, 200, await b.memory.relations()); }
+      if (req.method === 'GET' && p === '/api/memory/history') { if (!requireSession(req, res, sessions)) return; return json(res, 200, { history: await b.memory.history({ limit: 20 }) }); }
+      if (req.method === 'GET' && p === '/api/vault/manifests') { if (!requireSession(req, res, sessions)) return; return json(res, 200, { manifests: await b.vault.manifests() }); }
       if (req.method === 'GET' && p === '/api/audit') {
+        if (!requireSession(req, res, sessions)) return;
         const limit = Math.min(Number(url.searchParams.get('limit') || 40), 200);
         const entries = await b.audit.entries();
         return json(res, 200, { verify: await b.audit.verify(), total: entries.length, entries: entries.slice(-limit).reverse() });
       }
       if (req.method === 'GET' && p === '/api/evidence') {
+        if (!requireSession(req, res, sessions)) return;
         const names = (await fsp.readdir(b.config.evidenceDir)).filter((n) => !n.startsWith('.')).sort().reverse();
         const files = [];
         for (const n of names) {
@@ -179,6 +187,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         return json(res, 200, { files });
       }
       if (req.method === 'GET' && p === '/api/evidence/file') {
+        if (!requireSession(req, res, sessions)) return;
         const name = url.searchParams.get('name') || '';
         if (!/^[\w.-]+$/.test(name)) return json(res, 400, { ok: false, reason: 'nome inválido' });
         const { abs } = await b.policy.resolve(path.join(b.config.evidenceDir, name), 'read');
@@ -187,12 +196,14 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         return res.end(txt);
       }
       if (req.method === 'POST' && p.startsWith('/api/tasks/')) {
+        if (!requireSession(req, res, sessions)) return;
         const id = decodeURIComponent(p.slice('/api/tasks/'.length));
         const opts = await readBody(req);
         const result = await b.run(id, opts);
         return json(res, result.ok ? 200 : (result.denied ? 403 : 400), result);
       }
       if (req.method === 'POST' && p.startsWith('/api/ledger/') && p.endsWith('/advance')) {
+        if (!requireSession(req, res, sessions)) return;
         const id = decodeURIComponent(p.slice('/api/ledger/'.length, -'/advance'.length));
         const body = await readBody(req);
         try {
