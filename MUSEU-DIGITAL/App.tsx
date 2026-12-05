@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Sparkles, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle } from "lucide-react";
-import imgV1 from "container:///mnt/data/src/assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
-import imgV2 from "container:///mnt/data/src/assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
-import imgV3 from "container:///mnt/data/src/assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
-import imgV4 from "container:///mnt/data/src/assets/d8ebef10ef29e586-img-u7532173449733445874-3.webp";
-import imgV5 from "container:///mnt/data/src/assets/fe6e760e96fdfe5a-img-u7532173449733445874-8.webp";
-import imgV6 from "container:///mnt/data/src/assets/3223deaf379819b1-img-u7532173449733445874-2.webp";
-import imgV7 from "container:///mnt/data/src/assets/3dc2fd3355b24ab1-img-u7532173449733445874-5.webp";
-import imgV8 from "container:///mnt/data/src/assets/594d45b67ce280c8-img-u7532173449733445874-1.webp";
-import imgV12Guardiao from "container:///mnt/data/src/assets/f07e92a7ca10ac3a-img-u7532174009095742433-2.webp";
-import imgV12Sinergia from "container:///mnt/data/src/assets/efc51a6c94ae5995-img-u7532174009095742433-1.webp";
-import imgLucy from "container:///mnt/data/src/assets/b088746ac45cb92a-img-u7532193603611642147-1.jpg";
-import imgLegion1 from "container:///mnt/data/src/assets/25971ff14b091062-image_20261127_173236.webp";
-import imgLegion2 from "container:///mnt/data/src/assets/78ee6af5772c8d70-image_20261127_173324.webp";
+import imgV1 from "./assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
+import imgV2 from "./assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
+import imgV3 from "./assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
+import imgV4 from "./assets/d8ebef10ef29e586-img-u7532173449733445874-3.webp";
+import imgV5 from "./assets/fe6e760e96fdfe5a-img-u7532173449733445874-8.webp";
+import imgV6 from "./assets/3223deaf379819b1-img-u7532173449733445874-2.webp";
+import imgV7 from "./assets/3dc2fd3355b24ab1-img-u7532173449733445874-5.webp";
+import imgV8 from "./assets/594d45b67ce280c8-img-u7532173449733445874-1.webp";
+import imgV12Guardiao from "./assets/f07e92a7ca10ac3a-img-u7532174009095742433-2.webp";
+import imgV12Sinergia from "./assets/efc51a6c94ae5995-img-u7532174009095742433-1.webp";
+import imgLucy from "./assets/b088746ac45cb92a-img-u7532193603611642147-1.jpg";
+import imgLegion1 from "./assets/25971ff14b091062-image_20261127_173236.webp";
+import imgLegion2 from "./assets/78ee6af5772c8d70-image_20261127_173324.webp";
 
 type Piece = { id: string; name: string; group: string; tags: string[]; confidence: number; era: string; src: string; note: string };
 type FeedItem = { id: string; text: string; confidence: number; time: string };
@@ -37,8 +37,23 @@ const BASE: Piece[] = [
 const FILTERS = ["TODAS", "V1–V8", "V12", "LUCY", "BABY", "LEGION"] as const;
 const nowLabel = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
+// BABY — rota real do núcleo (crypy-server-bridge/src/server.js: POST /api/memory/records).
+// Antes: fetch("actions") — endpoint que não existe em nenhum repo.
+// Base e token seguem o padrão do widget baby-server-bridge.js: URL em
+// localStorage "crypy_server_url" (padrão: Railway do HD-MATRIZ) e token em
+// sessionStorage "crypy_server_token". Sem sessão/token o servidor responde
+// 401 e o erro segue o fluxo existente. Limite conhecido: records.list
+// retorna toda a memória — o servidor ainda não filtra por coleção.
+function babyApiBase() {
+  const saved = typeof localStorage !== "undefined" ? localStorage.getItem("crypy_server_url") : null;
+  return (saved || "https://baby-site-auth-production.up.railway.app").replace(/\/+$/, "");
+}
+function babyApiToken() {
+  return typeof sessionStorage !== "undefined" ? sessionStorage.getItem("crypy_server_token") || "" : "";
+}
 async function api(action: string, args: Record<string, unknown>) {
-  const response = await fetch("actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
+  const token = babyApiToken();
+  const response = await fetch(babyApiBase() + "/api/memory/records", { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, credentials: "include", body: JSON.stringify({ action, args }) });
   const json = await response.json().catch(() => ({}));
   if (!response.ok || json.error) throw new Error(typeof json.error === "string" ? json.error : "Não foi possível falar com o acervo.");
   return json.data;
