@@ -2289,7 +2289,8 @@ babyHomeButton.type="button";
 babyHomeButton.textContent="👶 BABY";
 babyHomeButton.title="BABY I.A. — Conhecimento que Protege";
 babyHomeButton.setAttribute("aria-label","Abrir a página do BABY");
-babyHomeButton.addEventListener("click",()=>openFile("BABY-IA/baby-home.html","BABY I.A. · HOME"));
+// CAIXA BABY: entrada = baby-ia-agente.html (antes: BABY-IA/baby-home.html — para reverter, volte este openFile e o indexLabels).
+babyHomeButton.addEventListener("click",()=>openFile("baby-ia-agente.html","BABY I.A. · AGENTE"));
 topbar.insertBefore(babyHomeButton,themeOpen);
 tree.addEventListener("click",event=>{
  if(event.target&&event.target.closest&&event.target.closest("button")){
@@ -2409,7 +2410,7 @@ document.addEventListener("click",e=>{
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
 const indexLabels={
  "index.html":"01 — HOME OFICIAL · COLMEIA WEB3.1",
- "BABY-IA/baby-home.html":"👶 BABY I.A. · HOME",
+ "baby-ia-agente.html":"👶 BABY I.A. · AGENTE",
  "index2.html":"02 — ESQUADRÃO DAS CORES",
  "index3.html":"03 — CRYPY WEB3.1",
  "index4.html":"04 — NFT HUB 3D",
