@@ -49,8 +49,8 @@ html,body{height:100%;min-height:100%;overflow:hidden}
 body{display:flex;flex-direction:column}
 #topo{flex:0 0 auto;padding:8px 14px}
 #status{flex:0 0 auto;padding:4px 14px}
-#colmeia-console{flex:0 0 auto;max-height:118px;overflow:auto;margin:5px 10px 7px;padding:8px}
-#colmeia-console #baby-live-panel{display:none!important}
+#colmeia-console{flex:0 0 auto;max-height:230px;overflow:auto;margin:5px 10px 7px;padding:8px}
+
 #colmeia-console .cc-note{margin:3px 0 5px}
 #colmeia-agents{max-height:32px;overflow:auto;margin-bottom:5px}
 #baby-world-clock{padding-top:5px}
@@ -66,7 +66,7 @@ body{display:flex;flex-direction:column}
 #baby-time-sync{font-size:10px;color:#9bc9aa;padding:2px 14px}
 .msg{max-width:94%}
 @media(max-width:600px){
- #colmeia-console{max-height:96px}
+ #colmeia-console{max-height:190px}
  #baby-world-clock .baby-world-clock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #baby-research-live iframe{height:190px}
  #chatBox,#chatBox.open{margin:0 7px 7px}
@@ -147,13 +147,17 @@ async function babyRefreshStatus(){
     var health=await babyApi("/health");
     if(!health.response.ok||health.data.ok!==true)throw new Error("Health-check HTTP "+health.response.status);
     var result=await babyApi("/api/status");
-    if(result.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="TOKEN NECESSÁRIO";babyRenderStatus("Servidor responde. Informe o token CRYPY_API_TOKEN para validar a API.");return;}
-    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
+    if(!result.response.ok)throw new Error(result.data.error||("Status HTTP "+result.response.status));
     babyAgentStatus=result.data;
+    var protectedCheck=await babyApi("/api/ledger");
+    if(protectedCheck.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="TOKEN NECESSÁRIO";babyRenderStatus("Servidor responde. O status público está disponível, mas a API protegida exige o token CRYPY_API_TOKEN.");return;}
+    if(protectedCheck.response.status===404){babyAgentStatus=null;if(badge)badge.textContent="CONTRATO INCOMPATÍVEL";babyRenderStatus("O servidor responde, mas não oferece a rota protegida /api/ledger esperada por esta interface. Autenticação não confirmada.");return;}
+    if(!protectedCheck.response.ok)throw new Error(protectedCheck.data.error||("Validação protegida HTTP "+protectedCheck.response.status));
     var caps=(result.data.capabilities||[]).map(function(x){return (x.title||x.id)+": "+(x.state||"registrada");}).join("\n");
-    if(badge)badge.textContent="SERVIDOR AUTENTICADO";
+    if(badge)badge.textContent="API PROTEGIDA VALIDADA";
     babyRenderStatus("CRYPY SERVER: ONLINE · versão "+(result.data.version||health.data.version||"—")+"\n"+
-      "API autenticada: CONFIRMADA\nCapacidades registradas: "+((result.data.capabilities||[]).length)+"\n"+
+      "Status público: CONFIRMADO\nAPI protegida (/api/ledger): ACESSO AUTORIZADO\n"+
+      "Capacidades registradas: "+((result.data.capabilities||[]).length)+"\n"+
       "Auditoria: "+(result.data.live&&result.data.live.audit&&result.data.live.audit.ok?"verificada":"não confirmada")+"\n"+
       "Cofre: "+(result.data.live&&result.data.live.vault&&result.data.live.vault.ok?"verificado":"não confirmado")+"\n\n"+
       "13 perfis: registrados no módulo local; endpoints de agentes ainda não integrados.\n"+
