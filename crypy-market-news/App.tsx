@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Activity, ArrowDownRight, ArrowUpRight, BookOpen, CandlestickChart, Coins, Minus, Plus, RefreshCw, ShieldCheck, Trash2, TrendingUp, X } from "lucide-react";
-import bgUrl from "container:///mnt/data/src/assets/96cbd1d1fb21c21b-img-u7531738462682835161-1.jpg";
+import bgUrl from "./assets/96cbd1d1fb21c21b-img-u7531738462682835161-1.jpg";
 
 type Candle = { t:number; o:number; h:number; l:number; c:number; v:number };
 type Order = { id:string; symbol:string; side:"Comprar"|"Vender"; type:string; price:number; qty:number; total:number; created_at:string };

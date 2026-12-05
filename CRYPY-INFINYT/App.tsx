@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, Sparkles, Infinity as InfinityIcon, Hexagon, ShieldCheck, Cpu, Globe2, Eye, Zap, Layers, Palette, Binary, Gauge, Lock, Heart } from "lucide-react";
-import heroUrl from "container:///mnt/data/src/assets/4dcfb7c9f41e3afc-img-u7533990984311603451-1.jpg";
+import heroUrl from "./assets/4dcfb7c9f41e3afc-img-u7533990984311603451-1.jpg";
 
 const PALETTES = [
   { name:"NEON CRYPY", desc:"Verde núcleo • ciano • lima", colors:["#46ff9a","#38e8ff","#a7ff4d","#ffffff","#00ff88"] },

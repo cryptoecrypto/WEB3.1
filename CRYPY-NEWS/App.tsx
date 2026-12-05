@@ -5,10 +5,10 @@ import {
   RefreshCw, ChevronDown, Youtube, Twitter, Instagram, Facebook, Sparkles,
   TrendingDown, TrendingUp, Eye, MessageSquare,
 } from "lucide-react";
-import presenterBancadaOculos from "container:///mnt/data/src/assets/f33205c2004f4757-img-u7534665026923686907-3.webp";
-import presenterEmPeMicrofone from "container:///mnt/data/src/assets/6045ea5517ae4bb6-img-u7534665026923686907-1.webp";
-import presenterGrafico from "container:///mnt/data/src/assets/e82b4706a7cefa23-img-u7534665026923686907-2.webp";
-import presenterBancadaSorrindo from "container:///mnt/data/src/assets/85e4d70d06927bd4-img-u7534665026923686907-4.webp";
+import presenterBancadaOculos from "./assets/f33205c2004f4757-img-u7534665026923686907-3.webp";
+import presenterEmPeMicrofone from "./assets/6045ea5517ae4bb6-img-u7534665026923686907-1.webp";
+import presenterGrafico from "./assets/e82b4706a7cefa23-img-u7534665026923686907-2.webp";
+import presenterBancadaSorrindo from "./assets/85e4d70d06927bd4-img-u7534665026923686907-4.webp";
 
 type NewsItem = {
   id: string;

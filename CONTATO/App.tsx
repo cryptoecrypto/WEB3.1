@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Copy, Check, ShieldAlert, Sparkles, X, Play, Heart, MessageCircle, Users, Star, ChevronRight, Mail, Globe, Github, ShoppingBag, Gamepad2, BookOpen, Palette, Landmark, FileText, Home } from 'lucide-react';
-import bgUrl from 'container:///mnt/data/src/assets/f792e3bbc73db66f-img-u7532891018891177191-1.png';
+import bgUrl from './assets/f792e3bbc73db66f-img-u7532891018891177191-1.png';
 
 type Tab = 'Reels' | 'Perfil' | 'Scraps' | 'Comunidades' | 'Depoimentos';
 
