@@ -30,6 +30,13 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     return { status: res.status, body: await res.json() };
   };
 
+  const login = async () => {
+    process.env.CRYPY_MEMORY_ACCESS_PASSWORD = 'senha-de-teste-com-mais-de-24-caracteres';
+    const res = await fetch(base + '/api/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: process.env.CRYPY_MEMORY_ACCESS_PASSWORD }) });
+    assert.equal(res.status, 200);
+    return (res.headers.get('set-cookie') || '').split(';')[0];
+  };
+
   it('GET /health responde ok', async () => {
     const r = await get('/health');
     assert.equal(r.status, 200);
@@ -91,36 +98,47 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     assert.equal(r.body.data.fileCount, 3);
   });
 
-  it('GET /api/memory/search encontra conteúdo indexado', async () => {
-    const r = await get('/api/memory/search?q=memoria');
-    assert.equal(r.status, 200);
-    assert.ok(r.body.hits.length >= 1);
+  it('GET /api/memory/search exige sessão e encontra conteúdo indexado após login', async () => {
+    assert.equal((await get('/api/memory/search?q=memoria')).status, 401);
+    const cookie = await login();
+    const res = await fetch(base + '/api/memory/search?q=memoria', { headers: { cookie } });
+    assert.equal(res.status, 200);
+    assert.ok((await res.json()).hits.length >= 1);
   });
 
-  it('POST destrutivo sem token responde 403 e não altera nada', async () => {
+  it('POST de tarefa exige sessão e continua bloqueando ação destrutiva sem aprovação', async () => {
     await write(path.join(f.sandboxDir, 'arquivo.md'), 'x');
-    const r = await post('/api/tasks/files.organize', { dir: f.sandboxDir, dryRun: false });
-    assert.equal(r.status, 403);
-    assert.equal(r.body.denied, true);
+    assert.equal((await post('/api/tasks/files.organize', { dir: f.sandboxDir, dryRun: false })).status, 401);
+    const cookie = await login();
+    const res = await fetch(base + '/api/tasks/files.organize', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ dir: f.sandboxDir, dryRun: false }) });
+    assert.equal(res.status, 403);
+    assert.equal((await res.json()).denied, true);
   });
 
-  it('POST /api/ledger/C1/advance pulando estados responde 409', async () => {
-    const r = await post('/api/ledger/C1/advance', { to: 'aprovada', approval: { by: 'sensei', token: 'token-de-teste' } });
-    assert.equal(r.status, 409);
-    assert.equal(r.body.code, 'STATE_SKIP');
+  it('POST /api/ledger/C1/advance exige sessão e rejeita salto de estado', async () => {
+    assert.equal((await post('/api/ledger/C1/advance', { to: 'aprovada' })).status, 401);
+    const cookie = await login();
+    const res = await fetch(base + '/api/ledger/C1/advance', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ to: 'aprovada', approval: { by: 'sensei', token: 'token-de-teste' } }) });
+    assert.equal(res.status, 409);
+    assert.equal((await res.json()).code, 'STATE_SKIP');
   });
 
-  it('GET /api/audit devolve cadeia verificada', async () => {
-    const r = await get('/api/audit?limit=5');
-    assert.equal(r.status, 200);
-    assert.equal(r.body.verify.ok, true);
-    assert.ok(r.body.total > 0);
-    assert.ok(r.body.entries.length <= 5);
+  it('GET /api/audit exige sessão e devolve cadeia verificada', async () => {
+    assert.equal((await get('/api/audit?limit=5')).status, 401);
+    const cookie = await login();
+    const res = await fetch(base + '/api/audit?limit=5', { headers: { cookie } });
+    const body = await res.json();
+    assert.equal(res.status, 200);
+    assert.equal(body.verify.ok, true);
+    assert.ok(body.total > 0);
+    assert.ok(body.entries.length <= 5);
   });
 
-  it('bloqueia travessia de caminho no leitor de evidências', async () => {
-    const r = await get('/api/evidence/file?name=../../../etc/passwd');
-    assert.equal(r.status, 400);
+  it('protege o leitor de evidências e bloqueia travessia de caminho após login', async () => {
+    assert.equal((await get('/api/evidence/file?name=../../../etc/passwd')).status, 401);
+    const cookie = await login();
+    const res = await fetch(base + '/api/evidence/file?name=../../../etc/passwd', { headers: { cookie } });
+    assert.equal(res.status, 400);
   });
 
   it('rota inexistente responde 404 em JSON', async () => {
