@@ -120,10 +120,13 @@ var esp=document.getElementById("espelho");
 var fab=document.getElementById("fab");
 var babyLastPrompt="",babyLastPlan=null,babyAgentStatus=null,babyHiveStatus=null;
 function babyApiBase(){
-  var raw="https://baby-site-auth-production.up.railway.app";
-  try{raw=localStorage.getItem("crypy_server_url")||raw;}catch(e){}
+  var defaultOrigin="https://baby-site-auth-production.up.railway.app";
+  var raw=defaultOrigin;
+  try{raw=localStorage.getItem("crypy_server_url")||defaultOrigin;}catch(e){}
   var u=new URL(raw);
-  if(u.protocol!=="https:"&&u.hostname!=="localhost"&&u.hostname!=="127.0.0.1")throw new Error("O servidor CRYPY precisa usar HTTPS.");
+  var localDev=(u.protocol==="http:"&&(u.hostname==="localhost"||u.hostname==="127.0.0.1"));
+  if(u.origin!==defaultOrigin&&!localDev)throw new Error("Destino do CRYPY SERVER não autorizado. O token só pode ser enviado ao servidor oficial ou a localhost em desenvolvimento.");
+  if(u.username||u.password||u.search||u.hash||u.pathname!=="/")throw new Error("Endereço do CRYPY SERVER inválido.");
   return u.origin;
 }
 async function babyApi(path,options){
@@ -150,14 +153,14 @@ async function babyRefreshStatus(){
     if(!result.response.ok)throw new Error(result.data.error||("Status HTTP "+result.response.status));
     babyAgentStatus=result.data;
     var protectedCheck=await babyApi("/api/ledger");
-    if(protectedCheck.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="TOKEN NECESSÁRIO";babyRenderStatus("Servidor responde. O status público está disponível, mas a API protegida exige o token CRYPY_API_TOKEN.");return;}
+    if(protectedCheck.response.status===401){try{sessionStorage.removeItem("crypy_server_token");}catch(e){}babyAgentStatus=null;if(badge)badge.textContent="TOKEN NECESSÁRIO";babyRenderStatus("Servidor responde. O status público está disponível, mas a API protegida exige o token CRYPY_API_TOKEN.");return;}
     if(protectedCheck.response.status===404){babyAgentStatus=null;if(badge)badge.textContent="CONTRATO INCOMPATÍVEL";babyRenderStatus("O servidor responde, mas não oferece a rota protegida /api/ledger esperada por esta interface. Autenticação não confirmada.");return;}
     if(!protectedCheck.response.ok)throw new Error(protectedCheck.data.error||("Validação protegida HTTP "+protectedCheck.response.status));
-    var caps=(result.data.capabilities||[]).map(function(x){return (x.title||x.id)+": "+(x.state||"registrada");}).join("\n");
+    var caps=(protectedCheck.data.capabilities||[]).map(function(x){return (x.title||x.id)+": "+(x.state||"registrada");}).join("\n");
     if(badge)badge.textContent="API PROTEGIDA VALIDADA";
     babyRenderStatus("CRYPY SERVER: ONLINE · versão "+(result.data.version||health.data.version||"—")+"\n"+
       "Status público: CONFIRMADO\nAPI protegida (/api/ledger): ACESSO AUTORIZADO\n"+
-      "Capacidades registradas: "+((result.data.capabilities||[]).length)+"\n"+
+      "Capacidades registradas: "+((protectedCheck.data.capabilities||[]).length)+"\n"+
       "Auditoria: "+(result.data.live&&result.data.live.audit&&result.data.live.audit.ok?"verificada":"não confirmada")+"\n"+
       "Cofre: "+(result.data.live&&result.data.live.vault&&result.data.live.vault.ok?"verificado":"não confirmado")+"\n\n"+
       "13 perfis: registrados no módulo local; endpoints de agentes ainda não integrados.\n"+
