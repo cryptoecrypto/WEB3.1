@@ -28,7 +28,20 @@
   if (!ctx) return;
 
   var width = 0, height = 0, dpr = 1, frame = 0, particles = [], labels = [];
-  var maxParticles = Math.min(76, Math.max(28, Math.floor((window.innerWidth * window.innerHeight) / 19000)));
+  var baseParticles = Math.min(76, Math.max(28, Math.floor((window.innerWidth * window.innerHeight) / 19000)));
+  var maxParticles = baseParticles;
+  var frameDelay = 50;
+  function syncGraphicsProfile() {
+    var api = window.CRYPY_QUANTUM_GRAPHICS;
+    var profile = api && api.getProfile ? api.getProfile() : null;
+    var budget = profile ? (profile.mode === "economy" ? 0.22 : profile.mode === "quantum" ? 1 : 0.62) : 0.62;
+    maxParticles = Math.max(12, Math.min(76, Math.round(baseParticles * budget)));
+    frameDelay = profile && profile.mode === "economy" ? 80 : profile && profile.mode === "quantum" ? 33 : 50;
+    if (particles.length > maxParticles) particles.length = maxParticles;
+    while (particles.length < maxParticles) particles.push(makeParticle());
+  }
+  window.addEventListener("crypy:graphicsready", syncGraphicsProfile);
+  window.addEventListener("crypy:graphicschange", syncGraphicsProfile);
   var palette = ["0,255,136", "91,255,190", "255,208,92", "55,210,255"];
   var random = Math.random;
 
@@ -39,7 +52,8 @@
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    maxParticles = Math.min(76, Math.max(28, Math.floor((width * height) / 19000)));
+    baseParticles = Math.min(76, Math.max(28, Math.floor((width * height) / 19000)));
+    syncGraphicsProfile();
     particles = Array.from({ length: maxParticles }, makeParticle);
     draw(true);
   }
@@ -123,7 +137,7 @@
     if (document.hidden) { window.requestAnimationFrame(animate); return; }
     frame++;
     draw(false);
-    window.setTimeout(function () { window.requestAnimationFrame(animate); }, 33);
+    window.setTimeout(function () { window.requestAnimationFrame(animate); }, frameDelay);
   }
   function loadIndex() {
     fetch(new URL("assets/data/crypy-page-index.json", root).href, { cache: "force-cache", credentials: "same-origin" })
