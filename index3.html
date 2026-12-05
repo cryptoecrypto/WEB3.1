@@ -80,4 +80,5 @@ code{background:#020805;padding:2px 6px;border-radius:6px;color:#BAFFDC}
 <script>
 function matrix(id){var c=document.getElementById(id);var x=c.getContext('2d');function rs(){c.width=c.offsetWidth;c.height=window.innerHeight}rs();window.addEventListener('resize',rs);var cols=Math.floor(c.width/14);var drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*-50;var chars='CRYPYWEB3.1 01';setInterval(function(){x.fillStyle='rgba(0,0,0,0.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00FF88';x.font='13px monospace';for(var i=0;i<cols;i++){var ch=chars[Math.floor(Math.random()*chars.length)];x.fillText(ch,i*14,drops[i]*14);if(drops[i]*14>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}},55)}
 matrix('left');matrix('right');
-</script></body></html>
+</script><script defer src="./dev/micro-clock.js"></script>
+</body></html>

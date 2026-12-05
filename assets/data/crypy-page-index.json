@@ -1,7 +1,7 @@
 {
-  "version": "2.2",
-  "generated_at": "2026-12-03T00:00:00.000Z",
-  "total": 84,
+  "version": "2.3",
+  "generated_at": "2026-12-05T05:15:03.421Z",
+  "total": 79,
   "pages": [
     {
       "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -19,13 +19,13 @@
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
-      "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao.html",
-      "label": "Art Figure Esquadrao",
+      "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+      "label": "Art Figure Esquadrão",
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
-      "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentilena.html",
-      "label": "Art Figure Esquadrao Sentilena",
+      "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO SENTINELA.html",
+      "label": "Art Figure Sentinela",
       "group": "ART-FIGURE-MARKETPLACE"
     },
     {
@@ -54,13 +54,8 @@
       "group": "BABY-IA"
     },
     {
-      "path": "BIOGRAFIA/biografia-sensei.html",
-      "label": "Biografia Sensei",
-      "group": "BIOGRAFIA"
-    },
-    {
-      "path": "BIOGRAFIA/historia.html",
-      "label": "Historia",
+      "path": "BIOGRAFIA/BIOGRAFIA.html",
+      "label": "Biografia oficial",
       "group": "BIOGRAFIA"
     },
     {
@@ -129,13 +124,13 @@
       "group": "CRYPY-GAMES-ARCADE"
     },
     {
-      "path": "CRYPY-INFINYT/crypy-infinity.html",
+      "path": "CRYPY-INFINYT/INFINIT.html",
       "label": "Crypy Infinity",
       "group": "CRYPY-INFINYT"
     },
     {
-      "path": "CRYPY-INFINYT/portal.html",
-      "label": "Portal",
+      "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+      "label": "Portal Infinyt",
       "group": "CRYPY-INFINYT"
     },
     {
@@ -184,9 +179,9 @@
       "group": "CRYPY-NEWS"
     },
     {
-      "path": "CRYPY-QUANTUN/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "CRYPY-QUANTUN"
+      "path": "13-ia-sentinela.html",
+      "label": "13 IA Sentinela",
+      "group": "RAIZ"
     },
     {
       "path": "CRYPY-QUANTUN/colisor-quantum.html",
@@ -204,9 +199,9 @@
       "group": "CRYPY-QUANTUN"
     },
     {
-      "path": "CRYPY-QUANTUN/quantum-binarie.html",
+      "path": "quantum-binarie.html",
       "label": "Quantum Binarie",
-      "group": "CRYPY-QUANTUN"
+      "group": "RAIZ"
     },
     {
       "path": "CRYPY-QUANTUN/rgb-quantum.htm",
@@ -219,33 +214,18 @@
       "group": "CRYPY-QUANTUN"
     },
     {
-      "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
+      "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+      "label": "13 Sentinelas",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
-      "path": "ESQUADRÃO-DAS-CORES/esquadrao.html",
-      "label": "Esquadrao",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/esquadrao-das-cores.html",
-      "label": "Esquadrao Das Cores",
+      "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
+      "label": "Esquadrão Especial HQ",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
       "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
-      "label": "Esquadrao Das Cores",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/index.html",
-      "label": "Página inicial",
-      "group": "ESQUADRÃO-DAS-CORES"
-    },
-    {
-      "path": "ESQUADRÃO-DAS-CORES/web-comeia.html",
-      "label": "Web Comeia",
+      "label": "Esquadrão das Cores",
       "group": "ESQUADRÃO-DAS-CORES"
     },
     {
@@ -307,11 +287,6 @@
       "path": "NFT-COLLECTION/nft-hub.html",
       "label": "Nft Hub",
       "group": "NFT-COLLECTION"
-    },
-    {
-      "path": "13-ia-sentinela.html",
-      "label": "13 Ia Sentinela",
-      "group": "RAIZ"
     },
     {
       "path": "baby-ia.html",
@@ -419,8 +394,8 @@
       "group": "RAIZ"
     },
     {
-      "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
-      "label": "White Paper — Duas Moedas",
+      "path": "CRYPY-COIN/Crypy-Coin.html",
+      "label": "CRYPY COIN",
       "group": "CRYPY-COIN"
     }
   ]

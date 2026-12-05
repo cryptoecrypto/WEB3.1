@@ -257,7 +257,7 @@
     var toggle = node("button",{id:"crypy-global-nav-toggle",type:"button","aria-expanded":"false","aria-controls":"crypy-global-nav-panel"});
     toggle.appendChild(node("span",{},"☰"));
     toggle.appendChild(node("span",{},"MENU CRYPY"));
-    toggle.appendChild(node("span",{},"14 TEMAS + 9 ÍNDICES"));
+    toggle.appendChild(node("span",{},"14 TEMAS + 8 ÍNDICES + PORTAL"));
     var panel = node("section",{id:"crypy-global-nav-panel","data-open":"false","aria-label":"Menu global CRYPY"});
     var head = node("div",{className:"crypy-nav-head"});
     var headBrand = node("div",{className:"crypy-nav-brand"});
@@ -354,10 +354,11 @@
             {file:"index6.html",name:"COLMEIA",desc:"Sistema"},
             {file:"index7.html",name:"NOTÍCIAS",desc:"Atalho editorial"},
             {file:"index8.html",name:"INFINYT",desc:"Home Infinyt"},
+            {file:"COMEIA WEB3.1/index.html",name:"COMEIA WEB3.1",desc:"Portal central da pasta com nove documentos organizados"},
             {file:"",name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true}
           ];
           var indexWrap = node("div",{className:"crypy-nav-detail"});
-          indexWrap.appendChild(node("div",{className:"crypy-nav-group-title"},"9 ÍNDICES · PORTAS DA COLMEIA"));
+          indexWrap.appendChild(node("div",{className:"crypy-nav-group-title"},"8 ÍNDICES + PORTAL DA PASTA · PORTAS DA COLMEIA"));
           var indexGrid = node("div",{className:"crypy-nav-index-grid"});
           indexes.forEach(function(item){
             var card = node(item.empty?"div":"a",{className:"crypy-nav-index"+(item.empty?" is-empty":""),href:item.empty?"#":new URL(item.file,siteRoot).href});

@@ -1,14 +1,14 @@
 {
-  "version": "2.0",
-  "generated_at": "2026-12-03T00:00:00.000Z",
+  "version": "2.1",
+  "generated_at": "2026-12-05T05:15:03.421Z",
   "categoryCount": 14,
-  "total": 77,
+  "total": 72,
   "groups": [
     {
       "id": "m01",
       "name": "CRYPY INFINYT",
       "folder": "CRYPY-INFINYT",
-      "count": 17,
+      "count": 16,
       "pages": [
         {
           "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -16,9 +16,9 @@
           "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
         },
         {
-          "path": "CRYPY-QUANTUN/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
-          "section": "CRYPY-QUANTUN"
+          "path": "13-ia-sentinela.html",
+          "label": "13 IA Sentinela",
+          "section": "RAIZ"
         },
         {
           "path": "colisor-quantum.html",
@@ -31,7 +31,7 @@
           "section": "CRYPY-QUANTUN"
         },
         {
-          "path": "CRYPY-INFINYT/crypy-infinity.html",
+          "path": "CRYPY-INFINYT/INFINIT.html",
           "label": "Crypy Infinity",
           "section": "CRYPY-INFINYT"
         },
@@ -51,19 +51,14 @@
           "section": "RAIZ"
         },
         {
-          "path": "CRYPY-INFINYT/portal.html",
-          "label": "Portal",
+          "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+          "label": "Portal Infinyt",
           "section": "CRYPY-INFINYT"
         },
         {
           "path": "PROCESSOR-QUANTUM.html",
           "label": "PROCESSOR QUANTUM",
           "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/quantum-binarie.html",
-          "label": "Quantum Binarie",
-          "section": "CRYPY-QUANTUN"
         },
         {
           "path": "quantum-binarie.html",
@@ -164,36 +159,21 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 6,
+      "count": 3,
       "pages": [
         {
-          "path": "ESQUADRÃO-DAS-CORES/13-ia-sentinela.html",
-          "label": "13 Ia Sentinela",
+          "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+          "label": "13 Sentinelas",
           "section": "ESQUADRÃO-DAS-CORES"
         },
         {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao.html",
-          "label": "Esquadrao",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/esquadrao-das-cores.html",
-          "label": "Esquadrao Das Cores",
+          "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
+          "label": "Esquadrão Especial HQ",
           "section": "ESQUADRÃO-DAS-CORES"
         },
         {
           "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
-          "label": "Esquadrao Das Cores",
-          "section": "hq-collection"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/index.html",
-          "label": "Página inicial",
-          "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/web-comeia.html",
-          "label": "Web Comeia",
+          "label": "Esquadrão das Cores",
           "section": "ESQUADRÃO-DAS-CORES"
         }
       ]
@@ -235,16 +215,11 @@
       "id": "m05",
       "name": "BIOGRAFIA",
       "folder": "BIOGRAFIA",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
-          "path": "BIOGRAFIA/biografia-sensei.html",
-          "label": "Biografia Sensei",
-          "section": "BIOGRAFIA"
-        },
-        {
-          "path": "BIOGRAFIA/historia.html",
-          "label": "Historia",
+          "path": "BIOGRAFIA/BIOGRAFIA.html",
+          "label": "Biografia oficial",
           "section": "BIOGRAFIA"
         }
       ]
@@ -337,13 +312,13 @@
           "section": "ART-FIGURE-MARKETPLACE"
         },
         {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao.html",
-          "label": "Art Figure Esquadrao",
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+          "label": "Art Figure Esquadrão",
           "section": "ART-FIGURE-MARKETPLACE"
         },
         {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentilena.html",
-          "label": "Art Figure Esquadrao Sentilena",
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO SENTINELA.html",
+          "label": "Art Figure Sentinela",
           "section": "ART-FIGURE-MARKETPLACE"
         }
       ]
@@ -463,13 +438,13 @@
     },
     {
       "id": "m12",
-      "name": "WHITE PAPER · CRYPY COIN + CCG",
+      "name": "CRYPY COIN + CCG",
       "folder": "CRYPY-COIN",
       "count": 1,
       "pages": [
         {
-          "path": "CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html",
-          "label": "White Paper — Duas Moedas",
+          "path": "CRYPY-COIN/Crypy-Coin.html",
+          "label": "CRYPY COIN",
           "section": "CRYPY-COIN"
         }
       ]
