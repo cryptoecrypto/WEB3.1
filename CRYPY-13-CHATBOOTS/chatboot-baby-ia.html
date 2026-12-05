@@ -107,11 +107,11 @@ body{display:flex;flex-direction:column}
 
 <div id="barra"><span>🎤</span><input id="inp" placeholder="Fale com o BABY I.A..." autocomplete="off" inputmode="text" enterkeyhint="send"><button onclick="enviar()">➤</button></div>
 
-<script src="CRYPY-13-CHATBOOTS/baby-core/orchestrator.js"></script>
-<script src="CRYPY-13-CHATBOOTS/baby-core/browser-adapter.js"></script>
-<script src="CRYPY-13-CHATBOOTS/collaboration-bus.js"></script>
-<script src="CRYPY-13-CHATBOOTS/world-clock.js"></script>
-<script src="assets/js/baby-knowledge-sync.js"></script>
+<script src="baby-core/orchestrator.js"></script>
+<script src="baby-core/browser-adapter.js"></script>
+<script src="collaboration-bus.js"></script>
+<script src="world-clock.js"></script>
+<script src="../assets/js/baby-knowledge-sync.js"></script>
 <script src="../assets/js/baby-research.js"></script>
 <script>(function(){ "use strict"; var status=document.getElementById("colmeia-status"),note=document.getElementById("colmeia-note"),list=document.getElementById("colmeia-agents"); function start(){var api=window.CRPYColmeia;if(!api||api.state!=="pronto"||!window.CRPYColmeiaBus||!window.BABYWorldClock){if(status)status.textContent="AGUARDANDO COMPONENTES";return;}var profiles=api.list();window.CRPYColmeiaBusInstance=window.CRPYColmeiaBus.createBus({agents:profiles});if(list){list.textContent="";profiles.forEach(function(p){var tag=document.createElement("span");tag.textContent=p.name+" · perfil";tag.title=p.role;list.appendChild(tag);});}var s=window.CRPYColmeiaBusInstance.status();if(status)status.textContent=s.connectedProfiles+"/13 PERFIS NO BARRAMENTO";if(note)note.textContent="Barramento local ativo; distribuição lógica para os 13 perfis. Modelos independentes: "+s.modelEndpointsConnected+"/13 conectados. Perfil carregado não significa IA generativa ativa.";var clock=document.getElementById("baby-world-clock");if(clock&&!clock.dataset.mounted){window.BABYWorldClock.mount(clock);clock.dataset.mounted="1";}window.dispatchEvent(new CustomEvent("crypy:colmeia:ready",{detail:s}));}if(window.CRPYColmeia&&window.CRPYColmeia.ready)window.CRPYColmeia.ready.then(start);else window.addEventListener("load",start,{once:true});})();</script>
 <script>
@@ -934,8 +934,8 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
 })();
 </script>
 <!-- ===== FIM DESBLOQUEIO ===== -->
-<script src="assets/js/crypy-page-assistant.js" defer></script>
-<script defer src="assets/js/baby-graphics-engine.js"></script>
+<script src="../assets/js/crypy-page-assistant.js" defer></script>
+<script defer src="../assets/js/baby-graphics-engine.js"></script>
 
 <script>
 /* BABY GLOBAL CHAT ENHANCEMENTS · clean screen, hive-first research, internet clock */
