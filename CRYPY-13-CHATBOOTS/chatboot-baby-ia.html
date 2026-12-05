@@ -81,13 +81,13 @@ body{display:flex;flex-direction:column}
 <div id="baby-live-panel" style="margin:8px 0;padding:10px;border:1px solid #145c38;border-radius:10px;background:#031008;color:#d9ffea;font-size:11px">
   <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><b>CONEXÃO REAL · BABY V13</b><span id="baby-api-status">VERIFICANDO</span></div>
   <div style="display:flex;gap:6px;margin:7px 0;flex-wrap:wrap">
-    <input id="baby-admin-password" type="password" autocomplete="current-password" placeholder="Senha administrativa BABY" style="flex:1;min-width:160px;background:#020805;color:#eafff3;border:1px solid #24543a;border-radius:7px;padding:8px">
+    <input id="baby-admin-password" type="password" autocomplete="off" placeholder="Token CRYPY_API_TOKEN (não é senha BABY)" style="flex:1;min-width:160px;background:#020805;color:#eafff3;border:1px solid #24543a;border-radius:7px;padding:8px">
     <button id="baby-login" type="button" style="background:#0b2a19;color:#00ff88;border:1px solid #00ff88;border-radius:7px;padding:7px 10px">Conectar</button>
     <button id="baby-refresh" type="button" style="background:#07150d;color:#b9fbd4;border:1px solid #24543a;border-radius:7px;padding:7px 10px">Atualizar</button>
   </div>
-  <div id="baby-agent-status" aria-live="polite" style="white-space:pre-wrap;color:#a4cbb5">Aguardando verificação autenticada.</div>
+  <div id="baby-agent-status" aria-live="polite" style="white-space:pre-wrap;color:#a4cbb5">Aguardando token do CRYPY SERVER.</div>
   <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px">
-    <label style="display:flex;gap:5px;align-items:center"><input id="baby-cost-confirm" type="checkbox"> Confirmo possível custo desta chamada</label>
+    <label style="display:flex;gap:5px;align-items:center"><input id="baby-cost-confirm" type="checkbox"> Execução de agentes indisponível até integrar os endpoints</label>
     <button id="baby-run-agents" type="button" disabled style="background:#07150d;color:#00ff88;border:1px solid #24543a;border-radius:7px;padding:7px 10px">Executar especialistas</button>
   </div>
   <div id="baby-agent-result" aria-live="polite" style="margin-top:7px;color:#d9ffea"></div>
@@ -126,13 +126,15 @@ function babyApiBase(){
   var raw="https://baby-site-auth-production.up.railway.app";
   try{raw=localStorage.getItem("crypy_server_url")||raw;}catch(e){}
   var u=new URL(raw);
-  if(u.protocol!=="https:"&&u.hostname!=="localhost"&&u.hostname!=="127.0.0.1")throw new Error("O servidor BABY precisa usar HTTPS.");
+  if(u.protocol!=="https:"&&u.hostname!=="localhost"&&u.hostname!=="127.0.0.1")throw new Error("O servidor CRYPY precisa usar HTTPS.");
   return u.origin;
 }
 async function babyApi(path,options){
   options=options||{};
-  options.credentials="include";options.cache="no-store";
+  options.credentials="omit";options.cache="no-store";
   options.headers=Object.assign({"Accept":"application/json"},options.headers||{});
+  var token="";try{token=sessionStorage.getItem("crypy_server_token")||"";}catch(e){}
+  if(token)options.headers.Authorization="Bearer "+token;
   var response=await fetch(babyApiBase()+path,options);
   var data={};try{data=await response.json();}catch(e){}
   return {response:response,data:data};
@@ -140,59 +142,45 @@ async function babyApi(path,options){
 function babyRenderStatus(message){
   var el=document.getElementById("baby-agent-status");if(el)el.textContent=message;
   var btn=document.getElementById("baby-run-agents");
-  if(btn)btn.disabled=!(babyAgentStatus&&babyAgentStatus.executionGate&&babyLastPrompt&&babyLastPlan&&babyLastPlan.selectedAgents&&babyLastPlan.selectedAgents.length>0&&babyLastPlan.selectedAgents.length<=3&&document.getElementById("baby-cost-confirm").checked);
+  if(btn){btn.disabled=true;btn.title="Aguardando implementação e validação do endpoint real de execução dos agentes.";}
 }
 async function babyRefreshStatus(){
   var badge=document.getElementById("baby-api-status");if(badge)badge.textContent="VERIFICANDO…";
   try{
     var health=await babyApi("/health");
     if(!health.response.ok||health.data.ok!==true)throw new Error("Health-check HTTP "+health.response.status);
-    var result=await babyApi("/api/agents/status");
-    if(result.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="LOGIN NECESSÁRIO";babyRenderStatus("Servidor BABY online. Informe a senha administrativa para consultar os 13 agentes.");return;}
+    var result=await babyApi("/api/status");
+    if(result.response.status===401){babyAgentStatus=null;if(badge)badge.textContent="TOKEN NECESSÁRIO";babyRenderStatus("Servidor responde. Informe o token CRYPY_API_TOKEN para validar a API.");return;}
     if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
     babyAgentStatus=result.data;
-    try{var hive=await babyApi("/api/bridge/status");if(hive.response.ok)babyHiveStatus=hive.data;}catch(e){babyHiveStatus=null;}
-    var names=(result.data.agents||[]).map(function(a){return a.name+": "+a.status;}).join("\n");
-    var resilience=result.data.resilience||{};
-    var hiveNames=babyHiveStatus?(babyHiveStatus.participants||[]).map(function(p){return p.repository+": "+(p.online?"ONLINE":p.registered?"RECENTE/AGUARDANDO":"SEM HEARTBEAT");}).join("\n"):"Ponte global aguardando autenticação";
-    var text="Servidor BABY: ONLINE · versão "+(result.data.version||health.data.version||"—")+
-      "\nPerfis carregados: "+(result.data.profilesLoaded||0)+"/13"+
-      "\nMotores configurados: "+(result.data.generativeEnginesConfigured||0)+"/13"+
-      "\nMotores verificados por chamada real: "+(result.data.generativeEnginesVerified||0)+"/13"+
-      "\nExecução de modelos: "+(result.data.executionGate?"LIBERADA NO SERVIDOR":"BLOQUEADA POR PADRÃO")+
-      "\nCamada de resiliência: "+(resilience.ok?"ATIVA":"AGUARDANDO")+
-      "\nRepositórios Colmeia com heartbeat recente: "+(babyHiveStatus?babyHiveStatus.onlineRepositories:0)+"/8"+
-      "\n\nMÓDULOS DA COLMEIA\n"+hiveNames+
-      "\n\nAGENTES\n"+names;
-    if(badge)badge.textContent="BABY ONLINE";
-    babyRenderStatus(text);
-  }catch(error){babyAgentStatus=null;if(badge)badge.textContent="NÃO CONFIRMADO";babyRenderStatus("Não foi possível consultar o servidor BABY: "+error.message+"\nVerifique a URL e a origem permitida no Railway.");}
+    var caps=(result.data.capabilities||[]).map(function(x){return (x.title||x.id)+": "+(x.state||"registrada");}).join("\n");
+    if(badge)badge.textContent="SERVIDOR AUTENTICADO";
+    babyRenderStatus("CRYPY SERVER: ONLINE · versão "+(result.data.version||health.data.version||"—")+\n"+
+      "API autenticada: CONFIRMADA\nCapacidades registradas: "+((result.data.capabilities||[]).length)+"\n"+
+      "Auditoria: "+(result.data.live&&result.data.live.audit&&result.data.live.audit.ok?"verificada":"não confirmada")+"\n"+
+      "Cofre: "+(result.data.live&&result.data.live.vault&&result.data.live.vault.ok?"verificado":"não confirmado")+"\n\n"+
+      "13 perfis: registrados no módulo local; endpoints de agentes ainda não integrados.\n"+
+      "Modelos generativos conectados: NÃO COMPROVADO.\nExecução de agentes: BLOQUEADA até existir endpoint real.\n\n"+caps);
+  }catch(error){babyAgentStatus=null;if(badge)badge.textContent="NÃO CONFIRMADO";babyRenderStatus("Não foi possível validar o CRYPY SERVER: "+error.message+"\nConfirme HTTPS, token e origem permitida.");}
 }
 async function babyLogin(){
-  var input=document.getElementById("baby-admin-password"),password=input.value;
-  if(!password){babyRenderStatus("Informe a senha administrativa BABY.");return;}
-  try{
-    var result=await babyApi("/api/auth/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password})});
-    input.value="";
-    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
-    await babyRefreshStatus();
-  }catch(error){input.value="";babyRenderStatus("Falha no login BABY: "+error.message);}
+  var input=document.getElementById("baby-admin-password"),token=input.value.trim();
+  if(!token){babyRenderStatus("Informe o token CRYPY_API_TOKEN.");return;}
+  try{sessionStorage.setItem("crypy_server_token",token);input.value="";await babyRefreshStatus();}
+  catch(error){sessionStorage.removeItem("crypy_server_token");input.value="";babyRenderStatus("Falha ao validar o token: "+error.message);}
 }
 async function babyPlanAgents(prompt){
   babyLastPrompt=prompt;babyLastPlan=null;
-  try{
-    var result=await babyApi("/api/agents/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request:prompt})});
-    if(result.response.status===401)return;
-    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
-    babyLastPlan=result.data;
-    var names=(result.data.selectedAgents||[]).join(", ")||"nenhum";
-    var out=document.getElementById("baby-agent-result");
-    if(out)out.textContent="Plano BABY preparado · agentes sugeridos: "+names+". Nenhum modelo foi chamado.";
-  }catch(error){var out=document.getElementById("baby-agent-result");if(out)out.textContent="Plano remoto indisponível: "+error.message;}
+  var out=document.getElementById("baby-agent-result");
+  if(out)out.textContent="Encaminhamento local apenas. O endpoint /api/agents/plan ainda não existe no servidor conectado; nenhum agente foi executado.";
   babyRenderStatus(document.getElementById("baby-agent-status").textContent);
 }
 async function babyRunAgents(){
   var confirm=document.getElementById("baby-cost-confirm");
+  var out=document.getElementById("baby-agent-result");
+  if(out)out.textContent="Execução bloqueada: o endpoint /api/agents/run não está implementado no servidor atualmente conectado. Nenhuma chamada de modelo foi feita.";
+  if(confirm)confirm.checked=false;
+  return;
   if(!confirm.checked||!babyLastPrompt||!babyLastPlan)return;
   var button=document.getElementById("baby-run-agents");button.disabled=true;button.textContent="Processando…";
   try{
