@@ -136,15 +136,7 @@ export default function App() {
   const frame = (large = false) => (
     <div className={`frame-gold ${large ? "p-3 sm:p-5" : "p-2.5 sm:p-4"} rounded-[4px]`}>
       <div className="frame-inner relative overflow-hidden rounded-[2px]">
-        <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-3 py-2 text-[10px] font-bold tracking-[0.22em] text-[var(--gold-2)] sm:text-xs">
-          <span>SALA PRINCIPAL</span><span className="hidden sm:inline">CRYPY • COLMEIA</span><span className="text-[var(--green)]">● AO VIVO</span>
-        </div>
         <img key={`${current.id}-${index}`} src={current.src} alt={current.name} className={`fade-photo block w-full object-cover ${large ? "aspect-[4/3] max-h-[68vh] sm:aspect-[16/10]" : "aspect-[4/3] sm:aspect-[16/9]"}`} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent px-3 pb-3 pt-14 sm:px-5 sm:pb-4">
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--gold)]">Peça em exibição</p>
-          <h2 className="font-display text-3xl font-semibold leading-none text-white sm:text-5xl">{current.name}</h2>
-          <p className="mt-2 text-xs font-semibold text-white/80 sm:text-sm">{current.tags.join(" • ")} • Confiança {current.confidence}%</p>
-        </div>
       </div>
     </div>
   );
@@ -186,8 +178,7 @@ export default function App() {
             <div>
               {frame()}
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><div key={`${index}-${paused}`} className={`h-full bg-[var(--green)] shadow-[0_0_12px_var(--green)] ${paused ? "" : "progress-run"}`} style={paused ? { width: "100%" } : undefined} /></div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <div><p className="text-sm text-[var(--muted)]">Agora no quadro: <strong className="text-white">{current.name}</strong></p><p className="mt-1 flex items-start gap-2 text-sm text-[var(--green)]"><Sparkles size={17} className="mt-0.5 shrink-0" /><span className="[overflow-wrap:anywhere]">I.A. diz: Reconheci: {current.tags.join(" • ")} • Confiança {current.confidence}%</span></p></div>
+              <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
                 <div className="flex flex-wrap gap-2">
                   <button onClick={prev} className="flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs font-bold hover:border-[var(--gold)]"><ChevronLeft size={16} />ANTERIOR</button>
                   <button onClick={() => setPaused((v) => !v)} className="flex items-center gap-1.5 rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-extrabold text-black hover:bg-[var(--gold-2)]">{paused ? <Play size={16} /> : <Pause size={16} />}{paused ? "RETOMAR" : "PAUSAR QUADRO"}</button>
@@ -240,7 +231,7 @@ export default function App() {
         <footer className="border-t border-[var(--line)] bg-black/30"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-xs font-bold tracking-wide text-[var(--muted)] sm:flex-row sm:px-6 sm:text-left"><span>COLMEIA • MUSEU DIGITAL • CRYPY</span><span className="text-[var(--gold-2)]">Colmeia guarda • I.A. reconhece • Museu organiza • Quadro mostra</span></div></footer>
       </div>
 
-      {fullscreen && <div className="fixed inset-0 z-50 overflow-y-auto bg-black/95 pt-[max(1rem,var(--safe-area-inset-top))] pb-6" role="dialog" aria-modal="true" aria-label="Quadro em tela cheia"><div className="mx-auto flex min-h-full w-full max-w-6xl flex-col items-center justify-center px-3 sm:px-6"><div className="flex w-full items-center justify-between py-3 text-xs font-bold tracking-widest text-white"><span>QUADRO • TELA CHEIA</span><button onClick={() => setFullscreen(false)} className="flex items-center gap-2 rounded-full border border-white/30 px-3 py-2 hover:bg-white hover:text-black"><X size={16} />FECHAR</button></div><div className="w-full">{frame(true)}</div><div className="mt-4 flex flex-wrap justify-center gap-2"><button onClick={prev} className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-black"><ChevronLeft size={16} />ANTERIOR</button><button onClick={next} className="flex items-center gap-1 rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-extrabold text-black">PRÓXIMA<ChevronRight size={16} /></button></div><p className="mt-3 text-center text-sm text-white/70">Agora no quadro: <strong className="text-white">{current.name}</strong> • I.A. reconheceu com {current.confidence}% de confiança</p></div></div>}
+      {fullscreen && <div className="fixed inset-0 z-50 overflow-y-auto bg-black/95 pt-[max(1rem,var(--safe-area-inset-top))] pb-6" role="dialog" aria-modal="true" aria-label="Quadro em tela cheia"><div className="mx-auto flex min-h-full w-full max-w-6xl flex-col items-center justify-center px-3 sm:px-6"><div className="flex w-full items-center justify-between py-3 text-xs font-bold tracking-widest text-white"><span>QUADRO • TELA CHEIA</span><button onClick={() => setFullscreen(false)} className="flex items-center gap-2 rounded-full border border-white/30 px-3 py-2 hover:bg-white hover:text-black"><X size={16} />FECHAR</button></div><div className="w-full">{frame(true)}</div><div className="mt-4 flex flex-wrap justify-center gap-2"><button onClick={prev} className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-black"><ChevronLeft size={16} />ANTERIOR</button><button onClick={next} className="flex items-center gap-1 rounded-full bg-[var(--gold)] px-4 py-2 text-xs font-extrabold text-black">PRÓXIMA<ChevronRight size={16} /></button></div></div></div>}
     </div>
   );
 }
