@@ -31,11 +31,18 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   };
 
   const login = async () => {
-    process.env.CRYPY_MEMORY_ACCESS_PASSWORD = 'senha-de-teste-com-mais-de-24-caracteres';
-    const res = await fetch(base + '/api/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: process.env.CRYPY_MEMORY_ACCESS_PASSWORD }) });
-    assert.equal(res.status, 200);
-    cookie = (res.headers.get('set-cookie') || '').split(';')[0];
-    return cookie;
+    const previous = process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
+    const password = 'senha-de-teste-com-mais-de-24-caracteres';
+    process.env.CRYPY_MEMORY_ACCESS_PASSWORD = password;
+    try {
+      const res = await fetch(base + '/api/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) });
+      assert.equal(res.status, 200);
+      cookie = (res.headers.get('set-cookie') || '').split(';')[0];
+      return cookie;
+    } finally {
+      if (previous === undefined) delete process.env.CRYPY_MEMORY_ACCESS_PASSWORD;
+      else process.env.CRYPY_MEMORY_ACCESS_PASSWORD = previous;
+    }
   };
 
   it('GET /health responde ok', async () => {
