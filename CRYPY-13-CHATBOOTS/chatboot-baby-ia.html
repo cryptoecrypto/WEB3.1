@@ -155,7 +155,7 @@ async function babyRefreshStatus(){
     babyAgentStatus=result.data;
     var caps=(result.data.capabilities||[]).map(function(x){return (x.title||x.id)+": "+(x.state||"registrada");}).join("\n");
     if(badge)badge.textContent="SERVIDOR AUTENTICADO";
-    babyRenderStatus("CRYPY SERVER: ONLINE · versão "+(result.data.version||health.data.version||"—")+\n"+
+    babyRenderStatus("CRYPY SERVER: ONLINE · versão "+(result.data.version||health.data.version||"—")+"\n"+
       "API autenticada: CONFIRMADA\nCapacidades registradas: "+((result.data.capabilities||[]).length)+"\n"+
       "Auditoria: "+(result.data.live&&result.data.live.audit&&result.data.live.audit.ok?"verificada":"não confirmada")+"\n"+
       "Cofre: "+(result.data.live&&result.data.live.vault&&result.data.live.vault.ok?"verificado":"não confirmado")+"\n\n"+
@@ -180,19 +180,6 @@ async function babyRunAgents(){
   var out=document.getElementById("baby-agent-result");
   if(out)out.textContent="Execução bloqueada: o endpoint /api/agents/run não está implementado no servidor atualmente conectado. Nenhuma chamada de modelo foi feita.";
   if(confirm)confirm.checked=false;
-  return;
-  if(!confirm.checked||!babyLastPrompt||!babyLastPlan)return;
-  var button=document.getElementById("baby-run-agents");button.disabled=true;button.textContent="Processando…";
-  try{
-    var result=await babyApi("/api/agents/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({request:babyLastPrompt,agentIds:babyLastPlan.selectedAgents.slice(0,3),confirmCost:true})});
-    if(!result.response.ok)throw new Error(result.data.error||("HTTP "+result.response.status));
-    var responses=(result.data.results||[]).filter(function(x){return x.ok;}).map(function(x){return (x.agentName||x.agentId)+": "+x.response;}).join("\n\n");
-    var message="BABY RECEBEU O RETORNO · "+(result.data.executedAgents||[]).length+" agente(s)\n"+responses;
-    addMsg(message,"baby");
-    var out=document.getElementById("baby-agent-result");if(out)out.textContent="Execução concluída e retorno entregue ao BABY · "+result.data.correlationId;
-    confirm.checked=false;
-  }catch(error){var out=document.getElementById("baby-agent-result");if(out)out.textContent="Execução não concluída: "+error.message;}
-  finally{button.textContent="Executar especialistas";babyRenderStatus(document.getElementById("baby-agent-status").textContent);}
 }
 document.getElementById("baby-login").addEventListener("click",babyLogin);
 document.getElementById("baby-refresh").addEventListener("click",babyRefreshStatus);
