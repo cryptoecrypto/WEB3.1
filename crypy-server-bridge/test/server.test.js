@@ -5,7 +5,7 @@ import { createServer } from '../src/server.js';
 import { fixture, write } from './helpers.js';
 
 describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
-  let f, server, base;
+  let f, server, base, cookie;
 
   before(async () => {
     f = await fixture();
@@ -34,7 +34,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     process.env.CRYPY_MEMORY_ACCESS_PASSWORD = 'senha-de-teste-com-mais-de-24-caracteres';
     const res = await fetch(base + '/api/auth/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: process.env.CRYPY_MEMORY_ACCESS_PASSWORD }) });
     assert.equal(res.status, 200);
-    return (res.headers.get('set-cookie') || '').split(';')[0];
+    cookie = (res.headers.get('set-cookie') || '').split(';')[0];
+    return cookie;
   };
 
   it('GET /health responde ok', async () => {
@@ -92,6 +93,7 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
   it('POST /api/tasks/memory.index executa e indexa', async () => {
+    await login();
     const r = await post('/api/tasks/memory.index', {});
     assert.equal(r.status, 200);
     assert.equal(r.body.ok, true);
