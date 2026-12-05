@@ -101,7 +101,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
   it('GET /api/memory/search exige sessão e encontra conteúdo indexado após login', async () => {
-    assert.equal((await get('/api/memory/search?q=memoria')).status, 401);
+    const unauth = await fetch(base + '/api/memory/search?q=memoria');
+    assert.equal(unauth.status, 401);
     const cookie = await login();
     const res = await fetch(base + '/api/memory/search?q=memoria', { headers: { cookie } });
     assert.equal(res.status, 200);
@@ -128,7 +129,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
   it('GET /api/audit exige sessão e devolve cadeia verificada', async () => {
-    assert.equal((await get('/api/audit?limit=5')).status, 401);
+    const unauth = await fetch(base + '/api/audit?limit=5');
+    assert.equal(unauth.status, 401);
     const cookie = await login();
     const res = await fetch(base + '/api/audit?limit=5', { headers: { cookie } });
     const body = await res.json();
@@ -139,7 +141,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
   it('protege o leitor de evidências e bloqueia travessia de caminho após login', async () => {
-    assert.equal((await get('/api/evidence/file?name=../../../etc/passwd')).status, 401);
+    const unauth = await fetch(base + '/api/evidence/file?name=../../../etc/passwd');
+    assert.equal(unauth.status, 401);
     const cookie = await login();
     const res = await fetch(base + '/api/evidence/file?name=../../../etc/passwd', { headers: { cookie } });
     assert.equal(res.status, 400);
