@@ -1,0 +1,38 @@
+/* CRYPY · Temas da Colmeia — 12 temas, escolha do usuário.
+ * Tema 1 (padrão inicial): Padrão — verde #55d98b + preto absoluto #000000
+ * (fundo, árvore e menus em preto absoluto; correção do Sensei, 2026-12-05).
+ * Temas 2–4 nomeados pelo Sensei: Mulheres (rosa e branco), Roxo e Preto,
+ * Gato Amarelo (amarelo, tema de gato). Temas 5–12: os 8 presets mensais
+ * restantes do calendário RGB existente (assets/data/crypy-design-calendar.json),
+ * com as cores exatas do calendário; PULSE (rosa), PRISM e NEON (roxo/violeta) e
+ * CRYSTAL (branco) ficaram fora porque duplicam os temas nomeados 2 e 3.
+ * Uso: carregar este CSS + assets/js/crypy-temas.js no <head> e colocar
+ * <span data-crypy-tema-seletor></span> onde o seletor deve aparecer.
+ * A escolha persiste em localStorage ("crypy-tema"); sem escolha, vale o Padrão.
+ * O FUNDO OFICIAL não é alterado pelos temas: eles mudam as cores da interface.
+ * A home (index.html, 1,8 MB) ainda não carrega este arquivo — ver RELATORIO.md.
+ */
+html[data-crypy-tema="padrao"]{color-scheme:dark;--bg:#000000;--panel:#111713;--line:#26332a;--text:#edf5ef;--muted:#9aa99e;--accent:#55d98b;--accent-2:#8ff0b6;--accent-3:#2d5b40;--user-bubble:#1d3527;--user-bubble-line:#2d5b40;--on-accent:#07120b}
+html[data-crypy-tema="mulheres"]{color-scheme:light;--bg:#ffffff;--panel:#fff5f8;--line:#f0c6d8;--text:#3d2436;--muted:#8a6d80;--accent:#ff4fa3;--accent-2:#ff8ac2;--accent-3:#c2185b;--user-bubble:#ffe3ef;--user-bubble-line:#f0a8c8;--on-accent:#ffffff}
+html[data-crypy-tema="roxo-preto"]{color-scheme:dark;--bg:#000000;--panel:#150a24;--line:#3d2a5e;--text:#efe9ff;--muted:#a99bc7;--accent:#a855f7;--accent-2:#d56bff;--accent-3:#7c3aed;--user-bubble:#241239;--user-bubble-line:#4c2a85;--on-accent:#ffffff}
+html[data-crypy-tema="gato-amarelo"]{color-scheme:dark;--bg:#000000;--panel:#171204;--line:#4a3d12;--text:#fff8e1;--muted:#c2b280;--accent:#ffd60a;--accent-2:#ffea70;--accent-3:#ff9f1c;--user-bubble:#2a2305;--user-bubble-line:#6b5d1e;--on-accent:#1a1500}
+html[data-crypy-tema="aurora"]{color-scheme:dark;--bg:#050b16;--panel:#101d35;--line:#22345a;--text:#eaf6ff;--muted:#93a7c4;--accent:#55f5c7;--accent-2:#5b9dff;--accent-3:#f6a6ff;--user-bubble:#0e2233;--user-bubble-line:#1e4a5e;--on-accent:#03231a}
+html[data-crypy-tema="cyber"]{color-scheme:dark;--bg:#030b0b;--panel:#08201d;--line:#143d36;--text:#e6fff8;--muted:#8fb8ad;--accent:#00ffc8;--accent-2:#00a8ff;--accent-3:#d6ff4f;--user-bubble:#062a26;--user-bubble-line:#14594e;--on-accent:#012b21}
+html[data-crypy-tema="ocean"]{color-scheme:dark;--bg:#03101b;--panel:#09243a;--line:#14394f;--text:#e8f4ff;--muted:#8fb0c4;--accent:#39d8ff;--accent-2:#287cff;--accent-3:#70ffd0;--user-bubble:#0a2a3d;--user-bubble-line:#155a75;--on-accent:#03202e}
+html[data-crypy-tema="solar"]{color-scheme:dark;--bg:#130d03;--panel:#2b1b08;--line:#4d3a17;--text:#fff6e0;--muted:#c4b08a;--accent:#ffca55;--accent-2:#ff7b45;--accent-3:#fff19a;--user-bubble:#33260a;--user-bubble-line:#6b5220;--on-accent:#241a02}
+html[data-crypy-tema="quantum"]{color-scheme:dark;--bg:#050914;--panel:#101a2b;--line:#1d3049;--text:#eafbe6;--muted:#93b08e;--accent:#80ff70;--accent-2:#4aa8ff;--accent-3:#e7ff75;--user-bubble:#0e2410;--user-bubble-line:#1f5222;--on-accent:#0a2405}
+html[data-crypy-tema="matrix"]{color-scheme:dark;--bg:#020a06;--panel:#071a10;--line:#123f27;--text:#e9ffee;--muted:#8fb89b;--accent:#00ff88;--accent-2:#45e5a2;--accent-3:#d5ff6e;--user-bubble:#052a15;--user-bubble-line:#11572f;--on-accent:#01240f}
+html[data-crypy-tema="ember"]{color-scheme:dark;--bg:#120704;--panel:#2a100a;--line:#4d2417;--text:#ffeee6;--muted:#c49a8a;--accent:#ff7147;--accent-2:#ffb347;--accent-3:#ff4f7a;--user-bubble:#33150a;--user-bubble-line:#6b3a20;--on-accent:#2b0e02}
+html[data-crypy-tema="galaxy"]{color-scheme:dark;--bg:#080617;--panel:#17112f;--line:#2c2352;--text:#eceaff;--muted:#a89fd0;--accent:#72a7ff;--accent-2:#d28cff;--accent-3:#6fffe2;--user-bubble:#171233;--user-bubble-line:#372a6b;--on-accent:#0a1030}
+
+/* A escolha do usuário vence o tema mensal automático (crypy-dynamic-design.js),
+ * que pinta o body com !important: esta regra tem especificidade maior. */
+html[data-crypy-tema] body{background-color:var(--bg)!important}
+/* Cabeçalho dos chats: o fundo translúcido fixo vira o painel do tema. */
+html[data-crypy-tema] .app>header{background:color-mix(in srgb,var(--panel) 85%,transparent)!important}
+
+/* Seletor de tema embutido nas páginas. */
+.crypy-tema-select{font:inherit;font-size:13px;font-weight:700;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:6px 10px;cursor:pointer;max-width:100%}
+.crypy-tema-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.crypy-tema-linha{margin-top:16px;font-size:13px;color:var(--muted)}
+
