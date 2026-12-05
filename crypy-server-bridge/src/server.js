@@ -10,11 +10,13 @@ import { PolicyError } from './policy.js';
 
 const MAX_BODY = 1024 * 1024;
 const SESSION_TTL = 8 * 60 * 60 * 1000;
+const MAX_SESSIONS = 5000;
 
 function cookieValue(req, name) {
   const raw = req.headers.cookie || '';
   const part = raw.split(';').map((x) => x.trim()).find((x) => x.startsWith(name + '='));
-  return part ? decodeURIComponent(part.slice(name.length + 1)) : null;
+  if (!part) return null;
+  try { return decodeURIComponent(part.slice(name.length + 1)); } catch { return null; }
 }
 
 function authorized(req, sessions) {
@@ -87,8 +89,11 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         const a = Buffer.from(supplied);
         const z = Buffer.from(expected);
         if (a.length !== z.length || !timingSafeEqual(a, z)) return json(res, 401, { ok: false, error: 'senha BABY inválida' });
+        const now = Date.now();
+        for (const [id, expires] of sessions) if (expires <= now) sessions.delete(id);
+        if (sessions.size >= MAX_SESSIONS) return json(res, 503, { ok: false, error: 'limite temporário de sessões atingido; tente novamente' });
         const sid = randomBytes(32).toString('hex');
-        sessions.set(sid, Date.now() + SESSION_TTL);
+        sessions.set(sid, now + SESSION_TTL);
         const crossOrigin = !!(origin && allowedOrigin && origin === allowedOrigin);
         const secure = crossOrigin || req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
         const sameSite = crossOrigin ? 'None' : 'Lax';
