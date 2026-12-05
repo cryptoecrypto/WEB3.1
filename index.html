@@ -2424,7 +2424,7 @@ function isExcludedTreePath(path){
 }
 const htmlEntries=entries.filter(entry=>
  entry.type==="blob" &&
- /\\.html?$/i.test(entry.path) &&
+ /\.html?$/i.test(entry.path) &&
  !isExcludedTreePath(entry.path)
 );
 for(const entry of htmlEntries){
