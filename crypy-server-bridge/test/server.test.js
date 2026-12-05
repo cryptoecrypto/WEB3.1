@@ -26,7 +26,7 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
     return { status: res.status, body: type.includes('json') ? await res.json() : await res.text() };
   };
   const post = async (p, obj) => {
-    const res = await fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(obj) });
+    const res = await fetch(base + p, { method: 'POST', headers: { 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: JSON.stringify(obj) });
     return { status: res.status, body: await res.json() };
   };
 
@@ -60,7 +60,7 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   it('bloqueia leitura e gravação da memória operacional sem sessão', async () => {
     const status = await get('/api/memory/status');
     assert.equal(status.status, 401);
-    const write = await post('/api/memory/records', { action: 'records.list', args: {} });
+    const write = await fetch(base + '/api/memory/records', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'records.list', args: {} }) });
     assert.equal(write.status, 401);
   });
 
@@ -108,7 +108,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
 
   it('POST de tarefa exige sessão e continua bloqueando ação destrutiva sem aprovação', async () => {
     await write(path.join(f.sandboxDir, 'arquivo.md'), 'x');
-    assert.equal((await post('/api/tasks/files.organize', { dir: f.sandboxDir, dryRun: false })).status, 401);
+    const unauth = await fetch(base + '/api/tasks/files.organize', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dir: f.sandboxDir, dryRun: false }) });
+    assert.equal(unauth.status, 401);
     const cookie = await login();
     const res = await fetch(base + '/api/tasks/files.organize', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ dir: f.sandboxDir, dryRun: false }) });
     assert.equal(res.status, 403);
@@ -116,7 +117,8 @@ describe('C2 / núcleo HTTP: o servidor responde de verdade', () => {
   });
 
   it('POST /api/ledger/C1/advance exige sessão e rejeita salto de estado', async () => {
-    assert.equal((await post('/api/ledger/C1/advance', { to: 'aprovada' })).status, 401);
+    const unauth = await fetch(base + '/api/ledger/C1/advance', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ to: 'aprovada' }) });
+    assert.equal(unauth.status, 401);
     const cookie = await login();
     const res = await fetch(base + '/api/ledger/C1/advance', { method: 'POST', headers: { 'content-type': 'application/json', cookie }, body: JSON.stringify({ to: 'aprovada', approval: { by: 'sensei', token: 'token-de-teste' } }) });
     assert.equal(res.status, 409);
