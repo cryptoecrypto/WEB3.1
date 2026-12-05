@@ -2158,7 +2158,7 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-portal-shell #crypy-portal-sidebar,#crypy-portal-shell #crypy-portal-topbar,#crypy-portal-shell #crypy-portal-menu-list,#crypy-portal-shell .cp-menu-group{background:var(--cp-panel)!important;color:var(--cp-text)!important;border-color:var(--cp-border)!important}
 #crypy-portal-shell #crypy-portal-stage{background:var(--cp-bg)!important}
 #crypy-portal-shell button,#crypy-portal-shell summary{color:var(--cp-text)}
-#crypy-portal-shell #crypy-portal-menu-button,#crypy-theme-open{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
+#crypy-portal-shell #crypy-portal-menu-button,#crypy-theme-open,#crypy-portal-baby-button{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer}
 #crypy-theme-panel{position:fixed;z-index:2147483000;right:16px;top:68px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 88px);overflow:auto;display:none;padding:16px;background:var(--cp-panel);color:var(--cp-text);border:1px solid var(--cp-accent);border-radius:15px;box-shadow:0 18px 55px #000b;font:13px system-ui,sans-serif}
 #crypy-theme-panel.cp-open{display:block}
 #crypy-theme-panel h3{margin:0 0 12px;font-size:15px}
@@ -2282,6 +2282,14 @@ treeToggle.addEventListener("click",()=>{
  treeToggle.setAttribute("aria-expanded",String(opened));
 });
 topbar.insertBefore(treeToggle,topbar.firstChild);
+const babyHomeButton=document.createElement("button");
+babyHomeButton.id="crypy-portal-baby-button";
+babyHomeButton.type="button";
+babyHomeButton.textContent="👶 BABY";
+babyHomeButton.title="BABY I.A. — Conhecimento que Protege";
+babyHomeButton.setAttribute("aria-label","Abrir a página do BABY");
+babyHomeButton.addEventListener("click",()=>openFile("BABY-IA/baby-home.html","BABY I.A. · HOME"));
+topbar.insertBefore(babyHomeButton,themeOpen);
 tree.addEventListener("click",event=>{
  if(event.target&&event.target.closest&&event.target.closest("button")){
   shell.classList.remove("cp-tree-open");
@@ -2400,6 +2408,7 @@ document.addEventListener("click",e=>{
 const rootNode={name:"",path:"",kind:"tree",children:new Map()};
 const indexLabels={
  "index.html":"01 — HOME OFICIAL · COLMEIA WEB3.1",
+ "BABY-IA/baby-home.html":"👶 BABY I.A. · HOME",
  "index2.html":"02 — ESQUADRÃO DAS CORES",
  "index3.html":"03 — CRYPY WEB3.1",
  "index4.html":"04 — NFT HUB 3D",
