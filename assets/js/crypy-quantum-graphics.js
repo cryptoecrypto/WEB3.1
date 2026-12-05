@@ -68,7 +68,7 @@
     if (saveData || slowNetwork || reducedMotion || mobile || cores && cores <= 2 || memory && memory <= 2) {
       return "economy";
     }
-    if (!webglAvailable || isSoftwareRenderer(gpuRenderer)) return "economy";
+    if ((!webglAvailable && !webgpuAvailable) || (webglAvailable && isSoftwareRenderer(gpuRenderer))) return "economy";
     if (cores >= 8 && memory >= 8 && webgpuAvailable) return "quantum";
     if (cores >= 6 && memory >= 4) return "performance";
     if (cores >= 4 && memory >= 4 && !mobile) return "performance";
