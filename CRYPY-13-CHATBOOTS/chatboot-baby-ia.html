@@ -282,7 +282,7 @@ function enviar(){
       }
     }catch(e){r=raciocinar(v);}
     if(delivery){
-      r="COLMEIA · DISTRIBUIÇÃO INTERNA\nEnvelope: "+delivery.id+"\nPerfis notificados: "+delivery.recipientCount+"/13\nEspecialista sugerido: "+delivery.primaryAgent+" · Revisor: "+delivery.reviewerId+"\nInferência generativa externa: não conectada.\n\n"+r;
+      r="COLMEIA · DISTRIBUIÇÃO INTERNA\nEnvelope: "+delivery.id+"\nPerfis incluídos no envelope lógico: "+delivery.recipientCount+"/13\nEspecialista sugerido: "+delivery.primaryAgent+" · Revisor: "+delivery.reviewerId+"\nInferência generativa externa: não conectada.\n\n"+r;
     }
     if(route){
       var apoio=route.collaborators.map(function(a){return a.name;}).join(", ")||"nenhum adicional";
