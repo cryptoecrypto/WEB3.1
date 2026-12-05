@@ -1,7 +1,7 @@
 {
-  "version": "2.3",
-  "generated_at": "2026-12-05T05:15:03.421Z",
-  "total": 79,
+  "version": "2.4",
+  "generated_at": "2026-12-05T05:17:14.256Z",
+  "total": 80,
   "pages": [
     {
       "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -396,6 +396,11 @@
     {
       "path": "CRYPY-COIN/Crypy-Coin.html",
       "label": "CRYPY COIN",
+      "group": "CRYPY-COIN"
+    },
+    {
+      "path": "CRYPY-COIN/white-paper.html",
+      "label": "WHITE PAPER · STATUS",
       "group": "CRYPY-COIN"
     }
   ]

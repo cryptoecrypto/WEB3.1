@@ -1,8 +1,8 @@
 {
-  "version": "2.1",
-  "generated_at": "2026-12-05T05:15:03.421Z",
+  "version": "2.2",
+  "generated_at": "2026-12-05T05:17:14.256Z",
   "categoryCount": 14,
-  "total": 72,
+  "total": 73,
   "groups": [
     {
       "id": "m01",
@@ -438,13 +438,18 @@
     },
     {
       "id": "m12",
-      "name": "CRYPY COIN + CCG",
+      "name": "CRYPY COIN + WHITE PAPER",
       "folder": "CRYPY-COIN",
-      "count": 1,
+      "count": 2,
       "pages": [
         {
           "path": "CRYPY-COIN/Crypy-Coin.html",
           "label": "CRYPY COIN",
+          "section": "CRYPY-COIN"
+        },
+        {
+          "path": "CRYPY-COIN/white-paper.html",
+          "label": "WHITE PAPER · STATUS",
           "section": "CRYPY-COIN"
         }
       ]
