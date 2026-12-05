@@ -82,7 +82,7 @@
     {label:"CRYPY GAMES-ARCADE", groups:["crypy-games-arcade","crypy-legends","crypy-game-engine"]},
     {label:"CRYPY-SOCIAL", groups:["social-crypykut","crypy-shots"]},
     {label:"BABY I.A.", groups:["baby-ia"]},
-    {label:"WHITE PAPER · CRYPY COIN + CCG", groups:["crypy-coin","white-paper"]},
+    {label:"WHITE PAPER / CRYPY COIN", groups:["crypy-coin","white-paper"]},
     {label:"CONTATO", groups:["contato"]},
     {label:"BLOG", groups:["blog"]}
   ];;
