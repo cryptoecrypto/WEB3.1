@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pause, Play, X, Shield, FileBadge, ChevronUp, Eye } from "lucide-react";
-import refUrl from "container:///mnt/data/src/assets/84f393f05bd96b5b-photo4436580595541220415.jpeg";
+import refUrl from "./assets/84f393f05bd96b5b-photo4436580595541220415.jpeg";
 
 const MENU = [
   { label: "CRYPY GENESIS", target: "genesis" },
