@@ -180,8 +180,6 @@ async function babyRunAgents(){
 }
 document.getElementById("baby-login").addEventListener("click",babyLogin);
 document.getElementById("baby-refresh").addEventListener("click",babyRefreshStatus);
-document.getElementById("baby-run-agents").addEventListener("click",babyRunAgents);
-document.getElementById("baby-cost-confirm").addEventListener("change",function(){babyRenderStatus(document.getElementById("baby-agent-status").textContent);});
 babyRefreshStatus();
 function addMsg(texto, tipo){
   var d=document.createElement("div"); d.className="msg "+tipo; d.textContent=texto;
