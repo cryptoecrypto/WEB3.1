@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle } from "lucide-react";
+import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Sparkles, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle } from "lucide-react";
 import imgV1 from "./assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
 import imgV2 from "./assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
 import imgV3 from "./assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
