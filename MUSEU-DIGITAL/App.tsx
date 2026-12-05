@@ -42,8 +42,14 @@ const nowLabel = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit",
 // Base e token seguem o padrão do widget baby-server-bridge.js: URL em
 // localStorage "crypy_server_url" (padrão: Railway do HD-MATRIZ) e token em
 // sessionStorage "crypy_server_token". Sem sessão/token o servidor responde
-// 401 e o erro segue o fluxo existente. Limite conhecido: records.list
-// retorna toda a memória — o servidor ainda não filtra por coleção.
+// 401 e o erro segue o fluxo existente.
+// Formato normalizado (2026-12-05, mesmo padrão da PR #197 do Memory Boost):
+// records.create/replace exigem `titulo` + `conteudo` (400 INVALID_MEMORY sem
+// eles) e o servidor descarta os demais campos do valor; por isso cada entrada
+// no quadro vira UM registro com título fixo e o JSON da entrada no `conteudo`
+// (ver entryTitle/parseEntryContent abaixo). records.list ignora `collection` e
+// devolve toda a memória misturada — a leitura filtra por `value.titulo`.
+// O `id` estável no create substitui o `idempotency_key` antigo, que o servidor ignora.
 function babyApiBase() {
   const saved = typeof localStorage !== "undefined" ? localStorage.getItem("crypy_server_url") : null;
   return (saved || "https://baby-site-auth-production.up.railway.app").replace(/\/+$/, "");
@@ -57,6 +63,24 @@ async function api(action: string, args: Record<string, unknown>) {
   const json = await response.json().catch(() => ({}));
   if (!response.ok || json.error) throw new Error(typeof json.error === "string" ? json.error : "Não foi possível falar com o acervo.");
   return json.data;
+}
+
+// MUSEU DIGITAL — formato normalizado (ver comentário no topo do arquivo).
+// Título único por entrada: o nome da peça + o instante ISO tornam o título
+// legível e evitam colisão (o servidor rejeita título duplicado); a mesma
+// peça pode entrar de novo em outro instante, com outro título.
+const ENTRY_TITLE_PREFIX = "MUSEU DIGITAL — Entrada no quadro: ";
+const entryTitle = (pieceName: string, at: string) => `${ENTRY_TITLE_PREFIX}${pieceName} • ${at}`;
+function parseEntryContent(rec: any): { pieceId: string; at: string } | null {
+  try {
+    const raw = rec?.value?.conteudo;
+    if (typeof raw !== "string") return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    const pieceId = String(parsed.pieceId ?? "");
+    const at = String(parsed.at ?? "");
+    return pieceId && at ? { pieceId, at } : null;
+  } catch { return null; }
 }
 
 export default function App() {
@@ -85,9 +109,9 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
-        const data = await api("records.list", { collection: "colmeia-entradas" });
+        const data = await api("records.list", { limit: 1000 });
         const records = Array.isArray(data?.records) ? data.records : [];
-        if (!cancelled) setAdded(records.map((r: any) => ({ recordId: String(r.id), pieceId: String(r.value?.pieceId ?? ""), at: String(r.value?.at ?? "") })).filter((x: AddedEntry) => BASE.some((p) => p.id === x.pieceId)));
+        if (!cancelled) setAdded(records.filter((r: any) => typeof r?.value?.titulo === "string" && r.value.titulo.startsWith(ENTRY_TITLE_PREFIX)).map((r: any) => { const parsed = parseEntryContent(r); return parsed ? { recordId: String(r.id), pieceId: parsed.pieceId, at: parsed.at } : null; }).filter((x: any): x is AddedEntry => !!x && BASE.some((p) => p.id === x.pieceId)));
       } catch { /* o acervo local continua disponível mesmo sem a conexão */ }
       if (!cancelled) setLoading(false);
     })();
@@ -116,10 +140,11 @@ export default function App() {
     if (!piece || busy) return;
     setBusy(true); setResult(null); setResultError(null);
     const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `colmeia-${Date.now()}`;
-    const value = { pieceId: piece.id, name: piece.name, at: new Date().toISOString() };
+    const at = new Date().toISOString();
+    const value = { titulo: entryTitle(piece.name, at), conteudo: JSON.stringify({ pieceId: piece.id, name: piece.name, at }), categoria: "Procedural", tags: ["museu-digital", "colmeia-entradas"], fonte: "MUSEU-DIGITAL/App.tsx" };
     try {
-      const created = await api("records.create", { collection: "colmeia-entradas", value, idempotency_key: key });
-      const entry: AddedEntry = { recordId: String(created?.id ?? key), pieceId: piece.id, at: value.at };
+      const created = await api("records.create", { value, id: `museu-entrada-${key}` });
+      const entry: AddedEntry = { recordId: String(created?.id ?? key), pieceId: piece.id, at };
       setAdded((old) => [...old, entry]);
       setResult(`Nova foto entrou na Colmeia: ${piece.name}. A I.A. reconheceu e o quadro já incluiu no loop.`);
       setIndex(queue.length);
