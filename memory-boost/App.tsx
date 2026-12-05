@@ -37,6 +37,9 @@ const MODES: Record<Mode,{maxBoost:number; label:string; desc:string}> = {
 // (padrão: Railway do HD-MATRIZ), token em sessionStorage "crypy_server_token".
 // Sem sessão/token o servidor responde 401. Limite: records.list retorna
 // toda a memória — o servidor ainda não filtra por coleção.
+// Formato normalizado (2026-12-05): records.create/replace exigem `titulo` +
+// `conteudo` (400 INVALID_MEMORY sem eles) e descartam os demais campos;
+// records.list ignora `collection`. Ver os helpers abaixo (título fixo).
 function babyApiBase(){const s=typeof localStorage!=="undefined"?localStorage.getItem("crypy_server_url"):null;return (s||"https://baby-site-auth-production.up.railway.app").replace(/\/+$/,"");}
 function babyApiToken(){return typeof sessionStorage!=="undefined"?sessionStorage.getItem("crypy_server_token")||"":"";}
 async function api(action:string, args:any){
@@ -45,6 +48,43 @@ async function api(action:string, args:any){
   const json = await res.json().catch(()=>({}));
   if(!res.ok || json.error) throw new Error(json.error || `Falha na API (${res.status})`);
   return json.data;
+}
+// MEMORY BOOST 2026-12-05 — formato normalizado do backend (HD-MATRIZ,
+// crypy-server-bridge/src/operational-memory.js: normalizeValue). O servidor
+// EXIGE `titulo` + `conteudo` em records.create/replace (sem eles: 400
+// INVALID_MEMORY) e DESCARTA qualquer outro campo do valor enviado. O valor
+// antigo ({boost, mode, ...} / {key, status, ...}) seria rejeitado e, mesmo
+// que passasse, perderia os campos. Por isso cada configuração vira UM
+// registro com título fixo e o JSON da configuração no `conteudo`.
+// Na leitura, filtra-se por `value.titulo`: records.list IGNORA `collection`
+// e devolve toda a memória misturada (inclui memórias do próprio BABY), então
+// pegar `records[0]` ou `value.key` leria o registro errado. O `id` estável
+// no create substitui o `idempotency_key` antigo, que o servidor ignora.
+const SETTINGS_TITLE = 'MEMORY BOOST — Configuração do painel';
+const installTitle = (key:string)=> `MEMORY BOOST — Instalação ${key}`;
+function parseRecordContent(rec:any):any|null{
+  try{
+    const raw = rec?.value?.conteudo;
+    if(typeof raw!=='string') return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed==='object' ? parsed : null;
+  }catch{ return null; }
+}
+async function upsertMemoryRecord(titulo:string, payload:any, stableId:string){
+  const value = {titulo, conteudo: JSON.stringify(payload), categoria:'Procedural', tags:['memory-boost'], fonte:'memory-boost/App.tsx'};
+  const list = await api("records.list", {limit:1000});
+  const found = (list.records||[]).find((r:any)=> r?.value?.titulo===titulo);
+  if(found) return api("records.replace", {id:found.id, value});
+  try{
+    return await api("records.create", {value, id:stableId});
+  }catch(e){
+    // Corrida entre abas/janelas: outro cliente criou o registro entre o
+    // list e o create (o servidor rejeita título duplicado). Relê e substitui.
+    const again = await api("records.list", {limit:1000});
+    const againFound = (again.records||[]).find((r:any)=> r?.value?.titulo===titulo);
+    if(againFound) return api("records.replace", {id:againFound.id, value});
+    throw e;
+  }
 }
 function fmt(n:number, d=1){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d, maximumFractionDigits:d}); }
 
@@ -88,37 +128,30 @@ export default function App(){
   }, null, 2), [boost, mode, boostOn, plugins]);
 
   async function reloadRecords(){
-    const data = await api("records.list", {collection:'memory-boost-installs', limit:100});
+    const data = await api("records.list", {limit:1000});
     const recs = data.records || [];
-    if(recs.length){
-      setInstalls(prev=> prev.map(item=>{
-        const found = recs.find((r:any)=> r.value?.key===item.key);
-        if(!found) return item;
-        return {...item, status: found.value.status, boost: !!found.value.boost, lastTest: found.value.lastTest ?? null};
-      }));
-    }
-    const settings = await api("records.list", {collection:'memory-boost-settings', limit:10});
-    const s = settings.records?.[0]?.value;
+    setInstalls(prev=> prev.map(item=>{
+      const found = recs.find((r:any)=> r?.value?.titulo===installTitle(item.key));
+      const v = found ? parseRecordContent(found) : null;
+      if(!v) return item;
+      const status = ['Não instalado','Instalado','Boost Ativo'].includes(v.status) ? v.status : item.status;
+      return {...item, status, boost: !!v.boost, lastTest: typeof v.lastTest==='number' ? v.lastTest : null};
+    }));
+    const sRec = recs.find((r:any)=> r?.value?.titulo===SETTINGS_TITLE);
+    const s = sRec ? parseRecordContent(sRec) : null;
     if(s){ if(typeof s.boost==='number') setBoost(s.boost); if(s.mode) setMode(s.mode); if(typeof s.boostOn==='boolean') setBoostOn(s.boostOn); if(s.plugins) setPlugins(s.plugins); }
   }
   useEffect(()=>{ reloadRecords().catch(()=>{}); },[]);
 
   async function saveSettings(next:any){
     try{
-      const existing = await api("records.list", {collection:'memory-boost-settings', limit:10});
-      const rec = existing.records?.[0];
-      const value = {boost: next.boost ?? boost, mode: next.mode ?? mode, boostOn: next.boostOn ?? boostOn, plugins: next.plugins ?? plugins, updatedAt:new Date().toISOString()};
-      if(rec) await api("records.replace", {collection:'memory-boost-settings', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-settings', value, idempotency_key:'memory-boost-settings-v1'});
+      const payload = {boost: next.boost ?? boost, mode: next.mode ?? mode, boostOn: next.boostOn ?? boostOn, plugins: next.plugins ?? plugins, updatedAt:new Date().toISOString()};
+      await upsertMemoryRecord(SETTINGS_TITLE, payload, 'memory-boost-settings-v1');
     }catch{}
   }
   async function saveInstall(item:Install){
     try{
-      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
-      const rec = existing.records?.find((r:any)=> r.value?.key===item.key);
-      const value = {key:item.key, status:item.status, boost:item.boost, lastTest:item.lastTest};
-      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${item.key}-v1`});
+      await upsertMemoryRecord(installTitle(item.key), {key:item.key, status:item.status, boost:item.boost, lastTest:item.lastTest}, `install-${item.key}-v1`);
     }catch(e){ setInstallMsg('Salvo só nesta sessão: a API de registros não respondeu.'); }
   }
 
@@ -188,11 +221,7 @@ export default function App(){
     if(!rows.length){ setInstallMsg('As 14 já estão instaladas.'); return; }
     setBusy(true); let saved=0; let error:string|null=null;
     const createRow = async (row:Install)=>{
-      const existing = await api("records.list", {collection:'memory-boost-installs', limit:100});
-      const rec = existing.records?.find((r:any)=>r.value?.key===row.key);
-      const value={key:row.key, status:row.status, boost:row.boost, lastTest:row.lastTest};
-      if(rec) await api("records.replace", {collection:'memory-boost-installs', id:rec.id, value});
-      else await api("records.create", {collection:'memory-boost-installs', value, idempotency_key:`install-${row.key}-v1`});
+      await upsertMemoryRecord(installTitle(row.key), {key:row.key, status:row.status, boost:row.boost, lastTest:row.lastTest}, `install-${row.key}-v1`);
     };
     try{ for(const row of rows){ await createRow(row); saved+=1; setInstalls(prev=>prev.map(x=>x.key===row.key?row:x)); } }
     catch(e){ error=e instanceof Error?e.message:String(e); }
