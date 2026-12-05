@@ -2423,7 +2423,7 @@ const indexLabels={
  "BLOG/BLOG.html":"BLOG"
 };
 const indexOrder=Object.keys(indexLabels);
-const htmlEntries=entries.filter(entry=>entry.type==="blob"&&(indexOrder.includes(entry.path)||entry.path==="CRYPY-GOD OF MATRIX.html"));
+const htmlEntries=entries.filter(entry=>entry.type==="blob"&&/\.html?$/i.test(entry.path)&&!isHiddenGlobalMenuPath(entry.path)&&!/(^|\/)memory-boost(?:-[^/]*)?\.html?$/i.test(entry.path));
 for(const entry of htmlEntries){
  const parts=entry.path.split("/");
  let parent=rootNode;
@@ -2469,7 +2469,9 @@ function makeNode(node){
  return b;
 }
 const topChildren=[...rootNode.children.values()].sort((a,b)=>{
- return indexOrder.indexOf(a.path)-indexOrder.indexOf(b.path);
+ const ai=indexOrder.indexOf(a.path),bi=indexOrder.indexOf(b.path);
+ if(ai>=0||bi>=0){if(ai<0)return 1;if(bi<0)return -1;return ai-bi;}
+ return a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"});
 });
 topChildren.forEach(node=>tree.appendChild(makeNode(node)));
 official.forEach(([label,path])=>{
