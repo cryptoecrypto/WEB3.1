@@ -6,6 +6,14 @@
   var scriptUrl = document.currentScript && document.currentScript.src;
   if (!scriptUrl) return;
   var siteRoot = new URL("../../", scriptUrl);
+  // Perfil gráfico adaptativo compartilhado; não instala drivers nem presume GPU NVIDIA.
+  if (!document.querySelector('script[data-crypy-quantum-graphics="true"]')) {
+    var graphicsRuntime = document.createElement("script");
+    graphicsRuntime.src = new URL("assets/js/crypy-quantum-graphics.js", siteRoot).href;
+    graphicsRuntime.dataset.crypyQuantumGraphics = "true";
+    graphicsRuntime.async = true;
+    (document.head || document.documentElement).appendChild(graphicsRuntime);
+  }
   if (window.top === window.self && !document.querySelector('script[data-crypy-global-runtime="true"]')) {
     var runtime = document.createElement("script");
     runtime.src = new URL("assets/js/crypy-global-runtime.js", siteRoot).href;
