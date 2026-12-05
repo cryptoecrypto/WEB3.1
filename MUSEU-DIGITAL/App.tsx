@@ -13,6 +13,7 @@ import imgV12Sinergia from "./assets/efc51a6c94ae5995-img-u7532174009095742433-1
 import imgLucy from "./assets/b088746ac45cb92a-img-u7532193603611642147-1.jpg";
 import imgLegion1 from "./assets/25971ff14b091062-image_20261127_173236.webp";
 import imgLegion2 from "./assets/78ee6af5772c8d70-image_20261127_173324.webp";
+import catalogo from "./catalogo.json";
 
 type Piece = { id: string; name: string; group: string; tags: string[]; confidence: number; era: string; src: string; note: string };
 type FeedItem = { id: string; text: string; confidence: number; time: string };
@@ -34,7 +35,36 @@ const BASE: Piece[] = [
   { id: "v12-legion-2", name: "V12 LEGION — Versão 2", group: "LEGION", tags: ["V12", "LEGION"], confidence: 99, era: "Legião", src: imgLegion2, note: "Segunda leitura da mesma legião." },
 ];
 
-const FILTERS = ["TODAS", "V1–V8", "V12", "LUCY", "BABY", "LEGION"] as const;
+// CATÁLOGO AUTOMÁTICO — MUSEU-DIGITAL/catalogo.json (2026-12-05).
+// Regra de acerto do Sensei: cada foto casa com uma cor, cada cor é um
+// personagem, cada personagem tem uma história. Só entra com dono/história o
+// que tem evidência no repo (campo `fonte` do catálogo). Foto sem evidência
+// fica como ACERVO (dono null, confiança 0) — nunca inventar dono, cor ou
+// história. O catálogo é gerado a partir da listagem real de assets/ em main
+// d83f6db8 (160 arquivos) + 1 referência cruzada para o BABY PEQUENO, que
+// vive em ESQUADRÃO-DAS-CORES/assets/ (caminho relativo, sem cópia de binário).
+// As 13 peças curadas (BASE) continuam com import estático; as demais entram
+// por caminho relativo ./assets/<arquivo> — o mesmo mecanismo que a PR #181
+// já usa para os imports ./assets/ neste arquivo.
+// Suposição documentada: o builder precisa servir ./assets/ como arquivos
+// estáticos e aceitar import de JSON (padrão Vite). Se o builder rejeitar,
+// o fallback é embutir o catálogo como literal TS neste arquivo.
+type CatalogoEntry = { arquivo: string; nome: string; grupo: string; era: string; nota: string; dono: string | null; tags: string[]; confianca: number; origem: string; src: string; fonte: string | null };
+const ACERVO_PIECES: Piece[] = ((catalogo as { pecas: CatalogoEntry[] }).pecas || [])
+  .filter((p) => p.origem !== "base")
+  .map((p) => ({
+    id: (p.origem === "esquadrao" ? "esquadrao-" : "acervo-") + p.arquivo.replace(/\.[^.]+$/, ""),
+    name: p.nome,
+    group: p.grupo,
+    tags: p.tags,
+    confidence: p.confianca,
+    era: p.era,
+    src: p.src,
+    note: p.nota,
+  }));
+const ALL_PIECES: Piece[] = [...BASE, ...ACERVO_PIECES];
+
+const FILTERS = ["TODAS", "V1–V8", "V12", "LUCY", "BABY", "LEGION", "ACERVO"] as const;
 const nowLabel = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
 // BABY — rota real do núcleo (crypy-server-bridge/src/server.js: POST /api/memory/records).
@@ -99,8 +129,8 @@ export default function App() {
   const queueRef = useRef(0);
 
   const queue = useMemo(() => {
-    const extra = added.map((entry) => BASE.find((p) => p.id === entry.pieceId)).filter(Boolean) as Piece[];
-    return [...BASE, ...extra];
+    const extra = added.map((entry) => ALL_PIECES.find((p) => p.id === entry.pieceId)).filter(Boolean) as Piece[];
+    return [...ALL_PIECES, ...extra];
   }, [added]);
 
   const current = queue[Math.min(index, Math.max(0, queue.length - 1))] ?? BASE[0];
@@ -111,7 +141,7 @@ export default function App() {
       try {
         const data = await api("records.list", { limit: 1000 });
         const records = Array.isArray(data?.records) ? data.records : [];
-        if (!cancelled) setAdded(records.filter((r: any) => typeof r?.value?.titulo === "string" && r.value.titulo.startsWith(ENTRY_TITLE_PREFIX)).map((r: any) => { const parsed = parseEntryContent(r); return parsed ? { recordId: String(r.id), pieceId: parsed.pieceId, at: parsed.at } : null; }).filter((x: any): x is AddedEntry => !!x && BASE.some((p) => p.id === x.pieceId)));
+        if (!cancelled) setAdded(records.filter((r: any) => typeof r?.value?.titulo === "string" && r.value.titulo.startsWith(ENTRY_TITLE_PREFIX)).map((r: any) => { const parsed = parseEntryContent(r); return parsed ? { recordId: String(r.id), pieceId: parsed.pieceId, at: parsed.at } : null; }).filter((x: any): x is AddedEntry => !!x && ALL_PIECES.some((p) => p.id === x.pieceId)));
       } catch { /* o acervo local continua disponível mesmo sem a conexão */ }
       if (!cancelled) setLoading(false);
     })();
@@ -128,7 +158,8 @@ export default function App() {
     if (queueRef.current === index && feed.length) return;
     queueRef.current = index;
     const piece = queue[index] ?? BASE[0];
-    setFeed((old) => [{ id: `${Date.now()}-${index}`, text: `I.A. reconheceu: ${piece.name} • ${piece.tags.join(" • ")}`, confidence: piece.confidence, time: nowLabel() }, ...old].slice(0, 6));
+    const feedText = piece.confidence > 0 ? `I.A. reconheceu: ${piece.name} • ${piece.tags.join(" • ")}` : `Acervo sem identificação: ${piece.name} • ${piece.tags.join(" • ")}`;
+    setFeed((old) => [{ id: `${Date.now()}-${index}`, text: feedText, confidence: piece.confidence, time: nowLabel() }, ...old].slice(0, 6));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, queue.length]);
 
@@ -136,7 +167,7 @@ export default function App() {
   const prev = () => setIndex((v) => (v - 1 + queue.length) % queue.length);
 
   async function addPhoto() {
-    const piece = BASE.find((p) => p.id === selected);
+    const piece = ALL_PIECES.find((p) => p.id === selected);
     if (!piece || busy) return;
     setBusy(true); setResult(null); setResultError(null);
     const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `colmeia-${Date.now()}`;
@@ -155,13 +186,13 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return BASE.filter((p) => (filter === "TODAS" || p.group === filter) && (!q || p.name.toLowerCase().includes(q) || p.tags.join(" ").toLowerCase().includes(q) || p.era.toLowerCase().includes(q)));
+    return ALL_PIECES.filter((p) => (filter === "TODAS" || p.group === filter) && (!q || p.name.toLowerCase().includes(q) || p.tags.join(" ").toLowerCase().includes(q) || p.era.toLowerCase().includes(q)));
   }, [filter, search]);
 
   const frame = (large = false) => (
     <div className={`frame-gold ${large ? "p-3 sm:p-5" : "p-2.5 sm:p-4"} rounded-[4px]`}>
       <div className="frame-inner relative overflow-hidden rounded-[2px]">
-        <img key={`${current.id}-${index}`} src={current.src} alt={current.name} className={`fade-photo block w-full object-cover ${large ? "aspect-[4/3] max-h-[68vh] sm:aspect-[16/10]" : "aspect-[4/3] sm:aspect-[16/9]"}`} />
+        <img key={`${current.id}-${index}`} src={current.src} alt={current.name} onError={(e) => { e.currentTarget.style.display = "none"; }} className={`fade-photo block w-full object-cover ${large ? "aspect-[4/3] max-h-[68vh] sm:aspect-[16/10]" : "aspect-[4/3] sm:aspect-[16/9]"}`} />
       </div>
     </div>
   );
@@ -193,7 +224,7 @@ export default function App() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3 self-center">
-              {[{ icon: Images, label: "TOTAL FOTOS NA COLMEIA", value: String(queue.length) }, { icon: ScanEye, label: "RECONHECIDAS PELA I.A.", value: String(queue.length) }, { icon: Frame, label: "NO QUADRO AGORA", value: `${index + 1} / ${queue.length}` }, { icon: Clock3, label: "ÚLTIMA ATUALIZAÇÃO", value: "AUTOMÁTICA" }].map(({ icon: Icon, label, value }) => (
+              {[{ icon: Images, label: "TOTAL FOTOS NA COLMEIA", value: String(queue.length) }, { icon: ScanEye, label: "RECONHECIDAS PELA I.A.", value: String(queue.filter((p) => p.confidence > 0).length) }, { icon: Frame, label: "NO QUADRO AGORA", value: `${index + 1} / ${queue.length}` }, { icon: Clock3, label: "ÚLTIMA ATUALIZAÇÃO", value: "AUTOMÁTICA" }].map(({ icon: Icon, label, value }) => (
                 <article key={label} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4"><Icon className="text-[var(--gold)]" size={20} /><p className="mt-4 text-[10px] font-bold tracking-wider text-[var(--muted)]">{label}</p><p className="mt-1 font-display text-[clamp(1.25rem,5vw,1.9rem)] font-semibold leading-tight text-white [overflow-wrap:anywhere]">{value}</p></article>
               ))}
             </div>
@@ -229,7 +260,7 @@ export default function App() {
                 <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Escolha uma foto do acervo para simular uma nova entrada. Ela é registrada, reconhecida e entra no loop do quadro.</p>
                 <label className="mt-4 block text-xs font-bold" htmlFor="nova-foto">Foto que acabou de chegar</label>
                 <select id="nova-foto" value={selected} onChange={(e) => setSelected(e.target.value)} className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[#090a08] px-3 py-3 text-sm text-white">
-                  {BASE.map((p) => <option key={p.id} value={p.id}>{p.name} • {p.tags.join(" • ")}</option>)}
+                  {ALL_PIECES.map((p) => <option key={p.id} value={p.id}>{p.name} • {p.tags.join(" • ")}</option>)}
                 </select>
                 <button onClick={addPhoto} disabled={busy || loading} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--green)] px-4 py-3 text-sm font-extrabold text-black disabled:opacity-50 hover:bg-[#7dff96]"><Plus size={18} />{busy ? "GUARDANDO NA COLMEIA…" : "ADICIONAR FOTO NA COLMEIA"}</button>
                 {result && <p className="mt-3 flex gap-2 text-xs leading-relaxed text-emerald-300"><CheckCircle2 size={17} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{result}</span></p>}
@@ -247,7 +278,7 @@ export default function App() {
             </div>
             {filtered.length ? <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{filtered.map((piece) => (
               <article key={piece.id} className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] transition hover:border-[var(--gold)]/70">
-                <div className="relative overflow-hidden"><img src={piece.src} alt={piece.name} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold text-[var(--green)]">I.A. • {piece.confidence}%</span><span className="absolute right-3 top-3 rounded-full bg-[var(--gold)] px-2.5 py-1 text-[10px] font-extrabold text-black">{piece.group}</span></div>
+                <div className="relative overflow-hidden"><img src={piece.src} alt={piece.name} onError={(e) => { e.currentTarget.style.display = "none"; }} className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold text-[var(--green)]">I.A. • {piece.confidence}%</span><span className="absolute right-3 top-3 rounded-full bg-[var(--gold)] px-2.5 py-1 text-[10px] font-extrabold text-black">{piece.group}</span></div>
                 <div className="p-4"><h3 className="font-display text-2xl font-semibold leading-none">{piece.name}</h3><p className="mt-2 text-xs text-[var(--muted)]">{piece.era} • {piece.note}</p><div className="mt-3 flex flex-wrap gap-1.5">{piece.tags.map((t) => <span key={t} className="rounded-full border border-white/10 bg-black/30 px-2 py-1 text-[10px] font-bold text-[var(--gold-2)]">{t}</span>)}</div><button onClick={() => { setIndex(queue.findIndex((p) => p.id === piece.id)); document.getElementById("quadro")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-4 w-full rounded-lg border border-[var(--gold)]/50 py-2 text-xs font-bold text-[var(--gold-2)] hover:bg-[var(--gold)] hover:text-black">VER NO QUADRO</button></div>
               </article>))}
             </div> : <div className="mt-6 rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface)] p-10 text-center"><p className="font-display text-3xl">Nenhuma peça nesta sala, ainda.</p><p className="mt-2 text-sm text-[var(--muted)]">A Colmeia ainda não guardou uma foto com esse filtro. Experimente outra coleção ou limpe a busca.</p><button onClick={() => { setFilter("TODAS"); setSearch(""); }} className="mt-4 rounded-full bg-[var(--gold)] px-5 py-2 text-xs font-extrabold text-black">VER TODO O ACERVO</button></div>}
