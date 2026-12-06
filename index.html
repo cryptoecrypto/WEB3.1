@@ -2486,9 +2486,8 @@ const menuGroups=[
  {label:"08 — NFT COLLECTION",root:"NFT-COLLECTION"},
  {label:"09 — CRYPY-GAMES-ARCADE",root:"CRYPY-GAMES-ARCADE"},
  {label:"10 — BABY-IA",root:"BABY-IA"},
- {label:"11 — CRYPY-COIN",root:"CRYPY-COIN",exclude:["CRYPY-COIN/white-paper.html"]},
- {label:"12 — CONTATO",root:"CONTATO"},
- {label:"13 — WHITE PAPER",paths:["CRYPY-COIN/white-paper.html"],itemLabels:{"CRYPY-COIN/white-paper.html":"WHITE PAPER"}}
+ {label:"11 — CRYPY-COIN",root:"CRYPY-COIN"},
+ {label:"12 — CONTATO",root:"CONTATO"}
 ];
 try{entries=await loadRepositoryEntries();}
 catch(error){
@@ -2501,11 +2500,52 @@ catch(error){
  entries=fallbackBlobs.concat(fallbackTrees);
  current.textContent="HOME · INDEX.HTML · MODO DE CONTINGÊNCIA";
 }
+function appendMenuTree(parent,items,label){
+ const sorted=[...items.values()].sort((a,b)=>{
+  if(a.kind!==b.kind)return a.kind==="tree"?-1:1;
+  return a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"});
+ });
+ sorted.forEach(node=>{
+  if(node.kind==="tree"){
+   const folder=document.createElement("details");
+   folder.className="cp-menu-folder";
+   const summary=document.createElement("summary");
+   summary.textContent="📁 "+node.name;
+   folder.appendChild(summary);
+   const children=document.createElement("div");
+   children.className="cp-menu-pages cp-menu-nested";
+   appendMenuTree(children,node.children,label);
+   folder.appendChild(children);
+   parent.appendChild(folder);
+  }else{
+   const button=document.createElement("button");
+   button.type="button";
+   button.textContent=node.name.replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
+   button.title=node.path;
+   button.setAttribute("role","menuitem");
+   button.addEventListener("click",()=>openFile(node.path,label+" · "+button.textContent));
+   parent.appendChild(button);
+  }
+ });
+}
 menuGroups.forEach(group=>{
- const paths=group.paths||entries
+ const paths=entries
   .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
   .map(entry=>entry.path)
-  .filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
+  .filter(path=>!isHiddenGlobalMenuPath(path)&&!/(^|\/)memory-boost(?:-[^/]*)?\.html?$/i.test(path));
+ const rootTree=new Map();
+ paths.forEach(path=>{
+  const relative=path.slice(group.root.length+1).split("/");
+  let children=rootTree;
+  relative.forEach((part,index)=>{
+   const fullPath=group.root+"/"+relative.slice(0,index+1).join("/");
+   const isFile=index===relative.length-1;
+   let node=children.get(part);
+   if(!node){node={name:part,path:fullPath,kind:isFile?"blob":"tree",children:new Map()};children.set(part,node);}
+   if(isFile)node.kind="blob";
+   children=node.children;
+  });
+ });
  const details=document.createElement("details");
  details.className="cp-menu-group";
  const summary=document.createElement("summary");
@@ -2513,15 +2553,7 @@ menuGroups.forEach(group=>{
  details.appendChild(summary);
  const list=document.createElement("div");
  list.className="cp-menu-pages";
- paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=(group.itemLabels&&group.itemLabels[path])||(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
-  button.title=path;
-  button.setAttribute("role","menuitem");
-  button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
-  list.appendChild(button);
- });
+ appendMenuTree(list,rootTree,group.label);
  details.appendChild(list);
  menu.appendChild(details);
 });
