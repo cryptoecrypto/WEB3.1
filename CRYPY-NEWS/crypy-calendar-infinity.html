@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRYPY CALENDAR INFINITY • HTML Puro</title>
+<script src="../assets/js/crypy-dados-vivos.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070712;color:#f2f2ff;font-family:Arial,system-ui,sans-serif;overflow-x:hidden}
 a{color:inherit}button{font:inherit;cursor:pointer}
@@ -84,21 +85,21 @@ function montarTrack(id){const el=document.getElementById(id);const lista=listaF
 function aplicarFiltro(){filtroAtual=document.getElementById("filtro").value;montarTrack("track1");montarTrack("track2");}
 function toggleLoop(){const t1=document.getElementById("track1"),t2=document.getElementById("track2");const p=t1.classList.toggle("paused");t2.classList.toggle("paused",p);document.getElementById("btnPause").textContent=p?"▶ RETOMAR LOOP":"⏸ PAUSAR LOOP";}
 function setSpeed(s){const d=s==="lenta"?"80s":s==="rapida"?"18s":"40s";document.getElementById("track1").style.animationDuration=d;document.getElementById("track2").style.animationDuration=d;["spL","spN","spR"].forEach(id=>document.getElementById(id).classList.remove("on"));document.getElementById(s==="lenta"?"spL":s==="rapida"?"spR":"spN").classList.add("on");}
-const hojeInicial=new Date();let ano=hojeInicial.getFullYear(),mes=hojeInicial.getMonth();let sel={d:hojeInicial.getDate(),m:mes,y:ano};
+const hojeInicial=(window.CRYPY_DADOS&&CRYPY_DADOS.hojeData?CRYPY_DADOS.hojeData():new Date());let ano=hojeInicial.getFullYear(),mes=hojeInicial.getMonth();let sel={d:hojeInicial.getDate(),m:mes,y:ano};
 let eventos=JSON.parse(localStorage.getItem("crypy_calendar_infinity_puro")||"{}");
 if(!eventos["2026-11-16"])eventos["2026-11-16"]=["Nascimento da BABY I.A."];
 if(!eventos["2026-11-27"])eventos["2026-11-27"]=["Edição CRYPY-NEWS MARKET"];
 if(!eventos["2026-11-28"])eventos["2026-11-28"]=["Revisão da Colmeia"];
 function salvarLS(){localStorage.setItem("crypy_calendar_infinity_puro",JSON.stringify(eventos));}
 function chave(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
-function renderCal(){const nomes=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];document.getElementById("tituloMes").innerHTML=nomes[mes]+" <span>"+ano+"</span>";const hoje=new Date();const ehHoje=(ano===hoje.getFullYear()&&mes===hoje.getMonth());document.getElementById("subMes").textContent=ehHoje?hoje.getDate()+" • DIA ATUAL":"Calendário CRYPY";const primeiro=new Date(ano,mes,1).getDay();const total=new Date(ano,mes+1,0).getDate();let h="";for(let i=0;i<primeiro;i++)h+="<div></div>";for(let d=1;d<=total;d++){const k=chave(ano,mes,d);const ev=eventos[k]||[];const isHoje=ehHoje&&d===hoje.getDate();const isSel=(sel.d===d&&sel.m===mes&&sel.y===ano);h+=`<button class="day ${isHoje?"today":""} ${isSel?"sel":""}" onclick="selecionar(${d})">${d}${ev.length?`<span class="dot"></span><div class="ev">${ev[0]}</div>`:""}</button>`;}document.getElementById("grade").innerHTML=h;renderDia();}
+function renderCal(){const nomes=["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];document.getElementById("tituloMes").innerHTML=nomes[mes]+" <span>"+ano+"</span>";const hoje=(window.CRYPY_DADOS&&CRYPY_DADOS.hojeData?CRYPY_DADOS.hojeData():new Date());const ehHoje=(ano===hoje.getFullYear()&&mes===hoje.getMonth());document.getElementById("subMes").textContent=ehHoje?hoje.getDate()+" • DIA ATUAL":"Calendário CRYPY";const primeiro=new Date(ano,mes,1).getDay();const total=new Date(ano,mes+1,0).getDate();let h="";for(let i=0;i<primeiro;i++)h+="<div></div>";for(let d=1;d<=total;d++){const k=chave(ano,mes,d);const ev=eventos[k]||[];const isHoje=ehHoje&&d===hoje.getDate();const isSel=(sel.d===d&&sel.m===mes&&sel.y===ano);h+=`<button class="day ${isHoje?"today":""} ${isSel?"sel":""}" onclick="selecionar(${d})">${d}${ev.length?`<span class="dot"></span><div class="ev">${ev[0]}</div>`:""}</button>`;}document.getElementById("grade").innerHTML=h;renderDia();}
 function selecionar(d){sel={d,m:mes,y:ano};renderCal();}
 function renderDia(){const k=chave(sel.y,sel.m,sel.d);const dt=new Date(sel.y,sel.m,sel.d);document.getElementById("diaTitulo").textContent=dt.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",weekday:"long"})+" — "+(sel.d+"/"+(sel.m+1)+"/"+sel.y);const ev=eventos[k]||[];document.getElementById("listaEventos").innerHTML=ev.length?ev.map((e,i)=>`<div class="evitem"><span>● ${e}</span><button onclick="apagarEvento(${i})">Apagar</button></div>`).join(""):`<p style="color:#b9b9d6;font-size:13px;margin-top:8px">Nenhum evento neste dia.</p>`;}
 function salvarEvento(){const v=document.getElementById("novoEvento").value.trim();if(!v)return;const k=chave(sel.y,sel.m,sel.d);if(!eventos[k])eventos[k]=[];eventos[k].push(v);salvarLS();document.getElementById("novoEvento").value="";renderCal();}
 function apagarEvento(i){const k=chave(sel.y,sel.m,sel.d);eventos[k].splice(i,1);if(!eventos[k].length)delete eventos[k];salvarLS();renderCal();}
 function limparDia(){const k=chave(sel.y,sel.m,sel.d);delete eventos[k];salvarLS();renderCal();}
 function mudar(n){mes+=n;if(mes<0){mes=11;ano--}if(mes>11){mes=0;ano++}renderCal();}
-function irHoje(){const h=new Date();ano=h.getFullYear();mes=h.getMonth();sel={d:h.getDate(),m:mes,y:ano};renderCal();}
+function irHoje(){const h=(window.CRYPY_DADOS&&CRYPY_DADOS.hojeData?CRYPY_DADOS.hojeData():new Date());ano=h.getFullYear();mes=h.getMonth();sel={d:h.getDate(),m:mes,y:ano};renderCal();}
 document.getElementById("novoEvento").addEventListener("keydown",e=>{if(e.key==="Enter")salvarEvento();});
 montarTrack("track1");montarTrack("track2");renderCal();
 </script></body></html>
