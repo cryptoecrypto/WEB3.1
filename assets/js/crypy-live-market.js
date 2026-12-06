@@ -235,6 +235,21 @@
 
   function fetchPrices(manual) {
     if (timer) window.clearTimeout(timer);
+    // Prioriza a fonte compartilhada da Colmeia; fallback legado só se o hub ainda não carregou.
+    if (window.CRYPY_DATA_HUB && typeof window.CRYPY_DATA_HUB.refresh === "function") {
+      if (manual) setState("↻ CONSULTANDO DATA HUB…");
+      window.CRYPY_DATA_HUB.refresh().then(function () {
+        var shared = window.CRYPY_DATA_HUB.getSnapshot();
+        if (shared && shared.prices) render(shared.prices, shared.status !== "live");
+        else setState("⚠ AGUARDANDO PRIMEIRA COTAÇÃO", "negative");
+        schedule(shared && shared.status === "live" ? REFRESH_MS : retryMs);
+      }).catch(function () {
+        renderCache();
+        setState("⚠ DATA HUB INDISPONÍVEL · CACHE PRESERVADO", "negative");
+        schedule(retryMs);
+      });
+      return;
+    }
     if (!navigator.onLine) {
       setState("○ OFFLINE · ÚLTIMA COTAÇÃO PRESERVADA", "negative");
       schedule(retryMs);
