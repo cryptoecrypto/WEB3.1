@@ -243,7 +243,7 @@ export default function App() {
               <p className="mt-2 text-[12px] text-[#8fb0a0]">* Cotações consultadas automaticamente na CoinGecko a cada 60 segundos.</p>
             </div>
             <div className="flex flex-col items-start gap-2 sm:items-end">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a130f] px-3 py-1.5 text-[11px] font-bold text-[#ffb3b3]"><WifiOff size={14} /> {marketStatus}</span>
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold ${marketStatus.startsWith("DADOS REAIS") ? "bg-[#0f2a1a] text-[var(--neon)]" : "bg-[#2a130f] text-[#ffb3b3]"}`}><Zap size={14} /> {marketStatus}</span>
               <div className="mono text-[12px] text-[#c8e8d8]">Última atualização: <strong>{lastUpdate}</strong> Brasília</div>
               <div className="mono text-[12px] text-[#8fb0a0]">próxima em <strong className="text-[var(--neon)]">{countdown}s</strong></div>
             </div>
