@@ -1,8 +1,6 @@
-/* BABY CHAT GLOBAL — atalho externo para o Chat Global do BABY
- * (CRYPY-13-CHATBOOTS/chat-global.html). Interface responsiva em modal/iframe.
- * Carregado pela HOME e pelas páginas index autorizadas do WEB3.1.
- * O chat antigo (chatboot-live.html) fica no repo, sem apagar, mas não é
- * mais carregado por este widget — para reverter, volte o chatUrl abaixo.
+/* BABY CHAT GLOBAL — abre o serviço público oficial do BABY
+ * Interface responsiva em modal/iframe, compartilhada pela HOME e páginas autorizadas.
+ * A autenticação administrativa permanece no painel e nas APIs privadas.
  */
 (function () {
   "use strict";
@@ -13,7 +11,7 @@
   const scriptUrl = script && script.src
     ? script.src
     : new URL("dev/baby-chat-widget.js", location.href).href;
-  const chatUrl = new URL("../CRYPY-13-CHATBOOTS/chat-global.html", scriptUrl).href;
+  const chatUrl = "https://baby-site-auth-production.up.railway.app/chat";
   // HOME oficial preservada: o widget existente também aciona o fundo QUANTUM.
   if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
     const collider = document.createElement("script");
@@ -161,7 +159,7 @@
     open: openChat,
     close: closeChat,
     url: chatUrl,
-    source: "chat-global.html",
+    source: "baby-public-chat",
     originalFileModified: false
   });
 })();
