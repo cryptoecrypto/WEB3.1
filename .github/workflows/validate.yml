@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: CRYPY-NEWS/hd-matriz/crypy-server
+        working-directory: web3.1/CRYPY-NEWS/hd-matriz/crypy-server
     steps:
       - name: Checkout do repositorio
         uses: actions/checkout@v4
