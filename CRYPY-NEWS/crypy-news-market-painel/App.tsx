@@ -78,6 +78,29 @@ export default function App() {
     let alive = true;
     const ids = "bitcoin,ethereum,tether,binancecoin,internet-computer,shiba-inu";
     const endpoint = "https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true";
+    const sharedHub = (window as any).CRYPY_DATA_HUB;
+    if (sharedHub && typeof sharedHub.getSnapshot === "function") {
+      const syncFromHub = () => {
+        const snapshot = sharedHub.getSnapshot();
+        if (!snapshot || !snapshot.prices) return;
+        const next = TOKENS.map((token) => {
+          const quote = snapshot.prices[mapCoinId(token.symbol)];
+          if (!quote || typeof quote.usd !== "number") return token;
+          return { ...token, price: quote.usd, change: Number(quote.usd_24h_change || 0) };
+        });
+        if (!alive) return;
+        setLiveTokens(next);
+        if (snapshot.updatedAt) setLastUpdate(brTime(new Date(snapshot.updatedAt)));
+        setMarketStatus(snapshot.status === "live" ? "DADOS REAIS · DATA HUB" : "CACHE · ÚLTIMA COTAÇÃO");
+        setUpdateNote(snapshot.status === "live" ? "" : "A fonte central está sem atualização. Exibindo o último snapshot disponível.");
+      };
+      const mapCoinId = (symbol: string) => ({ BTC:"bitcoin", ETH:"ethereum", USDT:"tether", BNB:"binancecoin", ICP:"internet-computer", SHIB:"shiba-inu" } as Record<string,string>)[symbol];
+      window.addEventListener("crypy:data-updated", syncFromHub);
+      syncFromHub();
+      sharedHub.refresh().then(syncFromHub).catch(() => syncFromHub());
+      const id = window.setInterval(() => sharedHub.refresh().then(syncFromHub).catch(() => syncFromHub()), 60000);
+      return () => { alive = false; window.clearInterval(id); window.removeEventListener("crypy:data-updated", syncFromHub); };
+    }
     const load = async () => {
       try {
         const response = await fetch(endpoint, { cache: "no-store" });
