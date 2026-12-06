@@ -1,0 +1,56 @@
+name: Update WEB3.1 navigation manifest
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - crypy-tree-main.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate repository tree manifest
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const raw = execFileSync('git', ['ls-tree', '-r', '-t', '--full-tree', '-z', 'HEAD'], { encoding: 'utf8' });
+          const entries = raw.split('\0').filter(Boolean).map((record) => {
+            const tab = record.indexOf('\t');
+            const meta = record.slice(0, tab).split(' ');
+            return { type: meta[1], path: record.slice(tab + 1) };
+          }).filter((entry) => (entry.type === 'tree' || entry.type === 'blob') && entry.path);
+          const html = entries.filter((entry) => entry.type === 'blob' && /\.html?$/i.test(entry.path)).length;
+          const manifest = {
+            schema: 'crypy-web31-tree-v1',
+            branch: 'main',
+            commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+            truncated: false,
+            generatedAt: new Date().toISOString(),
+            totalEntries: entries.length,
+            totalHtml: html,
+            entries
+          };
+          fs.writeFileSync('crypy-tree-main.json', JSON.stringify(manifest));
+          NODE
+      - name: Commit updated manifest
+        run: |
+          if git diff --quiet -- crypy-tree-main.json; then
+            echo "Manifest already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add crypy-tree-main.json
+          git commit -m "chore(web31): refresh navigation tree manifest"
+          git push origin HEAD:main
