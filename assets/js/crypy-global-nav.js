@@ -69,6 +69,7 @@
       var marketScript = document.createElement("script");
       marketScript.src = new URL("assets/js/crypy-live-market.js", siteRoot).href;
       marketScript.dataset.crypyLiveMarketLoader = "true";
+      marketScript.async = false;
       marketScript.onload = loadBubblesScript;
       marketScript.onerror = loadBubblesScript;
       document.head.appendChild(marketScript);
