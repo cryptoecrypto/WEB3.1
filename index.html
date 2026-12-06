@@ -2234,7 +2234,7 @@ async function loadRepositoryEntries(){
    if(Date.now()-cached.savedAt<120000)return stale;
   }
  }catch(_){}
- const url="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/crypy-tree-main.json";
+ const url="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/web3.1/crypy-tree-main.json";
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),12000);
  let response;
