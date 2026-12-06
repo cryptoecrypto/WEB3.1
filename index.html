@@ -2195,7 +2195,7 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 if(window.__CRYPY_WEB31_PORTAL__)return;
 window.__CRYPY_WEB31_PORTAL__=true;
 async function loadRepositoryEntries(){
- const cacheKey="crypy-web31-tree-main-v1";
+ const cacheKey="crypy-web31-tree-main-v2";
  let stale=null;
  try{
   const cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null");
@@ -2204,36 +2204,37 @@ async function loadRepositoryEntries(){
    if(Date.now()-cached.savedAt<120000)return stale;
   }
  }catch(_){}
+ const url="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/crypy-tree-main.json";
  const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),10000);
+ const timer=setTimeout(()=>controller.abort(),12000);
  let response;
  try{
-  response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/git/trees/main?recursive=1",{
-   headers:{Accept:"application/vnd.github+json"},
-   signal:controller.signal
-  });
+  response=await fetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:controller.signal});
  }catch(error){
   clearTimeout(timer);
   if(stale)return stale;
-  throw new Error(error&&error.name==="AbortError"?"GitHub demorou mais de 10s para responder":("Falha de rede ao falar com o GitHub: "+(error&&error.message?error.message:String(error))));
+  throw new Error(error&&error.name==="AbortError"?"Manifesto GitHub demorou mais de 12s para responder":("Falha ao carregar manifesto da Colmeia: "+(error&&error.message?error.message:String(error))));
  }
  clearTimeout(timer);
  if(!response.ok){
   if(stale)return stale;
-  throw new Error("GitHub respondeu HTTP "+response.status);
+  throw new Error("Manifesto GitHub respondeu HTTP "+response.status);
  }
  const data=await response.json();
- if(data.truncated){
+ if(data.schema!=="crypy-web31-tree-v1"||data.branch!=="main"||!Array.isArray(data.entries)){
   if(stale)return stale;
-  throw new Error("GitHub retornou uma árvore incompleta; a sincronização foi interrompida.");
+  throw new Error("Manifesto da árvore inválido ou incompatível.");
  }
- if(!Array.isArray(data.tree)){
+ const current=data.entries.filter(item=>(item.type==="tree"||item.type==="blob")&&typeof item.path==="string");
+ if(!current.length){
   if(stale)return stale;
-  throw new Error("Resposta da árvore do GitHub inválida.");
+  throw new Error("Manifesto vazio; sincronização interrompida.");
  }
- const current=data.tree.filter(item=>(item.type==="tree"||item.type==="blob")&&typeof item.path==="string")
-  .map(item=>({path:item.path,type:item.type}));
- try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),entries:current}));}catch(_){}
+ try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),commit:data.commit,entries:current}));}catch(_){}
+ const htmlCount=current.filter(item=>item.type==="blob"&&/\\.html?$/i.test(item.path)).length;
+ current.textContent;
+ const brand=document.querySelector("#crypy-portal-brand small");
+ if(brand)brand.textContent="GITHUB MAIN · "+current.length+" ITENS · "+htmlCount+" HTML";
  return current;
 }
 async function initializePortal(){
