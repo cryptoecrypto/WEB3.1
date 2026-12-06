@@ -5,62 +5,62 @@
   if (window.__CRYPY_NFT_HIVE_NAV__) return;
   window.__CRYPY_NFT_HIVE_NAV__ = true;
 
-  var marker = "/nft-collection/";
+  var marker = "/NFT-COLLECTION/";
   var path = window.location.pathname;
   var at = path.indexOf(marker);
   if (at < 0) return;
   var rootPath = path.slice(0, at) + marker;
   var rootUrl = window.location.origin + rootPath;
 
+  // Destinos verificados na árvore do HEAD (auditoria total de links 2026-12-05).
+  // Removidos sem equivalente no repo: hd-baby-ia.html, hd-memory.html,
+  // memory-boost/hd-baby-ia.html, memory-boost/hd-memory.html.
   var pages = [
-    ["Galeria NFT", "galeria.html", "Entrada visual da coleção"],
-    ["Coleção CRYPY NFT", "collection-crypy-nft.html", "Portal principal da coleção"],
-    ["NFT Exhibition", "crypy-nft-edition.html", "Exposição e edição NFT"],
-    ["Edição da Coleção", "nft-colection-edition.html", "Painel de edições"],
-    ["NFT Genesis", "nft-genesis.html", "Peça Genesis"],
-    ["NFT Darkness", "nft-darkness.html", "Coleção Darkness"],
-    ["HD BABY IA", "hd-baby-ia.html", "Página HD BABY IA"],
-    ["HD Memory", "hd-memory.html", "Memória e consulta"],
+    ["Galeria NFT", "nft-hub.html", "Entrada visual da coleção"],
+    ["Coleção CRYPY NFT", "NFT-CRYPY-DARKNESS/collection-crypy-nft.html", "Portal principal da coleção"],
+    ["NFT Exhibition", "NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html", "Exposição e edição NFT"],
+    ["Edição da Coleção", "NFT-CRYPY-DARKNESS/nft-colection-edition.html", "Painel de edições"],
+    ["NFT Genesis", "NFT-CRYPY-COIN-GENESIS/genesis-colection.html", "Peça Genesis"],
+    ["NFT Darkness", "NFT-CRYPY-DARKNESS/nft-crypy-darkness.html", "Coleção Darkness"],
     ["Memory Boost · Agente", "memory-boost/baby-ia-agente.html", "Agente BABY"],
     ["Memory Boost · Conectado", "memory-boost/baby-ia-conectado.html", "BABY conectado"],
-    ["Memory Boost · HD BABY", "memory-boost/hd-baby-ia.html", "Cópia HD BABY"],
-    ["Memory Boost · HD Memory", "memory-boost/hd-memory.html", "Cópia HD Memory"],
     ["Memory Boost · Health", "memory-boost/health.html", "Painel Health"],
     ["Memory Boost · Plugins", "memory-boost/pluguin.html", "Central de plugins"],
     ["Memory Boost · Tutorial", "memory-boost/pluguins-tuto.html", "Tutorial de plugins"],
     ["Atalho · CRYPY Home", "../index.html", "Voltar à página inicial"]
   ];
 
+  // Mapa legado repostado para os destinos reais (auditoria total de links 2026-12-05).
+  // Removido sem equivalente: hd_oculto_baby_v13.html (apontava para hd-baby-ia.html, inexistente).
   var legacy = {
     "CRYPY-INDEX-FINAL.html": "../index.html",
-    "nft-5-paginas.html": "collection-crypy-nft.html",
-    "nft-esquadrao.html": "../esquadrao-das-cores/esquadrao.html",
-    "nft-exhibition.html": "crypy-nft-edition.html",
-    "crypy-infinit-completo.html": "../crypy-infinyt/portal.html",
-    "web3.html": "../crypy-academy/academia.html",
-    "nft-exhibition-overview.html": "collection-crypy-nft.html",
-    "universo.html": "../crypy-infinyt/portal.html",
-    "quarteto.html": "../esquadrao-das-cores/esquadrao.html",
-    "crypy-news.html": "../crypy-news/museu.html",
-    "museu-digital.html": "../crypy-news/museu.html",
-    "documentacao.html": "../crypy-coin/white-paper.html",
-    "contato.html": "../contato/contato-oficial.html",
-    "nft-modulo-oficial.html": "crypy-nft-edition.html",
-    "nft-crypy-colecao-completa.html": "collection-crypy-nft.html",
-    "CRYPYPASTA_NFT_EXHIBITION_COMPLEMENT.html": "crypy-nft-edition.html",
-    "crypypasta-darkness.html": "nft-darkness.html",
+    "nft-5-paginas.html": "NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+    "nft-esquadrao.html": "../ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+    "nft-exhibition.html": "NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+    "crypy-infinit-completo.html": "../CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+    "web3.html": "../CRYPY-ACADEMY/academia.html",
+    "nft-exhibition-overview.html": "NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+    "universo.html": "../CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+    "quarteto.html": "../ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+    "crypy-news.html": "../CRYPY-NEWS/portal-crypy-news.html",
+    "museu-digital.html": "../MUSEU-DIGITAL/museu-digital-live.html",
+    "documentacao.html": "../CRYPY-COIN/white-paper.html",
+    "contato.html": "../CONTATO/CONTATO.html",
+    "nft-modulo-oficial.html": "NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+    "nft-crypy-colecao-completa.html": "NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+    "CRYPYPASTA_NFT_EXHIBITION_COMPLEMENT.html": "NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+    "crypypasta-darkness.html": "NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
     "baby-consulta.html": "../CRYPY-13-CHATBOOTS/chat-global.html",
-    "baby.html": "../baby-ia/centro.html",
-    "hd_oculto_baby_v13.html": "hd-baby-ia.html",
-    "biografia.html": "../biografia/historia.html",
-    "explorar.html": "galeria.html",
-    "qualidade.html": "../crypy-academy/cursos.html",
-    "seguranca.html": "../crypy-academy/cursos.html",
+    "baby.html": "../BABY-IA/centro.html",
+    "biografia.html": "../BIOGRAFIA/BIOGRAFIA.html",
+    "explorar.html": "nft-hub.html",
+    "qualidade.html": "../CRYPY-ACADEMY/cursos.html",
+    "seguranca.html": "../CRYPY-ACADEMY/cursos.html",
     "topo.html": "../index.html#topo",
-    "crypy-infinit.html": "../crypy-infinyt/portal.html",
-    "BABY-IA-Fortaleza-Digital.html": "../baby-ia/centro.html",
+    "crypy-infinit.html": "../CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+    "BABY-IA-Fortaleza-Digital.html": "../BABY-IA/centro.html",
     "index.html": "../index.html",
-    "nft-genesis.html": "nft-genesis.html"
+    "nft-genesis.html": "NFT-CRYPY-COIN-GENESIS/genesis-colection.html"
   };
 
   function normalizeLegacyLinks() {
