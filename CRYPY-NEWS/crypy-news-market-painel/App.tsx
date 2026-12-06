@@ -53,6 +53,8 @@ export default function App() {
   const [angle, setAngle] = useState(0.35);
   const [zoom, setZoom] = useState(1);
   const [countdown, setCountdown] = useState(60);
+  const [liveTokens, setLiveTokens] = useState<Token[]>(TOKENS);
+  const [marketStatus, setMarketStatus] = useState("CONSULTANDO COINGECKO…");
   const [lastUpdate, setLastUpdate] = useState(() => brTime());
   const [updateNote, setUpdateNote] = useState("");
   const [query, setQuery] = useState("");
@@ -69,6 +71,39 @@ export default function App() {
       setCountdown((c) => (c <= 1 ? 60 : c - 1));
     }, 1000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // Mesma fonte e intervalo do WEB3.1 DATA HUB: CoinGecko, sem preços codificados na tela.
+  useEffect(() => {
+    let alive = true;
+    const ids = "bitcoin,ethereum,tether,binancecoin,internet-computer,shiba-inu";
+    const endpoint = "https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true";
+    const load = async () => {
+      try {
+        const response = await fetch(endpoint, { cache: "no-store" });
+        if (!response.ok) throw new Error("CoinGecko HTTP " + response.status);
+        const data = await response.json();
+        const map: Record<string, string> = { BTC:"bitcoin", ETH:"ethereum", USDT:"tether", BNB:"binancecoin", ICP:"internet-computer", SHIB:"shiba-inu" };
+        const next = TOKENS.map((token) => {
+          const quote = data[map[token.symbol]];
+          if (!quote || typeof quote.usd !== "number") throw new Error("Cotação ausente: " + token.symbol);
+          return { ...token, price: quote.usd, change: Number(quote.usd_24h_change || 0) };
+        });
+        if (!alive) return;
+        setLiveTokens(next);
+        setLastUpdate(brTime(new Date()));
+        setMarketStatus("DADOS REAIS · COINGECKO");
+        setUpdateNote("");
+        setCountdown(60);
+      } catch (error) {
+        if (!alive) return;
+        setMarketStatus("SEM ATUALIZAÇÃO · ÚLTIMOS DADOS PRESERVADOS");
+        setUpdateNote("Não foi possível atualizar agora. Os últimos valores carregados permanecem visíveis; confira a conexão e tente novamente.");
+      }
+    };
+    load();
+    const id = window.setInterval(load, 60000);
+    return () => { alive = false; window.clearInterval(id); };
   }, []);
 
   // 3D-like pillars drawn in canvas (sem CDN, sem Three.js externo)
@@ -201,10 +236,10 @@ export default function App() {
             <div>
               <div className="mono text-[11px] font-bold tracking-[0.22em] text-[var(--neon)]">PAINEL DE PREÇO 3D REAL</div>
               <h2 className="mt-1 text-[clamp(1.35rem,5vw,2.1rem)] font-black leading-none">MERCADO <span className="text-[var(--neon)]">AO VIVO*</span></h2>
-              <p className="mt-2 text-[12px] text-[#8fb0a0]">* Preços-base salvos em 27/11/2026 — Binance. A atualização automática pela rede está bloqueada neste ambiente.</p>
+              <p className="mt-2 text-[12px] text-[#8fb0a0]">* Cotações consultadas automaticamente na CoinGecko a cada 60 segundos.</p>
             </div>
             <div className="flex flex-col items-start gap-2 sm:items-end">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a130f] px-3 py-1.5 text-[11px] font-bold text-[#ffb3b3]"><WifiOff size={14} /> SEM INTERNET — ÚLTIMO PREÇO SALVO</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a130f] px-3 py-1.5 text-[11px] font-bold text-[#ffb3b3]"><WifiOff size={14} /> {marketStatus}</span>
               <div className="mono text-[12px] text-[#c8e8d8]">Última atualização: <strong>{lastUpdate}</strong> Brasília</div>
               <div className="mono text-[12px] text-[#8fb0a0]">próxima em <strong className="text-[var(--neon)]">{countdown}s</strong></div>
             </div>
@@ -227,7 +262,7 @@ export default function App() {
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <button onClick={refreshNow} className="inline-flex items-center gap-2 rounded-full bg-[var(--neon)] px-4 py-2.5 text-[13px] font-black text-black"><RefreshCw size={16} /> ATUALIZAR AGORA</button>
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><Clock3 size={14} /> Ciclo de 60s • sem inventar cotação</span>
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><Clock3 size={14} /> CoinGecko • atualização automática a cada 60s</span>
               <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><ArrowDownUp size={14} /> Selecionado: <strong className="text-white">{selectedToken.symbol} — {selectedToken.name}</strong></span>
             </div>
             {updateNote && <p role="status" className="mt-3 rounded-xl border border-[#3a2a0b] bg-[#171204] px-3 py-2.5 text-[13px] leading-relaxed text-[#ffe9ad]">{updateNote}</p>}
@@ -256,7 +291,7 @@ export default function App() {
             </div>
 
             <div className="mt-4 flex flex-col gap-1 border-t border-[var(--line)] pt-3 text-[12px] text-[#8fb0a0] sm:flex-row sm:items-center sm:justify-between">
-              <span>Conteúdo educacional. Não é recomendação financeira.</span><span>Fonte: Binance.</span>
+              <span>Conteúdo educacional. Não é recomendação financeira.</span><span>Fonte: CoinGecko.</span>
             </div>
           </div>
         </section>
