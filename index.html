@@ -2084,6 +2084,10 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-portal-tree button{display:block;width:100%;border:0;background:transparent;color:#9fc3ac;text-align:left;padding:4px 5px 4px 20px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:11px/1.4 inherit;cursor:pointer}
 #crypy-portal-tree button:before{content:"📄 ";font-size:10px}
 #crypy-portal-topbar{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px;background:#07140c;border-bottom:1px solid #1a5a35;min-width:0}
+#crypy-portal-topbar{flex-wrap:wrap}
+#crypy-portal-current{flex:1 1 140px;min-width:110px}
+#crypy-portal-baby-button{white-space:nowrap;order:3;border:1px solid #f3c43d!important;background:#171b0d!important;color:#ffe37b!important;box-shadow:0 0 12px #ffd84d33}
+#crypy-theme-open{order:4;white-space:nowrap}
 #crypy-portal-menu-wrap{position:relative}
 #crypy-portal-menu-button{border:2px solid #f3c43d;background:#ffd84d;color:#161000;border-radius:8px;padding:10px 20px;font-weight:1000;font-size:13px;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 20px #ffd84d44}
 #crypy-portal-menu-button:hover{background:#ffe98a}
@@ -2337,11 +2341,19 @@ topbar.insertBefore(treeToggle,topbar.firstChild);
 const babyHomeButton=document.createElement("button");
 babyHomeButton.id="crypy-portal-baby-button";
 babyHomeButton.type="button";
-babyHomeButton.textContent="👶 BABY";
-babyHomeButton.title="BABY I.A. — Conhecimento que Protege";
-babyHomeButton.setAttribute("aria-label","Abrir a página do BABY");
-// CAIXA BABY: entrada = baby-ia-agente.html (antes: BABY-IA/baby-home.html — para reverter, volte este openFile e o indexLabels).
-babyHomeButton.addEventListener("click",()=>openFile("baby-ia-agente.html","BABY I.A. · AGENTE"));
+babyHomeButton.textContent="👶 BABYTEMAS ⚙";
+babyHomeButton.title="Abrir o menu BABY-IA com pastas e subpastas";
+babyHomeButton.setAttribute("aria-label","Abrir BABYTEMAS");
+// Abre a categoria BABY-IA no MENU principal para exibir a árvore de temas, pastas e páginas.
+babyHomeButton.addEventListener("click",()=>{
+ const babyGroup=[...menu.querySelectorAll(":scope > .cp-menu-group")].find(group=>{
+  const label=group.querySelector(":scope > summary");
+  return label&&label.textContent.includes("BABY-IA");
+ });
+ menu.classList.add("cp-open");
+ menuButton.setAttribute("aria-expanded","true");
+ if(babyGroup){babyGroup.open=true;babyGroup.scrollIntoView({block:"nearest"});}
+});
 topbar.insertBefore(babyHomeButton,themeOpen);
 
 const extraAreasWrap=document.createElement("div");
