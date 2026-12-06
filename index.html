@@ -2361,7 +2361,6 @@ extraAreas.forEach(([label,root])=>{
  if(root==="SOCIAL")box.title="Árvore SOCIAL em preparação; sem redes sociais ou integrações";
  extraAreasWrap.appendChild(box);
 });
-topbar.insertBefore(extraAreasWrap,themeOpen);
 
 tree.addEventListener("click",event=>{
  if(event.target&&event.target.closest&&event.target.closest("button")){
@@ -2369,6 +2368,7 @@ tree.addEventListener("click",event=>{
   treeToggle.setAttribute("aria-expanded","false");
  }
 });
+topbar.insertBefore(extraAreasWrap,themeOpen);
 const indexBackupToggle=document.createElement("button");
 indexBackupToggle.id="crypy-index-backup-toggle";
 indexBackupToggle.type="button";
