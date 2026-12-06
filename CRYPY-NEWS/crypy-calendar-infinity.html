@@ -84,7 +84,7 @@ function montarTrack(id){const el=document.getElementById(id);const lista=listaF
 function aplicarFiltro(){filtroAtual=document.getElementById("filtro").value;montarTrack("track1");montarTrack("track2");}
 function toggleLoop(){const t1=document.getElementById("track1"),t2=document.getElementById("track2");const p=t1.classList.toggle("paused");t2.classList.toggle("paused",p);document.getElementById("btnPause").textContent=p?"▶ RETOMAR LOOP":"⏸ PAUSAR LOOP";}
 function setSpeed(s){const d=s==="lenta"?"80s":s==="rapida"?"18s":"40s";document.getElementById("track1").style.animationDuration=d;document.getElementById("track2").style.animationDuration=d;["spL","spN","spR"].forEach(id=>document.getElementById(id).classList.remove("on"));document.getElementById(s==="lenta"?"spL":s==="rapida"?"spR":"spN").classList.add("on");}
-let ano=2026,mes=10;let sel={d:27,m:10,y:2026};
+const hojeInicial=new Date();let ano=hojeInicial.getFullYear(),mes=hojeInicial.getMonth();let sel={d:hojeInicial.getDate(),m:mes,y:ano};
 let eventos=JSON.parse(localStorage.getItem("crypy_calendar_infinity_puro")||"{}");
 if(!eventos["2026-11-16"])eventos["2026-11-16"]=["Nascimento da BABY I.A."];
 if(!eventos["2026-11-27"])eventos["2026-11-27"]=["Edição CRYPY-NEWS MARKET"];
