@@ -3,6 +3,14 @@
   "use strict";
   if (window.__CRYPY_GLOBAL_NAV__) return;
   window.__CRYPY_GLOBAL_NAV__ = true;
+  // DATA HUB compartilhado: preços públicos disponíveis para todas as páginas da Colmeia.
+  if (!document.querySelector('script[data-crypy-data-hub="true"]')) {
+    var dataHub = document.createElement("script");
+    dataHub.src = new URL("assets/js/crypy-data-hub.js", new URL("../../", document.currentScript.src)).href;
+    dataHub.dataset.crypyDataHub = "true";
+    dataHub.async = false;
+    (document.head || document.documentElement).appendChild(dataHub);
+  }
   var scriptUrl = document.currentScript && document.currentScript.src;
   if (!scriptUrl) return;
   var siteRoot = new URL("../../", scriptUrl);
