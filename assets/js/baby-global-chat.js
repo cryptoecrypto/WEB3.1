@@ -1,9 +1,7 @@
 /* CRYPY / BABY — widget global do chatbot
  * Widget único, com janela ampliada e interface adaptável.
- * O conteúdo do chat permanece na página oficial BABY.
- * O widget abre o Chat Global do BABY (CRYPY-13-CHATBOOTS/chat-global.html).
- * Os chats antigos (chatboot-baby-ia.html) ficam no repo, sem apagar,
- * mas não são mais carregados pelo widget — para reverter, volte o iframe abaixo.
+ * Abre o serviço público oficial do BABY; não solicita senha de chat.
+ * Painel administrativo, memória e Dropbox continuam protegidos no backend.
  */
 (function () {
   "use strict";
@@ -13,7 +11,6 @@
       new URLSearchParams(location.search).get("embed") === "1") return;
   if (window.__CRYPY_BABY_GLOBAL_CHAT__) return;
   window.__CRYPY_BABY_GLOBAL_CHAT__ = true;
-  var widgetScriptUrl = document.currentScript && document.currentScript.src;
   function mount() {
     if (document.getElementById("crypy-baby-global-root")) return;
     var root=document.createElement("div");root.id="crypy-baby-global-root";
@@ -30,7 +27,7 @@
     ].join("\n");
     var panel=document.createElement("section");panel.id="crypy-baby-global-panel";panel.dataset.open="false";panel.setAttribute("aria-label","Chat Global do BABY");
     var frame=document.createElement("iframe");frame.id="crypy-baby-global-frame";frame.title="BABY · Chat Global — CRYPY";frame.loading="lazy";
-    var siteRoot=new URL("../../",widgetScriptUrl||document.baseURI);frame.src=new URL("CRYPY-13-CHATBOOTS/chat-global.html?embed=1",siteRoot).href;frame.referrerPolicy="same-origin";panel.appendChild(frame);
+    frame.src="https://baby-site-auth-production.up.railway.app/chat";frame.referrerPolicy="strict-origin-when-cross-origin";panel.appendChild(frame);
     var button=document.createElement("button");button.id="crypy-baby-global-toggle";button.type="button";button.textContent="🤖";button.setAttribute("aria-label","Abrir o Chat Global do BABY");button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls",panel.id);
     function setOpen(open){panel.dataset.open=open?"true":"false";button.setAttribute("aria-expanded",open?"true":"false");button.setAttribute("aria-label",open?"Fechar o Chat Global do BABY":"Abrir o Chat Global do BABY");button.textContent=open?"×":"🤖";if(open&&frame.dataset.loaded!=="true")frame.dataset.loaded="true";}
     button.addEventListener("click",function(){setOpen(panel.dataset.open!=="true");});
