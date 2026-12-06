@@ -28,9 +28,20 @@ const readBody = async (req) => {
   let raw = ""; for await (const chunk of req) { raw += chunk; if (Buffer.byteLength(raw) > MAX_BODY) throw new Error("BODY_TOO_LARGE"); }
   return raw ? JSON.parse(raw) : {};
 };
+const configuredOrigins = [APP_ORIGIN, process.env.FRONTEND_URL]
+  .filter(Boolean)
+  .flatMap((value) => {
+    try { return [new URL(value).origin]; } catch { return []; }
+  });
+const TRUSTED_ORIGINS = new Set([
+  ...configuredOrigins,
+  "https://cryptoecrypto.github.io",
+  "https://cryptoecrypto.com.br",
+  "https://www.cryptoecrypto.com.br"
+]);
 const allowedOrigin = (req) => {
   const origin = req.headers.origin;
-  return !origin || origin === APP_ORIGIN || origin === "https://cryptoecrypto.github.io";
+  return !origin || TRUSTED_ORIGINS.has(origin);
 };
 const cors = (req) => {
   const origin = req.headers.origin;
