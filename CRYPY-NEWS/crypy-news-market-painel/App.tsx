@@ -84,7 +84,8 @@ export default function App() {
         const snapshot = sharedHub.getSnapshot();
         if (!snapshot || !snapshot.prices) return;
         const next = TOKENS.map((token) => {
-          const quote = snapshot.prices[mapCoinId(token.symbol)];
+          const coinId = mapCoinId(token.symbol);
+          const quote = coinId ? snapshot.prices[coinId] : null;
           if (!quote || typeof quote.usd !== "number") return token;
           return { ...token, price: quote.usd, change: Number(quote.usd_24h_change || 0) };
         });
