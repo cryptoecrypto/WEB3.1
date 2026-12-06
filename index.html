@@ -2048,6 +2048,36 @@ input:focus,select:focus{
 }
 </style>
 <style data-fundo-oficial>body{background-color:#000;background-image:url('/FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}</style>
+
+<style id="crypy-global-layout-v2">
+:root{scroll-padding-top:76px}
+#crypy-portal-sidebar,#crypy-index-backup-toggle,#crypy-index-backup-panel{display:none!important}
+#crypy-portal-shell{display:block!important;min-height:100vh}
+#crypy-portal-topbar{position:sticky!important;top:0!important;z-index:10000!important;display:flex!important;align-items:center!important;gap:14px!important;min-height:68px!important;padding:10px clamp(12px,3vw,34px)!important;background:rgba(3,10,7,.97)!important;border-bottom:1px solid rgba(57,245,138,.42)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 30px #0008!important}
+#crypy-portal-menu-wrap{position:relative!important;flex:0 0 auto!important}
+#crypy-portal-menu-button{border:1px solid #39f58a!important;border-radius:12px!important;background:linear-gradient(135deg,#123d27,#07140d)!important;color:#eafff0!important;padding:12px 20px!important;font-weight:900!important;letter-spacing:.12em!important;cursor:pointer!important}
+#crypy-portal-current{flex:1!important;min-width:0!important;color:#baffd0!important;font-size:clamp(10px,1.2vw,13px)!important;font-weight:800!important;letter-spacing:.12em!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#crypy-portal-menu-list{position:absolute!important;top:calc(100% + 14px)!important;left:0!important;width:min( min(92vw,980px), calc(100vw - 24px))!important;max-height:min(78vh,760px)!important;overflow:auto!important;padding:18px!important;display:none!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;background:rgba(3,12,8,.985)!important;border:1px solid rgba(57,245,138,.55)!important;border-radius:18px!important;box-shadow:0 24px 70px #000c!important}
+#crypy-portal-menu-list.cp-open{display:grid!important}
+#crypy-portal-menu-list .cp-menu-group{min-width:0!important;margin:0!important;border:1px solid rgba(57,245,138,.2)!important;border-radius:12px!important;background:rgba(12,28,19,.92)!important;overflow:hidden!important}
+#crypy-portal-menu-list .cp-menu-group>summary{padding:14px!important;color:#baffd0!important;font-size:12px!important;font-weight:900!important;letter-spacing:.04em!important;cursor:pointer!important;list-style:none!important}
+#crypy-portal-menu-list .cp-menu-group[open]>summary{color:#39f58a!important;border-bottom:1px solid #39f58a55!important}
+#crypy-portal-menu-list .cp-menu-pages{display:grid!important;gap:5px!important;padding:8px!important}
+#crypy-portal-menu-list .cp-menu-pages button,#crypy-portal-menu-list .cp-menu-folder>summary{width:100%!important;text-align:left!important;padding:9px 10px!important;border:0!important;border-radius:8px!important;background:#10251a!important;color:#eafff0!important;font-size:11px!important;font-weight:700!important;cursor:pointer!important}
+#crypy-portal-menu-list .cp-menu-folder{margin:4px 0!important}
+#crypy-portal-menu-list .cp-menu-nested{padding-left:12px!important}
+#crypy-theme-open{margin-left:auto!important;flex:0 0 auto!important;border:1px solid #39f58a!important;border-radius:10px!important;background:#10251a!important;color:#eafff0!important;padding:10px 13px!important;font-weight:800!important}
+#crypy-portal-stage{width:100%!important;max-width:none!important;margin:0!important}
+#crypy-portal-home{min-height:calc(100vh - 68px)}
+#crypy-portal-frame{width:100%!important;min-height:calc(100vh - 68px)!important;border:0!important}
+@media(max-width:760px){
+ #crypy-portal-topbar{gap:8px!important;padding:8px 10px!important;min-height:60px!important}
+ #crypy-portal-menu-button{padding:11px 13px!important;font-size:11px!important}
+ #crypy-portal-menu-list{position:fixed!important;top:66px!important;left:8px!important;width:calc(100vw - 16px)!important;max-height:calc(100dvh - 82px)!important;grid-template-columns:1fr!important;padding:10px!important}
+ #crypy-portal-current{font-size:9px!important;letter-spacing:.04em!important}
+ #crypy-theme-open{padding:9px!important;font-size:10px!important}
+}
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -2275,7 +2305,7 @@ const labels={
 };
 const shell=document.createElement("div");
 shell.id="crypy-portal-shell";
-shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · ÁRVORE ATUALIZADA</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
+shell.innerHTML='<aside id="crypy-portal-sidebar"><div id="crypy-portal-brand">WEB3.1 · COLMEIA<small>GITHUB MAIN · GLOBAL UNIFICADO</small></div><div id="crypy-portal-tree-title">REPOSITÓRIO WEB3.1 · HTML</div><div id="crypy-portal-tree"></div></aside><header id="crypy-portal-topbar"><div id="crypy-portal-menu-wrap"><button id="crypy-portal-menu-button" type="button" aria-expanded="false">MENU ▼</button><div id="crypy-portal-menu-list" role="menu"></div></div><div id="crypy-portal-current">HOME · INDEX.HTML</div></header><main id="crypy-portal-stage"><div id="crypy-portal-home"></div><iframe id="crypy-portal-frame" title="Conteúdo da Colmeia" loading="eager"></iframe></main>';
 document.body.insertBefore(shell,document.body.firstChild);
 const home=document.getElementById("crypy-portal-home");
 const frame=document.getElementById("crypy-portal-frame");
@@ -2487,7 +2517,8 @@ const menuGroups=[
  {label:"09 — CRYPY-GAMES-ARCADE",root:"CRYPY-GAMES-ARCADE"},
  {label:"10 — BABY-IA",root:"BABY-IA"},
  {label:"11 — CRYPY-COIN",root:"CRYPY-COIN"},
- {label:"12 — CONTATO",root:"CONTATO"}
+ {label:"12 — CONTATO",root:"CONTATO"},
+ {label:"13 — WHITE PAPER",root:"WHITEPAPER"}
 ];
 try{entries=await loadRepositoryEntries();}
 catch(error){
@@ -2562,7 +2593,7 @@ centralCommandButton.type="button";
 centralCommandButton.textContent="✦ CENTRAL DE COMANDO WEB3.1";
 centralCommandButton.title="Abrir a nova Central de Comando modular";
 centralCommandButton.setAttribute("role","menuitem");
-centralCommandButton.addEventListener("click",()=>openFile("web3.1/central-comando.html","CENTRAL DE COMANDO WEB3.1"));
+centralCommandButton.remove();
 menu.prepend(centralCommandButton);
 menuButton.addEventListener("click",()=>{
  const open=menu.classList.toggle("cp-open");
