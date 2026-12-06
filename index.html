@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <title>Portal COLMEIA WEB3.1 - CRYPY | BABY I.A.</title>
+<link rel="stylesheet" href="assets/css/crypy-temas.css">
+<script src="assets/js/crypy-temas.js"></script>
 <meta name="description" content="Portal COLMEIA WEB3.1 do CRYPY. BABY I.A., MEMORY BOOST, HD-MATRIZ, NFTs e Sistema Operacional de Propósito.">
 <meta property="og:title" content="Portal COLMEIA WEB3.1">
 <meta property="og:description" content="Portal oficial COLMEIA WEB3.1 do CRYPY"><style>
@@ -2155,7 +2157,7 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 }
 
 /* TEMAS QUANTUM · CONTROLES DA COLMEIA */
-#crypy-portal-shell{--cp-bg:#050907;--cp-panel:#101a15;--cp-panel2:#17251d;--cp-text:#eafff0;--cp-accent:#39f58a;--cp-border:#28553a;background:var(--cp-bg)!important;color:var(--cp-text)!important}
+#crypy-portal-shell{--cp-bg:#000000;--cp-panel:#111713;--cp-panel2:#111713;--cp-text:#edf5ef;--cp-accent:#55d98b;--cp-border:#55d98b;background:var(--cp-bg)!important;color:var(--cp-text)!important}
 #crypy-portal-shell #crypy-portal-sidebar,#crypy-portal-shell #crypy-portal-topbar,#crypy-portal-shell #crypy-portal-menu-list,#crypy-portal-shell .cp-menu-group{background:var(--cp-panel)!important;color:var(--cp-text)!important;border-color:var(--cp-border)!important}
 #crypy-portal-shell #crypy-portal-stage{background:var(--cp-bg)!important}
 #crypy-portal-shell button,#crypy-portal-shell summary{color:var(--cp-text)}
@@ -2165,6 +2167,7 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-theme-panel h3{margin:0 0 12px;font-size:15px}
 #crypy-theme-panel label{display:grid;gap:5px;margin:10px 0;color:var(--cp-text);font-size:11px;font-weight:700}
 #crypy-theme-panel select,#crypy-theme-panel input[type=color]{width:100%;min-height:36px;padding:6px;background:var(--cp-panel2);color:var(--cp-text);border:1px solid var(--cp-border);border-radius:8px}
+#crypy-theme-panel select option{color:#111827;background:#ffffff}
 #crypy-theme-panel .cp-theme-actions{display:flex;gap:8px;margin-top:12px}
 #crypy-theme-panel button{flex:1;padding:9px;border:1px solid var(--cp-border);border-radius:8px;background:var(--cp-panel2);color:var(--cp-text);font-weight:800;cursor:pointer}
 #crypy-theme-panel .cp-theme-close{position:absolute;right:10px;top:8px;flex:0 0 32px;width:32px;height:32px;padding:0;font-size:22px}
@@ -2289,15 +2292,15 @@ themeOpen.id="crypy-theme-open";themeOpen.type="button";themeOpen.textContent="T
 topbar.appendChild(themeOpen);
 const themePanel=document.createElement("section");
 themePanel.id="crypy-theme-panel";themePanel.setAttribute("aria-label","PAINEL RGB QUANTUM · TEMAS");
-themePanel.innerHTML='<button type="button" class="cp-theme-close" aria-label="Fechar temas">×</button><h3>PAINEL RGB QUANTUM</h3><label>PREDEFINIÇÃO<select id="cp-theme-preset"><option value="quantum">QUANTUM NEON</option><option value="matrix">MATRIX VERDE</option><option value="ocean">OCEANO AZUL</option><option value="violet">VIOLETA</option><option value="fire">SOLAR</option><option value="light">CLARO</option><option value="midnight">MEIA-NOITE</option><option value="emerald">ESMERALDA</option><option value="rose">ROSA</option><option value="amber">ÂMBAR</option><option value="ice">GELO</option><option value="carbon">CARBONO</option></select></label><label>FUNDO<input id="cp-theme-bg" type="color" value="#050907"></label><label>PAINEL<input id="cp-theme-panel" type="color" value="#101a15"></label><label>TEXTO<input id="cp-theme-text" type="color" value="#eafff0"></label><label>DESTAQUE<input id="cp-theme-accent" type="color" value="#39f58a"></label><div class="cp-theme-actions"><button type="button" id="cp-theme-reset">PADRÃO</button><button type="button" id="cp-theme-save">SALVAR</button></div>';
+themePanel.innerHTML='<button type="button" class="cp-theme-close" aria-label="Fechar temas">×</button><h3>PAINEL RGB QUANTUM</h3><label>PREDEFINIÇÃO<select id="cp-theme-preset"><option value="padrao">PADRÃO</option><option value="mulheres">MULHERES</option><option value="roxo-preto">ROXO E PRETO</option><option value="gato-amarelo">GATO AMARELO 🐱</option><option value="aurora">AURORA</option><option value="cyber">CYBER</option><option value="ocean">OCEAN</option><option value="solar">SOLAR</option><option value="quantum">QUANTUM</option><option value="matrix">MATRIX</option><option value="ember">EMBER</option><option value="galaxy">GALAXY</option></select></label><label>12 TEMAS DA COLMEIA<span data-crypy-tema-seletor></span></label><label>FUNDO<input id="cp-theme-bg" type="color" value="#000000"></label><label>PAINEL<input id="cp-theme-panel" type="color" value="#111713"></label><label>TEXTO<input id="cp-theme-text" type="color" value="#edf5ef"></label><label>DESTAQUE<input id="cp-theme-accent" type="color" value="#55d98b"></label><div class="cp-theme-actions"><button type="button" id="cp-theme-reset">PADRÃO</button><button type="button" id="cp-theme-save">SALVAR</button></div>';
 document.body.appendChild(themePanel);
 const themePresets={
- quantum:["#050907","#101a15","#eafff0","#39f58a"],matrix:["#020805","#071b0d","#d9ffe1","#00ff66"],
- ocean:["#06111c","#102638","#e4f5ff","#35b8ff"],violet:["#10091b","#241438","#f4eaff","#bd79ff"],
- fire:["#1b0b05","#32180b","#fff0df","#ff8b35"],light:["#f2f7f3","#ffffff","#17251c","#16834b"],
- midnight:["#080b18","#141a2c","#edf0ff","#879bff"],emerald:["#04130f","#0b2920","#e1fff4","#00d6a0"],
- rose:["#190b13","#301827","#fff0f7","#ff72b6"],amber:["#171106","#2a210c","#fff7df","#ffc247"],
- ice:["#07151a","#122b33","#e9fcff","#73e6f5"],carbon:["#090909","#202020","#f4f4f4","#b9c2bd"]
+ padrao:["#000000","#111713","#edf5ef","#55d98b"],mulheres:["#ffffff","#fff5f8","#3d2436","#ff4fa3"],
+ "roxo-preto":["#000000","#150a24","#efe9ff","#a855f7"],"gato-amarelo":["#000000","#171204","#fff8e1","#ffd60a"],
+ aurora:["#050b16","#101d35","#eaf6ff","#55f5c7"],cyber:["#030b0b","#08201d","#e6fff8","#00ffc8"],
+ ocean:["#03101b","#09243a","#e8f4ff","#39d8ff"],solar:["#130d03","#2b1b08","#fff6e0","#ffca55"],
+ quantum:["#050914","#101a2b","#eafbe6","#80ff70"],matrix:["#020a06","#071a10","#e9ffee","#00ff88"],
+ ember:["#120704","#2a100a","#ffeee6","#ff7147"],galaxy:["#080617","#17112f","#eceaff","#72a7ff"]
 };
 function applyTheme(colors){
  const root=document.getElementById("crypy-portal-shell");if(!root)return;
@@ -2309,11 +2312,13 @@ function applyTheme(colors){
 function currentTheme(){return [document.getElementById("cp-theme-bg").value,document.getElementById("cp-theme-panel").value,document.getElementById("cp-theme-text").value,document.getElementById("cp-theme-accent").value]}
 themeOpen.addEventListener("click",()=>themePanel.classList.toggle("cp-open"));
 themePanel.querySelector(".cp-theme-close").addEventListener("click",()=>themePanel.classList.remove("cp-open"));
-document.getElementById("cp-theme-preset").addEventListener("change",e=>applyTheme(themePresets[e.target.value]||themePresets.quantum));
-["bg","panel","text","accent"].forEach(key=>document.getElementById("cp-theme-"+key).addEventListener("input",()=>applyTheme(currentTheme())));
-document.getElementById("cp-theme-reset").addEventListener("click",()=>{try{localStorage.removeItem("crypy-web31-theme-v2")}catch(_){}document.getElementById("cp-theme-preset").value="quantum";applyTheme(themePresets.quantum)});
+document.getElementById("cp-theme-preset").addEventListener("change",e=>{var id=e.target.value;applyTheme(themePresets[id]||themePresets.padrao);try{if(window.CRYPY_TEMAS)window.CRYPY_TEMAS.apply(id)}catch(_){}});
+["bg","panel","text","accent"].forEach(key=>document.getElementById("cp-theme-"+key).addEventListener("input",()=>{try{localStorage.removeItem("crypy-tema")}catch(_){}applyTheme(currentTheme())}));
+document.getElementById("cp-theme-reset").addEventListener("click",()=>{try{localStorage.removeItem("crypy-web31-theme-v2");localStorage.removeItem("crypy-tema")}catch(_){}document.getElementById("cp-theme-preset").value="padrao";applyTheme(themePresets.padrao);try{if(window.CRYPY_TEMAS)window.CRYPY_TEMAS.apply("padrao")}catch(_){}});
 document.getElementById("cp-theme-save").addEventListener("click",()=>{try{localStorage.setItem("crypy-web31-theme-v2",JSON.stringify(currentTheme()));themeOpen.textContent="SALVO ✓";setTimeout(()=>themeOpen.textContent="TEMAS ⚙",1400)}catch(_){alert("NÃO FOI POSSÍVEL SALVAR O TEMA NESTE NAVEGADOR")}});
-try{const saved=JSON.parse(localStorage.getItem("crypy-web31-theme-v2")||"null");if(Array.isArray(saved)&&saved.length===4)applyTheme(saved);else applyTheme(themePresets.quantum)}catch(_){applyTheme(themePresets.quantum)}
+try{var shared=null;try{shared=localStorage.getItem("crypy-tema")}catch(_){}if(shared&&themePresets[shared]){document.getElementById("cp-theme-preset").value=shared;applyTheme(themePresets[shared])}else{var saved=JSON.parse(localStorage.getItem("crypy-web31-theme-v2")||"null");if(Array.isArray(saved)&&saved.length===4)applyTheme(saved);else applyTheme(themePresets.padrao)}}catch(_){applyTheme(themePresets.padrao)}
+// TEMAS DA COLMEIA: quando o tema compartilhado muda, o portal (árvore, menus, topo) acompanha.
+try{if(window.MutationObserver){new MutationObserver(function(){var id=document.documentElement.getAttribute("data-crypy-tema");if(id&&themePresets[id]){applyTheme(themePresets[id]);var sel=document.getElementById("cp-theme-preset");if(sel)sel.value=id}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-crypy-tema"]})}}catch(_){}
 
 const treeToggle=document.createElement("button");
 treeToggle.id="crypy-portal-tree-toggle";
@@ -2363,6 +2368,7 @@ tree.addEventListener("click",event=>{
   treeToggle.setAttribute("aria-expanded","false");
  }
 });
+topbar.insertBefore(extraAreasWrap,themeOpen);
 const indexBackupToggle=document.createElement("button");
 indexBackupToggle.id="crypy-index-backup-toggle";
 indexBackupToggle.type="button";

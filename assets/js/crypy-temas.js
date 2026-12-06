@@ -6,6 +6,8 @@
  * ([data-crypy-tema-seletor]) e, se a página não tiver nenhum, injeta um botão
  * flutuante "TEMA" no canto inferior esquerdo (não cobre o chat global, que
  * fica à direita, nem o quadro limpo do Museu, que não é um elemento fixo).
+ * Se o ponto de montagem aparecer depois (ex.: painel de temas da home, criado
+ * após o carregamento da árvore), o seletor é montado nele e o botão flutuante sai.
  * Não depende do CSS: os estilos do botão flutuante são injetados aqui.
  */
 (function(){
@@ -53,11 +55,13 @@
  }
  function mountInline(){
   var mounts=document.querySelectorAll("[data-crypy-tema-seletor]");
+  var n=0;
   for(var i=0;i<mounts.length;i++){
    if(mounts[i].querySelector("select.crypy-tema-select"))continue;
    mounts[i].appendChild(buildSelect());
+   n++;
   }
-  return mounts.length;
+  return n;
  }
  function mountFloating(){
   if(document.getElementById("crypy-tema-flutuante"))return;
@@ -80,7 +84,24 @@
   document.body.appendChild(box);
  }
  apply(saved());
- function boot(){if(mountInline()===0)mountFloating();}
+ function boot(){
+  if(mountInline()===0)mountFloating();
+  if(window.MutationObserver&&document.body){
+   var obs=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+     if(muts[i].addedNodes&&muts[i].addedNodes.length){
+      if(mountInline()>0){
+       var f=document.getElementById("crypy-tema-flutuante");
+       if(f)f.remove();
+       try{obs.disconnect();}catch(e){}
+      }
+      return;
+     }
+    }
+   });
+   obs.observe(document.body,{childList:true,subtree:true});
+  }
+ }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
- window.CRYPY_TEMAS={list:TEMAS,apply:apply,current:saved};
+ window.CRYPY_TEMAS={list:TEMAS,apply:apply,current:saved,mount:mountInline};
 })();
