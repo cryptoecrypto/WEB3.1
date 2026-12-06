@@ -2557,6 +2557,13 @@ menuGroups.forEach(group=>{
  details.appendChild(list);
  menu.appendChild(details);
 });
+const centralCommandButton=document.createElement("button");
+centralCommandButton.type="button";
+centralCommandButton.textContent="✦ CENTRAL DE COMANDO WEB3.1";
+centralCommandButton.title="Abrir a nova Central de Comando modular";
+centralCommandButton.setAttribute("role","menuitem");
+centralCommandButton.addEventListener("click",()=>openFile("web3.1/central-comando.html","CENTRAL DE COMANDO WEB3.1"));
+menu.prepend(centralCommandButton);
 menuButton.addEventListener("click",()=>{
  const open=menu.classList.toggle("cp-open");
  menuButton.setAttribute("aria-expanded",String(open));
