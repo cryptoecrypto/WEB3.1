@@ -2170,15 +2170,12 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-theme-panel .cp-theme-close{position:absolute;right:10px;top:8px;flex:0 0 32px;width:32px;height:32px;padding:0;font-size:22px}
 @media(max-width:760px){#crypy-theme-panel{right:8px;top:62px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 72px)}}
 
-/* CAIXAS ADICIONAIS AO LADO DA ENTRADA BABY */
-#crypy-extra-areas-toggle{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer;white-space:nowrap}
-#crypy-extra-areas-panel{position:fixed;z-index:2147482500;top:68px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:none;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:14px;background:var(--cp-panel);color:var(--cp-text);border:1px solid var(--cp-accent);border-radius:15px;box-shadow:0 18px 55px #000b}
-#crypy-extra-areas-panel.cp-open{display:grid}
-#crypy-extra-areas-panel .cp-extra-area{min-height:58px;padding:12px;border:1px solid var(--cp-border);border-radius:10px;background:var(--cp-panel2);color:var(--cp-accent);font-weight:900;text-align:left;cursor:pointer}
-#crypy-extra-areas-panel .cp-extra-area:hover{filter:brightness(1.25);border-color:var(--cp-accent)}
-#crypy-extra-areas-panel .cp-extra-area:disabled{opacity:.62;cursor:not-allowed}
-#crypy-extra-areas-panel .cp-extra-area small{display:block;margin-top:5px;color:var(--cp-text);font-size:10px;font-weight:600;opacity:.8}
-@media(max-width:760px){#crypy-extra-areas-panel{top:62px;width:calc(100vw - 16px);max-height:calc(100dvh - 76px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}#crypy-extra-areas-toggle{padding:8px 9px;font-size:11px}}
+/* SETE CAIXAS INDIVIDUAIS AO LADO DA ENTRADA BABY */
+#crypy-extra-areas{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+#crypy-extra-areas .cp-extra-area{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:8px;padding:8px 9px;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+#crypy-extra-areas .cp-extra-area:hover{filter:brightness(1.25);border-color:var(--cp-accent)}
+#crypy-extra-areas .cp-extra-area:disabled{opacity:.62;cursor:not-allowed}
+@media(max-width:760px){#crypy-extra-areas{order:5;flex:1 1 100%;justify-content:flex-start;gap:5px}#crypy-extra-areas .cp-extra-area{padding:7px 8px;font-size:10px;white-space:normal}}
 
 </style>
 <script id="crypy-portal-shell-script">
@@ -2328,52 +2325,33 @@ babyHomeButton.setAttribute("aria-label","Abrir a página do BABY");
 babyHomeButton.addEventListener("click",()=>openFile("baby-ia-agente.html","BABY I.A. · AGENTE"));
 topbar.insertBefore(babyHomeButton,themeOpen);
 
-const extraAreasToggle=document.createElement("button");
-extraAreasToggle.id="crypy-extra-areas-toggle";
-extraAreasToggle.type="button";
-extraAreasToggle.textContent="ÁREAS ＋";
-extraAreasToggle.setAttribute("aria-expanded","false");
-extraAreasToggle.setAttribute("aria-controls","crypy-extra-areas-panel");
-const extraAreasPanel=document.createElement("section");
-extraAreasPanel.id="crypy-extra-areas-panel";
-extraAreasPanel.setAttribute("aria-label","Novas áreas da Colmeia");
+const extraAreasWrap=document.createElement("div");
+extraAreasWrap.id="crypy-extra-areas";
+extraAreasWrap.setAttribute("aria-label","Caixas individuais das áreas da Colmeia");
 const extraAreas=[
- ["CRYPY QUANTUM","CRYPY-QUANTUN/CRYPY-QUANTUM.html","Núcleo Quantum"],
- ["GOD OF MATRIX","CRYPY-GOD OF MATRIX.html","God of Matrix"],
- ["CRYPY NEWS","CRYPY-NEWS/portal-crypy-news.html","Portal de notícias"],
- ["BABY LIVE","BABY-IA/BABY LIVE.html","BABY Live"],
- ["CRYPY INFINITY","CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html","Área Infinity"],
- ["SOCIAL",null,"Pasta criada · redes ainda não adicionadas"],
- ["CRYPY GAMES – ARCADE","CRYPY-GAMES-ARCADE/crypy-games-desafios.html","Games e arcade"]
+ ["CRYPY QUANTUM","CRYPY-QUANTUN/CRYPY-QUANTUM.html"],
+ ["GOD OF MATRIX","CRYPY-GOD OF MATRIX.html"],
+ ["CRYPY NEWS","CRYPY-NEWS/portal-crypy-news.html"],
+ ["BABY LIVE","BABY-IA/BABY LIVE.html"],
+ ["CRYPY INFINITY","CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html"],
+ ["SOCIAL",null],
+ ["CRYPY GAMES – ARCADE","CRYPY-GAMES-ARCADE/crypy-games-desafios.html"]
 ];
-extraAreas.forEach(([label,path,note])=>{
+extraAreas.forEach(([label,path])=>{
  const box=document.createElement("button");
  box.type="button";
  box.className="cp-extra-area";
  box.textContent=label;
- const small=document.createElement("small");
- small.textContent=note;
- box.appendChild(small);
  if(path){
-  box.addEventListener("click",()=>{extraAreasPanel.classList.remove("cp-open");extraAreasToggle.setAttribute("aria-expanded","false");openFile(path,label);});
+  box.addEventListener("click",()=>openFile(path,label));
  }else{
   box.disabled=true;
-  box.title="Área em preparação. Nenhuma rede social foi adicionada ou ativada.";
+  box.title="Pasta SOCIAL criada; redes sociais ainda não adicionadas nem ativadas.";
+  box.setAttribute("aria-label","SOCIAL — pasta em preparação, sem redes sociais");
  }
- extraAreasPanel.appendChild(box);
+ extraAreasWrap.appendChild(box);
 });
-extraAreasToggle.addEventListener("click",()=>{
- const opened=extraAreasPanel.classList.toggle("cp-open");
- extraAreasToggle.setAttribute("aria-expanded",String(opened));
-});
-document.body.appendChild(extraAreasPanel);
-topbar.insertBefore(extraAreasToggle,themeOpen);
-document.addEventListener("click",event=>{
- if(!extraAreasPanel.contains(event.target)&&event.target!==extraAreasToggle){
-  extraAreasPanel.classList.remove("cp-open");
-  extraAreasToggle.setAttribute("aria-expanded","false");
- }
-});
+topbar.insertBefore(extraAreasWrap,themeOpen);
 
 tree.addEventListener("click",event=>{
  if(event.target&&event.target.closest&&event.target.closest("button")){
