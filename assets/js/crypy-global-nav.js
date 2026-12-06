@@ -45,6 +45,15 @@
     calendarScript.async = true;
     (document.head || document.documentElement).appendChild(calendarScript);
   }
+  // DATA HUB — Núcleo Central de Dados Vivos (preços, data/hora única, notícias).
+  // Carregado em TODAS as páginas que usam a navegação global, não só na Home.
+  // O quadro de mercado (crypy-live-market.js) continua só na Home, como antes.
+  if (!document.querySelector('script[data-crypy-dados-vivos-loader="true"]')) {
+    var dadosVivosScript = document.createElement("script");
+    dadosVivosScript.src = new URL("assets/js/crypy-dados-vivos.js", siteRoot).href;
+    dadosVivosScript.dataset.crypyDadosVivosLoader = "true";
+    (document.head || document.documentElement).appendChild(dadosVivosScript);
+  }
   // O quadro de mercado é carregado somente na Home, sem alterar o HTML principal.
   var currentPath = window.location.pathname.toLowerCase();
   var homeRootPath = new URL("./", siteRoot).pathname.toLowerCase();
