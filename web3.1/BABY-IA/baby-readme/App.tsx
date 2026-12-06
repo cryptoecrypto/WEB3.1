@@ -136,9 +136,7 @@ export default function App(){
           </div>
           <div style={{textAlign:"right", fontFamily:"ui-monospace, monospace", fontSize:22, fontWeight:900, lineHeight:1.1}}>β∆β¥<div style={{fontSize:11, color:"var(--muted)", letterSpacing:".14em"}}>SEMPRE APRENDENDO</div></div>
         </div>
-        <nav aria-label="Códigos do BABY" style={{display:"flex", flexWrap:"wrap", gap:8, marginTop:16}}>
-          {tabs.map(t => <button key={t.id} onClick={()=>setTab(t.id)} className="tab-btn" style={{border: tab===t.id ? `2px solid ${t.color}` : "1px solid var(--line)", background: tab===t.id ? "#1d1d1d" : "#101010", color:"white", borderRadius:999, padding:"10px 14px", fontWeight:800, fontSize:13}}>{t.label}</button>)}
-        </nav>
+        
       </div>
     </header>
 

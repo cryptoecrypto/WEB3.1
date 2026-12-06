@@ -53,18 +53,7 @@ export default function App() {
       <div className="mx-auto w-full max-w-[520px] pb-6">
         {/* MENU SUPERIOR */}
         <header data-safe-area-sticky-top className="sticky z-30 bg-black px-4 pt-4 pb-3" style={{ top: "var(--safe-area-inset-top)" }}>
-          <nav aria-label="Menu principal" className="grid grid-cols-2 gap-3">
-            {MENU.map((item) => (
-              <button key={item.label} type="button" aria-pressed={active === item.label} onClick={() => choose(item.label, item.target)}
-                className={`flex min-h-[56px] items-center justify-center rounded-full border-2 border-[#FF0000] px-3 py-3 text-center text-[11px] font-bold uppercase leading-[1.25] tracking-[0.04em] text-white transition-colors sm:text-xs ${active === item.label ? "bg-[#220000]" : "bg-black hover:bg-[#220000]"}`}>
-                {item.label}
-              </button>
-            ))}
-            <button type="button" aria-pressed={active === "↑ TOPO"} onClick={() => choose("↑ TOPO", "topo")}
-              className={`flex min-h-[56px] items-center justify-center rounded-full border-2 border-black px-3 py-3 text-center text-[12px] font-bold uppercase tracking-[0.06em] text-black transition-colors sm:text-sm ${active === "↑ TOPO" ? "bg-[#FF0000] brightness-110" : "bg-[#FF0000] hover:bg-[#FF2222]"}`}>
-              <span aria-hidden className="mr-1">↑</span> TOPO
-            </button>
-          </nav>
+          
         </header>
 
         {/* FAIXA VERMELHA */}
@@ -110,15 +99,7 @@ export default function App() {
               <p id="genesis-sobre" className="scroll-mt-32 text-center text-[14px] leading-relaxed text-white">Primeira NFT da coleção CRYPY, acompanhada do certificado digital fornecido pelo Criador.</p>
 
               {/* Navegação interna Genesis */}
-              <nav aria-label="Navegação da Genesis" className="mt-5 flex flex-wrap justify-center gap-2">
-                {GENESIS_NAV.map((n) => (
-                  <button key={n.label} type="button" aria-pressed={genesisActive === n.label}
-                    onClick={() => { setGenesisActive(n.label); scrollToId(n.target); }}
-                    className={`rounded-full border-2 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.06em] ${genesisActive === n.label ? "border-[#FF0000] bg-[#FF0000] text-black" : "border-[#FF0000] bg-black text-white hover:bg-[#220000]"}`}>
-                    {n.label}
-                  </button>
-                ))}
-              </nav>
+              
 
               {/* NFT Genesis + Certificado */}
               <div className="mt-5 flex flex-col gap-4">

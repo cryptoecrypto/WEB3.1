@@ -126,25 +126,7 @@ function App() {
                 </div>
               </section>
 
-              <nav className="flex flex-col gap-4" aria-label="Menu principal">
-                {pages.map((page, index) => (
-                  <button
-                    key={page.id}
-                    type="button"
-                    onClick={() => goTo(page.id)}
-                    className="glow-button group flex w-full items-center gap-4 rounded-[26px] p-5 text-left sm:p-6"
-                    aria-label={`Abrir página ${page.title}`}
-                  >
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">{page.icon}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="mono block text-[11px] font-semibold tracking-[0.24em] text-cyan-100/80">0{index + 1} • ABRIR PÁGINA</span>
-                      <span className="mt-1 block text-2xl font-bold tracking-wide sm:text-3xl">{page.title}</span>
-                    </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 text-white/80 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
-                  </button>
-                ))}
-                <p className="px-1 text-center text-sm text-[var(--muted)] sm:text-left">Toque em um botão para ver a página correspondente.</p>
-              </nav>
+              
             </div>
           </main>
         ) : active ? (

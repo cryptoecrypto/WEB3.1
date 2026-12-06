@@ -165,9 +165,7 @@ export default function App(){
             <div className="flex items-center gap-3 min-w-0"><div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-cyan-400 grid place-items-center shrink-0"><Brain className="w-6 h-6 text-white"/></div><div className="min-w-0"><h1 className="text-[18px] sm:text-[22px] font-bold leading-tight truncate">MEMORY BOOST <span className="text-cyan-300">v1.0</span> <span className="text-purple-300">— BABY I.A.</span></h1><p className="text-[11px] sm:text-xs text-[#b9aee0]">MODO REAL • RACIOCÍNIO MELHORADO • MEMÓRIA EXPANDIDA</p></div></div>
             <div className="flex gap-1.5 flex-wrap"><span className="chip text-[11px] px-2 py-1 rounded-full flex gap-1 items-center"><ShieldCheck className="w-3.5 h-3.5 text-cyan-300"/> Raciocínio local e determinístico</span><span className="chip text-[11px] px-2 py-1 rounded-full">Sem LLM externo • Sem Dropbox</span></div>
           </div>
-          <nav aria-label="Navegação principal" className="flex gap-1.5 mt-3 overflow-x-auto pb-1">
-            {([['consultar','Consultar'],['acervo','Acervo'],['painel','Painel BABY'],['grafo','Grafo'],['nova','Nova memória']] as const).map(([k,l])=><button key={k} onClick={()=>setView(k)} className={`px-3.5 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap ${view===k?'bg-purple-600 text-white shadow-lg shadow-purple-900':'bg-[#1d1140] text-[#d8cfff] border border-[#3b2a6d]'}`}>{l}</button>)}
-          </nav>
+          
         </header>
 
         {/* HD MATRIZ */}

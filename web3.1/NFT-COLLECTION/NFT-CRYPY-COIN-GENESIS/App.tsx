@@ -66,16 +66,7 @@ export default function App() {
           </div>
         </div>
 
-        <nav aria-label="Seções da coleção" className="no-scrollbar mx-auto flex max-w-[1080px] gap-2 overflow-x-auto px-4 pb-3">
-          {tabs.map(t => {
-            const active = tab === t;
-            return (
-              <button key={t} onClick={() => chooseTab(t)} className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-bold transition ${active ? "border-[var(--neon)] bg-[var(--neon)] text-black shadow-[0_0_22px_rgba(0,255,0,0.35)]" : "border-[var(--line)] bg-transparent text-[var(--muted)] hover:text-white"}`}>
-                {t}
-              </button>
-            );
-          })}
-        </nav>
+        
       </header>
 
       <main className="mx-auto max-w-[1080px] px-4 pb-10">

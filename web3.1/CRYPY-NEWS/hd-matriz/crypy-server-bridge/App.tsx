@@ -346,10 +346,7 @@ export default function App() {
           </div>
         </section>
 
-        <nav className="mt-5 flex gap-2" aria-label="Abas do simulador">
-          <button onClick={() => setTab('painel')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold sm:flex-none sm:px-5 ${tab === 'painel' ? 'bg-[var(--neon)] text-[#031007]' : 'bg-[var(--surface)] text-[var(--muted)] ring-1 ring-[var(--line)]'}`}><Activity size={17} /> Painel do simulador</button>
-          <button onClick={() => setTab('real')} className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-3 text-sm font-bold sm:flex-none sm:px-5 ${tab === 'real' ? 'bg-[var(--neon)] text-[#031007]' : 'bg-[var(--surface)] text-[var(--muted)] ring-1 ring-[var(--line)]'}`}><ListChecks size={17} /> Como vira real</button>
-        </nav>
+        
 
         {tab === 'painel' ? (
           <>

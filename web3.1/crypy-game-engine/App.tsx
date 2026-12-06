@@ -304,11 +304,7 @@ export default function App(){
             <span className="chip">🐝 Colmeia ativa</span>
           </div>
           {/* Abas */}
-          <nav className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3" aria-label="Produtos CRYPY">
-            <button className={`tab-btn ${tab==='land'?'active':''}`} onClick={()=>setTab('land')}><MapIcon className="inline mr-1 align-[-2px]" size={14}/> CRYPY LAND</button>
-            <button className={`tab-btn ${tab==='kut'?'active':''}`} onClick={()=>setTab('kut')}><Users className="inline mr-1 align-[-2px]" size={14}/> CRYPYKUT</button>
-            <button className={`tab-btn ${tab==='shot'?'active':''}`} onClick={()=>setTab('shot')}><Camera className="inline mr-1 align-[-2px]" size={14}/> CRYPYSHOT</button>
-          </nav>
+          
         </div>
       </header>
 

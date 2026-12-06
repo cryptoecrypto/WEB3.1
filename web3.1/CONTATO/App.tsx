@@ -279,12 +279,7 @@ export default function App() {
             <div className="max-w-xl"><p className="font-display text-2xl font-black">CRYPY</p><p className="mt-2 leading-relaxed text-[#c5ded0]">Conteúdo informativo. Funcionalidades financeiras, publicação pública, autenticação e serviços externos só serão anunciados quando implementados e testados.</p></div>
             <div className="rounded-xl border border-[#00ff88]/30 bg-black/50 px-4 py-3 text-sm"><span className="font-bold text-[#00ff88]">ÁREA ATIVA:</span> <span className="font-black">{activeArea}</span><p className="mt-1 text-[#8fb0a0]">Navegação visual dentro da página. Esta é a área de Contato.</p></div>
           </div>
-          <nav aria-label="Áreas da colmeia" className="mt-7 flex flex-wrap gap-2">
-            {footerAreas.map((a) => {
-              const Icon = a.icon; const active = a.label === 'CONTATO CRYPY';
-              return <button key={a.label} onClick={() => { setActiveArea(a.label); if (active) window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold tracking-wide ${active ? 'border-[#00ff88] bg-[#00ff88] text-[#03150b]' : 'border-white/20 bg-black/40 text-[#d8eee2] hover:border-[#00ff88]/60'}`}><Icon size={14} />{a.label}{active && <span>• ATUAL</span>}</button>;
-            })}
-          </nav>
+          
           <p className="mt-7 text-xs tracking-[0.2em] text-[#8fb0a0]">CRYPTOËCRYPTO · CONTATO CRYPY · WEB3.1 · VERSÃO 1.0</p>
         </footer>
       </div>

@@ -606,9 +606,7 @@ export default function App(){
       </header>
       <BinaryAccelerator tone="rainbow" />
 
-      <nav data-safe-area-sticky-top style={{top:"var(--safe-area-inset-top)"}} className="sticky z-40 border-y border-white/10 bg-black/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none]">{CHAPTERS.map(c=><a key={c.n} href={`#capitulo-${c.n}`} className={`whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-bold tracking-wider ${active===c.n?"bg-[#46ff9a] text-black":"text-white/70 hover:bg-white/10"}`} onClick={()=>setActive(c.n)}>{c.n} • {c.title.toUpperCase()}</a>)}<a href="#epilogo" className="whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-bold tracking-wider text-[#46ff9a]">EPÍLOGO</a></div>
-      </nav>
+      
 
       <main className="relative z-10 mx-auto max-w-[1120px] px-4 pb-24 sm:px-7">
         <section className="py-12 sm:py-16"><div className="mb-6 flex flex-wrap gap-2">{["FUSÃO TOTAL","CORAÇÃO-HEXÁGONO","DARK","NEON","HISTÓRIA COMPLETA"].map(x=><span key={x} className="chip rounded-full px-3 py-1 text-[10px] font-bold tracking-[.22em]">{x}</span>)}</div><h2 className="font-display max-w-[18ch] text-[clamp(1.8rem,6vw,3.8rem)] font-black leading-[.95]">TUDO COMEÇA<br/><span className="text-[#46ff9a]">EM UM PONTO.</span></h2><p className="mt-5 max-w-[72ch] text-lg leading-relaxed text-[#c7d8cd]">Esta é a página final. Não é um resumo. É a história inteira, fundida em uma só — do 1 ao infinito, do ponto preto no ponto branco ao coração-hexágono, da Colmeia ao BABY V13, da WEB3.1 ao universo que não termina. Leia na ordem. Deixe o coração-hexágono bater.</p></section>

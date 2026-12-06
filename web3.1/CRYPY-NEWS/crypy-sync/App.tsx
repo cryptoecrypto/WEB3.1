@@ -201,9 +201,7 @@ export default function App() {
               <span className="rounded-full border border-[#a78bfa]/60 px-2 py-1 text-[#a78bfa]">Ações reais: <b className="tabular-nums">{actionCount}</b></span>
             </div>
           </div>
-          <nav className="mt-3 flex gap-2" aria-label="Seções do painel">
-            {(["painel", "plugins", "conexao"] as const).map((t) => <button key={t} onClick={() => { setTab(t); bump(); }} className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide border ${tab === t ? "bg-[#00ff88] text-black border-[#00ff88]" : "border-white/20 text-white/80"}`}>{t === "painel" ? "Painel" : t === "plugins" ? "Plugins" : "Conexão"}</button>)}
-          </nav>
+          
         </div>
       </header>
 

@@ -518,10 +518,7 @@ export default function App(){
     <Marquee variant="rainbow" />
     <header data-safe-area-sticky-top className="sticky z-40 border-b border-white/10 bg-black/85 backdrop-blur" style={{top:'var(--safe-area-inset-top)'}}>
       <div className="max-w-[1320px] mx-auto px-3 sm:px-5 py-3 flex items-center gap-3"><button onClick={()=>go('COVER')} className="flex items-center gap-2 min-w-0 text-left"><span className="w-9 h-9 shrink-0 grid place-items-center rgb-bg text-black font-display font-black">S</span><span className="leading-none min-w-0"><span className="block font-display font-black tracking-tight text-sm sm:text-base rgb-text">ESQUADRÃO SENTINELA</span><span className="block text-[10px] tracking-[.3em] text-white/60 mt-1">MODO I.A • ART FIGURE • 5D • RGB</span></span></button><button onClick={togglePhysics} aria-pressed={physicsOn} className={`ml-auto flex items-center gap-1.5 px-3 py-2 text-[11px] sm:text-xs font-bold shrink-0 ${physicsOn?'rgb-bg text-black':'border border-white/30 bg-white/5 text-white'}`}><Power size={14}/><span className="hidden sm:inline">MODO FÍSICA NVIDIA 3D</span><span>{physicsOn?'LIGADO':'DESLIGADO'}</span></button><div className="hidden lg:flex items-center gap-2 font-mono2 text-[10px]"><span className="text-emerald-300">● COLEÇÃO COMPLETA</span><span>05 FIGURAS</span><span>01 BIOGRAFIA</span></div></div>
-      <nav className="max-w-[1320px] mx-auto px-3 sm:px-5 pb-3 flex gap-2 overflow-x-auto" aria-label="Páginas da coleção">
-        <button onClick={()=>go('COVER')} className={`shrink-0 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border ${page==='COVER'?'rgb-bg text-black border-transparent':'border-white/25 bg-white/5'}`}>CAPA</button>
-        {nav.map(n=><button key={n.id} onClick={()=>go(n.id)} className={`shrink-0 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border ${page===n.id?'text-black border-transparent rgb-bg':'border-white/25 bg-white/5 text-white'}`}>{n.label}</button>)}
-      </nav>
+      
     </header>
 
     {page==='COVER' && <main>

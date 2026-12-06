@@ -263,12 +263,7 @@ export default function App(){
               <div className="w-10 h-10 shrink-0 grid place-items-center rounded-lg bg-[var(--neon)] text-black font-orbitron font-black text-xl shadow-[0_0_22px_rgba(0,255,136,.6)]">M</div>
               <div className="min-w-0"><p className="font-orbitron font-black text-lg sm:text-xl leading-none tracking-wide">MEMORY <span className="neon">BOOST</span></p><p className="text-[11px] tracking-[0.22em] text-[var(--muted)]">PROCESSADOR BOOST REAL</p></div>
             </div>
-            <nav className="flex flex-wrap gap-2 text-[12px] font-bold tracking-wide">
-              <a href="#arquitetura" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">ARQUITETURA</a>
-              <a href="#painel" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PAINEL</a>
-              <a href="#instalar" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">INSTALAR</a>
-              <a href="#plugins" className="px-2 py-1 border border-[var(--line)] rounded-full hover:border-[var(--neon)]">PLUGINS</a>
-            </nav>
+            
           </div>
         </header>
 
