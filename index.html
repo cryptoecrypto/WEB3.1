@@ -2173,15 +2173,23 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-theme-panel .cp-theme-close{position:absolute;right:10px;top:8px;flex:0 0 32px;width:32px;height:32px;padding:0;font-size:22px}
 @media(max-width:760px){#crypy-theme-panel{right:8px;top:62px;width:min(340px,calc(100vw - 16px));max-height:calc(100dvh - 72px)}}
 
-/* CAIXAS ADICIONAIS AO LADO DA ENTRADA BABY */
-#crypy-extra-areas-toggle{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:9px;padding:9px 12px;font-weight:800;cursor:pointer;white-space:nowrap}
-#crypy-extra-areas-panel{position:fixed;z-index:2147482500;top:68px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));display:none;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:14px;background:var(--cp-panel);color:var(--cp-text);border:1px solid var(--cp-accent);border-radius:15px;box-shadow:0 18px 55px #000b}
-#crypy-extra-areas-panel.cp-open{display:grid}
-#crypy-extra-areas-panel .cp-extra-area{min-height:58px;padding:12px;border:1px solid var(--cp-border);border-radius:10px;background:var(--cp-panel2);color:var(--cp-accent);font-weight:900;text-align:left;cursor:pointer}
-#crypy-extra-areas-panel .cp-extra-area:hover{filter:brightness(1.25);border-color:var(--cp-accent)}
-#crypy-extra-areas-panel .cp-extra-area:disabled{opacity:.62;cursor:not-allowed}
-#crypy-extra-areas-panel .cp-extra-area small{display:block;margin-top:5px;color:var(--cp-text);font-size:10px;font-weight:600;opacity:.8}
-@media(max-width:760px){#crypy-extra-areas-panel{top:62px;width:calc(100vw - 16px);max-height:calc(100dvh - 76px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}#crypy-extra-areas-toggle{padding:8px 9px;font-size:11px}}
+/* SETE CAIXAS INDIVIDUAIS AO LADO DA ENTRADA BABY */
+#crypy-extra-areas{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;min-width:0}
+#crypy-extra-areas .cp-extra-area{border:1px solid var(--cp-accent);background:var(--cp-panel2);color:var(--cp-accent);border-radius:8px;padding:8px 9px;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+#crypy-extra-areas .cp-extra-area:hover{filter:brightness(1.25);border-color:var(--cp-accent)}
+#crypy-extra-areas .cp-extra-area:disabled{opacity:.62;cursor:not-allowed}
+.cp-area-tree-panel{position:fixed;z-index:10050;top:76px;right:14px;width:min(390px,calc(100vw - 28px));max-height:min(72vh,680px);overflow:auto;background:var(--cp-panel,#101a15);color:var(--cp-text,#eafff0);border:1px solid var(--cp-accent,#39f58a);border-radius:12px;box-shadow:0 12px 40px #000b;padding:12px}
+.cp-area-tree-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--cp-accent,#39f58a);color:var(--cp-accent,#39f58a);font-size:12px}
+.cp-area-tree-close{background:transparent;color:inherit;border:0;font-size:22px;cursor:pointer}
+.cp-area-tree-body{padding-top:8px;display:grid;gap:4px}
+.cp-area-tree-folder{padding-left:4px;font-size:12px}
+.cp-area-tree-folder summary{cursor:pointer;padding:7px 5px;color:var(--cp-accent,#39f58a)}
+.cp-area-tree-children{display:grid;gap:3px;padding-left:16px;border-left:1px solid #39f58a55;margin-left:8px}
+.cp-area-tree-file{display:block;text-align:left;width:100%;padding:7px 9px;border:0;border-radius:6px;background:#ffffff0a;color:var(--cp-text,#eafff0);cursor:pointer;font-size:11px}
+.cp-area-tree-file:hover{background:#39f58a22;color:var(--cp-accent,#39f58a)}
+.cp-area-tree-note{font-size:12px;line-height:1.5;color:var(--cp-text,#eafff0);padding:8px}
+
+@media(max-width:760px){#crypy-extra-areas{order:5;flex:1 1 100%;justify-content:flex-start;gap:5px}#crypy-extra-areas .cp-extra-area{padding:7px 8px;font-size:10px;white-space:normal}}
 
 </style>
 <script id="crypy-portal-shell-script">
@@ -2333,52 +2341,27 @@ babyHomeButton.setAttribute("aria-label","Abrir a página do BABY");
 babyHomeButton.addEventListener("click",()=>openFile("baby-ia-agente.html","BABY I.A. · AGENTE"));
 topbar.insertBefore(babyHomeButton,themeOpen);
 
-const extraAreasToggle=document.createElement("button");
-extraAreasToggle.id="crypy-extra-areas-toggle";
-extraAreasToggle.type="button";
-extraAreasToggle.textContent="ÁREAS ＋";
-extraAreasToggle.setAttribute("aria-expanded","false");
-extraAreasToggle.setAttribute("aria-controls","crypy-extra-areas-panel");
-const extraAreasPanel=document.createElement("section");
-extraAreasPanel.id="crypy-extra-areas-panel";
-extraAreasPanel.setAttribute("aria-label","Novas áreas da Colmeia");
+const extraAreasWrap=document.createElement("div");
+extraAreasWrap.id="crypy-extra-areas";
+extraAreasWrap.setAttribute("aria-label","Caixas individuais das áreas da Colmeia");
 const extraAreas=[
- ["CRYPY QUANTUM","CRYPY-QUANTUN/CRYPY-QUANTUM.html","Núcleo Quantum"],
- ["GOD OF MATRIX","CRYPY-GOD OF MATRIX.html","God of Matrix"],
- ["CRYPY NEWS","CRYPY-NEWS/portal-crypy-news.html","Portal de notícias"],
- ["BABY LIVE","BABY-IA/BABY LIVE.html","BABY Live"],
- ["CRYPY INFINITY","CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html","Área Infinity"],
- ["SOCIAL",null,"Pasta criada · redes ainda não adicionadas"],
- ["CRYPY GAMES – ARCADE","CRYPY-GAMES-ARCADE/crypy-games-desafios.html","Games e arcade"]
+ ["CRYPY QUANTUM","CRYPY-QUANTUN"],
+ ["GOD OF MATRIX","@ROOT:CRYPY-GOD OF MATRIX.html"],
+ ["CRYPY NEWS","CRYPY-NEWS"],
+ ["BABY LIVE","BABY-IA"],
+ ["CRYPY INFINITY","CRYPY-INFINYT"],
+ ["SOCIAL","SOCIAL"],
+ ["CRYPY GAMES – ARCADE","CRYPY-GAMES-ARCADE"]
 ];
-extraAreas.forEach(([label,path,note])=>{
+extraAreas.forEach(([label,root])=>{
  const box=document.createElement("button");
- box.type="button";
- box.className="cp-extra-area";
- box.textContent=label;
- const small=document.createElement("small");
- small.textContent=note;
- box.appendChild(small);
- if(path){
-  box.addEventListener("click",()=>{extraAreasPanel.classList.remove("cp-open");extraAreasToggle.setAttribute("aria-expanded","false");openFile(path,label);});
- }else{
-  box.disabled=true;
-  box.title="Área em preparação. Nenhuma rede social foi adicionada ou ativada.";
- }
- extraAreasPanel.appendChild(box);
+ box.type="button";box.className="cp-extra-area";box.textContent=label+" ▾";
+ box.setAttribute("aria-expanded","false");
+ box.addEventListener("click",()=>toggleAreaTree(label,root,box));
+ if(root==="SOCIAL")box.title="Árvore SOCIAL em preparação; sem redes sociais ou integrações";
+ extraAreasWrap.appendChild(box);
 });
-extraAreasToggle.addEventListener("click",()=>{
- const opened=extraAreasPanel.classList.toggle("cp-open");
- extraAreasToggle.setAttribute("aria-expanded",String(opened));
-});
-document.body.appendChild(extraAreasPanel);
-topbar.insertBefore(extraAreasToggle,themeOpen);
-document.addEventListener("click",event=>{
- if(!extraAreasPanel.contains(event.target)&&event.target!==extraAreasToggle){
-  extraAreasPanel.classList.remove("cp-open");
-  extraAreasToggle.setAttribute("aria-expanded","false");
- }
-});
+topbar.insertBefore(extraAreasWrap,themeOpen);
 
 tree.addEventListener("click",event=>{
  if(event.target&&event.target.closest&&event.target.closest("button")){
@@ -2439,6 +2422,57 @@ function openFile(path,label){
  menu.classList.remove("cp-open");
  menuButton.setAttribute("aria-expanded","false");
 }
+let activeAreaTreePanel=null;
+function toggleAreaTree(label,root,trigger){
+ if(activeAreaTreePanel&&activeAreaTreePanel.dataset.root===root){activeAreaTreePanel.remove();activeAreaTreePanel=null;trigger.setAttribute("aria-expanded","false");return;}
+ if(activeAreaTreePanel)activeAreaTreePanel.remove();
+ document.querySelectorAll(".cp-extra-area").forEach(b=>b.setAttribute("aria-expanded","false"));
+ const panel=document.createElement("section");panel.className="cp-area-tree-panel";panel.dataset.root=root;panel.setAttribute("aria-label","Árvore de navegação — "+label);
+ const heading=document.createElement("div");heading.className="cp-area-tree-heading";
+ const title=document.createElement("strong");title.textContent=label+" · ÁRVORE";
+ const close=document.createElement("button");close.type="button";close.className="cp-area-tree-close";close.textContent="×";close.setAttribute("aria-label","Fechar árvore "+label);
+ close.addEventListener("click",()=>{panel.remove();activeAreaTreePanel=null;trigger.setAttribute("aria-expanded","false");});
+ heading.append(title,close);panel.appendChild(heading);
+ const body=document.createElement("div");body.className="cp-area-tree-body";panel.appendChild(body);
+ if(root==="SOCIAL"){
+  const note=document.createElement("p");note.className="cp-area-tree-note";note.textContent="PASTA SOCIAL EM PREPARAÇÃO. As redes sociais e integrações ainda não foram adicionadas nem ativadas.";body.appendChild(note);
+ }else if(root.startsWith("@ROOT:")){
+  const path=root.slice(6);if(entries.some(e=>e.type==="blob"&&e.path===path))body.appendChild(makeAreaFile(path,label));else body.textContent="Arquivo não encontrado na árvore atual do GitHub.";
+ }else{
+  const scoped=entries.filter(e=>e.path.startsWith(root+"/")&&!(e.type==="blob"&&!/\.html?$/i.test(e.path))&&!isHiddenGlobalMenuPath(e.path));
+  const dirs=scoped.filter(e=>e.type==="tree"),files=scoped.filter(e=>e.type==="blob"&&/\.html?$/i.test(e.path));
+  if(!dirs.length&&!files.length)body.textContent="Nenhuma subpasta ou página HTML encontrada nesta área.";
+  const node={name:root,path:root,kind:"tree",children:new Map()};
+  scoped.forEach(entry=>{
+   const rel=entry.path.slice(root.length+1).split("/");let parent=node;
+   rel.forEach((part,i)=>{
+    const path=root+"/"+rel.slice(0,i+1).join("/");let child=parent.children.get(part);
+    const isFile=i===rel.length-1&&entry.type==="blob";
+    if(!child){child={name:part,path,kind:isFile?"blob":"tree",children:new Map()};parent.children.set(part,child);}
+    if(isFile)child.kind="blob";parent=child;
+   });
+  });
+  [...node.children.values()].sort((x,y)=>x.kind===y.kind?x.name.localeCompare(y.name,"pt-BR",{sensitivity:"base"}):(x.kind==="tree"?-1:1)).forEach(child=>body.appendChild(makeAreaNode(child,label)));
+ }
+ document.body.appendChild(panel);activeAreaTreePanel=panel;trigger.setAttribute("aria-expanded","true");
+}
+function makeAreaFile(path,label){
+ const button=document.createElement("button");button.type="button";button.className="cp-area-tree-file";
+ button.textContent=path.split("/").pop().replace(/\.html?$/i,"");button.title=path;
+ button.addEventListener("click",()=>{openFile(path,label+" · "+button.textContent);if(activeAreaTreePanel){activeAreaTreePanel.remove();activeAreaTreePanel=null;}});
+ return button;
+}
+function makeAreaNode(node,label){
+ if(node.kind==="tree"){
+  const details=document.createElement("details");details.className="cp-area-tree-folder";
+  const summary=document.createElement("summary");summary.textContent="📁 "+node.name;details.appendChild(summary);
+  const children=document.createElement("div");children.className="cp-area-tree-children";
+  [...node.children.values()].sort((x,y)=>x.kind===y.kind?x.name.localeCompare(y.name,"pt-BR",{sensitivity:"base"}):(x.kind==="tree"?-1:1)).forEach(child=>children.appendChild(makeAreaNode(child,label)));
+  details.appendChild(children);return details;
+ }
+ return makeAreaFile(node.path,label);
+}
+
 function isHiddenGlobalMenuPath(path){
  const parts=path.toLowerCase().split("/");
  const file=parts[parts.length-1]||"";
