@@ -2232,7 +2232,6 @@ async function loadRepositoryEntries(){
  }
  try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),commit:data.commit,entries:current}));}catch(_){}
  const htmlCount=current.filter(item=>item.type==="blob"&&/\\.html?$/i.test(item.path)).length;
- current.textContent;
  const brand=document.querySelector("#crypy-portal-brand small");
  if(brand)brand.textContent="GITHUB MAIN · "+current.length+" ITENS · "+htmlCount+" HTML";
  return current;
