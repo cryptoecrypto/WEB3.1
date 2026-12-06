@@ -44,7 +44,7 @@
     "crypy-news.html": "../crypy-news/museu.html",
     "museu-digital.html": "../crypy-news/museu.html",
     "documentacao.html": "../crypy-coin/white-paper.html",
-    "contato.html": "../contato/contato-oficial.html",
+    "contato.html": "../CONTATO/CONTATO.html",
     "nft-modulo-oficial.html": "crypy-nft-edition.html",
     "nft-crypy-colecao-completa.html": "collection-crypy-nft.html",
     "CRYPYPASTA_NFT_EXHIBITION_COMPLEMENT.html": "crypy-nft-edition.html",

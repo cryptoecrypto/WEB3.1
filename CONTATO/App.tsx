@@ -12,13 +12,13 @@ const guides = [
 ];
 
 const channels = [
-  { icon: Globe, kicker: 'Site oficial', title: 'CryptoëCrypto', value: 'www.cryptoecrypto.com.br', note: 'Página principal do projeto.' },
-  { icon: Users, kicker: 'Redes sociais', title: 'Facebook', value: 'profile.php?id=61596597954094', note: 'Identificador público informado pelo projeto.' },
-  { icon: Users, kicker: 'Redes sociais', title: 'Instagram', value: '@cryptoecryptosubc', note: 'Acompanhe as publicações do projeto.' },
-  { icon: Users, kicker: 'Redes sociais', title: 'X', value: '@cryptosubc', note: 'Acompanhe as publicações do projeto.' },
-  { icon: Github, kicker: 'Desenvolvimento', title: 'GitHub', value: 'cryptoecrypto / WEB3.1', note: 'Repositório do projeto WEB3.1.' },
-  { icon: ShoppingBag, kicker: 'Colecionáveis digitais', title: 'OpenSea', value: 'Perfil: CryptoeCrypto · Link curto: r/CryptoeCrypto · Coleção: collection/artccath', note: 'Coleção Artcat-by-CryptoëCrypto.' },
-  { icon: Mail, kicker: 'Contato por e-mail', title: 'Fale com o projeto', value: 'cryptoecryptosubc@gmail.com', note: 'Ao escrever, descreva o assunto e inclua apenas as informações necessárias para a solicitação.' },
+  { icon: Globe, kicker: 'Site oficial', title: 'CryptoëCrypto', value: 'www.cryptoecrypto.com.br', href: 'https://www.cryptoecrypto.com.br', note: 'Página principal do projeto.' },
+  { icon: Users, kicker: 'Redes sociais', title: 'Facebook', value: 'profile.php?id=61596597954094', href: 'https://www.facebook.com/profile.php?id=61596597954094', note: 'Identificador público informado pelo projeto.' },
+  { icon: Users, kicker: 'Redes sociais', title: 'Instagram', value: '@cryptoecryptosubc', href: 'https://www.instagram.com/cryptoecryptosubc', note: 'Acompanhe as publicações do projeto.' },
+  { icon: Users, kicker: 'Redes sociais', title: 'X', value: '@cryptosubc', href: 'https://x.com/cryptosubc', note: 'Acompanhe as publicações do projeto.' },
+  { icon: Github, kicker: 'Desenvolvimento', title: 'GitHub', value: 'cryptoecrypto / WEB3.1', href: 'https://github.com/cryptoecrypto/WEB3.1', note: 'Repositório do projeto WEB3.1.' },
+  { icon: ShoppingBag, kicker: 'Colecionáveis digitais', title: 'OpenSea', value: 'Perfil: CryptoeCrypto · Link curto: r/CryptoeCrypto · Coleção: collection/artccath', href: 'https://opensea.io/CryptoeCrypto', note: 'Coleção Artcat-by-CryptoëCrypto.' },
+  { icon: Mail, kicker: 'Contato por e-mail', title: 'Fale com o projeto', value: 'cryptoecryptosubc@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=cryptoecryptosubc@gmail.com', note: 'Ao escrever, descreva o assunto e inclua apenas as informações necessárias para a solicitação.' },
 ];
 
 const directLinks = [
@@ -148,7 +148,7 @@ export default function App() {
           <p className="text-xs font-bold tracking-[0.25em] text-[#00ff88]">CANAIS OFICIAIS · CRYPTOËCRYPTO / CRYPY</p>
           <h2 className="font-display mt-3 text-3xl font-extrabold sm:text-4xl">Conecte-se com o CRYPY</h2>
           <p className="mt-3 max-w-3xl text-lg text-[#c5ded0]">Use os endereços abaixo para conhecer o projeto, acompanhar as publicações e entrar em contato. Confira sempre o domínio e o perfil antes de compartilhar informações.</p>
-          <p className="mt-3 text-sm text-[#8fb0a0]">Os canais aparecem apenas como texto. Copie o endereço e cole onde precisar.</p>
+          <p className="mt-3 text-sm text-[#8fb0a0]">Toque no endereço para abrir direto na rede, em nova aba — ou use COPIAR para colar onde precisar.</p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {channels.map((c, idx) => {
@@ -159,7 +159,7 @@ export default function App() {
                 <article key={key} className="card-shadow flex flex-col rounded-2xl border border-[#00ff88]/25 bg-[#07130d]/95 p-5">
                   <div className="flex items-center gap-2 text-[11px] font-black tracking-[0.2em] text-[#00ff88]"><Icon size={16} /><span>{c.kicker.toUpperCase()}</span></div>
                   <h3 className="font-display mt-3 text-xl font-bold">{c.title}</h3>
-                  <p className="mt-3 min-h-[52px] break-words rounded-lg bg-black/50 px-3 py-3 font-mono text-sm leading-relaxed text-[#7dffc0] [overflow-wrap:anywhere]">{c.value}</p>
+                  <a href={c.href} target="_blank" rel="noopener" title={`Abrir ${c.title} em nova aba`} className="mt-3 block min-h-[52px] break-words rounded-lg bg-black/50 px-3 py-3 font-mono text-sm leading-relaxed text-[#7dffc0] underline decoration-[#00ff88]/50 underline-offset-4 transition hover:bg-black/70 hover:text-white [overflow-wrap:anywhere]">{c.value} ↗</a>
                   <p className="mt-3 flex-1 text-[#c5ded0]">{c.note}</p>
                   <button onClick={() => copyText(c.value, key)} className={`mt-4 flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-black tracking-wide ${isCopied ? 'bg-white text-black' : 'bg-[#00ff88] text-[#03150b]'}`}>
                     {isCopied ? <><Check size={18} /> COPIADO!</> : <><Copy size={18} /> COPIAR</>}
