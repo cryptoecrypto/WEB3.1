@@ -14,6 +14,8 @@ const runtime=read("assets/js/crypy-global-runtime.js");
 const dynamic=read("assets/js/crypy-dynamic-design.js");
 const calendar=read("assets/js/crypy-3d-calendar.js");
 const babyChat=read("assets/js/baby-global-chat.js");
+const rootBabyChat=read("dev/baby-chat-widget.js");
+const legacyBabyChat=read("CRYPY-13-CHATBOOTS/chat-global.html");
 const babyKnowledge=read("assets/js/baby-knowledge-sync.js");
 const loader=read("dev/micro-clock.js");
 const protectedSegments=[
@@ -81,7 +83,10 @@ if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.include
 if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
 if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
 if(!calendar.includes("crypy-events-calendar.json")) errors.push("Calendário global não está ligado aos eventos.");
-if(!babyChat.includes("CRYPY-13-CHATBOOTS/chat-global.html")) errors.push("Widget BABY aponta para destino inexistente.");
+const publicBabyChatUrl="https://baby-site-auth-production.up.railway.app/chat";
+if(!babyChat.includes(publicBabyChatUrl)||!rootBabyChat.includes(publicBabyChatUrl)||!legacyBabyChat.includes(publicBabyChatUrl)) errors.push("HOME, widget global e rota legada não apontam para o BABY Chat público.");
+if(babyChat.includes("CRYPY-13-CHATBOOTS/chat-global.html")) errors.push("Widget global ainda aponta para o chat legado.");
+if(/\/api\/auth\/session|\/api\/baby\/prepare-response|\/api\/baby\/capture/.test(legacyBabyChat)) errors.push("Rota legada ainda contém fluxo de chat protegido por sessão.");
 if(!babyKnowledge.includes("crypy-file-index.json")||!babyKnowledge.includes("existing.sourceSha === sourceSha")) errors.push("Indexador BABY não usa inventário público e cache incremental.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das páginas legadas não carrega a navegação global.");
 if(!fs.existsSync(path.join(root,"index.html"))) errors.push("HOME oficial index.html ausente.");

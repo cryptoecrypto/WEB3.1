@@ -11,6 +11,7 @@ on:
       - "scripts/validar-baby-chat-inline.mjs"
       - "assets/js/**"
       - "dev/micro-clock.js"
+      - "dev/baby-chat-widget.js"
   pull_request:
     branches: [main]
     paths:
@@ -22,6 +23,7 @@ on:
       - "scripts/validar-baby-chat-inline.mjs"
       - "assets/js/**"
       - "dev/micro-clock.js"
+      - "dev/baby-chat-widget.js"
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +47,7 @@ jobs:
           node --check assets/js/baby-research.js
           node --check assets/js/baby-knowledge-sync.js
           node --check dev/micro-clock.js
+          node --check dev/baby-chat-widget.js
       - name: Testar núcleo BABY, permissões e pesquisa externa
         run: node --test crypy-server-bridge/test/ CRYPY-13-CHATBOOTS/tests/
       - name: Aplicar sincronização global com proteção das HDs
