@@ -30,7 +30,15 @@ function makeCandles(symbol:string, tf:string):Candle[]{
   return out;
 }
 function fmt(n:number, d=2){ return n.toLocaleString("pt-BR",{minimumFractionDigits:d, maximumFractionDigits:d}); }
-function api(action:string, args:any){ return fetch("actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action,args})}).then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok || j.error) throw new Error(j.error || "Falha na conexão"); return j.data; }); }
+// BABY — rota real do núcleo (crypy-server-bridge/src/server.js: POST /api/memory/records).
+// Antes: fetch("actions") — endpoint que não existe em nenhum repo.
+// Base/token seguem baby-server-bridge.js: localStorage "crypy_server_url"
+// (padrão: Railway do HD-MATRIZ), token em sessionStorage "crypy_server_token".
+// Sem sessão/token o servidor responde 401. Limite: records.list retorna
+// toda a memória — o servidor ainda não filtra por coleção.
+function babyApiBase(){const s=typeof localStorage!=="undefined"?localStorage.getItem("crypy_server_url"):null;return (s||"https://baby-site-auth-production.up.railway.app").replace(/\/+$/,"");}
+function babyApiToken(){return typeof sessionStorage!=="undefined"?sessionStorage.getItem("crypy_server_token")||"":"";}
+function api(action:string, args:any){ const token=babyApiToken(); return fetch(babyApiBase()+"/api/memory/records",{method:"POST",headers:{"content-type":"application/json",...(token?{authorization:`Bearer ${token}`}:{})},credentials:"include",body:JSON.stringify({action,args})}).then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok || j.error) throw new Error(j.error || "Falha na conexão"); return j.data; }); }
 
 export default function App(){
   const [symbol,setSymbol]=useState("BTC/USDT");

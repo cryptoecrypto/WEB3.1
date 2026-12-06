@@ -36,8 +36,23 @@ const hexKey = (bytes = 32) => {
   crypto.getRandomValues(a);
   return Array.from(a).map((b) => b.toString(16).padStart(2, "0")).join("");
 };
+// BABY — rota real do núcleo (crypy-server-bridge/src/server.js: POST /api/memory/records).
+// Antes: fetch("actions") — endpoint que não existe em nenhum repo.
+// Base e token seguem o padrão do widget baby-server-bridge.js: URL em
+// localStorage "crypy_server_url" (padrão: Railway do HD-MATRIZ) e token em
+// sessionStorage "crypy_server_token". Sem sessão/token o servidor responde
+// 401 e o erro segue o fluxo existente. Limite conhecido: records.list
+// retorna toda a memória — o servidor ainda não filtra por coleção.
+function babyApiBase() {
+  const saved = typeof localStorage !== "undefined" ? localStorage.getItem("crypy_server_url") : null;
+  return (saved || "https://baby-site-auth-production.up.railway.app").replace(/\/+$/, "");
+}
+function babyApiToken() {
+  return typeof sessionStorage !== "undefined" ? sessionStorage.getItem("crypy_server_token") || "" : "";
+}
 async function api(action: string, args: Record<string, unknown>) {
-  const res = await fetch("actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
+  const token = babyApiToken();
+  const res = await fetch(babyApiBase() + "/api/memory/records", { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, credentials: "include", body: JSON.stringify({ action, args }) });
   const json = await res.json().catch(() => ({}));
   if (!res.ok || json?.error) throw new Error(json?.error || `Falha na API (${res.status})`);
   return json.data;

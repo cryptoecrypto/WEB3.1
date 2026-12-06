@@ -101,8 +101,12 @@ export default function App() {
   useEffect(() => { logBoxRef.current?.scrollTo({ top: logBoxRef.current.scrollHeight, behavior: 'smooth' }); }, [logs]);
   useEffect(() => { chatBoxRef.current?.scrollTo({ top: chatBoxRef.current.scrollHeight, behavior: 'smooth' }); }, [chat]);
 
+  // BABY — rota real do núcleo (POST /api/memory/records). Antes: fetch("actions") — endpoint inexistente.
+  // Base/token: localStorage "crypy_server_url" (padrão: Railway do HD-MATRIZ), sessionStorage "crypy_server_token".
   const callApi = async (action: string, args: unknown) => {
-    const response = await fetch("actions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, args }) });
+    const token = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("crypy_server_token") || "" : "";
+    const base = (typeof localStorage !== "undefined" ? localStorage.getItem("crypy_server_url") : null) || "https://baby-site-auth-production.up.railway.app";
+    const response = await fetch(base.replace(/\/+$/, "") + "/api/memory/records", { method: "POST", headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) }, credentials: "include", body: JSON.stringify({ action, args }) });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || payload.error) throw new Error(typeof payload.error === 'string' ? payload.error : 'Serviço indisponível no momento.');
     return payload.data;
