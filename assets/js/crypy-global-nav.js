@@ -69,7 +69,7 @@
     }
   }
   var manifestUrl = new URL("assets/data/crypy-page-index.json", siteRoot);
-  var officialMenuPaths = ["crypy-infinyt/portal.html","nft-collection/galeria.html","esquadrao-das-cores/esquadrao.html","crypy-academy/academia.html","biografia/historia.html","crypy-news/index.html","crypy-news/museu.html","art-figure-marketplace/marketplace.html","crypy-games-desafios/crypy-games-desafios.html","crypy-games-desafios/CRYPY-LAND/crypy-land.html","baby-ia/centro.html","CRYPY-COIN/WHITE-PAPER-DUAS-MOEDAS.html","contato/contato-oficial.html","BLOG/BLOG.html"];
+  var officialMenuPaths = ["CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html","NFT-COLLECTION/nft-hub.html","ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html","CRYPY-ACADEMY/academia.html","BIOGRAFIA/BIOGRAFIA.html","CRYPY-NEWS/portal-crypy-news.html","MUSEU-DIGITAL/museu-digital-live.html","ART-FIGURE-MARKETPLACE/art-figure.html","CRYPY-GAMES-ARCADE/crypy-games-desafios.html","BABY-IA/centro.html","CRYPY-COIN/white-paper.html","CONTATO/CONTATO.html","BLOG/BLOG.html"];
   var categories = [
     {label:"CRYPY INFINYT", groups:["crypy-infinyt","album-crypy-arvore-da-vida","crypy-quantun","crypy-nvidia"]},
     {label:"NFT-COLLECTION", groups:["nft-collection"]},
@@ -100,14 +100,14 @@
     var group = String(page.group || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     var pagePath = String(page.path || "").replace(/\\\\/g, "/").toLowerCase();
     var pathGroup = pagePath.split("/")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    var rootPages = {"13-ia-sentinela.html":categories[10],"baby-ia.html":categories[10],"baby-ia-agente.html":categories[10],"baby-ia-conectado.html":categories[10],"comeia-quantum-ia.html":categories[10],"cpu-baby-quantum.html":categories[10],"ssd-quantum.html":categories[10],"quantum-colider.html":categories[0],"processor-quantum.html":categories[0],"colisor-quantum.html":categories[0],"quantum-binarie.html":categories[0],"painel-rgb-quantum.html":categories[0],"rgb-quantum.htm":categories[0],"crypy-game-engine.html":categories[8],"crypy-game-engine-bee.html":categories[8]};
+    var rootPages = {"13-ia-sentinela.html":categories[10],"baby-ia.html":categories[10],"baby-ia-agente.html":categories[10],"baby-ia-conectado.html":categories[10],"comeia-quantum-ia.html":categories[10],"CPU-BABY-QUANTUM.html":categories[10],"SSD-QUANTUM.html":categories[10],"QUANTUM-COLIDER.html":categories[0],"PROCESSOR-QUANTUM.html":categories[0],"colisor-quantum.html":categories[0],"quantum-binarie.html":categories[0],"painel-rgb-quantum.html":categories[0],"rgb-quantum.htm":categories[0],"crypy-game-engine.html":categories[8],"crypy-game-engine-bee.html":categories[8]};
     if (pagePath.indexOf("/") === -1 && rootPages[pagePath]) return rootPages[pagePath];
 
     // Exceções de classificação: estas páginas vivem em grupos técnicos,
     // mas pertencem a categorias editoriais próprias do menu oficial.
-    if (pagePath === "crypy-news/museu.html") return categories[6];
-    if (pagePath === "crypy-coin/white-paper-duas-moedas.html") return categories[11];
-    if (pagePath.indexOf("crypy-games-desafios/crypy-land/") === 0) return categories[9];
+    if (pagePath === "MUSEU-DIGITAL/museu-digital-live.html") return categories[6];
+    if (pagePath === "CRYPY-COIN/white-paper.html") return categories[11];
+   
 
     for (var i = 0; i < categories.length; i++) {
       if (categories[i].groups.indexOf(group) !== -1 || categories[i].groups.indexOf(pathGroup) !== -1) return categories[i];
