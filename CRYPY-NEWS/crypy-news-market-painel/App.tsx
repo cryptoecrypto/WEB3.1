@@ -54,7 +54,7 @@ export default function App() {
   const [zoom, setZoom] = useState(1);
   const [countdown, setCountdown] = useState(60);
   const [liveTokens, setLiveTokens] = useState<Token[]>(TOKENS);
-  const [marketStatus, setMarketStatus] = useState("CONSULTANDO COINGECKO…");
+  const [marketStatus, setMarketStatus] = useState("AGUARDANDO PRIMEIRA COTAÇÃO · VALORES LOCAIS NÃO ATUALIZADOS");
   const [lastUpdate, setLastUpdate] = useState(() => brTime());
   const [updateNote, setUpdateNote] = useState("");
   const [query, setQuery] = useState("");
@@ -64,7 +64,7 @@ export default function App() {
   const historyRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{ x: number; angle: number } | null>(null);
   const hitsRef = useRef<{ x: number; y: number; w: number; h: number; symbol: string }[]>([]);
-  const selectedToken = TOKENS.find((t) => t.symbol === selected) ?? TOKENS[0];
+  const selectedToken = liveTokens.find((t) => t.symbol === selected) ?? liveTokens[0];
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -103,7 +103,9 @@ export default function App() {
     };
     load();
     const id = window.setInterval(load, 60000);
-    return () => { alive = false; window.clearInterval(id); };
+    const onManualRefresh = () => load();
+    window.addEventListener("crypy:market-refresh", onManualRefresh);
+    return () => { alive = false; window.clearInterval(id); window.removeEventListener("crypy:market-refresh", onManualRefresh); };
   }, []);
 
   // 3D-like pillars drawn in canvas (sem CDN, sem Three.js externo)
@@ -126,10 +128,10 @@ export default function App() {
       ctx.beginPath(); ctx.moveTo(18, y); ctx.lineTo(w - 18, y); ctx.stroke();
     }
     const cx = w / 2, baseY = h - 48;
-    const logs = TOKENS.map((t) => Math.log10(t.price));
+    const logs = liveTokens.map((t) => Math.log10(Math.max(t.price, Number.MIN_VALUE)));
     const min = Math.min(...logs), max = Math.max(...logs);
-    const items = TOKENS.map((t, i) => {
-      const a = angle + (i * Math.PI * 2) / TOKENS.length;
+    const items = liveTokens.map((t, i) => {
+      const a = angle + (i * Math.PI * 2) / liveTokens.length;
       const px = cx + Math.cos(a) * (w * 0.34 * zoom);
       const py = baseY - Math.abs(Math.sin(a)) * (h * 0.12);
       const norm = (Math.log10(t.price) - min) / (max - min);
@@ -168,7 +170,7 @@ export default function App() {
     }
     ctx.fillStyle = "#6f8f7f"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
     ctx.fillText("Altura pelo log do preço  •  Arraste para girar  •  Role para zoom  •  Clique num pilar", cx, 20);
-  }, [angle, zoom, selected]);
+  }, [angle, zoom, selected, liveTokens]);
 
   // fita de histórico — sem rede, mostra estado offline, sem inventar klines
   useEffect(() => {
@@ -204,7 +206,9 @@ export default function App() {
 
   const refreshNow = () => {
     setCountdown(60);
-    setUpdateNote(`Tentativa às ${brTime()} — atualização ao vivo indisponível neste ambiente. Mantidos os últimos preços salvos de 27/11/2026.`);
+    setMarketStatus("CONSULTANDO COINGECKO…");
+    setUpdateNote("Solicitando uma nova cotação à fonte pública.");
+    window.dispatchEvent(new Event("crypy:market-refresh"));
   };
 
   const onPointerDown = (e: React.PointerEvent) => { setDragging(true); dragRef.current = { x: e.clientX, angle }; (e.target as HTMLElement).setPointerCapture(e.pointerId); };
@@ -255,7 +259,7 @@ export default function App() {
                 role="img" aria-label={`Pilares 3D de preços. Token selecionado: ${selectedToken.symbol}. Arraste para girar.`}
               />
               <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                {TOKENS.map((t) => <button key={t.symbol} onClick={() => setSelected(t.symbol)} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${selected === t.symbol ? "border-[var(--neon)] bg-[var(--neon)] text-black" : "border-white/15 bg-black/55 text-white"}`}>{t.symbol}</button>)}
+                {liveTokens.map((t) => <button key={t.symbol} onClick={() => setSelected(t.symbol)} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${selected === t.symbol ? "border-[var(--neon)] bg-[var(--neon)] text-black" : "border-white/15 bg-black/55 text-white"}`}>{t.symbol}</button>)}
               </div>
               <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1.5 text-[11px] text-[#9ec7b3]">{dragging ? "Girando…" : "Arraste • Role p/ zoom • Clique"} • Zoom {Math.round(zoom * 100)}%</div>
             </div>
@@ -269,7 +273,7 @@ export default function App() {
 
             {/* CARDS */}
             <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-              {TOKENS.map((t) => {
+              {liveTokens.map((t) => {
                 const active = selected === t.symbol;
                 return (
                   <button key={t.symbol} onClick={() => setSelected(t.symbol)} aria-pressed={active} className={`min-w-0 rounded-2xl border p-3 text-left transition ${active ? "border-[var(--neon)] bg-[#0d2a1c] shadow-[0_0_24px_rgba(0,245,138,0.22)]" : "border-[var(--line)] bg-[#0a120d] hover:border-[#2d5a40]"}`}>
