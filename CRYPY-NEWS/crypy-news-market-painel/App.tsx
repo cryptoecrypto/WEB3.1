@@ -53,6 +53,8 @@ export default function App() {
   const [angle, setAngle] = useState(0.35);
   const [zoom, setZoom] = useState(1);
   const [countdown, setCountdown] = useState(60);
+  const [liveTokens, setLiveTokens] = useState<Token[]>(TOKENS);
+  const [marketStatus, setMarketStatus] = useState("AGUARDANDO PRIMEIRA COTAÇÃO · VALORES LOCAIS NÃO ATUALIZADOS");
   const [lastUpdate, setLastUpdate] = useState(() => brTime());
   const [updateNote, setUpdateNote] = useState("");
   const [query, setQuery] = useState("");
@@ -62,13 +64,72 @@ export default function App() {
   const historyRef = useRef<HTMLCanvasElement>(null);
   const dragRef = useRef<{ x: number; angle: number } | null>(null);
   const hitsRef = useRef<{ x: number; y: number; w: number; h: number; symbol: string }[]>([]);
-  const selectedToken = TOKENS.find((t) => t.symbol === selected) ?? TOKENS[0];
+  const selectedToken = liveTokens.find((t) => t.symbol === selected) ?? liveTokens[0];
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setCountdown((c) => (c <= 1 ? 60 : c - 1));
     }, 1000);
     return () => window.clearInterval(id);
+  }, []);
+
+  // Mesma fonte e intervalo do WEB3.1 DATA HUB: CoinGecko, sem preços codificados na tela.
+  useEffect(() => {
+    let alive = true;
+    const ids = "bitcoin,ethereum,tether,binancecoin,internet-computer,shiba-inu";
+    const endpoint = "https://api.coingecko.com/api/v3/simple/price?ids=" + ids + "&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true";
+    const sharedHub = (window as any).CRYPY_DATA_HUB;
+    if (sharedHub && typeof sharedHub.getSnapshot === "function") {
+      const syncFromHub = () => {
+        const snapshot = sharedHub.getSnapshot();
+        if (!snapshot || !snapshot.prices) return;
+        const next = TOKENS.map((token) => {
+          const coinId = mapCoinId(token.symbol);
+          const quote = coinId ? snapshot.prices[coinId] : null;
+          if (!quote || typeof quote.usd !== "number") return token;
+          return { ...token, price: quote.usd, change: Number(quote.usd_24h_change || 0) };
+        });
+        if (!alive) return;
+        setLiveTokens(next);
+        if (snapshot.updatedAt) setLastUpdate(brTime(new Date(snapshot.updatedAt)));
+        setMarketStatus(snapshot.status === "live" ? "DADOS REAIS · DATA HUB" : "CACHE · ÚLTIMA COTAÇÃO");
+        setUpdateNote(snapshot.status === "live" ? "" : "A fonte central está sem atualização. Exibindo o último snapshot disponível.");
+      };
+      const mapCoinId = (symbol: string) => ({ BTC:"bitcoin", ETH:"ethereum", USDT:"tether", BNB:"binancecoin", ICP:"internet-computer", SHIB:"shiba-inu" } as Record<string,string>)[symbol];
+      window.addEventListener("crypy:data-updated", syncFromHub);
+      syncFromHub();
+      sharedHub.refresh().then(syncFromHub).catch(() => syncFromHub());
+      const id = window.setInterval(() => sharedHub.refresh().then(syncFromHub).catch(() => syncFromHub()), 60000);
+      return () => { alive = false; window.clearInterval(id); window.removeEventListener("crypy:data-updated", syncFromHub); };
+    }
+    const load = async () => {
+      try {
+        const response = await fetch(endpoint, { cache: "no-store" });
+        if (!response.ok) throw new Error("CoinGecko HTTP " + response.status);
+        const data = await response.json();
+        const map: Record<string, string> = { BTC:"bitcoin", ETH:"ethereum", USDT:"tether", BNB:"binancecoin", ICP:"internet-computer", SHIB:"shiba-inu" };
+        const next = TOKENS.map((token) => {
+          const quote = data[map[token.symbol]];
+          if (!quote || typeof quote.usd !== "number") throw new Error("Cotação ausente: " + token.symbol);
+          return { ...token, price: quote.usd, change: Number(quote.usd_24h_change || 0) };
+        });
+        if (!alive) return;
+        setLiveTokens(next);
+        setLastUpdate(brTime(new Date()));
+        setMarketStatus("DADOS REAIS · COINGECKO");
+        setUpdateNote("");
+        setCountdown(60);
+      } catch (error) {
+        if (!alive) return;
+        setMarketStatus("SEM ATUALIZAÇÃO · ÚLTIMOS DADOS PRESERVADOS");
+        setUpdateNote("Não foi possível atualizar agora. Os últimos valores carregados permanecem visíveis; confira a conexão e tente novamente.");
+      }
+    };
+    load();
+    const id = window.setInterval(load, 60000);
+    const onManualRefresh = () => load();
+    window.addEventListener("crypy:market-refresh", onManualRefresh);
+    return () => { alive = false; window.clearInterval(id); window.removeEventListener("crypy:market-refresh", onManualRefresh); };
   }, []);
 
   // 3D-like pillars drawn in canvas (sem CDN, sem Three.js externo)
@@ -91,10 +152,10 @@ export default function App() {
       ctx.beginPath(); ctx.moveTo(18, y); ctx.lineTo(w - 18, y); ctx.stroke();
     }
     const cx = w / 2, baseY = h - 48;
-    const logs = TOKENS.map((t) => Math.log10(t.price));
+    const logs = liveTokens.map((t) => Math.log10(Math.max(t.price, Number.MIN_VALUE)));
     const min = Math.min(...logs), max = Math.max(...logs);
-    const items = TOKENS.map((t, i) => {
-      const a = angle + (i * Math.PI * 2) / TOKENS.length;
+    const items = liveTokens.map((t, i) => {
+      const a = angle + (i * Math.PI * 2) / liveTokens.length;
       const px = cx + Math.cos(a) * (w * 0.34 * zoom);
       const py = baseY - Math.abs(Math.sin(a)) * (h * 0.12);
       const norm = (Math.log10(t.price) - min) / (max - min);
@@ -133,7 +194,7 @@ export default function App() {
     }
     ctx.fillStyle = "#6f8f7f"; ctx.font = "600 11px system-ui"; ctx.textAlign = "center";
     ctx.fillText("Altura pelo log do preço  •  Arraste para girar  •  Role para zoom  •  Clique num pilar", cx, 20);
-  }, [angle, zoom, selected]);
+  }, [angle, zoom, selected, liveTokens]);
 
   // fita de histórico — sem rede, mostra estado offline, sem inventar klines
   useEffect(() => {
@@ -169,7 +230,9 @@ export default function App() {
 
   const refreshNow = () => {
     setCountdown(60);
-    setUpdateNote(`Tentativa às ${brTime()} — atualização ao vivo indisponível neste ambiente. Mantidos os últimos preços salvos de 27/11/2026.`);
+    setMarketStatus("CONSULTANDO COINGECKO…");
+    setUpdateNote("Solicitando uma nova cotação à fonte pública.");
+    window.dispatchEvent(new Event("crypy:market-refresh"));
   };
 
   const onPointerDown = (e: React.PointerEvent) => { setDragging(true); dragRef.current = { x: e.clientX, angle }; (e.target as HTMLElement).setPointerCapture(e.pointerId); };
@@ -201,10 +264,10 @@ export default function App() {
             <div>
               <div className="mono text-[11px] font-bold tracking-[0.22em] text-[var(--neon)]">PAINEL DE PREÇO 3D REAL</div>
               <h2 className="mt-1 text-[clamp(1.35rem,5vw,2.1rem)] font-black leading-none">MERCADO <span className="text-[var(--neon)]">AO VIVO*</span></h2>
-              <p className="mt-2 text-[12px] text-[#8fb0a0]">* Preços-base salvos em 27/11/2026 — Binance. A atualização automática pela rede está bloqueada neste ambiente.</p>
+              <p className="mt-2 text-[12px] text-[#8fb0a0]">* Cotações consultadas automaticamente na CoinGecko a cada 60 segundos.</p>
             </div>
             <div className="flex flex-col items-start gap-2 sm:items-end">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2a130f] px-3 py-1.5 text-[11px] font-bold text-[#ffb3b3]"><WifiOff size={14} /> SEM INTERNET — ÚLTIMO PREÇO SALVO</span>
+              <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold ${marketStatus.startsWith("DADOS REAIS") ? "bg-[#0f2a1a] text-[var(--neon)]" : "bg-[#2a130f] text-[#ffb3b3]"}`}><Zap size={14} /> {marketStatus}</span>
               <div className="mono text-[12px] text-[#c8e8d8]">Última atualização: <strong>{lastUpdate}</strong> Brasília</div>
               <div className="mono text-[12px] text-[#8fb0a0]">próxima em <strong className="text-[var(--neon)]">{countdown}s</strong></div>
             </div>
@@ -220,21 +283,21 @@ export default function App() {
                 role="img" aria-label={`Pilares 3D de preços. Token selecionado: ${selectedToken.symbol}. Arraste para girar.`}
               />
               <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                {TOKENS.map((t) => <button key={t.symbol} onClick={() => setSelected(t.symbol)} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${selected === t.symbol ? "border-[var(--neon)] bg-[var(--neon)] text-black" : "border-white/15 bg-black/55 text-white"}`}>{t.symbol}</button>)}
+                {liveTokens.map((t) => <button key={t.symbol} onClick={() => setSelected(t.symbol)} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${selected === t.symbol ? "border-[var(--neon)] bg-[var(--neon)] text-black" : "border-white/15 bg-black/55 text-white"}`}>{t.symbol}</button>)}
               </div>
               <div className="absolute bottom-3 right-3 rounded-full bg-black/70 px-3 py-1.5 text-[11px] text-[#9ec7b3]">{dragging ? "Girando…" : "Arraste • Role p/ zoom • Clique"} • Zoom {Math.round(zoom * 100)}%</div>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <button onClick={refreshNow} className="inline-flex items-center gap-2 rounded-full bg-[var(--neon)] px-4 py-2.5 text-[13px] font-black text-black"><RefreshCw size={16} /> ATUALIZAR AGORA</button>
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><Clock3 size={14} /> Ciclo de 60s • sem inventar cotação</span>
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><Clock3 size={14} /> CoinGecko • atualização automática a cada 60s</span>
               <span className="inline-flex items-center gap-1.5 text-[12px] text-[#8fb0a0]"><ArrowDownUp size={14} /> Selecionado: <strong className="text-white">{selectedToken.symbol} — {selectedToken.name}</strong></span>
             </div>
             {updateNote && <p role="status" className="mt-3 rounded-xl border border-[#3a2a0b] bg-[#171204] px-3 py-2.5 text-[13px] leading-relaxed text-[#ffe9ad]">{updateNote}</p>}
 
             {/* CARDS */}
             <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
-              {TOKENS.map((t) => {
+              {liveTokens.map((t) => {
                 const active = selected === t.symbol;
                 return (
                   <button key={t.symbol} onClick={() => setSelected(t.symbol)} aria-pressed={active} className={`min-w-0 rounded-2xl border p-3 text-left transition ${active ? "border-[var(--neon)] bg-[#0d2a1c] shadow-[0_0_24px_rgba(0,245,138,0.22)]" : "border-[var(--line)] bg-[#0a120d] hover:border-[#2d5a40]"}`}>
@@ -256,7 +319,7 @@ export default function App() {
             </div>
 
             <div className="mt-4 flex flex-col gap-1 border-t border-[var(--line)] pt-3 text-[12px] text-[#8fb0a0] sm:flex-row sm:items-center sm:justify-between">
-              <span>Conteúdo educacional. Não é recomendação financeira.</span><span>Fonte: Binance.</span>
+              <span>Conteúdo educacional. Não é recomendação financeira.</span><span>Fonte: CoinGecko.</span>
             </div>
           </div>
         </section>
