@@ -2098,6 +2098,11 @@ html,body{height:100%;margin:0!important;overflow:hidden!important}
 #crypy-portal-menu-list .cp-menu-group[open]>summary:before{content:"−"}
 #crypy-portal-menu-list .cp-menu-pages{padding:0 7px 7px 15px;border-top:1px solid #51451d}
 #crypy-portal-menu-list .cp-menu-pages button{font-size:11px;font-weight:600;overflow-wrap:anywhere}
+#crypy-portal-menu-list .cp-menu-folder{margin:4px 0 4px 8px;border-left:1px solid #6a5720;padding-left:8px}
+#crypy-portal-menu-list .cp-menu-folder>summary{padding:7px 8px;color:#f5d978;font-size:11px;font-weight:800;cursor:pointer;list-style:none}
+#crypy-portal-menu-list .cp-menu-folder>summary::-webkit-details-marker{display:none}
+#crypy-portal-menu-list .cp-menu-subfolders{padding-left:10px;border-left:1px solid #51451d;margin-left:8px}
+#crypy-portal-menu-list .cp-menu-subfolders button{font-size:10px;font-weight:600}
 #crypy-portal-current{color:#a5c8b1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #crypy-portal-stage{grid-column:2;grid-row:2;position:relative;min-width:0;min-height:0;background:#020805;overflow:hidden}
 #crypy-portal-home,#crypy-portal-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -2203,7 +2208,7 @@ async function loadRepositoryEntries(){
   const cached=JSON.parse(sessionStorage.getItem(cacheKey)||"null");
   if(cached&&Array.isArray(cached.entries)){
    stale=cached.entries;
-   if(Date.now()-cached.savedAt<120000)return stale;
+   // Usa o cache somente como contingência; a fonte primária é sempre a árvore atual de main.
   }
  }catch(_){}
  const controller=new AbortController();
