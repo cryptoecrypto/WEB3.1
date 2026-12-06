@@ -2047,6 +2047,8 @@ input:focus,select:focus{
   }
 }
 </style>
+<script src="./assets/js/crypy-data-hub.js" defer></script>
+<script src="./assets/js/crypy-live-market.js" defer></script>
 <style data-fundo-oficial>body{background-color:#000;background-image:url('/FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}</style>
 </head>
 <body>
@@ -2210,6 +2212,7 @@ async function loadRepositoryEntries(){
  try{
   response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/git/trees/main?recursive=1",{
    headers:{Accept:"application/vnd.github+json"},
+   cache:"no-store",
    signal:controller.signal
   });
  }catch(error){
@@ -2501,29 +2504,35 @@ catch(error){
  entries=fallbackBlobs.concat(fallbackTrees);
  current.textContent="HOME · INDEX.HTML · MODO DE CONTINGÊNCIA";
 }
+function makeMenuTreeNode(node,group){
+ if(node.kind==="tree"){
+  const folder=document.createElement("details");folder.className="cp-menu-folder";
+  const summary=document.createElement("summary");summary.textContent="📁 "+node.name;folder.appendChild(summary);
+  const children=document.createElement("div");children.className="cp-menu-subfolders";
+  [...node.children.values()].sort((a,b)=>a.kind===b.kind?a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"}):(a.kind==="tree"?-1:1)).forEach(child=>children.appendChild(makeMenuTreeNode(child,group)));
+  folder.appendChild(children);return folder;
+ }
+ const button=document.createElement("button");button.type="button";
+ button.textContent=(group.itemLabels&&group.itemLabels[node.path])||node.name.replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
+ button.title=node.path;button.setAttribute("role","menuitem");
+ button.addEventListener("click",()=>openFile(node.path,group.label+" · "+button.textContent));return button;
+}
 menuGroups.forEach(group=>{
- const paths=group.paths||entries
-  .filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path))
-  .map(entry=>entry.path)
-  .filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
- const details=document.createElement("details");
- details.className="cp-menu-group";
- const summary=document.createElement("summary");
- summary.textContent=group.label+" ("+paths.length+" HTML)";
- details.appendChild(summary);
- const list=document.createElement("div");
- list.className="cp-menu-pages";
- paths.sort((a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base"})).forEach(path=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.textContent=(group.itemLabels&&group.itemLabels[path])||(group.root?path.slice(group.root.length+1):path).replace(/\.html?$/i,"").toLocaleUpperCase("pt-BR");
-  button.title=path;
-  button.setAttribute("role","menuitem");
-  button.addEventListener("click",()=>openFile(path,group.label+" · "+button.textContent));
-  list.appendChild(button);
+ const paths=group.paths||entries.filter(entry=>entry.type==="blob"&&entry.path.startsWith(group.root+"/")&&/\.html?$/i.test(entry.path)).map(entry=>entry.path).filter(path=>!(group.exclude||[]).includes(path)&&!isHiddenGlobalMenuPath(path));
+ const details=document.createElement("details");details.className="cp-menu-group";
+ const summary=document.createElement("summary");summary.textContent=group.label+" ("+paths.length+" HTML)";details.appendChild(summary);
+ const list=document.createElement("div");list.className="cp-menu-pages";
+ const treeRoot={kind:"tree",name:group.root||group.label,children:new Map()};
+ paths.forEach(path=>{
+  const relative=group.root?path.slice(group.root.length+1):path,parts=relative.split("/");let parent=treeRoot;
+  parts.forEach((part,index)=>{
+   let child=parent.children.get(part);
+   if(!child){child={name:part,path:group.root?group.root+"/"+parts.slice(0,index+1).join("/"):parts.slice(0,index+1).join("/"),kind:index===parts.length-1?"blob":"tree",children:new Map()};parent.children.set(part,child);}
+   if(index===parts.length-1)child.kind="blob";parent=child;
+  });
  });
- details.appendChild(list);
- menu.appendChild(details);
+ [...treeRoot.children.values()].sort((a,b)=>a.kind===b.kind?a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"}):(a.kind==="tree"?-1:1)).forEach(node=>list.appendChild(makeMenuTreeNode(node,group)));
+ details.appendChild(list);menu.appendChild(details);
 });
 menuButton.addEventListener("click",()=>{
  const open=menu.classList.toggle("cp-open");
@@ -2613,6 +2622,24 @@ official.forEach(([label,path])=>{
  const fileButton=[...tree.querySelectorAll("button[title]")].find(b=>b.title===path);
  if(fileButton)fileButton.title="Área oficial: "+label+" · "+path;
 });
+// Sincronização contínua: detecta commits novos em main e atualiza a HOME/árvores.
+let lastSeenMainCommit="",checkingMainCommit=false;
+async function readMainCommit(){
+ const response=await fetch("https://api.github.com/repos/cryptoecrypto/WEB3.1/commits/main",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+ if(!response.ok)throw new Error("GitHub commits/main HTTP "+response.status);
+ const commit=await response.json();if(!commit.sha)throw new Error("SHA do commit não recebido.");return commit.sha;
+}
+async function startRepositoryAutoSync(){
+ try{lastSeenMainCommit=await readMainCommit();}catch(error){const status=document.getElementById("crypy-portal-tree-title");if(status)status.textContent="GITHUB MAIN · SINCRONIZAÇÃO AGUARDANDO CONEXÃO";return;}
+ window.setInterval(async()=>{
+  if(checkingMainCommit||document.visibilityState==="hidden")return;checkingMainCommit=true;
+  try{const currentCommit=await readMainCommit();if(currentCommit!==lastSeenMainCommit){lastSeenMainCommit=currentCommit;const status=document.getElementById("crypy-portal-tree-title");if(status)status.textContent="NOVO COMMIT DETECTADO · ATUALIZANDO HOME E ÁRVORES…";window.setTimeout(()=>window.location.reload(),3000);}}
+  catch(error){const status=document.getElementById("crypy-portal-tree-title");if(status)status.textContent="GITHUB MAIN · NOVA TENTATIVA EM 5 MIN";}
+  finally{checkingMainCommit=false;}
+ },300000);
+}
+startRepositoryAutoSync();
+
 }
 initializePortal().catch(error=>{
  const target=document.getElementById("crypy-portal-tree");
