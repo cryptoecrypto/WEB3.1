@@ -2231,7 +2231,7 @@ async function loadRepositoryEntries(){
   throw new Error("Manifesto vazio; sincronização interrompida.");
  }
  try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),commit:data.commit,entries:current}));}catch(_){}
- const htmlCount=current.filter(item=>item.type==="blob"&&/\\.html?$/i.test(item.path)).length;
+ const htmlCount=current.filter(item=>item.type==="blob"&&/\.html?$/i.test(item.path)).length;
  const brand=document.querySelector("#crypy-portal-brand small");
  if(brand)brand.textContent="GITHUB MAIN · "+current.length+" ITENS · "+htmlCount+" HTML";
  return current;
