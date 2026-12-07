@@ -4,7 +4,7 @@
 .crypy-nanobee img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;user-select:none;-webkit-user-drag:none;animation:crypyBeePhotoBob .42s ease-in-out infinite alternate}
 .crypy-nanobee.is-leader{z-index:2;filter:drop-shadow(0 0 9px var(--bee-glow,#8dff72)) drop-shadow(0 0 18px var(--bee-glow,#8dff72))}
 .crypy-nanobee.is-leader img{animation-duration:.32s}
-.crypy-nanobee-image-fallback{color:#ffe36a;font-size:25px;filter:drop-shadow(0 0 8px #ffe36a)}
+.crypy-bee-image-fallback{color:#ffe36a;font-size:25px;filter:drop-shadow(0 0 8px #ffe36a)}
 #crypy-nanobot-toggle{position:fixed;right:154px;top:8px;z-index:2147483002;border:1px solid #8dff72;border-radius:999px;background:#07120c;color:#baff9c;padding:10px 13px;font:900 11px system-ui;letter-spacing:.06em;box-shadow:0 5px 20px #0009;cursor:pointer;white-space:nowrap;min-height:38px}
 #crypy-nanobot-toggle:hover{transform:translateY(-1px);box-shadow:0 0 18px #8dff7288,0 5px 20px #0009}
 #crypy-nanobot-panel{position:fixed;right:14px;top:54px;z-index:2147483003;width:min(360px,calc(100vw - 28px));max-height:min(72dvh,620px);overflow:auto;display:none;padding:13px;border:1px solid #8dff72;border-radius:15px;background:#07120cf2;color:#eaffdf;box-shadow:0 16px 48px #000c;font:12px/1.4 system-ui;backdrop-filter:blur(16px)}
