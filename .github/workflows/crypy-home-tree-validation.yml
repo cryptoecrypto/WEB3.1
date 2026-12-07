@@ -50,7 +50,7 @@ jobs:
           const paths = new Set(tree.entries.filter(entry => entry.type === 'blob').map(entry => entry.path));
           for (const group of menu.groups) {
             for (const page of group.pages || []) {
-              if (!/\\.html?$/i.test(page.path)) throw new Error('Link não HTML: ' + page.path);
+              if (!/\.html?$/i.test(page.path)) throw new Error('Link não HTML: ' + page.path);
               if (!paths.has('web3.1/' + page.path) && !paths.has(page.path)) throw new Error('Página ausente no manifesto: ' + page.path);
             }
           }
