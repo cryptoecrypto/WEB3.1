@@ -1,27 +1,33 @@
-name: Build CRYPY Nanoboots Sync DLL
+name: Build Nanoboots Sync DLL and validate contract
 on:
   pull_request:
-    paths:
-      - "crypy-sync/nanoboots-sync/**"
+    paths: ["crypy-sync/nanoboots-sync/**"]
   push:
     branches: [main]
-    paths:
-      - "crypy-sync/nanoboots-sync/**"
+    paths: ["crypy-sync/nanoboots-sync/**"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check crypy-sync/nanoboots-sync/global-sync.js
+      - run: node -e "JSON.parse(require('node:fs').readFileSync('crypy-sync/nanoboots-sync/global-sync.json','utf8'))"
   build:
+    needs: validate
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - name: Build native .NET library
-        run: dotnet build crypy-sync/nanoboots-sync/dll/Crypy.Nanoboots.Sync.csproj --configuration Release
-      - name: Upload compiled DLL
-        uses: actions/upload-artifact@v4
+      - run: dotnet build crypy-sync/nanoboots-sync/dll/Crypy.Nanoboots.Sync.csproj -c Release
+      - uses: actions/upload-artifact@v4
         with:
           name: Crypy.Nanoboots.Sync-dll
           path: crypy-sync/nanoboots-sync/dll/bin/Release/netstandard2.0/Crypy.Nanoboots.Sync.dll
