@@ -34,7 +34,7 @@ function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!skipTraversalDirs.has(entry.name.toLowerCase())) walk(path.join(dir, entry.name), out);
-    } else if (entry.isFile() && /\\.html?$/i.test(entry.name)) {
+    } else if (entry.isFile() && /\.html?$/i.test(entry.name)) {
       out.push(path.relative(repoRoot, path.join(dir, entry.name)).split(path.sep).join("/"));
     }
   }
@@ -46,7 +46,6 @@ function isExcluded(file) {
   if (parts.some(part => part.startsWith("."))) return true;
   if (parts.some(part => excludedSegments.has(part))) return true;
   if (hiddenBases.has(base) || /pluguin|relogio-mundial|memory-boost|momory-boost/i.test(base)) return true;
-  if (/crypy-server-bridge\\/i.test(file)) return true;
   return false;
 }
 function inlineBeeCount(html) {
@@ -54,16 +53,16 @@ function inlineBeeCount(html) {
   if (start < 0) return 0;
   const end = html.indexOf("];", start);
   const list = html.slice(start, end >= 0 ? end : start + 6000);
-  return (list.match(/\\{\\s*nome\\s*:/g) || []).length;
+  return (list.match(/\{\s*nome\s*:/g) || []).length;
 }
 function hasLoader(html) {
-  return /<script\\b[^>]*\\bsrc=[\"'][^\"']*(?:crypy-global-nav\\.js|micro-clock\\.js)[^\"']*[\"']/i.test(html)
-    || (widgetLoadsNav && /<script\\b[^>]*\\bsrc=[\"'][^\"']*baby-chat-widget\\.js[^\"']*[\"']/i.test(html));
+  return /<script\b[^>]*\bsrc=["'][^"']*(?:crypy-global-nav\.js|micro-clock\.js)[^"']*["']/i.test(html)
+    || (widgetLoadsNav && /<script\b[^>]*\bsrc=["'][^"']*baby-chat-widget\.js[^"']*["']/i.test(html));
 }
 function injectTag(html, tag) {
-  if (/<\\/body\\s*>/i.test(html)) return html.replace(/<\\/body\\s*>/i, tag + "\\n</body>");
-  if (/<\\/html\\s*>/i.test(html)) return html.replace(/<\\/html\\s*>/i, tag + "\\n</html>");
-  return html + "\\n" + tag + "\\n";
+  if (/<\/body\s*>/i.test(html)) return html.replace(/<\/body\s*>/i, tag + "\n</body>");
+  if (/<\/html\s*>/i.test(html)) return html.replace(/<\/html\s*>/i, tag + "\n</html>");
+  return html + "\n" + tag + "\n";
 }
 function loaderTag(file) {
   if (file.startsWith("web3.1/")) {
@@ -92,7 +91,7 @@ const allHtml = walk(repoRoot).sort();
 const excluded = allHtml.filter(isExcluded);
 const eligible = allHtml.filter(file => !isExcluded(file));
 const home = fs.readFileSync(homePath, "utf8");
-const homeUsesWidget = /baby-chat-widget\\.js/i.test(home);
+const homeUsesWidget = /baby-chat-widget\.js/i.test(home);
 if (!homeUsesWidget || !widgetLoadsNav) throw new Error("HOME imutável ainda não carrega o runtime global por meio do widget BABY.");
 
 let alreadyCovered = 0, added = 0, legacyPages = 0, legacyInlineBees = 0;
@@ -100,7 +99,7 @@ const pageReport = [];
 for (const file of eligible) {
   const absolute = path.join(repoRoot, file);
   let html = fs.readFileSync(absolute, "utf8");
-  if (!/<(?:!doctype\\s+html|html\\b|body\\b)/i.test(html) || html.includes("\\u0000")) continue;
+  if (!/<(?:!doctype\s+html|html\b|body\b)/i.test(html) || html.includes("\u0000")) continue;
   const inline = inlineBeeCount(html);
   if (inline > 0) { legacyPages++; legacyInlineBees += inline; }
   const isHome = file === "index.html";
@@ -120,13 +119,13 @@ for (const file of eligible) {
   pageReport.push({
     path: file,
     legacyInlineBeeCount: inline,
-    runtimeCoveredBefore: covered,
-    runtimeCoveredAfter: finalCovered || (!checkOnly && !apply && !covered),
+    runtimeCoveredBeforeSync: covered,
+    runtimeCoveredAfterSync: finalCovered || (!checkOnly && !apply && !covered),
     visibleBeeCountAfterSync: 13,
     action
   });
 }
-const missing = pageReport.filter(page => !page.runtimeCoveredAfter);
+const missing = pageReport.filter(page => !page.runtimeCoveredAfterSync);
 if (missing.length) throw new Error("Cobertura incompleta: " + missing.map(page => page.path).join(", "));
 
 const report = {
@@ -155,7 +154,7 @@ const report = {
 };
 if (apply) {
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
-  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\\n");
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
 }
 console.log(JSON.stringify({
   mode: apply ? "APPLY" : checkOnly ? "CHECK" : "DRY_RUN",
