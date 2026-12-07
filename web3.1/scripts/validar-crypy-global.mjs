@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root=process.cwd();
+const repoRoot=path.resolve(root,"..");
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const readJson=file=>JSON.parse(read(file));
 const errors=[];
@@ -89,9 +90,9 @@ if(babyChat.includes("CRYPY-13-CHATBOOTS/chat-global.html")) errors.push("Widget
 if(/\/api\/auth\/session|\/api\/baby\/prepare-response|\/api\/baby\/capture/.test(legacyBabyChat)) errors.push("Rota legada ainda contém fluxo de chat protegido por sessão.");
 if(!babyKnowledge.includes("crypy-file-index.json")||!babyKnowledge.includes("existing.sourceSha === sourceSha")) errors.push("Indexador BABY não usa inventário público e cache incremental.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das páginas legadas não carrega a navegação global.");
-if(!fs.existsSync(path.join(root,"index.html"))) errors.push("HOME oficial index.html ausente.");
+if(!fs.existsSync(path.join(repoRoot,"index.html"))) errors.push("HOME oficial index.html ausente.");
 const indexPages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
-for(const file of indexPages) if(!fs.existsSync(path.join(root,file))) errors.push("Índice oficial ausente: "+file);
+for(const file of indexPages) if(!fs.existsSync(path.join(repoRoot,file))) errors.push("Índice oficial ausente: "+file);
 for(const file of indexPages) if(!nav.includes('file:"'+file+'"')) errors.push("Navegação não lista o índice: "+file);
 if(!nav.includes('name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true')) errors.push("A reserva de LUCY deve ser exibida sem link quebrado.");
 
