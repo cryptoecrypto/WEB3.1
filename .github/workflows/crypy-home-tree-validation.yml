@@ -1,0 +1,62 @@
+name: CRYPY HOME and REGEDIT validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "dev/baby-chat-widget.js"
+      - "assets/crypy-regedit-menu-runtime.js"
+      - "crypy-tree-main.json"
+      - "web3.1/assets/data/crypy-menu-superior-13-html.json"
+      - "web3.1/assets/js/crypy-global-nav.js"
+      - ".github/workflows/crypy-home-tree-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-home-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check dev/baby-chat-widget.js
+          node --check assets/crypy-regedit-menu-runtime.js
+          node --check web3.1/assets/js/crypy-global-nav.js
+      - name: Validate official menu and tree manifest
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const menu = JSON.parse(fs.readFileSync('web3.1/assets/data/crypy-menu-superior-13-html.json', 'utf8'));
+          const tree = JSON.parse(fs.readFileSync('crypy-tree-main.json', 'utf8'));
+          const official = [
+            'CRYPY INFINYT', 'CRYPY NEWS', 'ESQUADRÃO DAS CORES',
+            'CRYPY ACADEMY', 'BIOGRAFIA', 'MUSEU DIGITAL',
+            'ART FIGURE / MARKETPLACE', 'NFT COLLECTION',
+            'CRYPY-GAMES-ARCADE', 'BABY-IA', 'CRYPY-COIN',
+            'CONTATO', 'WHITE PAPER'
+          ];
+          const names = (menu.groups || []).map(group => group.name);
+          if (menu.categoryCount !== 13 || names.length !== 13 || names.some((name, i) => name !== official[i])) {
+            throw new Error('O menu precisa conter as 13 áreas oficiais na ordem aprovada.');
+          }
+          if (tree.schema !== 'crypy-web31-tree-v1' || tree.truncated || !Array.isArray(tree.entries)) {
+            throw new Error('Manifesto REGEDIT inválido ou incompleto.');
+          }
+          const paths = new Set(tree.entries.filter(entry => entry.type === 'blob').map(entry => entry.path));
+          for (const group of menu.groups) {
+            for (const page of group.pages || []) {
+              if (!/\\.html?$/i.test(page.path)) throw new Error('Link não HTML: ' + page.path);
+              if (!paths.has('web3.1/' + page.path) && !paths.has(page.path)) throw new Error('Página ausente no manifesto: ' + page.path);
+            }
+          }
+          const uppercaseFolders = tree.entries.filter(entry => entry.type === 'tree' && /^[A-ZÀ-Þ]/.test(entry.path.split('/').pop() || '')).length;
+          if (!uppercaseFolders) throw new Error('Nenhuma pasta com inicial maiúscula encontrada.');
+          console.log(JSON.stringify({ officialAreas: names.length, menuPages: menu.total, uppercaseFolders, treeEntries: tree.totalEntries, htmlFiles: tree.totalHtml }, null, 2));
+          NODE
+      - name: Confirm official HOME was not edited
+        run: git diff --exit-code "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}" -- index.html
