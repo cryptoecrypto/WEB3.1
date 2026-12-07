@@ -15,10 +15,11 @@ const cursors=[
 {name:"Alvo Tático",icon:"◎",svg:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M4 2L34 20L21 24L14 38Z' fill='#252b38' stroke='#fff' stroke-width='1.8'/><circle cx='27' cy='8' r='6' fill='none' stroke='#ff365e' stroke-width='2'/><circle cx='27' cy='8' r='2' fill='#ff365e'/></svg>"},
 {name:"Portal RGB",icon:"◈",svg:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M4 2L35 20L22 24L14 38Z' fill='#8b5cff' stroke='#00f5ff' stroke-width='2.2'/><path d='M20 5Q32 8 29 17Q26 24 17 20Q11 16 16 9Q19 6 24 10' fill='none' stroke='#ff35d3' stroke-width='2'/></svg>"},
 {name:"Sombra Phantom",icon:"◥",svg:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M7 5L37 24L23 27L17 39Z' fill='#000' opacity='.45'/><path d='M3 1L32 19L19 23L12 36Z' fill='#f4f7ff' stroke='#68758a' stroke-width='2'/><path d='M7 6L24 18' stroke='#fff' stroke-width='1.5'/></svg>"},
-{name:"Relâmpago",icon:"ϟ",svg:"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><path d='M4 2L35 20L22 24L15 38Z' fill='#ffe600' stroke='#b65b00' stroke-width='2'/><path d='M22 4L13 18H21L16 31L30 14H22L27 4Z' fill='#fff' stroke='#ff7a00' stroke-width='1'/></svg>"}
+
 ];
 let state={enabled:true,cursor:0};
 try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+state.cursor=Math.max(0,Math.min(11,Number(state.cursor)||0));
 const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touch=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
 const doc=document;
