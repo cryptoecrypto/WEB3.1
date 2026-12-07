@@ -24,15 +24,15 @@
     #crypy-mobile-menu-root{display:none}
     @media(max-width:767px){
       #crypy-mobile-menu-root{display:block;position:fixed;inset:auto 0 0;z-index:2147482500;pointer-events:none;font-family:system-ui,sans-serif}
-      #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 18px;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#07130d);color:var(--crypy-text,#eafff3);box-shadow:0 8px 30px #000b,0 0 18px color-mix(in srgb,var(--crypy-accent,#00ff88) 28%,transparent);font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;gap:9px}
+      #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 18px;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#07130d);color:var(--crypy-text,#eafff3);box-shadow:0 8px 30px #000b,0 0 18px color-mix(in srgb,var(--crypy-accent,#00ff88) 28%,transparent);font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;gap:9px}
       #crypy-mobile-menu-trigger .crypy-mobile-menu-mark{color:var(--crypy-accent,#00ff88);font-size:22px;line-height:1}
-      #crypy-mobile-menu-sheet{pointer-events:auto;position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:min(72dvh,620px);overflow:auto;padding:14px;border:1px solid var(--crypy-accent,#00ff88);border-radius:20px;background:color-mix(in srgb,var(--crypy-panel,#07130d) 96%,black);color:var(--crypy-text,#eafff3);box-shadow:0 18px 60px #000d;backdrop-filter:blur(18px);transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+      #crypy-mobile-menu-sheet{pointer-events:auto;position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;max-width:520px;margin:0 auto;max-height:min(70dvh,620px);overflow:auto;padding:12px;border:1px solid var(--crypy-accent,#00ff88);border-radius:20px;background:color-mix(in srgb,var(--crypy-panel,#07130d) 96%,black);color:var(--crypy-text,#eafff3);box-shadow:0 18px 60px #000d;backdrop-filter:blur(18px);transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
       #crypy-mobile-menu-root[data-open="true"] #crypy-mobile-menu-sheet{opacity:1;visibility:visible;transform:translateY(0)}
       #crypy-mobile-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
       #crypy-mobile-menu-head strong{font-size:12px;letter-spacing:.13em;color:var(--crypy-accent,#00ff88)}
       #crypy-mobile-menu-close{border:1px solid var(--crypy-line,#245b38);border-radius:9px;background:var(--crypy-surface,#10221b);color:inherit;padding:7px 11px;font-weight:800}
-      #crypy-mobile-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-      .crypy-mobile-menu-item{min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 5px;border:1px solid var(--crypy-line,#245b38);border-radius:13px;background:var(--crypy-surface,#10221b);color:var(--crypy-text,#eafff3);font-size:10px;font-weight:900;line-height:1.2;text-align:center;overflow-wrap:anywhere;cursor:pointer;transition:transform .14s,border-color .14s,background .14s}
+      #crypy-mobile-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .crypy-mobile-menu-item{min-width:0;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 5px;border:1px solid var(--crypy-line,#245b38);border-radius:13px;background:var(--crypy-surface,#10221b);color:var(--crypy-text,#eafff3);font-size:10px;font-weight:900;line-height:1.25;text-align:center;overflow-wrap:anywhere;word-break:normal;cursor:pointer;transition:transform .14s,border-color .14s,background .14s}
       .crypy-mobile-menu-item:active{transform:scale(.96);border-color:var(--crypy-accent,#00ff88)}
       .crypy-mobile-menu-item .menu-icon{font-size:23px;line-height:1;color:var(--crypy-accent,#00ff88)}
       #crypy-mobile-menu-note{margin:11px 2px 0;color:var(--crypy-muted,#91b9a0);font-size:10px;line-height:1.4;text-align:center}
@@ -78,7 +78,7 @@
       if (exact) return exact;
       const partial = candidates.find(el => {
         const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
-        return text.includes(label.toUpperCase()) && text.length < 150;
+        return text.includes(label.toUpperCase()) && text.length < 180;
       });
       if (partial) return partial;
     }
