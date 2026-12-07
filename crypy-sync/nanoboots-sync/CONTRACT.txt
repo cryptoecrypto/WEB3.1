@@ -1,51 +1,22 @@
-CRYPY — CONTRATO DE SINCRONIZAÇÃO GLOBAL
-Versão: 1.0.0
-Autoridade documental: cryptoecrypto/HD-MATRIZ
+CRYPY — CONTRATO GLOBAL DE SINCRONIZAÇÃO v1.1.0
+Participantes: BABY (núcleo), LUCY (defesa independente) e 13 agentes: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPY COIN, ICP e SHIBA INU.
 
-COMPOSIÇÃO
-BABY = núcleo operacional.
-LUCY = defesa independente.
-13 agentes = ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS,
-BNB, CRYPY COIN, ICP e SHIBA INU.
-Total: 15 participantes.
+PONTE CENTRAL EXISTENTE
+Serviço: baby-site-auth
+Base URL: https://baby-site-auth-production.up.railway.app
+Rotas já implementadas no servidor HD-MATRIZ:
+GET /api/bridge/status
+POST /api/bridge/heartbeat
+POST /api/bridge/events
+GET /api/bridge/stream (SSE)
 
-OBJETIVO
-Definir um contrato comum de eventos entre os 15 participantes e o runtime
-Nanoboots. O contrato padroniza identidade, eventos e políticas; não cria
-modelos de IA, não conecta provedores e não concede autonomia.
-
-FORMATOS
-.json: manifesto e contrato.
-.js: ponte de eventos local; não realiza chamadas de rede.
-.css: apresentação visual do estado.
-.txt: esta especificação legível.
-.dll: biblioteca .NET compilada do código C# incluído. O binário é produzido
-pelo workflow de CI como artefato; não se deve fingir que um arquivo-texto é DLL.
+O adaptador JS usa sessão BABY (cookie) ou identidade OIDC de GitHub Actions. Não inclui token no código. Cada página deve configurar o nome do próprio repositório antes de conectar. O serviço aceita os oito repositórios da Colmeia já definidos em GlobalHiveBridge; BABY é o núcleo/agente, não um nono repositório de heartbeat.
 
 EVENTOS
-crypy:sync:hello
-crypy:sync:state
-crypy:sync:request
-crypy:sync:ack
-crypy:sync:error
+O cliente mapeia hello/state/request/ack/error para eventos module.message com tópico nanoboots.sync.* e lista os 13 destinatários do Conselho. BABY e LUCY são os papéis de núcleo e defesa; os 13 nomes são os destinatários do Conselho.
 
-ESTADO INICIAL
-Runtime desativado. Endpoint ausente. Autenticação não configurada.
-Nenhum agente é ativado por estes arquivos.
+FORMATOS
+JSON = contrato; JS = adaptador HTTP/SSE; CSS = estado visual; TXT = esta especificação; DLL = biblioteca .NET compilada do C# incluído via CI.
 
-ATIVAÇÃO REAL — PRÉ-REQUISITOS
-1. Definir serviço central e URL HTTPS.
-2. Configurar autenticação por segredo do ambiente (nunca no repositório).
-3. Implementar adaptador autenticado e validação de identidade/assinatura.
-4. Testar envio, confirmação, reconexão, revogação e trilha de auditoria.
-5. Homologar separadamente BABY, LUCY, cada agente e Nanoboots.
-6. Só então habilitar o runtime mediante aprovação humana.
-
-SEGURANÇA
-Fail-closed; privilégio mínimo; sem rede implícita; sem execução dinâmica;
-ações externas exigem aprovação humana; nunca replicar memória privada,
-backups, HD-OCULTO, tokens ou segredos.
-
-ESTADO MODO REAL
-CONTRATO E ADAPTADORES DE EVENTO PREPARADOS.
-SINCRONIZAÇÃO REMOTA E ATIVAÇÃO DOS AGENTES NÃO COMPROVADAS.
+SEGURANÇA E LIMITES
+A ativação do adaptador requer chamada explícita activate(true) e sessão autenticada. Sem sessão, a API deve negar acesso. Nenhum segredo fica no repositório. O runtime dos 15 agentes continua desativado até integração e homologação do runtime/consumidores. Evento aceito no barramento não prova que cada agente recebeu, processou ou respondeu.
