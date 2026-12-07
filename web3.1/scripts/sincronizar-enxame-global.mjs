@@ -96,6 +96,7 @@ if (!homeUsesWidget || !widgetLoadsNav) throw new Error("HOME imut√°vel ainda n√
 
 let alreadyCovered = 0, added = 0, legacyPages = 0, legacyInlineBees = 0;
 const pageReport = [];
+const unusableHtml = [];
 for (const file of eligible) {
   const absolute = path.join(repoRoot, file);
   let html = fs.readFileSync(absolute, "utf8");
@@ -119,6 +120,7 @@ for (const file of eligible) {
   pageReport.push({
     path: file,
     legacyInlineBeeCount: inline,
+    structurallyComplete,
     runtimeCoveredBeforeSync: covered,
     runtimeCoveredAfterSync: finalCovered || (!checkOnly && !apply && !covered),
     visibleBeeCountAfterSync: 13,
@@ -142,7 +144,9 @@ const report = {
   pagesNeedingRuntimeBeforeSync: eligible.length - alreadyCovered,
   runtimeAddedByThisSync: added,
   pagesCoveredAfterSync: pageReport.length,
-  pagesMissingAfterSync: missing.length,
+  pagesMissingAfterSync: missing.length + unusableHtml.length,
+  unusablePublicHtmlCount: unusableHtml.length,
+  unusablePublicHtmlPaths: unusableHtml,
   legacyInlineSwarmPages: legacyPages,
   legacyInlineBeeInstances: legacyInlineBees,
   visibleBeeCountPerCoveredHtml: 13,
@@ -167,6 +171,7 @@ console.log(JSON.stringify({
   runtimeAdded: added,
   coveredAfterSync: report.pagesCoveredAfterSync,
   missingAfterSync: report.pagesMissingAfterSync,
+  unusablePublicHtml: unusableHtml,
   legacySwarmPages: legacyPages,
   legacyInlineBeeInstances: legacyInlineBees,
   homeIndexHtmlModified: false
