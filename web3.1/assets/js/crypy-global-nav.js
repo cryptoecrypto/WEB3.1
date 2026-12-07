@@ -30,7 +30,7 @@
   addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-1");
   addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-1");
   addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-1");
-  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-1");
+  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-2");
   addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-1");
   addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-1");
   addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261207-settings");
