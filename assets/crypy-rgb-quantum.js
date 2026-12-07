@@ -31,6 +31,14 @@
   root.style.setProperty("--crypy-rgb-tertiary",state.tertiary);
   root.style.setProperty("--crypy-rgb-bg",state.bg);
   root.style.setProperty("--crypy-rgb-glow",String(Math.max(0,Math.min(100,state.glow))/100));
+  root.style.setProperty("--accent",state.primary);
+  root.style.setProperty("--accent-2",state.secondary);
+  root.style.setProperty("--accent-3",state.tertiary);
+  root.style.setProperty("--bg",state.bg);
+  root.style.setProperty("--crypy-bg",state.bg);
+  root.style.setProperty("--crypy-panel","color-mix(in srgb,"+state.bg+" 82%, "+state.primary+")");
+  root.style.setProperty("--crypy-surface","color-mix(in srgb,"+state.bg+" 90%, "+state.secondary+")");
+  root.style.setProperty("--crypy-line","color-mix(in srgb,"+state.primary+" 48%, transparent)");
   root.style.setProperty("--crypy-accent",state.primary);
   root.style.setProperty("--crypy-accent-2",state.secondary);
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",state.bg);
