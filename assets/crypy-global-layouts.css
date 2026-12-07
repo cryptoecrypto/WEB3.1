@@ -1,0 +1,99 @@
+/* CRYPY WEB3.1 — 12 layouts estruturais independentes */
+:root{--crypy-layout-gap:18px}
+#root{min-height:100vh!important}
+#root>div{min-height:100vh;box-sizing:border-box}
+#root :is(header,nav,main,aside,section,article,footer){box-sizing:border-box}
+#root :is(article,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"]){transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s}
+#root :is(button,a,[role="button"]){transition:background-color .18s,border-color .18s,transform .18s}
+#root :is(section,article,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"]){border-color:var(--crypy-line)}
+#root :is(h1,h2,h3){color:var(--crypy-text)}
+#root :is(p,small,label){color:var(--crypy-muted)}
+/* 01 — Fullscreen HUD: grade de comando com navegação fixa */
+body.crypy-layout-01 #root>div{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:minmax(210px,18vw) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0}
+body.crypy-layout-01 #root :is(header,[role="banner"]){grid-column:1/-1;position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);border-bottom:1px solid var(--crypy-accent)}
+body.crypy-layout-01 #root :is(nav,[role="navigation"],aside){grid-column:1;align-self:stretch;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;border-right:1px solid var(--crypy-line);background:var(--crypy-panel)}
+body.crypy-layout-01 #root :is(main,[role="main"]){grid-column:2;min-width:0;padding:clamp(14px,2vw,30px)}
+/* 02 — Editorial central: coluna de leitura, títulos e imagens amplas */
+body.crypy-layout-02 #root>div{max-width:1180px!important;margin:0 auto!important;padding:clamp(20px,4vw,56px)!important}
+body.crypy-layout-02 #root :is(header,[role="banner"]){text-align:center;padding:clamp(28px,6vw,76px) 8% 34px;border-bottom:1px solid var(--crypy-line)}
+body.crypy-layout-02 #root :is(h1){font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.045em}
+body.crypy-layout-02 #root :is(main,[role="main"]){max-width:900px;margin:0 auto}
+body.crypy-layout-02 #root :is(article,p){line-height:1.85}
+body.crypy-layout-02 #root :is(img,video){max-width:100%;height:auto;border-radius:4px}
+/* 03 — Grade modular: módulos distribuídos em 12 colunas */
+body.crypy-layout-03 #root>div{width:100%!important;max-width:none!important;padding:14px!important}
+body.crypy-layout-03 #root :is(main,[role="main"]){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:stretch}
+body.crypy-layout-03 #root :is(main,[role="main"])>:is(section,article,div){grid-column:span 4;min-width:0;padding:16px;border:1px solid var(--crypy-line);border-radius:12px;background:var(--crypy-surface)}
+body.crypy-layout-03 #root :is(main,[role="main"])>:first-child{grid-column:span 8}
+body.crypy-layout-03 #root :is(main,[role="main"])>:last-child:nth-child(3n+1){grid-column:span 12}
+body.crypy-layout-03 #root :is(.grid,[class*="grid-cols"]){grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
+/* 04 — Dashboard amplo: navegação, conteúdo e coluna de contexto */
+body.crypy-layout-04 #root>div{max-width:1600px!important;margin:0 auto!important;padding:22px!important;display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr) minmax(220px,290px);gap:18px;align-items:start}
+body.crypy-layout-04 #root :is(header,[role="banner"]){grid-column:1/-1}
+body.crypy-layout-04 #root :is(nav,[role="navigation"]){grid-column:1;position:sticky;top:18px}
+body.crypy-layout-04 #root :is(main,[role="main"]){grid-column:2;min-width:0}
+body.crypy-layout-04 #root aside{grid-column:3;position:sticky;top:18px}
+body.crypy-layout-04 #root :is(section,article){padding:16px;border:1px solid var(--crypy-line);border-radius:14px;background:var(--crypy-surface)}
+/* 05 — Minimal foco: remove ruído e centraliza o conteúdo essencial */
+body.crypy-layout-05 #root>div{max-width:860px!important;margin:0 auto!important;padding:clamp(24px,7vw,88px)!important}
+body.crypy-layout-05 #root :is(nav,[role="navigation"],aside,footer){display:none!important}
+body.crypy-layout-05 #root :is(header,[role="banner"]){padding:10px 0 28px;border:0}
+body.crypy-layout-05 #root :is(h1){font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.05em}
+body.crypy-layout-05 #root :is(main,[role="main"]){max-width:720px;margin:auto}
+body.crypy-layout-05 #root :is(section,article){border:0!important;box-shadow:none!important;background:transparent!important;padding:8px 0!important}
+/* 06 — Compacto técnico: densidade alta, tipografia monoespaçada */
+body.crypy-layout-06 #root>div{width:100%!important;max-width:none!important;padding:8px!important;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+body.crypy-layout-06 #root :is(header,nav,main,aside,section,article){border-radius:4px!important}
+body.crypy-layout-06 #root :is(section,article,[class*="card"],[class*="Card"]){padding:9px!important;margin:4px 0!important;box-shadow:none!important}
+body.crypy-layout-06 #root :is(h1,h2,h3){font-family:inherit!important;letter-spacing:-.035em}
+body.crypy-layout-06 #root :is(table){width:100%;border-collapse:collapse;font-size:12px}
+body.crypy-layout-06 #root :is(th,td){padding:6px 8px;border-bottom:1px solid var(--crypy-line)}
+/* 07 — Painel trader: faixa de indicadores e painéis de mercado */
+body.crypy-layout-07 #root>div{max-width:1680px!important;margin:0 auto!important;padding:12px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:14px;align-items:start}
+body.crypy-layout-07 #root :is(header,[role="banner"],nav,[role="navigation"]){grid-column:1/-1}
+body.crypy-layout-07 #root :is(main,[role="main"]){grid-column:1;min-width:0}
+body.crypy-layout-07 #root aside{grid-column:2;position:sticky;top:12px}
+body.crypy-layout-07 #root :is(.grid,[class*="grid-cols"]){grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:8px!important}
+body.crypy-layout-07 #root :is(section,article,[class*="card"],[class*="Card"]){border:1px solid var(--crypy-accent)!important;border-radius:7px!important;background:linear-gradient(145deg,var(--crypy-surface),var(--crypy-panel))!important;padding:12px!important}
+/* 08 — Arena gamer: blocos expansivos, foco visual e HUD */
+body.crypy-layout-08 #root>div{width:100%!important;max-width:1800px!important;margin:0 auto!important;padding:10px!important}
+body.crypy-layout-08 #root :is(header,[role="banner"]){position:sticky;top:0;z-index:25;backdrop-filter:blur(16px);border-bottom:2px solid var(--crypy-accent)}
+body.crypy-layout-08 #root :is(main,[role="main"]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+body.crypy-layout-08 #root :is(section,article,[class*="card"],[class*="Card"]){border:1px solid var(--crypy-accent)!important;border-radius:18px!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--crypy-accent) 20%,transparent),0 12px 38px #0008!important;padding:18px!important}
+body.crypy-layout-08 #root :is(button,[role="button"]){border-radius:12px!important;text-transform:uppercase;font-weight:900;letter-spacing:.06em}
+/* 09 — Cartões premium: cartões destacados e respiro generoso */
+body.crypy-layout-09 #root>div{max-width:1380px!important;margin:0 auto!important;padding:clamp(20px,4vw,52px)!important}
+body.crypy-layout-09 #root :is(main,[role="main"]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;align-items:stretch}
+body.crypy-layout-09 #root :is(section,article,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"]){border:1px solid var(--crypy-line)!important;border-radius:22px!important;background:linear-gradient(155deg,var(--crypy-surface),var(--crypy-panel))!important;padding:24px!important;box-shadow:0 18px 50px #0005!important}
+body.crypy-layout-09 #root :is(img){border-radius:16px;max-width:100%}
+/* 10 — Imersivo edge: full-bleed e faixas horizontais */
+body.crypy-layout-10 #root>div{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.crypy-layout-10 #root :is(header,[role="banner"]){min-height:22vh;padding:clamp(20px,4vw,60px);display:flex;align-items:end}
+body.crypy-layout-10 #root :is(main,[role="main"]){width:100%;padding:0 clamp(10px,2vw,26px)}
+body.crypy-layout-10 #root :is(.grid,[class*="grid-cols"]){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;padding:12px 2px 22px}
+body.crypy-layout-10 #root :is(.grid,[class*="grid-cols"])>*{flex:0 0 min(82vw,380px);scroll-snap-align:start}
+body.crypy-layout-10 #root :is(section,article){border-radius:0!important}
+/* 11 — Colmeia assimétrica: mosaico de módulos com pesos distintos */
+body.crypy-layout-11 #root>div{max-width:1540px!important;margin:0 auto!important;padding:18px!important}
+body.crypy-layout-11 #root :is(main,[role="main"]){display:grid;grid-template-columns:1.35fr .85fr 1fr;grid-auto-flow:dense;gap:14px;align-items:stretch}
+body.crypy-layout-11 #root :is(main,[role="main"])>:nth-child(5n+1){grid-column:span 2;grid-row:span 2}
+body.crypy-layout-11 #root :is(main,[role="main"])>:nth-child(5n+3){grid-row:span 2}
+body.crypy-layout-11 #root :is(section,article,[class*="card"],[class*="Card"]){border:1px solid var(--crypy-line)!important;border-radius:16px!important;padding:16px!important;background:var(--crypy-surface)!important}
+/* 12 — Portal cinema: hero dominante e conteúdo em camadas */
+body.crypy-layout-12 #root>div{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.crypy-layout-12 #root :is(header,[role="banner"]){min-height:min(68vh,760px);display:flex;flex-direction:column;justify-content:end;padding:clamp(28px,7vw,100px);background:linear-gradient(0deg,var(--crypy-bg),transparent 75%);border:0}
+body.crypy-layout-12 #root :is(header h1,[role="banner"] h1){font-size:clamp(3rem,9vw,8rem);line-height:.92;letter-spacing:-.065em}
+body.crypy-layout-12 #root :is(main,[role="main"]){max-width:1440px;margin:-5vh auto 0;padding:0 clamp(16px,4vw,48px);position:relative}
+body.crypy-layout-12 #root :is(section,article){padding:22px;border-radius:10px;background:var(--crypy-panel);border:1px solid var(--crypy-line)}
+@media(max-width:900px){
+ body.crypy-layout-04 #root>div,body.crypy-layout-07 #root>div{display:block!important}
+ body.crypy-layout-01 #root>div{display:block!important}
+ body.crypy-layout-01 #root :is(nav,[role="navigation"],aside),body.crypy-layout-04 #root aside,body.crypy-layout-07 #root aside{position:static!important;height:auto!important}
+ body.crypy-layout-11 #root :is(main,[role="main"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.crypy-layout-11 #root :is(main,[role="main"])>:nth-child(n){grid-column:auto;grid-row:auto}
+}
+@media(max-width:600px){
+ body.crypy-layout-03 #root :is(main,[role="main"])>:is(section,article,div){grid-column:span 12}
+ body.crypy-layout-11 #root :is(main,[role="main"]){grid-template-columns:1fr}
+ body.crypy-layout-11 #root :is(main,[role="main"])>:nth-child(n){grid-column:1}
+}
