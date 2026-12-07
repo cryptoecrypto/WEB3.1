@@ -1,4 +1,4 @@
-// Coverage report is uploaded for the signed, reviewable PR application.
+// Coverage report is uploaded for signed, reviewable PR application and audit.
 import fs from "node:fs";
 import path from "node:path";
 
