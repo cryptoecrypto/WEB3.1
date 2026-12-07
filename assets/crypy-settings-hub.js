@@ -41,7 +41,7 @@
    var children=el("div",{"class":"crypy-tree-children"});
    parent.addEventListener("click",function(){var expanded=group.dataset.expanded!=="true";tree.querySelectorAll(".crypy-tree-group").forEach(function(g){g.dataset.expanded="false";g.querySelector(".crypy-tree-parent").setAttribute("aria-expanded","false");});group.dataset.expanded=String(expanded);parent.setAttribute("aria-expanded",String(expanded));});
    def.items.forEach(function(item){
-    var leaf=el("button",{type:"button","class":"crypy-tree-leaf"},item.label);
+    var leaf=el("button",{type:"button","class":"crypy-tree-leaf","data-settings-item":item.id},item.label);
     var section=el("section",{"class":"crypy-settings-section","data-active":"false","data-section":item.id});
     section.append(el("h3",{},item.title),el("p",{"class":"settings-note"},item.note));
     if(item.id==="themes"){
