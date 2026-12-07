@@ -2373,6 +2373,8 @@ if(frame)frame.addEventListener("load",()=>{try{const d=frame.contentDocument;if
 @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Michroma&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--crypy-font-family:Inter,sans-serif}
 html,body,body *:not(svg):not(svg *):not(i):not([class*="icon"]):not([class*="Icon"]):not(.material-icons):not(.fa):not(.fas):not(.far):not(.fab){font-family:var(--crypy-font-family)!important}
+/* Padrão global: Oxanium; menus, controles e árvore: Michroma. */
+#crypy-regedit-toggle,#crypy-regedit-panel,#crypy-regedit-panel *,#crypy-global-theme-toggle,#crypy-global-theme-panel,#crypy-global-theme-panel *,#crypy-global-font-toggle,#crypy-global-font-panel,#crypy-global-font-panel *,#crypy-nanobot-toggle,#crypy-nanobot-panel,#crypy-nanobot-panel *,#crypy-mobile-menu,#crypy-mobile-menu *,[data-crypy-menu],[data-crypy-menu] *{font-family:Michroma,sans-serif!important}
 #crypy-global-font-toggle{position:fixed;right:14px;top:52px;z-index:2147483000;border:1px solid var(--crypy-accent,#00f5a0);border-radius:999px;background:var(--crypy-panel,#101722);color:var(--crypy-accent,#00f5a0);padding:9px 13px;font:900 10px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 22px #0009}
 #crypy-global-font-panel{position:fixed;right:14px;top:98px;z-index:2147483001;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow:auto;display:none;padding:13px;border:1px solid var(--crypy-accent,#00f5a0);border-radius:14px;background:var(--crypy-panel,#101722);color:var(--crypy-text,#eaf2ff);box-shadow:0 18px 55px #000e;font:13px/1.4 system-ui}
 #crypy-global-font-panel[data-open=true]{display:block}
@@ -2403,8 +2405,8 @@ const fonts=[
 {name:"11 · Montserrat",family:"Montserrat, sans-serif",type:"Editorial"},
 {name:"12 · Playfair Display",family:"'Playfair Display', serif",type:"Clássica"}
 ];
-let selected="Michroma, sans-serif";
-try{selected=JSON.parse(localStorage.getItem(KEY)||"{}").family||selected}catch(e){}
+let selected="Oxanium, sans-serif";
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"{}").family;if(saved)selected=saved;else localStorage.setItem(KEY,JSON.stringify({family:selected}))}catch(e){}
 function apply(doc){
 try{if(!doc||!doc.documentElement||!doc.body)return;
 let style=doc.getElementById("crypy-global-fonts-css");
