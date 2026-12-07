@@ -37,4 +37,5 @@
 @media(max-width:380px){#crypy-nanobot-toggle{right:136px;font-size:10px;padding:8px 9px}}
 
 /* Desktop: o enxame permanece visível também com mouse/trackpad. */
-@media (hover:hover) and (pointer:fine){#crypy-nanobee-layer{display:block!important;visibility:visible!important;opacity:1!important}.crypy-nanobee{display:block!important;visibility:visible!important;opacity:1!important}}
+@media (hover:hover) and (pointer:fine){#crypy-nanobee-layer:not([hidden]){visibility:visible!important;opacity:1!important}.crypy-nanobee{display:block!important;visibility:visible!important;opacity:1!important}}
+#crypy-nanobee-layer[hidden]{display:none!important}
