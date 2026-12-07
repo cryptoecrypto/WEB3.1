@@ -39,3 +39,21 @@
 /* Desktop: o enxame permanece visível também com mouse/trackpad. */
 @media (hover:hover) and (pointer:fine){#crypy-nanobee-layer:not([hidden]){visibility:visible!important;opacity:1!important}.crypy-nanobee{display:block!important;visibility:visible!important;opacity:1!important}}
 #crypy-nanobee-layer[hidden]{display:none!important}
+
+/* 13 identidades visuais oficiais; neutraliza o enxame legado duplicado. */
+#crypy-enxame{display:none!important}
+.crypy-nanobee{display:block;object-fit:contain;max-width:54px;max-height:54px;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 7px var(--crypy-bee-glow,#f5c84c))}
+.crypy-nanobee[data-bee="MEL"]{--crypy-bee-glow:#d99a26}
+.crypy-nanobee[data-bee="VIVA"]{--crypy-bee-glow:#fff000}
+.crypy-nanobee[data-bee="LUA"]{--crypy-bee-glow:#fff4d4}
+.crypy-nanobee[data-bee="FLOR"]{--crypy-bee-glow:#f6b6a8}
+.crypy-nanobee[data-bee="FAÍSCA"]{--crypy-bee-glow:#ff3434}
+.crypy-nanobee[data-bee="ECO"]{--crypy-bee-glow:#d9a52c}
+.crypy-nanobee[data-bee="LIA"]{--crypy-bee-glow:#fff1c2}
+.crypy-nanobee[data-bee="BIT"]{--crypy-bee-glow:#e69b32}
+.crypy-nanobee[data-bee="PRISMA"]{--crypy-bee-glow:#e879ff}
+.crypy-nanobee[data-bee="NOVA"]{--crypy-bee-glow:#ffe58a}
+.crypy-nanobee[data-bee="AURA"]{--crypy-bee-glow:#fff8df}
+.crypy-nanobee[data-bee="LUCY"]{--crypy-bee-glow:#d5a5ff}
+.crypy-nanobee[data-bee="BABY"]{--crypy-bee-glow:#ffd34f}
+@media(max-width:600px){.crypy-nanobee{max-width:42px;max-height:42px}}
