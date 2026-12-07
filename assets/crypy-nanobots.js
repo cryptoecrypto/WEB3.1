@@ -5,6 +5,7 @@
 "use strict";
 if(window.__CRYPY_NANOBOTS_V2__) return;
 window.__CRYPY_NANOBOTS_V2__=true;
+window.__CRYPY_NANOBOTS_V1__=true;
 
 const KEY="crypy.web31.nanobots.v1";
 const scriptUrl=(document.currentScript&&document.currentScript.src)||location.href;
@@ -77,7 +78,7 @@ function boot(){
  if(!doc.body){doc.addEventListener("DOMContentLoaded",boot,{once:true});return;}
  // Desativa apenas o antigo enxame inline que apontava para baby.jpg/lucy.jpg inexistentes.
  const legacy=doc.getElementById("crypy-enxame");
- if(legacy){legacy.setAttribute("aria-hidden","true");legacy.style.display="none";}
+ if(legacy){legacy.setAttribute("aria-hidden","true");legacy.replaceChildren();legacy.remove();}
 
  const cursor=node("div",{id:"crypy-custom-cursor","aria-hidden":"true"});
  cursor.style.cssText="position:fixed;left:0;top:0;width:40px;height:40px;z-index:2147483001;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 5px #00eaff) drop-shadow(0 0 12px #ff35d388)";
@@ -92,7 +93,7 @@ function boot(){
   const img=node("img",{alt:profile.name,title:profile.name,draggable:"false"});
   img.decoding="async";img.loading="eager";
   img.addEventListener("error",function(){el.classList.add("crypy-bee-image-fallback");img.remove();el.append(node("span",{}, "🐝"));},{once:true});
-  photoUrl(profile.file).then(function(url){if(url&&!img.src)img.src=url;});
+  photoUrl(profile.file).then(function(url){if(url&&!img.hasAttribute("src"))img.src=url;});
   el.append(img);layer.append(el);
   return{x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,el,profile,offset:index*2.399,speed:.075+(index%4)*.012,size:size};
  });
