@@ -4,26 +4,26 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - "App.tsx"
-      - "assets/data/crypy-page-index.json"
-      - "scripts/sincronizar-crypy-global.mjs"
-      - "scripts/validar-crypy-global.mjs"
-      - "scripts/validar-baby-chat-inline.mjs"
-      - "assets/js/**"
-      - "dev/micro-clock.js"
-      - "dev/baby-chat-widget.js"
+      - "web3.1/App.tsx"
+      - "web3.1/assets/data/crypy-page-index.json"
+      - "web3.1/scripts/sincronizar-crypy-global.mjs"
+      - "web3.1/scripts/validar-crypy-global.mjs"
+      - "web3.1/scripts/validar-baby-chat-inline.mjs"
+      - "web3.1/assets/js/**"
+      - "web3.1/dev/micro-clock.js"
+      - "web3.1/dev/baby-chat-widget.js"
   pull_request:
     branches: [main]
     paths:
       - "index.html"
-      - "App.tsx"
-      - "assets/data/crypy-page-index.json"
-      - "scripts/sincronizar-crypy-global.mjs"
-      - "scripts/validar-crypy-global.mjs"
-      - "scripts/validar-baby-chat-inline.mjs"
-      - "assets/js/**"
-      - "dev/micro-clock.js"
-      - "dev/baby-chat-widget.js"
+      - "web3.1/App.tsx"
+      - "web3.1/assets/data/crypy-page-index.json"
+      - "web3.1/scripts/sincronizar-crypy-global.mjs"
+      - "web3.1/scripts/validar-crypy-global.mjs"
+      - "web3.1/scripts/validar-baby-chat-inline.mjs"
+      - "web3.1/assets/js/**"
+      - "web3.1/dev/micro-clock.js"
+      - "web3.1/dev/baby-chat-widget.js"
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +31,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web3.1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,12 +63,12 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/crypy-global-sync/files
-          git diff --name-only --diff-filter=ACM -z > /tmp/crypy-global-sync/changed-files.bin
+          git -C .. diff --name-only --diff-filter=ACM -z > /tmp/crypy-global-sync/changed-files.bin
           count=0
           while IFS= read -r -d '' file; do
             [ -f "$file" ] || continue
             mkdir -p "/tmp/crypy-global-sync/files/$(dirname "$file")"
-            cp "$file" "/tmp/crypy-global-sync/files/$file"
+            cp "../$file" "/tmp/crypy-global-sync/files/$file"
             printf '%s\\n' "$file" >> /tmp/crypy-global-sync/SYNC_FILES.txt
             count=$((count+1))
           done < /tmp/crypy-global-sync/changed-files.bin
