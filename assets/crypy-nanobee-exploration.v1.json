@@ -1,0 +1,1383 @@
+{
+  "schema": "crypy-nanobee-exploration-v1",
+  "generatedFrom": "8bcef0505893b41c01cf8dcc5f46827ce7966deb",
+  "mode": "READ_ONLY_METADATA_AND_HTML_SUMMARY",
+  "folderRule": "each folder segment must begin with uppercase letter",
+  "folders": [
+    {
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+      "files": [
+        {
+          "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html",
+          "sha": "65377887bdbde823762cfbcc3b798c8d40002abf",
+          "size": 52112
+        }
+      ]
+    },
+    {
+      "path": "web3.1/ART-FIGURE-MARKETPLACE",
+      "files": [
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+          "sha": "9eed322472723b1d9b9b3c0dec751d0a2c8e09cf",
+          "size": 1075792
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentinela.html",
+          "sha": "e9fb1c6198f54ba700f76d68d74f15572ad49845",
+          "size": 5896739
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/art-figure.html",
+          "sha": "1544f875e711b20094a73389d9a21458d0b8aba5",
+          "size": 2161308
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-agente.html",
+          "sha": "9adf20803717782808691ac55e3273b75c16d497",
+          "size": 273866
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-conectado.html",
+          "sha": "9e4c355002330fd69904c19971442a5ce60085c0",
+          "size": 273942
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/health.html",
+          "sha": "1fe2bbcdbf59d1f061cbe7dbb825d68af5cef1a8",
+          "size": 197240
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/pluguin.html",
+          "sha": "2e6fe75815bba544aea51cfb0612158c42b27da7",
+          "size": 21509
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/pluguins-tuto.html",
+          "sha": "3c4597ce652c21d26af0dc9df9bc44635d0d006c",
+          "size": 7412
+        },
+        {
+          "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        }
+      ]
+    },
+    {
+      "path": "web3.1/BABY-IA",
+      "files": [
+        {
+          "path": "web3.1/BABY-IA/BABY LIVE.html",
+          "sha": "a0b0229ab1d0c3d13ede124495891415ff3d3263",
+          "size": 20648579
+        },
+        {
+          "path": "web3.1/BABY-IA/SSD-QUANTUM.html",
+          "sha": "73cfbd1f6e586805a13ada744041408ff75763c2",
+          "size": 24443014
+        },
+        {
+          "path": "web3.1/BABY-IA/auto-config.html",
+          "sha": "fccafc31e74d5b69fce5c513aa82ebcf7c204f8a",
+          "size": 49076
+        },
+        {
+          "path": "web3.1/BABY-IA/baby-agente-cons.html",
+          "sha": "a6899a3799994de343ee60fbe0a4a96f4bd97750",
+          "size": 4597
+        },
+        {
+          "path": "web3.1/BABY-IA/baby-home.html",
+          "sha": "2c8600de5b0d1af4955fff97fb6bfc2c2e51c14e",
+          "size": 2795
+        },
+        {
+          "path": "web3.1/BABY-IA/baby-readme/baby-readme.html",
+          "sha": "5d192ac87c3f9ee660d13da272847ba200ab49dc",
+          "size": 216497
+        },
+        {
+          "path": "web3.1/BABY-IA/centro.html",
+          "sha": "914c774d38551bc18ee4651259aa99627f28e9c7",
+          "size": 8407
+        },
+        {
+          "path": "web3.1/BABY-IA/chatboot-baby-ia.html",
+          "sha": "65211fee2f19168488b6a1103c904cdd6f27cd80",
+          "size": 63311
+        },
+        {
+          "path": "web3.1/BABY-IA/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/BABY-IA/esquadrao-auto-config.html",
+          "sha": "bf9cb120927de23c63c70cf1c6c03f4e2af0f584",
+          "size": 5130
+        },
+        {
+          "path": "web3.1/BABY-IA/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/baby-ia-agente.html",
+          "sha": "9adf20803717782808691ac55e3273b75c16d497",
+          "size": 273866
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/baby-ia-conectado.html",
+          "sha": "9e4c355002330fd69904c19971442a5ce60085c0",
+          "size": 273942
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/chatboot-baby-ia.html",
+          "sha": "6a41787f2102d10909a3ea968ce33d2e381ae57d",
+          "size": 63250
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/health.html",
+          "sha": "1fe2bbcdbf59d1f061cbe7dbb825d68af5cef1a8",
+          "size": 197240
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/pluguin-tuto.html",
+          "sha": "3c4597ce652c21d26af0dc9df9bc44635d0d006c",
+          "size": 7412
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/pluguin.html",
+          "sha": "2e6fe75815bba544aea51cfb0612158c42b27da7",
+          "size": 21509
+        },
+        {
+          "path": "web3.1/BABY-IA/momory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        },
+        {
+          "path": "web3.1/BABY-IA/padrao/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/BABY-IA/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/baby-ia-agente.html",
+          "sha": "ea468822ed21b8726ffcf50708a54f039d33e1c1",
+          "size": 273803
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/baby-ia-conectado.html",
+          "sha": "17362a3616378445bbd1cba724aaa063e77d13f0",
+          "size": 273879
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/chatboot-baby-ia.html",
+          "sha": "77d03cbff2f5f05250ed1c7db94f10ee6ad2d448",
+          "size": 63187
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/health.html",
+          "sha": "49bd2923b5bbd4e45b19183d95f9e787e0d79d92",
+          "size": 197177
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/pluguin.html",
+          "sha": "8e4470ac3e47b231b7c996716791d51f0ab766e8",
+          "size": 21446
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/pluguins-tuto.html",
+          "sha": "26f47d2102b53a0bd2603be8335325d8e826e6d0",
+          "size": 7349
+        },
+        {
+          "path": "web3.1/BABY-IA/sincronizacao/momory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        }
+      ]
+    },
+    {
+      "path": "web3.1/BIOGRAFIA",
+      "files": [
+        {
+          "path": "web3.1/BIOGRAFIA/BIOGRAFIA.html",
+          "sha": "63d5565e25f24ebdef8b5097c1110ba4d9c9edb6",
+          "size": 3422885
+        },
+        {
+          "path": "web3.1/BIOGRAFIA/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/BIOGRAFIA/memory-boost/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/BIOGRAFIA/memory-boost/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/BIOGRAFIA/memory-boost/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/BIOGRAFIA/memory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        }
+      ]
+    },
+    {
+      "path": "web3.1/BLOG",
+      "files": [
+        {
+          "path": "web3.1/BLOG/BLOG.html",
+          "sha": "8e381de69b7864159b9666a7f5c493281f6cbc6f",
+          "size": 261074
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CONTATO",
+      "files": [
+        {
+          "path": "web3.1/CONTATO/CONTATO.html",
+          "sha": "3dd7cd801997706b51d2204519ff310cc00e352b",
+          "size": 713202
+        },
+        {
+          "path": "web3.1/CONTATO/chatboot-baby-ia.html",
+          "sha": "2114ac6e6a67399187fc550c5b3277f35d942a0d",
+          "size": 63181
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/baby-ia-agente.html",
+          "sha": "6bb2d8f621cca733dfff92cf6028606313bee61d",
+          "size": 273800
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/baby-ia-conectado.html",
+          "sha": "9823e5b6cc5643b049af03c856346349ca8037a8",
+          "size": 273876
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/CONTATO/momory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-13-CHATBOOTS",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
+          "sha": "73cfbd1f6e586805a13ada744041408ff75763c2",
+          "size": 24443014
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html",
+          "sha": "1aead055e4830667861453b5f36ecae097b6672d",
+          "size": 273936
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html",
+          "sha": "5d9c7af2ea3c7cc3153431285515ae165da988df",
+          "size": 274058
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html",
+          "sha": "1aead055e4830667861453b5f36ecae097b6672d",
+          "size": 273936
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html",
+          "sha": "d82ad2b783e940fb2612ed559153a6f0685ab6ee",
+          "size": 8188
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html",
+          "sha": "3a74fc51ac31335816e23ca3a3d1b023cd3bd37f",
+          "size": 273927
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/baby-ia-conectado.html",
+          "sha": "d814172ecd24cd9011fd4c92d42cb4198f705407",
+          "size": 274049
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/baby-ia.html",
+          "sha": "3a74fc51ac31335816e23ca3a3d1b023cd3bd37f",
+          "size": 273927
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/chat-baby-nexus.html",
+          "sha": "3104a5efc30486bafd1b2c333329c34bb2d292b4",
+          "size": 13496
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/chat-global.html",
+          "sha": "748ff5deda6670a022f81a4e4bf3dce4ad1a1359",
+          "size": 1294
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/chat-muse.html",
+          "sha": "5f6ee5acbcce550454740c2a0d5d4152ab40f258",
+          "size": 16383
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/chatboot-baby-ia.html",
+          "sha": "e2d60f86da233d1630d19dc548726d10b72d40b4",
+          "size": 85311
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/public/index.html",
+          "sha": "a0f5221c3e1ce859d129fe4690c71dc64f68fa04",
+          "size": 15555
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/health.html",
+          "sha": "9fc448142d86e4ed54bc270644bbe8ed734106f0",
+          "size": 197171
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+          "sha": "96ee7f7f1bdb8cc649cc8c7cb76861a37ed56ead",
+          "size": 19771
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/baby-ia-agente.html",
+          "sha": "ea468822ed21b8726ffcf50708a54f039d33e1c1",
+          "size": 273803
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/baby-ia-conectado.html",
+          "sha": "17362a3616378445bbd1cba724aaa063e77d13f0",
+          "size": 273879
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/chatboot-baby-ia.html",
+          "sha": "77d03cbff2f5f05250ed1c7db94f10ee6ad2d448",
+          "size": 63187
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/health.html",
+          "sha": "49bd2923b5bbd4e45b19183d95f9e787e0d79d92",
+          "size": 197177
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/pluguin.html",
+          "sha": "8e4470ac3e47b231b7c996716791d51f0ab766e8",
+          "size": 21446
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/pluguins-tuto.html",
+          "sha": "26f47d2102b53a0bd2603be8335325d8e826e6d0",
+          "size": 7349
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/relogio-mundial.html",
+          "sha": "a0af6022d0ff7c7fb17e3b5d5fce487d6355bcbe",
+          "size": 8185
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
+          "sha": "73cfbd1f6e586805a13ada744041408ff75763c2",
+          "size": 24443014
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html",
+          "sha": "1aead055e4830667861453b5f36ecae097b6672d",
+          "size": 273936
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html",
+          "sha": "5d9c7af2ea3c7cc3153431285515ae165da988df",
+          "size": 274058
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html",
+          "sha": "1aead055e4830667861453b5f36ecae097b6672d",
+          "size": 273936
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html",
+          "sha": "d82ad2b783e940fb2612ed559153a6f0685ab6ee",
+          "size": 8188
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-ACADEMY",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-ACADEMY/academia.html",
+          "sha": "87e0cc0bfb8711511005421144b7160cf982e956",
+          "size": 11650
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/chatboot-baby-ia.html",
+          "sha": "2114ac6e6a67399187fc550c5b3277f35d942a0d",
+          "size": 63181
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html",
+          "sha": "3a92db45208a5180b6bff19dd100eb1bfe497c05",
+          "size": 16281
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/cursos.html",
+          "sha": "63de18b5d139cf81398ffc6301842534e6d7e8e0",
+          "size": 14908
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/mapa-cursos.html",
+          "sha": "f52dea494c8ea9e6f74916d3190c27d6fbbe364b",
+          "size": 5376
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/baby-ia-agente.html",
+          "sha": "6bb2d8f621cca733dfff92cf6028606313bee61d",
+          "size": 273800
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/baby-ia-conectado.html",
+          "sha": "9823e5b6cc5643b049af03c856346349ca8037a8",
+          "size": 273876
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/memory-boost/relogio-mundial.html",
+          "sha": "8fa3faa2d1fb5627bc292256a0ec9eec0b1e985a",
+          "size": 1160
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-ACADEMY/trilhas-completas.html",
+          "sha": "a8492ff991134c34ee47361c2a277d1bd0ee1e59",
+          "size": 39261
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-BEE",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.html",
+          "sha": "b3feb34f380774f3b0cae1f21f1c127ca3b909e0",
+          "size": 3249516
+        },
+        {
+          "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html",
+          "sha": "8c0a9db61be4bd6716d0d1b8eae1267eae942e6e",
+          "size": 2975650
+        },
+        {
+          "path": "web3.1/CRYPY-BEE/crypy-bee-adventure.html",
+          "sha": "8e3bd3697671ddf5a9e8c247bbeb8cc0500472ab",
+          "size": 9451246
+        },
+        {
+          "path": "web3.1/CRYPY-BEE/quantum-bee-control.html",
+          "sha": "db1e224b957a85099d84072e4ae9efbaa65e681d",
+          "size": 14987651
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-COIN",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-COIN/Crypy-Coin.html",
+          "sha": "ab5e0425e60cba4e479a62f65a94041059f04ce4",
+          "size": 957414
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/baby-ia-agente.html",
+          "sha": "6bb2d8f621cca733dfff92cf6028606313bee61d",
+          "size": 273800
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/baby-ia-conectado.html",
+          "sha": "9823e5b6cc5643b049af03c856346349ca8037a8",
+          "size": 273876
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/memory-boost/relogio-mundial.html",
+          "sha": "3728f717ecdff52b4792ae15b05f86dcc91f55ee",
+          "size": 1154
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/relogio-mundial.html",
+          "sha": "3728f717ecdff52b4792ae15b05f86dcc91f55ee",
+          "size": 1154
+        },
+        {
+          "path": "web3.1/CRYPY-COIN/white-paper.html",
+          "sha": "c4fe80091816b8b8e01fba2a3ea01710c9436c66",
+          "size": 3808
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-GAMES-ARCADE",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
+          "sha": "dd9a2c363292a4b049b3e50580c93efe8d6e1821",
+          "size": 860017
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html",
+          "sha": "2114ac6e6a67399187fc550c5b3277f35d942a0d",
+          "size": 63181
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+          "sha": "26a02b5a2a09a2306a28e903f880177de0e51efb",
+          "size": 21986
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin.html",
+          "sha": "1553612a2185351ec4cd407b3ba99a6e321116a5",
+          "size": 21440
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/pluguins-tuto.html",
+          "sha": "1a6bda3349cc79830f0e003e6286f935b2ddfe21",
+          "size": 7343
+        },
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/relogio-mundial.html",
+          "sha": "3728f717ecdff52b4792ae15b05f86dcc91f55ee",
+          "size": 1154
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
+          "sha": "dd9a2c363292a4b049b3e50580c93efe8d6e1821",
+          "size": 860017
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-INFINYT",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+          "sha": "d1c2bbeec74b6281a274f3f2dabe92f77e103054",
+          "size": 266356
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/HISTORY.html",
+          "sha": "69a9a7baa223a60863360db1b78e05d326e9364d",
+          "size": 515716
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/INFINIT.html",
+          "sha": "5d2002f36603b7d7ab1c86de005b8b5ae3a96a44",
+          "size": 309846
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/baby-ia-agente.html",
+          "sha": "6bb2d8f621cca733dfff92cf6028606313bee61d",
+          "size": 273800
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/baby-ia-conectado.html",
+          "sha": "9823e5b6cc5643b049af03c856346349ca8037a8",
+          "size": 273876
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/health.html",
+          "sha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+          "size": 197174
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/pluguin.html",
+          "sha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+          "size": 21443
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/pluguins-tuto.html",
+          "sha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+          "size": 7346
+        },
+        {
+          "path": "web3.1/CRYPY-INFINYT/memory-boost/relogio-mundial.html",
+          "sha": "3728f717ecdff52b4792ae15b05f86dcc91f55ee",
+          "size": 1154
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-LEGENDS",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-LEGENDS/Crypy Legends.html",
+          "sha": "9e68c8c2ee5565de8af37768be37e937654fad43",
+          "size": 20183550
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-NEWS",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
+          "sha": "1dbfbe737b29683cc5ef557138146d07ab0c26c4",
+          "size": 1352164
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-news-market-live.html",
+          "sha": "cadfb9377d967a78d81db6f3b62cf14d8d6c0310",
+          "size": 233861
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-news-market-painel.html",
+          "sha": "f15e2236d2332aa51b9f78dc04a88c0c87b236f4",
+          "size": 221832
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/public/index.html",
+          "sha": "a0f5221c3e1ce859d129fe4690c71dc64f68fa04",
+          "size": 15555
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-sync/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/crypy-sync/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/grafico-7-ativos.html",
+          "sha": "5c66a04aaf7df88dccbe86ba53da75bfb0c97a70",
+          "size": 36789
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-agente.html",
+          "sha": "44cde53e1574c950fac280001da986f3c0a861d5",
+          "size": 273730
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-conectado.html",
+          "sha": "d876b54ae7f2bbce6a48df4ada23b0a68a3f3cb0",
+          "size": 273806
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia.html",
+          "sha": "44cde53e1574c950fac280001da986f3c0a861d5",
+          "size": 273730
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server-bridge/public/index.html",
+          "sha": "ce705061e83f5cfc0bda126d41880163969df062",
+          "size": 19333
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/public/index.html",
+          "sha": "330662b3247280825b98cdd7e6796ab8135e6d65",
+          "size": 22540
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/health.html",
+          "sha": "e548ecc92c0ee7772d7a0d78f79667fcf92655cf",
+          "size": 197104
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/baby-ia-agente.html",
+          "sha": "44cde53e1574c950fac280001da986f3c0a861d5",
+          "size": 273730
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/baby-ia-conectado.html",
+          "sha": "d876b54ae7f2bbce6a48df4ada23b0a68a3f3cb0",
+          "size": 273806
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/chatboot-baby-ia.html",
+          "sha": "2ba7b3487bc741279bf29b14e653dd52fe262f55",
+          "size": 63114
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/health.html",
+          "sha": "e548ecc92c0ee7772d7a0d78f79667fcf92655cf",
+          "size": 197104
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/pluguin.html",
+          "sha": "ec22f3f12505eea0f6e1206401fccedd9ddb7491",
+          "size": 21373
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/pluguins-tuto.html",
+          "sha": "4eba0b77466c56358512373510a42e9bf9d33925",
+          "size": 7276
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/relogio-mundial.html",
+          "sha": "1019cc9f16efe0c41835c0ba38c336bfa594d66d",
+          "size": 8118
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/chatboot-baby-ia.html",
+          "sha": "2ba7b3487bc741279bf29b14e653dd52fe262f55",
+          "size": 63114
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/pluguin.html",
+          "sha": "ec22f3f12505eea0f6e1206401fccedd9ddb7491",
+          "size": 21373
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/pluguins-tuto.html",
+          "sha": "4eba0b77466c56358512373510a42e9bf9d33925",
+          "size": 7276
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/hd-matriz/relogio-mundial.html",
+          "sha": "1019cc9f16efe0c41835c0ba38c336bfa594d66d",
+          "size": 8118
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost-baby.html",
+          "sha": "df58e46905d0e882be99f67e98389dde7c313a20",
+          "size": 248339
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/baby-ia-agente.html",
+          "sha": "ea468822ed21b8726ffcf50708a54f039d33e1c1",
+          "size": 273803
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/baby-ia-conectado.html",
+          "sha": "17362a3616378445bbd1cba724aaa063e77d13f0",
+          "size": 273879
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/chatboot-baby-ia.html",
+          "sha": "77d03cbff2f5f05250ed1c7db94f10ee6ad2d448",
+          "size": 63187
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/health.html",
+          "sha": "49bd2923b5bbd4e45b19183d95f9e787e0d79d92",
+          "size": 197177
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/pluguin.html",
+          "sha": "8e4470ac3e47b231b7c996716791d51f0ab766e8",
+          "size": 21446
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/pluguins-tuto.html",
+          "sha": "26f47d2102b53a0bd2603be8335325d8e826e6d0",
+          "size": 7349
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/memory-boost/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/portal-crypy-news.html",
+          "sha": "6e86b3b943330b478e09353e7222dae4ec387424",
+          "size": 6958615
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-agente.html",
+          "sha": "ea468822ed21b8726ffcf50708a54f039d33e1c1",
+          "size": 273803
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/baby-ia-conectado.html",
+          "sha": "17362a3616378445bbd1cba724aaa063e77d13f0",
+          "size": 273879
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/chatboot-baby-ia.html",
+          "sha": "77d03cbff2f5f05250ed1c7db94f10ee6ad2d448",
+          "size": 63187
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/health.html",
+          "sha": "49bd2923b5bbd4e45b19183d95f9e787e0d79d92",
+          "size": 197177
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/pluguin.html",
+          "sha": "8e4470ac3e47b231b7c996716791d51f0ab766e8",
+          "size": 21446
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/pluguins-tuto.html",
+          "sha": "26f47d2102b53a0bd2603be8335325d8e826e6d0",
+          "size": 7349
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/CRYPY-NEWS/sincronizacao/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        }
+      ]
+    },
+    {
+      "path": "web3.1/CRYPY-QUANTUN",
+      "files": [
+        {
+          "path": "web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html",
+          "sha": "4c874c1d722f66a6feaaddbd5785fd66ef4c3af8",
+          "size": 428852
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html",
+          "sha": "0e7d591f03b22920e3b6011877e0d1a4adb6e1ea",
+          "size": 7405645
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/binarie-colisor.html",
+          "sha": "af847a1b272f85cc115713c894130983ac14b7c7",
+          "size": 4153
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/colisor-quantum.html",
+          "sha": "c99565daf5759cac6d6ebfb7931667189426ff1f",
+          "size": 11549915
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html",
+          "sha": "9f342c94db4e2dc9d9e3dd1582dabe7cb082116f",
+          "size": 28736
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html",
+          "sha": "2de5967a2a0e288bedb9d05fbbb612afb74ba6a3",
+          "size": 14614066
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/rgb-quantum.htm",
+          "sha": "d7efd3da38fdca816dcd673afc2a6a9a182d9e00",
+          "size": 14587117
+        },
+        {
+          "path": "web3.1/CRYPY-QUANTUN/sinergia-quantum.html",
+          "sha": "927c4caa5e065c754fb28065b64d53e7bc477f7e",
+          "size": 12764854
+        }
+      ]
+    },
+    {
+      "path": "web3.1/ESQUADRÃO-DAS-CORES",
+      "files": [
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+          "sha": "d3f5a12faa99758192ecc4ed3fc22c9249232e86",
+          "size": 2
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
+          "sha": "7b1ea99766e46a67e40db1ea1df8f5026c4ea073",
+          "size": 780
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html",
+          "sha": "a0f5221c3e1ce859d129fe4690c71dc64f68fa04",
+          "size": 15555
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html",
+          "sha": "d3f5a12faa99758192ecc4ed3fc22c9249232e86",
+          "size": 2
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+          "sha": "66ae21f2b0a6efc90294c419725612cec8c0581d",
+          "size": 6377857
+        }
+      ]
+    },
+    {
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A",
+      "files": [
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html",
+          "sha": "605f2aeeb47388f173188b589b9716f239757a0a",
+          "size": 14898925
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html",
+          "sha": "362a38a759c476ba2e56e1c3d4d6c3522af257ee",
+          "size": 240873
+        },
+        {
+          "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html",
+          "sha": "a0f5221c3e1ce859d129fe4690c71dc64f68fa04",
+          "size": 15555
+        }
+      ]
+    },
+    {
+      "path": "web3.1/MUSEU-DIGITAL",
+      "files": [
+        {
+          "path": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "sha": "75e908a1ebbd55ef44e5d7f4152461fef116ecdc",
+          "size": 296161
+        },
+        {
+          "path": "web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+          "sha": "4f839ebd1e921a3cdd5d4bbe17e7ef01e6213c63",
+          "size": 232071
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+          "sha": "59223c785afb148029d3719c636a87132a5e9830",
+          "size": 36676
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
+          "sha": "e9bcc7a5e409327dbb78c892fa4f7ae36c61cbf8",
+          "size": 2654495
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
+          "sha": "4ae474f73b2a00322572000bbf8475695435befa",
+          "size": 3783663
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
+          "sha": "774aef461b39a7c5470efdd43a74ccb5031de58a",
+          "size": 5687190
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html",
+          "sha": "c31e566558e768af82a032b6bf724cc02f627af3",
+          "size": 5689942
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html",
+          "sha": "c31e566558e768af82a032b6bf724cc02f627af3",
+          "size": 5689942
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+          "sha": "a6fc3cf2ca36b5bffb68759ea36ad67055ed0d0f",
+          "size": 210507
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
+          "sha": "b98e95faae2654c5389f239f2b9fb00bd1811466",
+          "size": 460469
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
+          "sha": "474600bb0f9d2b0a5cd680b29f9671c3f794f647",
+          "size": 9132
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+          "sha": "9e18d92e5dc519a7827d0dd14e21adac09db8eca",
+          "size": 1692734
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
+          "sha": "7c812999f74c0c35fd54b47f2970b051445fe35f",
+          "size": 14028813
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-agente.html",
+          "sha": "df5952ddb4d86858514763eda17755e3af96d42e",
+          "size": 273865
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html",
+          "sha": "7148c9fdbbed12f9b0e4d136b0b8f1f0364d1e6c",
+          "size": 273941
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/chatboot-baby-ia.html",
+          "sha": "270b526141477fb21cd0a912e4130fc1924baa43",
+          "size": 63184
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/health.html",
+          "sha": "d1fa9262fb46662004db889eeae46f230089cfe5",
+          "size": 197239
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html",
+          "sha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+          "size": 246161
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin.html",
+          "sha": "b23514438670218f2893d71357390012e144f5b2",
+          "size": 21508
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html",
+          "sha": "dd556ab94378252d40ae18bdf13867d8aed25e5e",
+          "size": 7411
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/memory-boost/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/nft-hub.html",
+          "sha": "39ebc61bb952fd34864cd90184a89f28fbe704af",
+          "size": 5588
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/relogio-mundial.html",
+          "sha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+          "size": 1110
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+          "sha": "59223c785afb148029d3719c636a87132a5e9830",
+          "size": 36676
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
+          "sha": "e9bcc7a5e409327dbb78c892fa4f7ae36c61cbf8",
+          "size": 2654495
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
+          "sha": "4ae474f73b2a00322572000bbf8475695435befa",
+          "size": 3783663
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
+          "sha": "774aef461b39a7c5470efdd43a74ccb5031de58a",
+          "size": 5687190
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html",
+          "sha": "c31e566558e768af82a032b6bf724cc02f627af3",
+          "size": 5689942
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html",
+          "sha": "c31e566558e768af82a032b6bf724cc02f627af3",
+          "size": 5689942
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+          "sha": "a6fc3cf2ca36b5bffb68759ea36ad67055ed0d0f",
+          "size": 210507
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
+          "sha": "b98e95faae2654c5389f239f2b9fb00bd1811466",
+          "size": 460469
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
+          "sha": "474600bb0f9d2b0a5cd680b29f9671c3f794f647",
+          "size": 9132
+        },
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+          "sha": "9e18d92e5dc519a7827d0dd14e21adac09db8eca",
+          "size": 1692734
+        }
+      ]
+    },
+    {
+      "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES",
+      "files": [
+        {
+          "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
+          "sha": "7c812999f74c0c35fd54b47f2970b051445fe35f",
+          "size": 14028813
+        }
+      ]
+    },
+    {
+      "path": "web3.1/WHITEPAPER",
+      "files": [
+        {
+          "path": "web3.1/WHITEPAPER/WHITEPAPER.html",
+          "sha": "1456dafbed5a95cd9a0f5d2732a453adf2abe8c3",
+          "size": 2633942
+        }
+      ]
+    }
+  ]
+}
