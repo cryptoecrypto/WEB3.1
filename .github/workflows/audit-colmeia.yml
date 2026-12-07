@@ -1,0 +1,32 @@
+name: Colmeia audit
+on:
+  pull_request:
+    paths:
+      - 'web3.1/crypy-server-bridge/**'
+      - '.github/workflows/audit-colmeia.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run bridge test suite
+        working-directory: web3.1/crypy-server-bridge
+        run: npm test
+      - name: Audit complete repository tree
+        run: node web3.1/crypy-server-bridge/scripts/auditar-colmeia.mjs . --out=relatorio-colmeia.json
+      - name: Publish audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-colmeia
+          path: relatorio-colmeia.json
+          if-no-files-found: error
+          retention-days: 14
