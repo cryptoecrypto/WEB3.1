@@ -61,19 +61,15 @@ jobs:
           node scripts/sincronizar-enxame-global.mjs --check
           git -C .. fetch origin main --depth=1
           git -C .. diff --exit-code FETCH_HEAD HEAD -- index.html
-      - name: Gravar a sincronização na branch do PR
-        env:
-          GITHUB_HEAD_REF: ${{ github.head_ref }}
-        run: |
-          git -C .. config user.name "github-actions[bot]"
-          git -C .. config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C .. add -A
-          if git -C .. diff --cached --quiet; then
-            echo "Enxame já sincronizado; nenhuma alteração adicional."
-          else
-            git -C .. commit -m "feat(swarm): synchronize 13-bee runtime across public HTML"
-            git -C .. push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
+      - name: Publicar mapa detalhado de cobertura das abelhas
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-bee-coverage-${{ github.run_id }}
+          path: assets/data/crypy-bee-coverage.v1.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preservar alterações para aplicação controlada via PR
+        run: echo "Cobertura validada; arquivos HTML serão gravados na branch por commits verificados via API."
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
