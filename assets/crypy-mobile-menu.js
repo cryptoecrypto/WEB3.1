@@ -74,10 +74,10 @@
     const candidates = Array.from(document.querySelectorAll("button,a,[role='button']"))
       .filter(el => !root.contains(el) && visible(el));
     for (const label of labels) {
-      const exact = candidates.find(el => (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toUpperCase() === label.toUpperCase());
+      const exact = candidates.find(el => (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase() === label.toUpperCase());
       if (exact) return exact;
       const partial = candidates.find(el => {
-        const text = (el.innerText || el.textContent || "").replace(/\\s+/g, " ").trim().toUpperCase();
+        const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
         return text.includes(label.toUpperCase()) && text.length < 150;
       });
       if (partial) return partial;
