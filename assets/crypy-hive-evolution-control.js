@@ -49,7 +49,8 @@
   var refreshBtn=node("button",{type:"button",class:"crypy-hive-action"},"ATUALIZAR DADOS");refreshBtn.addEventListener("click",refresh);
   var connectBtn=node("button",{type:"button",class:"crypy-hive-action primary"},"VERIFICAR BABY");connectBtn.addEventListener("click",connectBaby);
   var exportBtn=node("button",{type:"button",class:"crypy-hive-action"},"EXPORTAR MEMÓRIAS");exportBtn.addEventListener("click",exportMemory);
-  actions.append(refreshBtn,connectBtn,exportBtn);
+  var syncBtn=node("button",{type:"button",class:"crypy-hive-action primary"},"SINCRONIZAR COM BABY");syncBtn.addEventListener("click",syncLocalMemory);
+  actions.append(refreshBtn,connectBtn,exportBtn,syncBtn);
   var colonySection=node("section",{class:"crypy-hive-section"});colonySection.append(node("h3",{},"COLMEIA VIRTUAL · 13 IDENTIDADES"),node("div",{id:"crypy-hive-evolution-colony",class:"crypy-hive-colony"}));
   var detailSection=node("section",{class:"crypy-hive-section"});detailSection.append(node("h3",{},"FICHA TÉCNICA INDIVIDUAL"),node("div",{id:"crypy-hive-evolution-detail",class:"crypy-hive-detail"}));
   var config=node("section",{class:"crypy-hive-section"});config.append(node("h3",{},"CONFIGURAÇÃO GLOBAL DAS 13"),node("div",{id:"crypy-hive-global-variable",class:"crypy-hive-feed"}),node("p",{class:"crypy-hive-foot"},"Variável planejada no backend: "+GLOBAL_VARIABLE_NAME+". Uma configuração comum para as 13 identidades; credenciais e tokens nunca são publicados no navegador."));
