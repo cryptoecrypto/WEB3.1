@@ -55,4 +55,4 @@ Os dados ficam no armazenamento local do navegador/dispositivo. Não sincronizam
 
 ## Ativação
 
-A biblioteca fica disponível como `window.CRYPY_NANOBEE_COGNITION` quando incluída por uma página. Ela não foi injetada em `index.html` nem em todas as páginas WEB3.1 nesta etapa. A animação visual existente permanece separada.
+O carregador global `web3.1/assets/js/crypy-global-nav.js` agora inclui o motor por caminho local. Nas páginas WEB3.1 que carregam esse carregador, a biblioteca fica disponível como `window.CRYPY_NANOBEE_COGNITION`. Não foi necessário alterar `index.html`. Páginas que não carregam o carregador global não recebem o motor automaticamente. A animação visual existente permanece separada.
