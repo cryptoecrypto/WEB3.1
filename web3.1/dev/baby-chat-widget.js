@@ -11,6 +11,15 @@
   const scriptUrl = script && script.src
     ? script.src
     : new URL("dev/baby-chat-widget.js", location.href).href;
+  // A HOME oficial permanece intacta; o widget já carregado aciona o runtime global compartilhado.
+  if (!window.__CRYPY_HOME_NAV_LOADER__) {
+    window.__CRYPY_HOME_NAV_LOADER__ = true;
+    const nav = document.createElement("script");
+    nav.src = new URL("../assets/js/crypy-global-nav.js?v=20261207-creativity-resilience-v1", scriptUrl).href;
+    nav.async = true;
+    nav.dataset.crypyHomeNav = "true";
+    (document.head || document.documentElement).appendChild(nav);
+  }
   const chatUrl = "https://baby-site-auth-production.up.railway.app/chat";
   // HOME oficial preservada: o widget existente também aciona o fundo QUANTUM.
   if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
