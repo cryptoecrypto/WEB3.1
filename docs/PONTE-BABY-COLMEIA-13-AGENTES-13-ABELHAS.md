@@ -49,3 +49,21 @@ await hive.runAgents("Analise esta questão.", ["alice"], { confirmCost: true })
 **Conexão autenticada de navegador:** ainda não testada com uma sessão BABY real neste ambiente.  
 **LUCY:** endpoint próprio ainda não identificado.  
 **Execução dos agentes:** não disparada nesta etapa; depende do gate de execução e confirmação de custo.
+
+
+## Fluxo coordenado aplicado
+
+A versão atual do motor também oferece:
+
+- `askBee(id, pergunta)`: recupera até cinco memórias locais da própria abelha, inclui esse contexto na consulta central BABY e guarda a resposta na memória individual.
+- `analyzeHive(pergunta, { confirmBeeInference: true })`: executa análise sequencial pelas 13 especialidades, gera planejamento para os 13 agentes oficiais sem disparar a execução deles e declara explicitamente que LUCY ainda não recebeu a solicitação.
+- `shareValidatedLesson(origem, destino, lição, { authorized: true })`: compartilha uma lição entre memórias locais somente com autorização explícita.
+- `collaborate(...)`: mecanismo de colaboração local entre abelhas, sem rede externa.
+
+### Limites operacionais
+
+- A análise coordenada pode gerar até 13 consultas ao modelo central; por isso exige `confirmBeeInference: true` antes de iniciar.
+- A consulta aos agentes oficiais nesta etapa é somente planejamento. Execução continua separada, limitada pelo backend e pela confirmação explícita.
+- A LUCY não é simulada nem declarada conectada. Sua ponte independente permanece pendente.
+- Memória das abelhas permanece no armazenamento local do navegador e não sincroniza automaticamente entre dispositivos.
+- A análise não autoriza alterações de produção, deploys ou movimentações externas.
