@@ -1,0 +1,51 @@
+CRYPY — CONTRATO DE SINCRONIZAÇÃO GLOBAL
+Versão: 1.0.0
+Autoridade documental: cryptoecrypto/HD-MATRIZ
+
+COMPOSIÇÃO
+BABY = núcleo operacional.
+LUCY = defesa independente.
+13 agentes = ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS,
+BNB, CRYPY COIN, ICP e SHIBA INU.
+Total: 15 participantes.
+
+OBJETIVO
+Definir um contrato comum de eventos entre os 15 participantes e o runtime
+Nanoboots. O contrato padroniza identidade, eventos e políticas; não cria
+modelos de IA, não conecta provedores e não concede autonomia.
+
+FORMATOS
+.json: manifesto e contrato.
+.js: ponte de eventos local; não realiza chamadas de rede.
+.css: apresentação visual do estado.
+.txt: esta especificação legível.
+.dll: biblioteca .NET compilada do código C# incluído. O binário é produzido
+pelo workflow de CI como artefato; não se deve fingir que um arquivo-texto é DLL.
+
+EVENTOS
+crypy:sync:hello
+crypy:sync:state
+crypy:sync:request
+crypy:sync:ack
+crypy:sync:error
+
+ESTADO INICIAL
+Runtime desativado. Endpoint ausente. Autenticação não configurada.
+Nenhum agente é ativado por estes arquivos.
+
+ATIVAÇÃO REAL — PRÉ-REQUISITOS
+1. Definir serviço central e URL HTTPS.
+2. Configurar autenticação por segredo do ambiente (nunca no repositório).
+3. Implementar adaptador autenticado e validação de identidade/assinatura.
+4. Testar envio, confirmação, reconexão, revogação e trilha de auditoria.
+5. Homologar separadamente BABY, LUCY, cada agente e Nanoboots.
+6. Só então habilitar o runtime mediante aprovação humana.
+
+SEGURANÇA
+Fail-closed; privilégio mínimo; sem rede implícita; sem execução dinâmica;
+ações externas exigem aprovação humana; nunca replicar memória privada,
+backups, HD-OCULTO, tokens ou segredos.
+
+ESTADO MODO REAL
+CONTRATO E ADAPTADORES DE EVENTO PREPARADOS.
+SINCRONIZAÇÃO REMOTA E ATIVAÇÃO DOS AGENTES NÃO COMPROVADAS.
