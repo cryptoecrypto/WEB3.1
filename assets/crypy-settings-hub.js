@@ -66,6 +66,16 @@
   close.addEventListener("click",function(){setOpen(false);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
   function move(id,mount,hideId){var node=document.getElementById(id);var target=document.getElementById(mount);if(node&&target&&node.parentNode!==target){target.appendChild(node);node.style.display="block";}if(hideId){var toggle=document.getElementById(hideId);if(toggle)toggle.classList.add("crypy-settings-hidden-toggle");}}
+  function hideLegacy(){
+   var ids=["crypy-rgb-quantum","crypy-nanobot-toggle","crypy-tema-flutuante","crypy-global-theme-panel","crypy-theme-panel","crypy-tema-flutuante-botao"];
+   ids.forEach(function(id){
+    var node=document.getElementById(id);
+    if(node&&!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");node.style.setProperty("pointer-events","none","important");}
+   });
+   document.querySelectorAll("[data-crypy-settings-legacy]").forEach(function(node){
+    if(!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");}
+   });
+  }
   function organize(){
    move("crypy-rgb-quantum-panel","crypy-settings-rgb-mount","crypy-rgb-quantum-toggle");
    move("crypy-nanobot-panel","crypy-settings-bee-mount","crypy-nanobot-toggle");
@@ -73,6 +83,7 @@
    if(theme&&themeMount&&theme.parentNode!==themeMount){themeMount.appendChild(theme);theme.style.display="grid";}
    var themeSelect=document.querySelector("select.crypy-tema-select");if(themeSelect&&themeMount&&themeSelect.parentNode!==themeMount)themeMount.appendChild(themeSelect);
    var oldTheme=document.getElementById("crypy-tema-flutuante");if(oldTheme)oldTheme.style.display="none";
+   hideLegacy();
   }
   applyFonts();organize();var observer=new MutationObserver(organize);observer.observe(document.body,{childList:true,subtree:true});setTimeout(organize,250);setTimeout(organize,900);setTimeout(organize,1800);
  }
