@@ -24,6 +24,7 @@ html[data-crypy-tema="quantum"]{color-scheme:dark;--bg:#050914;--panel:#101a2b;-
 html[data-crypy-tema="matrix"]{color-scheme:dark;--bg:#020a06;--panel:#071a10;--line:#123f27;--text:#e9ffee;--muted:#8fb89b;--accent:#00ff88;--accent-2:#45e5a2;--accent-3:#d5ff6e;--user-bubble:#052a15;--user-bubble-line:#11572f;--on-accent:#01240f}
 html[data-crypy-tema="ember"]{color-scheme:dark;--bg:#120704;--panel:#2a100a;--line:#4d2417;--text:#ffeee6;--muted:#c49a8a;--accent:#ff7147;--accent-2:#ffb347;--accent-3:#ff4f7a;--user-bubble:#33150a;--user-bubble-line:#6b3a20;--on-accent:#2b0e02}
 html[data-crypy-tema="galaxy"]{color-scheme:dark;--bg:#080617;--panel:#17112f;--line:#2c2352;--text:#eceaff;--muted:#a89fd0;--accent:#72a7ff;--accent-2:#d28cff;--accent-3:#6fffe2;--user-bubble:#171233;--user-bubble-line:#372a6b;--on-accent:#0a1030}
+html[data-crypy-tema="nexus"]{color-scheme:dark;--bg:#050811;--panel:#0c1422;--line:#183344;--text:#eafcff;--muted:#8eabb8;--accent:#00e5ff;--accent-2:#00ffa3;--accent-3:#8b7cff;--user-bubble:#102633;--user-bubble-line:#176078;--on-accent:#001014}
 
 /* A escolha do usuário vence o tema mensal automático (crypy-dynamic-design.js),
  * que pinta o body com !important: esta regra tem especificidade maior. */
