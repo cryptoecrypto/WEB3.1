@@ -45,7 +45,7 @@
     var section=el("section",{"class":"crypy-settings-section","data-active":"false","data-section":item.id});
     section.append(el("h3",{},item.title),el("p",{"class":"settings-note"},item.note));
     if(item.id==="themes"){
-     var area=el("div",{id:"crypy-settings-theme-area"});area.append(el("div",{id:"crypy-settings-theme-mount"}));section.append(area);
+     var area=el("div",{id:"crypy-settings-theme-area"});area.append(el("div",{id:"crypy-settings-theme-mount","data-crypy-tema-seletor":""}));section.append(area);
     }
     if(item.id==="fonts"){
      var fontsBox=el("div",{id:"crypy-settings-fonts"});
@@ -69,8 +69,9 @@
   function hideLegacy(){
    var ids=["crypy-rgb-quantum","crypy-rgb-quantum-toggle","crypy-rgb-quantum-panel","crypy-nanobot-toggle","crypy-nanobot-panel","crypy-tema-flutuante","crypy-tema-flutuante-botao","crypy-tema-flutuante-painel","crypy-global-theme-panel","crypy-theme-panel"];
    ids.forEach(function(id){
-    var node=document.getElementById(id);
-    if(node&&!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");node.style.setProperty("pointer-events","none","important");}
+    document.querySelectorAll("[id]").forEach(function(node){
+     if(node.id===id&&!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");node.style.setProperty("pointer-events","none","important");}
+    });
    });
    document.querySelectorAll("[data-crypy-settings-legacy]").forEach(function(node){
     if(!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");}
