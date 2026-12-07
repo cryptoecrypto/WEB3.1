@@ -189,13 +189,32 @@
       });
     });
   }
-  function connectBaby(){
+  function babyGet(path){
     babyNetworkCalls+=1;
-    return root.fetch(BABY_API+"/health",{method:"GET",credentials:"include",cache:"no-store"})
-      .then(function(response){return response.json().then(function(data){
-        if(!response.ok||data.ok!==true) throw new Error("BABY não confirmou o health-check.");
-        return {connected:true,central:"BABY V13",endpoint:BABY_API,version:data.version||null,authentication:"SESSION_COOKIE_REQUIRED",generativeRoute:"/api/nvidia/chat",memoryRoutes:["/api/baby/prepare-response","/api/baby/capture"],network:"BABY_ONLY"};
+    return root.fetch(BABY_API+path,{method:"GET",credentials:"include",cache:"no-store"})
+      .then(function(response){return response.json().catch(function(){return {};}).then(function(data){
+        if(!response.ok) throw new Error("BABY "+path+" respondeu HTTP "+response.status);
+        return data;
       });});
+  }
+  function connectBaby(){
+    return Promise.all([babyGet("/health"),babyGet("/api/auth/session")]).then(function(results){
+      var health=results[0],session=results[1];
+      if(health.ok!==true) throw new Error("BABY não confirmou o health-check.");
+      if(session.authenticated!==true){
+        return {connected:false,serverReachable:true,sessionAuthenticated:false,central:"BABY V13",endpoint:BABY_API,version:health.version||null,reason:"Servidor BABY online, mas este navegador ainda não possui sessão autenticada."};
+      }
+      return Promise.all([babyGet("/api/agents/status"),babyGet("/api/nvidia/status")]).then(function(status){
+        return {
+          connected:true,serverReachable:true,sessionAuthenticated:true,central:"BABY V13",
+          endpoint:BABY_API,version:health.version||null,
+          agentOrchestrator:status[0],
+          nvidia:status[1],
+          executionGate:status[0].executionGate===true,
+          network:"BABY_BACKEND_ONLY"
+        };
+      });
+    });
   }
   function askIdentity(identity,question,options){
     var q=cleanText(question,6000);
