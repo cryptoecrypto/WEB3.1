@@ -1,8 +1,8 @@
 {
-  "version": "2.0",
-  "generated_at": "2026-12-05T05:22:13.406Z",
-  "categoryCount": 14,
-  "total": 77,
+  "version": "3.0",
+  "generated_at": "2026-12-07",
+  "categoryCount": 13,
+  "total": 70,
   "groups": [
     {
       "id": "m01",
@@ -109,69 +109,44 @@
     },
     {
       "id": "m02",
-      "name": "NFT-COLLECTION",
-      "folder": "NFT-COLLECTION",
-      "count": 12,
+      "name": "CRYPY NEWS",
+      "folder": "CRYPY-NEWS",
+      "count": 7,
       "pages": [
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
-          "label": "COLLECTION CRYPY NFT",
-          "section": "NFT-CRYPY-DARKNESS"
+          "path": "CRYPY-NEWS/calendar-infinity.html",
+          "label": "CALENDAR INFINITY",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
-          "label": "CRYPY NFT EDITION",
-          "section": "NFT-CRYPY-COIN-GENESIS"
+          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
+          "label": "CRYPY CALENDAR INFINITY",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
-          "label": "CRYPYPASTA DARKNESS",
-          "section": "NFT-CRYPY-DARKNESS"
+          "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
+          "label": "CRYPY CALENDAR INFINITY 3D",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
-          "label": "GENESIS COLECTION",
-          "section": "NFT-CRYPY-COIN-GENESIS"
+          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
+          "label": "CRYPY NEWS MARKET LIVE",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
-          "label": "GENESIS COLLECTION2",
-          "section": "NFT-CRYPY-COIN-GENESIS"
+          "path": "CRYPY-NEWS/crypy-news-market-live.html",
+          "label": "CRYPY NEWS MARKET LIVE",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
-          "label": "NFT COLECTION EDITION",
-          "section": "NFT-CRYPY-DARKNESS"
+          "path": "CRYPY-NEWS/crypy-news-market-painel.html",
+          "label": "CRYPY NEWS MARKET PAINEL",
+          "section": "CRYPY-NEWS"
         },
         {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
-          "label": "NFT COLORS COLLECTION",
-          "section": "NFT-CRYPY-COLLECTION"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html",
-          "label": "NFT COLORS DELUXE",
-          "section": "NFT-CRYPY-COLORS"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html",
-          "label": "NFT CRYPY COLORS",
-          "section": "NFT-CRYPY-COLORS"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
-          "label": "NFT CRYPY DARKNESS",
-          "section": "NFT-CRYPY-DARKNESS"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
-          "label": "NFT CRYPY GAME",
-          "section": "NFT-CRYPY-GAMES"
-        },
-        {
-          "path": "NFT-COLLECTION/nft-hub.html",
-          "label": "NFT HUB",
-          "section": "NFT-COLLECTION"
+          "path": "CRYPY-NEWS/portal-crypy-news.html",
+          "label": "PORTAL CRYPY NEWS",
+          "section": "CRYPY-NEWS"
         }
       ]
     },
@@ -241,79 +216,6 @@
     },
     {
       "id": "m06",
-      "name": "CRYPY NEWS",
-      "folder": "CRYPY-NEWS",
-      "count": 13,
-      "pages": [
-        {
-          "path": "calendar-infinit/calendar-infinity.html",
-          "label": "CALENDAR INFINITY",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/calendar-infinity.html",
-          "label": "CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "calendar-infinit/crypy-calendar-Infinity.html",
-          "label": "CRYPY CALENDAR INFINITY",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
-          "label": "CRYPY CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
-          "label": "CRYPY CALENDAR INFINITY 3D",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "calendar-infinit/crypy-calendar-Infinity2.html",
-          "label": "CRYPY CALENDAR INFINITY2",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY NEWS MARKET LIVE"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-live.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-painel.html",
-          "label": "CRYPY NEWS MARKET PAINEL",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-painel/crypy-news-market-painel.html",
-          "label": "CRYPY NEWS MARKET PAINEL",
-          "section": "crypy-news-market-painel"
-        },
-        {
-          "path": "crypy-market-news/grafico-7-ativos.html",
-          "label": "GRAFICO 7 ATIVOS",
-          "section": "crypy-market-news"
-        },
-        {
-          "path": "CRYPY-NEWS/portal-crypy-news.html",
-          "label": "PORTAL CRYPY NEWS",
-          "section": "CRYPY-NEWS"
-        }
-      ]
-    },
-    {
-      "id": "m07",
       "name": "MUSEU DIGITAL",
       "folder": "MUSEU-DIGITAL",
       "count": 1,
@@ -326,8 +228,8 @@
       ]
     },
     {
-      "id": "m08",
-      "name": "ART-FIGURE / MARKETPLACE",
+      "id": "m07",
+      "name": "ART FIGURE / MARKETPLACE",
       "folder": "ART-FIGURE-MARKETPLACE",
       "count": 2,
       "pages": [
@@ -344,8 +246,76 @@
       ]
     },
     {
+      "id": "m08",
+      "name": "NFT COLLECTION",
+      "folder": "NFT-COLLECTION",
+      "count": 12,
+      "pages": [
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
+          "label": "COLLECTION CRYPY NFT",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+          "label": "CRYPY NFT EDITION",
+          "section": "NFT-CRYPY-COIN-GENESIS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html",
+          "label": "CRYPYPASTA DARKNESS",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html",
+          "label": "GENESIS COLECTION",
+          "section": "NFT-CRYPY-COIN-GENESIS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html",
+          "label": "GENESIS COLLECTION2",
+          "section": "NFT-CRYPY-COIN-GENESIS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html",
+          "label": "NFT COLECTION EDITION",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
+          "label": "NFT COLORS COLLECTION",
+          "section": "NFT-CRYPY-COLLECTION"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html",
+          "label": "NFT COLORS DELUXE",
+          "section": "NFT-CRYPY-COLORS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html",
+          "label": "NFT CRYPY COLORS",
+          "section": "NFT-CRYPY-COLORS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+          "label": "NFT CRYPY DARKNESS",
+          "section": "NFT-CRYPY-DARKNESS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
+          "label": "NFT CRYPY GAME",
+          "section": "NFT-CRYPY-GAMES"
+        },
+        {
+          "path": "NFT-COLLECTION/nft-hub.html",
+          "label": "NFT HUB",
+          "section": "NFT-COLLECTION"
+        }
+      ]
+    },
+    {
       "id": "m09",
-      "name": "CRYPY GAMES-ARCADE",
+      "name": "CRYPY-GAMES-ARCADE",
       "folder": "CRYPY-GAMES-ARCADE",
       "count": 6,
       "pages": [
@@ -383,14 +353,7 @@
     },
     {
       "id": "m10",
-      "name": "CRYPY-SOCIAL",
-      "folder": "CRYPY-SOCIAL",
-      "count": 0,
-      "pages": []
-    },
-    {
-      "id": "m11",
-      "name": "BABY I.A.",
+      "name": "BABY-IA",
       "folder": "BABY-IA",
       "count": 12,
       "pages": [
@@ -457,25 +420,20 @@
       ]
     },
     {
-      "id": "m12",
-      "name": "WHITE PAPER / CRYPY COIN",
+      "id": "m11",
+      "name": "CRYPY-COIN",
       "folder": "CRYPY-COIN",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
           "path": "CRYPY-COIN/Crypy-Coin.html",
           "label": "CRYPY COIN",
           "section": "CRYPY-COIN"
-        },
-        {
-          "path": "CRYPY-COIN/white-paper.html",
-          "label": "WHITE PAPER",
-          "section": "CRYPY-COIN"
         }
       ]
     },
     {
-      "id": "m13",
+      "id": "m12",
       "name": "CONTATO",
       "folder": "CONTATO",
       "count": 1,
@@ -488,15 +446,15 @@
       ]
     },
     {
-      "id": "m14",
-      "name": "BLOG",
-      "folder": "BLOG",
+      "id": "m13",
+      "name": "WHITE PAPER",
+      "folder": "CRYPY-COIN",
       "count": 1,
       "pages": [
         {
-          "path": "BLOG/BLOG.html",
-          "label": "BLOG",
-          "section": "BLOG"
+          "path": "CRYPY-COIN/white-paper.html",
+          "label": "WHITE PAPER",
+          "section": "CRYPY-COIN"
         }
       ]
     }
