@@ -2068,31 +2068,43 @@ Error generating stack: `+p.message+`
 <script src="https://cryptoecrypto.github.io/WEB3.1/web3.1/dev/baby-chat-widget.js" defer></script>
 
 <style id="crypy-regedit-tree-style">
-#crypy-regedit-panel .crypy-tree-theme{list-style:none;margin:12px 8px 5px;padding:8px 9px;border-left:3px solid #00ff88;border-radius:0 7px 7px 0;background:linear-gradient(90deg,#00ff881b,transparent);color:#8dffbf;font-size:10px;font-weight:950;letter-spacing:.09em}
-#crypy-regedit-toggle{position:fixed;left:16px;top:82px;z-index:2147482000;border:1px solid #00ff88;border-radius:999px;background:#06140d;color:#00ff88;padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer}
-#crypy-regedit-panel{position:fixed;left:16px;top:128px;z-index:2147482000;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 148px);display:none;flex-direction:column;overflow:hidden;border:1px solid #00ff88;border-radius:14px;background:#030906;color:#eafff3;box-shadow:0 16px 48px #000d,0 0 24px #00ff8822;font:13px/1.4 system-ui,sans-serif}
+:root{--crypy-tree-radius:14px;--crypy-tree-width:340px;--crypy-tree-gap:12px}
+#crypy-regedit-panel .crypy-tree-theme{list-style:none;margin:12px 8px 5px;padding:8px 9px;border-left:3px solid var(--crypy-accent,#00ff88);border-radius:0 7px 7px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--crypy-accent,#00ff88) 12%,transparent),transparent);color:var(--crypy-accent2,var(--crypy-accent,#8dffbf));font-size:10px;font-weight:950;letter-spacing:.09em}
+#crypy-regedit-toggle{position:fixed;left:16px;top:82px;z-index:2147482000;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#06140d);color:var(--crypy-accent,#00ff88);padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+#crypy-regedit-panel{position:fixed;left:16px;top:128px;z-index:2147482000;width:min(var(--crypy-tree-width),calc(100vw - 32px));max-height:calc(100dvh - 148px);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-panel,#030906);color:var(--crypy-text,#eafff3);box-shadow:0 16px 48px #000d,0 0 24px color-mix(in srgb,var(--crypy-accent,#00ff88) 14%,transparent);font:13px/1.4 system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,width .25s}
 #crypy-regedit-panel[data-open="true"]{display:flex}
-#crypy-regedit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid #174b31;background:#06140d}
-#crypy-regedit-title{font-weight:900;letter-spacing:.08em;color:#00ff88;font-size:11px}
+#crypy-regedit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--crypy-line,#174b31);background:var(--crypy-surface,#06140d)}
+#crypy-regedit-title{font-weight:900;letter-spacing:.08em;color:var(--crypy-accent,#00ff88);font-size:11px}
 #crypy-regedit-actions{display:flex;gap:6px}
-#crypy-regedit-actions button{border:1px solid #26794d;border-radius:7px;background:#092417;color:#eafff3;padding:5px 8px;font-size:11px;cursor:pointer}
-#crypy-regedit-status{padding:9px 12px;color:#9bc9ad;font-size:11px;border-bottom:1px solid #123321}
+#crypy-regedit-actions button{border:1px solid var(--crypy-line,#26794d);border-radius:7px;background:var(--crypy-surface,#092417);color:var(--crypy-text,#eafff3);padding:5px 8px;font-size:11px;cursor:pointer}
+#crypy-regedit-status{padding:9px 12px;color:var(--crypy-muted,#9bc9ad);font-size:11px;border-bottom:1px solid var(--crypy-line,#123321)}
 #crypy-regedit-list{overflow:auto;overscroll-behavior:contain;padding:6px;list-style:none;margin:0}
-#crypy-regedit-list li{margin:0;padding:0;border-bottom:1px solid #0d2418}
-#crypy-regedit-list a{display:block;padding:8px 9px;color:#eafff3;text-decoration:none;border-radius:7px}
-#crypy-regedit-list a:hover,#crypy-regedit-list a:focus-visible{background:#0b2b1a;outline:1px solid #00ff88}
+#crypy-regedit-list li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,var(--crypy-line,#0d2418) 55%,transparent)}
+#crypy-regedit-list a{display:block;padding:8px 9px;color:var(--crypy-text,#eafff3);text-decoration:none;border-radius:7px;transition:background .2s,color .2s}
+#crypy-regedit-list a:hover,#crypy-regedit-list a:focus-visible{background:color-mix(in srgb,var(--crypy-accent,#00ff88) 13%,var(--crypy-surface,#0b2b1a));outline:1px solid var(--crypy-accent,#00ff88)}
 #crypy-regedit-list strong{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
-#crypy-regedit-list small{display:block;margin-top:2px;color:#86aa95;font-size:10px;overflow-wrap:anywhere}
-@media(max-width:640px){#crypy-regedit-toggle{top:72px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:116px;left:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 130px)}}
-
-#crypy-hive-portal{position:fixed;inset:76px 16px 16px 372px;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid #00ff88;border-radius:14px;background:#020704;box-shadow:0 18px 60px #000d}
+#crypy-regedit-list small{display:block;margin-top:2px;color:var(--crypy-muted,#86aa95);font-size:10px;overflow-wrap:anywhere}
+#crypy-hive-portal{position:fixed;inset:76px 16px 16px 372px;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-bg,#020704);box-shadow:0 18px 60px #000d;transition:background .25s,border-color .25s}
 #crypy-hive-portal[data-open="true"]{display:flex}
-#crypy-hive-portal-head{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 10px;background:#06140d;border-bottom:1px solid #174b31;color:#eafff3;font:700 12px system-ui,sans-serif}
-#crypy-hive-portal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#00ff88}
-#crypy-hive-portal-head button{border:1px solid #26794d;border-radius:7px;background:#092417;color:#eafff3;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
-#crypy-hive-portal-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#000}
+#crypy-hive-portal-head{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 10px;background:var(--crypy-surface,#06140d);border-bottom:1px solid var(--crypy-line,#174b31);color:var(--crypy-text,#eafff3);font:700 12px system-ui,sans-serif}
+#crypy-hive-portal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--crypy-accent,#00ff88)}
+#crypy-hive-portal-head button{border:1px solid var(--crypy-line,#26794d);border-radius:7px;background:var(--crypy-panel,#092417);color:var(--crypy-text,#eafff3);padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
+#crypy-hive-portal-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:var(--crypy-bg,#000)}
+/* Os 12 layouts também reorganizam a árvore e o portal, não apenas o conteúdo central. */
+body.crypy-layout-01{--crypy-tree-width:300px;--crypy-tree-radius:4px}
+body.crypy-layout-02{--crypy-tree-width:320px;--crypy-tree-radius:16px}
+body.crypy-layout-03{--crypy-tree-width:360px;--crypy-tree-radius:10px}
+body.crypy-layout-04{--crypy-tree-width:380px;--crypy-tree-radius:18px}
+body.crypy-layout-05{--crypy-tree-width:280px;--crypy-tree-radius:8px}
+body.crypy-layout-06{--crypy-tree-width:300px;--crypy-tree-radius:6px}
+body.crypy-layout-07{--crypy-tree-width:350px;--crypy-tree-radius:12px}
+body.crypy-layout-08{--crypy-tree-width:370px;--crypy-tree-radius:4px}
+body.crypy-layout-09{--crypy-tree-width:330px;--crypy-tree-radius:20px}
+body.crypy-layout-10{--crypy-tree-width:290px;--crypy-tree-radius:2px}
+body.crypy-layout-11{--crypy-tree-width:390px;--crypy-tree-radius:14px}
+body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
 @media(max-width:899px){#crypy-hive-portal{inset:116px 8px 8px 8px;border-radius:10px}}
-
+@media(max-width:640px){#crypy-regedit-toggle{top:72px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:116px;left:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 130px)}}
 </style>
 <script id="crypy-regedit-tree-integration">
 (function(){
