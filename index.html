@@ -2305,13 +2305,13 @@ const palettes=[
 {name:"03 · Gamer RGB",bg:"#080812",surface:"#17172b",panel:"#0d0d1b",text:"#f4f4ff",muted:"#aaaac8",accent:"#8d5cff",accent2:"#00e5ff",line:"#45406f"},
 {name:"04 · CryptoëCrypto",bg:"#030906",surface:"#0c1d13",panel:"#06140d",text:"#eafff3",muted:"#91b9a0",accent:"#00ff88",accent2:"#c6ff00",line:"#245b38"},
 {name:"05 · Dark absoluto",bg:"#000000",surface:"#080808",panel:"#030303",text:"#f5f5f5",muted:"#929292",accent:"#ffffff",accent2:"#777777",line:"#303030"},
-{name:"06 · Dark sangue",bg:"#080304",surface:"#1b080c",panel:"#100407",text:"#fff0f1",muted:"#c39ba1",accent:"#ff173d",accent2:"#9e001e",line:"#6b1426"},
+{name:"06 · Dark vermelho sangue",bg:"#080304",surface:"#1b080c",panel:"#100407",text:"#fff0f1",muted:"#c39ba1",accent:"#ff173d",accent2:"#9e001e",line:"#6b1426"},
 {name:"07 · Ocean",bg:"#04121b",surface:"#0a2634",panel:"#061a25",text:"#e6faff",muted:"#8eb9c8",accent:"#22d3ee",accent2:"#438bff",line:"#20566a"},
-{name:"08 · Gold premium",bg:"#100d07",surface:"#241c0d",panel:"#171106",text:"#fff7df",muted:"#c2b58e",accent:"#f4c45e",accent2:"#fff0a6",line:"#65502b"},
-{name:"09 · Violet neon",bg:"#0d0718",surface:"#1c1030",panel:"#120a20",text:"#f7edff",muted:"#b6a0d1",accent:"#c084fc",accent2:"#fb71ff",line:"#563475"},
+{name:"08 · Gold Premium",bg:"#100d07",surface:"#241c0d",panel:"#171106",text:"#fff7df",muted:"#c2b58e",accent:"#f4c45e",accent2:"#fff0a6",line:"#65502b"},
+{name:"09 · Violet Neon",bg:"#0d0718",surface:"#1c1030",panel:"#120a20",text:"#f7edff",muted:"#b6a0d1",accent:"#c084fc",accent2:"#fb71ff",line:"#563475"},
 {name:"10 · Arctic",bg:"#071018",surface:"#142432",panel:"#0b1822",text:"#f0faff",muted:"#9eb7c7",accent:"#8be9fd",accent2:"#b8f2e6",line:"#34566a"},
 {name:"11 · Matrix",bg:"#020803",surface:"#07180b",panel:"#031006",text:"#d8ffe1",muted:"#80b88d",accent:"#39ff14",accent2:"#00b86b",line:"#1e612d"},
-{name:"12 · Solar flare",bg:"#160904",surface:"#2b1409",panel:"#1c0d05",text:"#fff2e8",muted:"#d2a58b",accent:"#ff7a18",accent2:"#ffd166",line:"#75401f"}
+{name:"12 · Solar Flare",bg:"#160904",surface:"#2b1409",panel:"#1c0d05",text:"#fff2e8",muted:"#d2a58b",accent:"#ff7a18",accent2:"#ffd166",line:"#75401f"}
 ];
 const layouts=["01 · Fullscreen HUD","02 · Editorial central","03 · Grade modular","04 · Dashboard amplo","05 · Minimal foco","06 · Compacto técnico","07 · Painel trader","08 · Arena gamer","09 · Cartões premium","10 · Imersivo edge","11 · Colmeia assimétrica","12 · Portal cinema"];
 let state={palette:3,layout:1,custom:null};
@@ -2334,7 +2334,7 @@ const paletteBox=panel.querySelector("#crypy-palettes"),layoutBox=panel.querySel
 function render(){
 paletteBox.replaceChildren();palettes.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-choice";b.setAttribute("aria-pressed",String(state.palette===i&&!state.custom));const sw=document.createElement("span");sw.className="crypy-theme-swatch";sw.style.background="linear-gradient(120deg,"+p.accent+" 0 48%,"+p.bg+" 48% 100%)";const t=document.createElement("span");t.textContent=p.name;b.append(sw,t);b.addEventListener("click",()=>{state.palette=i;state.custom=null;applyEverywhere(false);render()});paletteBox.append(b)});
 layoutBox.replaceChildren();layouts.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-layout";b.setAttribute("aria-pressed",String(state.layout===i+1));b.textContent=name;b.addEventListener("click",()=>{state.layout=i+1;applyEverywhere(false);render()});layoutBox.append(b)});
-editors.replaceChildren();const p=state.custom||palettes[state.palette]||palettes[3];[["Fundo","bg"],["Superfície","surface"],["Painel","panel"],["Texto","text"],["Destaque","accent"],["Destaque 2","accent2"]].forEach(([label,k])=>{const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="color";input.value=p[k];input.addEventListener("input",()=>{state.custom={...(state.custom||p),[k]:input.value};applyEverywhere(false)});l.append(input);editors.append(l)});
+editors.replaceChildren();const p=state.custom||palettes[state.palette]||palettes[3];[["Fundo","bg"],["Superfície","surface"],["Painel","panel"],["Texto","text"],["Texto secundário","muted"],["Destaque","accent"],["Destaque 2","accent2"],["Bordas","line"]].forEach(([label,k])=>{const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="color";input.value=p[k];input.addEventListener("input",()=>{state.custom={...(state.custom||p),[k]:input.value};applyEverywhere(false)});l.append(input);editors.append(l)});
 }
 render();
 panel.querySelector("#crypy-theme-save").addEventListener("click",()=>{applyEverywhere(true);panel.querySelector("#crypy-theme-feedback").textContent="SALVO neste navegador. O tema será reaplicado ao abrir a Colmeia.";});
