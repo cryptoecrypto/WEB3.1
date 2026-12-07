@@ -2065,6 +2065,119 @@ Error generating stack: `+p.message+`
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-<script src="https://cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js" defer></script>
+<script src="https://cryptoecrypto.github.io/WEB3.1/web3.1/dev/baby-chat-widget.js" defer></script>
+
+<style id="crypy-regedit-tree-style">
+#crypy-regedit-toggle{position:fixed;left:16px;top:82px;z-index:2147482000;border:1px solid #00ff88;border-radius:999px;background:#06140d;color:#00ff88;padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer}
+#crypy-regedit-panel{position:fixed;left:16px;top:128px;z-index:2147482000;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 148px);display:none;flex-direction:column;overflow:hidden;border:1px solid #00ff88;border-radius:14px;background:#030906;color:#eafff3;box-shadow:0 16px 48px #000d,0 0 24px #00ff8822;font:13px/1.4 system-ui,sans-serif}
+#crypy-regedit-panel[data-open="true"]{display:flex}
+#crypy-regedit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid #174b31;background:#06140d}
+#crypy-regedit-title{font-weight:900;letter-spacing:.08em;color:#00ff88;font-size:11px}
+#crypy-regedit-actions{display:flex;gap:6px}
+#crypy-regedit-actions button{border:1px solid #26794d;border-radius:7px;background:#092417;color:#eafff3;padding:5px 8px;font-size:11px;cursor:pointer}
+#crypy-regedit-status{padding:9px 12px;color:#9bc9ad;font-size:11px;border-bottom:1px solid #123321}
+#crypy-regedit-list{overflow:auto;overscroll-behavior:contain;padding:6px;list-style:none;margin:0}
+#crypy-regedit-list li{margin:0;padding:0;border-bottom:1px solid #0d2418}
+#crypy-regedit-list a{display:block;padding:8px 9px;color:#eafff3;text-decoration:none;border-radius:7px}
+#crypy-regedit-list a:hover,#crypy-regedit-list a:focus-visible{background:#0b2b1a;outline:1px solid #00ff88}
+#crypy-regedit-list strong{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+#crypy-regedit-list small{display:block;margin-top:2px;color:#86aa95;font-size:10px;overflow-wrap:anywhere}
+@media(max-width:640px){#crypy-regedit-toggle{top:72px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:116px;left:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 130px)}}
+</style>
+<script id="crypy-regedit-tree-integration">
+(function(){
+  "use strict";
+  if(window.__CRYPY_REGEDIT_TREE__) return;
+  window.__CRYPY_REGEDIT_TREE__ = true;
+  const blocked = new Set([
+    "hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge",
+    "crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge",
+    "memory-boost","momory-boost","padrao","pluguin","sincronizacao",
+    "config","auth","vault","private","secrets","seed","wallet",
+    "credentials","tokens","backup","backups","memory","memoria"
+  ]);
+  const hiddenFile = /^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i;
+  const toggle = document.createElement("button");
+  toggle.id = "crypy-regedit-toggle";
+  toggle.type = "button";
+  toggle.textContent = "EXPLORADOR · REGEDIT";
+  toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-controls","crypy-regedit-panel");
+  const panel = document.createElement("aside");
+  panel.id = "crypy-regedit-panel";
+  panel.setAttribute("aria-label","Explorador de páginas HTML da Colmeia");
+  const head = document.createElement("div");
+  head.id = "crypy-regedit-head";
+  const title = document.createElement("span");
+  title.id = "crypy-regedit-title";
+  title.textContent = "WEB3.1 · PÁGINAS HTML";
+  const actions = document.createElement("div");
+  actions.id = "crypy-regedit-actions";
+  const refresh = document.createElement("button");
+  refresh.type = "button";
+  refresh.textContent = "ATUALIZAR";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "FECHAR";
+  actions.append(refresh,close);
+  head.append(title,actions);
+  const status = document.createElement("div");
+  status.id = "crypy-regedit-status";
+  status.textContent = "Aguardando manifesto da branch main…";
+  const list = document.createElement("ul");
+  list.id = "crypy-regedit-list";
+  panel.append(head,status,list);
+  document.body.append(toggle,panel);
+  function setOpen(open){
+    panel.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded",String(open));
+  }
+  toggle.addEventListener("click",()=>setOpen(panel.dataset.open!=="true"));
+  close.addEventListener("click",()=>setOpen(false));
+  refresh.addEventListener("click",loadManifest);
+  function safeHtmlPath(entry){
+    if(!entry || entry.type!=="blob" || typeof entry.path!=="string") return false;
+    const p=entry.path.replace(/\\/g,"/");
+    if(p.startsWith("/") || p.split("/").includes("..") || !/\.html?$/i.test(p)) return false;
+    const parts=p.toLowerCase().split("/");
+    if(parts.some(part=>blocked.has(part))) return false;
+    return !hiddenFile.test(parts[parts.length-1]);
+  }
+  async function loadManifest(){
+    status.textContent="Sincronizando com GitHub main…";
+    refresh.disabled=true;
+    try{
+      const url=new URL("crypy-tree-main.json",document.baseURI);
+      url.searchParams.set("v",Date.now().toString());
+      const response=await fetch(url.href,{cache:"no-store",credentials:"omit"});
+      if(!response.ok) throw new Error("Manifesto HTTP "+response.status);
+      const manifest=await response.json();
+      if(manifest.schema!=="crypy-web31-tree-v1" || manifest.branch!=="main" || manifest.truncated===true || !Array.isArray(manifest.entries)) throw new Error("Manifesto inválido ou incompleto");
+      const pages=manifest.entries.filter(safeHtmlPath).sort((a,b)=>a.path.localeCompare(b.path,"pt-BR"));
+      const fragment=document.createDocumentFragment();
+      for(const entry of pages){
+        const li=document.createElement("li");
+        const link=document.createElement("a");
+        const path=entry.path.split("/").map(encodeURIComponent).join("/");
+        link.href=new URL(path,document.baseURI).href;
+        const name=document.createElement("strong");
+        name.textContent=entry.path.split("/").pop();
+        const location=document.createElement("small");
+        location.textContent=entry.path;
+        link.append(name,location);
+        li.append(link);
+        fragment.append(li);
+      }
+      list.replaceChildren(fragment);
+      status.textContent=pages.length+" páginas HTML públicas · main sincronizada";
+    }catch(error){
+      status.textContent="Falha ao sincronizar: "+(error && error.message ? error.message : "erro desconhecido")+". Use ATUALIZAR para tentar novamente.";
+    }finally{
+      refresh.disabled=false;
+    }
+  }
+  loadManifest();
+})();
+</script>
 </body>
 </html>
