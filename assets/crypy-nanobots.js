@@ -123,7 +123,7 @@ function boot(){
  beeProfiles.forEach(function(profile,index){
   const button=node("button",{type:"button",class:"crypy-bee-choice","aria-pressed":String(index===state.leader),"aria-label":"Colocar "+profile.name+" no centro do enxame"});
   const img=node("img",{alt:"",draggable:"false"});img.decoding="async";img.loading="lazy";
-  photoUrl(profile.file).then(function(url){if(url&&!img.src)img.src=url;});
+  photoUrl(profile.file).then(function(url){if(url&&!img.hasAttribute("src"))img.src=url;});
   const label=node("span",{},profile.name);button.append(img,label);
   button.addEventListener("click",function(){selectLeader(index);});
   gallery.append(button);
