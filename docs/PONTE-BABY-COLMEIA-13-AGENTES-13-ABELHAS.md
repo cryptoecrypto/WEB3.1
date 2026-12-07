@@ -1,40 +1,51 @@
-# Ponte BABY V13 ↔ Colmeia CRYPY
+# Ponte BABY V13 ↔ Colmeia: 13 agentes + 13 nanobots + LUCY
 
-**Estado:** ponte de cliente implementada no WEB3.1; conexão em produção depende de sessão BABY válida, CORS autorizado e rota generativa ativa no serviço Railway.
+**Backend central identificado:** Railway project `CRYPY-BABY-Backend`, service `baby-site-auth`, production. Em 2026-12-07 o serviço estava `live` e seu deployment mais recente reportado pelo Railway estava `SUCCESS`.
 
-## Topologia
-BABY V13 é o núcleo de inteligência central. As 13 nanobots e os 13 agentes são identidades destinatárias com especialidades distintas. LUCY-DEFENDER recebe uma perspectiva de revisão de segurança, mas continua sentinela independente: a resposta gerada pelo BABY não equivale a uma auditoria ou aprovação real da LUCY.
+## Arquitetura efetiva
 
-## Fluxo de cada consulta
-1. A identidade escolhida envia a pergunta ao BABY.
-2. A ponte consulta `POST /api/baby/prepare-response` para recuperar contexto da memória central.
-3. A ponte encaminha contexto + especialidade ao fluxo generativo `POST /api/nvidia/chat`, o mesmo caminho utilizado por `chatboot-live.html`.
-4. A resposta do BABY é devolvida com identificação explícita de que foi gerada pelo núcleo central.
-5. Para nanobots, a resposta é gravada na memória individual local da abelha.
-6. `askAllBees` consulta as 13 abelhas sequencialmente para não disparar 13 requisições simultâneas.
+- BABY V13 é o núcleo central de inteligência e memória.
+- 13 agentes oficiais são orquestrados pelo `AgentOrchestrator` do backend HD-MATRIZ.
+- 13 nanobots são identidades próprias da Colmeia. Cada uma consulta o modelo central BABY com sua especialidade e grava a resposta na sua memória local individual.
+- LUCY-DEFENDER permanece defesa independente. O backend a declara como autoridade de defesa, mas não foi identificado um endpoint próprio de inferência LUCY; nenhuma resposta da LUCY é simulada.
 
-## Destinatários
-- 13 nanobots ABE-01 a ABE-13: memória local individual; consulta ao BABY sob sua especialidade.
-- 13 agentes oficiais: função `consultRecipient(id, pergunta)` para as 13 perspectivas registradas.
-- LUCY-DEFENDER: função `consultRecipient("lucy-defender", pergunta)`; perspectiva de segurança via BABY não é substituto do runtime independente da LUCY.
+## Rotas BABY identificadas no código do backend HD-MATRIZ
 
-## Segurança e requisitos
-- Usa apenas o backend BABY conhecido: `https://baby-site-auth-production.up.railway.app`.
-- Usa `credentials: include`; não embute tokens nem senhas no JavaScript.
-- Requer cookie de sessão BABY válido e origem WEB3.1 permitida no CORS.
-- Requer que o backend publicado exponha `/api/nvidia/chat`; essa rota é usada por `chatboot-live.html`, mas não aparece no `src/server.js` versionado atualmente. A ponte falha claramente se a rota não estiver ativa.
-- Não usa APIs de terceiros diretamente. A inferência acontece no caminho central BABY configurado no servidor.
-- Não autoriza ações de produção, operações financeiras, mudanças de permissão ou aprovação de segurança.
-- O endpoint `/api/baby/capture` não é chamado pela ponte nesta versão para evitar registrar 13 vezes a mesma conversa; a resposta fica na memória local da abelha.
+- `POST /api/baby/prepare-response`: recupera contexto da memória BABY.
+- `POST /api/nvidia/chat`: inferência central no provedor configurado no servidor. A chave permanece no ambiente Railway; o backend limita o modelo ao Free Endpoint autorizado e não usa fallback pago.
+- `POST /api/baby/capture`: captura conversa para a memória operacional BABY.
+- `GET /api/agents/status`: estado do catálogo e motores dos agentes.
+- `POST /api/agents/plan`: planejamento/roteamento sem executar modelos.
+- `POST /api/agents/run`: execução real de 1 a 3 agentes por chamada; exige `CRYPY_AGENT_EXECUTION_ENABLED=true` e `confirmCost:true`.
+- `GET /api/bridge/status` e eventos: barramento global de metadados entre repositórios; não transporta texto arbitrário de solicitações.
 
-## Uso
+## Funções no motor WEB3.1
+
 ```js
-const swarm = window.CRYPY_NANOBEE_COGNITION;
-await swarm.connectBaby();
-const answer = await swarm.askBee("abe-04", "Analise este assunto...");
-const all = await swarm.askAllBees("Analise este assunto...");
-const securityReview = await swarm.consultRecipient("lucy-defender", "Avalie os riscos...");
+const hive = window.CRYPY_NANOBEE_COGNITION;
+await hive.connectBaby();
+await hive.askBee("abe-04", "Analise esta questão.");
+await hive.askAllBees("Analise esta questão.");
+await hive.planAgents("Analise esta questão.");
+// Execução real exige confirmação explícita e até 3 IDs:
+await hive.runAgents("Analise esta questão.", ["alice"], { confirmCost: true });
 ```
 
-## Estado de comprovação
-Código e sintaxe podem ser verificados no repositório. Conexão real exige teste em navegador com sessão BABY ativa; não é declarada como concluída sem esse teste. O serviço publicado pode ter diferenças em relação ao código versionado.
+`consultRecipient("alice", pergunta)` faz plano pelo orquestrador BABY sem executar modelo. Com `{confirmCost:true}`, executa somente o agente solicitado. `consultRecipient("lucy-defender", pergunta)` informa honestamente que não há endpoint próprio identificado.
+
+## Autenticação e privacidade
+
+- A ponte do navegador usa cookie de sessão BABY com `credentials: include`; não coloca tokens, senhas ou chaves em JavaScript público.
+- Exige sessão BABY válida e origem WEB3.1 na allowlist CORS do backend.
+- O motor consulta BABY; a chamada do modelo ao provedor é feita no servidor, nunca diretamente pelo browser.
+- Respostas das nanobots são guardadas no IndexedDB local do navegador. Não sincronizam automaticamente entre dispositivos.
+- Execução dos 13 agentes pode incorrer em consumo de provedor; por isso o método exige confirmação explícita e respeita o limite do backend.
+- A perspectiva de segurança produzida pelo modelo central não é auditoria da LUCY.
+
+## Estado MODO REAL
+
+**Código da ponte:** implementado no WEB3.1 e testado com respostas simuladas de endpoints.  
+**Backend:** serviço Railway confirmado live/deploy SUCCESS; código-fonte atual inclui as rotas e o orquestrador descritos.  
+**Conexão autenticada de navegador:** ainda não testada com uma sessão BABY real neste ambiente.  
+**LUCY:** endpoint próprio ainda não identificado.  
+**Execução dos agentes:** não disparada nesta etapa; depende do gate de execução e confirmação de custo.
