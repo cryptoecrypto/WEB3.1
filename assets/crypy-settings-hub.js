@@ -28,7 +28,7 @@
   var definitions=[
    {group:"APARÊNCIA",icon:"◈",items:[{id:"themes",label:"Temas da Colmeia",title:"TEMAS DA COLMEIA",note:"Escolha a identidade visual global."},{id:"fonts",label:"Tipografia",title:"FONTES GLOBAIS",note:"Oxanium em todas as páginas e Michroma nos menus e árvores."}]},
    {group:"CORES E EFEITOS",icon:"✺",items:[{id:"rgb",label:"RGB Quantum",title:"PAINEL RGB QUANTUM",note:"Paletas, cores personalizadas, brilho e efeitos iridescentes."}]},
-   {group:"INTERAÇÃO",icon:"⬡",items:[{id:"bees",label:"Abelhas Nanobot",title:"ENXAME NANOBOT",note:"Ligue ou desligue o enxame global."},{id:"cursors",label:"Cursores",title:"CURSORES PERSONALIZADOS",note:"Escolha entre os 12 cursores da Colmeia."}]}
+   {group:"INTERAÇÃO",icon:"⬡",items:[{id:"bees",label:"Abelhas e cursores",title:"ENXAME E CURSORES",note:"Ligue ou desligue as abelhas e escolha um dos 12 cursores personalizados."}]}
   ];
   var sections={};var first=true;
   function select(id){
@@ -53,7 +53,7 @@
      section.append(fontsBox);var save=el("button",{id:"crypy-settings-font-save",type:"button"},"SALVAR FONTES");save.addEventListener("click",saveFonts);section.append(save);section.append(el("p",{id:"crypy-font-status","class":"settings-note","aria-live":"polite"},"Oxanium global · Michroma menus e árvores"));
     }
     if(item.id==="rgb"){var areaRgb=el("div",{id:"crypy-settings-rgb-area"});areaRgb.append(el("div",{id:"crypy-settings-rgb-mount"}));section.append(areaRgb);}
-    if(item.id==="bees"||item.id==="cursors"){var areaBee=el("div",{id:"crypy-settings-bee-area"});areaBee.append(el("div",{id:"crypy-settings-bee-mount"}));section.append(areaBee);}
+    if(item.id==="bees"){var areaBee=el("div",{id:"crypy-settings-bee-area"});areaBee.append(el("div",{id:"crypy-settings-bee-mount"}));section.append(areaBee);}
     leaf.addEventListener("click",function(){select(item.id);});
     children.append(leaf);content.append(section);sections[item.id]={section:section,leaf:leaf,group:group};
     if(first){first=false;section.dataset.active="true";leaf.setAttribute("aria-current","page");group.dataset.expanded="true";parent.setAttribute("aria-expanded","true");}
