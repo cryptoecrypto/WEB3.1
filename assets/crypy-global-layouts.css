@@ -194,3 +194,22 @@ html,body{background:var(--crypy-bg,#030906)!important;color:var(--crypy-text,#e
 #root :is(hr, [class*="border"]){border-color:var(--crypy-line,#245b38)}
 #root :is(.text-muted,[class*="text-muted"],[class*="text-gray"],[class*="text-slate"]){color:var(--crypy-muted,#91b9a0)!important}
 :root{color-scheme:dark}
+
+/* CRYPY WEB3.1 — TEMA PADRÃO 05 · DARK ABSOLUTO
+   Tokens de fallback: preferências de tema definidas pelo usuário via inline
+   ou por classes de tema continuam podendo sobrescrever estes valores. */
+:root{
+  --crypy-bg:#000000;
+  --crypy-panel:#050806;
+  --crypy-surface:#080d09;
+  --crypy-line:#173b25;
+  --crypy-text:#eafff0;
+  --crypy-muted:#91a99a;
+  --crypy-accent:#39ff88;
+  --crypy-accent-2:#00d66b;
+  color-scheme:dark;
+}
+html,body{
+  background-color:#000000;
+  color:var(--crypy-text,#eafff0);
+}
