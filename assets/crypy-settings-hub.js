@@ -67,7 +67,7 @@
   document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
   function move(id,mount,hideId){var node=document.getElementById(id);var target=document.getElementById(mount);if(node&&target&&node.parentNode!==target){target.appendChild(node);node.style.display="block";}if(hideId){var toggle=document.getElementById(hideId);if(toggle)toggle.classList.add("crypy-settings-hidden-toggle");}}
   function hideLegacy(){
-   var ids=["crypy-rgb-quantum","crypy-nanobot-toggle","crypy-tema-flutuante","crypy-global-theme-panel","crypy-theme-panel","crypy-tema-flutuante-botao"];
+   var ids=["crypy-rgb-quantum","crypy-rgb-quantum-toggle","crypy-rgb-quantum-panel","crypy-nanobot-toggle","crypy-nanobot-panel","crypy-tema-flutuante","crypy-tema-flutuante-botao","crypy-tema-flutuante-painel","crypy-global-theme-panel","crypy-theme-panel"];
    ids.forEach(function(id){
     var node=document.getElementById(id);
     if(node&&!hub.contains(node)){node.style.setProperty("display","none","important");node.style.setProperty("visibility","hidden","important");node.style.setProperty("pointer-events","none","important");}
