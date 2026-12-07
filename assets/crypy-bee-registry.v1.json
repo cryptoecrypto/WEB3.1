@@ -631,6 +631,42 @@
       "no_neural_weight_training",
       "no_external_api",
       "no_network_calls"
-    ]
+    ],
+    "bridge": {
+      "central": "BABY V13",
+      "engine_file": "/assets/crypy-nanobee-cognition.v1.js",
+      "connection_mode": "BABY_SESSION_COOKIE",
+      "memory_context_endpoint": "/api/baby/prepare-response",
+      "generative_endpoint": "/api/nvidia/chat",
+      "nanobee_methods": [
+        "connectBaby",
+        "askBee",
+        "askAllBees"
+      ],
+      "other_recipient_method": "consultRecipient",
+      "recipient_count": 15,
+      "recipients": [
+        "LUCY-DEFENDER",
+        "ALICE",
+        "DOLA",
+        "CHAT",
+        "MINI",
+        "NEXUS",
+        "SVT",
+        "UNION",
+        "HERA",
+        "COSMOS",
+        "BNB",
+        "CRYPYCOIN",
+        "ICP",
+        "SHIBA INU"
+      ],
+      "implementation_status": "CLIENT_BRIDGE_CODE_COMMITTED_LIVE_CONNECTION_UNVERIFIED",
+      "requires_baby_session": true,
+      "requires_cors_allowlist": true,
+      "requires_live_generative_route": true,
+      "external_provider_api_calls": false,
+      "independent_agent_models_created": false
+    }
   }
 }
