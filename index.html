@@ -2159,7 +2159,7 @@ body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
   toggle.addEventListener("click",()=>setOpen(panel.dataset.open!=="true"));
   close.addEventListener("click",()=>setOpen(false));
   refresh.addEventListener("click",loadManifest);
-  setOpen(window.matchMedia("(min-width: 900px)").matches && !window.matchMedia("(max-width: 640px)").matches);
+  setOpen(false); // Todos os menus iniciam recolhidos em desktop e mobile.
   const portal=document.createElement("section");
   portal.id="crypy-hive-portal"; portal.dataset.open="false";
   portal.setAttribute("aria-label","Portal interno da Colmeia WEB3.1");
