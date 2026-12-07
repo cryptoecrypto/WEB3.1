@@ -47,6 +47,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref }}
+          fetch-depth: 0
           persist-credentials: true
       - uses: actions/setup-node@v4
         with:
@@ -86,6 +87,7 @@ jobs:
       - name: Verificar sintaxe dos módulos
         run: |
           node --check scripts/sincronizar-crypy-global.mjs
+          node --check scripts/sincronizar-enxame-global.mjs
           node --check scripts/validar-crypy-global.mjs
           node --check scripts/validar-baby-chat-inline.mjs
           node --check assets/js/crypy-global-nav.js
