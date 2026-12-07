@@ -72,6 +72,8 @@
    var theme=document.getElementById("crypy-tema-flutuante-painel");
    var themeMount=document.getElementById("crypy-settings-theme-mount");
    if(theme&&themeMount&&theme.parentNode!==themeMount){themeMount.appendChild(theme);theme.style.display="grid";}
+   var themeSelect=document.querySelector("select.crypy-tema-select");
+   if(themeSelect&&themeMount&&themeSelect.parentNode!==themeMount)themeMount.appendChild(themeSelect);
    var oldTheme=document.getElementById("crypy-tema-flutuante");
    if(oldTheme)oldTheme.style.display="none";
   }
