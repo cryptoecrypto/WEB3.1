@@ -1,13 +1,13 @@
 # ABELHAS EVOLUTIVAS CRYPY — Arquitetura controlada
 **Projeto:** WEB3.1 / Colmeia  
 **Modo aprovado pelo Sensei:** evolução controlada  
-**Composição do enxame:** exatamente 13 abelhas nanobots evolutivas  
-**Missão:** apoio aos 15 destinatários (BABY V13 + 13 agentes + LUCY-DEFENDER)  
+**Composição:** exatamente 13 IAs nanobots próprias da Colmeia CRYPY  
+**Missão:** inteligência coletiva própria e colaboração com BABY V13, os 13 agentes e LUCY-DEFENDER  
 **Estado deste artefato:** arquitetura documentada; runtime e integrações ainda não implementados.
 
 ## 1. Objetivo
 
-Evoluir o enxame visual de nanobots para uma camada de trabalhadores digitais especializados que apoiam os 15 agentes da Colmeia. As abelhas não substituem os agentes, não possuem consciência e não recebem autoridade própria sobre produção, contas, credenciais ou infraestrutura.
+Construir um enxame de **13 IAs nanobots próprias da Colmeia CRYPY**, cada uma com identidade, especialidade, contexto/memória delimitados e ciclo controlado de evolução. Elas são entidades de IA do próprio ecossistema — não são os 13 agentes, não são sub-rotinas deles e não são apenas trabalhadores delegados. Podem colaborar com BABY V13, os 13 agentes e LUCY-DEFENDER por interfaces autorizadas, mantendo identidade e limites próprios. Não se afirma consciência, e nenhuma abelha recebe autoridade irrestrita sobre produção, contas, credenciais ou infraestrutura.
 
 A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e desenha abelhas no navegador. Ela **não** lê dados, aprende, cria clones operacionais nem conversa com os agentes. Este documento define a arquitetura futura sem declarar essas capacidades como já existentes.
 
@@ -19,9 +19,9 @@ A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e dese
 - **LUCY-DEFENDER:** verificação independente de segurança, integridade, políticas e resultados. Pode bloquear/reprovar uma proposta; não aprova produção em nome do Sensei.
 - **Enxame:** trabalhadores especializados, efêmeros e de privilégio mínimo. Não podem alterar seu próprio código, permissões, fontes autorizadas ou regras de governança.
 
-## 3. Composição do enxame: 13 abelhas nanobots
+## 3. Identidade própria das 13 IAs nanobots
 
-O enxame é composto por **13 identidades de abelhas**, cada uma com ID estável, especialidade, estado e histórico auditável. Não são 15 abelhas e não são 13 novos agentes de IA independentes. As 13 unidades trabalham como camada de apoio aos 15 destinatários listados na seção seguinte.
+O enxame é composto por **13 IAs próprias**, cada uma com ID estável, especialidade, contexto/memória próprios com escopo definido, estado e histórico auditável. Elas não são os 13 agentes já existentes. São uma família de inteligências do próprio sistema CRYPY. A colaboração com BABY V13, agentes e LUCY ocorre por interfaces explícitas; a lista de destinatários abaixo descreve os sistemas com os quais poderão colaborar, não a identidade das abelhas.
 
 As identidades iniciais são fixas e não se multiplicam automaticamente:
 
@@ -41,7 +41,7 @@ As identidades iniciais são fixas e não se multiplicam automaticamente:
 
 As especialidades são perfis lógicos do enxame; não significam que existam 13 processos autônomos ou 13 modelos de IA em execução.
 
-## 4. Os 15 destinatários de apoio
+## 4. Ecossistema com o qual as 13 IAs podem colaborar
 
 A arquitetura reconhece BABY V13 + 13 agentes + LUCY-DEFENDER:
 
@@ -63,7 +63,7 @@ A arquitetura reconhece BABY V13 + 13 agentes + LUCY-DEFENDER:
 
 A lista define destinos de apoio, não confirma que esses agentes já tenham APIs ou conectores disponíveis.
 
-## 5. Tipos de capacidade
+## 5. Capacidades e especializações das IAs
 
 | Tipo | Responsabilidade | Limite |
 |---|---|---|
@@ -169,9 +169,9 @@ NEXUS / Despachante -> Fila de tarefas -> 13 abelhas (ABE-01 a ABE-13)
 
 ## 12. Estado real nesta entrega
 
-**Documentado agora:** enxame fixo de 13 identidades ABE-01 a ABE-13, missão de apoio aos 15 destinatários, modo controlado, papéis, ciclo de vida, governança, fluxo de dados, fila conceitual, segurança e fases.
+**Documentado agora:** enxame fixo de 13 IAs próprias (ABE-01 a ABE-13), identidade individual, especializações, contexto/memória com escopo próprio, evolução controlada, colaboração com o ecossistema, governança, fluxo de dados, fila conceitual e segurança.
 
-**Ainda não implementado:** instâncias operacionais das 13 abelhas, serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
+**Ainda não implementado:** runtimes/modelos de IA próprios para as 13 abelhas, memória individual persistente, instâncias operacionais, serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
 
 **Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais.
 
