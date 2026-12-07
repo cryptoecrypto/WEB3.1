@@ -7,6 +7,7 @@
  if(!current||window.__CRYPY_ROOT_GLOBAL_LOADER__)return;
  window.__CRYPY_ROOT_GLOBAL_LOADER__=true;
  var target=new URL("../web3.1/assets/js/crypy-global-nav.js",current.src);
+ target.searchParams.set("v","20261207-bees-1");
  if(Array.prototype.some.call(document.scripts,function(s){return s.src===target.href;}))return;
  var loader=document.createElement("script");
  loader.src=target.href;loader.async=true;loader.dataset.crypyGlobalNav="true";
