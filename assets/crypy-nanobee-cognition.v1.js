@@ -447,13 +447,102 @@
     if(beeId) bee(beeId);
     return allRecords().then(function(records){return records.filter(function(r){return !beeId||r.beeId===beeId;}).map(function(r){return Object.assign({},r);});});
   }
+
+  /* MOTOR CRIATIVIDADE + RESILIÊNCIA — camada aditiva sobre o núcleo único. */
+  var RUNTIME_EVENTS_KEY="crypy.nanobee.runtime.events.v1";
+  var runtimeEvents=[];
+  var runtimeFailures=Object.create(null);
+  try{runtimeEvents=JSON.parse(root.localStorage.getItem(RUNTIME_EVENTS_KEY)||"[]");if(!Array.isArray(runtimeEvents))runtimeEvents=[];}catch(_){runtimeEvents=[];}
+  function runtimeLog(type,message,meta){
+    runtimeEvents.unshift({at:new Date().toISOString(),type:type,message:String(message).slice(0,240),meta:meta||null});
+    runtimeEvents=runtimeEvents.slice(0,100);
+    try{root.localStorage.setItem(RUNTIME_EVENTS_KEY,JSON.stringify(runtimeEvents));}catch(_){}
+  }
+  function creativePlan(question,options){
+    var q=cleanText(question,3000),opts=options||{};
+    if(!q)return Promise.reject(new Error("Informe o objetivo para gerar alternativas."));
+    var specialists=(opts.beeIds||["abe-07","abe-01","abe-05","abe-08","abe-13"]).filter(function(id){return identities.some(function(p){return p.id===id;});}).slice(0,5);
+    return Promise.all(specialists.map(function(id){return think(id,q,{limit:3});})).then(function(reflections){
+      var ideas=[
+        {id:"idea-01",title:"Combinação de especialidades",approach:"Cruzar as perspectivas de "+reflections.map(function(r){return r.bee.name;}).join(", ")+".",steps:["Separar o objetivo em partes","Combinar evidências complementares","Conferir conflitos antes de escolher"],risk:"Baixo; depende da qualidade das evidências locais"},
+        {id:"idea-02",title:"Rota alternativa",approach:"Criar uma segunda solução com dependências diferentes da rota principal.",steps:["Identificar a dependência mais frágil","Definir substituto autorizado","Testar a alternativa isoladamente"],risk:"Médio; validar compatibilidade antes de aplicar"},
+        {id:"idea-03",title:"Protótipo mínimo verificável",approach:"Entregar primeiro a menor versão que prove o resultado esperado.",steps:["Definir critério de sucesso","Executar em ambiente isolado","Registrar evidências e limitações"],risk:"Baixo; não publicar sem aprovação"},
+        {id:"idea-04",title:"Aprendizado documentado",approach:"Transformar resultado validado em conhecimento reutilizável, sem treinar pesos do modelo.",steps:["Guardar fonte e contexto autorizados","Registrar o que funcionou e falhou","Revisar antes de compartilhar"],risk:"Baixo; requer autorização para persistir memória"}
+      ];
+      var result={mode:"LOCAL_CREATIVE_SYNTHESIS",generatedByModel:false,question:q,specialists:reflections.map(function(r){return {id:r.bee.id,name:r.bee.name,evidence:r.evidence||[],gaps:r.gaps||[]};}),ideas:ideas,decisionRequired:true,limitations:"Síntese estruturada baseada em regras e memórias locais. Não é geração livre de um LLM; para inferência BABY, use askBee com autorização/custo tratados pelo fluxo existente."};
+      runtimeLog("creativity","Alternativas criativas estruturadas.",{specialists:result.specialists.map(function(x){return x.name;})});
+      return result;
+    });
+  }
+  function runResilient(operation,options){
+    var opts=options||{};
+    if(typeof operation!=="function")return Promise.reject(new Error("A operação precisa ser uma função registrada pela aplicação."));
+    if(opts.authorized!==true){
+      runtimeLog("blocked","Operação resiliente bloqueada: autorização ausente.",{taskId:opts.taskId||"unspecified"});
+      return Promise.resolve({ok:false,status:"WAITING_AUTHORIZATION"});
+    }
+    var taskId=cleanText(opts.taskId||"task",80),maxRetries=Math.max(0,Math.min(2,Number(opts.maxRetries==null?2:opts.maxRetries)||0));
+    var timeoutMs=Math.max(500,Math.min(15000,Number(opts.timeoutMs)||8000));
+    var breaker=runtimeFailures[taskId]||{count:0,openUntil:0};
+    if(breaker.openUntil>Date.now()){
+      runtimeLog("circuit-open","Circuit breaker aberto; tarefa suspensa.",{taskId:taskId});
+      return Promise.resolve({ok:false,status:"CIRCUIT_OPEN",retryAfterMs:breaker.openUntil-Date.now()});
+    }
+    function bounded(fn){
+      return Promise.race([Promise.resolve().then(fn),new Promise(function(_,reject){root.setTimeout(function(){reject(new Error("TIMEOUT"));},timeoutMs);})]);
+    }
+    var attempt=0,lastError=null;
+    function tryPrimary(){
+      return bounded(function(){return operation({attempt:attempt+1,taskId:taskId});}).then(function(value){
+        runtimeFailures[taskId]={count:0,openUntil:0};
+        runtimeLog("recovered-or-completed","Operação concluída.",{taskId:taskId,attempts:attempt+1});
+        return {ok:true,status:"COMPLETED",attempts:attempt+1,result:value};
+      }).catch(function(error){
+        lastError=error;attempt++;
+        var current=runtimeFailures[taskId]||{count:0,openUntil:0};current.count++;
+        if(current.count>=3)current.openUntil=Date.now()+60000;
+        runtimeFailures[taskId]=current;
+        runtimeLog("retry","Falha detectada; tentativa limitada.",{taskId:taskId,attempt:attempt,error:String(error&&error.message||error)});
+        if(attempt<=maxRetries&&current.openUntil<=Date.now())return new Promise(function(resolve){root.setTimeout(resolve,Math.min(1000,200*attempt));}).then(tryPrimary);
+        return tryFallback();
+      });
+    }
+    function tryFallback(){
+      var routes=opts.fallbackRoutes;
+      if(opts.fallbackAuthorized!==true||!Array.isArray(routes)||!routes.length){
+        runtimeLog("failed-safe","Sem rota alternativa autorizada; estado preservado.",{taskId:taskId});
+        return {ok:false,status:"FAILED_SAFELY",attempts:attempt,error:String(lastError&&lastError.message||lastError||"UNKNOWN")};
+      }
+      var index=0;
+      function next(){
+        if(index>=routes.length)return {ok:false,status:"ALL_AUTHORIZED_FALLBACKS_FAILED",attempts:attempt,error:String(lastError&&lastError.message||lastError||"UNKNOWN")};
+        var route=routes[index++];
+        if(typeof route!=="function")return next();
+        return bounded(function(){return route({taskId:taskId,failedOperationError:String(lastError&&lastError.message||lastError)});}).then(function(value){
+          runtimeLog("fallback-success","Rota alternativa autorizada recuperou a tarefa.",{taskId:taskId,route:index});
+          runtimeFailures[taskId]={count:0,openUntil:0};
+          return {ok:true,status:"RECOVERED_BY_AUTHORIZED_FALLBACK",attempts:attempt,fallbackIndex:index,result:value};
+        }).catch(function(error){
+          lastError=error;runtimeLog("fallback-failed","Rota alternativa falhou; próxima rota limitada.",{taskId:taskId,route:index,error:String(error&&error.message||error)});
+          return next();
+        });
+      }
+      return next();
+    }
+    return tryPrimary();
+  }
+  function creativityResilienceStatus(){
+    return {creativity:{active:true,mode:"LOCAL_STRUCTURED_SYNTHESIS",generativeModel:false},resilience:{active:true,maxRetries:2,timeoutMs:8000,circuitBreaker:"3 failures / 60 seconds",fallbackRequiresExplicitAuthorization:true},sharedCore:"SINGLETON",eventCount:runtimeEvents.length,lastEvents:runtimeEvents.slice(0,10),profiles:identities.length,nanobees:identities.map(function(p){return p.name;})};
+  }
+
   var api=Object.freeze({
     version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
     learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
     offlineThink:offlineThink,evolutionStatus:evolutionStatus,
-    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});},
+    creativePlan:creativePlan,runResilient:runResilient,creativityResilienceStatus:creativityResilienceStatus
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
 })(window);
