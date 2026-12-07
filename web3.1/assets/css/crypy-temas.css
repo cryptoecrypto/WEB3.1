@@ -37,3 +37,22 @@ html[data-crypy-tema] .app>header{background:color-mix(in srgb,var(--panel) 85%,
 .crypy-tema-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .crypy-tema-linha{margin-top:16px;font-size:13px;color:var(--muted)}
 
+
+/* Ponte de tokens: os temas passam a controlar também o runtime global, menus, árvore e nanobots. */
+html[data-crypy-tema]{
+ --crypy-bg:var(--bg,#000000);
+ --crypy-panel:var(--panel,#050806);
+ --crypy-surface:color-mix(in srgb,var(--panel,#050806) 76%,var(--accent,#55d98b) 4%);
+ --crypy-line:var(--line,#26332a);
+ --crypy-text:var(--text,#edf5ef);
+ --crypy-muted:var(--muted,#9aa99e);
+ --crypy-accent:var(--accent,#55d98b);
+ --crypy-accent-2:var(--accent-2,#8ff0b6);
+ --crypy-accent-3:var(--accent-3,#2d5b40);
+}
+html[data-crypy-tema] body{background:var(--crypy-bg)!important;color:var(--crypy-text)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree,#crypy-global-theme-panel,#crypy-nanobot-panel){color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree){background-color:var(--crypy-panel)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) a,html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) button{color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a:hover,button:hover,[aria-current="page"]){border-color:var(--crypy-accent)!important;color:var(--crypy-accent)!important}
+html[data-crypy-tema="mulheres"]{color-scheme:light}
