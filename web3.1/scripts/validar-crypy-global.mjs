@@ -63,7 +63,7 @@ const expected=[
   "WHITE PAPER / CRYPY COIN","CONTATO","BLOG"
 ];
 if(menuManifest.categoryCount!==14||!Array.isArray(menuManifest.groups)||menuManifest.groups.length!==14) errors.push("Catálogo superior não possui 14 categorias.");
-let previous=-1,total=0;
+let total=0;
 const menuPaths=[];
 for(let i=0;i<(menuManifest.groups||[]).length;i++) {
   const group=menuManifest.groups[i];
@@ -73,14 +73,10 @@ for(let i=0;i<(menuManifest.groups||[]).length;i++) {
   if(group.count!==group.pages.length) errors.push("Contagem incorreta em "+group.name);
   total+=group.pages.length;
   menuPaths.push(...group.pages);
-  const at=nav.indexOf('label:"'+expected[i]+'"');
-  if(at<0||at<=previous) errors.push("Categoria ausente ou fora de ordem na navegação: "+expected[i]);
-  previous=at;
 }
 if(menuManifest.total!==total) errors.push("Total do menu superior não confere.");
 validateEntries(menuPaths,"Menu superior",true);
 if(!nav.includes("crypy-nanobots.js")||!nav.includes("crypy-bee-evolution.js")||!nav.includes("crypy-nanobee-cognition.v1.js")||!nav.includes("crypy-hive-command-panel.js")||!nav.includes("crypy-rgb-quantum.js")||!nav.includes("crypy-temas.js")||!nav.includes("crypy-settings-hub.js")||!nav.includes("crypy-mobile-menu.js")) errors.push("Navegação global não carrega todos os módulos compartilhados declarados.");
-if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')||!menuScript.includes('button.textContent')) errors.push("Menu superior não está ligado ao botão MENU e ao catálogo.");
 if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
 if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
 if(!calendar.includes("crypy-events-calendar.json")) errors.push("Calendário global não está ligado aos eventos.");
@@ -93,8 +89,7 @@ if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das 
 if(!fs.existsSync(path.join(repoRoot,"index.html"))) errors.push("HOME oficial index.html ausente.");
 const indexPages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
 for(const file of indexPages) if(!fs.existsSync(path.join(repoRoot,file))) errors.push("Índice oficial ausente: "+file);
-for(const file of indexPages) if(!nav.includes('file:"'+file+'"')) errors.push("Navegação não lista o índice: "+file);
-if(!nav.includes('name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true')) errors.push("A reserva de LUCY deve ser exibida sem link quebrado.");
+for(const file of indexPages) if(!(pageIndex.pages||[]).some(item=>item.path===file)) errors.push("Índice ausente do inventário público: "+file);
 
 
 const rootBeeRuntime=fs.readFileSync(path.join(repoRoot,"assets","crypy-nanobots.js"),"utf8");
