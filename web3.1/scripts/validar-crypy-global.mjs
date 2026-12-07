@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const root=process.cwd();
 const repoRoot=path.resolve(root,"..");
@@ -94,6 +95,48 @@ if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das 
 if(!fs.existsSync(path.join(repoRoot,"index.html"))) errors.push("HOME oficial index.html ausente.");
 const indexPages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
 for(const file of indexPages) if(!fs.existsSync(path.join(repoRoot,file))) errors.push("Índice oficial ausente: "+file);
+
+const cognitionSource=fs.readFileSync(path.join(repoRoot,"assets","crypy-nanobee-cognition.v1.js"),"utf8");
+const hivePanelSource=fs.readFileSync(path.join(repoRoot,"assets","crypy-hive-command-panel.js"),"utf8");
+const cognitionContext={window:{}};
+vm.runInNewContext(cognitionSource,cognitionContext,{timeout:5000});
+const cognition=cognitionContext.window.CRYPY_NANOBEE_COGNITION;
+if(!cognition||typeof cognition.motorMatrix!=="function"||typeof cognition.runMotor!=="function") {
+  errors.push("Motor suite das nanobees não foi exposta pelo núcleo cognitivo.");
+} else {
+  const matrix=cognition.motorMatrix();
+  const motorStatus=cognition.motorStatus();
+  const expectedBees=["MEL","VIVA","LUA","FLOR","FAÍSCA","ECO","LIA","BIT","PRISMA","NOVA","AURA","LUCY","BABY"];
+  const actualBees=cognition.identities().map(bee=>bee.name);
+  const expectedMotors=["creativity","resilience","memory","learning","reasoning","planning","perception","communication","collaboration","adaptation","verification","security","evolution"];
+  if(JSON.stringify(actualBees)!==JSON.stringify(expectedBees)) errors.push("As 13 identidades oficiais não estão na ordem definida.");
+  if(matrix.length!==13||matrix.some(row=>row.motors.length!==13||row.motorCount!==13)) errors.push("Nem todas as 13 abelhas possuem 13 instâncias de motores.");
+  if(motorStatus.totalInstances!==169||motorStatus.registeredInstances!==169) errors.push("A matriz não registra exatamente 169 instâncias.");
+  if(matrix.some(row=>JSON.stringify(row.motors.map(m=>m.id))!==JSON.stringify(expectedMotors))) errors.push("Catálogo de motores incompleto ou fora da ordem oficial.");
+  if(!hivePanelSource.includes("hive.motorMatrix()")||!hivePanelSource.includes("hive.runMotor")) errors.push("Painel da Colmeia não exibe/testa os motores individuais.");
+  if(!nav.includes("20261207-motors169-v1")) errors.push("Carregador global não atualizou o cache dos 169 motores.");
+  if(!errors.length) {
+    let executed=0;
+    for(const bee of matrix) {
+      for(const motor of bee.motors) {
+        const next=matrix[(matrix.indexOf(bee)+1)%matrix.length];
+        const result=await cognition.runMotor(bee.beeId,motor.id,{
+          question:"Teste local do motor "+motor.name+" para "+bee.beeName,
+          goal:"Teste de planejamento e análise",text:"Teste local sem segredo",
+          error:"falha simulada controlada",outcome:"teste local concluído",
+          maxRetries:1,idempotent:true,
+          evidence:[{source:"teste automatizado local",approved:true,confidence:0.95}],
+          authorized:true,toBeeId:next.beeId,source:"teste automatizado local"
+        });
+        if(!result) throw new Error("Motor sem retorno: "+bee.beeName+"/"+motor.id);
+        executed++;
+      }
+    }
+    if(executed!==169) errors.push("Teste funcional executou "+executed+" motores em vez de 169.");
+    else console.log("PASS: 13 abelhas × 13 motores = 169 instâncias; 169 testes locais concluídos.");
+  }
+}
+
 const rootHome=fs.readFileSync(path.join(repoRoot,"index.html"),"utf8");
 if(!rootHome.includes("cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js")) errors.push("HOME oficial não referencia o ponto de entrada global existente.");
 
