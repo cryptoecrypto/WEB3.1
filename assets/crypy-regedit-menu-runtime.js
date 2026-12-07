@@ -68,7 +68,7 @@
         visibleParent=ensureFolder(visibleParent,part,full);
       });
     });
-    entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path))
+    entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path))
       .sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
         let visibleParent=root,full="",fileName="";
         const parts=entry.path.split("/");
@@ -122,7 +122,7 @@
   ]).then(([treeData,menuData])=>{
     renderNodes(buildTree(treeData.entries||[]),document.getElementById("crypy-tree-content-v2"));
     renderMenu(menuData);
-    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
+    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
   }).catch(error=>{
     document.getElementById("crypy-tree-content-v2").textContent="Falha ao carregar árvore: "+error.message;
     document.getElementById("crypy-menu-links-v2").textContent="Falha ao carregar menu: "+error.message;
