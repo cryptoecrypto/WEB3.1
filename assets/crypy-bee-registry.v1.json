@@ -17,7 +17,12 @@
     "default_permissions": [
       "read_approved_metadata"
     ],
-    "registry_is_authoritative_for_catalog_only": true
+    "registry_is_authoritative_for_catalog_only": true,
+    "evolution_ceiling": "NONE",
+    "intellectual_evolution": "UNBOUNDED_CONTINUOUS",
+    "learning_from_authorized_experience": true,
+    "operational_safety_is_separate_from_intellectual_evolution": true,
+    "security_controls_must_not_impose_artificial_intelligence_growth_ceiling": true
   },
   "lifecycle_states": [
     "PROPOSED",
@@ -211,7 +216,8 @@
       "private_personal_data_without_authorization",
       "unapproved_external_sources"
     ],
-    "automatic_model_training": false
+    "automatic_model_training": "NOT_ASSUMED; MODEL_UPDATES_REQUIRE_TECHNICAL_AND_APPLICABLE_AUTHORIZATION",
+    "learning_from_authorized_experiences": true
   },
   "audit": {
     "required_fields": [
@@ -254,7 +260,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-02",
@@ -277,7 +287,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-03",
@@ -299,7 +313,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-04",
@@ -322,7 +340,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-05",
@@ -344,7 +366,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-06",
@@ -366,7 +392,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-07",
@@ -388,7 +418,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-08",
@@ -410,7 +444,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-09",
@@ -432,7 +470,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-10",
@@ -454,7 +496,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-11",
@@ -479,7 +525,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-12",
@@ -502,7 +552,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       },
       {
         "id": "abe-13",
@@ -525,7 +579,11 @@
         "own_context_scope": true,
         "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
         "ai_runtime_status": "NOT_IMPLEMENTED",
-        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents.",
+        "evolution": "UNBOUNDED_CONTINUOUS",
+        "knowledge_growth": "CONTINUOUS",
+        "specialization_growth": "CONTINUOUS",
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
       }
     ],
     "identity_model": "13 independent AI identities native to the CRYPY Hive",
@@ -548,6 +606,16 @@
       "LUCY-DEFENDER"
     ],
     "own_intelligence": true,
-    "runtime_implemented": false
+    "runtime_implemented": false,
+    "evolution_policy": {
+      "mode": "INFINITE_UNBOUNDED",
+      "knowledge_growth": "CONTINUOUS",
+      "specialization_growth": "CONTINUOUS",
+      "memory_growth": "CONTINUOUS_WITH_PROVENANCE_AND_USER_CONTROLS",
+      "learning": "FROM_AUTHORIZED_DATA_AND_EXPERIENCES",
+      "artificial_intelligence_capability_ceiling": false,
+      "operational_actions_require_applicable_authorization": true,
+      "new_entity_creation_is_separate_from_evolution_of_the_13": true
+    }
   }
 }
