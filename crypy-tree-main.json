@@ -1,16 +1,16 @@
 {
   "schema": "crypy-web31-tree-v1",
   "branch": "main",
-  "commit": "9f18851c861ac6a7a3dec69538333f9387af6c9c",
+  "commit": "5fb54d356dcc3a4714b37504ab62c8d37de96ac6",
   "truncated": false,
-  "generatedAt": "2026-12-07T00:50:29.465Z",
+  "generatedAt": "2026-12-07T00:54:16.993Z",
   "totalEntries": 2461,
   "totalHtml": 316,
   "entries": [
     {
       "path": ".github",
       "type": "tree",
-      "sha": "c44ac42edf05c5afab086f58454e63008d1912b9"
+      "sha": "0b74ad31e14d6e195e39a54ca5dc5baea5ab2349"
     },
     {
       "path": ".github/codex",
@@ -26,7 +26,7 @@
     {
       "path": ".github/workflows",
       "type": "tree",
-      "sha": "fad9a1ad14660e3d5b8719dab61c779791d7f88c"
+      "sha": "8a68d2eaaaa297ba3cc114b8668378423eecf8b1"
     },
     {
       "path": ".github/workflows/baby-agent-propose.yml",
@@ -85,8 +85,8 @@
     {
       "path": ".github/workflows/update-web31-tree.yml",
       "type": "blob",
-      "sha": "f67cdba29a6b24bc3d6a1488637b945deebf63d7",
-      "size": 2073
+      "sha": "a7e564bcb76feb6a8d0409e2ade999de88650ca4",
+      "size": 2950
     },
     {
       "path": ".github/workflows/validar-menu-superior-13-html.yml",
@@ -97,8 +97,8 @@
     {
       "path": ".github/workflows/validate.yml",
       "type": "blob",
-      "sha": "5d942920897781cd27e3e2cee237aa46e6424e26",
-      "size": 1064
+      "sha": "079cce508dc04e5db026897e444b530a3dd4375f",
+      "size": 1071
     },
     {
       "path": "CNAME",
@@ -109,8 +109,8 @@
     {
       "path": "crypy-tree-main.json",
       "type": "blob",
-      "sha": "8c87874c9201a6e69d2732a5b1ed3391299d45ab",
-      "size": 440193
+      "sha": "1590eb62497c8cc4db1b6214a224bc3bc059fdb8",
+      "size": 440344
     },
     {
       "path": "index.html",
@@ -169,7 +169,7 @@
     {
       "path": "web3.1",
       "type": "tree",
-      "sha": "af804b4a47a3115027d3d99f01281dc3edec3263"
+      "sha": "63ae56611a24cd8df9eb0797bb9e72a2c428621a"
     },
     {
       "path": "web3.1/1000028109.jpg",
@@ -7287,7 +7287,7 @@
     {
       "path": "web3.1/CRYPY-NEWS",
       "type": "tree",
-      "sha": "501da7b27029491f97aa76eb94374e6637ed3426"
+      "sha": "101dc29cfa10235a03925a4d4184351c8ada3871"
     },
     {
       "path": "web3.1/CRYPY-NEWS/App.tsx",
@@ -7741,7 +7741,7 @@
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz",
       "type": "tree",
-      "sha": "7e48480401a570298eb9ea85685e3989ff72e068"
+      "sha": "9217fe1db6ade8d92d1db1aa341b39d4457f6917"
     },
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/ABECEDARIO-BINARIO-BABY-IA.txt",
@@ -8390,7 +8390,7 @@
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server",
       "type": "tree",
-      "sha": "43cc3a6660537bba27a77d3c17e073d84868cae8"
+      "sha": "caaaa15091b59dc48c221ab5f553cabd1d5f50b1"
     },
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/README.md",
@@ -8452,13 +8452,13 @@
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/scripts",
       "type": "tree",
-      "sha": "9da3828a3908eb98a8118f73ab6463805b9e9094"
+      "sha": "27ace9a77882142a5ab25d7238d7bbb41378dcf4"
     },
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/scripts/audit.js",
       "type": "blob",
-      "sha": "02af6cbdffd05aeffd11477319b038df9a3531b9",
-      "size": 2318
+      "sha": "2bcbe3527a60b1bedeedbe8b0b3910b07820e44f",
+      "size": 2321
     },
     {
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/scripts/registrar-evidencia.mjs",
