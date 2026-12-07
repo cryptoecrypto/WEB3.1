@@ -1,1 +1,31 @@
-/* Navegação antiga desativada em 2026-12-06. O novo sistema global será criado em etapa separada. */
+/* CRYPY WEB3.1 — carregador global de tipografia e enxame */
+(function () {
+  "use strict";
+  if (window.__CRYPY_GLOBAL_UI_V2__) return;
+  window.__CRYPY_GLOBAL_UI_V2__ = true;
+
+  var head = document.head || document.documentElement;
+  function addStyle(id, href) {
+    if (document.getElementById(id)) return;
+    var link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = href;
+    head.appendChild(link);
+  }
+  function addScript(id, src) {
+    if (document.getElementById(id)) return;
+    var script = document.createElement("script");
+    script.id = id;
+    script.src = src;
+    script.async = true;
+    script.onerror = function () {
+      window.__CRYPY_GLOBAL_UI_ERROR__ = "Falha ao carregar " + src;
+    };
+    head.appendChild(script);
+  }
+
+  addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-1");
+  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-1");
+  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-1");
+})();
