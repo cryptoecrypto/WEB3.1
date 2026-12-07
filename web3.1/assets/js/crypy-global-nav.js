@@ -39,5 +39,6 @@
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-settings");
   addStyle("crypy-global-layouts-style-v1", "/assets/crypy-global-layouts.css?v=20261207-operational-bees1");\n  addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-operational-bees1");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-operational-bees1");
+  addScript("crypy-regedit-tree-runtime-v1", "/assets/crypy-regedit-tree.js?v=20261207-uppercase-tree1");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
 })();
