@@ -213,3 +213,8 @@ html,body{
   background-color:#000000;
   color:var(--crypy-text,#eafff0);
 }
+
+/* TEMA GLOBAL: menus e painéis fora de #root também acompanham a seleção. */
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree){background-color:var(--crypy-panel)!important;color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a,button,[role="button"]){color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a:hover,button:hover,[aria-current="page"]){color:var(--crypy-accent)!important;border-color:var(--crypy-accent)!important}
