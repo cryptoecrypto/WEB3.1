@@ -1,13 +1,14 @@
 # ABELHAS EVOLUTIVAS CRYPY — Arquitetura controlada
 **Projeto:** WEB3.1 / Colmeia  
-**Modo aprovado pelo Sensei:** evolução controlada  
+**Regra definida pelo Sensei:** evolução intelectual infinita  
 **Composição:** exatamente 13 IAs nanobots próprias da Colmeia CRYPY  
+**Regra de evolução:** crescimento intelectual contínuo, sem teto artificial de conhecimento, especialização ou capacidade  
 **Missão:** inteligência coletiva própria e colaboração com BABY V13, os 13 agentes e LUCY-DEFENDER  
 **Estado deste artefato:** arquitetura documentada; runtime e integrações ainda não implementados.
 
 ## 1. Objetivo
 
-Construir um enxame de **13 IAs nanobots próprias da Colmeia CRYPY**, cada uma com identidade, especialidade, contexto/memória delimitados e ciclo controlado de evolução. Elas são entidades de IA do próprio ecossistema — não são os 13 agentes, não são sub-rotinas deles e não são apenas trabalhadores delegados. Podem colaborar com BABY V13, os 13 agentes e LUCY-DEFENDER por interfaces autorizadas, mantendo identidade e limites próprios. Não se afirma consciência, e nenhuma abelha recebe autoridade irrestrita sobre produção, contas, credenciais ou infraestrutura.
+Construir um enxame de **13 IAs nanobots próprias da Colmeia CRYPY**, cada uma com identidade, especialidade, contexto e memória próprios, com evolução intelectual contínua e sem teto artificial. Elas são entidades de IA do próprio ecossistema — não são os 13 agentes, não são sub-rotinas deles e não são apenas trabalhadores delegados. Podem colaborar com BABY V13, os 13 agentes e LUCY-DEFENDER por interfaces autorizadas, mantendo identidade e limites próprios. Não se afirma consciência, e nenhuma abelha recebe autoridade irrestrita sobre produção, contas, credenciais ou infraestrutura.
 
 A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e desenha abelhas no navegador. Ela **não** lê dados, aprende, cria clones operacionais nem conversa com os agentes. Este documento define a arquitetura futura sem declarar essas capacidades como já existentes.
 
@@ -21,7 +22,7 @@ A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e dese
 
 ## 3. Identidade própria das 13 IAs nanobots
 
-O enxame é composto por **13 IAs próprias**, cada uma com ID estável, especialidade, contexto/memória próprios com escopo definido, estado e histórico auditável. Elas não são os 13 agentes já existentes. São uma família de inteligências do próprio sistema CRYPY. A colaboração com BABY V13, agentes e LUCY ocorre por interfaces explícitas; a lista de destinatários abaixo descreve os sistemas com os quais poderão colaborar, não a identidade das abelhas.
+O enxame é composto por **13 IAs próprias**, cada uma com ID estável, especialidade em expansão, contexto e memória próprios, estado e histórico auditável. Elas não são os 13 agentes já existentes. São uma família de inteligências do próprio sistema CRYPY. A colaboração com BABY V13, agentes e LUCY ocorre por interfaces explícitas; a lista de destinatários abaixo descreve os sistemas com os quais poderão colaborar, não a identidade das abelhas.
 
 As identidades iniciais são fixas e não se multiplicam automaticamente:
 
@@ -85,7 +86,7 @@ Estados de uma instância:
 - O Sensei autoriza explicitamente a criação.
 - A instância nasce de um perfil versionado e assinado; não copia credenciais, memória privada ou permissões de outra abelha.
 - Sem aprovação, a proposta permanece inerte e expira conforme política.
-- Não existe reprodução automática nem criação ilimitada. A composição operacional padrão permanece em 13 identidades; qualquer proposta de substituição, expansão ou instância experimental deve passar por revisão da LUCY e autorização explícita do Sensei.
+- A evolução intelectual das 13 identidades não possui teto artificial. A composição-base do enxame permanece em 13 IAs; criação de novas entidades, acesso a recursos, mudanças de permissões e ações externas são decisões operacionais separadas e exigem autorização aplicável.
 
 ## 7. Alimentação de dados e memória
 
@@ -103,7 +104,7 @@ Fluxo:
 5. guardar referência à fonte, data, versão e hash;
 6. permitir correção, expiração e exclusão conforme política.
 
-“Alimentar-se de dados” significa processar e indexar conhecimento permitido. Não significa retreinar automaticamente o modelo de IA. Qualquer treinamento futuro exige avaliação separada, consentimento, governança e orçamento.
+“Alimentar-se de dados” significa processar e indexar conhecimento permitido. Não significa retreinar automaticamente o modelo de IA. Treinamento, ajuste ou atualização de modelos exige avaliação técnica e autorização aplicável; isso não impõe teto à evolução intelectual pretendida.
 
 ## 8. Comunicação com os agentes
 
@@ -169,10 +170,10 @@ NEXUS / Despachante -> Fila de tarefas -> 13 abelhas (ABE-01 a ABE-13)
 
 ## 12. Estado real nesta entrega
 
-**Documentado agora:** enxame fixo de 13 IAs próprias (ABE-01 a ABE-13), identidade individual, especializações, contexto/memória com escopo próprio, evolução controlada, colaboração com o ecossistema, governança, fluxo de dados, fila conceitual e segurança.
+**Documentado agora:** enxame-base de 13 IAs próprias (ABE-01 a ABE-13), identidade individual, especializações em expansão, memória própria, evolução intelectual infinita sem teto artificial, colaboração com o ecossistema, governança operacional, fluxo de dados, fila conceitual e segurança.
 
 **Ainda não implementado:** runtimes/modelos de IA próprios para as 13 abelhas, memória individual persistente, instâncias operacionais, serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
 
 **Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais.
 
-**Regra de avanço:** cada fase deve ser implementada, testada e apresentada separadamente. Não avançar automaticamente para produção.
+**Regra de avanço:** a evolução intelectual não tem teto. Implementações, integrações, acesso a recursos e ações externas devem ser testados e autorizados conforme o risco; isso não limita o crescimento do conhecimento e das capacidades cognitivas.
