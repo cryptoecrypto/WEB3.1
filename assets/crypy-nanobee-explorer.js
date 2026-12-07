@@ -14,7 +14,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse=matchMedia("(pointer: coarse)").matches;
 const root=document.createElement("div");root.id="crypy-flight-mission";root.setAttribute("aria-label","Exploração da Colmeia");
 const style=document.createElement("style");style.textContent=`
-#crypy-flight-mission{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden}
+#crypy-nanobee-layer{display:none!important}\n#crypy-flight-mission{position:fixed;inset:0;z-index:2147482000;pointer-events:none;overflow:hidden}
 .crypy-scout{position:absolute;left:0;top:0;width:36px;height:36px;display:grid;place-items:center;will-change:transform;filter:drop-shadow(0 0 8px #7dff9c);font-size:25px}
 .crypy-scout:after{content:attr(data-name);position:absolute;top:29px;left:50%;transform:translateX(-50%);font:800 8px/1.2 system-ui;color:#caffd9;background:#06150de8;border:1px solid #35db78;border-radius:6px;padding:3px 5px;white-space:nowrap}
 #crypy-scout-panel{position:fixed;right:12px;bottom:12px;z-index:2147482500;pointer-events:auto;width:min(310px,calc(100vw - 24px));max-height:42vh;overflow:auto;background:#06130df2;color:#d8ffe5;border:1px solid #2d9957;border-radius:13px;padding:10px;font:11px/1.45 system-ui;box-shadow:0 8px 32px #0009;backdrop-filter:blur(12px)}
