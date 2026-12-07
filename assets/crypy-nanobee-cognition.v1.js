@@ -225,6 +225,9 @@
       "Responda à solicitação abaixo adotando a perspectiva especializada identificada, sem fingir que existe um modelo independente se a resposta é produzida pelo núcleo BABY.",
       "Identidade solicitada: "+profile.name+" ("+profile.id+").",
       "Grupo: "+profile.group+". Especialidade: "+profile.purpose+".",
+      "Papel operacional: "+(profile.role||profile.name)+". Domínios prioritários: "+(profile.domains||[]).join(", ")+".",
+      "Regra de especialização: raciocine primeiro dentro dos domínios desta identidade, indique evidências, lacunas e próximos passos verificáveis. Não assuma competências de outra abelha.",
+      "Limites e cautelas desta identidade: "+[profile.weakness,profile.limit].filter(Boolean).join("; ")+".",
       "Preserve a identidade dos demais componentes. Não invente consultas, ações, conexões ou aprovações realizadas.",
       "A evolução intelectual é sem teto artificial. Segurança operacional, privacidade e autorização para ações externas permanecem aplicáveis.",
       "Responda em português brasileiro, com evidências e incertezas explícitas."
@@ -306,7 +309,7 @@
         enrichedQuestion += "\\n\\nMEMÓRIA LOCAL RECUPERADA DESTA ABELHA (use como evidência contextual, não como verdade absoluta):\\n"+
           localEvidence.map(function(item,i){return (i+1)+". "+(item.title||"Registro") +": "+item.text+" [fonte: "+item.source+"]";}).join("\\n").slice(0,9000);
       }
-      return askIdentity({id:p.id,name:p.name,group:"NATIVE_NANOBEE_AI",purpose:p.purpose},enrichedQuestion).then(function(result){
+      return askIdentity({id:p.id,name:p.name,group:"NATIVE_NANOBEE_AI",purpose:p.purpose,role:p.role,domains:p.domains,color:p.color,weakness:p.weakness,limit:p.limit},enrichedQuestion).then(function(result){
         result.localMemoriesRecalled=localEvidence.length;
         result.localEvidence=localEvidence;
         return remember(beeId,{authorized:true,title:"Resposta BABY V13 · "+cleanText(question,120),text:result.reply,tags:["baby-v13","resposta-central",p.name.toLowerCase()],source:"BABY V13 / "+result.createdAt,kind:"baby_response",confidence:0.7}).then(function(memory){
