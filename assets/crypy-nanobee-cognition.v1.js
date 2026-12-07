@@ -243,10 +243,41 @@
     {id:"icp",name:"ICP",group:"AGENT",purpose:"Ecossistema Internet Computer."},
     {id:"shiba-inu",name:"SHIBA INU",group:"AGENT",purpose:"Contexto do ecossistema Shiba Inu."}
   ];
-  function consultRecipient(recipientId,question){
+  var OFFICIAL_AGENT_IDS=["alice","dola","chat","mini","nexus","svt","union","hera","cosmos","bnb","crypycoin","icp","shiba-inu"];
+  function planAgents(question,agentIds){
+    var q=cleanText(question,6000);
+    if(!q) return Promise.reject(new Error("Informe a solicitação para os agentes."));
+    var ids=agentIds==null?null:agentIds;
+    if(ids!==null&&(!Array.isArray(ids)||!ids.length||ids.length>13||ids.some(function(id){return OFFICIAL_AGENT_IDS.indexOf(id)<0;}))) return Promise.reject(new Error("Lista de agentes inválida."));
+    return babyPost("/api/agents/plan",{request:q,agentIds:ids}).then(function(result){
+      return {central:"BABY V13",kind:"AGENT_ROUTING_PLAN",executionStarted:false,plan:result};
+    });
+  }
+  function runAgents(question,agentIds,options){
+    var q=cleanText(question,6000),opts=options||{};
+    if(opts.confirmCost!==true) return Promise.reject(new Error("Execução de modelos exige confirmação explícita de custo por solicitação."));
+    if(!Array.isArray(agentIds)||agentIds.length<1||agentIds.length>3||agentIds.some(function(id){return OFFICIAL_AGENT_IDS.indexOf(id)<0;})) return Promise.reject(new Error("Cada execução aceita de 1 a 3 agentes oficiais."));
+    return babyPost("/api/agents/run",{request:q,agentIds:agentIds,confirmCost:true}).then(function(result){
+      return {central:"BABY V13",kind:"REAL_AGENT_ORCHESTRATION",result:result};
+    });
+  }
+  function consultRecipient(recipientId,question,options){
     var target=recipientIdentities.filter(function(x){return x.id===recipientId;})[0];
     if(!target) return Promise.reject(new Error("Destinatário não reconhecido."));
-    return askIdentity(target,question);
+    if(target.group==="AGENT"){
+      if(options&&options.confirmCost===true) return runAgents(question,[target.id],options);
+      return planAgents(question,[target.id]);
+    }
+    if(target.group==="SECURITY_SENTINEL"){
+      return Promise.resolve({
+        identity:{id:target.id,name:target.name,group:target.group},
+        connected:false,
+        requestSent:false,
+        reason:"O backend registra LUCY como defesa independente, mas não foi localizado um endpoint de inferência próprio da LUCY. Não vou simular resposta nem aprovação da sentinela.",
+        nextStep:"Disponibilizar endpoint autenticado da LUCY ou consumidor de fila próprio."
+      });
+    }
+    return Promise.reject(new Error("Grupo de destinatário sem rota de integração."));
   }
   function askBee(beeId,question){
     var p=bee(beeId);
@@ -300,7 +331,7 @@
     version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
-    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
 })(window);
