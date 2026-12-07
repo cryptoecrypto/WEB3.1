@@ -57,12 +57,11 @@ for(const item of fileIndex.files||[]) {
   if(!fs.existsSync(path.resolve(root,item.path))) errors.push("Inventário aponta para arquivo ausente: "+item.path);
 }
 const expected=[
-  "CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
-  "BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE",
-  "CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.",
-  "WHITE PAPER / CRYPY COIN","CONTATO","BLOG"
+  "CRYPY INFINYT","CRYPY NEWS","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
+  "BIOGRAFIA","MUSEU DIGITAL","ART FIGURE / MARKETPLACE","NFT COLLECTION",
+  "CRYPY-GAMES-ARCADE","BABY-IA","CRYPY-COIN","CONTATO","WHITE PAPER"
 ];
-if(menuManifest.categoryCount!==14||!Array.isArray(menuManifest.groups)||menuManifest.groups.length!==14) errors.push("Catálogo superior não possui 14 categorias.");
+if(menuManifest.categoryCount!==13||!Array.isArray(menuManifest.groups)||menuManifest.groups.length!==13) errors.push("Catálogo superior não possui as 13 áreas oficiais.");
 let previous=-1,total=0;
 const menuPaths=[];
 for(let i=0;i<(menuManifest.groups||[]).length;i++) {
@@ -73,17 +72,19 @@ for(let i=0;i<(menuManifest.groups||[]).length;i++) {
   if(group.count!==group.pages.length) errors.push("Contagem incorreta em "+group.name);
   total+=group.pages.length;
   menuPaths.push(...group.pages);
-  const at=nav.indexOf('label:"'+expected[i]+'"');
-  if(at<0||at<=previous) errors.push("Categoria ausente ou fora de ordem na navegação: "+expected[i]);
-  previous=at;
+  if(group.name!==expected[i]) errors.push("Área ausente ou fora de ordem no catálogo oficial: "+expected[i]);
+  previous=i;
 }
 if(menuManifest.total!==total) errors.push("Total do menu superior não confere.");
 validateEntries(menuPaths,"Menu superior",true);
-if(!nav.includes("crypy-global-runtime.js")||!nav.includes("crypy-dynamic-design.js")||!nav.includes("crypy-3d-calendar.js")||!nav.includes("crypy-menu-superior-13-html.js")) errors.push("Navegação global não carrega todos os módulos compartilhados.");
-if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')||!menuScript.includes('button.textContent')) errors.push("Menu superior não está ligado ao botão MENU e ao catálogo.");
-if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
-if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
-if(!calendar.includes("crypy-events-calendar.json")) errors.push("Calendário global não está ligado aos eventos.");
+const regeditMenuRuntime=fs.readFileSync(path.resolve(root,"../assets/crypy-regedit-menu-runtime.js"),"utf8");
+const homeEntry=fs.readFileSync(path.resolve(root,"../dev/baby-chat-widget.js"),"utf8");
+const treeManifest=JSON.parse(fs.readFileSync(path.resolve(root,"../crypy-tree-main.json"),"utf8"));
+const sharedModules=["crypy-nanobots.js","crypy-bee-evolution.js","crypy-nanobee-cognition.v1.js","crypy-hive-command-panel.js","crypy-rgb-quantum.js","crypy-temas.js","crypy-settings-hub.js","crypy-mobile-menu.js","crypy-regedit-menu-runtime.js"];
+if(sharedModules.some(module=>!nav.includes(module))) errors.push("Navegação global não carrega todos os módulos compartilhados atuais.");
+if(!regeditMenuRuntime.includes("crypy-menu-superior-13-html.json")||!regeditMenuRuntime.includes("crypy-tree-main.json")||!regeditMenuRuntime.includes("EXPLORADOR · REGEDIT")||!regeditMenuRuntime.includes("startsUpper")) errors.push("Menu oficial ou árvore REGEDIT não está ligado ao catálogo/manifesto.");
+if(!homeEntry.includes("crypy-global-nav.js")||!homeEntry.includes("baby-global-chat.js")) errors.push("Ponto de entrada da HOME não carrega navegação e chat BABY.");
+if(treeManifest.schema!=="crypy-web31-tree-v1"||treeManifest.truncated||!Array.isArray(treeManifest.entries)) errors.push("Manifesto da árvore REGEDIT inválido ou incompleto.");
 const publicBabyChatUrl="https://baby-site-auth-production.up.railway.app/chat";
 if(!babyChat.includes(publicBabyChatUrl)||!rootBabyChat.includes(publicBabyChatUrl)||!legacyBabyChat.includes(publicBabyChatUrl)) errors.push("HOME, widget global e rota legada não apontam para o BABY Chat público.");
 if(babyChat.includes("CRYPY-13-CHATBOOTS/chat-global.html")) errors.push("Widget global ainda aponta para o chat legado.");
@@ -93,8 +94,8 @@ if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte das 
 if(!fs.existsSync(path.join(repoRoot,"index.html"))) errors.push("HOME oficial index.html ausente.");
 const indexPages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html"];
 for(const file of indexPages) if(!fs.existsSync(path.join(repoRoot,file))) errors.push("Índice oficial ausente: "+file);
-for(const file of indexPages) if(!nav.includes('file:"'+file+'"')) errors.push("Navegação não lista o índice: "+file);
-if(!nav.includes('name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true')) errors.push("A reserva de LUCY deve ser exibida sem link quebrado.");
+const rootHome=fs.readFileSync(path.join(repoRoot,"index.html"),"utf8");
+if(!rootHome.includes("cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js")) errors.push("HOME oficial não referencia o ponto de entrada global existente.");
 
 if(errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML, reserva LUCY, runtime, design, calendário e BABY conectados.");
+console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs nas 13 áreas oficiais; HDs e módulos internos excluídos; HOME, REGEDIT, árvore de pastas maiúsculas, navegação global e BABY conectados.");

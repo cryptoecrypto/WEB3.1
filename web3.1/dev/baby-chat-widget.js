@@ -12,6 +12,16 @@
     ? script.src
     : new URL("dev/baby-chat-widget.js", location.href).href;
   const chatUrl = "https://baby-site-auth-production.up.railway.app/chat";
+  // A HOME oficial permanece intacta; o widget liga a navegação e o enxame compartilhado.
+  if (!document.querySelector('script[data-crypy-global-nav="true"]')) {
+    const globalNav = document.createElement("script");
+    const globalNavUrl = new URL("../assets/js/crypy-global-nav.js", scriptUrl);
+    globalNavUrl.searchParams.set("v", "20261207-bees13-sync1");
+    globalNav.src = globalNavUrl.href;
+    globalNav.async = true;
+    globalNav.dataset.crypyGlobalNav = "true";
+    (document.head || document.documentElement).appendChild(globalNav);
+  }
   // HOME oficial preservada: o widget existente também aciona o fundo QUANTUM.
   if (!document.querySelector('script[data-crypy-quantum-collider="true"]')) {
     const collider = document.createElement("script");

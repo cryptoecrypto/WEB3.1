@@ -12,6 +12,11 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
   pull_request:
     branches: [main]
     paths:
@@ -24,10 +29,49 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
+  sync-swarm:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/restore-home-regedit-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web3.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar sintaxe do sincronizador do enxame
+        run: node --check scripts/sincronizar-enxame-global.mjs
+      - name: Mapear e aplicar runtime das 13 abelhas em todos os HTMLs públicos
+        run: node scripts/sincronizar-enxame-global.mjs --apply
+      - name: Confirmar cobertura completa e HOME imutável
+        run: |
+          node scripts/sincronizar-enxame-global.mjs --check
+          git -C .. fetch origin main --depth=1
+          git -C .. diff --exit-code FETCH_HEAD HEAD -- index.html
+      - name: Publicar mapa detalhado de cobertura das abelhas
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-bee-coverage-${{ github.run_id }}
+          path: web3.1/assets/data/crypy-bee-coverage.v1.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preservar alterações para aplicação controlada via PR
+        run: echo "Cobertura validada; arquivos HTML serão gravados na branch por commits verificados via API."
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -42,6 +86,7 @@ jobs:
       - name: Verificar sintaxe dos módulos
         run: |
           node --check scripts/sincronizar-crypy-global.mjs
+          node --check scripts/sincronizar-enxame-global.mjs
           node --check scripts/validar-crypy-global.mjs
           node --check scripts/validar-baby-chat-inline.mjs
           node --check assets/js/crypy-global-nav.js

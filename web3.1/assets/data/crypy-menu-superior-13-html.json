@@ -1,8 +1,8 @@
 {
-  "version": "2.0",
-  "generated_at": "2026-12-05T05:22:13.406Z",
-  "categoryCount": 14,
-  "total": 77,
+  "version": "3.1",
+  "generated_at": "2026-12-07",
+  "categoryCount": 13,
+  "total": 74,
   "groups": [
     {
       "id": "m01",
@@ -109,7 +109,155 @@
     },
     {
       "id": "m02",
-      "name": "NFT-COLLECTION",
+      "name": "CRYPY NEWS",
+      "folder": "CRYPY-NEWS",
+      "count": 5,
+      "pages": [
+        {
+          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
+          "label": "CRYPY NEWS MARKET LIVE",
+          "section": "CRYPY-NEWS"
+        },
+        {
+          "path": "CRYPY-NEWS/crypy-news-market-live.html",
+          "label": "CRYPY NEWS MARKET LIVE",
+          "section": "CRYPY-NEWS"
+        },
+        {
+          "path": "CRYPY-NEWS/crypy-news-market-painel.html",
+          "label": "CRYPY NEWS MARKET PAINEL",
+          "section": "CRYPY-NEWS"
+        },
+        {
+          "path": "CRYPY-NEWS/grafico-7-ativos.html",
+          "label": "GRAFICO 7 ATIVOS",
+          "section": "CRYPY-NEWS"
+        },
+        {
+          "path": "CRYPY-NEWS/portal-crypy-news.html",
+          "label": "PORTAL CRYPY NEWS",
+          "section": "CRYPY-NEWS"
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "name": "ESQUADRÃO DAS CORES",
+      "folder": "ESQUADRÃO-DAS-CORES",
+      "count": 4,
+      "pages": [
+        {
+          "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+          "label": "13 SENTINELAS",
+          "section": "ESQUADRÃO-DAS-CORES"
+        },
+        {
+          "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+          "label": "ESQUADRAO DAS CORES",
+          "section": "hq-collection"
+        },
+        {
+          "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
+          "label": "ESQUADRÃO ESPECIAL HQ",
+          "section": "ESQUADRÃO-DAS-CORES"
+        },
+        {
+          "path": "ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html",
+          "label": "TEAM SENTILENA",
+          "section": "ESQUADRÃO-DAS-CORES"
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "name": "CRYPY ACADEMY",
+      "folder": "CRYPY-ACADEMY",
+      "count": 5,
+      "pages": [
+        {
+          "path": "CRYPY-ACADEMY/academia.html",
+          "label": "ACADEMIA",
+          "section": "CRYPY-ACADEMY"
+        },
+        {
+          "path": "CRYPY-ACADEMY/colmeia-conhecimento.html",
+          "label": "COLMEIA CONHECIMENTO",
+          "section": "CRYPY-ACADEMY"
+        },
+        {
+          "path": "CRYPY-ACADEMY/cursos.html",
+          "label": "CURSOS",
+          "section": "CRYPY-ACADEMY"
+        },
+        {
+          "path": "CRYPY-ACADEMY/mapa-cursos.html",
+          "label": "MAPA CURSOS",
+          "section": "CRYPY-ACADEMY"
+        },
+        {
+          "path": "CRYPY-ACADEMY/trilhas-completas.html",
+          "label": "TRILHAS COMPLETAS",
+          "section": "CRYPY-ACADEMY"
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "name": "BIOGRAFIA",
+      "folder": "BIOGRAFIA",
+      "count": 1,
+      "pages": [
+        {
+          "path": "BIOGRAFIA/BIOGRAFIA.html",
+          "label": "BIOGRAFIA",
+          "section": "BIOGRAFIA"
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "name": "MUSEU DIGITAL",
+      "folder": "MUSEU-DIGITAL",
+      "count": 2,
+      "pages": [
+        {
+          "path": "MUSEU-DIGITAL/museu-digital-live.html",
+          "label": "MUSEU DIGITAL LIVE",
+          "section": "MUSEU-DIGITAL"
+        },
+        {
+          "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "label": "MUSEU DIGITAL MV",
+          "section": "MUSEU-DIGITAL"
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "name": "ART FIGURE / MARKETPLACE",
+      "folder": "ART-FIGURE-MARKETPLACE",
+      "count": 3,
+      "pages": [
+        {
+          "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
+          "label": "ART FIGURE",
+          "section": "ART-FIGURE-MARKETPLACE"
+        },
+        {
+          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentinela.html",
+          "label": "ART FIGURE ESQUADRAO SENTINELA",
+          "section": "ART-FIGURE-MARKETPLACE"
+        },
+        {
+          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+          "label": "ESQUADRÃO",
+          "section": "ART-FIGURE-MARKETPLACE"
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "name": "NFT COLLECTION",
       "folder": "NFT-COLLECTION",
       "count": 12,
       "pages": [
@@ -176,176 +324,8 @@
       ]
     },
     {
-      "id": "m03",
-      "name": "ESQUADRÃO DAS CORES",
-      "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 2,
-      "pages": [
-        {
-          "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
-          "label": "ESQUADRAO DAS CORES",
-          "section": "hq-collection"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
-          "label": "ESQUADRÃO ESPECIAL HQ",
-          "section": "ESQUADRÃO-DAS-CORES"
-        }
-      ]
-    },
-    {
-      "id": "m04",
-      "name": "CRYPY ACADEMY",
-      "folder": "CRYPY-ACADEMY",
-      "count": 5,
-      "pages": [
-        {
-          "path": "CRYPY-ACADEMY/academia.html",
-          "label": "ACADEMIA",
-          "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "CRYPY-ACADEMY/colmeia-conhecimento.html",
-          "label": "COLMEIA CONHECIMENTO",
-          "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "CRYPY-ACADEMY/cursos.html",
-          "label": "CURSOS",
-          "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "CRYPY-ACADEMY/mapa-cursos.html",
-          "label": "MAPA CURSOS",
-          "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "CRYPY-ACADEMY/trilhas-completas.html",
-          "label": "TRILHAS COMPLETAS",
-          "section": "CRYPY-ACADEMY"
-        }
-      ]
-    },
-    {
-      "id": "m05",
-      "name": "BIOGRAFIA",
-      "folder": "BIOGRAFIA",
-      "count": 1,
-      "pages": [
-        {
-          "path": "BIOGRAFIA/BIOGRAFIA.html",
-          "label": "BIOGRAFIA",
-          "section": "BIOGRAFIA"
-        }
-      ]
-    },
-    {
-      "id": "m06",
-      "name": "CRYPY NEWS",
-      "folder": "CRYPY-NEWS",
-      "count": 13,
-      "pages": [
-        {
-          "path": "calendar-infinit/calendar-infinity.html",
-          "label": "CALENDAR INFINITY",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/calendar-infinity.html",
-          "label": "CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "calendar-infinit/crypy-calendar-Infinity.html",
-          "label": "CRYPY CALENDAR INFINITY",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
-          "label": "CRYPY CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
-          "label": "CRYPY CALENDAR INFINITY 3D",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "calendar-infinit/crypy-calendar-Infinity2.html",
-          "label": "CRYPY CALENDAR INFINITY2",
-          "section": "calendar-infinit"
-        },
-        {
-          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY NEWS MARKET LIVE"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-live.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-painel.html",
-          "label": "CRYPY NEWS MARKET PAINEL",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-painel/crypy-news-market-painel.html",
-          "label": "CRYPY NEWS MARKET PAINEL",
-          "section": "crypy-news-market-painel"
-        },
-        {
-          "path": "crypy-market-news/grafico-7-ativos.html",
-          "label": "GRAFICO 7 ATIVOS",
-          "section": "crypy-market-news"
-        },
-        {
-          "path": "CRYPY-NEWS/portal-crypy-news.html",
-          "label": "PORTAL CRYPY NEWS",
-          "section": "CRYPY-NEWS"
-        }
-      ]
-    },
-    {
-      "id": "m07",
-      "name": "MUSEU DIGITAL",
-      "folder": "MUSEU-DIGITAL",
-      "count": 1,
-      "pages": [
-        {
-          "path": "MUSEU-DIGITAL/museu-digital-live.html",
-          "label": "MUSEU DIGITAL LIVE",
-          "section": "MUSEU-DIGITAL"
-        }
-      ]
-    },
-    {
-      "id": "m08",
-      "name": "ART-FIGURE / MARKETPLACE",
-      "folder": "ART-FIGURE-MARKETPLACE",
-      "count": 2,
-      "pages": [
-        {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
-          "label": "ART FIGURE",
-          "section": "ART-FIGURE-MARKETPLACE"
-        },
-        {
-          "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
-          "label": "ESQUADRÃO",
-          "section": "ART-FIGURE-MARKETPLACE"
-        }
-      ]
-    },
-    {
       "id": "m09",
-      "name": "CRYPY GAMES-ARCADE",
+      "name": "CRYPY-GAMES-ARCADE",
       "folder": "CRYPY-GAMES-ARCADE",
       "count": 6,
       "pages": [
@@ -383,16 +363,9 @@
     },
     {
       "id": "m10",
-      "name": "CRYPY-SOCIAL",
-      "folder": "CRYPY-SOCIAL",
-      "count": 0,
-      "pages": []
-    },
-    {
-      "id": "m11",
-      "name": "BABY I.A.",
+      "name": "BABY-IA",
       "folder": "BABY-IA",
-      "count": 12,
+      "count": 14,
       "pages": [
         {
           "path": "13-ia-sentinela.html",
@@ -402,6 +375,11 @@
         {
           "path": "BABY-IA/baby-agente-cons.html",
           "label": "BABY AGENTE CONS",
+          "section": "BABY-IA"
+        },
+        {
+          "path": "BABY-IA/baby-home.html",
+          "label": "BABY HOME",
           "section": "BABY-IA"
         },
         {
@@ -418,6 +396,11 @@
           "path": "baby-ia-conectado.html",
           "label": "BABY IA CONECTADO",
           "section": "RAIZ"
+        },
+        {
+          "path": "BABY-IA/BABY LIVE.html",
+          "label": "BABY LIVE",
+          "section": "BABY-IA"
         },
         {
           "path": "BABY-IA/baby-readme/baby-readme.html",
@@ -457,25 +440,20 @@
       ]
     },
     {
-      "id": "m12",
-      "name": "WHITE PAPER / CRYPY COIN",
+      "id": "m11",
+      "name": "CRYPY-COIN",
       "folder": "CRYPY-COIN",
-      "count": 2,
+      "count": 1,
       "pages": [
         {
           "path": "CRYPY-COIN/Crypy-Coin.html",
           "label": "CRYPY COIN",
           "section": "CRYPY-COIN"
-        },
-        {
-          "path": "CRYPY-COIN/white-paper.html",
-          "label": "WHITE PAPER",
-          "section": "CRYPY-COIN"
         }
       ]
     },
     {
-      "id": "m13",
+      "id": "m12",
       "name": "CONTATO",
       "folder": "CONTATO",
       "count": 1,
@@ -488,15 +466,15 @@
       ]
     },
     {
-      "id": "m14",
-      "name": "BLOG",
-      "folder": "BLOG",
+      "id": "m13",
+      "name": "WHITE PAPER",
+      "folder": "CRYPY-COIN",
       "count": 1,
       "pages": [
         {
-          "path": "BLOG/BLOG.html",
-          "label": "BLOG",
-          "section": "BLOG"
+          "path": "CRYPY-COIN/white-paper.html",
+          "label": "WHITE PAPER",
+          "section": "CRYPY-COIN"
         }
       ]
     }
