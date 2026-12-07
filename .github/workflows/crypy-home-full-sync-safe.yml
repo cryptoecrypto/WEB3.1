@@ -30,6 +30,12 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-nanobots.css"
+      - "assets-bee/**"
+      - "dev/micro-clock.js"
+      - "dev/baby-chat-widget.js"
+      - "index9.html"
   workflow_dispatch:
 permissions:
   contents: read
