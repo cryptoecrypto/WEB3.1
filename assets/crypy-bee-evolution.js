@@ -57,6 +57,6 @@
   root.append(status,warning,stats,controls,roster,cloneBox,knowledge,events);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render,{once:true});else render();
- var obs=new MutationObserver(function(){if(document.getElementById("crypy-bee-evolution-root"))render();});
- obs.observe(document.documentElement,{childList:true,subtree:true});
+ var obs=new MutationObserver(function(){if(document.getElementById("crypy-bee-evolution-root")){obs.disconnect();render();}});
+ if(document.getElementById("crypy-bee-evolution-root"))render();else obs.observe(document.documentElement,{childList:true,subtree:true});
 })();
