@@ -19,7 +19,7 @@
   var output=el("pre",{class:"crypy-hive-output","aria-live":"polite"},"Os resultados e estados reais aparecerão aqui.");
   var roster=el("div",{class:"crypy-hive-roster"});
   var recipients=el("div",{class:"crypy-hive-recipients"});
-  var note=el("p",{class:"crypy-hive-note"},"As 13 abelhas consultam o modelo central BABY; não são 13 modelos independentes. A análise completa pode realizar até 13 consultas e exige confirmação. Planejar agentes não os executa. LUCY permanece independente e ainda não possui ponte operacional nesta integração.");
+  var note=el("p",{class:"crypy-hive-note"},"As 13 identidades possuem fichas e imagens próprias. As consultas cognitivas usam o modelo central BABY com memória local individual; não são 13 modelos independentes. Poderes de CCG estão cadastrados como regras de simulação, não movimentam saldo real. A análise completa pode realizar até 13 consultas e exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
   function show(message,data){status.textContent=message;if(data)output.textContent=JSON.stringify(data,function(k,v){if(k==="reply"&&typeof v==="string"&&v.length>1800)return v.slice(0,1800)+"…";return v;},2);}
   function busy(btn,value){[connect,plan,analyze].forEach(function(b){b.disabled=value;});if(btn)btn.textContent=value?"PROCESSANDO…":btn.dataset.label;}
   [connect,plan,analyze].forEach(function(b){b.dataset.label=b.textContent;});
@@ -43,7 +43,7 @@
   });
   hive.identities().forEach(function(b){
    var card=el("article",{class:"crypy-hive-bee"});
-   card.append(el("strong",{},b.name),el("small",{},b.id.toUpperCase()),el("p",{},b.purpose));
+   card.append(el("strong",{},b.name+" · "+(b.role||"Abelha da Colmeia")),el("small",{},b.id.toUpperCase()+" · LVL 0–∞"),el("p",{},b.purpose),el("p",{}, "PODER: "+(b.power||"—")),el("p",{}, "ESPECIAL: "+(b.special||"—")),el("p",{}, "COR: "+(b.color||"—")),el("small",{}, "FRAQUEZA: "+(b.weakness||"—")+" · LIMITE: "+(b.limit||"—")));
    var ask=el("button",{type:"button",class:"crypy-hive-btn"},"CONSULTAR ESTA ABELHA");
    ask.addEventListener("click",function(){
     var q=question.value.trim();if(!q){show("Digite uma solicitação antes de consultar.");return;}
