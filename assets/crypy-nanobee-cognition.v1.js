@@ -369,6 +369,69 @@
       return {version:VERSION,engine:"BABY_CENTRAL_MODEL_PLUS_LOCAL_MEMORY",storage:root.indexedDB?"INDEXEDDB_WITH_FALLBACK":"LOCAL_MEMORY_FALLBACK",totalMemories:selected.length,byBee:identities.map(function(p){return {id:p.id,name:p.name,count:selected.filter(function(r){return r.beeId===p.id;}).length};}).filter(function(x){return !beeId||x.id===beeId;}),networkCalls:babyNetworkCalls,modelInference:"VIA_BABY_BACKEND",babyBridge:"AVAILABLE_IF_SESSION_AND_CORS_VALID"};
     });
   }
+  /* Aprendizagem offline-first: conhecimento validado pode ser replicado entre as 13 identidades.
+   * Não treina pesos de modelo; amplia a base local de conhecimento com proveniência. */
+  function learnHive(input){
+    var data=input||{};
+    if(data.authorized!==true) return Promise.reject(new Error("A expansão compartilhada exige autorização explícita."));
+    var text=cleanText(data.text,12000),title=cleanText(data.title||"Lição compartilhada da Colmeia",180);
+    if(!text) return Promise.reject(new Error("A lição está vazia."));
+    if(looksLikeSecret(text+" "+title)) return Promise.reject(new Error("Possível segredo detectado; lição bloqueada."));
+    var tags=unique((Array.isArray(data.tags)?data.tags:[]).map(function(t){return cleanText(t,48).toLowerCase();}).filter(Boolean)).slice(0,20);
+    var source=cleanText(data.source||"lição validada e autorizada por Sensei",180);
+    var confidence=Math.max(0,Math.min(1,Number(data.confidence==null?0.8:data.confidence)||0));
+    return identities.reduce(function(chain,profile){
+      return chain.then(function(saved){
+        return remember(profile.id,{authorized:true,title:title,text:text,tags:tags.concat(["colmeia-compartilhada"]),source:source,confidence:confidence,kind:"shared_validated_lesson"})
+          .then(function(record){saved.push({beeId:profile.id,memoryId:record.id});return saved;});
+      });
+    },Promise.resolve([])).then(function(saved){
+      return {status:"SHARED_LESSON_STORED_OFFLINE",replicas:saved.length,bees:saved,modelWeightsChanged:false,networkUsed:false};
+    });
+  }
+  function exportHiveMemory(){
+    return exportMemory().then(function(records){
+      return {format:"CRYPY_HIVE_MEMORY_V1",engineVersion:VERSION,exportedAt:Date.now(),records:records};
+    });
+  }
+  function importHiveMemory(bundle,options){
+    var opts=options||{};
+    if(opts.authorized!==true) return Promise.reject(new Error("Importação de conhecimento exige autorização explícita."));
+    if(!bundle||bundle.format!=="CRYPY_HIVE_MEMORY_V1"||!Array.isArray(bundle.records)) return Promise.reject(new Error("Pacote de memória CRYPY inválido."));
+    var imported=0,skipped=0;
+    return allRecords().then(function(existing){
+      var known=Object.create(null);existing.forEach(function(r){known[r.id]=true;});
+      return bundle.records.reduce(function(chain,r){
+        return chain.then(function(){
+          if(!r||!r.id||known[r.id]||!identities.some(function(p){return p.id===r.beeId;})||
+             r.approvedByUser!==true||!cleanText(r.text,12000)||looksLikeSecret(String(r.text)+" "+String(r.title||""))){skipped++;return;}
+          var safe={id:cleanText(r.id,100),beeId:r.beeId,beeName:bee(r.beeId).name,title:cleanText(r.title,180),
+            text:cleanText(r.text,12000),tags:unique((Array.isArray(r.tags)?r.tags:[]).map(function(t){return cleanText(t,48).toLowerCase();}).filter(Boolean)).slice(0,20),
+            source:cleanText(r.source||"importação de memória",180),confidence:Math.max(0,Math.min(1,Number(r.confidence)||0)),
+            kind:cleanText(r.kind||"imported_memory",40),createdAt:Number(r.createdAt)||Date.now(),version:1,approvedByUser:true};
+          return putRecord(safe).then(function(){known[safe.id]=true;imported++;});
+        });
+      },Promise.resolve()).then(function(){return {status:"OFFLINE_MEMORY_IMPORT_COMPLETE",imported:imported,skipped:skipped,networkUsed:false};});
+    });
+  }
+  function offlineThink(beeId,question,options){
+    return think(beeId,question,options).then(function(result){
+      result.offlineCapable=true;
+      result.modelInference=false;
+      result.mode="LOCAL_EVIDENCE_ONLY";
+      result.note="Resposta baseada somente nas memórias locais; nenhum modelo externo foi chamado.";
+      return result;
+    });
+  }
+  function evolutionStatus(){
+    return stats().then(function(s){
+      return {engine:VERSION,mode:"OFFLINE_FIRST_KNOWLEDGE_GROWTH",bees:identities.length,
+        totalMemories:s.totalMemories,byBee:s.byBee,offlineRecall:true,offlineLearning:true,
+        sharedLearning:true,automaticModelTraining:false,continuousWhenDeviceOff:false,
+        storageLimit:"Limitado ao espaço disponível no navegador/dispositivo; não é infinito físico.",
+        crossDeviceSync:"Exportar/importar pacote de memória até existir sincronização autenticada no servidor."};
+    });
+  }
   function forget(beeId,memoryId){
     bee(beeId);
     return allRecords().then(function(records){
@@ -385,6 +448,8 @@
     version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
+    learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
+    offlineThink:offlineThink,evolutionStatus:evolutionStatus,
     connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
