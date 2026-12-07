@@ -7,7 +7,7 @@
   "use strict";
   if(root.CRYPY_NANOBEE_COGNITION) return;
 
-  var VERSION="1.1.0";
+  var VERSION="1.2.0";
   var DB_NAME="crypy-nanobee-cognition";
   var DB_VERSION=1;
   var STORE="records";
@@ -435,6 +435,127 @@
         crossDeviceSync:"Exportar/importar pacote de memória até existir sincronização autenticada no servidor."};
     });
   }
+  /* 13 motores funcionais por identidade: 13 x 13 = 169 instâncias registradas.
+   * Motores locais e determinísticos; ações persistentes exigem autorização explícita.
+   * Não representam 169 modelos neurais independentes nem treinam pesos automaticamente. */
+  var motorDefinitions=[
+    {id:"creativity",name:"Criatividade",description:"Gera alternativas e combinações de ideias a partir da especialidade da abelha.",capability:"IDEATION"},
+    {id:"resilience",name:"Resiliência",description:"Classifica falhas e propõe recuperação com até três tentativas seguras.",capability:"BOUNDED_RECOVERY"},
+    {id:"memory",name:"Memória",description:"Consulta ou registra memórias individuais com autorização.",capability:"INDIVIDUAL_MEMORY"},
+    {id:"learning",name:"Aprendizagem",description:"Registra lições validadas sem alterar pesos de modelos.",capability:"VALIDATED_LEARNING"},
+    {id:"reasoning",name:"Raciocínio",description:"Relaciona a pergunta às evidências locais e explicita lacunas.",capability:"EVIDENCE_REASONING"},
+    {id:"planning",name:"Planejamento",description:"Divide objetivos em etapas, dependências e critérios de conclusão.",capability:"TASK_PLANNING"},
+    {id:"perception",name:"Percepção",description:"Extrai sinais, termos e domínios relevantes da solicitação.",capability:"SIGNAL_EXTRACTION"},
+    {id:"communication",name:"Comunicação",description:"Organiza mensagens e relatórios claros para a Colmeia.",capability:"MESSAGE_COMPOSITION"},
+    {id:"collaboration",name:"Colaboração",description:"Prepara cooperação entre abelhas e compartilha lições somente autorizadas.",capability:"AUTHORIZED_COLLABORATION"},
+    {id:"adaptation",name:"Adaptação",description:"Propõe ajustes com base em resultados e condições observadas.",capability:"ADAPTIVE_PROPOSALS"},
+    {id:"verification",name:"Verificação",description:"Confere origem, aprovação e confiança das evidências recebidas.",capability:"EVIDENCE_VALIDATION"},
+    {id:"security",name:"Defesa e Segurança",description:"Bloqueia sinais comuns de segredo e exige autorização para ações persistentes.",capability:"LOCAL_SAFETY_GUARDS"},
+    {id:"evolution",name:"Evolução",description:"Acompanha memória, crescimento e estado evolutivo sem prometer auto-treinamento.",capability:"GROWTH_TELEMETRY"}
+  ];
+  function motorCatalog(){return motorDefinitions.map(function(m){return Object.assign({},m);});}
+  function motorMatrix(){
+    return identities.map(function(profile){
+      return {beeId:profile.id,beeName:profile.name,specialty:profile.purpose,motorCount:motorDefinitions.length,
+        motors:motorDefinitions.map(function(m){return {id:m.id,instanceId:profile.id+"::"+m.id,name:m.name,
+          description:m.description,capability:m.capability,status:"REGISTERED_LOCAL",specialty:profile.role,domains:profile.domains.slice()};})};
+    });
+  }
+  function motorStatus(){
+    var matrix=motorMatrix();
+    return {version:"1.0.0",beeCount:matrix.length,motorsPerBee:motorDefinitions.length,
+      totalInstances:matrix.length*motorDefinitions.length,registeredInstances:matrix.length*motorDefinitions.length,
+      mode:"LOCAL_DETERMINISTIC_MOTORS_WITH_BABY_CENTRAL_MODEL_OPTION",
+      automaticWeightTraining:false,externalActionsAutomatic:false,
+      byBee:matrix.map(function(row){return {beeId:row.beeId,beeName:row.beeName,motorCount:row.motorCount};})};
+  }
+  function runMotor(beeId,motorId,input){
+    var profile=bee(beeId),data=input||{},question=cleanText(data.question||data.goal||data.text||"Objetivo não informado.",3000);
+    var motor=motorDefinitions.filter(function(m){return m.id===motorId;})[0];
+    if(!motor) return Promise.reject(new Error("Motor não reconhecido: "+motorId));
+    var result;
+    switch(motorId){
+      case "creativity":{
+        var terms=unique(tokens(question)).slice(0,8),domain=profile.domains.slice(0,4);
+        result={ideas:["Aplicar "+profile.role+" para resolver: "+question,
+          "Combinar "+(domain[0]||profile.name)+" com "+(terms[0]||"o objetivo")+" e validar em pequena escala.",
+          "Criar uma alternativa de baixo risco usando "+(domain[1]||"a especialidade da abelha")+".",
+          "Transformar o resultado observado em uma lição reutilizável pela Colmeia."],
+          method:"SPECIALTY_COMBINATION_HEURISTIC",generatedByModel:false};break;
+      }
+      case "resilience":{
+        var retryLimit=Math.max(0,Math.min(3,Number(data.maxRetries==null?2:data.maxRetries)||0)),idempotent=data.idempotent===true;
+        result={failure:cleanText(data.error||question,500),failureDetected:!!cleanText(data.error||"",500),
+          recoveryPlan:["Preservar o estado atual e registrar a falha.","Verificar dependências e a causa provável."],
+          retryPolicy:{maxRetries:retryLimit,allowed:idempotent&&retryLimit>0,requiresIdempotency:idempotent,
+            note:"O motor propõe a política; não repete chamadas externas nem altera sistemas automaticamente."},
+          fallback:"Usar somente rota alternativa previamente autorizada; caso contrário, pausar e solicitar revisão."};break;
+      }
+      case "memory":{
+        if(data.action==="remember") return remember(beeId,{authorized:data.authorized===true,title:data.title||"Registro do motor de memória",
+          text:data.text||question,tags:data.tags||["motor-memoria"],source:data.source||"motor local da "+profile.name})
+          .then(function(record){return {motor:motor.name,bee:profile.name,action:"MEMORY_SAVED",recordId:record.id,networkUsed:false};});
+        return recall(beeId,question,data.limit||5).then(function(records){return {motor:motor.name,bee:profile.name,action:"MEMORY_RECALL",records:records,matched:records.length};});
+      }
+      case "learning":
+        return learn(beeId,{authorized:data.authorized===true,title:data.title||"Lição validada · "+profile.name,
+          text:data.text||question,tags:(data.tags||[]).concat(["motor-aprendizagem"]),source:data.source||"motor local; validação solicitada"})
+          .then(function(lesson){return {motor:motor.name,bee:profile.name,lesson:lesson,modelWeightsChanged:false};});
+      case "reasoning":
+        return offlineThink(beeId,question,{limit:data.limit||5}).then(function(thought){return {motor:motor.name,bee:profile.name,result:thought};});
+      case "planning":
+        result={goal:question,steps:[
+          {step:1,action:"Definir resultado esperado e limites de autorização.",done:false},
+          {step:2,action:"Reunir contexto e evidências da especialidade "+profile.role+".",done:false},
+          {step:3,action:"Executar apenas a etapa local ou previamente aprovada.",done:false},
+          {step:4,action:"Verificar resultado, registrar falhas e documentar a conclusão.",done:false}
+        ],dependencies:profile.domains.slice(),executionStarted:false};break;
+      case "perception":{
+        var words=unique(tokens(question));
+        result={signals:words,matchedDomains:profile.domains.filter(function(d){return words.indexOf(tokens(d)[0])>=0;}),
+          beeSpecialty:profile.purpose,unknowns:words.length?[]:["Nenhum termo útil foi identificado."],source:"USER_INPUT",networkUsed:false};break;
+      }
+      case "communication":
+        result={draft:"A "+profile.name+" ("+profile.role+") informa: "+question,
+          summary:"Objetivo recebido e organizado para a Colmeia.",recipient:data.recipient||"COLMEIA CRYPY",
+          requiresHumanReview:true,sent:false};break;
+      case "collaboration":
+        if(!data.toBeeId) return Promise.resolve({motor:motor.name,bee:profile.name,status:"COLLABORATION_PROPOSAL",
+          proposal:"Compartilhar uma lição validada de "+profile.name+" com uma abelha destinatária.",
+          requiresRecipient:true,requiresAuthorization:true,shared:false});
+        return shareValidatedLesson(beeId,data.toBeeId,data.text||question,{authorized:data.authorized===true})
+          .then(function(shared){return {motor:motor.name,bee:profile.name,result:shared};});
+      case "adaptation":
+        result={observedOutcome:cleanText(data.outcome||"Resultado ainda não informado.",500),
+          proposedAdjustments:["Reordenar as etapas conforme a evidência observada.","Reduzir o escopo quando houver falha ou incerteza.","Manter a especialidade "+profile.role+" como critério de decisão."],
+          applied:false,requiresReview:true};break;
+      case "verification":{
+        var evidence=Array.isArray(data.evidence)?data.evidence:[];
+        var checked=evidence.map(function(item){var e=item||{};return {source:cleanText(e.source||"",180),
+          hasSource:!!cleanText(e.source||"",180),approved:e.approved===true,
+          confidence:Math.max(0,Math.min(1,Number(e.confidence)||0)),
+          valid:!!cleanText(e.source||"",180)&&e.approved===true&&Number(e.confidence)>=0.5};});
+        result={checked:checked,total:checked.length,valid:checked.filter(function(e){return e.valid;}).length,
+          verdict:checked.length&&checked.every(function(e){return e.valid;})?"EVIDENCE_CHECK_PASSED":"MORE_EVIDENCE_OR_APPROVAL_REQUIRED",
+          noEvidence:checked.length===0};break;
+      }
+      case "security":{
+        var inspected=cleanText(data.text||question,12000),secret=looksLikeSecret(inspected);
+        result={scan:"LOCAL_PATTERN_CHECK",possibleSecretDetected:secret,
+          status:secret?"BLOCKED_POSSIBLE_SECRET":"NO_COMMON_SECRET_PATTERN_DETECTED",
+          authorized:data.authorized===true,externalActionAllowed:false,
+          rules:["Não guardar senhas, tokens ou chaves privadas.","Ações persistentes exigem autorização explícita.","Nenhuma permissão externa é concedida por este motor."]};break;
+      }
+      case "evolution":
+        return Promise.all([stats(beeId),evolutionStatus()]).then(function(values){return {
+          motor:motor.name,bee:profile.name,individual:{memories:values[0].totalMemories,storage:values[0].storage},
+          hive:{bees:values[1].bees,totalMemories:values[1].totalMemories,offlineRecall:values[1].offlineRecall},
+          modelWeightsChanged:false,automaticEvolution:false,
+          note:"A evolução registrada é crescimento de conhecimento e métricas; não é auto-treinamento de pesos."};});
+      default:return Promise.reject(new Error("Motor sem implementação: "+motorId));
+    }
+    return Promise.resolve({motor:motor.name,bee:profile.name,instanceId:profile.id+"::"+motor.id,result:result});
+  }
   function forget(beeId,memoryId){
     bee(beeId);
     return allRecords().then(function(records){
@@ -453,6 +574,7 @@
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
     learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
     offlineThink:offlineThink,evolutionStatus:evolutionStatus,
+    motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,runMotor:runMotor,
     connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
