@@ -21,3 +21,10 @@
 @keyframes crypyBeePulse{0%,100%{opacity:1}50%{opacity:.72}}
 @media(prefers-reduced-motion:reduce){.crypy-nanobee .wing,.crypy-nanobee .bee-core{animation:none!important}}
 @media(max-width:600px){#crypy-nanobot-toggle{right:9px;bottom:9px;padding:9px 11px}#crypy-nanobot-panel{right:8px;bottom:52px;width:calc(100vw - 16px)}}
+
+/* Cursores seta: rastro cinético, brilho RGB e sombra */
+#crypy-custom-cursor{transform-origin:4px 4px;animation:crypyCursorGlow 2.8s ease-in-out infinite}
+#crypy-custom-cursor svg{display:block;width:40px;height:40px;overflow:visible;filter:drop-shadow(0 2px 2px #000b)}
+@keyframes crypyCursorGlow{0%,100%{filter:drop-shadow(0 0 4px #00eaff) drop-shadow(0 0 9px #ff35d388)}33%{filter:drop-shadow(0 0 7px #39ff14) drop-shadow(0 0 15px #00eaff88)}66%{filter:drop-shadow(0 0 7px #ff35d3) drop-shadow(0 0 14px #8d5cffaa)}}
+@media(prefers-reduced-motion:reduce){#crypy-custom-cursor{animation:none!important}}
+@media(pointer:coarse){#crypy-custom-cursor{display:none!important}}
