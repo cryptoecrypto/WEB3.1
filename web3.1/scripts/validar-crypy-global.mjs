@@ -79,7 +79,7 @@ for(let i=0;i<(menuManifest.groups||[]).length;i++) {
 }
 if(menuManifest.total!==total) errors.push("Total do menu superior não confere.");
 validateEntries(menuPaths,"Menu superior",true);
-if(!nav.includes("crypy-global-runtime.js")||!nav.includes("crypy-dynamic-design.js")||!nav.includes("crypy-3d-calendar.js")||!nav.includes("crypy-menu-superior-13-html.js")) errors.push("Navegação global não carrega todos os módulos compartilhados.");
+if(!nav.includes("crypy-nanobots.js")||!nav.includes("crypy-bee-evolution.js")||!nav.includes("crypy-nanobee-cognition.v1.js")||!nav.includes("crypy-hive-command-panel.js")||!nav.includes("crypy-rgb-quantum.js")||!nav.includes("crypy-temas.js")||!nav.includes("crypy-settings-hub.js")||!nav.includes("crypy-mobile-menu.js")) errors.push("Navegação global não carrega todos os módulos compartilhados declarados.");
 if(!menuScript.includes("crypy-menu-superior-13-html.json")||!menuScript.includes('textContent = String(index + 1).padStart(2, "0")')||!menuScript.includes('button.textContent')) errors.push("Menu superior não está ligado ao botão MENU e ao catálogo.");
 if(!runtime.includes("baby-global-chat.js")) errors.push("Runtime global não carrega o chat BABY.");
 if(!dynamic.includes("crypy-design-calendar.json")) errors.push("Design diário não está ligado ao calendário.");
