@@ -103,8 +103,8 @@
       const panel = document.getElementById("crypy-settings-hub");
       if (settings && panel) {
         if (panel.dataset.open !== "true") settings.click();
-        const tab = panel.querySelector('[data-tab="visual"]');
-        if (tab) tab.click();
+        const leaf = panel.querySelector('[data-settings-item="themes"]');
+        if (leaf) leaf.click();
         return true;
       }
       return false;
