@@ -22,7 +22,8 @@
   {id:"quantum",nome:"Quantum",accent:"#80ff70",bg:"#050914"},
   {id:"matrix",nome:"Matrix",accent:"#00ff88",bg:"#020a06"},
   {id:"ember",nome:"Ember",accent:"#ff7147",bg:"#120704"},
-  {id:"galaxy",nome:"Galaxy",accent:"#72a7ff",bg:"#080617"}
+  {id:"galaxy",nome:"Galaxy",accent:"#72a7ff",bg:"#080617"},
+  {id:"nexus",nome:"NEXUS",accent:"#00e5ff",bg:"#050811"}
  ];
  var KEY="crypy-tema", DEFAULT="padrao";
  function find(id){for(var i=0;i<TEMAS.length;i++){if(TEMAS[i].id===id)return TEMAS[i];}return null;}
