@@ -16,7 +16,39 @@ const layer=doc.createElement("div");layer.id="crypy-nanobee-layer";layer.setAtt
 const beeProfiles=[
 {name:"MEL",file:"bee1.jpeg"},{name:"VIVA",file:"bee2.jpeg"},{name:"LUA",file:"bee3.jpeg"},{name:"FLOR",file:"bee4.jpeg"},{name:"FAÍSCA",file:"bee5.jpeg"},{name:"ECO",file:"bee6.jpeg"},{name:"LIA",file:"bee7.jpeg"},{name:"BIT",file:"bee8.jpeg"},{name:"PRISMA",file:"bee9.jpeg"},{name:"NOVA",file:"bee10.jpeg"},{name:"AURA",file:"bee11.jpeg"},{name:"LUCY",file:"bee12.jpeg"},{name:"BABY",file:"bee13.jpeg"}
 ];
-const bees=beeProfiles.map((p,i)=>{const el=doc.createElement("img");el.className="crypy-nanobee";el.alt="";el.title=p.name+" · LVL 0–∞";el.dataset.bee=p.name;el.src="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/assets-bee/"+p.file;el.decoding="async";el.draggable=false;el.style.width=(i===12?18:i===11?16:13+(i%3))+"px";el.style.height="auto";el.style.maxWidth="18px";el.style.maxHeight="18px";layer.append(el);return{x:0,y:0,tx:0,ty:0,el,offset:i*1.13,speed:i===12?.11:i===11?.085:.035+(i%4)*.006,name:p.name}});
+const beeDialog=doc.createElement("section");beeDialog.id="crypy-bee-cognition-dialog";beeDialog.hidden=true;beeDialog.setAttribute("role","dialog");beeDialog.setAttribute("aria-modal","true");beeDialog.setAttribute("aria-labelledby","crypy-bee-dialog-title");
+beeDialog.innerHTML='<div class="crypy-bee-dialog-card"><button type="button" class="crypy-bee-dialog-close" aria-label="Fechar">×</button><p class="crypy-bee-dialog-kicker">COLMEIA CRYPY · IDENTIDADE OPERACIONAL</p><h2 id="crypy-bee-dialog-title"></h2><p class="crypy-bee-dialog-role"></p><label for="crypy-bee-dialog-question">MISSÃO / PERGUNTA</label><textarea id="crypy-bee-dialog-question" rows="3" maxlength="1000" placeholder="Converse com esta abelha..."></textarea><div class="crypy-bee-dialog-actions"><button type="button" class="crypy-bee-dialog-ask">CONSULTAR CÉREBRO</button><button type="button" class="crypy-bee-dialog-save" disabled>GUARDAR LIÇÃO</button></div><div class="crypy-bee-dialog-status" role="status">Memória individual pronta para consulta.</div><pre class="crypy-bee-dialog-result">Aguardando uma pergunta.</pre><small class="crypy-bee-dialog-foot">Respostas locais usam memórias e evidências. Quando disponível, BABY V13 pode responder pela ponte interna autorizada. Nenhuma ação de produção é executada aqui.</small></div>';
+doc.body.append(beeDialog);
+const beeDialogTitle=beeDialog.querySelector("#crypy-bee-dialog-title"),beeDialogRole=beeDialog.querySelector(".crypy-bee-dialog-role"),beeDialogQuestion=beeDialog.querySelector("#crypy-bee-dialog-question"),beeDialogStatus=beeDialog.querySelector(".crypy-bee-dialog-status"),beeDialogResult=beeDialog.querySelector(".crypy-bee-dialog-result"),beeDialogAsk=beeDialog.querySelector(".crypy-bee-dialog-ask"),beeDialogSave=beeDialog.querySelector(".crypy-bee-dialog-save");
+let selectedBee=null,lastBeeResult=null;
+function closeBeeDialog(){beeDialog.hidden=true;lastBeeResult=null;beeDialogSave.disabled=true}
+beeDialog.querySelector(".crypy-bee-dialog-close").addEventListener("click",closeBeeDialog);
+beeDialog.addEventListener("click",function(e){if(e.target===beeDialog)closeBeeDialog()});
+doc.addEventListener("keydown",function(e){if(e.key==="Escape"&&!beeDialog.hidden)closeBeeDialog()});
+function openBeeProfile(profile,index){
+ selectedBee={profile:profile,id:"abe-"+String(index+1).padStart(2,"0")};
+ beeDialogTitle.textContent=profile.name;
+ beeDialogRole.textContent=(window.CRYPY_NANOBEE_COGNITION&&window.CRYPY_NANOBEE_COGNITION.identities[index]&&window.CRYPY_NANOBEE_COGNITION.identities[index].purpose)||"Abelha especialista da Colmeia";
+ beeDialogQuestion.value="";beeDialogResult.textContent="Pronta para receber uma missão.";beeDialogStatus.textContent="Identidade "+selectedBee.id+" · memória individual";beeDialog.hidden=false;beeDialogQuestion.focus();
+}
+beeDialogAsk.addEventListener("click",function(){
+ const question=beeDialogQuestion.value.trim();if(!selectedBee||!question){beeDialogStatus.textContent="Escreva uma pergunta ou missão.";return}
+ const hive=window.CRYPY_NANOBEE_COGNITION;if(!hive){beeDialogStatus.textContent="Motor cognitivo ainda está carregando.";return}
+ beeDialogAsk.disabled=true;beeDialogSave.disabled=true;beeDialogStatus.textContent="Consultando a memória individual e a ponte BABY V13…";
+ const fallback=()=>hive.think(selectedBee.id,question).then(function(r){return {reply:r.answer,localEvidence:r.evidence||[],mode:r.mode,localOnly:true,gaps:r.gaps||[],nextStep:r.nextStep||""}});
+ const request=typeof hive.askBee==="function"?hive.askBee(selectedBee.id,question).catch(fallback):fallback();
+ request.then(function(result){lastBeeResult={question:question,result:result};beeDialogResult.textContent=(result.reply||result.answer||"Consulta concluída.")+"\n\n"+(result.localEvidence||result.evidence||[]).map(function(x,i){return (i+1)+". "+(x.title||"Memória local")+": "+(x.text||"");}).join("\n")+"\n\nModo: "+(result.mode||"BABY_V13_BRIDGE")+(result.localOnly?" · fallback local":"");beeDialogStatus.textContent=result.localOnly?"Consulta concluída pelo motor local; sem modelo generativo.":"Consulta concluída pela ponte interna BABY V13.";beeDialogSave.disabled=false;})
+ .catch(function(error){beeDialogStatus.textContent="Falha na consulta: "+(error&&error.message||"erro desconhecido");beeDialogResult.textContent="A pergunta não foi processada. Tente novamente quando o motor estiver disponível.";})
+ .finally(function(){beeDialogAsk.disabled=false});
+});
+beeDialogSave.addEventListener("click",function(){
+ if(!selectedBee||!lastBeeResult)return;const hive=window.CRYPY_NANOBEE_COGNITION;if(!hive)return;
+ const textValue="Pergunta: "+lastBeeResult.question+"\nConclusão: "+(lastBeeResult.result.reply||lastBeeResult.result.answer||"");
+ hive.remember(selectedBee.id,{authorized:true,title:"Lição validada · "+selectedBee.profile.name,text:textValue,source:"interface individual da abelha / confirmação do Sensei",tags:["colmeia","aprendizagem-validada",selectedBee.profile.name.toLowerCase()],kind:"validated_lesson"})
+ .then(function(){beeDialogStatus.textContent="Lição registrada na memória individual." ;beeDialogSave.disabled=true;})
+ .catch(function(error){beeDialogStatus.textContent="Não foi possível guardar: "+error.message;});
+});
+const bees=beeProfiles.map((p,i)=>{const el=doc.createElement("img");el.className="crypy-nanobee";el.alt=p.name+" · abrir interface da abelha";el.title=p.name+" · abrir interface cognitiva";el.setAttribute("role","button");el.setAttribute("tabindex","0");el.dataset.bee=p.name;el.src="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/assets-bee/"+p.file;el.decoding="async";el.draggable=false;el.addEventListener("click",function(e){e.stopPropagation();openBeeProfile(p,i)});el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openBeeProfile(p,i)}});el.style.width=(i===12?18:i===11?16:13+(i%3))+"px";el.style.height="auto";el.style.maxWidth="18px";el.style.maxHeight="18px";layer.append(el);return{x:0,y:0,tx:0,ty:0,el,offset:i*1.13,speed:i===12?.11:i===11?.085:.035+(i%4)*.006,name:p.name}});
 doc.body.append(layer);
 const toggle=doc.createElement("button");toggle.id="crypy-nanobot-toggle";toggle.type="button";
 const panel=doc.createElement("section");panel.id="crypy-nanobot-panel";panel.setAttribute("aria-label","Controle dos nanobots e cursores");
