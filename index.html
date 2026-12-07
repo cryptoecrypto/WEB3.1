@@ -2327,13 +2327,16 @@ const palettes=[
 {name:"12 · Solar Flare",bg:"#160904",surface:"#2b1409",panel:"#1c0d05",text:"#fff2e8",muted:"#d2a58b",accent:"#ff7a18",accent2:"#ffd166",line:"#75401f"}
 ];
 const layouts=["01 · Fullscreen HUD","02 · Editorial central","03 · Grade modular","04 · Dashboard amplo","05 · Minimal foco","06 · Compacto técnico","07 · Painel trader","08 · Arena gamer","09 · Cartões premium","10 · Imersivo edge","11 · Colmeia assimétrica","12 · Portal cinema"];
-let state={palette:3,layout:1,custom:null};
+let state={palette:3,layout:4,autoLayout:true,custom:null};
 try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+if(state.autoLayout)state.layout=4;
 function apply(doc,save){
 const p=state.custom||palettes[state.palette]||palettes[3],root=doc.documentElement,body=doc.body;
+const view=doc.defaultView||window,compact=view.matchMedia?view.matchMedia("(max-width: 767px)").matches:false;
+const activeLayout=state.autoLayout?(compact?9:4):state.layout;
 for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,panel:p.panel,text:p.text,muted:p.muted,accent:p.accent,accent2:p.accent2,line:p.line}))root.style.setProperty("--crypy-"+k,v);
 body.classList.forEach(c=>{if(/^crypy-layout-\d+$/.test(c))body.classList.remove(c)});
-body.classList.add("crypy-layout-"+String(state.layout).padStart(2,"0"));
+body.classList.add("crypy-layout-"+String(activeLayout).padStart(2,"0"));
 if(save){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 }
 
@@ -2344,13 +2347,14 @@ window.addEventListener("storage",event=>{if(event.key!==key||!event.newValue)re
 apply(document,false);
 const toggle=document.createElement("button");toggle.id="crypy-global-theme-toggle";toggle.type="button";toggle.textContent="TEMA GLOBAL";
 const panel=document.createElement("aside");panel.id="crypy-global-theme-panel";panel.setAttribute("aria-label","Personalização global da Colmeia");
-panel.innerHTML='<h2>PAINEL GLOBAL · COLMEIA WEB3.1</h2><p>Escolha uma combinação de cores e um layout. As alterações podem ser personalizadas e salvas.</p><div class="crypy-theme-section"><strong>12 TEMAS DE CORES</strong><div class="crypy-theme-grid" id="crypy-palettes"></div></div><div class="crypy-theme-section"><strong>12 LAYOUTS DIFERENTES</strong><div class="crypy-theme-layouts" id="crypy-layouts"></div></div><div class="crypy-theme-section"><strong>EDITOR DE CORES</strong><div class="crypy-theme-editors" id="crypy-editors"></div></div><button id="crypy-theme-save" type="button">SALVAR TEMA E LAYOUT</button><div id="crypy-theme-feedback" role="status"></div>';
+panel.innerHTML='<h2>PAINEL GLOBAL · COLMEIA WEB3.1</h2><p>Escolha uma combinação de cores e um layout. As alterações podem ser personalizadas e salvas.</p><button id="crypy-layout-auto" type="button">MODO AUTOMÁTICO · 04 DESKTOP / 09 MOBILE</button><div class="crypy-theme-section"><strong>12 TEMAS DE CORES</strong><div class="crypy-theme-grid" id="crypy-palettes"></div></div><div class="crypy-theme-section"><strong>12 LAYOUTS DIFERENTES</strong><div class="crypy-theme-layouts" id="crypy-layouts"></div></div><div class="crypy-theme-section"><strong>EDITOR DE CORES</strong><div class="crypy-theme-editors" id="crypy-editors"></div></div><button id="crypy-theme-save" type="button">SALVAR TEMA E LAYOUT</button><div id="crypy-theme-feedback" role="status"></div>';
 document.body.append(toggle,panel);
 toggle.addEventListener("click",()=>panel.dataset.open=panel.dataset.open!=="true"?"true":"false");
 const paletteBox=panel.querySelector("#crypy-palettes"),layoutBox=panel.querySelector("#crypy-layouts"),editors=panel.querySelector("#crypy-editors");
 function render(){
 paletteBox.replaceChildren();palettes.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-choice";b.setAttribute("aria-pressed",String(state.palette===i&&!state.custom));const sw=document.createElement("span");sw.className="crypy-theme-swatch";sw.style.background="linear-gradient(120deg,"+p.accent+" 0 48%,"+p.bg+" 48% 100%)";const t=document.createElement("span");t.textContent=p.name;b.append(sw,t);b.addEventListener("click",()=>{state.palette=i;state.custom=null;applyEverywhere(false);render()});paletteBox.append(b)});
-layoutBox.replaceChildren();layouts.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-layout";b.setAttribute("aria-pressed",String(state.layout===i+1));b.textContent=name;b.addEventListener("click",()=>{state.layout=i+1;applyEverywhere(false);render()});layoutBox.append(b)});
+const autoButton=panel.querySelector("#crypy-layout-auto");autoButton.setAttribute("aria-pressed",String(!!state.autoLayout));autoButton.onclick=()=>{state.autoLayout=true;state.layout=4;applyEverywhere(false);render()};
+layoutBox.replaceChildren();layouts.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-layout";b.setAttribute("aria-pressed",String(!state.autoLayout&&state.layout===i+1));b.textContent=name;b.addEventListener("click",()=>{state.layout=i+1;state.autoLayout=false;applyEverywhere(false);render()});layoutBox.append(b)});
 editors.replaceChildren();const p=state.custom||palettes[state.palette]||palettes[3];[["Fundo","bg"],["Superfície","surface"],["Painel","panel"],["Texto","text"],["Texto secundário","muted"],["Destaque","accent"],["Destaque 2","accent2"],["Bordas","line"]].forEach(([label,k])=>{const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="color";input.value=p[k];input.addEventListener("input",()=>{state.custom={...(state.custom||p),[k]:input.value};applyEverywhere(false)});l.append(input);editors.append(l)});
 }
 render();
