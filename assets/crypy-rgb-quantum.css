@@ -1,0 +1,46 @@
+/* CRYPY WEB3.1 — PAINEL RGB QUANTUM GLOBAL */
+:root{
+  --crypy-rgb-primary:#39ff88;
+  --crypy-rgb-secondary:#00d9ff;
+  --crypy-rgb-tertiary:#b84dff;
+  --crypy-rgb-bg:#000000;
+  --crypy-rgb-glow:0.42;
+  --crypy-rgb-gradient:linear-gradient(125deg,var(--crypy-rgb-primary),var(--crypy-rgb-secondary),var(--crypy-rgb-tertiary));
+  --crypy-rgb-ink:var(--crypy-text,#eafff0);
+}
+html.crypy-rgb-active body{
+  background-color:var(--crypy-rgb-bg)!important;
+  background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--crypy-rgb-primary) 12%,transparent),transparent 42%),radial-gradient(ellipse at 90% 8%,color-mix(in srgb,var(--crypy-rgb-secondary) 10%,transparent),transparent 38%);
+  color:var(--crypy-rgb-ink);
+}
+html.crypy-rgb-active :is(a,[role="link"]){color:var(--crypy-rgb-primary)}
+html.crypy-rgb-active :is(button,[role="button"],.btn,.button){border-color:color-mix(in srgb,var(--crypy-rgb-primary) 72%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--crypy-rgb-primary) calc(var(--crypy-rgb-glow)*22%),transparent)}
+html.crypy-rgb-active :is(input,select,textarea):focus{outline:1px solid var(--crypy-rgb-secondary);box-shadow:0 0 0 3px color-mix(in srgb,var(--crypy-rgb-secondary) 20%,transparent)}
+html.crypy-rgb-active :is(.panel,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"],[class*="surface"],[class*="Surface"]){border-color:color-mix(in srgb,var(--crypy-rgb-primary) 48%,var(--crypy-line,#173b25))!important}
+html.crypy-rgb-active .crypy-rgb-iridescent{
+  background-image:linear-gradient(120deg,color-mix(in srgb,var(--crypy-rgb-primary) 12%,transparent),color-mix(in srgb,var(--crypy-rgb-secondary) 10%,transparent),color-mix(in srgb,var(--crypy-rgb-tertiary) 12%,transparent))!important;
+  background-size:220% 220%;
+  animation:crypy-rgb-flow 12s ease-in-out infinite;
+}
+html.crypy-rgb-active :is(h1,h2,h3,.brand,.logo){text-shadow:0 0 18px color-mix(in srgb,var(--crypy-rgb-primary) calc(var(--crypy-rgb-glow)*28%),transparent)}
+@keyframes crypy-rgb-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){html.crypy-rgb-active .crypy-rgb-iridescent{animation:none}}
+#crypy-rgb-quantum{position:fixed;right:14px;bottom:14px;z-index:2147483000;font:13px/1.4 Oxanium,system-ui,sans-serif;color:#effff5}
+#crypy-rgb-quantum *{box-sizing:border-box}
+#crypy-rgb-quantum-toggle{border:1px solid var(--crypy-rgb-primary);border-radius:999px;padding:10px 14px;background:rgba(0,0,0,.92);color:#fff;font:700 13px Oxanium,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 18px color-mix(in srgb,var(--crypy-rgb-primary) 35%,transparent)}
+#crypy-rgb-quantum-panel{display:none;position:absolute;right:0;bottom:52px;width:min(330px,calc(100vw - 24px));max-height:min(76vh,650px);overflow:auto;padding:14px;border:1px solid var(--crypy-rgb-primary);border-radius:16px;background:rgba(3,7,5,.97);box-shadow:0 18px 60px #000d,0 0 24px color-mix(in srgb,var(--crypy-rgb-primary) 20%,transparent);backdrop-filter:blur(18px)}
+#crypy-rgb-quantum[data-open="true"] #crypy-rgb-quantum-panel{display:block}
+#crypy-rgb-quantum h3{margin:0 0 4px;color:var(--crypy-rgb-primary);font:700 16px Michroma,Oxanium,sans-serif}
+#crypy-rgb-quantum .rgb-sub{margin:0 0 12px;color:#a9c2b2;font-size:11px}
+#crypy-rgb-quantum .rgb-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:9px 0}
+#crypy-rgb-quantum label{color:#eafff0;font-size:12px}
+#crypy-rgb-quantum input[type=color]{width:42px;height:30px;padding:2px;border:1px solid #42634e;border-radius:7px;background:#07100a}
+#crypy-rgb-quantum input[type=range]{width:100%;accent-color:var(--crypy-rgb-primary)}
+#crypy-rgb-quantum .rgb-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:10px 0}
+#crypy-rgb-quantum .rgb-swatch{height:28px;border:1px solid #ffffff55;border-radius:8px;cursor:pointer}
+#crypy-rgb-quantum .rgb-actions{display:flex;gap:8px;margin-top:13px}
+#crypy-rgb-quantum .rgb-actions button{flex:1;border:1px solid var(--crypy-rgb-primary);border-radius:9px;padding:9px 8px;background:#07130b;color:#effff5;font:700 11px Oxanium,system-ui,sans-serif;cursor:pointer}
+#crypy-rgb-quantum .rgb-actions button[data-primary]{background:var(--crypy-rgb-gradient);color:#001308;border:0}
+#crypy-rgb-quantum .rgb-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#eafff0;font-size:12px}
+#crypy-rgb-quantum .rgb-check input{accent-color:var(--crypy-rgb-primary)}
+@media(max-width:600px){#crypy-rgb-quantum{right:9px;bottom:9px}#crypy-rgb-quantum-panel{max-height:70vh}}
