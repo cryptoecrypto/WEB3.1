@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const workflowPath = path.resolve(root, '../../../.github/workflows/validate.yml');
+const workflowPath = path.resolve(root, '../../../../.github/workflows/validate.yml');
 const required = [
   ['package.json', path.join(root, 'package.json')],
   ['README.md', path.join(root, 'README.md')],
