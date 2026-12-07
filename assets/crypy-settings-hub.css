@@ -52,3 +52,7 @@ body > #crypy-rgb-quantum,body > #crypy-nanobot-toggle,body > #crypy-tema-flutua
  #crypy-settings-fonts{grid-template-columns:1fr 1fr}
 }
 @media(max-width:370px){#crypy-settings-head strong{font-size:11px}.crypy-tree-parent{font-size:9px;padding:8px}.crypy-settings-section .settings-note{font-size:10px}}
+
+/* Painel de comando da Colmeia: layout desktop e mobile */
+#crypy-settings-content:has(#crypy-hive-command-root){min-width:0}
+#crypy-settings-content #crypy-hive-command-root{width:100%;max-width:100%}
