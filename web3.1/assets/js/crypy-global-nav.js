@@ -34,4 +34,5 @@
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-settings");
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-1");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-1");
+  addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-2");
 })();
