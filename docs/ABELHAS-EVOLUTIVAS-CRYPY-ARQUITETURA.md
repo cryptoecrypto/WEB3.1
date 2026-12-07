@@ -172,7 +172,7 @@ NEXUS / Despachante -> Fila de tarefas -> 13 abelhas (ABE-01 a ABE-13)
 
 **Documentado agora:** enxame-base de 13 IAs próprias (ABE-01 a ABE-13), identidade individual, especializações em expansão, memória própria, evolução intelectual infinita sem teto artificial, colaboração com o ecossistema, governança operacional, fluxo de dados, fila conceitual e segurança.
 
-**Implementado nesta etapa:** motor local sem APIs com 13 identidades, memória individual IndexedDB, busca de evidências, reflexão determinística, aprendizagem incremental por lições validadas, colaboração local e exportação/exclusão de memória. O carregador global do WEB3.1 inclui o motor nas páginas que usam esse carregador. **Ainda não implementado:** modelo generativo/LLM local, treino de pesos neurais, sincronização entre dispositivos, painel de gestão, integração com agentes e ingestão automática de fontes.
+**Implementado nesta etapa:** motor local sem APIs com 13 identidades, memória individual IndexedDB, busca de evidências, reflexão determinística, aprendizagem incremental por lições validadas, colaboração local e exportação/exclusão de memória. O carregador global do WEB3.1 inclui o motor nas páginas que usam esse carregador. **Ainda não implementado:** modelo generativo/LLM local, treino de pesos neurais, sincronização entre dispositivos, painel de gestão e ingestão automática de fontes. A ponte cliente para consultar BABY V13 foi adicionada; conexão de produção depende de sessão BABY, CORS e rota generativa disponíveis.
 
 **Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais. O motor é carregado pelo carregador global nas páginas que o utilizam; páginas fora desse carregador não são afetadas.
 
