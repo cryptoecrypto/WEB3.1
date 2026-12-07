@@ -2380,7 +2380,7 @@ html,body,body *:not(svg):not(svg *):not(i):not([class*="icon"]):not([class*="Ic
 (function(){
 "use strict";
 if(window.__CRYPY_GLOBAL_FONTS_V1__)return;window.__CRYPY_GLOBAL_FONTS_V1__=true;
-const KEY="crypy.web31.global.font.v1";
+const KEY="crypy.web31.global.font.v2";
 const fonts=[
 {name:"01 · Inter",family:"Inter, sans-serif",type:"Moderna"},
 {name:"02 · Roboto",family:"Roboto, sans-serif",type:"Universal"},
@@ -2395,7 +2395,7 @@ const fonts=[
 {name:"11 · Montserrat",family:"Montserrat, sans-serif",type:"Editorial"},
 {name:"12 · Playfair Display",family:"'Playfair Display', serif",type:"Clássica"}
 ];
-let selected="Inter, sans-serif";
+let selected="Michroma, sans-serif";
 try{selected=JSON.parse(localStorage.getItem(KEY)||"{}").family||selected}catch(e){}
 function apply(doc){
 try{if(!doc||!doc.documentElement||!doc.body)return;
