@@ -13,19 +13,19 @@
   var STORE="records";
   var PREFIX="crypy.nanobee.memory.v1.";
   var identities=[
-    ["abe-01","SENTINELA","Validação de integridade, riscos e escopo",["segurança","integridade","risco","escopo","política"]],
-    ["abe-02","EXPLORADORA","Descoberta de lacunas, relações e inconsistências",["exploração","lacuna","relação","inconsistência","pesquisa"]],
-    ["abe-03","INDEXADORA","Organização, extração e indexação de conhecimento",["índice","fonte","documento","metadados","catalogação"]],
-    ["abe-04","ANALISTA","Classificação, comparação e síntese de evidências",["análise","comparação","evidência","classificação","síntese"]],
-    ["abe-05","MEMÓRIA","Consolidação de lembranças, contexto e proveniência",["memória","contexto","histórico","proveniência","recuperação"]],
-    ["abe-06","CONECTORA","Modelagem de relações e propostas de integração",["integração","interface","conexão","módulo","mensagem"]],
-    ["abe-07","TESTADORA","Casos de teste, validação e diagnóstico",["teste","validação","erro","diagnóstico","qualidade"]],
-    ["abe-08","DOCUMENTADORA","Registro técnico, explicações e documentação",["documentação","registro","manual","explicação","relatório"]],
-    ["abe-09","OTIMIZADORA","Identificação de oportunidades de melhoria",["otimização","desempenho","melhoria","eficiência","refatoração"]],
-    ["abe-10","MONITORA","Observação de sinais, métricas e mudanças",["monitoramento","métrica","sinal","mudança","tendência"]],
-    ["abe-11","SINCRONIZADORA","Coerência e sincronização entre componentes",["sincronização","coerência","consistência","versão","estado"]],
-    ["abe-12","APRENDIZ","Extração de lições e atualização de competências",["aprendizagem","lição","experiência","competência","padrão"]],
-    ["abe-13","COORDENADORA","Orquestração local de análises e consolidação",["coordenação","prioridade","síntese","planejamento","distribuição"]]
+    ["abe-01","MEL","Produção de mel e cura simbólica; organiza energia e registra regras de gotas/CCG.",["mel","cura","energia","ccg"]],
+    ["abe-02","VIVA","Energia e velocidade; controla janelas de turbo e pausas do perfil.",["energia","velocidade","turbo","mineração"]],
+    ["abe-03","LUA","Guardiã noturna; aplica regras de visibilidade e bônus noturno no modo de simulação.",["noite","visão","calma","ccg"]],
+    ["abe-04","FLOR","Jardinagem; acompanha flores plantadas e seus limites no modo de simulação.",["flores","jardim","sol","água"]],
+    ["abe-05","FAÍSCA","Fogo e cristal vermelho; identifica erros e sinaliza ameaças sem executar ações destrutivas.",["fogo","cristal","segurança","erros"]],
+    ["abe-06","ECO","Som e mensagens; organiza alertas e avisos de eventos do ecossistema.",["som","mensagens","alertas","ccg"]],
+    ["abe-07","LIA","Inteligência e ideias; propõe estratégias e encaminha decisões ao BABY.",["inteligência","ideias","estratégia"]],
+    ["abe-08","BIT","Tecnologia e código; analisa um sistema por vez e prepara propostas de correção.",["tecnologia","código","sistemas","internet"]],
+    ["abe-09","PRISMA","Cores e cristal; gerencia sete variações visuais e bônus configuráveis.",["cores","cristal","luz","temas"]],
+    ["abe-10","NOVA","Estrela e explosão de luz; representa limpeza visual com cooldown configurável.",["estrela","luz","limpeza","ccg"]],
+    ["abe-11","AURA","Proteção da Colmeia; acompanha integridade e estados de proteção, sem prometer segurança financeira.",["proteção","aura","segurança","ccg"]],
+    ["abe-12","LUCY","Vice-líder iridescente; acompanha o BABY e revisa sinais defensivos, sem substituir a LUCY-DEFENDER independente.",["vice-liderança","iridescente","defesa","coordenação"]],
+    ["abe-13","BABY","Líder central; coordena as doze identidades, mantém contexto e encaminha decisões.",["liderança","memória","coordenação","decisão","colmeia"]]
   ].map(function(x){return {id:x[0],name:x[1],purpose:x[2],domains:x[3]};});
 
   var memoryFallback=Object.create(null);
