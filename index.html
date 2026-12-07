@@ -2068,6 +2068,7 @@ Error generating stack: `+p.message+`
 <script src="https://cryptoecrypto.github.io/WEB3.1/web3.1/dev/baby-chat-widget.js" defer></script>
 
 <style id="crypy-regedit-tree-style">
+#crypy-regedit-panel .crypy-tree-theme{list-style:none;margin:12px 8px 5px;padding:8px 9px;border-left:3px solid #00ff88;border-radius:0 7px 7px 0;background:linear-gradient(90deg,#00ff881b,transparent);color:#8dffbf;font-size:10px;font-weight:950;letter-spacing:.09em}
 #crypy-regedit-toggle{position:fixed;left:16px;top:82px;z-index:2147482000;border:1px solid #00ff88;border-radius:999px;background:#06140d;color:#00ff88;padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer}
 #crypy-regedit-panel{position:fixed;left:16px;top:128px;z-index:2147482000;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 148px);display:none;flex-direction:column;overflow:hidden;border:1px solid #00ff88;border-radius:14px;background:#030906;color:#eafff3;box-shadow:0 16px 48px #000d,0 0 24px #00ff8822;font:13px/1.4 system-ui,sans-serif}
 #crypy-regedit-panel[data-open="true"]{display:flex}
@@ -2196,24 +2197,53 @@ Error generating stack: `+p.message+`
       if(!response.ok) throw new Error("Manifesto HTTP "+response.status);
       const manifest=await response.json();
       if(manifest.schema!=="crypy-web31-tree-v1" || manifest.branch!=="main" || manifest.truncated===true || !Array.isArray(manifest.entries)) throw new Error("Manifesto inválido ou incompleto");
-      const pages=manifest.entries.filter(safeHtmlPath).sort((a,b)=>a.path.localeCompare(b.path,"pt-BR"));
+      const pages=manifest.entries.filter(safeHtmlPath);
+      const themeOrder=["HOME E PORTAIS","BABY I.A. E MEMÓRIA","AGENTES E SEGURANÇA","CRYPY NEWS E MERCADO","ACADEMIA E CONHECIMENTO","CRYPY COIN E WHITE PAPER","GAMES E METAVERSO","NFT E COLEÇÕES","MUSEU E ARTE DIGITAL","ESQUADRÃO DAS CORES","IDENTIDADE E BIOGRAFIA","QUANTUM E TECNOLOGIA","CALENDÁRIO E EVENTOS","SOCIAL E COMUNIDADE","OUTROS SETORES"];
+      function themeOf(entry){
+        const p=entry.path.toLowerCase(), first=p.split("/")[0], file=p.split("/").pop();
+        if(p==="index.html"||first==="comeia web3.1")return "HOME E PORTAIS";
+        if(first==="baby-ia"||/baby|memory|memoria|ssd/.test(file))return "BABY I.A. E MEMÓRIA";
+        if(/lucy|sentinela|agentes|agent/.test(p))return "AGENTES E SEGURANÇA";
+        if(/news|market|grafico|mercado/.test(p))return "CRYPY NEWS E MERCADO";
+        if(/academy|academia|curso|conhecimento/.test(p))return "ACADEMIA E CONHECIMENTO";
+        if(/crypy-coin|white-paper|ccg/.test(p))return "CRYPY COIN E WHITE PAPER";
+        if(/games|game|land|arcade|metaverso/.test(p))return "GAMES E METAVERSO";
+        if(/nft|collection|colecao/.test(p))return "NFT E COLEÇÕES";
+        if(/museu|museum|art-figure|arte/.test(p))return "MUSEU E ARTE DIGITAL";
+        if(/esquadrao-das-cores|cores|colors/.test(p))return "ESQUADRÃO DAS CORES";
+        if(/biografia|logo|identidade/.test(p))return "IDENTIDADE E BIOGRAFIA";
+        if(/quantum|colisor|processor|binarie|rgb/.test(p))return "QUANTUM E TECNOLOGIA";
+        if(/calendar|calendario|event/.test(p))return "CALENDÁRIO E EVENTOS";
+        if(/social|contato|chat|live|comunidade/.test(p))return "SOCIAL E COMUNIDADE";
+        return "OUTROS SETORES";
+      }
+      const groups=new Map(themeOrder.map(theme=>[theme,[]]));
+      for(const entry of pages)groups.get(themeOf(entry)).push(entry);
       const fragment=document.createDocumentFragment();
-      for(const entry of pages){
-        const li=document.createElement("li");
-        const link=document.createElement("a");
-        const path=entry.path.split("/").map(encodeURIComponent).join("/");
-        link.href=new URL(path,document.baseURI).href;
-        link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);});
-        const name=document.createElement("strong");
-        name.textContent=entry.path.split("/").pop();
-        const location=document.createElement("small");
-        location.textContent=entry.path;
-        link.append(name,location);
-        li.append(link);
-        fragment.append(li);
+      for(const theme of themeOrder){
+        const entries=groups.get(theme).sort((a,b)=>a.path.localeCompare(b.path,"pt-BR"));
+        if(!entries.length)continue;
+        const heading=document.createElement("li");
+        heading.className="crypy-tree-theme";
+        heading.textContent=theme+" · "+entries.length;
+        fragment.append(heading);
+        for(const entry of entries){
+          const li=document.createElement("li");
+          const link=document.createElement("a");
+          const encodedPath=entry.path.split("/").map(encodeURIComponent).join("/");
+          link.href=new URL(encodedPath,document.baseURI).href;
+          link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);});
+          const name=document.createElement("strong");
+          name.textContent=entry.path.split("/").pop();
+          const location=document.createElement("small");
+          location.textContent=entry.path;
+          link.append(name,location);
+          li.append(link);
+          fragment.append(li);
+        }
       }
       list.replaceChildren(fragment);
-      status.textContent=pages.length+" páginas HTML públicas · main sincronizada";
+      status.textContent=pages.length+" páginas HTML públicas · organizadas por tema · main sincronizada";
     }catch(error){
       status.textContent="Falha ao sincronizar: "+(error && error.message ? error.message : "erro desconhecido")+". Use ATUALIZAR para tentar novamente.";
     }finally{
