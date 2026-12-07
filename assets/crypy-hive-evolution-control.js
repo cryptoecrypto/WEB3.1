@@ -58,6 +58,7 @@
   overlay.append(panel);document.body.append(launcher,overlay);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.getAttribute("data-open")==="true")showPanel(false);});
   renderAll();refresh();
+  var attempts=0;function waitForModules(){if(window.CRYPY_NANOBEE_COGNITION||attempts>=24){refresh();return;}attempts++;setTimeout(waitForModules,250);}waitForModules();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
  var observer=new MutationObserver(function(){if(document.body&&!byId("crypy-hive-evolution-overlay"))build();});observer.observe(document.documentElement,{childList:true,subtree:true});
