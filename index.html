@@ -1,6 +1,106 @@
+<div id="crypy-enxame"></div>
+<script>
+(function(){
+  var enxame = document.getElementById('crypy-enxame');
+  var lista = [
+    {nome:'BABY', foto:'baby.jpg'},
+    {nome:'LUCY', foto:'lucy.jpg'},
+    {nome:'MEL', foto:'mel.jpg'},
+    {nome:'VIVA', foto:'viva.jpg'},
+    {nome:'LUA', foto:'lua.jpg'},
+    {nome:'FLOR', foto:'flor.jpg'},
+    {nome:'FAÍSCA', foto:'faisca.jpg'},
+    {nome:'ECO', foto:'eco.jpg'},
+    {nome:'LIA', foto:'lia.jpg'},
+    {nome:'BIT', foto:'bit.jpg'},
+    {nome:'PRISMA', foto:'prisma.jpg'},
+    {nome:'NOVA', foto:'nova.jpg'},
+    {nome:'AURA', foto:'aura.jpg'}
+  ];
+  var abelhas = [];
+  lista.forEach(function(item){
+    var img = document.createElement('img');
+    img.className = 'crypy-bee';
+    img.src = item.foto;
+    img.title = item.nome + ' - LVL 0 até ∞';
+    var x = Math.random() * (window.innerWidth - 40);
+    var y = Math.random() * (window.innerHeight - 40);
+    img.style.left = x + 'px';
+    img.style.top = y + 'px';
+    var a = {el: img, x: x, y: y, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, nome: item.nome};
+    img.addEventListener('click', function(){ alert(a.nome + ' - LVL 0 até ∞'); });
+    enxame.appendChild(img);
+    abelhas.push(a);
+  });
+  function voar(){
+    abelhas.forEach(function(a){
+      a.x += a.vx; a.y += a.vy;
+      if(a.x < 0 || a.x > window.innerWidth - 30) a.vx *= -1;
+      if(a.y < 0 || a.y > window.innerHeight - 30) a.vy *= -1;
+      if(Math.random() < 0.01){ a.vx = (Math.random()-0.5)*1.2; a.vy = (Math.random()-0.5)*1.2; }
+      a.el.style.left = a.x + 'px';
+      a.el.style.top = a.y + 'px';
+    });
+    requestAnimationFrame(voar);
+  }
+  voar();
+})();
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>
+  .crypy-bee{ position:fixed; z-index:9999; width:28px; height:28px; object-fit:cover; border-radius:50%; cursor:pointer; filter:drop-shadow(0 0 6px #ffcc00); }
+  .crypy-bee:hover{ transform:scale(1.8); }
+<div id="crypy-enxame"></div>
+<script>
+(function(){
+  var enxame = document.getElementById('crypy-enxame');
+  var lista = [
+    {nome:'BABY', foto:'baby.jpg'},
+    {nome:'LUCY', foto:'lucy.jpg'},
+    {nome:'MEL', foto:'mel.jpg'},
+    {nome:'VIVA', foto:'viva.jpg'},
+    {nome:'LUA', foto:'lua.jpg'},
+    {nome:'FLOR', foto:'flor.jpg'},
+    {nome:'FAÍSCA', foto:'faisca.jpg'},
+    {nome:'ECO', foto:'eco.jpg'},
+    {nome:'LIA', foto:'lia.jpg'},
+    {nome:'BIT', foto:'bit.jpg'},
+    {nome:'PRISMA', foto:'prisma.jpg'},
+    {nome:'NOVA', foto:'nova.jpg'},
+    {nome:'AURA', foto:'aura.jpg'}
+  ];
+  var abelhas = [];
+  lista.forEach(function(item){
+    var img = document.createElement('img');
+    img.className = 'crypy-bee';
+    img.src = item.foto;
+    img.title = item.nome + ' - LVL 0 até ∞';
+    var x = Math.random() * (window.innerWidth - 40);
+    var y = Math.random() * (window.innerHeight - 40);
+    img.style.left = x + 'px';
+    img.style.top = y + 'px';
+    var a = {el: img, x: x, y: y, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2, nome: item.nome};
+    img.addEventListener('click', function(){ alert(a.nome + ' - LVL 0 até ∞'); });
+    enxame.appendChild(img);
+    abelhas.push(a);
+  });
+  function voar(){
+    abelhas.forEach(function(a){
+      a.x += a.vx; a.y += a.vy;
+      if(a.x < 0 || a.x > window.innerWidth - 30) a.vx *= -1;
+      if(a.y < 0 || a.y > window.innerHeight - 30) a.vy *= -1;
+      if(Math.random() < 0.01){ a.vx = (Math.random()-0.5)*1.2; a.vy = (Math.random()-0.5)*1.2; }
+      a.el.style.left = a.x + 'px';
+      a.el.style.top = a.y + 'px';
+    });
+    requestAnimationFrame(voar);
+  }
+  voar();
+})();
+</script>
+</style>
 <title>Portal COLMEIA WEB3.1 - CRYPY | BABY I.A.</title>
 <meta name="description" content="Portal COLMEIA WEB3.1 do CRYPY. BABY I.A., MEMORY BOOST, HD-MATRIZ, NFTs e Sistema Operacional de Propósito.">
 <meta property="og:title" content="Portal COLMEIA WEB3.1">
@@ -2049,8 +2149,6 @@ input:focus,select:focus{
 </style>
 <style data-fundo-oficial>body{background-color:#000;background-image:url('/FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}</style>
 
-<link rel="stylesheet" href="web3.1/assets/css/crypy-temas.css">
-<script src="web3.1/assets/js/crypy-temas.js"></script>
 </head>
 <body>
   <div id="root"></div>
@@ -2067,382 +2165,6 @@ Error generating stack: `+p.message+`
   <script>(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-<script src="https://cryptoecrypto.github.io/WEB3.1/web3.1/dev/baby-chat-widget.js" defer></script>
-
-<style id="crypy-regedit-tree-style">
-:root{--crypy-tree-radius:14px;--crypy-tree-width:340px;--crypy-tree-gap:12px}
-#crypy-regedit-panel .crypy-tree-theme{list-style:none;margin:12px 8px 5px;padding:8px 9px;border-left:3px solid var(--crypy-accent,#00ff88);border-radius:0 7px 7px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--crypy-accent,#00ff88) 12%,transparent),transparent);color:var(--crypy-accent2,var(--crypy-accent,#8dffbf));font-size:10px;font-weight:950;letter-spacing:.09em}
-#crypy-regedit-toggle{position:fixed;left:16px;top:12px;z-index:2147482001;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#06140d);color:var(--crypy-accent,#00ff88);padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
-#crypy-regedit-panel{position:fixed;left:0;top:0;bottom:0;z-index:2147482000;width:min(var(--crypy-tree-width),calc(100vw - 32px));height:100dvh;max-height:100dvh;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-left:0;border-top:0;border-bottom:0;border-radius:0 var(--crypy-tree-radius) var(--crypy-tree-radius) 0;background:var(--crypy-panel,#030906);color:var(--crypy-text,#eafff3);box-shadow:0 16px 48px #000d,0 0 24px color-mix(in srgb,var(--crypy-accent,#00ff88) 14%,transparent);font:13px/1.4 system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,width .25s}
-#crypy-regedit-panel[data-open="true"]{display:flex}
-#crypy-regedit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--crypy-line,#174b31);background:var(--crypy-surface,#06140d)}
-#crypy-regedit-title{font-weight:900;letter-spacing:.08em;color:var(--crypy-accent,#00ff88);font-size:11px}
-#crypy-regedit-actions{display:flex;gap:6px}
-#crypy-regedit-actions button{border:1px solid var(--crypy-line,#26794d);border-radius:7px;background:var(--crypy-surface,#092417);color:var(--crypy-text,#eafff3);padding:5px 8px;font-size:11px;cursor:pointer}
-#crypy-regedit-status{padding:9px 12px;color:var(--crypy-muted,#9bc9ad);font-size:11px;border-bottom:1px solid var(--crypy-line,#123321)}
-#crypy-regedit-list{overflow:auto;overscroll-behavior:contain;padding:6px;list-style:none;margin:0}
-#crypy-regedit-list li{margin:0;padding:0;border-bottom:1px solid color-mix(in srgb,var(--crypy-line,#0d2418) 55%,transparent)}
-#crypy-regedit-list a{display:block;padding:8px 9px;color:var(--crypy-text,#eafff3);text-decoration:none;border-radius:7px;transition:background .2s,color .2s}
-#crypy-regedit-list a:hover,#crypy-regedit-list a:focus-visible{background:color-mix(in srgb,var(--crypy-accent,#00ff88) 13%,var(--crypy-surface,#0b2b1a));outline:1px solid var(--crypy-accent,#00ff88)}
-#crypy-regedit-list strong{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
-#crypy-regedit-list small{display:block;margin-top:2px;color:var(--crypy-muted,#86aa95);font-size:10px;overflow-wrap:anywhere}
-#crypy-hive-portal{position:fixed;inset:0;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-bg,#020704);box-shadow:0 18px 60px #000d;transition:background .25s,border-color .25s}
-#crypy-hive-portal[data-open="true"]{display:flex}
-#crypy-hive-portal-head{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 10px;background:var(--crypy-surface,#06140d);border-bottom:1px solid var(--crypy-line,#174b31);color:var(--crypy-text,#eafff3);font:700 12px system-ui,sans-serif}
-#crypy-hive-portal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--crypy-accent,#00ff88)}
-#crypy-hive-portal-head button{border:1px solid var(--crypy-line,#26794d);border-radius:7px;background:var(--crypy-panel,#092417);color:var(--crypy-text,#eafff3);padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
-#crypy-hive-portal-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:var(--crypy-bg,#000)}
-/* Os 12 layouts também reorganizam a árvore e o portal, não apenas o conteúdo central. */
-body.crypy-layout-01{--crypy-tree-width:300px;--crypy-tree-radius:4px}
-body.crypy-layout-02{--crypy-tree-width:320px;--crypy-tree-radius:16px}
-body.crypy-layout-03{--crypy-tree-width:360px;--crypy-tree-radius:10px}
-body.crypy-layout-04{--crypy-tree-width:380px;--crypy-tree-radius:18px}
-body.crypy-layout-05{--crypy-tree-width:280px;--crypy-tree-radius:8px}
-body.crypy-layout-06{--crypy-tree-width:300px;--crypy-tree-radius:6px}
-body.crypy-layout-07{--crypy-tree-width:350px;--crypy-tree-radius:12px}
-body.crypy-layout-08{--crypy-tree-width:370px;--crypy-tree-radius:4px}
-body.crypy-layout-09{--crypy-tree-width:330px;--crypy-tree-radius:20px}
-body.crypy-layout-10{--crypy-tree-width:290px;--crypy-tree-radius:2px}
-body.crypy-layout-11{--crypy-tree-width:390px;--crypy-tree-radius:14px}
-body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
-@media(max-width:899px){#crypy-hive-portal{inset:0;border-radius:0}}
-@media(max-width:640px){#crypy-regedit-toggle{top:10px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:0;left:0;bottom:0;width:min(88vw,360px);height:100dvh;max-height:100dvh;border-radius:0 12px 12px 0}}
-</style>
-<script id="crypy-regedit-tree-integration">
-(function(){
-  "use strict";
-  if(window.__CRYPY_REGEDIT_TREE__) return;
-  window.__CRYPY_REGEDIT_TREE__ = true;
-  const blocked = new Set([
-    "hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge",
-    "crypy-sync","crypy-13-chatboots","backup-geral","hd-knowledge",
-    "memory-boost","momory-boost","padrao","pluguin","sincronizacao",
-    "config","auth","vault","private","secrets","seed","wallet",
-    "credentials","tokens","backup","backups","memory","memoria"
-  ]);
-  const hiddenFile = /^(?:hd-baby-ia|hd-babyia|hd-memory|hd-baby-ia-completo-tudo|memory-boost-active|memory-boost-baby|chatboot-baby-ia|chatboot-live|relogio-mundial|auto-config|esquadrao-auto-config)\.html?$/i;
-  const toggle = document.createElement("button");
-  toggle.id = "crypy-regedit-toggle";
-  toggle.type = "button";
-  toggle.textContent = "EXPLORADOR · REGEDIT";
-  toggle.setAttribute("aria-expanded","false");
-  toggle.setAttribute("aria-controls","crypy-regedit-panel");
-  const panel = document.createElement("aside");
-  panel.id = "crypy-regedit-panel";
-  panel.setAttribute("aria-label","Explorador de páginas HTML da Colmeia");
-  const head = document.createElement("div");
-  head.id = "crypy-regedit-head";
-  const title = document.createElement("span");
-  title.id = "crypy-regedit-title";
-  title.textContent = "WEB3.1 · PÁGINAS HTML";
-  const actions = document.createElement("div");
-  actions.id = "crypy-regedit-actions";
-  const refresh = document.createElement("button");
-  refresh.type = "button";
-  refresh.textContent = "ATUALIZAR";
-  const close = document.createElement("button");
-  close.type = "button";
-  close.textContent = "FECHAR";
-  actions.append(refresh,close);
-  head.append(title,actions);
-  const status = document.createElement("div");
-  status.id = "crypy-regedit-status";
-  status.textContent = "Aguardando manifesto da branch main…";
-  const list = document.createElement("ul");
-  list.id = "crypy-regedit-list";
-  panel.append(head,status,list);
-  document.body.append(toggle,panel);
-  function setOpen(open){
-    panel.dataset.open = String(open);
-    toggle.setAttribute("aria-expanded",String(open));
-  }
-  toggle.addEventListener("click",()=>setOpen(panel.dataset.open!=="true"));
-  close.addEventListener("click",()=>setOpen(false));
-  refresh.addEventListener("click",loadManifest);
-  setOpen(false); // Todos os menus iniciam recolhidos em desktop e mobile.
-  const portal=document.createElement("section");
-  portal.id="crypy-hive-portal"; portal.dataset.open="false";
-  portal.setAttribute("aria-label","Portal interno da Colmeia WEB3.1");
-  const portalHead=document.createElement("div"); portalHead.id="crypy-hive-portal-head";
-  const portalTitle=document.createElement("span"); portalTitle.id="crypy-hive-portal-title";
-  portalTitle.textContent="PORTAL INTERNO · SELECIONE UMA PÁGINA NA ÁRVORE";
-  const portalHome=document.createElement("button"); portalHome.type="button"; portalHome.textContent="INÍCIO";
-  const portalReload=document.createElement("button"); portalReload.type="button"; portalReload.textContent="RECARREGAR";
-  const portalClose=document.createElement("button"); portalClose.type="button"; portalClose.textContent="FECHAR";
-  const portalFrame=document.createElement("iframe"); portalFrame.id="crypy-hive-portal-frame";
-  portalFrame.name="crypyHivePortalFrame"; portalFrame.title="Conteúdo interno da Colmeia WEB3.1";
-  portalFrame.setAttribute("loading","lazy");
-  portalHead.append(portalTitle,portalHome,portalReload,portalClose); portal.append(portalHead,portalFrame); document.body.append(portal);
-  function openPortal(url,label){
-    const target=new URL(url,document.baseURI);
-    if(target.origin!==window.location.origin){status.textContent="Página externa não pode ser aberta neste portal.";return;}
-    portal.dataset.open="true"; portalTitle.textContent=label||target.pathname.split("/").pop()||"Página da Colmeia"; portalFrame.src=target.href;
-  }
-  portalHome.addEventListener("click",()=>{portalFrame.src="about:blank";portalTitle.textContent="PORTAL INTERNO · SELECIONE UMA PÁGINA NA ÁRVORE";});
-  portalReload.addEventListener("click",()=>{try{portalFrame.contentWindow.location.reload();}catch(error){portalFrame.src=portalFrame.src;}});
-  portalClose.addEventListener("click",()=>{portal.dataset.open="false";portalFrame.src="about:blank";});
-  portalFrame.addEventListener("load",()=>{
-    try{
-      const doc=portalFrame.contentDocument; if(!doc)return;
-      doc.querySelectorAll("a[target]").forEach(a=>a.setAttribute("target","_self"));
-      doc.addEventListener("click",event=>{
-        const a=event.target.closest && event.target.closest("a[href]"); if(!a||a.hasAttribute("download")||event.defaultPrevented)return;
-        const dest=new URL(a.href,doc.baseURI); event.preventDefault();
-        portalTitle.textContent=(a.textContent||dest.pathname.split("/").pop()||"Página da Colmeia").trim().slice(0,120); portalFrame.src=dest.href;
-      },true);
-      doc.addEventListener("submit",event=>{const form=event.target;if(form&&form.tagName==="FORM")form.setAttribute("target","_self");},true);
-    }catch(error){portalTitle.textContent="CONTEÚDO ABERTO · NAVEGAÇÃO INTERNA";}
-  });
-  function safeHtmlPath(entry){
-    if(!entry || entry.type!=="blob" || typeof entry.path!=="string") return false;
-    const p=entry.path.replace(/\\/g,"/");
-    if(p.toLowerCase()==="index.html") return false; // HOME oficial permanece intacta; apenas oculta sua entrada duplicada no REGEDIT.
-    if(p.startsWith("/") || p.split("/").includes("..") || !/\.html?$/i.test(p)) return false;
-    const parts=p.toLowerCase().split("/");
-    if(parts.some(part=>blocked.has(part))) return false;
-    return !hiddenFile.test(parts[parts.length-1]);
-  }
-  async function loadManifest(){
-    status.textContent="Sincronizando com GitHub main…";
-    refresh.disabled=true;
-    try{
-      const url=new URL("crypy-tree-main.json",document.baseURI);
-      url.searchParams.set("v",Date.now().toString());
-      const response=await fetch(url.href,{cache:"no-store",credentials:"omit"});
-      if(!response.ok) throw new Error("Manifesto HTTP "+response.status);
-      const manifest=await response.json();
-      if(manifest.schema!=="crypy-web31-tree-v1" || manifest.branch!=="main" || manifest.truncated===true || !Array.isArray(manifest.entries)) throw new Error("Manifesto inválido ou incompleto");
-      const pages=manifest.entries.filter(safeHtmlPath).filter(entry=>{const parts=entry.path.replace(/\\/g,"/").toLowerCase().split("/");return !(parts.length===2&&parts[0]==="comeia web3.1"&&parts[1]==="index.html");});
-      const themeOrder=["HOME E PORTAIS","BABY I.A. E MEMÓRIA","AGENTES E SEGURANÇA","CRYPY NEWS E MERCADO","ACADEMIA E CONHECIMENTO","CRYPY COIN E WHITE PAPER","GAMES E METAVERSO","NFT E COLEÇÕES","MUSEU E ARTE DIGITAL","ESQUADRÃO DAS CORES","IDENTIDADE E BIOGRAFIA","QUANTUM E TECNOLOGIA","CALENDÁRIO E EVENTOS","SOCIAL E COMUNIDADE","OUTROS SETORES"];
-      function themeOf(entry){
-        const p=entry.path.toLowerCase(), first=p.split("/")[0], file=p.split("/").pop();
-        if(p==="index.html"||first==="comeia web3.1")return "HOME E PORTAIS";
-        if(first==="baby-ia"||/baby|memory|memoria|ssd/.test(file))return "BABY I.A. E MEMÓRIA";
-        if(/lucy|sentinela|agentes|agent/.test(p))return "AGENTES E SEGURANÇA";
-        if(/news|market|grafico|mercado/.test(p))return "CRYPY NEWS E MERCADO";
-        if(/academy|academia|curso|conhecimento/.test(p))return "ACADEMIA E CONHECIMENTO";
-        if(/crypy-coin|white-paper|ccg/.test(p))return "CRYPY COIN E WHITE PAPER";
-        if(/games|game|land|arcade|metaverso/.test(p))return "GAMES E METAVERSO";
-        if(/nft|collection|colecao/.test(p))return "NFT E COLEÇÕES";
-        if(/museu|museum|art-figure|arte/.test(p))return "MUSEU E ARTE DIGITAL";
-        if(/esquadrao-das-cores|cores|colors/.test(p))return "ESQUADRÃO DAS CORES";
-        if(/biografia|logo|identidade/.test(p))return "IDENTIDADE E BIOGRAFIA";
-        if(/quantum|colisor|processor|binarie|rgb/.test(p))return "QUANTUM E TECNOLOGIA";
-        if(/calendar|calendario|event/.test(p))return "CALENDÁRIO E EVENTOS";
-        if(/social|contato|chat|live|comunidade/.test(p))return "SOCIAL E COMUNIDADE";
-        return "OUTROS SETORES";
-      }
-      const groups=new Map(themeOrder.map(theme=>[theme,[]]));
-      for(const entry of pages)groups.get(themeOf(entry)).push(entry);
-      const fragment=document.createDocumentFragment();
-      for(const theme of themeOrder){
-        const entries=groups.get(theme).sort((a,b)=>a.path.localeCompare(b.path,"pt-BR"));
-        if(!entries.length)continue;
-        const heading=document.createElement("li");
-        heading.className="crypy-tree-theme";
-        heading.textContent=theme+" · "+entries.length;
-        fragment.append(heading);
-        for(const entry of entries){
-          const li=document.createElement("li");
-          const link=document.createElement("a");
-          const encodedPath=entry.path.split("/").map(encodeURIComponent).join("/");
-          link.href=new URL(encodedPath,document.baseURI).href;
-          link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);setOpen(false);});
-          const name=document.createElement("strong");
-          name.textContent=entry.path.split("/").pop();
-          const location=document.createElement("small");
-          location.textContent=entry.path;
-          link.append(name,location);
-          li.append(link);
-          fragment.append(li);
-        }
-      }
-      list.replaceChildren(fragment);
-      status.textContent=pages.length+" páginas HTML públicas · organizadas por tema · main sincronizada";
-    }catch(error){
-      status.textContent="Falha ao sincronizar: "+(error && error.message ? error.message : "erro desconhecido")+". Use ATUALIZAR para tentar novamente.";
-    }finally{
-      refresh.disabled=false;
-    }
-  }
-  loadManifest();
-})();
-</script>
-
-<link id="crypy-global-layouts-css" rel="stylesheet" href="/assets/crypy-global-layouts.css">
-<link id="crypy-nanobots-css" rel="stylesheet" href="/assets/crypy-nanobots.css">
-<style id="crypy-global-personalizer-v1">
-:root{--crypy-bg:#05070b;--crypy-surface:#101722;--crypy-panel:#0b111a;--crypy-text:#eaf2ff;--crypy-muted:#91a0b5;--crypy-accent:#00f5a0;--crypy-accent2:#00b8ff;--crypy-line:#254057}
-html,body{margin:0!important;padding-top:0!important;scroll-padding-top:0!important}
-#root{margin-top:0!important;padding-top:0!important;min-height:100vh}
-body{background-color:var(--crypy-bg)!important;color:var(--crypy-text)!important}
-#crypy-regedit-toggle{top:8px!important}
-#crypy-regedit-panel{top:54px!important;max-height:calc(100dvh - 66px)!important}
-#crypy-global-theme-toggle{position:fixed;right:14px;top:8px;z-index:2147483000;border:1px solid var(--crypy-accent);border-radius:999px;background:var(--crypy-panel);color:var(--crypy-accent);padding:10px 14px;font:900 11px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 22px #0009}
-#crypy-global-theme-panel{position:fixed;right:14px;top:54px;z-index:2147483001;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 68px);overflow:auto;display:none;padding:14px;border:1px solid var(--crypy-accent);border-radius:16px;background:var(--crypy-panel);color:var(--crypy-text);box-shadow:0 18px 55px #000e;font:13px/1.45 system-ui}
-#crypy-global-theme-panel[data-open=true]{display:block}
-#crypy-global-theme-panel h2{margin:0 0 5px;font-size:15px;color:var(--crypy-accent)}
-#crypy-global-theme-panel p{margin:0 0 12px;color:var(--crypy-muted);font-size:11px}
-.crypy-theme-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--crypy-line)}
-.crypy-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.crypy-theme-choice{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px;border:1px solid var(--crypy-line);border-radius:9px;background:var(--crypy-surface);color:var(--crypy-text);text-align:left;font:700 11px system-ui;cursor:pointer}
-.crypy-theme-choice[aria-pressed=true]{outline:2px solid var(--crypy-accent);border-color:var(--crypy-accent)}
-.crypy-theme-swatch{width:28px;height:22px;flex:none;border-radius:6px;border:1px solid #ffffff33}
-.crypy-theme-layout{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px;border:1px solid var(--crypy-line);border-radius:9px;background:var(--crypy-surface);color:var(--crypy-text);font:700 11px system-ui;cursor:pointer;text-align:left}
-.crypy-theme-layout[aria-pressed=true]{outline:2px solid var(--crypy-accent);border-color:var(--crypy-accent)}
-.crypy-theme-layouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.crypy-theme-editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.crypy-theme-editors label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--crypy-muted);font-size:11px}
-.crypy-theme-editors input{width:38px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
-#crypy-theme-save{width:100%;margin-top:13px;padding:12px;border:1px solid var(--crypy-accent);border-radius:10px;background:var(--crypy-accent);color:#00150d;font-weight:950;letter-spacing:.08em;cursor:pointer}
-#crypy-theme-feedback{min-height:16px;margin-top:7px;color:var(--crypy-accent);font-size:11px}
-body.crypy-layout-01 #root>div{max-width:100%!important;margin:0 auto!important}
-body.crypy-layout-02 #root>div{max-width:1180px!important;margin:0 auto!important;padding:18px!important}
-body.crypy-layout-03 #root>div{max-width:100%!important;padding:0!important}
-body.crypy-layout-04 #root>div{max-width:1440px!important;margin:0 auto!important;padding:24px!important}
-body.crypy-layout-05 #root>div{max-width:980px!important;margin:0 auto!important;padding:30px!important}
-body.crypy-layout-06 #root>div{max-width:100%!important;padding:12px!important}
-body.crypy-layout-07 #root>div{max-width:1280px!important;margin:0 auto!important;padding:20px!important}
-body.crypy-layout-08 #root>div{max-width:1600px!important;margin:0 auto!important;padding:10px!important}
-body.crypy-layout-09 #root>div{max-width:1100px!important;margin:0 auto!important;padding:26px!important}
-body.crypy-layout-10 #root>div{max-width:100%!important;padding:8px!important}
-body.crypy-layout-11 #root>div{max-width:1360px!important;margin:0 auto!important;padding:16px!important}
-body.crypy-layout-12 #root>div{max-width:1200px!important;margin:0 auto!important;padding:22px!important}
-@media(max-width:640px){#crypy-global-theme-toggle{right:8px;top:8px;padding:9px 11px}#crypy-global-theme-panel{right:8px;top:50px;width:calc(100vw - 16px);max-height:calc(100dvh - 58px)}}
-</style>
-<script id="crypy-global-personalizer-v1">
-(function(){
-"use strict";
-if(window.__CRYPY_GLOBAL_PERSONALIZER__)return;window.__CRYPY_GLOBAL_PERSONALIZER__=true;
-const key="crypy.web31.global.theme.v1";
-const palettes=[
-{name:"01 · Cyberpunk",bg:"#050510",surface:"#10102a",panel:"#09091c",text:"#f0edff",muted:"#a7a0c8",accent:"#ff35d3",accent2:"#00eaff",line:"#57306a"},
-{name:"02 · Trader",bg:"#07110e",surface:"#10221b",panel:"#091812",text:"#e6fff1",muted:"#8db6a0",accent:"#00e58b",accent2:"#f3c969",line:"#245b43"},
-{name:"03 · Gamer RGB",bg:"#080812",surface:"#17172b",panel:"#0d0d1b",text:"#f4f4ff",muted:"#aaaac8",accent:"#8d5cff",accent2:"#00e5ff",line:"#45406f"},
-{name:"04 · CryptoëCrypto",bg:"#030906",surface:"#0c1d13",panel:"#06140d",text:"#eafff3",muted:"#91b9a0",accent:"#00ff88",accent2:"#c6ff00",line:"#245b38"},
-{name:"05 · Dark absoluto",bg:"#000000",surface:"#080808",panel:"#030303",text:"#f5f5f5",muted:"#929292",accent:"#ffffff",accent2:"#777777",line:"#303030"},
-{name:"06 · Dark vermelho sangue",bg:"#080304",surface:"#1b080c",panel:"#100407",text:"#fff0f1",muted:"#c39ba1",accent:"#ff173d",accent2:"#9e001e",line:"#6b1426"},
-{name:"07 · Ocean",bg:"#04121b",surface:"#0a2634",panel:"#061a25",text:"#e6faff",muted:"#8eb9c8",accent:"#22d3ee",accent2:"#438bff",line:"#20566a"},
-{name:"08 · Gold Premium",bg:"#100d07",surface:"#241c0d",panel:"#171106",text:"#fff7df",muted:"#c2b58e",accent:"#f4c45e",accent2:"#fff0a6",line:"#65502b"},
-{name:"09 · Violet Neon",bg:"#0d0718",surface:"#1c1030",panel:"#120a20",text:"#f7edff",muted:"#b6a0d1",accent:"#c084fc",accent2:"#fb71ff",line:"#563475"},
-{name:"10 · Arctic",bg:"#071018",surface:"#142432",panel:"#0b1822",text:"#f0faff",muted:"#9eb7c7",accent:"#8be9fd",accent2:"#b8f2e6",line:"#34566a"},
-{name:"11 · Matrix",bg:"#020803",surface:"#07180b",panel:"#031006",text:"#d8ffe1",muted:"#80b88d",accent:"#39ff14",accent2:"#00b86b",line:"#1e612d"},
-{name:"12 · Solar Flare",bg:"#160904",surface:"#2b1409",panel:"#1c0d05",text:"#fff2e8",muted:"#d2a58b",accent:"#ff7a18",accent2:"#ffd166",line:"#75401f"}
-];
-const layouts=["01 · Fullscreen HUD","02 · Editorial central","03 · Grade modular","04 · Dashboard amplo","05 · Minimal foco","06 · Compacto técnico","07 · Painel trader","08 · Arena gamer","09 · Cartões premium","10 · Imersivo edge","11 · Colmeia assimétrica","12 · Portal cinema"];
-let state={palette:3,layout:4,autoLayout:true,custom:null};
-try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
-if(state.autoLayout)state.layout=4;
-function apply(doc,save){
-const p=state.custom||palettes[state.palette]||palettes[3],root=doc.documentElement,body=doc.body;
-const view=doc.defaultView||window,compact=view.matchMedia?view.matchMedia("(max-width: 767px)").matches:false;
-const activeLayout=state.autoLayout?(compact?9:4):state.layout;
-for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,panel:p.panel,text:p.text,muted:p.muted,accent:p.accent,accent2:p.accent2,line:p.line}))root.style.setProperty("--crypy-"+k,v);
-body.classList.forEach(c=>{if(/^crypy-layout-\d+$/.test(c))body.classList.remove(c)});
-body.classList.add("crypy-layout-"+String(activeLayout).padStart(2,"0"));
-if(save){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
-}
-
-const themeChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("crypy.web31.theme.sync"):null;
-if(themeChannel)themeChannel.addEventListener("message",event=>{if(!event.data||typeof event.data!=="object")return;state={...state,...event.data};apply(document,false);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(typeof render==="function")render()});
-function applyEverywhere(save){apply(document,save);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(themeChannel)themeChannel.postMessage(state)}
-let responsiveResizeQueued=false;window.addEventListener("resize",()=>{if(responsiveResizeQueued)return;responsiveResizeQueued=true;requestAnimationFrame(()=>{responsiveResizeQueued=false;apply(document,false);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}})})},{passive:true});
-window.addEventListener("storage",event=>{if(event.key!==key||!event.newValue)return;try{state={...state,...JSON.parse(event.newValue)};apply(document,false);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(typeof render==="function")render()}catch(e){}});
-apply(document,false);
-const toggle=document.createElement("button");toggle.id="crypy-global-theme-toggle";toggle.type="button";toggle.textContent="TEMA GLOBAL";
-const panel=document.createElement("aside");panel.id="crypy-global-theme-panel";panel.setAttribute("aria-label","Personalização global da Colmeia");
-panel.innerHTML='<h2>PAINEL GLOBAL · COLMEIA WEB3.1</h2><p>Escolha uma combinação de cores e um layout. As alterações podem ser personalizadas e salvas.</p><button id="crypy-layout-auto" type="button">MODO AUTOMÁTICO · 04 DESKTOP / 09 MOBILE</button><div class="crypy-theme-section"><strong>12 TEMAS DE CORES</strong><div class="crypy-theme-grid" id="crypy-palettes"></div></div><div class="crypy-theme-section"><strong>12 LAYOUTS DIFERENTES</strong><div class="crypy-theme-layouts" id="crypy-layouts"></div></div><div class="crypy-theme-section"><strong>EDITOR DE CORES</strong><div class="crypy-theme-editors" id="crypy-editors"></div></div><button id="crypy-theme-save" type="button">SALVAR TEMA E LAYOUT</button><div id="crypy-theme-feedback" role="status"></div>';
-document.body.append(toggle,panel);
-toggle.addEventListener("click",()=>panel.dataset.open=panel.dataset.open!=="true"?"true":"false");
-const paletteBox=panel.querySelector("#crypy-palettes"),layoutBox=panel.querySelector("#crypy-layouts"),editors=panel.querySelector("#crypy-editors");
-function render(){
-paletteBox.replaceChildren();palettes.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-choice";b.setAttribute("aria-pressed",String(state.palette===i&&!state.custom));const sw=document.createElement("span");sw.className="crypy-theme-swatch";sw.style.background="linear-gradient(120deg,"+p.accent+" 0 48%,"+p.bg+" 48% 100%)";const t=document.createElement("span");t.textContent=p.name;b.append(sw,t);b.addEventListener("click",()=>{state.palette=i;state.custom=null;applyEverywhere(false);render()});paletteBox.append(b)});
-const autoButton=panel.querySelector("#crypy-layout-auto");autoButton.setAttribute("aria-pressed",String(!!state.autoLayout));autoButton.onclick=()=>{state.autoLayout=true;state.layout=4;applyEverywhere(false);render()};
-layoutBox.replaceChildren();layouts.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-layout";b.setAttribute("aria-pressed",String(!state.autoLayout&&state.layout===i+1));b.textContent=name;b.addEventListener("click",()=>{state.layout=i+1;state.autoLayout=false;applyEverywhere(false);render()});layoutBox.append(b)});
-editors.replaceChildren();const p=state.custom||palettes[state.palette]||palettes[3];[["Fundo","bg"],["Superfície","surface"],["Painel","panel"],["Texto","text"],["Texto secundário","muted"],["Destaque","accent"],["Destaque 2","accent2"],["Bordas","line"]].forEach(([label,k])=>{const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="color";input.value=p[k];input.addEventListener("input",()=>{state.custom={...(state.custom||p),[k]:input.value};applyEverywhere(false)});l.append(input);editors.append(l)});
-}
-render();
-panel.querySelector("#crypy-theme-save").addEventListener("click",()=>{applyEverywhere(true);panel.querySelector("#crypy-theme-feedback").textContent="SALVO neste navegador. O tema será reaplicado ao abrir a Colmeia.";});
-const frame=document.getElementById("crypy-hive-portal-frame");
-if(frame)frame.addEventListener("load",()=>{try{const d=frame.contentDocument;if(!d||!d.body)return;apply(d,false);if(!d.getElementById("crypy-global-layouts-frame-css")){const l=d.createElement("link");l.id="crypy-global-layouts-frame-css";l.rel="stylesheet";l.href=new URL("/assets/crypy-global-layouts.css",d.location.origin).href;d.head.append(l)}let style=d.getElementById("crypy-global-personalizer-frame-style");if(!style){style=d.createElement("style");style.id="crypy-global-personalizer-frame-style";style.textContent="html,body{margin:0!important;background:var(--crypy-bg)!important;color:var(--crypy-text)!important}body[class*='crypy-layout-']{min-height:100vh}body.crypy-layout-01>div,body.crypy-layout-03>div{width:100%!important;max-width:none!important}body.crypy-layout-02>div{max-width:1180px!important;margin:auto!important;padding:18px!important}body.crypy-layout-04>div{max-width:1440px!important;margin:auto!important;padding:24px!important}body.crypy-layout-05>div{max-width:980px!important;margin:auto!important;padding:30px!important}body.crypy-layout-06>div{padding:12px!important}body.crypy-layout-07>div{max-width:1280px!important;margin:auto!important;padding:20px!important}body.crypy-layout-08>div{max-width:1600px!important;margin:auto!important;padding:10px!important}body.crypy-layout-09>div{max-width:1100px!important;margin:auto!important;padding:26px!important}body.crypy-layout-10>div{padding:8px!important}body.crypy-layout-11>div{max-width:1360px!important;margin:auto!important;padding:16px!important}body.crypy-layout-12>div{max-width:1200px!important;margin:auto!important;padding:22px!important}";d.head.append(style)}}catch(e){}});
-})();
-</script>
-
-
-<style id="crypy-global-fonts-css">
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Michroma&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--crypy-font-family:Inter,sans-serif}
-html,body,body *:not(svg):not(svg *):not(i):not([class*="icon"]):not([class*="Icon"]):not(.material-icons):not(.fa):not(.fas):not(.far):not(.fab){font-family:var(--crypy-font-family)!important}
-/* Padrão global: Oxanium; menus, controles e árvore: Michroma. */
-#crypy-regedit-toggle,#crypy-regedit-panel,#crypy-regedit-panel *,#crypy-global-theme-toggle,#crypy-global-theme-panel,#crypy-global-theme-panel *,#crypy-global-font-toggle,#crypy-global-font-panel,#crypy-global-font-panel *,#crypy-nanobot-toggle,#crypy-nanobot-panel,#crypy-nanobot-panel *,#crypy-mobile-menu,#crypy-mobile-menu *,[data-crypy-menu],[data-crypy-menu] *{font-family:Michroma,sans-serif!important}
-#crypy-global-font-toggle{position:fixed;right:14px;top:52px;z-index:2147483000;border:1px solid var(--crypy-accent,#00f5a0);border-radius:999px;background:var(--crypy-panel,#101722);color:var(--crypy-accent,#00f5a0);padding:9px 13px;font:900 10px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 22px #0009}
-#crypy-global-font-panel{position:fixed;right:14px;top:98px;z-index:2147483001;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow:auto;display:none;padding:13px;border:1px solid var(--crypy-accent,#00f5a0);border-radius:14px;background:var(--crypy-panel,#101722);color:var(--crypy-text,#eaf2ff);box-shadow:0 18px 55px #000e;font:13px/1.4 system-ui}
-#crypy-global-font-panel[data-open=true]{display:block}
-#crypy-global-font-panel h3{margin:0 0 5px;color:var(--crypy-accent,#00f5a0);font:900 14px system-ui}
-#crypy-global-font-panel p{margin:0 0 10px;color:var(--crypy-muted,#91a0b5);font:11px system-ui}
-.crypy-font-option{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 10px;margin:4px 0;border:1px solid var(--crypy-line,#254057);border-radius:8px;background:var(--crypy-surface,#101722);color:var(--crypy-text,#eaf2ff);cursor:pointer;text-align:left}
-.crypy-font-option[aria-pressed=true]{outline:2px solid var(--crypy-accent,#00f5a0);border-color:var(--crypy-accent,#00f5a0)}
-.crypy-font-option small{opacity:.65;font:10px system-ui}
-#crypy-font-save{width:100%;margin-top:9px;padding:10px;border:0;border-radius:9px;background:var(--crypy-accent,#00f5a0);color:#00150d;font:900 11px system-ui;cursor:pointer}
-@media(max-width:640px){#crypy-global-font-toggle{right:8px;top:48px;padding:8px 10px}#crypy-global-font-panel{right:8px;top:92px;width:calc(100vw - 16px)}}
-</style>
-<script id="crypy-global-fonts-v1">
-(function(){
-"use strict";
-if(window.__CRYPY_GLOBAL_FONTS_V1__)return;window.__CRYPY_GLOBAL_FONTS_V1__=true;
-const KEY="crypy.web31.global.font.v2";
-const fonts=[
-{name:"01 · Inter",family:"Inter, sans-serif",type:"Moderna"},
-{name:"02 · Roboto",family:"Roboto, sans-serif",type:"Universal"},
-{name:"03 · Orbitron",family:"Orbitron, sans-serif",type:"Futurista"},
-{name:"04 · Rajdhani",family:"Rajdhani, sans-serif",type:"Tech"},
-{name:"05 · Exo 2",family:"'Exo 2', sans-serif",type:"Sci-fi"},
-{name:"06 · Space Grotesk",family:"'Space Grotesk', sans-serif",type:"Digital"},
-{name:"07 · Share Tech Mono",family:"'Share Tech Mono', monospace",type:"Terminal"},
-{name:"08 · Oxanium",family:"Oxanium, sans-serif",type:"Gamer"},
-{name:"09 · Audiowide",family:"Audiowide, sans-serif",type:"Cyber"},
-{name:"10 · Michroma",family:"Michroma, sans-serif",type:"Futurista"},
-{name:"11 · Montserrat",family:"Montserrat, sans-serif",type:"Editorial"},
-{name:"12 · Playfair Display",family:"'Playfair Display', serif",type:"Clássica"}
-];
-let selected="Oxanium, sans-serif";
-try{const saved=JSON.parse(localStorage.getItem(KEY)||"{}").family;if(saved)selected=saved;else localStorage.setItem(KEY,JSON.stringify({family:selected}))}catch(e){}
-function apply(doc){
-try{if(!doc||!doc.documentElement||!doc.body)return;
-let style=doc.getElementById("crypy-global-fonts-css");
-if(!style){style=doc.createElement("style");style.id="crypy-global-fonts-css";style.textContent=document.getElementById("crypy-global-fonts-css").textContent;doc.head.append(style)}
-doc.documentElement.style.setProperty("--crypy-font-family",selected);
-}catch(e){}
-}
-function applyAll(save){
-apply(document);
-document.querySelectorAll("iframe").forEach(frame=>{try{apply(frame.contentDocument)}catch(e){}});
-if(save){try{localStorage.setItem(KEY,JSON.stringify({family:selected}))}catch(e){}}
-try{channel&&channel.postMessage({family:selected})}catch(e){}
-}
-const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("crypy.web31.font.sync"):null;
-if(channel)channel.addEventListener("message",e=>{if(e.data&&typeof e.data.family==="string"){selected=e.data.family;applyAll(false);render()}});
-window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{selected=JSON.parse(e.newValue).family||selected;applyAll(false);render()}catch(err){}}});
-const toggle=document.createElement("button");toggle.id="crypy-global-font-toggle";toggle.type="button";toggle.textContent="FONTE GLOBAL";
-const panel=document.createElement("aside");panel.id="crypy-global-font-panel";panel.setAttribute("aria-label","Seletor global de fontes");
-panel.innerHTML='<h3>TIPOGRAFIA GLOBAL · 12 ESTILOS</h3><p>Escolha uma fonte para toda a interface da Colmeia.</p><div id="crypy-font-options"></div><button id="crypy-font-save" type="button">SALVAR FONTE GLOBAL</button><p id="crypy-font-feedback" role="status"></p>';
-document.body.append(toggle,panel);
-toggle.addEventListener("click",()=>panel.dataset.open=panel.dataset.open!=="true"?"true":"false");
-const options=panel.querySelector("#crypy-font-options");
-function render(){
-options.replaceChildren();
-fonts.forEach(font=>{const b=document.createElement("button");b.type="button";b.className="crypy-font-option";b.setAttribute("aria-pressed",String(selected===font.family));b.style.fontFamily=font.family;b.innerHTML="<span>"+font.name+"</span><small>"+font.type+"</small>";b.addEventListener("click",()=>{selected=font.family;applyAll(false);render()});options.append(b)});
-}
-render();applyAll(false);
-panel.querySelector("#crypy-font-save").addEventListener("click",()=>{applyAll(true);panel.querySelector("#crypy-font-feedback").textContent="Fonte salva neste navegador e sincronizada com as páginas abertas no portal."});
-const portal=document.getElementById("crypy-hive-portal-frame");
-if(portal)portal.addEventListener("load",()=>apply(portal.contentDocument));
-const observer=new MutationObserver(()=>document.querySelectorAll("iframe").forEach(frame=>{if(!frame.dataset.crypyFontBound){frame.dataset.crypyFontBound="1";frame.addEventListener("load",()=>apply(frame.contentDocument));try{apply(frame.contentDocument)}catch(e){}}}));
-observer.observe(document.documentElement,{childList:true,subtree:true});
-})();
-</script>
-
-<script id="crypy-nanobots-loader" src="/assets/crypy-nanobots.js" defer></script>
-<script id="crypy-mobile-menu-loader" src="/assets/crypy-mobile-menu.js" defer></script>
+<script src="https://cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js" defer></script>
 </body>
 </html>
