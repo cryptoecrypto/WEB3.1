@@ -16,6 +16,7 @@ on:
       - "assets/crypy-nanobots.js"
       - "assets/crypy-bee-registry.v1.json"
       - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
   pull_request:
     branches: [main]
     paths:
@@ -32,6 +33,7 @@ on:
       - "assets/crypy-nanobots.js"
       - "assets/crypy-bee-registry.v1.json"
       - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
   workflow_dispatch:
 permissions:
   contents: write
