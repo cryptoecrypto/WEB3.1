@@ -59,7 +59,8 @@ jobs:
       - name: Confirmar cobertura completa e HOME imutável
         run: |
           node scripts/sincronizar-enxame-global.mjs --check
-          git -C .. diff --exit-code "${{ github.event.pull_request.base.sha }}" HEAD -- index.html
+          git -C .. fetch origin main --depth=1
+          git -C .. diff --exit-code FETCH_HEAD HEAD -- index.html
       - name: Gravar a sincronização na branch do PR
         env:
           GITHUB_HEAD_REF: ${{ github.head_ref }}
