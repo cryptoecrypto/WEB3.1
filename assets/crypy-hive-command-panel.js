@@ -8,6 +8,8 @@
   var root=document.getElementById("crypy-hive-command-root");if(!root)return;
   if(!window.CRYPY_NANOBEE_COGNITION){setTimeout(boot,250);return;}
   var hive=window.CRYPY_NANOBEE_COGNITION;
+  if(typeof hive.motorMatrix!=="function"||typeof hive.runMotor!=="function"){setTimeout(boot,250);return;}
+  var motorMatrix=hive.motorMatrix();
   root.replaceChildren();
   var status=el("div",{class:"crypy-hive-status","aria-live":"polite"},"BABY: aguardando verificação");
   var stats=el("div",{class:"crypy-hive-stats"});
@@ -19,7 +21,7 @@
   var output=el("pre",{class:"crypy-hive-output","aria-live":"polite"},"Os resultados e estados reais aparecerão aqui.");
   var roster=el("div",{class:"crypy-hive-roster"});
   var recipients=el("div",{class:"crypy-hive-recipients"});
-  var note=el("p",{class:"crypy-hive-note"},"As 13 identidades possuem fichas e imagens próprias. As consultas cognitivas usam o modelo central BABY com memória local individual; não são 13 modelos independentes. Poderes de CCG estão cadastrados como regras de simulação, não movimentam saldo real. A análise completa pode realizar até 13 consultas e exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
+  var note=el("p",{class:"crypy-hive-note"},"Cada uma das 13 abelhas recebe 13 motores próprios (169 instâncias registradas): criatividade, resiliência, memória, aprendizagem, raciocínio, planejamento, percepção, comunicação, colaboração, adaptação, verificação, defesa/segurança e evolução. Os motores locais são determinísticos; consultas generativas usam o modelo central BABY, não 13 LLMs independentes. Aprendizagem persistente exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
   function show(message,data){status.textContent=message;if(data)output.textContent=JSON.stringify(data,function(k,v){if(k==="reply"&&typeof v==="string"&&v.length>1800)return v.slice(0,1800)+"…";return v;},2);}
   function busy(btn,value){[connect,plan,analyze].forEach(function(b){b.disabled=value;});if(btn)btn.textContent=value?"PROCESSANDO…":btn.dataset.label;}
   [connect,plan,analyze].forEach(function(b){b.dataset.label=b.textContent;});
@@ -44,6 +46,31 @@
   hive.identities().forEach(function(b){
    var card=el("article",{class:"crypy-hive-bee"});
    card.append(el("strong",{},b.name+" · "+(b.role||"Abelha da Colmeia")),el("small",{},b.id.toUpperCase()+" · LVL 0–∞"),el("p",{},b.purpose),el("p",{}, "PODER: "+(b.power||"—")),el("p",{}, "ESPECIAL: "+(b.special||"—")),el("p",{}, "COR: "+(b.color||"—")),el("small",{}, "FRAQUEZA: "+(b.weakness||"—")+" · LIMITE: "+(b.limit||"—")));
+   var beeMotorRow=motorMatrix.filter(function(row){return row.beeId===b.id;})[0];
+   var motorDetails=el("details",{class:"crypy-hive-motor-details"});
+   var motorSummary=el("summary",{}, "13 MOTORES · "+(beeMotorRow?beeMotorRow.motors.length:0)+"/13 REGISTRADOS");
+   var motorList=el("div",{class:"crypy-hive-motor-list"});
+   if(beeMotorRow) beeMotorRow.motors.forEach(function(m){
+    var motorRow=el("div",{class:"crypy-hive-motor-row"});
+    var motorInfo=el("div",{class:"crypy-hive-motor-info"});
+    motorInfo.append(el("strong",{},m.name),el("small",{},m.description));
+    var test=el("button",{type:"button",class:"crypy-hive-btn"}, "TESTAR");
+    test.addEventListener("click",function(){
+     var q=question.value.trim()||("Teste funcional do motor "+m.name+" para "+b.name+".");
+     var payload={question:q,goal:q,text:q,error:q,outcome:q,maxRetries:1,idempotent:false,evidence:[]};
+     if(m.id==="learning"){
+      if(!window.confirm("Autoriza registrar uma lição de teste na memória local de "+b.name+"?"))return;
+      payload.authorized=true;payload.source="teste autorizado pelo usuário no painel da Colmeia";
+     }
+     test.disabled=true;test.textContent="TESTANDO…";
+     hive.runMotor(b.id,m.id,payload).then(function(result){
+      show("Motor "+m.name+" de "+b.name+" respondeu.",result);
+     }).catch(function(error){show("Motor "+m.name+" de "+b.name+": "+error.message);})
+       .finally(function(){test.disabled=false;test.textContent="TESTAR";});
+    });
+    motorRow.append(motorInfo,test);motorList.append(motorRow);
+   });
+   motorDetails.append(motorSummary,motorList);card.append(motorDetails);
    var ask=el("button",{type:"button",class:"crypy-hive-btn"},"CONSULTAR ESTA ABELHA");
    ask.addEventListener("click",function(){
     var q=question.value.trim();if(!q){show("Digite uma solicitação antes de consultar.");return;}
@@ -58,9 +85,9 @@
   var agents=["ALICE","DOLA","CHAT","MINI","NEXUS","SVT","UNION","HERA","COSMOS","BNB","CRYPYCOIN","ICP","SHIBA INU"];
   agents.forEach(function(a){recipients.append(el("span",{class:"crypy-hive-agent"},a));});
   hive.stats().then(function(s){
-   [["ABELHAS",13],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
+   [["ABELHAS",13],["MOTORES",hive.motorStatus().totalInstances],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
   }).catch(function(){});
-  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"13 INTELIGÊNCIAS NANOBOT"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
+  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"13 INTELIGÊNCIAS · 169 MOTORES REGISTRADOS"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
   actions.append(connect,plan,analyze);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
