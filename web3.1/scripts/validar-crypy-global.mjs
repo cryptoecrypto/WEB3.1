@@ -96,5 +96,24 @@ for(const file of indexPages) if(!fs.existsSync(path.join(repoRoot,file))) error
 for(const file of indexPages) if(!nav.includes('file:"'+file+'"')) errors.push("Navegação não lista o índice: "+file);
 if(!nav.includes('name:"LUCY",desc:"PDF de LUCY não localizado neste repositório",empty:true')) errors.push("A reserva de LUCY deve ser exibida sem link quebrado.");
 
+
+const rootBeeRuntime=fs.readFileSync(path.join(repoRoot,"assets","crypy-nanobots.js"),"utf8");
+const rootBeeCss=fs.readFileSync(path.join(repoRoot,"assets","crypy-nanobots.css"),"utf8");
+const rootMicroClock=fs.readFileSync(path.join(repoRoot,"dev","micro-clock.js"),"utf8");
+const rootHomeShim=fs.readFileSync(path.join(repoRoot,"dev","baby-chat-widget.js"),"utf8");
+if(!nav.includes("crypy-nanobots.js")||!nav.includes("crypy-nanobots.css")) errors.push("Navegação global não carrega o enxame visual de nanobees.");
+if(!rootBeeRuntime.includes("bee13.jpeg")||!rootBeeRuntime.includes("crypy-bee-gallery")||!rootBeeRuntime.includes("pointermove")||!rootBeeRuntime.includes("touchmove")) errors.push("Runtime não contém as 13 fotos, galeria e interação desktop/mobile.");
+if(!rootBeeCss.includes(".crypy-bee-choice")||!rootBeeCss.includes("@media(max-width:600px)")) errors.push("Estilos responsivos da galeria de abelhas ausentes.");
+if(!rootMicroClock.includes("../web3.1/assets/js/crypy-global-nav.js")) errors.push("Ponte raiz micro-clock não carrega o runtime global.");
+if(!rootHomeShim.includes("../web3.1/assets/js/crypy-global-nav.js")||!rootHomeShim.includes("../web3.1/dev/baby-chat-widget.js")) errors.push("Ponte da HOME não preserva o chat e não carrega o enxame global.");
+for(let i=1;i<=13;i++){
+  const imagePath=path.join(repoRoot,"assets-bee","bee"+i+".jpeg");
+  if(!fs.existsSync(imagePath)){errors.push("Foto da nanobee ausente: bee"+i+".jpeg");continue;}
+  const bytes=fs.readFileSync(imagePath);
+  if(bytes.toString("ascii",0,4)!=="RIFF"||bytes.toString("ascii",8,12)!=="WEBP") errors.push("Formato inesperado na foto bee"+i+".jpeg; esperado WebP.");
+}
+const pdfIndexWrapper=fs.readFileSync(path.join(repoRoot,"index9.html"),"utf8");
+if(!pdfIndexWrapper.includes('./dev/micro-clock.js')) errors.push("Wrapper do índice PDF 9 não carrega a ponte global.");
+
 if(errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML, reserva LUCY, runtime, design, calendário e BABY conectados.");
+console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML + wrapper PDF, 13 fotos WebP das nanobees, desktop/mobile, reserva LUCY, runtime, design, calendário e BABY conectados.");
