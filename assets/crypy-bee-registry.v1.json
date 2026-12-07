@@ -666,7 +666,21 @@
       "requires_cors_allowlist": true,
       "requires_live_generative_route": true,
       "external_provider_api_calls": false,
-      "independent_agent_models_created": false
+      "independent_agent_models_created": false,
+      "agent_orchestrator": {
+        "status": "BACKEND_ENDPOINTS_CONFIRMED_IN_SOURCE",
+        "plan_endpoint": "/api/agents/plan",
+        "run_endpoint": "/api/agents/run",
+        "run_requires_confirm_cost": true,
+        "max_agents_per_run": 3,
+        "execution_gate_environment_variable": "CRYPY_AGENT_EXECUTION_ENABLED",
+        "execution_gate_value": "NOT_VERIFIED"
+      },
+      "lucy": {
+        "role": "INDEPENDENT_DEFENSE",
+        "endpoint_status": "NOT_IDENTIFIED",
+        "do_not_simulate_responses": true
+      }
     }
   }
 }
