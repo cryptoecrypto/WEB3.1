@@ -2360,6 +2360,78 @@ if(frame)frame.addEventListener("load",()=>{try{const d=frame.contentDocument;if
 })();
 </script>
 
+
+<style id="crypy-global-fonts-css">
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Michroma&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--crypy-font-family:Inter,sans-serif}
+html,body,body *:not(svg):not(svg *):not(i):not([class*="icon"]):not([class*="Icon"]):not(.material-icons):not(.fa):not(.fas):not(.far):not(.fab){font-family:var(--crypy-font-family)!important}
+#crypy-global-font-toggle{position:fixed;right:14px;top:52px;z-index:2147483000;border:1px solid var(--crypy-accent,#00f5a0);border-radius:999px;background:var(--crypy-panel,#101722);color:var(--crypy-accent,#00f5a0);padding:9px 13px;font:900 10px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 22px #0009}
+#crypy-global-font-panel{position:fixed;right:14px;top:98px;z-index:2147483001;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow:auto;display:none;padding:13px;border:1px solid var(--crypy-accent,#00f5a0);border-radius:14px;background:var(--crypy-panel,#101722);color:var(--crypy-text,#eaf2ff);box-shadow:0 18px 55px #000e;font:13px/1.4 system-ui}
+#crypy-global-font-panel[data-open=true]{display:block}
+#crypy-global-font-panel h3{margin:0 0 5px;color:var(--crypy-accent,#00f5a0);font:900 14px system-ui}
+#crypy-global-font-panel p{margin:0 0 10px;color:var(--crypy-muted,#91a0b5);font:11px system-ui}
+.crypy-font-option{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 10px;margin:4px 0;border:1px solid var(--crypy-line,#254057);border-radius:8px;background:var(--crypy-surface,#101722);color:var(--crypy-text,#eaf2ff);cursor:pointer;text-align:left}
+.crypy-font-option[aria-pressed=true]{outline:2px solid var(--crypy-accent,#00f5a0);border-color:var(--crypy-accent,#00f5a0)}
+.crypy-font-option small{opacity:.65;font:10px system-ui}
+#crypy-font-save{width:100%;margin-top:9px;padding:10px;border:0;border-radius:9px;background:var(--crypy-accent,#00f5a0);color:#00150d;font:900 11px system-ui;cursor:pointer}
+@media(max-width:640px){#crypy-global-font-toggle{right:8px;top:48px;padding:8px 10px}#crypy-global-font-panel{right:8px;top:92px;width:calc(100vw - 16px)}}
+</style>
+<script id="crypy-global-fonts-v1">
+(function(){
+"use strict";
+if(window.__CRYPY_GLOBAL_FONTS_V1__)return;window.__CRYPY_GLOBAL_FONTS_V1__=true;
+const KEY="crypy.web31.global.font.v1";
+const fonts=[
+{name:"01 · Inter",family:"Inter, sans-serif",type:"Moderna"},
+{name:"02 · Roboto",family:"Roboto, sans-serif",type:"Universal"},
+{name:"03 · Orbitron",family:"Orbitron, sans-serif",type:"Futurista"},
+{name:"04 · Rajdhani",family:"Rajdhani, sans-serif",type:"Tech"},
+{name:"05 · Exo 2",family:"'Exo 2', sans-serif",type:"Sci-fi"},
+{name:"06 · Space Grotesk",family:"'Space Grotesk', sans-serif",type:"Digital"},
+{name:"07 · Share Tech Mono",family:"'Share Tech Mono', monospace",type:"Terminal"},
+{name:"08 · Oxanium",family:"Oxanium, sans-serif",type:"Gamer"},
+{name:"09 · Audiowide",family:"Audiowide, sans-serif",type:"Cyber"},
+{name:"10 · Michroma",family:"Michroma, sans-serif",type:"Futurista"},
+{name:"11 · Montserrat",family:"Montserrat, sans-serif",type:"Editorial"},
+{name:"12 · Playfair Display",family:"'Playfair Display', serif",type:"Clássica"}
+];
+let selected="Inter, sans-serif";
+try{selected=JSON.parse(localStorage.getItem(KEY)||"{}").family||selected}catch(e){}
+function apply(doc){
+try{if(!doc||!doc.documentElement||!doc.body)return;
+let style=doc.getElementById("crypy-global-fonts-css");
+if(!style){style=doc.createElement("style");style.id="crypy-global-fonts-css";style.textContent=document.getElementById("crypy-global-fonts-css").textContent;doc.head.append(style)}
+doc.documentElement.style.setProperty("--crypy-font-family",selected);
+}catch(e){}
+}
+function applyAll(save){
+apply(document);
+document.querySelectorAll("iframe").forEach(frame=>{try{apply(frame.contentDocument)}catch(e){}});
+if(save){try{localStorage.setItem(KEY,JSON.stringify({family:selected}))}catch(e){}}
+try{channel&&channel.postMessage({family:selected})}catch(e){}
+}
+const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("crypy.web31.font.sync"):null;
+if(channel)channel.addEventListener("message",e=>{if(e.data&&typeof e.data.family==="string"){selected=e.data.family;applyAll(false);render()}});
+window.addEventListener("storage",e=>{if(e.key===KEY&&e.newValue){try{selected=JSON.parse(e.newValue).family||selected;applyAll(false);render()}catch(err){}}});
+const toggle=document.createElement("button");toggle.id="crypy-global-font-toggle";toggle.type="button";toggle.textContent="FONTE GLOBAL";
+const panel=document.createElement("aside");panel.id="crypy-global-font-panel";panel.setAttribute("aria-label","Seletor global de fontes");
+panel.innerHTML='<h3>TIPOGRAFIA GLOBAL · 12 ESTILOS</h3><p>Escolha uma fonte para toda a interface da Colmeia.</p><div id="crypy-font-options"></div><button id="crypy-font-save" type="button">SALVAR FONTE GLOBAL</button><p id="crypy-font-feedback" role="status"></p>';
+document.body.append(toggle,panel);
+toggle.addEventListener("click",()=>panel.dataset.open=panel.dataset.open!=="true"?"true":"false");
+const options=panel.querySelector("#crypy-font-options");
+function render(){
+options.replaceChildren();
+fonts.forEach(font=>{const b=document.createElement("button");b.type="button";b.className="crypy-font-option";b.setAttribute("aria-pressed",String(selected===font.family));b.style.fontFamily=font.family;b.innerHTML="<span>"+font.name+"</span><small>"+font.type+"</small>";b.addEventListener("click",()=>{selected=font.family;applyAll(false);render()});options.append(b)});
+}
+render();applyAll(false);
+panel.querySelector("#crypy-font-save").addEventListener("click",()=>{applyAll(true);panel.querySelector("#crypy-font-feedback").textContent="Fonte salva neste navegador e sincronizada com as páginas abertas no portal."});
+const portal=document.getElementById("crypy-hive-portal-frame");
+if(portal)portal.addEventListener("load",()=>apply(portal.contentDocument));
+const observer=new MutationObserver(()=>document.querySelectorAll("iframe").forEach(frame=>{if(!frame.dataset.crypyFontBound){frame.dataset.crypyFontBound="1";frame.addEventListener("load",()=>apply(frame.contentDocument));try{apply(frame.contentDocument)}catch(e){}}}));
+observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 <script id="crypy-nanobots-loader" src="/assets/crypy-nanobots.js" defer></script>
 </body>
 </html>
