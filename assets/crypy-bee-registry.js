@@ -9,10 +9,16 @@
   var REQUIRED_STATES=["PROPOSED","LUCY_REVIEW","WAITING_SENSEI","APPROVED","ACTIVE","PAUSED","REJECTED","RETIRED"];
   function validate(data){
     if(!data || data.schema_version!=="1.0.0" || data.mode!=="CONTROLLED") throw new Error("Manifesto CRYPY de abelhas inválido.");
-    if(!Array.isArray(data.recipients) || data.recipients.length!==15) throw new Error("O registro deve conter exatamente 15 destinatários.");
+    if(!Array.isArray(data.recipients) || data.recipients.length!==15) throw new Error("O registro deve conter exatamente 15 destinatários de apoio.");
+    if(!data.swarm || data.swarm.fixed_count!==13 || !Array.isArray(data.swarm.identities) || data.swarm.identities.length!==13) throw new Error("O enxame deve conter exatamente 13 identidades nanobot.");
     if(!Array.isArray(data.bee_profiles) || data.bee_profiles.length<1) throw new Error("Perfis de abelhas ausentes.");
     if(!data.governance || data.governance.autonomous_execution!==false || data.governance.autonomous_replication!==false || data.governance.production_changes_require_sensei_approval!==true) throw new Error("Política de governança insegura.");
     if(REQUIRED_STATES.some(function(state){return data.lifecycle_states.indexOf(state)<0;})) throw new Error("Estados de ciclo de vida incompletos.");
+    var beeIds=Object.create(null);
+    data.swarm.identities.forEach(function(bee){
+      if(!bee.id || !bee.code || !bee.name || beeIds[bee.id] || bee.can_execute_code!==false || bee.can_create_instances!==false) throw new Error("Identidade de abelha inválida ou com permissões indevidas.");
+      beeIds[bee.id]=true;
+    });
     var ids=Object.create(null);
     data.recipients.forEach(function(item){
       if(!item.id || !item.name || ids[item.id]) throw new Error("Identidade de destinatário ausente ou duplicada.");
@@ -30,6 +36,7 @@
   var api={
     version:"1.0.0",
     status:"CATALOG_ONLY_NOT_ACTIVE",
+    swarmSize:13,
     load:function(){
       if(typeof fetch!=="function") return Promise.reject(new Error("Este ambiente não oferece fetch."));
       return fetch(URL_REGISTRY,{credentials:"same-origin",cache:"no-cache"}).then(function(response){
