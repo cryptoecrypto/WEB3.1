@@ -15,6 +15,6 @@
   script.onerror=function(){window.__CRYPY_HOME_COMPAT_ERROR__="Falha ao carregar "+target.href;};
   (document.head||document.documentElement).appendChild(script);
  }
- load("crypy-home-global-nav","../web3.1/assets/js/crypy-global-nav.js");
+ load("crypy-home-global-nav","../web3.1/assets/js/crypy-global-nav.js?v=20261207-bees-1");
  load("crypy-home-chat-widget","../web3.1/dev/baby-chat-widget.js");
 })();
