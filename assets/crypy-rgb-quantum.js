@@ -41,7 +41,7 @@
   document.querySelectorAll("#root :is(header,section,article,.panel,[class*='card'],[class*='Panel'])").forEach(function(el){if(state.iridescent)el.classList.add("crypy-rgb-iridescent");else el.classList.remove("crypy-rgb-iridescent");});
  }
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}apply();var s=document.getElementById("crypy-rgb-status");if(s){s.textContent="Preferências salvas neste dispositivo.";setTimeout(function(){if(s)s.textContent="";},2200);}}
- function setPreset(p){state.primary=p[1];state.secondary=p[2];state.tertiary=p[3];state.preset=p[0];apply();}
+ function setPreset(p){state.primary=p[1];state.secondary=p[2];state.tertiary=p[3];if(p[4])state.bg=p[4];state.preset=p[0];apply();}
  function build(){
   if(!document.body||document.getElementById("crypy-rgb-quantum"))return;
   var box=document.createElement("div");box.id="crypy-rgb-quantum";box.dataset.open="false";
