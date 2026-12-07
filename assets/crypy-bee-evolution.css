@@ -1,0 +1,17 @@
+#crypy-bee-evolution-root{display:grid;gap:12px;color:var(--crypy-text,#eaffdf);font:inherit}
+.crypy-evo-status{display:inline-flex;justify-self:start;padding:7px 11px;border:1px solid #78db78;border-radius:999px;color:#baff9c;font-weight:800;font-size:11px;letter-spacing:.08em}
+.crypy-evo-warning{margin:0;padding:10px 12px;border:1px solid #b58b3b66;border-radius:10px;background:#8a65151c;color:var(--crypy-text,#f5e8c5);font-size:12px;line-height:1.5}
+.crypy-evo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.crypy-evo-stat{display:grid;gap:5px;padding:10px;border:1px solid #78db7840;border-radius:10px;background:#0b1710}
+.crypy-evo-stat small{font-size:9px;opacity:.75}.crypy-evo-stat strong{font-size:20px;color:#baff9c}
+.crypy-evo-controls{display:flex;flex-wrap:wrap;gap:8px}
+.crypy-evo-button{border:1px solid #60975d;border-radius:8px;padding:9px 11px;background:#102116;color:#eaffdf;font:700 10px inherit;cursor:pointer}
+.crypy-evo-button.primary{border-color:#a4ed78;background:#1c3a20}.crypy-evo-button.danger{border-color:#a65c5c}
+.crypy-evo-roster,.crypy-evo-box{padding:12px;border:1px solid #78db7833;border-radius:11px;background:#07120c}
+.crypy-evo-roster h4,.crypy-evo-box h4{margin:0 0 9px;font-size:12px;color:#baff9c}
+.crypy-evo-agent-list{display:flex;flex-wrap:wrap;gap:6px}.crypy-evo-agent{padding:5px 8px;border-radius:7px;background:#17301c;font-size:10px}
+.crypy-evo-clone{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #ffffff20}
+.crypy-evo-clone p{margin:4px 0;font-size:11px}.crypy-evo-clone small{font-size:9px;color:#f0c66b}
+.crypy-evo-input{box-sizing:border-box;width:100%;margin-bottom:8px;padding:10px;border:1px solid #527454;border-radius:8px;background:#08130c;color:#eaffdf;font:inherit;resize:vertical}
+.crypy-evo-notes{padding-left:18px;font-size:11px}.crypy-evo-notes li{margin:5px 0}.crypy-evo-event{margin:5px 0;font-size:10px;opacity:.8}
+@media(max-width:560px){.crypy-evo-stats{grid-template-columns:1fr 1fr}.crypy-evo-clone{grid-template-columns:1fr 1fr}.crypy-evo-clone>div{grid-column:1/-1}}
