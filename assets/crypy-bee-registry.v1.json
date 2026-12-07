@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ABELHAS EVOLUTIVAS CRYPY",
   "mode": "CONTROLLED",
-  "mission": "SUPPORT_15_AGENTS",
+  "mission": "SUPPORT_15_RECIPIENTS",
   "governance": {
     "owner": "SENSEI",
     "coordinator": "NEXUS",
@@ -224,5 +224,231 @@
       "evidence_reference"
     ],
     "append_only": true
+  },
+  "swarm": {
+    "name": "CRYPY EVOLUTIVE NANOBEE SWARM",
+    "fixed_count": 13,
+    "unit": "nanobot_bee",
+    "initial_status": "REGISTERED_NOT_ACTIVE",
+    "automatic_replication": false,
+    "additional_instances_require_sensei_approval": true,
+    "identities": [
+      {
+        "id": "abe-01",
+        "code": "ABE-01",
+        "name": "SENTINELA",
+        "purpose": "Validação preliminar de escopo e integridade",
+        "supports": [
+          "lucy-defender",
+          "nexus",
+          "baby-v13"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-02",
+        "code": "ABE-02",
+        "name": "EXPLORADORA",
+        "purpose": "Identificação de lacunas e inconsistências",
+        "supports": [
+          "alice",
+          "cosmos",
+          "hera"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-03",
+        "code": "ABE-03",
+        "name": "INDEXADORA",
+        "purpose": "Catalogação de fontes autorizadas",
+        "supports": [
+          "baby-v13",
+          "chat"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-04",
+        "code": "ABE-04",
+        "name": "ANALISTA",
+        "purpose": "Classificação e síntese de dados permitidos",
+        "supports": [
+          "mini",
+          "alice",
+          "svt"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-05",
+        "code": "ABE-05",
+        "name": "MEMÓRIA",
+        "purpose": "Organização de referências e proveniência",
+        "supports": [
+          "baby-v13",
+          "chat"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-06",
+        "code": "ABE-06",
+        "name": "CONECTORA",
+        "purpose": "Preparação de propostas de integração",
+        "supports": [
+          "union",
+          "nexus"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-07",
+        "code": "ABE-07",
+        "name": "TESTADORA",
+        "purpose": "Preparação de verificações em laboratório",
+        "supports": [
+          "svt",
+          "lucy-defender"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-08",
+        "code": "ABE-08",
+        "name": "DOCUMENTADORA",
+        "purpose": "Documentação de descobertas e alterações propostas",
+        "supports": [
+          "nexus",
+          "baby-v13"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-09",
+        "code": "ABE-09",
+        "name": "OTIMIZADORA",
+        "purpose": "Identificação de melhorias sem aplicá-las",
+        "supports": [
+          "hera",
+          "union"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-10",
+        "code": "ABE-10",
+        "name": "MONITORA",
+        "purpose": "Leitura de métricas técnicas autorizadas",
+        "supports": [
+          "nexus",
+          "lucy-defender"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-11",
+        "code": "ABE-11",
+        "name": "SINCRONIZADORA",
+        "purpose": "Verificação de consistência entre módulos",
+        "supports": [
+          "union",
+          "bnb",
+          "crypycoin",
+          "icp",
+          "shiba-inu"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-12",
+        "code": "ABE-12",
+        "name": "APRENDIZ",
+        "purpose": "Organização de exemplos aprovados; sem retreino automático",
+        "supports": [
+          "baby-v13",
+          "alice",
+          "dola"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      },
+      {
+        "id": "abe-13",
+        "code": "ABE-13",
+        "name": "COORDENADORA",
+        "purpose": "Consolidação de resultados e encaminhamento para revisão",
+        "supports": [
+          "nexus",
+          "baby-v13",
+          "lucy-defender"
+        ],
+        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "permissions": [
+          "read_approved_metadata"
+        ],
+        "can_execute_code": false,
+        "can_create_instances": false
+      }
+    ]
   }
 }
