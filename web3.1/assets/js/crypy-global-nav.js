@@ -27,8 +27,8 @@
 
   addStyle("crypy-global-layouts-style-v1", "/assets/crypy-global-layouts.css?v=20261207-theme-sync-v2");
   addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-theme-sync-v2");
-  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-theme-sync-v2");
-  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-theme-sync-v2");
+  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-bees-smooth-roam-v1");
+  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-bees-smooth-roam-v1");
   addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-theme-sync-v2");
   addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-theme-sync-v2");
   addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-specialist11");
