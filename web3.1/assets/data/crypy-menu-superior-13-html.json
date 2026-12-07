@@ -2,7 +2,7 @@
   "version": "3.1",
   "generated_at": "2026-12-07",
   "categoryCount": 13,
-  "total": 67,
+  "total": 74,
   "groups": [
     {
       "id": "m01",
@@ -111,7 +111,7 @@
       "id": "m02",
       "name": "CRYPY NEWS",
       "folder": "CRYPY-NEWS",
-      "count": 4,
+      "count": 5,
       "pages": [
         {
           "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
@@ -129,6 +129,11 @@
           "section": "CRYPY-NEWS"
         },
         {
+          "path": "CRYPY-NEWS/grafico-7-ativos.html",
+          "label": "GRAFICO 7 ATIVOS",
+          "section": "CRYPY-NEWS"
+        },
+        {
           "path": "CRYPY-NEWS/portal-crypy-news.html",
           "label": "PORTAL CRYPY NEWS",
           "section": "CRYPY-NEWS"
@@ -139,8 +144,13 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 2,
+      "count": 4,
       "pages": [
+        {
+          "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
+          "label": "13 SENTINELAS",
+          "section": "ESQUADRÃO-DAS-CORES"
+        },
         {
           "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
           "label": "ESQUADRAO DAS CORES",
@@ -149,6 +159,11 @@
         {
           "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
           "label": "ESQUADRÃO ESPECIAL HQ",
+          "section": "ESQUADRÃO-DAS-CORES"
+        },
+        {
+          "path": "ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html",
+          "label": "TEAM SENTILENA",
           "section": "ESQUADRÃO-DAS-CORES"
         }
       ]
@@ -203,11 +218,16 @@
       "id": "m06",
       "name": "MUSEU DIGITAL",
       "folder": "MUSEU-DIGITAL",
-      "count": 1,
+      "count": 2,
       "pages": [
         {
           "path": "MUSEU-DIGITAL/museu-digital-live.html",
           "label": "MUSEU DIGITAL LIVE",
+          "section": "MUSEU-DIGITAL"
+        },
+        {
+          "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "label": "MUSEU DIGITAL MV",
           "section": "MUSEU-DIGITAL"
         }
       ]
@@ -216,11 +236,16 @@
       "id": "m07",
       "name": "ART FIGURE / MARKETPLACE",
       "folder": "ART-FIGURE-MARKETPLACE",
-      "count": 2,
+      "count": 3,
       "pages": [
         {
           "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
           "label": "ART FIGURE",
+          "section": "ART-FIGURE-MARKETPLACE"
+        },
+        {
+          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentinela.html",
+          "label": "ART FIGURE ESQUADRAO SENTINELA",
           "section": "ART-FIGURE-MARKETPLACE"
         },
         {
@@ -340,7 +365,7 @@
       "id": "m10",
       "name": "BABY-IA",
       "folder": "BABY-IA",
-      "count": 12,
+      "count": 14,
       "pages": [
         {
           "path": "13-ia-sentinela.html",
@@ -350,6 +375,11 @@
         {
           "path": "BABY-IA/baby-agente-cons.html",
           "label": "BABY AGENTE CONS",
+          "section": "BABY-IA"
+        },
+        {
+          "path": "BABY-IA/baby-home.html",
+          "label": "BABY HOME",
           "section": "BABY-IA"
         },
         {
@@ -366,6 +396,11 @@
           "path": "baby-ia-conectado.html",
           "label": "BABY IA CONECTADO",
           "section": "RAIZ"
+        },
+        {
+          "path": "BABY-IA/BABY LIVE.html",
+          "label": "BABY LIVE",
+          "section": "BABY-IA"
         },
         {
           "path": "BABY-IA/baby-readme/baby-readme.html",
