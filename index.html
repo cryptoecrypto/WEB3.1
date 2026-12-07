@@ -2325,8 +2325,10 @@ body.classList.add("crypy-layout-"+String(state.layout).padStart(2,"0"));
 if(save){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 }
 function injectNanobots(doc){if(!doc||!doc.head||!doc.body)return;if(!doc.getElementById("crypy-nanobots-css")){const l=doc.createElement("link");l.id="crypy-nanobots-css";l.rel="stylesheet";l.href="/assets/crypy-nanobots.css";doc.head.append(l)}if(!doc.getElementById("crypy-nanobots-script")){const s=doc.createElement("script");s.id="crypy-nanobots-script";s.src="/assets/crypy-nanobots.js";s.defer=true;doc.body.append(s)}}
-function applyEverywhere(save){apply(document,save);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}})}
-window.addEventListener("storage",event=>{if(event.key!==key||!event.newValue)return;try{state={...state,...JSON.parse(event.newValue)};applyEverywhere(false);if(typeof render==="function")render()}catch(e){}});
+const themeChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("crypy.web31.theme.sync"):null;
+if(themeChannel)themeChannel.addEventListener("message",event=>{if(!event.data||typeof event.data!=="object")return;state={...state,...event.data};apply(document,false);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(typeof render==="function")render()});
+function applyEverywhere(save){apply(document,save);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(themeChannel)themeChannel.postMessage(state)}
+window.addEventListener("storage",event=>{if(event.key!==key||!event.newValue)return;try{state={...state,...JSON.parse(event.newValue)};apply(document,false);document.querySelectorAll("iframe").forEach(frame=>{try{if(frame.contentDocument&&frame.contentDocument.body)apply(frame.contentDocument,false)}catch(e){}});if(typeof render==="function")render()}catch(e){}});
 apply(document,false);
 const toggle=document.createElement("button");toggle.id="crypy-global-theme-toggle";toggle.type="button";toggle.textContent="TEMA GLOBAL";
 const panel=document.createElement("aside");panel.id="crypy-global-theme-panel";panel.setAttribute("aria-label","Personalização global da Colmeia");
