@@ -4,7 +4,10 @@
  if(window.__CRYPY_SETTINGS_HUB_V2__)return;
  window.__CRYPY_SETTINGS_HUB_V2__=true;
  var FONT_KEY="crypy-settings-fonts-v1";
- var fontDefaults={global:"Oxanium",menus:"Michroma"};\n var LAYOUT_KEY="crypy-global-layout-v1";\n var layoutOptions=["Fullscreen HUD","Editorial central","Grade modular","Dashboard amplo","Minimal foco","Compacto técnico","Painel trader","Arena gamer","Cartões premium","Imersivo edge","Colmeia assimétrica","Portal cinema"];\n function applyLayout(value){var id=Math.max(1,Math.min(12,Number(value)||1));for(var i=1;i<=12;i++)document.body.classList.remove("crypy-layout-"+String(i).padStart(2,"0"));document.body.classList.add("crypy-layout-"+String(id).padStart(2,"0"));try{localStorage.setItem(LAYOUT_KEY,String(id));}catch(e){}return id;}
+ var fontDefaults={global:"Oxanium",menus:"Michroma"};
+ var LAYOUT_KEY="crypy-global-layout-v1";
+ var layoutOptions=["Fullscreen HUD","Editorial central","Grade modular","Dashboard amplo","Minimal foco","Compacto técnico","Painel trader","Arena gamer","Cartões premium","Imersivo edge","Colmeia assimétrica","Portal cinema"];
+ function applyLayout(value){var id=Math.max(1,Math.min(12,Number(value)||1));for(var i=1;i<=12;i++)document.body.classList.remove("crypy-layout-"+String(i).padStart(2,"0"));document.body.classList.add("crypy-layout-"+String(id).padStart(2,"0"));try{localStorage.setItem(LAYOUT_KEY,String(id));}catch(e){}return id;}
  var fontOptions=["Oxanium","Michroma","Arial","system-ui","Georgia","monospace"];
  function readFonts(){try{return Object.assign({},fontDefaults,JSON.parse(localStorage.getItem(FONT_KEY)||"{}"));}catch(e){return Object.assign({},fontDefaults);}}
  var fonts=readFonts();
@@ -47,7 +50,15 @@
     if(item.id==="themes"){
      var area=el("div",{id:"crypy-settings-theme-area"});area.append(el("div",{id:"crypy-settings-theme-mount","data-crypy-tema-seletor":""}));section.append(area);
     }
-    if(item.id==="layouts"){\n     var layoutBox=el("div",{id:"crypy-settings-layouts"});var layoutSelect=el("select",{id:"crypy-layout-select","aria-label":"Selecionar layout global"});\n     layoutOptions.forEach(function(name,index){layoutSelect.append(el("option",{value:String(index+1)},String(index+1).padStart(2,"0")+" · "+name));});\n     var savedLayout=1;try{savedLayout=Number(localStorage.getItem(LAYOUT_KEY)||1)||1;}catch(e){}layoutSelect.value=String(savedLayout);\n     var layoutSave=el("button",{id:"crypy-layout-save",type:"button"},"APLICAR E SALVAR LAYOUT");var layoutStatus=el("p",{id:"crypy-layout-status","class":"settings-note","aria-live":"polite"},"O layout escolhido será aplicado nesta página e lembrado neste dispositivo.");\n     layoutSave.addEventListener("click",function(){var id=applyLayout(layoutSelect.value);layoutStatus.textContent="Layout "+String(id).padStart(2,"0")+" · "+layoutOptions[id-1]+" aplicado e salvo.";});\n     layoutSelect.addEventListener("change",function(){layoutStatus.textContent="Pronto para aplicar: "+layoutOptions[Number(layoutSelect.value)-1];});layoutBox.append(layoutSelect,layoutSave,layoutStatus);section.append(layoutBox);\n    }\n    if(item.id==="fonts"){
+    if(item.id==="layouts"){
+     var layoutBox=el("div",{id:"crypy-settings-layouts"});var layoutSelect=el("select",{id:"crypy-layout-select","aria-label":"Selecionar layout global"});
+     layoutOptions.forEach(function(name,index){layoutSelect.append(el("option",{value:String(index+1)},String(index+1).padStart(2,"0")+" · "+name));});
+     var savedLayout=1;try{savedLayout=Number(localStorage.getItem(LAYOUT_KEY)||1)||1;}catch(e){}layoutSelect.value=String(savedLayout);
+     var layoutSave=el("button",{id:"crypy-layout-save",type:"button"},"APLICAR E SALVAR LAYOUT");var layoutStatus=el("p",{id:"crypy-layout-status","class":"settings-note","aria-live":"polite"},"O layout escolhido será aplicado nesta página e lembrado neste dispositivo.");
+     layoutSave.addEventListener("click",function(){var id=applyLayout(layoutSelect.value);layoutStatus.textContent="Layout "+String(id).padStart(2,"0")+" · "+layoutOptions[id-1]+" aplicado e salvo.";});
+     layoutSelect.addEventListener("change",function(){layoutStatus.textContent="Pronto para aplicar: "+layoutOptions[Number(layoutSelect.value)-1];});layoutBox.append(layoutSelect,layoutSave,layoutStatus);section.append(layoutBox);
+    }
+    if(item.id==="fonts"){
      var fontsBox=el("div",{id:"crypy-settings-fonts"});
      [["global","Fonte de todas as páginas"],["menus","Fonte dos menus e árvores"]].forEach(function(pair){var lab=el("label",{},pair[1]);var sel=el("select",{"data-font":pair[0]});fontOptions.forEach(function(name){sel.append(el("option",{value:name},name));});sel.value=fonts[pair[0]];sel.addEventListener("change",function(){fonts[pair[0]]=sel.value;});lab.append(sel);fontsBox.append(lab);});
      section.append(fontsBox);var save=el("button",{id:"crypy-settings-font-save",type:"button"},"SALVAR FONTES");save.addEventListener("click",saveFonts);section.append(save);section.append(el("p",{id:"crypy-font-status","class":"settings-note","aria-live":"polite"},"Oxanium global · Michroma menus e árvores"));
