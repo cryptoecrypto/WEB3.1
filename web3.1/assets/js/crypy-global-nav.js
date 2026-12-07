@@ -28,4 +28,6 @@
   addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-1");
   addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-1");
   addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-1");
+  addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-1");
+  addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-1");
 })();
