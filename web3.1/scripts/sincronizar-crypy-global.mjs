@@ -53,23 +53,23 @@ function label(file) {
 }
 const menuCategories = [
   {id:"m01",name:"CRYPY INFINYT",folder:"CRYPY-INFINYT",roots:["CRYPY-INFINYT","ALBUM-CRYPY-ARVORE-DA-VIDA","CRYPY-QUANTUN","CRYPY-NVIDIA"],rootFiles:["QUANTUM-COLIDER.html","PROCESSOR-QUANTUM.html","colisor-quantum.html","quantum-binarie.html","painel-rgb-quantum.html","rgb-quantum.htm"]},
-  {id:"m02",name:"NFT-COLLECTION",folder:"NFT-COLLECTION",roots:["NFT-COLLECTION"],rootFiles:[]},
+  {id:"m02",name:"CRYPY NEWS",folder:"CRYPY-NEWS",roots:["CRYPY-NEWS","calendar-infinit","crypy-market-news"],rootFiles:[]},
   {id:"m03",name:"ESQUADRÃO DAS CORES",folder:"ESQUADRÃO-DAS-CORES",roots:["ESQUADRÃO-DAS-CORES"],rootFiles:[]},
   {id:"m04",name:"CRYPY ACADEMY",folder:"CRYPY-ACADEMY",roots:["CRYPY-ACADEMY"],rootFiles:[]},
   {id:"m05",name:"BIOGRAFIA",folder:"BIOGRAFIA",roots:["BIOGRAFIA"],rootFiles:[]},
-  {id:"m06",name:"CRYPY NEWS",folder:"CRYPY-NEWS",roots:["CRYPY-NEWS","calendar-infinit","crypy-market-news"],rootFiles:[]},
-  {id:"m07",name:"MUSEU DIGITAL",folder:"MUSEU-DIGITAL",roots:["MUSEU-DIGITAL"],rootFiles:[]},
-  {id:"m08",name:"ART-FIGURE / MARKETPLACE",folder:"ART-FIGURE-MARKETPLACE",roots:["ART-FIGURE-MARKETPLACE"],rootFiles:[]},
-  {id:"m09",name:"CRYPY GAMES-ARCADE",folder:"CRYPY-GAMES-ARCADE",roots:["CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","crypy-game-engine"],rootFiles:["crypy-game-engine.html","crypy-game-engine-bee.html"]},
-  {id:"m10",name:"CRYPY-SOCIAL",folder:"CRYPY-SOCIAL",roots:["CRYPY-SOCIAL"],rootFiles:[]},
-  {id:"m11",name:"BABY I.A.",folder:"BABY-IA",roots:["BABY-IA"],rootFiles:["baby-ia.html","baby-ia-agente.html","baby-ia-conectado.html","comeia-quantum-ia.html","CPU-BABY-QUANTUM.html","SSD-QUANTUM.html","13-ia-sentinela.html"]},
-  {id:"m12",name:"WHITE PAPER / CRYPY COIN",folder:"CRYPY-COIN",roots:["CRYPY-COIN"],rootFiles:[]},
-  {id:"m13",name:"CONTATO",folder:"CONTATO",roots:["CONTATO"],rootFiles:[]},
-  {id:"m14",name:"BLOG",folder:"BLOG",roots:["BLOG"],rootFiles:[]}
+  {id:"m06",name:"MUSEU DIGITAL",folder:"MUSEU-DIGITAL",roots:["MUSEU-DIGITAL"],rootFiles:[]},
+  {id:"m07",name:"ART FIGURE / MARKETPLACE",folder:"ART-FIGURE-MARKETPLACE",roots:["ART-FIGURE-MARKETPLACE"],rootFiles:[]},
+  {id:"m08",name:"NFT COLLECTION",folder:"NFT-COLLECTION",roots:["NFT-COLLECTION"],rootFiles:[]},
+  {id:"m09",name:"CRYPY-GAMES-ARCADE",folder:"CRYPY-GAMES-ARCADE",roots:["CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","crypy-game-engine"],rootFiles:["crypy-game-engine.html","crypy-game-engine-bee.html"]},
+  {id:"m10",name:"BABY-IA",folder:"BABY-IA",roots:["BABY-IA"],rootFiles:["baby-ia.html","baby-ia-agente.html","baby-ia-conectado.html","comeia-quantum-ia.html","CPU-BABY-QUANTUM.html","SSD-QUANTUM.html","13-ia-sentinela.html"]},
+  {id:"m11",name:"CRYPY-COIN",folder:"CRYPY-COIN",paths:["CRYPY-COIN/Crypy-Coin.html"]},
+  {id:"m12",name:"CONTATO",folder:"CONTATO",roots:["CONTATO"],rootFiles:[]},
+  {id:"m13",name:"WHITE PAPER",folder:"CRYPY-COIN",paths:["CRYPY-COIN/white-paper.html"]}
 ];
 function buildMenuManifest(pages) {
   const groups=menuCategories.map(category=>{
     const selected=pages.filter(page=>{
+      if(Array.isArray(category.paths)) return category.paths.includes(page.path);
       const rootName=page.path.includes("/")?page.path.split("/")[0]:null;
       return (rootName&&category.roots.includes(rootName))||(!rootName&&category.rootFiles.includes(page.path));
     });
@@ -80,7 +80,7 @@ function buildMenuManifest(pages) {
     }).sort((a,b)=>a.label.localeCompare(b.label,"pt-BR")||a.path.localeCompare(b.path,"pt-BR"));
     return {id:category.id,name:category.name,folder:category.folder,count:menuPages.length,pages:menuPages};
   });
-  return {version:"2.0",generated_at:new Date().toISOString(),categoryCount:groups.length,total:groups.reduce((sum,group)=>sum+group.count,0),groups};
+  return {version:"3.1",generated_at:new Date().toISOString(),categoryCount:groups.length,total:groups.reduce((sum,group)=>sum+group.count,0),groups};
 }
 
 function isProtected(file) {
