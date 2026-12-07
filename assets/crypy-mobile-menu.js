@@ -24,7 +24,7 @@
     #crypy-mobile-menu-root{display:none}
     @media(max-width:767px){
       #crypy-mobile-menu-root{display:block;position:fixed;inset:auto 0 0;z-index:2147482500;pointer-events:none;font-family:system-ui,sans-serif}
-      #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:52px;padding:0 18px;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#07130d);color:var(--crypy-text,#eafff3);box-shadow:0 8px 30px #000b,0 0 18px color-mix(in srgb,var(--crypy-accent,#00ff88) 28%,transparent);font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer;display:flex;align-items:center;gap:9px}
+      #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:48px;padding:0 13px;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#07130d);color:var(--crypy-text,#eafff3);box-shadow:0 8px 30px #000b,0 0 18px color-mix(in srgb,var(--crypy-accent,#00ff88) 28%,transparent);font-size:11px;font-weight:900;letter-spacing:.06em;cursor:pointer;display:flex;align-items:center;gap:9px}
       #crypy-mobile-menu-trigger .crypy-mobile-menu-mark{color:var(--crypy-accent,#00ff88);font-size:22px;line-height:1}
       #crypy-mobile-menu-sheet{pointer-events:auto;position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;max-width:520px;margin:0 auto;max-height:min(70dvh,620px);overflow:auto;padding:12px;border:1px solid var(--crypy-accent,#00ff88);border-radius:20px;background:color-mix(in srgb,var(--crypy-panel,#07130d) 96%,black);color:var(--crypy-text,#eafff3);box-shadow:0 18px 60px #000d;backdrop-filter:blur(18px);transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
       #crypy-mobile-menu-root[data-open="true"] #crypy-mobile-menu-sheet{opacity:1;visibility:visible;transform:translateY(0)}
@@ -47,7 +47,7 @@
   root.dataset.open = "false";
   root.innerHTML = `
     <button id="crypy-mobile-menu-trigger" type="button" aria-expanded="false" aria-controls="crypy-mobile-menu-sheet">
-      <span class="crypy-mobile-menu-mark" aria-hidden="true">☰</span><span>MENU WEB3.1</span>
+      <span class="crypy-mobile-menu-mark" aria-hidden="true">☰</span><span>MENU</span>
     </button>
     <section id="crypy-mobile-menu-sheet" role="dialog" aria-label="Menu mobile WEB3.1" aria-modal="false">
       <div id="crypy-mobile-menu-head"><strong>COLMEIA · NAVEGAÇÃO MOBILE</strong><button id="crypy-mobile-menu-close" type="button">FECHAR ×</button></div>
@@ -113,7 +113,7 @@
     if (item.action === "security") return openSecurity();
     const target = findTarget(item.targets || []);
     if (target) { target.click(); return true; }
-    return false;
+    return openPortalTree();
   }
 
   items.forEach(item => {
