@@ -4,8 +4,8 @@
   if (window.__CRYPY_REGEDIT_MENU_V2__) return;
   window.__CRYPY_REGEDIT_MENU_V2__ = true;
 
-  const TREE_URL = "/crypy-tree-main.json?v=20261207-home-tree-v1";
-  const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261207-home-tree-v1";
+  const TREE_URL = "/crypy-tree-main.json?v=20261207-folder-access-v2";
+  const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261207-folder-access-v2";
   const style = document.createElement("style");
   style.textContent = `
     #crypy-nav-launcher-v2{position:fixed;right:16px;top:16px;z-index:2147483000;display:flex;gap:8px}
@@ -20,6 +20,8 @@
     .crypy-tree-name-v2{color:#eafff2;text-align:left;background:none;border:0;font:700 11px Michroma,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}
     .crypy-tree-children-v2{margin-left:15px;border-left:1px solid #286b48;padding-left:7px}
     .crypy-tree-empty-v2{color:#8eb59d;padding:10px 4px}
+    .crypy-tree-file-v2{display:block;color:#a8e8c0;text-decoration:none;padding:6px 8px;margin:3px 0 3px 12px;border-left:1px solid #286b48;font:10px/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+    .crypy-tree-file-v2:hover{color:#00ff88;text-decoration:underline}
     .crypy-menu-group-v2{border:1px solid #7a671c;border-radius:8px;margin:6px 0;background:#171406}
     .crypy-menu-group-v2>summary{cursor:pointer;color:#ffe16a;padding:9px;font-weight:900;letter-spacing:.04em}
     .crypy-menu-link-v2{display:block;color:#eafff2;text-decoration:none;padding:8px 10px;margin:4px 7px;border:1px solid #3c3518;border-radius:7px;background:#0b100b;font-weight:700;overflow-wrap:anywhere}
@@ -53,16 +55,30 @@
     return first!==first.toLocaleLowerCase("pt-BR")&&first===first.toLocaleUpperCase("pt-BR");
   };
   function buildTree(entries){
-    const root={name:"",path:"",children:new Map()};
+    const root={name:"",path:"",children:new Map(),files:[]};
+    const ensureFolder=(parent,name,path)=>{
+      if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
+      return parent.children.get(name);
+    };
     entries.filter(e=>e.type==="tree"&&typeof e.path==="string").sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
       let visibleParent=root,full="";
       entry.path.split("/").forEach(part=>{
         full=full?full+"/"+part:part;
         if(!startsUpper(part))return;
-        if(!visibleParent.children.has(part))visibleParent.children.set(part,{name:part,path:full,children:new Map()});
-        visibleParent=visibleParent.children.get(part);
+        visibleParent=ensureFolder(visibleParent,part,full);
       });
     });
+    entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path))
+      .sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
+        let visibleParent=root,full="",fileName="";
+        const parts=entry.path.split("/");
+        parts.forEach((part,index)=>{
+          full=full?full+"/"+part:part;
+          if(index===parts.length-1){fileName=part;return;}
+          if(startsUpper(part))visibleParent=ensureFolder(visibleParent,part,full);
+        });
+        if(visibleParent!==root)visibleParent.files.push({name:fileName,path:entry.path});
+      });
     return root;
   }
   function renderNodes(parent,container){
@@ -70,13 +86,19 @@
     if(!nodes.length){container.innerHTML='<div class="crypy-tree-empty-v2">Nenhuma pasta com inicial maiúscula neste nível</div>';return;}
     nodes.forEach(node=>{
       const row=document.createElement("div");row.className="crypy-tree-row-v2";
-      const toggle=document.createElement("button");toggle.className="crypy-tree-toggle-v2";toggle.type="button";toggle.textContent=node.children.size?"+":"·";toggle.disabled=!node.children.size;
+      const hasContent=node.children.size>0||node.files.length>0;
+      const toggle=document.createElement("button");toggle.className="crypy-tree-toggle-v2";toggle.type="button";toggle.textContent=hasContent?"+":"·";toggle.disabled=!hasContent;
       const name=document.createElement("button");name.className="crypy-tree-name-v2";name.type="button";name.textContent="📁 "+node.name;name.title=node.path;
       const children=document.createElement("div");children.className="crypy-tree-children-v2";children.style.display="none";
+      node.files.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")).forEach(file=>{
+        const link=document.createElement("a");link.className="crypy-tree-file-v2";
+        link.href="/"+file.path.split("/").map(encodeURIComponent).join("/");
+        link.textContent="📄 "+file.name;link.title=file.path;children.append(link);
+      });
       toggle.addEventListener("click",()=>{const open=children.style.display==="none";children.style.display=open?"block":"none";toggle.textContent=open?"−":"+";});
-      name.addEventListener("click",()=>{if(node.children.size)toggle.click();});
+      name.addEventListener("click",()=>{if(hasContent)toggle.click();});
       row.append(toggle,name);container.append(row);
-      if(node.children.size){container.append(children);renderNodes(node,children);}
+      if(hasContent){container.append(children);if(node.children.size)renderNodes(node,children);}
     });
   }
   function renderMenu(data){
@@ -100,7 +122,7 @@
   ]).then(([treeData,menuData])=>{
     renderNodes(buildTree(treeData.entries||[]),document.getElementById("crypy-tree-content-v2"));
     renderMenu(menuData);
-    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,areas:(menuData.groups||[]).length};
+    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
   }).catch(error=>{
     document.getElementById("crypy-tree-content-v2").textContent="Falha ao carregar árvore: "+error.message;
     document.getElementById("crypy-menu-links-v2").textContent="Falha ao carregar menu: "+error.message;
