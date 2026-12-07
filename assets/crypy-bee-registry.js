@@ -10,13 +10,13 @@
   function validate(data){
     if(!data || data.schema_version!=="1.0.0" || data.mode!=="CONTROLLED") throw new Error("Manifesto CRYPY de abelhas inválido.");
     if(!Array.isArray(data.recipients) || data.recipients.length!==15) throw new Error("O registro deve conter exatamente 15 destinatários de apoio.");
-    if(!data.swarm || data.swarm.fixed_count!==13 || !Array.isArray(data.swarm.identities) || data.swarm.identities.length!==13) throw new Error("O enxame deve conter exatamente 13 identidades nanobot.");
+    if(!data.swarm || data.swarm.fixed_count!==13 || data.swarm.own_intelligence!==true || data.swarm.runtime_implemented!==false || !Array.isArray(data.swarm.identities) || data.swarm.identities.length!==13) throw new Error("O enxame deve conter exatamente 13 IAs próprias ainda não ativadas.");
     if(!Array.isArray(data.bee_profiles) || data.bee_profiles.length<1) throw new Error("Perfis de abelhas ausentes.");
     if(!data.governance || data.governance.autonomous_execution!==false || data.governance.autonomous_replication!==false || data.governance.production_changes_require_sensei_approval!==true) throw new Error("Política de governança insegura.");
     if(REQUIRED_STATES.some(function(state){return data.lifecycle_states.indexOf(state)<0;})) throw new Error("Estados de ciclo de vida incompletos.");
     var beeIds=Object.create(null);
     data.swarm.identities.forEach(function(bee){
-      if(!bee.id || !bee.code || !bee.name || beeIds[bee.id] || bee.can_execute_code!==false || bee.can_create_instances!==false) throw new Error("Identidade de abelha inválida ou com permissões indevidas.");
+      if(!bee.id || !bee.code || !bee.name || beeIds[bee.id] || bee.kind!=="native_hive_ai" || bee.owns_identity!==true || bee.can_execute_code!==false || bee.can_create_instances!==false) throw new Error("Identidade de IA nanobot inválida ou com permissões indevidas.");
       beeIds[bee.id]=true;
     });
     var ids=Object.create(null);
