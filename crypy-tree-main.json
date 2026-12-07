@@ -1,10 +1,10 @@
 {
   "schema": "crypy-web31-tree-v1",
   "branch": "main",
-  "commit": "ea426a4032b36beccc173b424fcff235d9ad5ebc",
+  "commit": "e71b4f6b52f634effd2d107c0835101260e5f44f",
   "truncated": false,
-  "generatedAt": "2026-12-07T22:20:00.000Z",
-  "totalEntries": 2686,
+  "generatedAt": "2026-12-07T23:15:00.000Z",
+  "totalEntries": 2690,
   "totalHtml": 317,
   "entries": [
     {
@@ -45,6 +45,10 @@
     },
     {
       "type": "blob",
+      "path": ".github/workflows/crypy-home-tree-validation.yml"
+    },
+    {
+      "type": "blob",
       "path": ".github/workflows/crypy-memory-boost-tests.yml"
     },
     {
@@ -72,24 +76,12 @@
       "path": ".github/workflows/validate.yml"
     },
     {
-      "type": "blob",
-      "path": "CNAME"
-    },
-    {
-      "type": "blob",
-      "path": "LEIA-ME.md"
+      "type": "tree",
+      "path": "assets"
     },
     {
       "type": "tree",
       "path": "assets-bee"
-    },
-    {
-      "type": "blob",
-      "path": "assets-bee/COMEIA-BEE.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "assets-bee/Sem título.png"
     },
     {
       "type": "blob",
@@ -145,11 +137,15 @@
     },
     {
       "type": "blob",
+      "path": "assets-bee/COMEIA-BEE.jpeg"
+    },
+    {
+      "type": "blob",
       "path": "assets-bee/legion bee.jpeg"
     },
     {
-      "type": "tree",
-      "path": "assets"
+      "type": "blob",
+      "path": "assets-bee/Sem título.png"
     },
     {
       "type": "blob",
@@ -201,6 +197,10 @@
     },
     {
       "type": "blob",
+      "path": "assets/crypy-regedit-menu-runtime.js"
+    },
+    {
+      "type": "blob",
       "path": "assets/crypy-rgb-quantum.css"
     },
     {
@@ -218,6 +218,10 @@
     {
       "type": "blob",
       "path": "bee.dll"
+    },
+    {
+      "type": "blob",
+      "path": "CNAME"
     },
     {
       "type": "blob",
@@ -254,6 +258,10 @@
     {
       "type": "blob",
       "path": "crypy-tree-main.json"
+    },
+    {
+      "type": "blob",
+      "path": "dev/baby-chat-widget.js"
     },
     {
       "type": "tree",
@@ -321,6 +329,10 @@
     },
     {
       "type": "blob",
+      "path": "LEIA-ME.md"
+    },
+    {
+      "type": "blob",
       "path": "quantum-bee-control.css"
     },
     {
@@ -346,6 +358,10 @@
     {
       "type": "tree",
       "path": "web3.1"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/_ripper-info.json"
     },
     {
       "type": "blob",
@@ -2017,6 +2033,86 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/a3d256da2e98d0e9-img-u7535640024983593062-3.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/a50f5c9a3c8f54b6-image_20261207_044211(1).webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/b91897445a574d9c-img-u7535640024983593062-6.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby2.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby3.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby4.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee1.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee10.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee11.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee12.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee13.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee13a.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee2.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee3.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee4.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee5.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee6.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee7.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee8.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee9.jpeg"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/BNB EVOLUTION.webp"
     },
     {
@@ -2037,7 +2133,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/cf6fe34d7194b346-img-u7535640024983593062-5(1).jpg"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/COMEIA-BEE.jpeg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/copilot_image_1795276505357.png"
     },
     {
       "type": "blob",
@@ -2053,6 +2157,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/crypynews.png"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ESQUADÃO CRYPY LAND.webp"
     },
     {
@@ -2065,23 +2173,55 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/f44b2f4eab6444e3bb46fd0197210dfc.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ff918ba2-85cf-450b-b688-ce518b797f7d.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ffbf5cd5-e6d6-4979-aeee-2e4e31f8cf32.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/file_0000000038e8820e8b3675abcbdb0ed0.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/freepik_galaxia-espiral-da-via-la_2777023187.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/fundo-oficial.svg.png"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ICP.webp"
     },
     {
       "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0007.jpg"
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (1).jpg"
     },
     {
       "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008(1).jpg"
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (2).jpg"
     },
     {
       "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008.jpg"
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (3).jpg"
     },
     {
       "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0009.jpg"
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (4).jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (5).jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images.jpg"
     },
     {
       "type": "blob",
@@ -2130,6 +2270,38 @@
     {
       "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG_20261123_032519.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0007.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008(1).jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0009.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7531154511549569909-1-colocar-este-baby-no-lugar-do-robozinho.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7534248883349365360-1-troca-este-globo-e-coloca-o-vortice-bem-no-meio-do-infinito-iridecente-si (1).jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7534248883349365360-1-troca-este-globo-e-coloca-o-vortice-bem-no-meio-do-infinito-iridecente-si.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/legion bee.jpeg"
     },
     {
       "type": "blob",
@@ -2253,163 +2425,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/a3d256da2e98d0e9-img-u7535640024983593062-3.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/a50f5c9a3c8f54b6-image_20261207_044211(1).webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/b91897445a574d9c-img-u7535640024983593062-6.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby2.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby3.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby4.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee1.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee10.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee11.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee12.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee13.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee13a.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee2.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee3.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee4.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee5.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee6.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee7.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee8.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee9.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/cf6fe34d7194b346-img-u7535640024983593062-5(1).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/copilot_image_1795276505357.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/crypynews.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/f44b2f4eab6444e3bb46fd0197210dfc.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ff918ba2-85cf-450b-b688-ce518b797f7d.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ffbf5cd5-e6d6-4979-aeee-2e4e31f8cf32.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/file_0000000038e8820e8b3675abcbdb0ed0.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/freepik_galaxia-espiral-da-via-la_2777023187.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/fundo-oficial.svg.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (1).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (2).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (3).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (4).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images (5).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/images.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7531154511549569909-1-colocar-este-baby-no-lugar-do-robozinho.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7534248883349365360-1-troca-este-globo-e-coloca-o-vortice-bem-no-meio-do-infinito-iridecente-si (1).jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/img-u7534248883349365360-1-troca-este-globo-e-coloca-o-vortice-bem-no-meio-do-infinito-iridecente-si.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/legion bee.jpeg"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/App.tsx"
     },
     {
       "type": "tree",
@@ -2417,27 +2437,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/ARTE FIGURE.html.txt"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/Memorias.json"
     },
     {
       "type": "blob",
@@ -2446,6 +2446,10 @@
     {
       "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/art-figure.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/ARTE FIGURE.html.txt"
     },
     {
       "type": "tree",
@@ -2581,27 +2585,27 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/Memorias.json"
     },
     {
       "type": "tree",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -2625,11 +2629,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -2645,6 +2661,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/Pluguin.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/pluguins-tuto.html"
     },
     {
@@ -2656,8 +2676,204 @@
       "path": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/relogio-mundial.html"
     },
     {
+      "type": "tree",
+      "path": "web3.1/assets"
+    },
+    {
       "type": "blob",
-      "path": "web3.1/App.tsx"
+      "path": "web3.1/assets/145fb354e13c9d13-img-u7532864133335783834-4.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/22066db0e1bc26df-08-hera-guardian-of-eternity.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/2b058ff038c2f92f-10-crypy-dragoes-btc-eth-usdt.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/2c754e5d0a55a12e-crypy-studio.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/742e798cb76e9548-04-lucy-antivirus-defender.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/7eb013287e36d47e-01-infinyt-verde-hero-select.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/7f8f1d253ece4640-img-u7532864133335783834-5.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/865ab373a2b44ead-07-nexus-harmonic-guardian.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/897f7c4d48bd3897-img-u7532864133335783834-1.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/8fe1efd82a0dbaac-03-infinyt-hero-vermelho-infinity-guardian.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/93fc5aebaac26fa1-11-union-angel-escudo-union.webp"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/assets/css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/css/crypy-temas.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/d433ebcb668dce72-img-u7532864133335783834-3.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/d5808e26b1f591d8-img-u7532862528281573582-1.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/d6dd84fb7c7c4991-09-infinyt-azul-legendary-lvl50.webp"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/assets/data"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/data/crypy-design-calendar.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/data/crypy-events-calendar.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/data/crypy-file-index.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/data/crypy-menu-superior-13-html.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/data/crypy-page-index.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/dc89e55909a6d62a-05-baby-ia-hive-brain-hero.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/f13953a4685202c7-img-u7532864133335783834-2.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/f13953a4685202c7-img-u7532869738008532135-1.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/fa529ecca0c8ab1f-06-cosmos-cosmic-guardian-lvl60.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/fa57b5e6447911f9-02-infinyt-roxo-guardian-lv42.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/ff5e48680ae3ba5a-12-union-blue-angel-character-select.webp"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/ff9f58fdd34ee696-crypy-reporter.jpg"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/assets/js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/baby-global-chat.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/baby-graphics-engine.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/baby-knowledge-sync.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/baby-research.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-3d-calendar.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-dynamic-design.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-global-nav.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-global-runtime.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-home-matrix.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-live-market.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-market-bubbles.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-menu-superior-13-html.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-orkut.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-page-assistant.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-quantum-data-collider.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-temas.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/assets/js/crypy-world.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/auto-config-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/auto-config.txt"
     },
     {
       "type": "blob",
@@ -2668,44 +2884,32 @@
       "path": "web3.1/BABY LIVE.dll"
     },
     {
+      "type": "blob",
+      "path": "web3.1/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/baby-core.js"
+    },
+    {
       "type": "tree",
       "path": "web3.1/BABY-IA"
     },
     {
       "type": "blob",
+      "path": "web3.1/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/baby-ia.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/BABY LIVE.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/BABY LIVE.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/PROGRAMA-FORMACAO-COLMEIA.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/REGISTRO-APRENDIZADO-AGENTES.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/SSD-QUANTUM.html"
     },
     {
       "type": "blob",
@@ -2714,6 +2918,14 @@
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/auto-config.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/BABY LIVE.js"
     },
     {
       "type": "blob",
@@ -2745,15 +2957,15 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/BABY-IA/baby-readme/Novo Documento de Texto.txt"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/BABY-IA/baby-readme/baby-readme.html"
     },
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/baby-readme/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/baby-readme/Novo Documento de Texto.txt"
     },
     {
       "type": "blob",
@@ -2789,11 +3001,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/index.css"
     },
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/integracao.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/Memorias.json"
     },
     {
       "type": "blob",
@@ -2806,22 +3030,6 @@
     {
       "type": "tree",
       "path": "web3.1/BABY-IA/momory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/momory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/momory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/momory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -2849,11 +3057,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/momory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/momory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/momory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/momory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/momory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -2873,6 +3093,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/momory-boost/Pluguin.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/momory-boost/readme.md"
     },
     {
@@ -2885,7 +3109,31 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/auto-config"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/baby-leame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/colors.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/padrao/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/padrao/manifesto.txt"
     },
     {
       "type": "blob",
@@ -2921,35 +3169,15 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/auto-config"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/baby-leame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/colors.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/padrao/manifesto.txt"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/BABY-IA/padrao/padrao.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/padrao/pardrao-aprender.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/PROGRAMA-FORMACAO-COLMEIA.md"
     },
     {
       "type": "blob",
@@ -2965,11 +3193,19 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/REGISTRO-APRENDIZADO-AGENTES.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/relogio-mundial.html"
     },
     {
       "type": "tree",
       "path": "web3.1/BABY-IA/sincronizacao"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/sincronizacao/chatboot-baby-ia.html"
     },
     {
       "type": "blob",
@@ -2984,28 +3220,8 @@
       "path": "web3.1/BABY-IA/sincronizacao/Memorias.json"
     },
     {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/sincronizacao/chatboot-baby-ia.html"
-    },
-    {
       "type": "tree",
       "path": "web3.1/BABY-IA/sincronizacao/momory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -3033,11 +3249,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/sincronizacao/momory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/sincronizacao/momory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -3053,6 +3281,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BABY-IA/sincronizacao/momory-boost/Pluguin.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BABY-IA/sincronizacao/momory-boost/pluguins-tuto.html"
     },
     {
@@ -3062,6 +3294,34 @@
     {
       "type": "blob",
       "path": "web3.1/BABY-IA/sincronizacao/momory-boost/relogio-mundial.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BABY-IA/SSD-QUANTUM.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/baby-server-bridge.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/backup-geral"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/backup-geral/crypy-knowledge-1795227080524.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/backup-geral/crypy-learning-1795227079060.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/backup-geral/crypy-memory-backup-1795227093007.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/backup-geral/REGISTRO-SOBREVIVENCIA-PR-12-PR-15-2026-11-25.md"
     },
     {
       "type": "blob",
@@ -3082,6 +3342,10 @@
     {
       "type": "blob",
       "path": "web3.1/BEE-WEB3.1.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/bee.dll"
     },
     {
       "type": "tree",
@@ -3109,22 +3373,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/BIOGRAFIA/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BIOGRAFIA/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BIOGRAFIA/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/BIOGRAFIA/memory-boost/Pluguin.txt"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/BIOGRAFIA/memory-boost/autoconfig.txt"
     },
     {
@@ -3141,11 +3389,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/BIOGRAFIA/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/BIOGRAFIA/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/BIOGRAFIA/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BIOGRAFIA/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BIOGRAFIA/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -3158,6 +3418,10 @@
     {
       "type": "blob",
       "path": "web3.1/BIOGRAFIA/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BIOGRAFIA/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -3181,15 +3445,35 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/BLOG/README"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/BLOG/blog.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/BLOG/leame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/BLOG/README"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/central-comando.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/chatboot-live.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/colisor-quantum.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/colisor-quantum.txt"
     },
     {
       "type": "blob",
@@ -3216,12 +3500,40 @@
       "path": "web3.1/COMEIA-BEE-WEB3.1json.txt"
     },
     {
+      "type": "blob",
+      "path": "web3.1/comeia-quantum-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/comeia-quantum-ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/comeia.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/connection.js"
+    },
+    {
       "type": "tree",
       "path": "web3.1/CONTATO"
     },
     {
       "type": "blob",
       "path": "web3.1/CONTATO/App.tsx"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CONTATO/assets"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CONTATO/assets/f792e3bbc73db66f-img-u7532891018891177191-1.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CONTATO/chatboot-baby-ia.html"
     },
     {
       "type": "blob",
@@ -3241,35 +3553,7 @@
     },
     {
       "type": "tree",
-      "path": "web3.1/CONTATO/assets"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/assets/f792e3bbc73db66f-img-u7532891018891177191-1.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/chatboot-baby-ia.html"
-    },
-    {
-      "type": "tree",
       "path": "web3.1/CONTATO/momory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/momory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/momory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/momory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CONTATO/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -3297,11 +3581,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CONTATO/momory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CONTATO/momory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CONTATO/momory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CONTATO/momory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CONTATO/momory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -3314,6 +3610,10 @@
     {
       "type": "blob",
       "path": "web3.1/CONTATO/momory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CONTATO/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -3356,176 +3656,16 @@
       "path": "web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/CNAME"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/README.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/CNAME"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/CPU-BABY-QUANTUM.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/README.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-server-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/collaboration-bus.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/connection.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/health.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/memory.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/modulo-security"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/quantum-binarie.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/quantum-binarie.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/render.yaml"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/world-clock.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/ImagingDevices.exe"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/ImagingEngine.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoAcq.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoBase.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoViewer.dll"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/ImagingDevices.exe.mui"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/PhotoAcq.dll.mui"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/PhotoViewer.dll.mui"
-    },
-    {
       "type": "tree",
       "path": "web3.1/CRYPY-13-CHATBOOTS/api-integration"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/api-integration/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/App.tsx"
     },
     {
       "type": "tree",
@@ -3548,16 +3688,12 @@
       "path": "web3.1/CRYPY-13-CHATBOOTS/baby-bridge.js"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core.js"
-    },
-    {
       "type": "tree",
       "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core.js"
     },
     {
       "type": "blob",
@@ -3566,6 +3702,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core/orchestrator.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/baby-core/README.md"
     },
     {
       "type": "blob",
@@ -3620,20 +3760,16 @@
       "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/README.md"
-    },
-    {
       "type": "tree",
       "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/alice"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/alice/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/alice/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/alice/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/alice/README.md"
     },
     {
       "type": "tree",
@@ -3641,11 +3777,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/baby/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/baby/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/baby/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/baby/README.md"
     },
     {
       "type": "tree",
@@ -3653,11 +3789,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/bnb/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/bnb/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/bnb/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/bnb/README.md"
     },
     {
       "type": "tree",
@@ -3665,11 +3801,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/btc/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/btc/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/btc/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/btc/README.md"
     },
     {
       "type": "tree",
@@ -3677,11 +3813,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/chat/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/chat/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/chat/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/chat/README.md"
     },
     {
       "type": "tree",
@@ -3697,11 +3833,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/crypycoin/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/crypycoin/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/crypycoin/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/crypycoin/README.md"
     },
     {
       "type": "tree",
@@ -3709,11 +3845,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/dola/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/dola/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/dola/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/dola/README.md"
     },
     {
       "type": "tree",
@@ -3721,11 +3857,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/eth/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/eth/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/eth/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/eth/README.md"
     },
     {
       "type": "tree",
@@ -3741,11 +3877,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/icp/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/icp/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/icp/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/icp/README.md"
     },
     {
       "type": "tree",
@@ -3753,11 +3889,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/mini/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/mini/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/mini/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/mini/README.md"
     },
     {
       "type": "tree",
@@ -3765,11 +3901,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/nexus/profile.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/nexus/README.md"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/nexus/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/README.md"
     },
     {
       "type": "tree",
@@ -3777,11 +3917,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/README.md"
     },
     {
       "type": "tree",
@@ -3805,11 +3945,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/usdt/profile.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/usdt/README.md"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/chatboots/usdt/profile.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/CNAME"
     },
     {
       "type": "blob",
@@ -3829,11 +3973,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/config/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/config/agents.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/config/agents.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/config/README.md"
     },
     {
       "type": "blob",
@@ -3850,10 +3994,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
     },
     {
       "type": "tree",
@@ -3874,6 +4014,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
     },
     {
       "type": "blob",
@@ -3985,6 +4129,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/health.html"
     },
     {
@@ -4005,7 +4153,19 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost"
     },
     {
       "type": "blob",
@@ -4017,23 +4177,7 @@
     },
     {
       "type": "tree",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost"
-    },
-    {
-      "type": "tree",
       "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -4073,6 +4217,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/health.html"
     },
     {
@@ -4085,7 +4233,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/manual.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/memory-boost/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -4137,18 +4293,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Memorias.json"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/auto-config"
     },
     {
@@ -4161,11 +4305,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/leiame.txt"
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/manifesto.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/padrao/Memorias.json"
     },
     {
       "type": "blob",
@@ -4181,6 +4337,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/Fila-Sync.json"
     },
     {
@@ -4193,19 +4353,19 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/pluguin-tutorial.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/pluguin/Pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/README.md"
     },
     {
       "type": "blob",
@@ -4249,15 +4409,19 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/shared-memory/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/shared-memory/memory-contract.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/shared-memory/memory-contract.json"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/shared-memory/README.md"
     },
     {
       "type": "tree",
       "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao/chatboot-baby-ia.html"
     },
     {
       "type": "blob",
@@ -4273,19 +4437,111 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/sincronizacao/relogio-mundial.html"
     },
     {
       "type": "tree",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/tests"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-13-CHATBOOTS/tests/README.md"
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-core.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/baby-server-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/CNAME"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/collaboration-bus.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/connection.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/CPU-BABY-QUANTUM.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/health.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/Memorias.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/memory.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/modulo-security"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/quantum-binarie.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/quantum-binarie.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/relogio-mundial.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/render.yaml"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/world-clock.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/tests"
     },
     {
       "type": "blob",
@@ -4297,7 +4553,55 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/tests/README.md"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/ImagingDevices.exe"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/ImagingEngine.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoAcq.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoBase.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/PhotoViewer.dll"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/ImagingDevices.exe.mui"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/PhotoAcq.dll.mui"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-13-CHATBOOTS/Windows Photo Viewer/pt-BR/PhotoViewer.dll.mui"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-13-CHATBOOTS/world-clock.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-3d-4d.txt"
     },
     {
       "type": "tree",
@@ -4681,22 +4985,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/Memorias.json"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/academia.html"
     },
     {
@@ -4704,16 +4992,20 @@
       "path": "web3.1/CRYPY-ACADEMY/academy-connection.js"
     },
     {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/App.tsx"
+    },
+    {
       "type": "tree",
       "path": "web3.1/CRYPY-ACADEMY/backend"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/backend/README.md"
+      "path": "web3.1/CRYPY-ACADEMY/backend/package.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/backend/package.json"
+      "path": "web3.1/CRYPY-ACADEMY/backend/README.md"
     },
     {
       "type": "tree",
@@ -4732,40 +5024,20 @@
       "path": "web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos.html"
-    },
-    {
       "type": "tree",
       "path": "web3.1/CRYPY-ACADEMY/cursos"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/CURSOS-ATIVOS.docx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/INDICE DETALHADO CURSOS WEB 3.1.docx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/INVENTARIO-EDUCACIONAL-001.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md"
+      "path": "web3.1/CRYPY-ACADEMY/cursos.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/cursos/catalogo-cursos.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/CURSOS-ATIVOS.docx"
     },
     {
       "type": "tree",
@@ -4805,11 +5077,47 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/FORMACAO-COMPLETA-26-CURSOS-CRYPY-001.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/INDICE DETALHADO CURSOS WEB 3.1.docx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/INVENTARIO-EDUCACIONAL-001.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/index.css"
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/mapa-cursos.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-ACADEMY/memory-boost"
     },
     {
       "type": "blob",
@@ -4818,26 +5126,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/memory-boost-baby.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-ACADEMY/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -4865,11 +5153,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -4882,6 +5182,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-ACADEMY/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-ACADEMY/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -4909,55 +5213,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/App(1).tsx"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-BEE/App.tsx"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1json.exe"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1json.txt"
+      "path": "web3.1/CRYPY-BEE/App(1).tsx"
     },
     {
       "type": "tree",
@@ -4965,15 +5225,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/0342987ab98e2ab3-img-u7535623524687510821-1(1).jpg"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-BEE/assets/0342987ab98e2ab3-img-u7535623524687510821-1.jpg"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/060e5f3a1ea80fd2-img-u7535640024983593062-8(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/0342987ab98e2ab3-img-u7535623524687510821-1(1).jpg"
     },
     {
       "type": "blob",
@@ -4981,7 +5237,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/07ffd54cb3c8ffd9-img-u7535637014213766817-2(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/060e5f3a1ea80fd2-img-u7535640024983593062-8(1).jpg"
     },
     {
       "type": "blob",
@@ -4989,7 +5245,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/0d19fb948cfad858-img-u7535596311871701974-3(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/07ffd54cb3c8ffd9-img-u7535637014213766817-2(1).jpg"
     },
     {
       "type": "blob",
@@ -4997,7 +5253,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/1134cc5a27674894-img-u7535596311871701974-2(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/0d19fb948cfad858-img-u7535596311871701974-3(1).jpg"
     },
     {
       "type": "blob",
@@ -5005,7 +5261,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/11916b23b5d693e6-image_20261207_033443(1).webp"
+      "path": "web3.1/CRYPY-BEE/assets/1134cc5a27674894-img-u7535596311871701974-2(1).jpg"
     },
     {
       "type": "blob",
@@ -5013,7 +5269,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/15f63b6353ae713a-img-u7535626855270538446-3(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/11916b23b5d693e6-image_20261207_033443(1).webp"
     },
     {
       "type": "blob",
@@ -5021,7 +5277,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/1e3baf09599ba951-img-u7535640024983593062-4(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/15f63b6353ae713a-img-u7535626855270538446-3(1).jpg"
     },
     {
       "type": "blob",
@@ -5029,7 +5285,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/20ba9a9c30265640-img-u7535640024983593062-7(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/1e3baf09599ba951-img-u7535640024983593062-4(1).jpg"
     },
     {
       "type": "blob",
@@ -5037,7 +5293,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/326708511c17c588-img-u7535596311871701974-6(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/20ba9a9c30265640-img-u7535640024983593062-7(1).jpg"
     },
     {
       "type": "blob",
@@ -5045,7 +5301,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/3594365dc135df7b-img-u7535640024983593062-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/326708511c17c588-img-u7535596311871701974-6(1).jpg"
     },
     {
       "type": "blob",
@@ -5053,7 +5309,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/373f5dae625ef813-img-u7535596311871701974-8(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/3594365dc135df7b-img-u7535640024983593062-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5061,7 +5317,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/44a99a0feb613d70-image_20261207_055759(1).webp"
+      "path": "web3.1/CRYPY-BEE/assets/373f5dae625ef813-img-u7535596311871701974-8(1).jpg"
     },
     {
       "type": "blob",
@@ -5069,7 +5325,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/48763b02ebca2794-img-u7535598247552803521-6(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/44a99a0feb613d70-image_20261207_055759(1).webp"
     },
     {
       "type": "blob",
@@ -5077,7 +5333,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/4ea070f0e2e69f12-img-u7535640024983593062-2(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/48763b02ebca2794-img-u7535598247552803521-6(1).jpg"
     },
     {
       "type": "blob",
@@ -5085,7 +5341,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/560f33b9387dcf59-img-u7535640024983593062-9(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/4ea070f0e2e69f12-img-u7535640024983593062-2(1).jpg"
     },
     {
       "type": "blob",
@@ -5093,7 +5349,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/643644e863c05415-img-u7535598247552803521-2(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/560f33b9387dcf59-img-u7535640024983593062-9(1).jpg"
     },
     {
       "type": "blob",
@@ -5101,7 +5357,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/68aa361502a5ed2b-img-u7535637014213766817-7(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/643644e863c05415-img-u7535598247552803521-2(1).jpg"
     },
     {
       "type": "blob",
@@ -5109,7 +5365,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/6deb703da85d38dc-img-u7535596311871701974-7(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/68aa361502a5ed2b-img-u7535637014213766817-7(1).jpg"
     },
     {
       "type": "blob",
@@ -5117,7 +5373,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/7c01dbacd29f58c3-img-u7535637014213766817-6(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/6deb703da85d38dc-img-u7535596311871701974-7(1).jpg"
     },
     {
       "type": "blob",
@@ -5125,7 +5381,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/7c68628ccadadb16-img-u7535637014213766817-5(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/7c01dbacd29f58c3-img-u7535637014213766817-6(1).jpg"
     },
     {
       "type": "blob",
@@ -5133,7 +5389,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/8179bece7b199b9b-img-u7535598247552803521-3(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/7c68628ccadadb16-img-u7535637014213766817-5(1).jpg"
     },
     {
       "type": "blob",
@@ -5141,7 +5397,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/8216e027fa2c7192-img-u7535637014213766817-9(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/8179bece7b199b9b-img-u7535598247552803521-3(1).jpg"
     },
     {
       "type": "blob",
@@ -5149,7 +5405,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/9012c9a8c42cee55-img-u7535626855270538446-5(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/8216e027fa2c7192-img-u7535637014213766817-9(1).jpg"
     },
     {
       "type": "blob",
@@ -5157,7 +5413,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/90c7c7e346021970-img-u7535596311871701974-5(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/9012c9a8c42cee55-img-u7535626855270538446-5(1).jpg"
     },
     {
       "type": "blob",
@@ -5165,7 +5421,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/9669b539a86e161d-img-u7535637014213766817-3(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/90c7c7e346021970-img-u7535596311871701974-5(1).jpg"
     },
     {
       "type": "blob",
@@ -5173,7 +5429,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/9669b539a86e161d-img-u7535640336739883631-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/9669b539a86e161d-img-u7535637014213766817-3(1).jpg"
     },
     {
       "type": "blob",
@@ -5181,7 +5437,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/9b8a315848936946-img-u7535626855270538446-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/9669b539a86e161d-img-u7535640336739883631-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5189,7 +5445,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/9b8a315848936946-img-u7535626855270538446-4(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/9b8a315848936946-img-u7535626855270538446-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5197,15 +5453,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/COMEIA-BEE.jpeg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/Sem título.png"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/a128e1b7cee26c98-img-u7535596311871701974-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/9b8a315848936946-img-u7535626855270538446-4(1).jpg"
     },
     {
       "type": "blob",
@@ -5213,7 +5461,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/a3d256da2e98d0e9-img-u7535640024983593062-3(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/a128e1b7cee26c98-img-u7535596311871701974-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5221,7 +5469,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/a50f5c9a3c8f54b6-image_20261207_044211(1).webp"
+      "path": "web3.1/CRYPY-BEE/assets/a3d256da2e98d0e9-img-u7535640024983593062-3(1).jpg"
     },
     {
       "type": "blob",
@@ -5229,11 +5477,15 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/b91897445a574d9c-img-u7535640024983593062-6(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/a50f5c9a3c8f54b6-image_20261207_044211(1).webp"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-BEE/assets/b91897445a574d9c-img-u7535640024983593062-6.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/assets/b91897445a574d9c-img-u7535640024983593062-6(1).jpg"
     },
     {
       "type": "blob",
@@ -5289,15 +5541,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/ccbef8b33985bbcc-img-u7535626855270538446-2(1).jpg"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-BEE/assets/ccbef8b33985bbcc-img-u7535626855270538446-2.jpg"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/cf6fe34d7194b346-img-u7535640024983593062-5(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/ccbef8b33985bbcc-img-u7535626855270538446-2(1).jpg"
     },
     {
       "type": "blob",
@@ -5305,7 +5553,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/db678c5b694f0190-img-u7535596311871701974-4(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/cf6fe34d7194b346-img-u7535640024983593062-5(1).jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/assets/COMEIA-BEE.jpeg"
     },
     {
       "type": "blob",
@@ -5313,7 +5565,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/e6187f3533896632-img-u7535598247552803521-5(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/db678c5b694f0190-img-u7535596311871701974-4(1).jpg"
     },
     {
       "type": "blob",
@@ -5321,7 +5573,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/e9d26d7e548a6a4a-img-u7535637014213766817-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/e6187f3533896632-img-u7535598247552803521-5(1).jpg"
     },
     {
       "type": "blob",
@@ -5329,7 +5581,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/eb1403c4013304cc-img-u7535637014213766817-4(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/e9d26d7e548a6a4a-img-u7535637014213766817-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5337,7 +5589,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/f2e940e295153b7c-img-u7535637014213766817-8(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/eb1403c4013304cc-img-u7535637014213766817-4(1).jpg"
     },
     {
       "type": "blob",
@@ -5345,7 +5597,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/fae4dcaf57915842-img-u7535598247552803521-1(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/f2e940e295153b7c-img-u7535637014213766817-8(1).jpg"
     },
     {
       "type": "blob",
@@ -5353,7 +5605,7 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/assets/fca62fbae1edb884-img-u7535598247552803521-4(1).jpg"
+      "path": "web3.1/CRYPY-BEE/assets/fae4dcaf57915842-img-u7535598247552803521-1(1).jpg"
     },
     {
       "type": "blob",
@@ -5361,11 +5613,63 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-BEE/assets/fca62fbae1edb884-img-u7535598247552803521-4(1).jpg"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-BEE/assets/legion bee.jpeg"
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-BEE/assets/Sem título.png"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/BEE-WEB3.1.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-BEE/bee.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1json.exe"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1json.txt"
     },
     {
       "type": "blob",
@@ -5381,11 +5685,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/index(1).css"
+      "path": "web3.1/CRYPY-BEE/index.css"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-BEE/index.css"
+      "path": "web3.1/CRYPY-BEE/index(1).css"
     },
     {
       "type": "blob",
@@ -5416,12 +5720,24 @@
       "path": "web3.1/CRYPY-COIN/App.tsx"
     },
     {
+      "type": "tree",
+      "path": "web3.1/CRYPY-COIN/assets"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-COIN/assets/4f46e9a907763aca-Gemini_Generated_Image_mosbvkmosbvkmosb.jpg"
+    },
+    {
       "type": "blob",
       "path": "web3.1/CRYPY-COIN/Crypy-Coin.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-COIN/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-COIN/index.css"
     },
     {
       "type": "blob",
@@ -5433,15 +5749,7 @@
     },
     {
       "type": "tree",
-      "path": "web3.1/CRYPY-COIN/assets"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/assets/4f46e9a907763aca-Gemini_Generated_Image_mosbvkmosbvkmosb.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/index.css"
+      "path": "web3.1/CRYPY-COIN/memory-boost"
     },
     {
       "type": "blob",
@@ -5450,26 +5758,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-COIN/memory-boost-baby.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-COIN/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-COIN/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -5497,11 +5785,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-COIN/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-COIN/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-COIN/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-COIN/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-COIN/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -5514,6 +5814,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-COIN/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-COIN/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -5545,11 +5849,59 @@
     },
     {
       "type": "tree",
+      "path": "web3.1/crypy-game-engine"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine-bee.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine-bee.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine/App.tsx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine/crypy-game-engine.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-game-engine/crypy-game-engine.txt"
+    },
+    {
+      "type": "tree",
       "path": "web3.1/CRYPY-GAMES-ARCADE"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/App.tsx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
     },
     {
       "type": "tree",
@@ -5565,27 +5917,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/index.css"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/Manifest.json"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/index.css"
     },
     {
       "type": "blob",
@@ -5596,6 +5936,10 @@
       "path": "web3.1/CRYPY-GAMES-ARCADE/memory-boost-baby.txt"
     },
     {
+      "type": "tree",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin"
+    },
+    {
       "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin-tuto.txt"
     },
@@ -5604,8 +5948,12 @@
       "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin.html"
     },
     {
-      "type": "tree",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin"
+      "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/Pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/chatboot-baby-ia.html"
     },
     {
       "type": "blob",
@@ -5621,19 +5969,15 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguin-tuto.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-GAMES-ARCADE/pluguin/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -5662,6 +6006,30 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-INFINYT/App.tsx"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-INFINYT/assets"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/assets/3a90a9c2f6f4425e-img-u7533939428750780851-1.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/assets/4dcfb7c9f41e3afc-img-u7533990984311603451-1.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/assets/bc42d54d2dffec51-img-u7533935154492645790-1.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/assets/ce3cfa20b8a3c156-img-u7533942694889683497-1.jpg"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/assets/d7c38b588f7aceff-img-u7533944496085466110-1.jpg"
     },
     {
       "type": "blob",
@@ -5693,6 +6061,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/index.css"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-INFINYT/INFINIT.css"
     },
     {
@@ -5717,51 +6089,7 @@
     },
     {
       "type": "tree",
-      "path": "web3.1/CRYPY-INFINYT/assets"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/assets/3a90a9c2f6f4425e-img-u7533939428750780851-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/assets/4dcfb7c9f41e3afc-img-u7533990984311603451-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/assets/bc42d54d2dffec51-img-u7533935154492645790-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/assets/ce3cfa20b8a3c156-img-u7533942694889683497-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/assets/d7c38b588f7aceff-img-u7533944496085466110-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/index.css"
-    },
-    {
-      "type": "tree",
       "path": "web3.1/CRYPY-INFINYT/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-INFINYT/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -5789,11 +6117,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-INFINYT/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-INFINYT/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -5806,6 +6146,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-INFINYT/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-INFINYT/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -5842,26 +6186,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/Memorias.json"
     },
     {
       "type": "tree",
@@ -5925,6 +6249,14 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/crypy-news-market-live.html"
     },
     {
@@ -5948,10 +6280,6 @@
       "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/App.tsx"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
-    },
-    {
       "type": "tree",
       "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/bin"
     },
@@ -5970,6 +6298,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
     },
     {
       "type": "blob",
@@ -6097,10 +6429,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/crypy-sync/README.md"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/crypy-sync/comeia-quantum-ia.html"
     },
     {
@@ -6114,6 +6442,14 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/crypy-sync/manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/crypy-sync/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/Fila-Sync.json"
     },
     {
       "type": "blob",
@@ -6133,15 +6469,35 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/autoconfig.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-core.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/BABY-SYNC-AUDIT-001.md"
     },
     {
       "type": "tree",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/README.md"
     },
     {
       "type": "tree",
@@ -6169,10 +6525,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/baby-core/README.md"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/baby-core/browser-adapter.js"
     },
     {
@@ -6180,12 +6532,12 @@
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/baby-core/orchestrator.js"
     },
     {
-      "type": "tree",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots"
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/baby-core/README.md"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/README.md"
+      "type": "tree",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots"
     },
     {
       "type": "tree",
@@ -6193,11 +6545,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/alice/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/alice/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/alice/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/alice/README.md"
     },
     {
       "type": "tree",
@@ -6205,11 +6557,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/baby/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/baby/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/baby/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/baby/README.md"
     },
     {
       "type": "tree",
@@ -6217,11 +6569,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/bnb/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/bnb/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/bnb/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/bnb/README.md"
     },
     {
       "type": "tree",
@@ -6229,11 +6581,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/btc/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/btc/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/btc/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/btc/README.md"
     },
     {
       "type": "tree",
@@ -6241,11 +6593,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/chat/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/chat/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/chat/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/chat/README.md"
     },
     {
       "type": "tree",
@@ -6253,11 +6605,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/crypycoin/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/crypycoin/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/crypycoin/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/crypycoin/README.md"
     },
     {
       "type": "tree",
@@ -6265,11 +6617,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/dola/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/dola/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/dola/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/dola/README.md"
     },
     {
       "type": "tree",
@@ -6277,11 +6629,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/eth/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/eth/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/eth/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/eth/README.md"
     },
     {
       "type": "tree",
@@ -6289,11 +6641,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/icp/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/icp/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/icp/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/icp/README.md"
     },
     {
       "type": "tree",
@@ -6301,11 +6653,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/mini/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/mini/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/mini/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/mini/README.md"
     },
     {
       "type": "tree",
@@ -6313,11 +6665,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/nexus/profile.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/nexus/README.md"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/nexus/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/README.md"
     },
     {
       "type": "tree",
@@ -6325,11 +6681,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/shiba-inu/README.md"
     },
     {
       "type": "tree",
@@ -6337,11 +6693,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/usdt/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/usdt/profile.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/usdt/profile.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/chatboots/usdt/README.md"
     },
     {
       "type": "blob",
@@ -6353,11 +6709,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/config/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/config/agents.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/config/agents.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/config/README.md"
     },
     {
       "type": "tree",
@@ -6366,6 +6722,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/knowledge-ingestion/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/README.md"
     },
     {
       "type": "tree",
@@ -6381,11 +6741,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/shared-memory/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/shared-memory/memory-contract.json"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/shared-memory/memory-contract.json"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/shared-memory/README.md"
     },
     {
       "type": "tree",
@@ -6393,11 +6753,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/tests/README.md"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/tests/colmeia.test.mjs"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/tests/colmeia.test.mjs"
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-13-CHATBOOTS/tests/README.md"
     },
     {
       "type": "blob",
@@ -6408,44 +6768,8 @@
       "path": "web3.1/CRYPY-NEWS/hd-matriz/CRYPY-RENDA-PASSIVA-001.md"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/autoconfig.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia.html"
+      "type": "tree",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server"
     },
     {
       "type": "tree",
@@ -6454,10 +6778,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server-bridge/README.md"
     },
     {
       "type": "tree",
@@ -6482,6 +6802,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server-bridge/public/index.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server-bridge/README.md"
     },
     {
       "type": "tree",
@@ -6573,18 +6897,6 @@
     },
     {
       "type": "tree",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/README.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/TERMINAL-README.md"
-    },
-    {
-      "type": "tree",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/bin"
     },
     {
@@ -6614,6 +6926,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/readme.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/README.md"
     },
     {
       "type": "tree",
@@ -6694,6 +7010,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/src/vault.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/TERMINAL-README.md"
     },
     {
       "type": "tree",
@@ -6777,27 +7097,27 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/health.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/Memorias.json"
     },
     {
       "type": "tree",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -6825,11 +7145,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -6842,6 +7174,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -6865,6 +7201,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/Fila-Sync.json"
     },
     {
@@ -6877,19 +7217,15 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/pluguin-tuto.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -6913,7 +7249,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/map-calendar"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/Memorias.json"
     },
     {
       "type": "tree",
@@ -6922,18 +7266,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -6957,6 +7289,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/index.css"
     },
     {
@@ -6965,7 +7301,19 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/manual.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost"
     },
     {
       "type": "blob",
@@ -6978,26 +7326,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -7025,11 +7353,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -7042,6 +7382,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/memory-boost/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -7089,7 +7433,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/sincronizacao/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/index.css"
     },
     {
       "type": "blob",
@@ -7100,12 +7452,8 @@
       "path": "web3.1/CRYPY-NEWS/sincronizacao/Memorias.json"
     },
     {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/index.css"
+      "type": "tree",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost"
     },
     {
       "type": "blob",
@@ -7114,26 +7462,6 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost-baby.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -7161,11 +7489,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -7178,6 +7518,10 @@
     {
       "type": "blob",
       "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-NEWS/sincronizacao/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -7313,11 +7657,11 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NVIDIA/NVIDIA.thmx"
+      "path": "web3.1/CRYPY-NVIDIA/Norwegian (Bokmål).lng"
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-NVIDIA/Norwegian (Bokmål).lng"
+      "path": "web3.1/CRYPY-NVIDIA/NVIDIA.thmx"
     },
     {
       "type": "blob",
@@ -7401,11 +7745,27 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-QUANTUN/binarie-colisor.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-QUANTUN/colisor-quantum.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"
     },
     {
       "type": "blob",
       "path": "web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"
     },
     {
       "type": "blob",
@@ -7421,31 +7781,375 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/CRYPY-QUANTUN/SENTILENAS"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-QUANTUN/binarie-colisor.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-QUANTUN/colisor-quantum.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/CRYPY-QUANTUN/rgb-quantum.htm"
     },
     {
       "type": "blob",
+      "path": "web3.1/CRYPY-QUANTUN/SENTILENAS"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/CRYPY-QUANTUN/sinergia-quantum.html"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-server-bridge"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/.env.example"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/App.tsx"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-server-bridge/bin"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/bin/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/comeia-quantum-ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/package.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-server-bridge/public"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/public/index.html"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-server-bridge/src"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/audit.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/capabilities.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/config.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/dropbox-memory-sync.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/ledger.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/operational-memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/policy.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/server.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/tasks.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/util.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/src/vault.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-server-bridge/test"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/audit.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/baby.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/helpers.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/ledger.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/operational-memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/policy.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/server.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-server-bridge/test/vault.test.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/13-ia-sentinela.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/App.tsx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/comeia-quantum-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/comeia-quantum-ia.txt"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync/crypy-server-bridge"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/App.tsx"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/bin"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/bin/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/comeia-quantum-ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/package.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/public"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/public/index.html"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/audit.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/capabilities.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/config.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/dropbox-memory-sync.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/ledger.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/operational-memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/policy.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/server.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/tasks.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/util.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/src/vault.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/audit.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/baby.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/helpers.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/ledger.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/operational-memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/policy.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/server.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/crypy-server-bridge/test/vault.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-sync/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/crypy-tree-main.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/dev"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/dev/baby-chat-widget.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/dev/micro-clock.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/docs"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/docs/security"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/docs/security/SECURITY-BASELINE-CRYPY.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/enxame_pet.py"
     },
     {
       "type": "tree",
@@ -7458,178 +8162,6 @@
     {
       "type": "blob",
       "path": "web3.1/ESQUADRÃO-DAS-CORES/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/README.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/bin"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/bin/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/package.json"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/audit.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/capabilities.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/config.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/dropbox-memory-sync.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/ledger.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/operational-memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/policy.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/server.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/tasks.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/util.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/vault.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/audit.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/baby.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/helpers.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/ledger.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/operational-memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/policy.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/server.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/vault.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html"
     },
     {
       "type": "tree",
@@ -8004,8 +8536,176 @@
       "path": "web3.1/ESQUADRÃO-DAS-CORES/assets/fde6d10fffc48e3b-img-u7531523000844266824-9.png"
     },
     {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/App.tsx"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/bin"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/bin/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/package.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/public/index.html"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/audit.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/baby.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/capabilities.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/config.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/dropbox-memory-sync.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/ledger.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/operational-memory.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/policy.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/server.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/tasks.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/util.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/src/vault.js"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/audit.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/baby.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/helpers.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/ledger.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/operational-memory.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/policy.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/server.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/test/vault.test.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/Fila-Sync.json"
+    },
+    {
       "type": "tree",
       "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
     },
     {
       "type": "blob",
@@ -8021,19 +8721,35 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/ESQUADRÃO-DAS-CORES/index.css"
     },
     {
       "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/Memorias.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/ESQUADRÃO-DAS-CORES/vfs-manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/executar.sh"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Fila-Sync.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Fila-Sync.json"
     },
     {
       "type": "tree",
@@ -8045,15 +8761,335 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/Fila-Sync.js"
+      "path": "web3.1/hd-game-engine.txt"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/hd-knowledge"
     },
     {
       "type": "blob",
-      "path": "web3.1/Fila-Sync.json"
+      "path": "web3.1/hd-knowledge/manifest-html-2026-11-28.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/index(1).css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/index9.pdf"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/iniciar.bat"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/instruncao.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/leame.txt"
     },
     {
       "type": "blob",
       "path": "web3.1/LEIA-ME.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Manifest.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/manual.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Memorias.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/memory-boost"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost-active.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost-active.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost-active.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost-baby.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/App.tsx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/auto-config-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/autoconfig.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/backup-geral.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/binário.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/leiame"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/manual.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/memory-boost/memory-boost"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost-active.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost-active.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost-active.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/autoconfig.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/baby-core.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/health.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/Memorias.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/memory.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/pluguin-tuto.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/Pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/pluguins-tuto.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/readme.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory-boost/relogio-mundial.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/memory.ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory-boost/relogio-mundial.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/memory.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/modulo-security"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/momory-boost"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/autoconfig.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/baby-core.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/health.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/Memorias.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/memory.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/pluguin-tuto.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/Pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/readme.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/momory-boost/relogio-mundial.html"
     },
     {
       "type": "tree",
@@ -8062,10 +9098,6 @@
     {
       "type": "blob",
       "path": "web3.1/MUSEU-DIGITAL/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
     },
     {
       "type": "tree",
@@ -8637,10 +9669,6 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/MUSEU-DIGITAL/assets/Picsart_26-11-21_10-36-33-238.jpg"
-    },
-    {
-      "type": "blob",
       "path": "web3.1/MUSEU-DIGITAL/assets/a169156c1a2bb635-img-u7532329640931716807-7.jpg"
     },
     {
@@ -8713,11 +9741,19 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/MUSEU-DIGITAL/assets/Picsart_26-11-21_10-36-33-238.jpg"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/MUSEU-DIGITAL/catalogo.json"
     },
     {
       "type": "blob",
       "path": "web3.1/MUSEU-DIGITAL/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
     },
     {
       "type": "blob",
@@ -8729,23 +9765,27 @@
     },
     {
       "type": "blob",
-      "path": "web3.1/Manifest.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/Memorias.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/Memorias.json"
+      "path": "web3.1/nft-collecion.txt"
     },
     {
       "type": "tree",
       "path": "web3.1/NFT-COLLECTION"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/NFT-COLLECTION/assets"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/NFT-COLLECTION/assets/js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/assets/js/crypy-nft-hive-nav.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/ativo-nft.txt"
     },
     {
       "type": "blob",
@@ -8758,6 +9798,126 @@
     {
       "type": "blob",
       "path": "web3.1/NFT-COLLECTION/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/NFT-COLLECTION/memory-boost"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/App.tsx"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/auto-config-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/autoconfig.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-bridge.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-core.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-agente.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/backup-geral.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/binário.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/health.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/leiame"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/manual.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/Memorias.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/memory.ia.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/memory.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin-tuto.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/readme.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/NFT-COLLECTION/memory-boost/relogio-mundial.html"
     },
     {
       "type": "tree",
@@ -8892,142 +10052,6 @@
       "path": "web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html"
     },
     {
-      "type": "tree",
-      "path": "web3.1/NFT-COLLECTION/assets"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/NFT-COLLECTION/assets/js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/assets/js/crypy-nft-hive-nav.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/ativo-nft.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/NFT-COLLECTION/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/auto-config-baby.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/autoconfig.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/backup-geral.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/binário.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/health.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/leiame"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/manual.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/memory-boost.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/memory.ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/memory.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin-tuto.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/readme.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/NFT-COLLECTION/memory-boost/relogio-mundial.html"
-    },
-    {
       "type": "blob",
       "path": "web3.1/NFT-COLLECTION/nft-hub.html"
     },
@@ -9036,1088 +10060,20 @@
       "path": "web3.1/NFT-COLLECTION/relogio-mundial.html"
     },
     {
-      "type": "blob",
-      "path": "web3.1/PROCESSOR-QUANTUM.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/PROCESSOR-QUANTUM.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/PROCESSOR-QUANTUM.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/PROCESSOR-QUANTUM.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.bin"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.exe"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/QUANTUM-COLIDER.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/SECURITY.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/SOCIAL"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/SOCIAL/README.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/SSD-QUANTUM.html"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/WHITEPAPER"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/WHITEPAPER/WHITEPAPER.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/_ripper-info.json"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/assets"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/145fb354e13c9d13-img-u7532864133335783834-4.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/22066db0e1bc26df-08-hera-guardian-of-eternity.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/2b058ff038c2f92f-10-crypy-dragoes-btc-eth-usdt.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/2c754e5d0a55a12e-crypy-studio.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/742e798cb76e9548-04-lucy-antivirus-defender.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/7eb013287e36d47e-01-infinyt-verde-hero-select.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/7f8f1d253ece4640-img-u7532864133335783834-5.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/865ab373a2b44ead-07-nexus-harmonic-guardian.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/897f7c4d48bd3897-img-u7532864133335783834-1.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/8fe1efd82a0dbaac-03-infinyt-hero-vermelho-infinity-guardian.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/93fc5aebaac26fa1-11-union-angel-escudo-union.webp"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/assets/css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/css/crypy-temas.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/d433ebcb668dce72-img-u7532864133335783834-3.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/d5808e26b1f591d8-img-u7532862528281573582-1.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/d6dd84fb7c7c4991-09-infinyt-azul-legendary-lvl50.webp"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/assets/data"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/data/crypy-design-calendar.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/data/crypy-events-calendar.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/data/crypy-file-index.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/data/crypy-menu-superior-13-html.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/data/crypy-page-index.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/dc89e55909a6d62a-05-baby-ia-hive-brain-hero.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/f13953a4685202c7-img-u7532864133335783834-2.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/f13953a4685202c7-img-u7532869738008532135-1.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/fa529ecca0c8ab1f-06-cosmos-cosmic-guardian-lvl60.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/fa57b5e6447911f9-02-infinyt-roxo-guardian-lv42.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/ff5e48680ae3ba5a-12-union-blue-angel-character-select.webp"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/ff9f58fdd34ee696-crypy-reporter.jpg"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/assets/js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/baby-global-chat.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/baby-graphics-engine.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/baby-knowledge-sync.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/baby-research.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-3d-calendar.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-dynamic-design.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-global-nav.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-global-runtime.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-home-matrix.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-live-market.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-market-bubbles.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-menu-superior-13-html.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-orkut.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-page-assistant.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-quantum-data-collider.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-temas.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/assets/js/crypy-world.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/auto-config-baby.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/auto-config.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/baby-server-bridge.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/backup-geral"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/backup-geral/REGISTRO-SOBREVIVENCIA-PR-12-PR-15-2026-11-25.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/backup-geral/crypy-knowledge-1795227080524.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/backup-geral/crypy-learning-1795227079060.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/backup-geral/crypy-memory-backup-1795227093007.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/bee.dll"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/central-comando.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/chatboot-live.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/colisor-quantum.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/colisor-quantum.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/comeia-quantum-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/comeia-quantum-ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/comeia.jpg"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/connection.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-3d-4d.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine-bee.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine-bee.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-game-engine"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine/crypy-game-engine.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine/crypy-game-engine.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-game-engine/crypy-game-engine.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-server-bridge"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/.env.example"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-server-bridge/bin"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/bin/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/comeia-quantum-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/comeia-quantum-ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/package.json"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-server-bridge/public"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/public/index.html"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-server-bridge/src"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/audit.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/capabilities.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/config.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/dropbox-memory-sync.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/ledger.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/operational-memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/policy.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/server.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/tasks.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/util.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/src/vault.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-server-bridge/test"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/audit.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/baby.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/helpers.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/ledger.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/operational-memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/policy.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/server.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-server-bridge/test/vault.test.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/13-ia-sentinela.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/13-ia-sentinela.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/README.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/comeia-quantum-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/comeia-quantum-ia.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync/crypy-server-bridge"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/13-ia-sentinela.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/bin"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/bin/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/comeia-quantum-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/comeia-quantum-ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/package.json"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/public"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/public/index.html"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/audit.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/baby.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/capabilities.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/config.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/dropbox-memory-sync.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/ledger.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/operational-memory.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/policy.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/server.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/tasks.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/util.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/src/vault.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/audit.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/baby.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/helpers.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/ledger.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/operational-memory.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/policy.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/server.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/crypy-server-bridge/test/vault.test.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-sync/manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/crypy-tree-main.json"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/dev"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/dev/baby-chat-widget.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/dev/micro-clock.js"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/docs"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/docs/security"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/docs/security/SECURITY-BASELINE-CRYPY.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/enxame_pet.py"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/executar.sh"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/hd-game-engine.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/hd-knowledge"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/hd-knowledge/manifest-html-2026-11-28.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/index(1).css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/index9.pdf"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/iniciar.bat"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/instruncao.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/leame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/manual.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost-active.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost-active.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost-active.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost-baby.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost-baby.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/auto-config-baby.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/autoconfig.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/backup-geral.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/binário.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/index.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/leiame"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/manual.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost-active.css"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost-active.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost-active.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost-baby.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost-baby.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/memory-boost/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/autoconfig.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/health.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/memory.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/pluguin-tuto.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/pluguin.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/pluguins-tuto.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/readme.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory-boost/relogio-mundial.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/memory.ia.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory-boost/relogio-mundial.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/memory.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/modulo-security"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/momory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/autoconfig.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/baby-bridge.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/baby-core.js"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/baby-ia-agente.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/baby-ia-conectado.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/chatboot-baby-ia.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/health.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/memory.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/pluguin-tuto.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/pluguin.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/pluguins-tuto.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/readme.md"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/momory-boost/relogio-mundial.html"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/nft-collecion.txt"
-    },
-    {
       "type": "tree",
       "path": "web3.1/padrao"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/auto-config"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/baby-leame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/colors.txt"
     },
     {
       "type": "blob",
@@ -10125,7 +10081,15 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/padrao/leiame.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/padrao/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/manifesto.txt"
     },
     {
       "type": "blob",
@@ -10164,44 +10128,8 @@
       "path": "web3.1/padrao/Meta_AI_layer_Vermelho_20261116_054506.png"
     },
     {
-      "type": "blob",
-      "path": "web3.1/padrao/auto-config"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/baby-leame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/colors.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/leiame.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/manifesto.txt"
-    },
-    {
       "type": "tree",
       "path": "web3.1/padrao/momory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/momory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/momory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/momory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/padrao/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10229,11 +10157,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/padrao/momory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/padrao/momory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/padrao/momory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/momory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/momory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -10246,6 +10186,10 @@
     {
       "type": "blob",
       "path": "web3.1/padrao/momory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/padrao/momory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10276,12 +10220,16 @@
       "path": "web3.1/painel-rgb-quantum.txt"
     },
     {
+      "type": "tree",
+      "path": "web3.1/pluguin"
+    },
+    {
       "type": "blob",
       "path": "web3.1/pluguin.txt"
     },
     {
-      "type": "tree",
-      "path": "web3.1/pluguin"
+      "type": "blob",
+      "path": "web3.1/pluguin/chatboot-baby-ia.html"
     },
     {
       "type": "blob",
@@ -10296,32 +10244,8 @@
       "path": "web3.1/pluguin/Memorias.json"
     },
     {
-      "type": "blob",
-      "path": "web3.1/pluguin/Pluguin.txt"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/pluguin/chatboot-baby-ia.html"
-    },
-    {
       "type": "tree",
       "path": "web3.1/pluguin/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/pluguin/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/pluguin/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/pluguin/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/pluguin/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10349,11 +10273,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/pluguin/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/pluguin/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/pluguin/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/pluguin/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/pluguin/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -10366,6 +10302,10 @@
     {
       "type": "blob",
       "path": "web3.1/pluguin/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/pluguin/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10389,6 +10329,26 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/pluguin/Pluguin.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/PROCESSOR-QUANTUM.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/PROCESSOR-QUANTUM.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/PROCESSOR-QUANTUM.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/PROCESSOR-QUANTUM.txt"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/quantum-binarie.css"
     },
     {
@@ -10398,6 +10358,34 @@
     {
       "type": "blob",
       "path": "web3.1/quantum-binarie.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.bin"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.dll"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.exe"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.js"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/QUANTUM-COLIDER.txt"
     },
     {
       "type": "blob",
@@ -10441,6 +10429,10 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/scripts/sincronizar-enxame-global.mjs"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/scripts/validar-baby-agent-patch.mjs"
     },
     {
@@ -10456,24 +10448,16 @@
       "path": "web3.1/scripts/validar-menu-superior-13-html.mjs"
     },
     {
+      "type": "blob",
+      "path": "web3.1/SECURITY.md"
+    },
+    {
       "type": "tree",
       "path": "web3.1/sincronizacao"
     },
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/Memorias.json"
     },
     {
       "type": "blob",
@@ -10490,10 +10474,6 @@
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/crypy-server-bridge/App.tsx"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
     },
     {
       "type": "tree",
@@ -10514,6 +10494,10 @@
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/crypy-server-bridge/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/crypy-server-bridge/MEMORY-BOOST-INTEGRATION.md"
     },
     {
       "type": "blob",
@@ -10625,7 +10609,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/sincronizacao/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/sincronizacao/index.css"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/Memorias.json"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/sincronizacao/memory-boost"
     },
     {
       "type": "blob",
@@ -10634,26 +10634,6 @@
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/memory-boost-baby.txt"
-    },
-    {
-      "type": "tree",
-      "path": "web3.1/sincronizacao/memory-boost"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/memory-boost/Fila-Sync.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/memory-boost/Manifest.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/memory-boost/Memorias.json"
-    },
-    {
-      "type": "blob",
-      "path": "web3.1/sincronizacao/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10681,11 +10661,23 @@
     },
     {
       "type": "blob",
+      "path": "web3.1/sincronizacao/memory-boost/Fila-Sync.json"
+    },
+    {
+      "type": "blob",
       "path": "web3.1/sincronizacao/memory-boost/health.html"
     },
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/memory-boost/leiame.txt"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/memory-boost/Manifest.json"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/memory-boost/Memorias.json"
     },
     {
       "type": "blob",
@@ -10698,6 +10690,10 @@
     {
       "type": "blob",
       "path": "web3.1/sincronizacao/memory-boost/pluguin.html"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/sincronizacao/memory-boost/Pluguin.txt"
     },
     {
       "type": "blob",
@@ -10736,6 +10732,18 @@
       "path": "web3.1/sinergia-quantum.txt"
     },
     {
+      "type": "tree",
+      "path": "web3.1/SOCIAL"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/SOCIAL/README.md"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/SSD-QUANTUM.html"
+    },
+    {
       "type": "blob",
       "path": "web3.1/txt.css"
     },
@@ -10750,6 +10758,14 @@
     {
       "type": "blob",
       "path": "web3.1/web3.1.txt"
+    },
+    {
+      "type": "tree",
+      "path": "web3.1/WHITEPAPER"
+    },
+    {
+      "type": "blob",
+      "path": "web3.1/WHITEPAPER/WHITEPAPER.html"
     }
   ]
 }
