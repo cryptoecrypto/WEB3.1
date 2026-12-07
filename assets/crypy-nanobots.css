@@ -42,7 +42,7 @@
 
 /* 13 identidades visuais oficiais; neutraliza o enxame legado duplicado. */
 #crypy-enxame{display:none!important}
-.crypy-nanobee{display:block;object-fit:contain;width:15px!important;height:15px!important;max-width:18px;max-height:18px;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 7px var(--crypy-bee-glow,#f5c84c))}
+.crypy-nanobee{display:block;object-fit:contain;width:15px!important;height:15px!important;max-width:18px;max-height:18px;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 7px var(--crypy-bee-glow,#f5c84c))}
 .crypy-nanobee[data-bee="MEL"]{--crypy-bee-glow:#d99a26}
 .crypy-nanobee[data-bee="VIVA"]{--crypy-bee-glow:#fff000}
 .crypy-nanobee[data-bee="LUA"]{--crypy-bee-glow:#fff4d4}
@@ -57,3 +57,21 @@
 .crypy-nanobee[data-bee="LUCY"]{--crypy-bee-glow:#d5a5ff}
 .crypy-nanobee[data-bee="BABY"]{--crypy-bee-glow:#ffd34f}
 @media(max-width:600px){.crypy-nanobee{width:13px!important;height:13px!important;max-width:15px;max-height:15px}}
+
+/* Interface cognitiva individual das 13 abelhas */
+#crypy-bee-cognition-dialog{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:16px;background:#020805dc;backdrop-filter:blur(12px);pointer-events:auto}
+#crypy-bee-cognition-dialog[hidden]{display:none!important}
+.crypy-bee-dialog-card{position:relative;width:min(620px,100%);max-height:min(86dvh,760px);overflow:auto;padding:22px;border:1px solid var(--crypy-rgb-primary,#8dff72);border-radius:18px;background:#07120cf7;color:#eaffdf;box-shadow:0 18px 70px #000d;font:14px/1.5 Oxanium,system-ui,sans-serif}
+.crypy-bee-dialog-card h2{margin:4px 38px 4px 0;color:#c8ff9e;font:800 24px Michroma,Oxanium,sans-serif}
+.crypy-bee-dialog-kicker{margin:0;color:#9acb8a;font-size:10px;letter-spacing:.12em}
+.crypy-bee-dialog-role{color:#c2d9b7;font-size:12px}
+.crypy-bee-dialog-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:1px solid #6a8d5a;border-radius:50%;background:#102116;color:#fff;font-size:24px;cursor:pointer}
+.crypy-bee-dialog-card label{display:block;margin:14px 0 6px;color:#c8ff9e;font-size:11px;font-weight:800}
+#crypy-bee-dialog-question{width:100%;min-height:90px;padding:12px;border:1px solid #42683b;border-radius:10px;background:#020805;color:#efffe8;font:14px Oxanium,system-ui;resize:vertical}
+.crypy-bee-dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.crypy-bee-dialog-actions button{padding:10px 13px;border:1px solid #79a95e;border-radius:9px;background:#17331c;color:#efffe8;font:800 11px Oxanium,system-ui;cursor:pointer}
+.crypy-bee-dialog-actions button:disabled{opacity:.45;cursor:not-allowed}
+.crypy-bee-dialog-status{margin:10px 0;color:#c8ff9e;font-size:11px}
+.crypy-bee-dialog-result{max-height:32vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid #ffffff24;border-radius:10px;background:#020805;color:#eaffdf;font:12px/1.6 Oxanium,system-ui}
+.crypy-bee-dialog-foot{display:block;margin-top:10px;color:#91a99a;font-size:10px}
+@media(max-width:600px){.crypy-bee-dialog-card{padding:16px;border-radius:14px}.crypy-bee-dialog-card h2{font-size:19px}}
