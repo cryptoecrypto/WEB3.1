@@ -2135,6 +2135,7 @@ Error generating stack: `+p.message+`
   toggle.addEventListener("click",()=>setOpen(panel.dataset.open!=="true"));
   close.addEventListener("click",()=>setOpen(false));
   refresh.addEventListener("click",loadManifest);
+  setOpen(window.matchMedia("(min-width: 900px)").matches);
   function safeHtmlPath(entry){
     if(!entry || entry.type!=="blob" || typeof entry.path!=="string") return false;
     const p=entry.path.replace(/\\/g,"/");
