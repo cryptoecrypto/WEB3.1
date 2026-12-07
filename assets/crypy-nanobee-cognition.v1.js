@@ -29,6 +29,8 @@
   ].map(function(x){return {id:x[0],name:x[1],purpose:x[2],domains:x[3]};});
 
   var memoryFallback=Object.create(null);
+  var BABY_API="https://baby-site-auth-production.up.railway.app";
+  var babyNetworkCalls=0;
   var dbPromise=null;
   function openDb(){
     if(dbPromise) return dbPromise;
@@ -173,12 +175,104 @@
     return remember(toId,{authorized:!!(options&&options.authorized),title:"Mensagem de colaboração de "+from.name,text:body,tags:["colaboração",from.name.toLowerCase()],source:"mensagem local de "+from.id,kind:"collaboration",confidence:0.6})
       .then(function(record){return {from:from.id,to:to.id,memoryId:record.id,status:"STORED_IN_RECIPIENT_LOCAL_MEMORY",networkUsed:false};});
   }
+
+  function babyPost(path,payload){
+    babyNetworkCalls+=1;
+    return root.fetch(BABY_API+path,{
+      method:"POST",credentials:"include",cache:"no-store",
+      headers:{"content-type":"application/json"},
+      body:JSON.stringify(payload||{})
+    }).then(function(response){
+      return response.json().catch(function(){return {};}).then(function(data){
+        if(!response.ok) throw new Error("BABY "+path+" respondeu HTTP "+response.status+": "+(data.error||data.reason||"falha na ponte"));
+        return data;
+      });
+    });
+  }
+  function connectBaby(){
+    babyNetworkCalls+=1;
+    return root.fetch(BABY_API+"/health",{method:"GET",credentials:"include",cache:"no-store"})
+      .then(function(response){return response.json().then(function(data){
+        if(!response.ok||data.ok!==true) throw new Error("BABY não confirmou o health-check.");
+        return {connected:true,central:"BABY V13",endpoint:BABY_API,version:data.version||null,authentication:"SESSION_COOKIE_REQUIRED",generativeRoute:"/api/nvidia/chat",memoryRoutes:["/api/baby/prepare-response","/api/baby/capture"],network:"BABY_ONLY"};
+      });});
+  }
+  function askIdentity(identity,question,options){
+    var q=cleanText(question,6000);
+    if(!q) return Promise.reject(new Error("Informe a pergunta para BABY."));
+    var profile=identity;
+    var system=[
+      "Você é BABY V13, cérebro central conectado da Colmeia CRYPY.",
+      "Responda à solicitação abaixo adotando a perspectiva especializada identificada, sem fingir que existe um modelo independente se a resposta é produzida pelo núcleo BABY.",
+      "Identidade solicitada: "+profile.name+" ("+profile.id+").",
+      "Grupo: "+profile.group+". Especialidade: "+profile.purpose+".",
+      "Preserve a identidade dos demais componentes. Não invente consultas, ações, conexões ou aprovações realizadas.",
+      "A evolução intelectual é sem teto artificial. Segurança operacional, privacidade e autorização para ações externas permanecem aplicáveis.",
+      "Responda em português brasileiro, com evidências e incertezas explícitas."
+    ].join("\n");
+    return babyPost("/api/baby/prepare-response",{query:q+" "+profile.name,limit:12}).then(function(prepared){
+      var context=prepared.context||prepared;
+      return babyPost("/api/nvidia/chat",{
+        messages:[
+          {role:"system",content:system},
+          {role:"system",content:"Contexto recuperado da memória BABY. Pode estar incompleto; não invente o que não estiver aqui:\n"+JSON.stringify(context).slice(0,18000)},
+          {role:"user",content:q}
+        ],
+        maxTokens:900,
+        confirmFreeEndpoint:true
+      }).then(function(result){
+        var reply=cleanText(result.reply||"",12000);
+        if(!reply) throw new Error("BABY não retornou resposta textual para "+profile.name+".");
+        return {identity:{id:profile.id,name:profile.name,group:profile.group},question:q,reply:reply,central:"BABY V13",modelInvocation:"BABY_CENTRAL_MODEL",independentModel:false,contextRetrieved:true,createdAt:Date.now()};
+      });
+    });
+  }
+  var recipientIdentities=[
+    {id:"lucy-defender",name:"LUCY-DEFENDER",group:"SECURITY_SENTINEL",purpose:"Revisão independente de segurança, ameaças, integridade e riscos; não concede aprovação em nome da LUCY."},
+    {id:"alice",name:"ALICE",group:"AGENT",purpose:"Pesquisa, evidências e comparação de fontes."},
+    {id:"dola",name:"DOLA",group:"AGENT",purpose:"Criatividade e direção visual."},
+    {id:"chat",name:"CHAT",group:"AGENT",purpose:"Comunicação e organização de contexto."},
+    {id:"mini",name:"MINI",group:"AGENT",purpose:"Análise objetiva e síntese."},
+    {id:"nexus",name:"NEXUS",group:"AGENT",purpose:"Integração técnica e coordenação."},
+    {id:"svt",name:"SVT",group:"AGENT",purpose:"Validação e consistência."},
+    {id:"union",name:"UNION",group:"AGENT",purpose:"Colaboração entre módulos."},
+    {id:"hera",name:"HERA",group:"AGENT",purpose:"Continuidade histórica e versões."},
+    {id:"cosmos",name:"COSMOS",group:"AGENT",purpose:"Visão sistêmica e arquitetura."},
+    {id:"bnb",name:"BNB",group:"AGENT",purpose:"Contexto do ecossistema BNB."},
+    {id:"crypycoin",name:"CRYPYCOIN",group:"AGENT",purpose:"Contexto CRYPY COIN e utilidade."},
+    {id:"icp",name:"ICP",group:"AGENT",purpose:"Ecossistema Internet Computer."},
+    {id:"shiba-inu",name:"SHIBA INU",group:"AGENT",purpose:"Contexto do ecossistema Shiba Inu."}
+  ];
+  function consultRecipient(recipientId,question){
+    var target=recipientIdentities.filter(function(x){return x.id===recipientId;})[0];
+    if(!target) return Promise.reject(new Error("Destinatário não reconhecido."));
+    return askIdentity(target,question);
+  }
+  function askBee(beeId,question){
+    var p=bee(beeId);
+    return askIdentity({id:p.id,name:p.name,group:"NATIVE_NANOBEE_AI",purpose:p.purpose},question).then(function(result){
+      return remember(beeId,{authorized:true,title:"Resposta BABY V13 · "+cleanText(question,120),text:result.reply,tags:["baby-v13","resposta-central",p.name.toLowerCase()],source:"BABY V13 / "+result.createdAt,kind:"baby_response",confidence:0.7}).then(function(memory){
+        result.memoryId=memory.id;
+        result.memoryStored=true;
+        return result;
+      });
+    });
+  }
+  function askAllBees(question){
+    var results=[],index=0;
+    function next(){
+      if(index>=identities.length) return Promise.resolve({central:"BABY V13",total:results.length,results:results,completedAt:Date.now()});
+      var profile=identities[index++];
+      return askBee(profile.id,question).then(function(result){results.push(result);return next();});
+    }
+    return next();
+  }
   function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"DETERMINISTIC_EVIDENCE_ENGINE"};});}
   function stats(beeId){
     if(beeId) bee(beeId);
     return allRecords().then(function(records){
       var selected=records.filter(function(r){return !beeId||r.beeId===beeId;});
-      return {version:VERSION,engine:"LOCAL_NO_API",storage:root.indexedDB?"INDEXEDDB_WITH_FALLBACK":"LOCAL_MEMORY_FALLBACK",totalMemories:selected.length,byBee:identities.map(function(p){return {id:p.id,name:p.name,count:selected.filter(function(r){return r.beeId===p.id;}).length};}).filter(function(x){return !beeId||x.id===beeId;}),networkCalls:0,modelInference:false};
+      return {version:VERSION,engine:"LOCAL_NO_API",storage:root.indexedDB?"INDEXEDDB_WITH_FALLBACK":"LOCAL_MEMORY_FALLBACK",totalMemories:selected.length,byBee:identities.map(function(p){return {id:p.id,name:p.name,count:selected.filter(function(r){return r.beeId===p.id;}).length};}).filter(function(x){return !beeId||x.id===beeId;}),networkCalls:babyNetworkCalls,modelInference:false,babyBridge:"AVAILABLE_IF_SESSION_AND_CORS_VALID"};
     });
   }
   function forget(beeId,memoryId){
@@ -194,9 +288,10 @@
     return allRecords().then(function(records){return records.filter(function(r){return !beeId||r.beeId===beeId;}).map(function(r){return Object.assign({},r);});});
   }
   var api=Object.freeze({
-    version:VERSION,mode:"LOCAL_NO_API",networkCalls:0,modelInference:false,
+    version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
-    collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory
+    collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,consultRecipient:consultRecipient,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
 })(window);
