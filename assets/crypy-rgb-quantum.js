@@ -6,16 +6,19 @@
  var KEY="crypy-rgb-quantum-v1";
  var defaults={primary:"#39ff88",secondary:"#00d9ff",tertiary:"#b84dff",bg:"#000000",glow:42,iridescent:true};
  var presets=[
-  ["Esmeralda","#39ff88","#00d66b","#a6ffcb"],
-  ["Aurora","#55f5c7","#39d8ff","#a855f7"],
-  ["Cyber","#00ffc8","#00d9ff","#ff3df2"],
-  ["Solar","#ffca55","#ff7147","#fff18a"],
-  ["Galaxy","#72a7ff","#a855f7","#ff63c8"],
-  ["Matrix","#00ff88","#7dff96","#00b36b"],
-  ["Ocean","#39d8ff","#147bff","#7df9ff"],
-  ["Ember","#ff7147","#ffca55","#ff3d6e"],
-  ["NEXUS","#00e5ff","#39ff88","#b84dff"],
-  ["Rosa","#ff4fa3","#b84dff","#ffc2e0"]
+  ["Padrão","#55d98b","#00d66b","#a6ffcb","#000000"],
+  ["Mulheres","#ff4fa3","#ff83c1","#ffd0e8","#ffffff"],
+  ["Roxo e Preto","#a855f7","#d946ef","#6d28d9","#000000"],
+  ["Gato Amarelo","#ffd60a","#ff9f1c","#fff18a","#000000"],
+  ["Aurora","#55f5c7","#39d8ff","#a855f7","#050b16"],
+  ["Cyber","#00ffc8","#00d9ff","#ff3df2","#030b0b"],
+  ["Ocean","#39d8ff","#147bff","#7df9ff","#03101b"],
+  ["Solar","#ffca55","#ff7147","#fff18a","#130d03"],
+  ["Quantum","#80ff70","#00e5ff","#b84dff","#050914"],
+  ["Matrix","#00ff88","#7dff96","#00b36b","#020a06"],
+  ["Ember","#ff7147","#ffca55","#ff3d6e","#120704"],
+  ["Galaxy","#72a7ff","#a855f7","#ff63c8","#080617"],
+  ["NEXUS","#00e5ff","#39ff88","#b84dff","#050811"]
  ];
  function validHex(v){return /^#[0-9a-f]{6}$/i.test(v||"");}
  function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&typeof v==="object")return Object.assign({},defaults,v);}catch(e){}return Object.assign({},defaults);}
