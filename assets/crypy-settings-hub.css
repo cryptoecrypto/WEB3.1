@@ -35,7 +35,9 @@
 #crypy-settings-bee-area #crypy-nanobot-panel{display:block!important;position:static!important;right:auto!important;top:auto!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
 #crypy-settings-hub .crypy-settings-hidden-toggle{display:none!important}
 /* CENTRALIZAÇÃO: esconder os antigos invólucros/botões flutuantes; os painéis internos já foram movidos para a Central. */
-#crypy-rgb-quantum,#crypy-nanobot-toggle,#crypy-tema-flutuante,#crypy-tema-flutuante-botao{display:none!important}
+#crypy-rgb-quantum,#crypy-rgb-quantum-toggle,#crypy-nanobot-toggle,#crypy-tema-flutuante,#crypy-tema-flutuante-botao{display:none!important}
+/* Reforço: ocultar os acionadores antigos fora da Central; os painéis movidos para dentro dela permanecem visíveis. */
+body > #crypy-rgb-quantum,body > #crypy-nanobot-toggle,body > #crypy-tema-flutuante{display:none!important}
 #crypy-settings-hub button,#crypy-settings-hub select,#crypy-settings-hub input{font-family:Oxanium,system-ui,sans-serif}
 @media(max-width:600px){
  #crypy-settings-hub{right:9px;bottom:9px}
