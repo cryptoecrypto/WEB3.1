@@ -12,6 +12,10 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
   pull_request:
     branches: [main]
     paths:
@@ -24,10 +28,50 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
+  sync-swarm:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/restore-home-regedit-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web3.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar sintaxe do sincronizador do enxame
+        run: node --check scripts/sincronizar-enxame-global.mjs
+      - name: Mapear e aplicar runtime das 13 abelhas em todos os HTMLs públicos
+        run: node scripts/sincronizar-enxame-global.mjs --apply
+      - name: Confirmar cobertura completa e HOME imutável
+        run: |
+          node scripts/sincronizar-enxame-global.mjs --check
+          git -C .. diff --exit-code "${{ github.event.pull_request.base.sha }}" HEAD -- index.html
+      - name: Gravar a sincronização na branch do PR
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git -C .. config user.name "github-actions[bot]"
+          git -C .. config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .. add -A
+          if git -C .. diff --cached --quiet; then
+            echo "Enxame já sincronizado; nenhuma alteração adicional."
+          else
+            git -C .. commit -m "feat(swarm): synchronize 13-bee runtime across public HTML"
+            git -C .. push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
