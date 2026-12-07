@@ -299,20 +299,21 @@
     return next();
   }
   function consultAllRecipients(question){
-    var results=[],index=0;
-    function next(){
-      if(index>=recipientIdentities.length) return Promise.resolve({central:"BABY V13",total:results.length,results:results,completedAt:Date.now()});
-      var recipient=recipientIdentities[index++];
-      return consultRecipient(recipient.id,question).then(function(result){results.push(result);return next();});
-    }
-    return next();
+    return planAgents(question,OFFICIAL_AGENT_IDS).then(function(plan){
+      return {
+        central:"BABY V13",
+        agents:plan,
+        security:{id:"lucy-defender",name:"LUCY-DEFENDER",connected:false,reason:"Endpoint próprio de inferência da LUCY ainda não identificado."},
+        executionStarted:false
+      };
+    });
   }
-  function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"DETERMINISTIC_EVIDENCE_ENGINE"};});}
+  function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"BABY_CENTRAL_MODEL_WITH_INDIVIDUAL_BEE_IDENTITY"};});}
   function stats(beeId){
     if(beeId) bee(beeId);
     return allRecords().then(function(records){
       var selected=records.filter(function(r){return !beeId||r.beeId===beeId;});
-      return {version:VERSION,engine:"LOCAL_NO_API",storage:root.indexedDB?"INDEXEDDB_WITH_FALLBACK":"LOCAL_MEMORY_FALLBACK",totalMemories:selected.length,byBee:identities.map(function(p){return {id:p.id,name:p.name,count:selected.filter(function(r){return r.beeId===p.id;}).length};}).filter(function(x){return !beeId||x.id===beeId;}),networkCalls:babyNetworkCalls,modelInference:false,babyBridge:"AVAILABLE_IF_SESSION_AND_CORS_VALID"};
+      return {version:VERSION,engine:"BABY_CENTRAL_MODEL_PLUS_LOCAL_MEMORY",storage:root.indexedDB?"INDEXEDDB_WITH_FALLBACK":"LOCAL_MEMORY_FALLBACK",totalMemories:selected.length,byBee:identities.map(function(p){return {id:p.id,name:p.name,count:selected.filter(function(r){return r.beeId===p.id;}).length};}).filter(function(x){return !beeId||x.id===beeId;}),networkCalls:babyNetworkCalls,modelInference:"VIA_BABY_BACKEND",babyBridge:"AVAILABLE_IF_SESSION_AND_CORS_VALID"};
     });
   }
   function forget(beeId,memoryId){
