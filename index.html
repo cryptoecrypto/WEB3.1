@@ -2253,5 +2253,93 @@ Error generating stack: `+p.message+`
   loadManifest();
 })();
 </script>
+
+<style id="crypy-global-personalizer-v1">
+:root{--crypy-bg:#05070b;--crypy-surface:#101722;--crypy-panel:#0b111a;--crypy-text:#eaf2ff;--crypy-muted:#91a0b5;--crypy-accent:#00f5a0;--crypy-accent2:#00b8ff;--crypy-line:#254057}
+html,body{margin:0!important;padding-top:0!important;scroll-padding-top:0!important}
+#root{margin-top:0!important;padding-top:0!important;min-height:100vh}
+body{background-color:var(--crypy-bg)!important;color:var(--crypy-text)!important}
+#crypy-regedit-toggle{top:8px!important}
+#crypy-regedit-panel{top:54px!important;max-height:calc(100dvh - 66px)!important}
+#crypy-global-theme-toggle{position:fixed;right:14px;top:8px;z-index:2147483000;border:1px solid var(--crypy-accent);border-radius:999px;background:var(--crypy-panel);color:var(--crypy-accent);padding:10px 14px;font:900 11px system-ui;letter-spacing:.08em;cursor:pointer;box-shadow:0 6px 22px #0009}
+#crypy-global-theme-panel{position:fixed;right:14px;top:54px;z-index:2147483001;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 68px);overflow:auto;display:none;padding:14px;border:1px solid var(--crypy-accent);border-radius:16px;background:var(--crypy-panel);color:var(--crypy-text);box-shadow:0 18px 55px #000e;font:13px/1.45 system-ui}
+#crypy-global-theme-panel[data-open=true]{display:block}
+#crypy-global-theme-panel h2{margin:0 0 5px;font-size:15px;color:var(--crypy-accent)}
+#crypy-global-theme-panel p{margin:0 0 12px;color:var(--crypy-muted);font-size:11px}
+.crypy-theme-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--crypy-line)}
+.crypy-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.crypy-theme-choice{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px;border:1px solid var(--crypy-line);border-radius:9px;background:var(--crypy-surface);color:var(--crypy-text);text-align:left;font:700 11px system-ui;cursor:pointer}
+.crypy-theme-choice[aria-pressed=true]{outline:2px solid var(--crypy-accent);border-color:var(--crypy-accent)}
+.crypy-theme-swatch{width:28px;height:22px;flex:none;border-radius:6px;border:1px solid #ffffff33}
+.crypy-theme-layout{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px;border:1px solid var(--crypy-line);border-radius:9px;background:var(--crypy-surface);color:var(--crypy-text);font:700 11px system-ui;cursor:pointer;text-align:left}
+.crypy-theme-layout[aria-pressed=true]{outline:2px solid var(--crypy-accent);border-color:var(--crypy-accent)}
+.crypy-theme-layouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.crypy-theme-editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.crypy-theme-editors label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--crypy-muted);font-size:11px}
+.crypy-theme-editors input{width:38px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
+#crypy-theme-save{width:100%;margin-top:13px;padding:12px;border:1px solid var(--crypy-accent);border-radius:10px;background:var(--crypy-accent);color:#00150d;font-weight:950;letter-spacing:.08em;cursor:pointer}
+#crypy-theme-feedback{min-height:16px;margin-top:7px;color:var(--crypy-accent);font-size:11px}
+body.crypy-layout-01 #root>div{max-width:100%!important;margin:0 auto!important}
+body.crypy-layout-02 #root>div{max-width:1180px!important;margin:0 auto!important;padding:18px!important}
+body.crypy-layout-03 #root>div{max-width:100%!important;padding:0!important}
+body.crypy-layout-04 #root>div{max-width:1440px!important;margin:0 auto!important;padding:24px!important}
+body.crypy-layout-05 #root>div{max-width:980px!important;margin:0 auto!important;padding:30px!important}
+body.crypy-layout-06 #root>div{max-width:100%!important;padding:12px!important}
+body.crypy-layout-07 #root>div{max-width:1280px!important;margin:0 auto!important;padding:20px!important}
+body.crypy-layout-08 #root>div{max-width:1600px!important;margin:0 auto!important;padding:10px!important}
+body.crypy-layout-09 #root>div{max-width:1100px!important;margin:0 auto!important;padding:26px!important}
+body.crypy-layout-10 #root>div{max-width:100%!important;padding:8px!important}
+body.crypy-layout-11 #root>div{max-width:1360px!important;margin:0 auto!important;padding:16px!important}
+body.crypy-layout-12 #root>div{max-width:1200px!important;margin:0 auto!important;padding:22px!important}
+@media(max-width:640px){#crypy-global-theme-toggle{right:8px;top:8px;padding:9px 11px}#crypy-global-theme-panel{right:8px;top:50px;width:calc(100vw - 16px);max-height:calc(100dvh - 58px)}}
+</style>
+<script id="crypy-global-personalizer-v1">
+(function(){
+"use strict";
+if(window.__CRYPY_GLOBAL_PERSONALIZER__)return;window.__CRYPY_GLOBAL_PERSONALIZER__=true;
+const key="crypy.web31.global.theme.v1";
+const palettes=[
+{name:"01 · Cyberpunk",bg:"#050510",surface:"#10102a",panel:"#09091c",text:"#f0edff",muted:"#a7a0c8",accent:"#ff35d3",accent2:"#00eaff",line:"#57306a"},
+{name:"02 · Trader",bg:"#07110e",surface:"#10221b",panel:"#091812",text:"#e6fff1",muted:"#8db6a0",accent:"#00e58b",accent2:"#f3c969",line:"#245b43"},
+{name:"03 · Gamer RGB",bg:"#080812",surface:"#17172b",panel:"#0d0d1b",text:"#f4f4ff",muted:"#aaaac8",accent:"#8d5cff",accent2:"#00e5ff",line:"#45406f"},
+{name:"04 · CryptoëCrypto",bg:"#030906",surface:"#0c1d13",panel:"#06140d",text:"#eafff3",muted:"#91b9a0",accent:"#00ff88",accent2:"#c6ff00",line:"#245b38"},
+{name:"05 · Dark absoluto",bg:"#000000",surface:"#080808",panel:"#030303",text:"#f5f5f5",muted:"#929292",accent:"#ffffff",accent2:"#777777",line:"#303030"},
+{name:"06 · Dark sangue",bg:"#080304",surface:"#1b080c",panel:"#100407",text:"#fff0f1",muted:"#c39ba1",accent:"#ff173d",accent2:"#9e001e",line:"#6b1426"},
+{name:"07 · Ocean",bg:"#04121b",surface:"#0a2634",panel:"#061a25",text:"#e6faff",muted:"#8eb9c8",accent:"#22d3ee",accent2:"#438bff",line:"#20566a"},
+{name:"08 · Gold premium",bg:"#100d07",surface:"#241c0d",panel:"#171106",text:"#fff7df",muted:"#c2b58e",accent:"#f4c45e",accent2:"#fff0a6",line:"#65502b"},
+{name:"09 · Violet neon",bg:"#0d0718",surface:"#1c1030",panel:"#120a20",text:"#f7edff",muted:"#b6a0d1",accent:"#c084fc",accent2:"#fb71ff",line:"#563475"},
+{name:"10 · Arctic",bg:"#071018",surface:"#142432",panel:"#0b1822",text:"#f0faff",muted:"#9eb7c7",accent:"#8be9fd",accent2:"#b8f2e6",line:"#34566a"},
+{name:"11 · Matrix",bg:"#020803",surface:"#07180b",panel:"#031006",text:"#d8ffe1",muted:"#80b88d",accent:"#39ff14",accent2:"#00b86b",line:"#1e612d"},
+{name:"12 · Solar flare",bg:"#160904",surface:"#2b1409",panel:"#1c0d05",text:"#fff2e8",muted:"#d2a58b",accent:"#ff7a18",accent2:"#ffd166",line:"#75401f"}
+];
+const layouts=["01 · Fullscreen HUD","02 · Editorial central","03 · Grade modular","04 · Dashboard amplo","05 · Minimal foco","06 · Compacto técnico","07 · Painel trader","08 · Arena gamer","09 · Cartões premium","10 · Imersivo edge","11 · Colmeia assimétrica","12 · Portal cinema"];
+let state={palette:3,layout:1,custom:null};
+try{state={...state,...JSON.parse(localStorage.getItem(key)||"{}")}}catch(e){}
+function apply(doc,save){
+const p=state.custom||palettes[state.palette]||palettes[3],root=doc.documentElement,body=doc.body;
+for(const [k,v] of Object.entries({bg:p.bg,surface:p.surface,panel:p.panel,text:p.text,muted:p.muted,accent:p.accent,accent2:p.accent2,line:p.line}))root.style.setProperty("--crypy-"+k,v);
+body.classList.forEach(c=>{if(/^crypy-layout-\d+$/.test(c))body.classList.remove(c)});
+body.classList.add("crypy-layout-"+String(state.layout).padStart(2,"0"));
+if(save){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+}
+apply(document,false);
+const toggle=document.createElement("button");toggle.id="crypy-global-theme-toggle";toggle.type="button";toggle.textContent="TEMA GLOBAL";
+const panel=document.createElement("aside");panel.id="crypy-global-theme-panel";panel.setAttribute("aria-label","Personalização global da Colmeia");
+panel.innerHTML='<h2>PAINEL GLOBAL · COLMEIA WEB3.1</h2><p>Escolha uma combinação de cores e um layout. As alterações podem ser personalizadas e salvas.</p><div class="crypy-theme-section"><strong>12 TEMAS DE CORES</strong><div class="crypy-theme-grid" id="crypy-palettes"></div></div><div class="crypy-theme-section"><strong>12 LAYOUTS DIFERENTES</strong><div class="crypy-theme-layouts" id="crypy-layouts"></div></div><div class="crypy-theme-section"><strong>EDITOR DE CORES</strong><div class="crypy-theme-editors" id="crypy-editors"></div></div><button id="crypy-theme-save" type="button">SALVAR TEMA E LAYOUT</button><div id="crypy-theme-feedback" role="status"></div>';
+document.body.append(toggle,panel);
+toggle.addEventListener("click",()=>panel.dataset.open=panel.dataset.open!=="true"?"true":"false");
+const paletteBox=panel.querySelector("#crypy-palettes"),layoutBox=panel.querySelector("#crypy-layouts"),editors=panel.querySelector("#crypy-editors");
+function render(){
+paletteBox.replaceChildren();palettes.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-choice";b.setAttribute("aria-pressed",String(state.palette===i&&!state.custom));const sw=document.createElement("span");sw.className="crypy-theme-swatch";sw.style.background="linear-gradient(120deg,"+p.accent+" 0 48%,"+p.bg+" 48% 100%)";const t=document.createElement("span");t.textContent=p.name;b.append(sw,t);b.addEventListener("click",()=>{state.palette=i;state.custom=null;apply(document,false);render()});paletteBox.append(b)});
+layoutBox.replaceChildren();layouts.forEach((name,i)=>{const b=document.createElement("button");b.type="button";b.className="crypy-theme-layout";b.setAttribute("aria-pressed",String(state.layout===i+1));b.textContent=name;b.addEventListener("click",()=>{state.layout=i+1;apply(document,false);render()});layoutBox.append(b)});
+editors.replaceChildren();const p=state.custom||palettes[state.palette]||palettes[3];[["Fundo","bg"],["Superfície","surface"],["Painel","panel"],["Texto","text"],["Destaque","accent"],["Destaque 2","accent2"]].forEach(([label,k])=>{const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="color";input.value=p[k];input.addEventListener("input",()=>{state.custom={...(state.custom||p),[k]:input.value};apply(document,false)});l.append(input);editors.append(l)});
+}
+render();
+panel.querySelector("#crypy-theme-save").addEventListener("click",()=>{apply(document,true);panel.querySelector("#crypy-theme-feedback").textContent="SALVO neste navegador. O tema será reaplicado ao abrir a Colmeia.";});
+const frame=document.getElementById("crypy-hive-portal-frame");
+if(frame)frame.addEventListener("load",()=>{try{const d=frame.contentDocument;if(!d||!d.body)return;apply(d,false);let style=d.getElementById("crypy-global-personalizer-frame-style");if(!style){style=d.createElement("style");style.id="crypy-global-personalizer-frame-style";style.textContent="html,body{margin:0!important;background:var(--crypy-bg)!important;color:var(--crypy-text)!important}body[class*='crypy-layout-']{min-height:100vh}body.crypy-layout-01>div,body.crypy-layout-03>div{width:100%!important;max-width:none!important}body.crypy-layout-02>div{max-width:1180px!important;margin:auto!important;padding:18px!important}body.crypy-layout-04>div{max-width:1440px!important;margin:auto!important;padding:24px!important}body.crypy-layout-05>div{max-width:980px!important;margin:auto!important;padding:30px!important}body.crypy-layout-06>div{padding:12px!important}body.crypy-layout-07>div{max-width:1280px!important;margin:auto!important;padding:20px!important}body.crypy-layout-08>div{max-width:1600px!important;margin:auto!important;padding:10px!important}body.crypy-layout-09>div{max-width:1100px!important;margin:auto!important;padding:26px!important}body.crypy-layout-10>div{padding:8px!important}body.crypy-layout-11>div{max-width:1360px!important;margin:auto!important;padding:16px!important}body.crypy-layout-12>div{max-width:1200px!important;margin:auto!important;padding:22px!important}";d.head.append(style)}}catch(e){}});
+})();
+</script>
+
 </body>
 </html>
