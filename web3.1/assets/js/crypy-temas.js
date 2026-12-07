@@ -55,7 +55,7 @@
   return sel;
  }
  function mountInline(){
-  var mounts=document.querySelectorAll("[data-crypy-tema-seletor]");
+  var mounts=document.querySelectorAll("[data-crypy-tema-seletor],#crypy-settings-theme-mount");
   for(var i=0;i<mounts.length;i++){
    if(mounts[i].querySelector("select.crypy-tema-select"))continue;
    mounts[i].appendChild(buildSelect());
