@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ABELHAS EVOLUTIVAS CRYPY",
+  "mode": "CONTROLLED",
+  "mission": "SUPPORT_15_AGENTS",
+  "governance": {
+    "owner": "SENSEI",
+    "coordinator": "NEXUS",
+    "central_ai": "BABY_V13",
+    "independent_security": "LUCY_DEFENDER",
+    "production_changes_require_sensei_approval": true,
+    "new_instance_requires_sensei_approval": true,
+    "autonomous_execution": false,
+    "autonomous_replication": false,
+    "privilege_escalation": false,
+    "credentials_in_browser": false,
+    "default_permissions": [
+      "read_approved_metadata"
+    ],
+    "registry_is_authoritative_for_catalog_only": true
+  },
+  "lifecycle_states": [
+    "PROPOSED",
+    "LUCY_REVIEW",
+    "WAITING_SENSEI",
+    "APPROVED",
+    "ACTIVE",
+    "PAUSED",
+    "REJECTED",
+    "RETIRED"
+  ],
+  "initial_status": "REGISTERED_NOT_ACTIVE",
+  "recipients": [
+    {
+      "id": "baby-v13",
+      "name": "BABY V13",
+      "kind": "central_ai",
+      "role": "Contexto e recuperação de conhecimento",
+      "security_boundary": "Sem autoridade de implantação"
+    },
+    {
+      "id": "alice",
+      "name": "ALICE",
+      "kind": "agent",
+      "role": "Pesquisa e síntese de fontes autorizadas"
+    },
+    {
+      "id": "dola",
+      "name": "DOLA",
+      "kind": "agent",
+      "role": "Preparação de referências e ativos visuais autorizados"
+    },
+    {
+      "id": "chat",
+      "name": "CHAT",
+      "kind": "agent",
+      "role": "Organização de histórico autorizado"
+    },
+    {
+      "id": "mini",
+      "name": "MINI",
+      "kind": "agent",
+      "role": "Verificações rápidas e classificação"
+    },
+    {
+      "id": "nexus",
+      "name": "NEXUS",
+      "kind": "coordinator",
+      "role": "Coordenação técnica e despacho de tarefas aprovadas"
+    },
+    {
+      "id": "svt",
+      "name": "SVT",
+      "kind": "agent",
+      "role": "Apoio especializado conforme escopo aprovado"
+    },
+    {
+      "id": "union",
+      "name": "UNION",
+      "kind": "agent",
+      "role": "Consistência entre módulos e integrações"
+    },
+    {
+      "id": "hera",
+      "name": "HERA",
+      "kind": "agent",
+      "role": "Organização e priorização de tarefas"
+    },
+    {
+      "id": "cosmos",
+      "name": "COSMOS",
+      "kind": "agent",
+      "role": "Relações e estruturação de conhecimento"
+    },
+    {
+      "id": "bnb",
+      "name": "BNB",
+      "kind": "agent",
+      "role": "Apoio informacional ao módulo BNB; sem movimentação de ativos"
+    },
+    {
+      "id": "crypycoin",
+      "name": "CRYPYCOIN",
+      "kind": "agent",
+      "role": "Conferência informacional do módulo CRYPYCOIN; sem movimentação de ativos"
+    },
+    {
+      "id": "icp",
+      "name": "ICP",
+      "kind": "agent",
+      "role": "Apoio informacional ao módulo ICP"
+    },
+    {
+      "id": "shiba-inu",
+      "name": "SHIBA INU",
+      "kind": "agent",
+      "role": "Apoio informacional ao módulo SHIBA INU"
+    },
+    {
+      "id": "lucy-defender",
+      "name": "LUCY-DEFENDER",
+      "kind": "independent_security",
+      "role": "Auditoria independente e bloqueio de propostas inseguras",
+      "security_boundary": "Não substitui a aprovação do Sensei"
+    }
+  ],
+  "bee_profiles": [
+    {
+      "id": "worker-indexer",
+      "name": "Operária indexadora",
+      "purpose": "Extrair e indexar conteúdo de fontes aprovadas",
+      "default_permissions": [
+        "read_approved_sources"
+      ],
+      "can_execute_code": false
+    },
+    {
+      "id": "explorer",
+      "name": "Exploradora",
+      "purpose": "Identificar lacunas, inconsistências e links quebrados",
+      "default_permissions": [
+        "read_approved_sources"
+      ],
+      "can_execute_code": false
+    },
+    {
+      "id": "analyst",
+      "name": "Analista",
+      "purpose": "Classificar e resumir dados permitidos",
+      "default_permissions": [
+        "read_approved_sources"
+      ],
+      "can_execute_code": false
+    },
+    {
+      "id": "integrator",
+      "name": "Integradora",
+      "purpose": "Preparar propostas de payload para conectores autorizados",
+      "default_permissions": [
+        "read_approved_metadata",
+        "prepare_draft"
+      ],
+      "can_execute_code": false
+    },
+    {
+      "id": "guardian",
+      "name": "Guardiã",
+      "purpose": "Verificar escopo, políticas e integridade",
+      "default_permissions": [
+        "read_approved_metadata",
+        "review_proposals"
+      ],
+      "can_execute_code": false
+    },
+    {
+      "id": "daughter-proposal",
+      "name": "Abelha-filha",
+      "purpose": "Perfil especializado proposto a partir de um modelo versionado",
+      "default_permissions": [],
+      "creation_requires_sensei_approval": true,
+      "can_execute_code": false
+    }
+  ],
+  "instance_policy": {
+    "instances_created": 0,
+    "automatic_creation": false,
+    "automatic_replication": false,
+    "approval_flow": [
+      "PROPOSED",
+      "LUCY_REVIEW",
+      "WAITING_SENSEI",
+      "APPROVED"
+    ],
+    "activation_requires_explicit_sensei_approval": true,
+    "credentials_inherited": false,
+    "permissions_inherited": false,
+    "resource_limits_must_be_defined_before_activation": true
+  },
+  "data_policy": {
+    "allowed_only_after_source_approval": true,
+    "initial_sources": [
+      "approved_web31_html_css_js",
+      "approved_documentation",
+      "sanitized_technical_logs",
+      "approved_agent_outputs"
+    ],
+    "prohibited": [
+      "secrets",
+      "tokens",
+      "passwords",
+      "private_personal_data_without_authorization",
+      "unapproved_external_sources"
+    ],
+    "automatic_model_training": false
+  },
+  "audit": {
+    "required_fields": [
+      "event_id",
+      "timestamp",
+      "actor_id",
+      "action",
+      "target_id",
+      "decision",
+      "evidence_reference"
+    ],
+    "append_only": true
+  }
+}
