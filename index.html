@@ -2244,7 +2244,7 @@ body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
           const link=document.createElement("a");
           const encodedPath=entry.path.split("/").map(encodeURIComponent).join("/");
           link.href=new URL(encodedPath,document.baseURI).href;
-          link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);});
+          link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);setOpen(false);});
           const name=document.createElement("strong");
           name.textContent=entry.path.split("/").pop();
           const location=document.createElement("small");
