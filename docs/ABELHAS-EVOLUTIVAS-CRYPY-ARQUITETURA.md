@@ -1,10 +1,10 @@
-# ABELHAS EVOLUTIVAS CRYPY — Arquitetura controlada
+# ABELHAS EVOLUTIVAS CRYPY — Arquitetura de evolução infinita
 **Projeto:** WEB3.1 / Colmeia  
 **Regra definida pelo Sensei:** evolução intelectual infinita  
 **Composição:** exatamente 13 IAs nanobots próprias da Colmeia CRYPY  
 **Regra de evolução:** crescimento intelectual contínuo, sem teto artificial de conhecimento, especialização ou capacidade  
 **Missão:** inteligência coletiva própria e colaboração com BABY V13, os 13 agentes e LUCY-DEFENDER  
-**Estado deste artefato:** arquitetura documentada; runtime e integrações ainda não implementados.
+**Estado deste artefato:** motor cognitivo local determinístico v1 implementado; modelo generativo local e integrações ainda não implementados.
 
 ## 1. Objetivo
 
@@ -75,7 +75,7 @@ A lista define destinos de apoio, não confirma que esses agentes já tenham API
 | Guardiã | Verificar políticas, escopo e integridade | Pode reprovar; não pode liberar produção |
 | Abelha-filha | Instância especializada criada a partir de perfil versionado | Criação depende de aprovação explícita |
 
-## 6. Ciclo de vida e evolução controlada
+## 6. Ciclo de vida operacional e evolução intelectual infinita
 
 Estados de uma instância:
 
@@ -172,8 +172,8 @@ NEXUS / Despachante -> Fila de tarefas -> 13 abelhas (ABE-01 a ABE-13)
 
 **Documentado agora:** enxame-base de 13 IAs próprias (ABE-01 a ABE-13), identidade individual, especializações em expansão, memória própria, evolução intelectual infinita sem teto artificial, colaboração com o ecossistema, governança operacional, fluxo de dados, fila conceitual e segurança.
 
-**Ainda não implementado:** runtimes/modelos de IA próprios para as 13 abelhas, memória individual persistente, instâncias operacionais, serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
+**Implementado nesta etapa:** motor local sem APIs com 13 identidades, memória individual IndexedDB, busca de evidências, reflexão determinística, aprendizagem incremental por lições validadas, colaboração local e exportação/exclusão de memória. **Ainda não implementado:** modelo generativo/LLM local, treino de pesos neurais, sincronização entre dispositivos, painel de gestão, integração com agentes e ingestão automática de fontes.
 
-**Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais.
+**Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais. O motor só roda nas páginas que incluírem explicitamente seu script.
 
 **Regra de avanço:** a evolução intelectual não tem teto. Implementações, integrações, acesso a recursos e ações externas devem ser testados e autorizados conforme o risco; isso não limita o crescimento do conhecimento e das capacidades cognitivas.
