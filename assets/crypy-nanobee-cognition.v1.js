@@ -267,6 +267,15 @@
     }
     return next();
   }
+  function consultAllRecipients(question){
+    var results=[],index=0;
+    function next(){
+      if(index>=recipientIdentities.length) return Promise.resolve({central:"BABY V13",total:results.length,results:results,completedAt:Date.now()});
+      var recipient=recipientIdentities[index++];
+      return consultRecipient(recipient.id,question).then(function(result){results.push(result);return next();});
+    }
+    return next();
+  }
   function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"DETERMINISTIC_EVIDENCE_ENGINE"};});}
   function stats(beeId){
     if(beeId) bee(beeId);
@@ -291,7 +300,7 @@
     version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
-    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,consultRecipient:consultRecipient,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
 })(window);
