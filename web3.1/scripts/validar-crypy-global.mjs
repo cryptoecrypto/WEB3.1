@@ -10,7 +10,6 @@ const pageIndex=readJson("assets/data/crypy-page-index.json");
 const fileIndex=readJson("assets/data/crypy-file-index.json");
 const menuManifest=readJson("assets/data/crypy-menu-superior-13-html.json");
 const nav=read("assets/js/crypy-global-nav.js");
-const menuScript=read("assets/js/crypy-menu-superior-13-html.js");
 const runtime=read("assets/js/crypy-global-runtime.js");
 const dynamic=read("assets/js/crypy-dynamic-design.js");
 const calendar=read("assets/js/crypy-3d-calendar.js");
@@ -117,4 +116,4 @@ const pdfIndexWrapper=fs.readFileSync(path.join(repoRoot,"index9.html"),"utf8");
 if(!pdfIndexWrapper.includes('./dev/micro-clock.js')) errors.push("Wrapper do índice PDF 9 não carrega a ponte global.");
 
 if(errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML + wrapper PDF, 13 fotos WebP das nanobees, desktop/mobile, reserva LUCY, runtime, design, calendário e BABY conectados.");
+console.log("PASS: "+pageIndex.total+" páginas públicas; "+fileIndex.total+" arquivos públicos; "+total+" HTMLs no menu de 14 categorias; HDs e módulos internos excluídos; navegação, 8 índices HTML + wrapper PDF, 13 fotos WebP das nanobees, desktop/mobile, runtime, design, calendário e BABY conectados.");
