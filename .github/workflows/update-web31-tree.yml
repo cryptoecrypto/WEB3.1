@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   update-tree:
@@ -43,17 +43,6 @@ jobs:
           };
           fs.writeFileSync('crypy-tree-main.json', JSON.stringify(manifest));
           NODE
-      - name: Commit refreshed manifest without triggering a loop
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add crypy-tree-main.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(regedit): refresh WEB3.1 repository tree manifest"
-            git push origin HEAD:main
-          else
-            echo "Manifest already matches the current main tree."
-          fi
       - name: Publicar manifesto como artefato para revisão
         uses: actions/upload-artifact@v4
         with:
