@@ -26,8 +26,8 @@
   }
 
   addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-bees13-mini1");
-  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-bees13-mini1");
-  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-bees13-mini1");
+  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-operational-bees1");
+  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-operational-bees1");
   addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-bees13-mini1");
   addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-bees13-mini1");
   addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-specialist11");
@@ -37,7 +37,9 @@
   addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-bees13-mini1");
   addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261207-settings");
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-settings");
-  addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-6");
-  addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
+  addStyle("crypy-global-layouts-style-v1", "/assets/crypy-global-layouts.css?v=20261207-operational-bees1");
+  addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-operational-bees1");
+  addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-operational-bees1");
+  addScript("crypy-regedit-tree-runtime-v1", "/assets/crypy-regedit-tree.js?v=20261207-uppercase-tree1");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
 })();
