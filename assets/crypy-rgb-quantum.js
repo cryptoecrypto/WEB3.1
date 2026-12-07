@@ -42,10 +42,10 @@
   root.style.setProperty("--crypy-accent",state.primary);
   root.style.setProperty("--crypy-accent-2",state.secondary);
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",state.bg);
-  document.querySelectorAll("#crypy-rgb-quantum input[data-key]").forEach(function(el){el.value=state[el.dataset.key];});
-  var range=document.querySelector('#crypy-rgb-quantum input[data-key="glow"]');if(range)range.value=state.glow;
-  var check=document.querySelector('#crypy-rgb-quantum input[data-key="iridescent"]');if(check)check.checked=!!state.iridescent;
-  document.querySelectorAll("#crypy-rgb-quantum .rgb-swatch").forEach(function(el){el.setAttribute("aria-pressed",el.dataset.preset===state.preset?"true":"false");});
+  document.querySelectorAll("#crypy-settings-rgb-area input[data-key], #crypy-rgb-quantum input[data-key]").forEach(function(el){el.value=state[el.dataset.key];});
+  var range=document.querySelector('#crypy-settings-rgb-area input[data-key="glow"], #crypy-rgb-quantum input[data-key="glow"]');if(range)range.value=state.glow;
+  var check=document.querySelector('#crypy-settings-rgb-area input[data-key="iridescent"], #crypy-rgb-quantum input[data-key="iridescent"]');if(check)check.checked=!!state.iridescent;
+  document.querySelectorAll("#crypy-settings-rgb-area .rgb-swatch, #crypy-rgb-quantum .rgb-swatch").forEach(function(el){el.setAttribute("aria-pressed",el.dataset.preset===state.preset?"true":"false");});
   document.querySelectorAll("#root :is(header,section,article,.panel,[class*='card'],[class*='Panel'])").forEach(function(el){if(state.iridescent)el.classList.add("crypy-rgb-iridescent");else el.classList.remove("crypy-rgb-iridescent");});
  }
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}apply();var s=document.getElementById("crypy-rgb-status");if(s){s.textContent="Preferências salvas neste dispositivo.";setTimeout(function(){if(s)s.textContent="";},2200);}}
