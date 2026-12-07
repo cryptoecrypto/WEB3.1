@@ -12,6 +12,12 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-nanobots.css"
+      - "assets-bee/**"
+      - "dev/micro-clock.js"
+      - "dev/baby-chat-widget.js"
+      - "index9.html"
   pull_request:
     branches: [main]
     paths:
@@ -24,6 +30,12 @@ on:
       - "web3.1/assets/js/**"
       - "web3.1/dev/micro-clock.js"
       - "web3.1/dev/baby-chat-widget.js"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-nanobots.css"
+      - "assets-bee/**"
+      - "dev/micro-clock.js"
+      - "dev/baby-chat-widget.js"
+      - "index9.html"
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,6 +63,9 @@ jobs:
           node --check assets/js/baby-knowledge-sync.js
           node --check dev/micro-clock.js
           node --check dev/baby-chat-widget.js
+          node --check ../assets/crypy-nanobots.js
+          node --check ../dev/micro-clock.js
+          node --check ../dev/baby-chat-widget.js
       - name: Testar núcleo BABY, permissões e pesquisa externa
         run: node --test crypy-server-bridge/test/ CRYPY-13-CHATBOOTS/tests/
       - name: Aplicar sincronização global com proteção das HDs
