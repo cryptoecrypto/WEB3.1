@@ -1,7 +1,8 @@
 # ABELHAS EVOLUTIVAS CRYPY — Arquitetura controlada
 **Projeto:** WEB3.1 / Colmeia  
 **Modo aprovado pelo Sensei:** evolução controlada  
-**Missão:** apoio aos 15 agentes  
+**Composição do enxame:** exatamente 13 abelhas nanobots evolutivas  
+**Missão:** apoio aos 15 destinatários (BABY V13 + 13 agentes + LUCY-DEFENDER)  
 **Estado deste artefato:** arquitetura documentada; runtime e integrações ainda não implementados.
 
 ## 1. Objetivo
@@ -18,7 +19,29 @@ A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e dese
 - **LUCY-DEFENDER:** verificação independente de segurança, integridade, políticas e resultados. Pode bloquear/reprovar uma proposta; não aprova produção em nome do Sensei.
 - **Enxame:** trabalhadores especializados, efêmeros e de privilégio mínimo. Não podem alterar seu próprio código, permissões, fontes autorizadas ou regras de governança.
 
-## 3. Os 15 destinatários de apoio
+## 3. Composição do enxame: 13 abelhas nanobots
+
+O enxame é composto por **13 identidades de abelhas**, cada uma com ID estável, especialidade, estado e histórico auditável. Não são 15 abelhas e não são 13 novos agentes de IA independentes. As 13 unidades trabalham como camada de apoio aos 15 destinatários listados na seção seguinte.
+
+As identidades iniciais são fixas e não se multiplicam automaticamente:
+
+1. ABE-01 — SENTINELA: validação preliminar de escopo e integridade.
+2. ABE-02 — EXPLORADORA: identificação de lacunas e inconsistências.
+3. ABE-03 — INDEXADORA: catalogação de fontes autorizadas.
+4. ABE-04 — ANALISTA: classificação e síntese de dados permitidos.
+5. ABE-05 — MEMÓRIA: organização de referências e proveniência.
+6. ABE-06 — CONECTORA: preparação de propostas de integração.
+7. ABE-07 — TESTADORA: preparação de verificações em laboratório.
+8. ABE-08 — DOCUMENTADORA: documentação de descobertas e alterações propostas.
+9. ABE-09 — OTIMIZADORA: identificação de melhorias sem aplicá-las.
+10. ABE-10 — MONITORA: leitura de métricas técnicas autorizadas.
+11. ABE-11 — SINCRONIZADORA: verificação de consistência entre módulos.
+12. ABE-12 — APRENDIZ: organização de exemplos aprovados, sem retreino automático de modelos.
+13. ABE-13 — COORDENADORA: consolidação de resultados para NEXUS e encaminhamento à revisão.
+
+As especialidades são perfis lógicos do enxame; não significam que existam 13 processos autônomos ou 13 modelos de IA em execução.
+
+## 4. Os 15 destinatários de apoio
 
 A arquitetura reconhece BABY V13 + 13 agentes + LUCY-DEFENDER:
 
@@ -40,7 +63,7 @@ A arquitetura reconhece BABY V13 + 13 agentes + LUCY-DEFENDER:
 
 A lista define destinos de apoio, não confirma que esses agentes já tenham APIs ou conectores disponíveis.
 
-## 4. Tipos de abelha
+## 5. Tipos de capacidade
 
 | Tipo | Responsabilidade | Limite |
 |---|---|---|
@@ -51,7 +74,7 @@ A lista define destinos de apoio, não confirma que esses agentes já tenham API
 | Guardiã | Verificar políticas, escopo e integridade | Pode reprovar; não pode liberar produção |
 | Abelha-filha | Instância especializada criada a partir de perfil versionado | Criação depende de aprovação explícita |
 
-## 5. Ciclo de vida e reprodução controlada
+## 6. Ciclo de vida e evolução controlada
 
 Estados de uma instância:
 
@@ -62,9 +85,9 @@ Estados de uma instância:
 - O Sensei autoriza explicitamente a criação.
 - A instância nasce de um perfil versionado e assinado; não copia credenciais, memória privada ou permissões de outra abelha.
 - Sem aprovação, a proposta permanece inerte e expira conforme política.
-- Não existe reprodução automática nem criação ilimitada.
+- Não existe reprodução automática nem criação ilimitada. A composição operacional padrão permanece em 13 identidades; qualquer proposta de substituição, expansão ou instância experimental deve passar por revisão da LUCY e autorização explícita do Sensei.
 
-## 6. Alimentação de dados e memória
+## 7. Alimentação de dados e memória
 
 Fontes inicialmente elegíveis, após autorização por fonte:
 - HTML, CSS, JavaScript e documentação pública/interna do WEB3.1 que esteja liberada para leitura;
@@ -82,7 +105,7 @@ Fluxo:
 
 “Alimentar-se de dados” significa processar e indexar conhecimento permitido. Não significa retreinar automaticamente o modelo de IA. Qualquer treinamento futuro exige avaliação separada, consentimento, governança e orçamento.
 
-## 7. Comunicação com os agentes
+## 8. Comunicação com os agentes
 
 A comunicação futura usa uma fila de tarefas autenticada. Cada tarefa contém:
 - `task_id`, agente destinatário e abelha responsável;
@@ -96,7 +119,7 @@ Estados: `PENDENTE → VALIDANDO → EXECUTANDO → REVISÃO → CONCLUÍDA` ou 
 
 A fila começa em modo simulado. Integração real exige endpoint/API documentado, autenticação por identidade de serviço, permissões mínimas e aprovação do Sensei.
 
-## 8. Segurança obrigatória
+## 9. Segurança obrigatória
 
 - Nenhuma credencial no navegador, HTML, JavaScript público, logs ou repositório.
 - Identidade própria por instância; tokens curtos, escopo mínimo e revogação.
@@ -108,7 +131,7 @@ A fila começa em modo simulado. Integração real exige endpoint/API documentad
 - Alterações em produção, deploy, gastos, transações financeiras, permissões e acesso a contas exigem autorização específica do Sensei.
 - Botão global de pausa/interrupção do enxame e mecanismo de revogação.
 
-## 9. Arquitetura lógica
+## 10. Arquitetura lógica
 
 ```text
 Fontes autorizadas
@@ -118,7 +141,7 @@ Coletor seguro -> Sanitizador -> Índice de conhecimento
                                       |
 Sensei -> Política e aprovações -----+
                                       v
-NEXUS / Despachante -> Fila de tarefas -> Abelhas isoladas
+NEXUS / Despachante -> Fila de tarefas -> 13 abelhas (ABE-01 a ABE-13)
                                       |          |
                                       |          v
                                       |     Resultados + evidências
@@ -132,7 +155,7 @@ NEXUS / Despachante -> Fila de tarefas -> Abelhas isoladas
                            Agentes BABY + 13 + LUCY
 ```
 
-## 10. Fases de implementação
+## 11. Fases de implementação
 
 | Fase | Entrega | Critério de conclusão |
 |---|---|---|
@@ -144,11 +167,11 @@ NEXUS / Despachante -> Fila de tarefas -> Abelhas isoladas
 | 5 — Instâncias-filhas | Solicitação, revisão e aprovação de novas instâncias | Nenhuma criação sem Sensei |
 | 6 — Produção limitada | Operação com limites, pausa e logs | Aprovação explícita por etapa |
 
-## 11. Estado real nesta entrega
+## 12. Estado real nesta entrega
 
-**Documentado agora:** modo controlado, missão de apoio, hierarquia, papéis, ciclo de vida, governança, fluxo de dados, fila conceitual, segurança e fases.
+**Documentado agora:** enxame fixo de 13 identidades ABE-01 a ABE-13, missão de apoio aos 15 destinatários, modo controlado, papéis, ciclo de vida, governança, fluxo de dados, fila conceitual, segurança e fases.
 
-**Ainda não implementado:** serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
+**Ainda não implementado:** instâncias operacionais das 13 abelhas, serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
 
 **Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais.
 
