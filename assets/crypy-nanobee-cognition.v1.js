@@ -300,11 +300,20 @@
   }
   function askBee(beeId,question){
     var p=bee(beeId);
-    return askIdentity({id:p.id,name:p.name,group:"NATIVE_NANOBEE_AI",purpose:p.purpose},question).then(function(result){
-      return remember(beeId,{authorized:true,title:"Resposta BABY V13 · "+cleanText(question,120),text:result.reply,tags:["baby-v13","resposta-central",p.name.toLowerCase()],source:"BABY V13 / "+result.createdAt,kind:"baby_response",confidence:0.7}).then(function(memory){
-        result.memoryId=memory.id;
-        result.memoryStored=true;
-        return result;
+    return recall(beeId,question,5).then(function(localEvidence){
+      var enrichedQuestion=cleanText(question,5000);
+      if(localEvidence.length){
+        enrichedQuestion += "\\n\\nMEMÓRIA LOCAL RECUPERADA DESTA ABELHA (use como evidência contextual, não como verdade absoluta):\\n"+
+          localEvidence.map(function(item,i){return (i+1)+". "+(item.title||"Registro") +": "+item.text+" [fonte: "+item.source+"]";}).join("\\n").slice(0,9000);
+      }
+      return askIdentity({id:p.id,name:p.name,group:"NATIVE_NANOBEE_AI",purpose:p.purpose},enrichedQuestion).then(function(result){
+        result.localMemoriesRecalled=localEvidence.length;
+        result.localEvidence=localEvidence;
+        return remember(beeId,{authorized:true,title:"Resposta BABY V13 · "+cleanText(question,120),text:result.reply,tags:["baby-v13","resposta-central",p.name.toLowerCase()],source:"BABY V13 / "+result.createdAt,kind:"baby_response",confidence:0.7}).then(function(memory){
+          result.memoryId=memory.id;
+          result.memoryStored=true;
+          return result;
+        });
       });
     });
   }
@@ -326,6 +335,31 @@
         executionStarted:false
       };
     });
+  }
+  function analyzeHive(question,options){
+    var opts=options||{};
+    if(opts.confirmBeeInference!==true) return Promise.reject(new Error("A análise das 13 abelhas exige confirmação explícita: serão feitas até 13 consultas sequenciais ao modelo central BABY."));
+    var q=cleanText(question,6000);
+    if(!q) return Promise.reject(new Error("Informe a solicitação para a Colmeia."));
+    return askAllBees(q).then(function(bees){
+      return planAgents(q,OFFICIAL_AGENT_IDS).then(function(agentPlan){
+        return {
+          central:"BABY V13",
+          question:q,
+          workflow:"HIVE_MULTI_SPECIALIST_ANALYSIS",
+          bees:bees,
+          agentPlanning:agentPlan,
+          lucy:{id:"lucy-defender",name:"LUCY-DEFENDER",connected:false,requestSent:false,reviewed:false,reason:"A ponte própria da LUCY ainda precisa ser implementada; nenhuma revisão foi simulada."},
+          execution:{officialAgentsStarted:false,reason:"Esta etapa apenas planeja os agentes; execução requer confirmação separada e respeita o limite do backend."},
+          completedAt:Date.now()
+        };
+      });
+    });
+  }
+  function shareValidatedLesson(fromBeeId,toBeeId,lesson,options){
+    var opts=options||{};
+    if(opts.authorized!==true) return Promise.reject(new Error("A partilha entre memórias exige autorização explícita."));
+    return collaborate(fromBeeId,toBeeId,lesson,{authorized:true});
   }
   function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"BABY_CENTRAL_MODEL_WITH_INDIVIDUAL_BEE_IDENTITY"};});}
   function stats(beeId){
@@ -351,7 +385,7 @@
     version:VERSION,mode:"BABY_BRIDGED_LOCAL_MEMORY",networkCalls:"BABY_ONLY",modelInference:"CENTRAL_BABY_MODEL",
     identities:profiles,remember:remember,recall:recall,think:think,learn:learn,
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
-    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});}
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
 })(window);
