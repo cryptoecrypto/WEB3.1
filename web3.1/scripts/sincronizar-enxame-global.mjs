@@ -100,7 +100,12 @@ const unusableHtml = [];
 for (const file of eligible) {
   const absolute = path.join(repoRoot, file);
   let html = fs.readFileSync(absolute, "utf8");
-  if (!/<(?:!doctype\s+html|html\b|body\b)/i.test(html) || html.includes("\u0000")) continue;
+  const structurallyComplete = /<(?:!doctype\s+html|html\b|body\b)/i.test(html);
+  if (html.includes("\u0000")) {
+    unusableHtml.push(file);
+    if (checkOnly) throw new Error("HTML público contém byte NUL e precisa de revisão manual: " + file);
+    continue;
+  }
   const inline = inlineBeeCount(html);
   if (inline > 0) { legacyPages++; legacyInlineBees += inline; }
   const isHome = file === "index.html";
