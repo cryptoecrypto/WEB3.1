@@ -57,3 +57,32 @@
 .crypy-nanobee[data-bee="LUCY"]{--crypy-bee-glow:#d5a5ff}
 .crypy-nanobee[data-bee="BABY"]{--crypy-bee-glow:#ffd34f}
 @media(max-width:600px){.crypy-nanobee{width:13px!important;height:13px!important;max-width:15px;max-height:15px}}
+
+/* Paleta individual correta das 13 abelhas oficiais. */
+.crypy-nanobee[data-bee="MEL"]{--crypy-bee-glow:#ffcf2e;filter:sepia(.2) saturate(1.5) drop-shadow(0 0 7px #ffcf2e)}
+.crypy-nanobee[data-bee="VIVA"]{--crypy-bee-glow:#fff000;filter:saturate(1.9) drop-shadow(0 0 8px #fff000)}
+.crypy-nanobee[data-bee="LUA"]{--crypy-bee-glow:#2f6df6;filter:hue-rotate(185deg) saturate(1.5) drop-shadow(0 0 8px #2f6df6)}
+.crypy-nanobee[data-bee="FLOR"]{--crypy-bee-glow:#ff7eb6;filter:hue-rotate(300deg) saturate(1.6) drop-shadow(0 0 8px #ff7eb6)}
+.crypy-nanobee[data-bee="FAÍSCA"]{--crypy-bee-glow:#ff2d20;filter:hue-rotate(325deg) saturate(2) drop-shadow(0 0 8px #ff2d20)}
+.crypy-nanobee[data-bee="ECO"]{--crypy-bee-glow:#22c55e;filter:hue-rotate(95deg) saturate(1.7) drop-shadow(0 0 8px #22c55e)}
+.crypy-nanobee[data-bee="LIA"]{--crypy-bee-glow:#a855f7;filter:hue-rotate(245deg) saturate(1.6) drop-shadow(0 0 8px #a855f7)}
+.crypy-nanobee[data-bee="BIT"]{--crypy-bee-glow:#7dd3fc;filter:hue-rotate(165deg) saturate(1.2) drop-shadow(0 0 8px #7dd3fc)}
+.crypy-nanobee[data-bee="PRISMA"]{--crypy-bee-glow:#e879ff;filter:hue-rotate(270deg) saturate(1.5) drop-shadow(0 0 8px #e879ff)}
+.crypy-nanobee[data-bee="NOVA"]{--crypy-bee-glow:#ffb703;filter:sepia(.3) saturate(1.8) drop-shadow(0 0 8px #ffb703)}
+.crypy-nanobee[data-bee="AURA"]{--crypy-bee-glow:#ffe08a;filter:brightness(1.25) drop-shadow(0 0 8px #ffe08a)}
+.crypy-nanobee[data-bee="LUCY"]{--crypy-bee-glow:#d5a5ff;filter:hue-rotate(260deg) saturate(1.2) drop-shadow(0 0 8px #d5a5ff)}
+.crypy-nanobee[data-bee="BABY"]{--crypy-bee-glow:#ffc61a;filter:sepia(.35) saturate(1.8) drop-shadow(0 0 9px #ffc61a)}
+/* Central de ajuda: interface própria, responsiva e acessível. */
+#crypy-bee-guide{position:fixed;right:16px;bottom:16px;z-index:2147483004;font:12px/1.45 system-ui,sans-serif;color:#fff8df}
+#crypy-bee-guide-toggle{border:1px solid #ffc61a;border-radius:999px;background:#100d05;color:#ffe08a;padding:11px 15px;font-weight:900;box-shadow:0 5px 24px #000b;cursor:pointer}
+#crypy-bee-guide-panel{width:min(390px,calc(100vw - 24px));max-height:min(76dvh,680px);overflow:auto;margin-top:8px;padding:14px;border:1px solid #c9971a;border-radius:16px;background:#090805f5;box-shadow:0 18px 55px #000d;backdrop-filter:blur(18px)}
+#crypy-bee-guide-panel[hidden]{display:none}
+#crypy-bee-guide-panel h2{margin:0 0 7px;color:#ffd34f;font-size:14px}
+#crypy-bee-guide-panel p{margin:0 0 9px;color:#e2d3a8;font-size:11px}
+#crypy-bee-guide-panel input,#crypy-bee-guide-panel select{width:100%;min-height:38px;margin:5px 0;padding:8px;border:1px solid #806321;border-radius:8px;background:#171207;color:#fff8df}
+#crypy-bee-guide-panel button{margin:4px 4px 4px 0;padding:8px 10px;border:1px solid #82651f;border-radius:8px;background:#211906;color:#ffe9a8;font-weight:800;font-size:10px;cursor:pointer}
+#crypy-bee-guide-panel button:disabled{opacity:.55;cursor:wait}
+#crypy-bee-guide-panel .crypy-bee-guide-actions{display:flex;flex-wrap:wrap;gap:4px}
+#crypy-bee-guide-status{margin-top:8px;color:#b9f6a5}
+#crypy-bee-guide-result{max-height:210px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:9px;border:1px solid #ffffff20;border-radius:8px;background:#0008;color:#e8e3d1;font:10px/1.5 ui-monospace,monospace}
+@media(max-width:600px){#crypy-bee-guide{right:8px;bottom:10px}#crypy-bee-guide-toggle{padding:10px 12px}#crypy-bee-guide-panel{width:calc(100vw - 16px);max-height:72dvh}}
