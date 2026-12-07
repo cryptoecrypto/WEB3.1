@@ -2210,7 +2210,7 @@ body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
       if(!response.ok) throw new Error("Manifesto HTTP "+response.status);
       const manifest=await response.json();
       if(manifest.schema!=="crypy-web31-tree-v1" || manifest.branch!=="main" || manifest.truncated===true || !Array.isArray(manifest.entries)) throw new Error("Manifesto inválido ou incompleto");
-      const pages=manifest.entries.filter(safeHtmlPath);
+      const pages=manifest.entries.filter(safeHtmlPath).filter(entry=>{const parts=entry.path.replace(/\\/g,"/").toLowerCase().split("/");return !(parts.length===2&&parts[0]==="comeia web3.1"&&parts[1]==="index.html");});
       const themeOrder=["HOME E PORTAIS","BABY I.A. E MEMÓRIA","AGENTES E SEGURANÇA","CRYPY NEWS E MERCADO","ACADEMIA E CONHECIMENTO","CRYPY COIN E WHITE PAPER","GAMES E METAVERSO","NFT E COLEÇÕES","MUSEU E ARTE DIGITAL","ESQUADRÃO DAS CORES","IDENTIDADE E BIOGRAFIA","QUANTUM E TECNOLOGIA","CALENDÁRIO E EVENTOS","SOCIAL E COMUNIDADE","OUTROS SETORES"];
       function themeOf(entry){
         const p=entry.path.toLowerCase(), first=p.split("/")[0], file=p.split("/").pop();
