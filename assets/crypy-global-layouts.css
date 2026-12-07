@@ -180,3 +180,17 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   #root *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* CRYPY GLOBAL THEME SYNC — tokens recolorem componentes comuns, não apenas o fundo */
+html,body{background:var(--crypy-bg,#030906)!important;color:var(--crypy-text,#eafff3)}
+#root{color:var(--crypy-text,#eafff3)}
+#root :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,span,dt,dd,th,td,figcaption){color:inherit}
+#root :is(a,[role="link"]){color:var(--crypy-accent,#00ff88)}
+#root :is(.panel,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"],[class*="surface"],[class*="Surface"]){background-color:var(--crypy-surface,#0c1d13)!important;border-color:var(--crypy-line,#245b38)!important;color:var(--crypy-text,#eafff3)}
+#root :is(button,[role="button"],input,select,textarea){border-color:var(--crypy-line,#245b38)}
+#root :is(button,[role="button"]){color:var(--crypy-text,#eafff3)}
+#root :is(input,select,textarea){background-color:var(--crypy-panel,#06140d)!important;color:var(--crypy-text,#eafff3)!important}
+#root :is(th,td){border-color:var(--crypy-line,#245b38)!important}
+#root :is(hr, [class*="border"]){border-color:var(--crypy-line,#245b38)}
+#root :is(.text-muted,[class*="text-muted"],[class*="text-gray"],[class*="text-slate"]){color:var(--crypy-muted,#91b9a0)!important}
+:root{color-scheme:dark}
