@@ -37,5 +37,5 @@ function stop(){if(raf)cancelAnimationFrame(raf);raf=0;started=false}
 doc.addEventListener("pointermove",onMove,{passive:true});doc.addEventListener("mousemove",onMove,{passive:true});doc.addEventListener("pointerdown",onPress,{passive:true});doc.addEventListener("pointerup",onRelease,{passive:true});doc.addEventListener("pointercancel",onRelease,{passive:true});doc.addEventListener("touchstart",onTouch,{passive:true});doc.addEventListener("touchmove",onTouch,{passive:true});doc.addEventListener("touchend",onRelease,{passive:true});doc.addEventListener("touchcancel",onRelease,{passive:true});
 doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else if(state.enabled)start()});
 cursorCss();setEnabled(state.enabled);
-if(reduced){layer.hidden=true;toggle.title="Animações pausadas pela preferência de movimento reduzido"}
+if(reduced){toggle.title="Movimento reduzido: enxame visível com animação suave"}
 })();
