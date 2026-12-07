@@ -1,8 +1,8 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "generated_at": "2026-12-07",
   "categoryCount": 13,
-  "total": 70,
+  "total": 67,
   "groups": [
     {
       "id": "m01",
@@ -111,23 +111,8 @@
       "id": "m02",
       "name": "CRYPY NEWS",
       "folder": "CRYPY-NEWS",
-      "count": 7,
+      "count": 4,
       "pages": [
-        {
-          "path": "CRYPY-NEWS/calendar-infinity.html",
-          "label": "CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-infinity.html",
-          "label": "CRYPY CALENDAR INFINITY",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-calendar-Infinity-3d.html",
-          "label": "CRYPY CALENDAR INFINITY 3D",
-          "section": "CRYPY-NEWS"
-        },
         {
           "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
           "label": "CRYPY NEWS MARKET LIVE",
