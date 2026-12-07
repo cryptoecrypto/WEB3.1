@@ -98,17 +98,16 @@
     return openPortalTree();
   }
   function runItem(item) {
-    if (item.action === "themes") {
-      const theme = document.getElementById("crypy-global-theme-toggle");
-      if (theme) { theme.click(); return true; }
+    if (item.action === "themes" || item.action === "settings") {
+      const settings = document.getElementById("crypy-settings-open");
+      const panel = document.getElementById("crypy-settings-hub");
+      if (settings && panel) {
+        if (panel.dataset.open !== "true") settings.click();
+        const tab = panel.querySelector('[data-tab="visual"]');
+        if (tab) tab.click();
+        return true;
+      }
       return false;
-    }
-    if (item.action === "settings") {
-      const theme = document.getElementById("crypy-global-theme-toggle");
-      const font = document.getElementById("crypy-global-font-toggle");
-      if (theme && theme.nextElementSibling?.dataset.open !== "true") theme.click();
-      if (font && font.nextElementSibling?.dataset.open !== "true") font.click();
-      return !!(theme || font);
     }
     if (item.action === "portals") return openPortalTree();
     if (item.action === "security") return openSecurity();
