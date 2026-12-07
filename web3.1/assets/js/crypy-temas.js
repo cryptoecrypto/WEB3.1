@@ -10,6 +10,8 @@
  */
 (function(){
  "use strict";
+ if(window.__CRYPY_TEMAS_V1__)return;
+ window.__CRYPY_TEMAS_V1__=true;
  var TEMAS=[
   {id:"padrao",nome:"Padrão",accent:"#55d98b",bg:"#000000"},
   {id:"mulheres",nome:"Mulheres",accent:"#ff4fa3",bg:"#ffffff"},
