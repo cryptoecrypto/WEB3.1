@@ -1,0 +1,42 @@
+name: CRYPY Hive Evolution Panel Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/crypy-hive-evolution-control.js"
+      - "assets/crypy-hive-evolution-control.css"
+      - "assets/crypy-bee-registry.v1.json"
+      - "web3.1/assets/js/crypy-global-nav.js"
+      - "docs/PAINEL-GLOBAL-EVOLUCAO-COLMEIA.md"
+      - ".github/workflows/crypy-hive-evolution-panel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JavaScript syntax
+        run: |
+          node --check assets/crypy-hive-evolution-control.js
+          node --check web3.1/assets/js/crypy-global-nav.js
+      - name: Validate 13 identities and global config contract
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const registry = JSON.parse(fs.readFileSync('assets/crypy-bee-registry.v1.json', 'utf8'));
+          const panel = fs.readFileSync('assets/crypy-hive-evolution-control.js', 'utf8');
+          const nav = fs.readFileSync('web3.1/assets/js/crypy-global-nav.js', 'utf8');
+          const ids = registry.swarm.identities.map(x => x.id);
+          if (ids.length !== 13 || new Set(ids).size !== 13) throw new Error('O registro precisa ter 13 identidades únicas.');
+          if (!panel.includes('CRYPY_NANOBOTS_GLOBAL') || !panel.includes('CRYPY_NANOBEE_COGNITION') || !panel.includes('CRYPY_BEE_REGISTRY')) throw new Error('Painel sem contrato global ou ligação aos dados reais.');
+          if (!nav.includes('crypy-hive-evolution-control.js') || !nav.includes('crypy-hive-evolution-control.css')) throw new Error('Painel não está carregado pelo runtime global.');
+          if (panel.includes('localStorage.setItem("CRYPY_NANOBOTS_GLOBAL"')) throw new Error('A variável global não pode ser armazenada como configuração editável no navegador.');
+          console.log('PASS: 13 identidades únicas; painel ligado ao registro e motor cognitivo; carregador global confirmado.');
+          NODE
