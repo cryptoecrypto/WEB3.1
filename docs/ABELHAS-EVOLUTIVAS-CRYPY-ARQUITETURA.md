@@ -1,0 +1,155 @@
+# ABELHAS EVOLUTIVAS CRYPY — Arquitetura controlada
+**Projeto:** WEB3.1 / Colmeia  
+**Modo aprovado pelo Sensei:** evolução controlada  
+**Missão:** apoio aos 15 agentes  
+**Estado deste artefato:** arquitetura documentada; runtime e integrações ainda não implementados.
+
+## 1. Objetivo
+
+Evoluir o enxame visual de nanobots para uma camada de trabalhadores digitais especializados que apoiam os 15 agentes da Colmeia. As abelhas não substituem os agentes, não possuem consciência e não recebem autoridade própria sobre produção, contas, credenciais ou infraestrutura.
+
+A animação existente em `assets/crypy-nanobots.js` acompanha o ponteiro e desenha abelhas no navegador. Ela **não** lê dados, aprende, cria clones operacionais nem conversa com os agentes. Este documento define a arquitetura futura sem declarar essas capacidades como já existentes.
+
+## 2. Hierarquia e governança
+
+- **Sensei:** autoridade final. Aprova fontes de dados, novas famílias/instâncias, permissões, integrações e qualquer mudança de produção.
+- **BABY V13:** cérebro central pretendido; recebe resultados e contexto somente por integração autenticada e autorizada. Não ganha autoridade de implantação.
+- **NEXUS:** coordenação técnica, despacho de tarefas aprovadas e apresentação de resultados.
+- **LUCY-DEFENDER:** verificação independente de segurança, integridade, políticas e resultados. Pode bloquear/reprovar uma proposta; não aprova produção em nome do Sensei.
+- **Enxame:** trabalhadores especializados, efêmeros e de privilégio mínimo. Não podem alterar seu próprio código, permissões, fontes autorizadas ou regras de governança.
+
+## 3. Os 15 destinatários de apoio
+
+A arquitetura reconhece BABY V13 + 13 agentes + LUCY-DEFENDER:
+
+1. BABY V13 — contexto e recuperação de conhecimento.
+2. ALICE — coleta e síntese de pesquisa autorizada.
+3. DOLA — preparação de referências e ativos visuais.
+4. CHAT — organização de histórico autorizado.
+5. MINI — verificações rápidas e classificação.
+6. NEXUS — coordenação e relatórios técnicos.
+7. SVT — verificações especializadas conforme escopo aprovado.
+8. UNION — consistência entre módulos e integrações.
+9. HERA — organização e priorização de tarefas.
+10. COSMOS — relações e estruturação de conhecimento.
+11. BNB — apoio informacional ao módulo BNB.
+12. CRYPYCOIN — conferência informacional do módulo CRYPYCOIN; sem movimentar ativos.
+13. ICP — apoio informacional ao módulo ICP.
+14. SHIBA INU — apoio informacional ao módulo SHIBA INU.
+15. LUCY-DEFENDER — auditoria independente e bloqueio de propostas inseguras.
+
+A lista define destinos de apoio, não confirma que esses agentes já tenham APIs ou conectores disponíveis.
+
+## 4. Tipos de abelha
+
+| Tipo | Responsabilidade | Limite |
+|---|---|---|
+| Operária-indexadora | Extrair texto de fontes aprovadas, normalizar e indexar | Somente leitura; sem segredos |
+| Exploradora | Encontrar inconsistências, links quebrados e lacunas | Não altera arquivos |
+| Analista | Classificar, resumir e preparar evidências | Resultado precisa de revisão |
+| Integradora | Preparar payloads e propostas para agentes | Não envia sem integração/autorização |
+| Guardiã | Verificar políticas, escopo e integridade | Pode reprovar; não pode liberar produção |
+| Abelha-filha | Instância especializada criada a partir de perfil versionado | Criação depende de aprovação explícita |
+
+## 5. Ciclo de vida e reprodução controlada
+
+Estados de uma instância:
+
+`PROPOSTA → EM_REVISAO_LUCY → AGUARDANDO_SENSEI → APROVADA → ATIVA → PAUSADA/ENCERRADA`
+
+- A abelha pode **propor** uma nova instância, informando finalidade, perfil, fontes, permissões, custo estimado e prazo.
+- A LUCY analisa a proposta e registra aprovação técnica ou reprovação.
+- O Sensei autoriza explicitamente a criação.
+- A instância nasce de um perfil versionado e assinado; não copia credenciais, memória privada ou permissões de outra abelha.
+- Sem aprovação, a proposta permanece inerte e expira conforme política.
+- Não existe reprodução automática nem criação ilimitada.
+
+## 6. Alimentação de dados e memória
+
+Fontes inicialmente elegíveis, após autorização por fonte:
+- HTML, CSS, JavaScript e documentação pública/interna do WEB3.1 que esteja liberada para leitura;
+- documentação de módulos e instruções fornecidas pelo Sensei;
+- logs técnicos higienizados e métricas não sensíveis;
+- resultados produzidos por tarefas autorizadas dos agentes.
+
+Fluxo:
+1. registrar origem, proprietário, finalidade e permissão;
+2. validar tipo, tamanho, integridade e classificação;
+3. remover segredos, tokens, dados pessoais e conteúdo não autorizado;
+4. extrair e indexar;
+5. guardar referência à fonte, data, versão e hash;
+6. permitir correção, expiração e exclusão conforme política.
+
+“Alimentar-se de dados” significa processar e indexar conhecimento permitido. Não significa retreinar automaticamente o modelo de IA. Qualquer treinamento futuro exige avaliação separada, consentimento, governança e orçamento.
+
+## 7. Comunicação com os agentes
+
+A comunicação futura usa uma fila de tarefas autenticada. Cada tarefa contém:
+- `task_id`, agente destinatário e abelha responsável;
+- objetivo e escopo permitido;
+- fontes autorizadas e classificação dos dados;
+- prazo, limite de execução e orçamento de recursos;
+- evidências de entrada e saída;
+- estado, logs e motivo de falha.
+
+Estados: `PENDENTE → VALIDANDO → EXECUTANDO → REVISÃO → CONCLUÍDA` ou `BLOQUEADA/REPROVADA`.
+
+A fila começa em modo simulado. Integração real exige endpoint/API documentado, autenticação por identidade de serviço, permissões mínimas e aprovação do Sensei.
+
+## 8. Segurança obrigatória
+
+- Nenhuma credencial no navegador, HTML, JavaScript público, logs ou repositório.
+- Identidade própria por instância; tokens curtos, escopo mínimo e revogação.
+- Isolamento por tarefa; sem execução arbitrária de código recebido nos dados.
+- Limites de CPU, memória, concorrência, duração e armazenamento.
+- Allowlist de fontes e destinos; bloqueio de exfiltração.
+- Logs append-only de origem, decisão, execução e resultado.
+- LUCY verifica propostas, artefatos e resultados.
+- Alterações em produção, deploy, gastos, transações financeiras, permissões e acesso a contas exigem autorização específica do Sensei.
+- Botão global de pausa/interrupção do enxame e mecanismo de revogação.
+
+## 9. Arquitetura lógica
+
+```text
+Fontes autorizadas
+       |
+       v
+Coletor seguro -> Sanitizador -> Índice de conhecimento
+                                      |
+Sensei -> Política e aprovações -----+
+                                      v
+NEXUS / Despachante -> Fila de tarefas -> Abelhas isoladas
+                                      |          |
+                                      |          v
+                                      |     Resultados + evidências
+                                      |          |
+                                      v          v
+                                LUCY / auditoria
+                                      |
+                               Aprovação Sensei
+                                      |
+                                      v
+                           Agentes BABY + 13 + LUCY
+```
+
+## 10. Fases de implementação
+
+| Fase | Entrega | Critério de conclusão |
+|---|---|---|
+| 0 — Arquitetura | Este documento, papéis e limites | Revisão do Sensei |
+| 1 — Registro | Catálogo de abelhas, perfis e estados | Sem execução autônoma |
+| 2 — Laboratório | Fila simulada e tarefas com dados de teste | Testes de isolamento e auditoria |
+| 3 — Conhecimento | Ingestão somente leitura de fontes aprovadas | Proveniência e remoção de segredos |
+| 4 — Apoio aos agentes | Conectores um a um, começando em sandbox | Aprovação por agente e LUCY |
+| 5 — Instâncias-filhas | Solicitação, revisão e aprovação de novas instâncias | Nenhuma criação sem Sensei |
+| 6 — Produção limitada | Operação com limites, pausa e logs | Aprovação explícita por etapa |
+
+## 11. Estado real nesta entrega
+
+**Documentado agora:** modo controlado, missão de apoio, hierarquia, papéis, ciclo de vida, governança, fluxo de dados, fila conceitual, segurança e fases.
+
+**Ainda não implementado:** serviço de orquestração, banco/índice de memória, fila executável, autenticação de agentes, conectores, aprendizagem por dados, criação real de instâncias-filhas e painel de governança.
+
+**Não alterado:** `index.html`, animação atual das abelhas, permissões de agentes, serviços de produção, infraestrutura e credenciais.
+
+**Regra de avanço:** cada fase deve ser implementada, testada e apresentada separadamente. Não avançar automaticamente para produção.
