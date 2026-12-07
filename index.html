@@ -2083,6 +2083,15 @@ Error generating stack: `+p.message+`
 #crypy-regedit-list strong{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
 #crypy-regedit-list small{display:block;margin-top:2px;color:#86aa95;font-size:10px;overflow-wrap:anywhere}
 @media(max-width:640px){#crypy-regedit-toggle{top:72px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:116px;left:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 130px)}}
+
+#crypy-hive-portal{position:fixed;inset:76px 16px 16px 372px;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid #00ff88;border-radius:14px;background:#020704;box-shadow:0 18px 60px #000d}
+#crypy-hive-portal[data-open="true"]{display:flex}
+#crypy-hive-portal-head{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 10px;background:#06140d;border-bottom:1px solid #174b31;color:#eafff3;font:700 12px system-ui,sans-serif}
+#crypy-hive-portal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#00ff88}
+#crypy-hive-portal-head button{border:1px solid #26794d;border-radius:7px;background:#092417;color:#eafff3;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}
+#crypy-hive-portal-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#000}
+@media(max-width:899px){#crypy-hive-portal{inset:116px 8px 8px 8px;border-radius:10px}}
+
 </style>
 <script id="crypy-regedit-tree-integration">
 (function(){
@@ -2136,6 +2145,39 @@ Error generating stack: `+p.message+`
   close.addEventListener("click",()=>setOpen(false));
   refresh.addEventListener("click",loadManifest);
   setOpen(window.matchMedia("(min-width: 900px)").matches);
+  const portal=document.createElement("section");
+  portal.id="crypy-hive-portal"; portal.dataset.open="false";
+  portal.setAttribute("aria-label","Portal interno da Colmeia WEB3.1");
+  const portalHead=document.createElement("div"); portalHead.id="crypy-hive-portal-head";
+  const portalTitle=document.createElement("span"); portalTitle.id="crypy-hive-portal-title";
+  portalTitle.textContent="PORTAL INTERNO · SELECIONE UMA PÁGINA NA ÁRVORE";
+  const portalHome=document.createElement("button"); portalHome.type="button"; portalHome.textContent="INÍCIO";
+  const portalReload=document.createElement("button"); portalReload.type="button"; portalReload.textContent="RECARREGAR";
+  const portalClose=document.createElement("button"); portalClose.type="button"; portalClose.textContent="FECHAR";
+  const portalFrame=document.createElement("iframe"); portalFrame.id="crypy-hive-portal-frame";
+  portalFrame.name="crypyHivePortalFrame"; portalFrame.title="Conteúdo interno da Colmeia WEB3.1";
+  portalFrame.setAttribute("loading","lazy");
+  portalHead.append(portalTitle,portalHome,portalReload,portalClose); portal.append(portalHead,portalFrame); document.body.append(portal);
+  function openPortal(url,label){
+    const target=new URL(url,document.baseURI);
+    if(target.origin!==window.location.origin){status.textContent="Página externa não pode ser aberta neste portal.";return;}
+    portal.dataset.open="true"; portalTitle.textContent=label||target.pathname.split("/").pop()||"Página da Colmeia"; portalFrame.src=target.href;
+  }
+  portalHome.addEventListener("click",()=>{portalFrame.src="about:blank";portalTitle.textContent="PORTAL INTERNO · SELECIONE UMA PÁGINA NA ÁRVORE";});
+  portalReload.addEventListener("click",()=>{try{portalFrame.contentWindow.location.reload();}catch(error){portalFrame.src=portalFrame.src;}});
+  portalClose.addEventListener("click",()=>{portal.dataset.open="false";portalFrame.src="about:blank";});
+  portalFrame.addEventListener("load",()=>{
+    try{
+      const doc=portalFrame.contentDocument; if(!doc)return;
+      doc.querySelectorAll("a[target]").forEach(a=>a.setAttribute("target","_self"));
+      doc.addEventListener("click",event=>{
+        const a=event.target.closest && event.target.closest("a[href]"); if(!a||a.hasAttribute("download")||event.defaultPrevented)return;
+        const dest=new URL(a.href,doc.baseURI); event.preventDefault();
+        portalTitle.textContent=(a.textContent||dest.pathname.split("/").pop()||"Página da Colmeia").trim().slice(0,120); portalFrame.src=dest.href;
+      },true);
+      doc.addEventListener("submit",event=>{const form=event.target;if(form&&form.tagName==="FORM")form.setAttribute("target","_self");},true);
+    }catch(error){portalTitle.textContent="CONTEÚDO ABERTO · NAVEGAÇÃO INTERNA";}
+  });
   function safeHtmlPath(entry){
     if(!entry || entry.type!=="blob" || typeof entry.path!=="string") return false;
     const p=entry.path.replace(/\\/g,"/");
@@ -2161,6 +2203,7 @@ Error generating stack: `+p.message+`
         const link=document.createElement("a");
         const path=entry.path.split("/").map(encodeURIComponent).join("/");
         link.href=new URL(path,document.baseURI).href;
+        link.addEventListener("click",event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openPortal(link.href,entry.path);});
         const name=document.createElement("strong");
         name.textContent=entry.path.split("/").pop();
         const location=document.createElement("small");
