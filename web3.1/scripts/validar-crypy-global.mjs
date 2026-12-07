@@ -112,6 +112,12 @@ for(let i=1;i<=13;i++){
   const bytes=fs.readFileSync(imagePath);
   if(bytes.toString("ascii",0,4)!=="RIFF"||bytes.toString("ascii",8,12)!=="WEBP") errors.push("Formato inesperado na foto bee"+i+".jpeg; esperado WebP.");
 }
+const officialHome=fs.readFileSync(path.join(repoRoot,"index.html"),"utf8");
+if(!officialHome.includes("/dev/baby-chat-widget.js")) errors.push("HOME oficial deixou de carregar o widget/ponte global.");
+for(let i=2;i<=8;i++){
+  const html=fs.readFileSync(path.join(repoRoot,"index"+i+".html"),"utf8");
+  if(!html.includes("./dev/micro-clock.js")) errors.push("Índice raiz "+i+" não carrega a ponte global.");
+}
 const pdfIndexWrapper=fs.readFileSync(path.join(repoRoot,"index9.html"),"utf8");
 if(!pdfIndexWrapper.includes('./dev/micro-clock.js')) errors.push("Wrapper do índice PDF 9 não carrega a ponte global.");
 
