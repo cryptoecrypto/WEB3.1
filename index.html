@@ -2194,6 +2194,7 @@ body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
   function safeHtmlPath(entry){
     if(!entry || entry.type!=="blob" || typeof entry.path!=="string") return false;
     const p=entry.path.replace(/\\/g,"/");
+    if(p.toLowerCase()==="index.html") return false; // HOME oficial permanece intacta; apenas oculta sua entrada duplicada no REGEDIT.
     if(p.startsWith("/") || p.split("/").includes("..") || !/\.html?$/i.test(p)) return false;
     const parts=p.toLowerCase().split("/");
     if(parts.some(part=>blocked.has(part))) return false;
