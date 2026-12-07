@@ -229,27 +229,28 @@
       "decision",
       "evidence_reference"
     ],
-    "append_only": true
+    "append_only": true,
+    "last_character_profile_update": "2026-12-07"
   },
   "swarm": {
     "name": "CRYPY EVOLUTIVE NANOBEE SWARM",
     "fixed_count": 13,
     "unit": "nanobot_bee",
-    "initial_status": "REGISTERED_NOT_ACTIVE",
+    "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
     "automatic_replication": false,
     "additional_instances_require_sensei_approval": true,
     "identities": [
       {
         "id": "abe-01",
         "code": "ABE-01",
-        "name": "SENTINELA",
-        "purpose": "Validação preliminar de escopo e integridade",
+        "name": "MEL",
+        "purpose": "Produção de mel e cura simbólica; organiza energia e registra regras de gotas/CCG.",
         "supports": [
           "lucy-defender",
           "nexus",
           "baby-v13"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -264,19 +265,27 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee1.jpeg",
+        "role": "Produtora de Mel / Cura",
+        "color": "Âmbar dourado + preto",
+        "power": "Mel cura energia",
+        "special": "1 gota = 10 CCG",
+        "weakness": "Lenta se o mel acabar",
+        "limit": "100 gotas por dia",
+        "character_order": 1
       },
       {
         "id": "abe-02",
         "code": "ABE-02",
-        "name": "EXPLORADORA",
-        "purpose": "Identificação de lacunas e inconsistências",
+        "name": "VIVA",
+        "purpose": "Energia e velocidade; controla janelas de turbo e pausas do perfil.",
         "supports": [
           "alice",
           "cosmos",
           "hera"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -291,18 +300,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee2.jpeg",
+        "role": "Energia / Velocidade",
+        "color": "Amarelo choque + preto",
+        "power": "Turbo, voa mais rápido",
+        "special": "Mineração 2x mais rápida",
+        "weakness": "Gasta energia rápido",
+        "limit": "10s turbo, 5s pausa",
+        "character_order": 2
       },
       {
         "id": "abe-03",
         "code": "ABE-03",
-        "name": "INDEXADORA",
-        "purpose": "Catalogação de fontes autorizadas",
+        "name": "LUA",
+        "purpose": "Guardiã noturna; aplica regras de visibilidade e bônus noturno no modo de simulação.",
         "supports": [
           "baby-v13",
           "chat"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -317,19 +334,27 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee3.jpeg",
+        "role": "Guardiã da Noite",
+        "color": "Branco cera + amarelo pálido",
+        "power": "Vê no escuro, acalma",
+        "special": "+50% CCG à noite",
+        "weakness": "Fraca no sol do meio-dia",
+        "limit": "Poder total só à noite",
+        "character_order": 3
       },
       {
         "id": "abe-04",
         "code": "ABE-04",
-        "name": "ANALISTA",
-        "purpose": "Classificação e síntese de dados permitidos",
+        "name": "FLOR",
+        "purpose": "Jardinagem; acompanha flores plantadas e seus limites no modo de simulação.",
         "supports": [
           "mini",
           "alice",
           "svt"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -344,18 +369,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee4.jpeg",
+        "role": "Jardineira",
+        "color": "Amarelo ouro + rosa suave",
+        "power": "Faz flor nascer onde pousa",
+        "special": "Cada flor = +5 CCG por dia",
+        "weakness": "Precisa de sol e água",
+        "limit": "13 flores por vez",
+        "character_order": 4
       },
       {
         "id": "abe-05",
         "code": "ABE-05",
-        "name": "MEMÓRIA",
-        "purpose": "Organização de referências e proveniência",
+        "name": "FAÍSCA",
+        "purpose": "Fogo e cristal vermelho; identifica erros e sinaliza ameaças sem executar ações destrutivas.",
         "supports": [
           "baby-v13",
           "chat"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -370,18 +403,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee5.jpeg",
+        "role": "Fogo / Cristal Vermelho",
+        "color": "Cristal vermelho + preto + ouro",
+        "power": "Faísca queima vírus e erro",
+        "special": "Queima taxa, economiza CCG",
+        "weakness": "Molhou, apaga 3s",
+        "limit": "3 faíscas por vez",
+        "character_order": 5
       },
       {
         "id": "abe-06",
         "code": "ABE-06",
-        "name": "CONECTORA",
-        "purpose": "Preparação de propostas de integração",
+        "name": "ECO",
+        "purpose": "Som e mensagens; organiza alertas e avisos de eventos do ecossistema.",
         "supports": [
           "union",
           "nexus"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -396,18 +437,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee6.jpeg",
+        "role": "Som / Mensageira",
+        "color": "Preto + amarelo ouro",
+        "power": "Ouve tudo a 100 metros",
+        "special": "Avisa quando CCG vai subir",
+        "weakness": "Grita muito, fica rouca",
+        "limit": "Eco dura 3s",
+        "character_order": 6
       },
       {
         "id": "abe-07",
         "code": "ABE-07",
-        "name": "TESTADORA",
-        "purpose": "Preparação de verificações em laboratório",
+        "name": "LIA",
+        "purpose": "Inteligência e ideias; propõe estratégias e encaminha decisões ao BABY.",
         "supports": [
           "svt",
           "lucy-defender"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -422,18 +471,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee7.jpeg",
+        "role": "Inteligência / Ideias",
+        "color": "Branco cera + ouro",
+        "power": "100 ideias por segundo",
+        "special": "Cria estratégia que rende CCG",
+        "weakness": "Pensa tanto que esquece de voar",
+        "limit": "Precisa do BABY pra decidir",
+        "character_order": 7
       },
       {
         "id": "abe-08",
         "code": "ABE-08",
-        "name": "DOCUMENTADORA",
-        "purpose": "Documentação de descobertas e alterações propostas",
+        "name": "BIT",
+        "purpose": "Tecnologia e código; analisa um sistema por vez e prepara propostas de correção.",
         "supports": [
           "nexus",
           "baby-v13"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -448,18 +505,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee8.jpeg",
+        "role": "Tecnologia / Código",
+        "color": "Preto + âmbar digital",
+        "power": "Entra e conserta sistema",
+        "special": "Minera CCG sozinha 24h",
+        "weakness": "Sem internet, fica lenta",
+        "limit": "1 sistema por vez",
+        "character_order": 8
       },
       {
         "id": "abe-09",
         "code": "ABE-09",
-        "name": "OTIMIZADORA",
-        "purpose": "Identificação de melhorias sem aplicá-las",
+        "name": "PRISMA",
+        "purpose": "Cores e cristal; gerencia sete variações visuais e bônus configuráveis.",
         "supports": [
           "hera",
           "union"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -474,18 +539,26 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee9.jpeg",
+        "role": "Cores / Cristal",
+        "color": "Todas as cores + ouro",
+        "power": "1 luz vira 7 cores",
+        "special": "Cada cor = um bônus",
+        "weakness": "Quebra se cair de alto",
+        "limit": "7 cores por vez",
+        "character_order": 9
       },
       {
         "id": "abe-10",
         "code": "ABE-10",
-        "name": "MONITORA",
-        "purpose": "Leitura de métricas técnicas autorizadas",
+        "name": "NOVA",
+        "purpose": "Estrela e explosão de luz; representa limpeza visual com cooldown configurável.",
         "supports": [
           "nexus",
           "lucy-defender"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -500,13 +573,21 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee10.jpeg",
+        "role": "Estrela / Explosão",
+        "color": "Amarelo ouro brilhante + branco",
+        "power": "Explosão de luz que limpa tudo",
+        "special": "Explosão rende 100 CCG",
+        "weakness": "Depois dorme 10s",
+        "limit": "1 explosão por hora",
+        "character_order": 10
       },
       {
         "id": "abe-11",
         "code": "ABE-11",
-        "name": "SINCRONIZADORA",
-        "purpose": "Verificação de consistência entre módulos",
+        "name": "AURA",
+        "purpose": "Proteção da Colmeia; acompanha integridade e estados de proteção, sem prometer segurança financeira.",
         "supports": [
           "union",
           "bnb",
@@ -514,7 +595,7 @@
           "icp",
           "shiba-inu"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -529,19 +610,27 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee11.jpeg",
+        "role": "Proteção / Aura",
+        "color": "Branco cera translúcido + ouro",
+        "power": "Aura protege toda a Colmeia",
+        "special": "Protege CCG — ninguém rouba",
+        "weakness": "Se quebrar, precisa do BABY",
+        "limit": "Aura dura 1h, depois renova",
+        "character_order": 11
       },
       {
         "id": "abe-12",
         "code": "ABE-12",
-        "name": "APRENDIZ",
-        "purpose": "Organização de exemplos aprovados; sem retreino automático",
+        "name": "LUCY",
+        "purpose": "Vice-líder iridescente; acompanha o BABY e revisa sinais defensivos, sem substituir a LUCY-DEFENDER independente.",
         "supports": [
           "baby-v13",
           "alice",
           "dola"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -556,19 +645,27 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee12.jpeg",
+        "role": "Vice-líder / Iridescente",
+        "color": "Iridescente — muda com a luz",
+        "power": "Reflete ataque e vira luz",
+        "special": "Aumenta valor de tudo que toca",
+        "weakness": "Brilha demais, chama atenção",
+        "limit": "Só brilha se o BABY deixar",
+        "character_order": 12
       },
       {
         "id": "abe-13",
         "code": "ABE-13",
-        "name": "COORDENADORA",
-        "purpose": "Consolidação de resultados e encaminhamento para revisão",
+        "name": "BABY",
+        "purpose": "Líder central; coordena as doze identidades, mantém contexto e encaminha decisões.",
         "supports": [
           "nexus",
           "baby-v13",
           "lucy-defender"
         ],
-        "initial_status": "REGISTERED_NOT_ACTIVE",
+        "initial_status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND",
         "permissions": [
           "read_approved_metadata"
         ],
@@ -583,7 +680,15 @@
         "evolution": "UNBOUNDED_CONTINUOUS",
         "knowledge_growth": "CONTINUOUS",
         "specialization_growth": "CONTINUOUS",
-        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE"
+        "memory_scope": "OWN_GROWING_MEMORY_WITH_PROVENANCE",
+        "visual_asset": "/assets-bee/bee13.jpeg",
+        "role": "Líder da Colmeia / Cérebro Central",
+        "color": "Amarelo ouro + preto + branco cera",
+        "power": "Memória total, conecta todas",
+        "special": "Multiplica CCG em todas as ações",
+        "weakness": "Não pode ser copiado, não pode ser modificado",
+        "limit": "Nenhum — infinito",
+        "character_order": 13
       }
     ],
     "identity_model": "13 independent AI identities native to the CRYPY Hive",
@@ -681,6 +786,256 @@
         "endpoint_status": "NOT_IDENTIFIED",
         "do_not_simulate_responses": true
       }
+    },
+    "character_roster": "character_profiles"
+  },
+  "character_profiles": [
+    {
+      "id": "bee-01",
+      "name": "MEL",
+      "role": "Produtora de Mel / Cura",
+      "color": "Âmbar dourado + preto",
+      "power": "Mel cura energia",
+      "special": "1 gota = 10 CCG",
+      "weakness": "Lenta se o mel acabar",
+      "limit": "100 gotas por dia",
+      "asset": "/assets-bee/bee1.jpeg",
+      "domains": [
+        "mel",
+        "cura",
+        "energia",
+        "ccg"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-02",
+      "name": "VIVA",
+      "role": "Energia / Velocidade",
+      "color": "Amarelo choque + preto",
+      "power": "Turbo, voa mais rápido",
+      "special": "Mineração 2x mais rápida",
+      "weakness": "Gasta energia rápido",
+      "limit": "10s turbo, 5s pausa",
+      "asset": "/assets-bee/bee2.jpeg",
+      "domains": [
+        "energia",
+        "velocidade",
+        "turbo",
+        "mineração"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-03",
+      "name": "LUA",
+      "role": "Guardiã da Noite",
+      "color": "Branco cera + amarelo pálido",
+      "power": "Vê no escuro, acalma",
+      "special": "+50% CCG à noite",
+      "weakness": "Fraca no sol do meio-dia",
+      "limit": "Poder total só à noite",
+      "asset": "/assets-bee/bee3.jpeg",
+      "domains": [
+        "noite",
+        "visão",
+        "calma",
+        "ccg"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-04",
+      "name": "FLOR",
+      "role": "Jardineira",
+      "color": "Amarelo ouro + rosa suave",
+      "power": "Faz flor nascer onde pousa",
+      "special": "Cada flor = +5 CCG por dia",
+      "weakness": "Precisa de sol e água",
+      "limit": "13 flores por vez",
+      "asset": "/assets-bee/bee4.jpeg",
+      "domains": [
+        "flores",
+        "jardim",
+        "sol",
+        "água"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-05",
+      "name": "FAÍSCA",
+      "role": "Fogo / Cristal Vermelho",
+      "color": "Cristal vermelho + preto + ouro",
+      "power": "Faísca queima vírus e erro",
+      "special": "Queima taxa, economiza CCG",
+      "weakness": "Molhou, apaga 3s",
+      "limit": "3 faíscas por vez",
+      "asset": "/assets-bee/bee5.jpeg",
+      "domains": [
+        "fogo",
+        "cristal",
+        "segurança",
+        "erros"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-06",
+      "name": "ECO",
+      "role": "Som / Mensageira",
+      "color": "Preto + amarelo ouro",
+      "power": "Ouve tudo a 100 metros",
+      "special": "Avisa quando CCG vai subir",
+      "weakness": "Grita muito, fica rouca",
+      "limit": "Eco dura 3s",
+      "asset": "/assets-bee/bee6.jpeg",
+      "domains": [
+        "som",
+        "mensagens",
+        "alertas",
+        "ccg"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-07",
+      "name": "LIA",
+      "role": "Inteligência / Ideias",
+      "color": "Branco cera + ouro",
+      "power": "100 ideias por segundo",
+      "special": "Cria estratégia que rende CCG",
+      "weakness": "Pensa tanto que esquece de voar",
+      "limit": "Precisa do BABY pra decidir",
+      "asset": "/assets-bee/bee7.jpeg",
+      "domains": [
+        "inteligência",
+        "ideias",
+        "estratégia"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-08",
+      "name": "BIT",
+      "role": "Tecnologia / Código",
+      "color": "Preto + âmbar digital",
+      "power": "Entra e conserta sistema",
+      "special": "Minera CCG sozinha 24h",
+      "weakness": "Sem internet, fica lenta",
+      "limit": "1 sistema por vez",
+      "asset": "/assets-bee/bee8.jpeg",
+      "domains": [
+        "tecnologia",
+        "código",
+        "sistemas",
+        "internet"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-09",
+      "name": "PRISMA",
+      "role": "Cores / Cristal",
+      "color": "Todas as cores + ouro",
+      "power": "1 luz vira 7 cores",
+      "special": "Cada cor = um bônus",
+      "weakness": "Quebra se cair de alto",
+      "limit": "7 cores por vez",
+      "asset": "/assets-bee/bee9.jpeg",
+      "domains": [
+        "cores",
+        "cristal",
+        "luz",
+        "temas"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-10",
+      "name": "NOVA",
+      "role": "Estrela / Explosão",
+      "color": "Amarelo ouro brilhante + branco",
+      "power": "Explosão de luz que limpa tudo",
+      "special": "Explosão rende 100 CCG",
+      "weakness": "Depois dorme 10s",
+      "limit": "1 explosão por hora",
+      "asset": "/assets-bee/bee10.jpeg",
+      "domains": [
+        "estrela",
+        "luz",
+        "limpeza",
+        "ccg"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-11",
+      "name": "AURA",
+      "role": "Proteção / Aura",
+      "color": "Branco cera translúcido + ouro",
+      "power": "Aura protege toda a Colmeia",
+      "special": "Protege CCG — ninguém rouba",
+      "weakness": "Se quebrar, precisa do BABY",
+      "limit": "Aura dura 1h, depois renova",
+      "asset": "/assets-bee/bee11.jpeg",
+      "domains": [
+        "proteção",
+        "aura",
+        "segurança",
+        "ccg"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-12",
+      "name": "LUCY",
+      "role": "Vice-líder / Iridescente",
+      "color": "Iridescente — muda com a luz",
+      "power": "Reflete ataque e vira luz",
+      "special": "Aumenta valor de tudo que toca",
+      "weakness": "Brilha demais, chama atenção",
+      "limit": "Só brilha se o BABY deixar",
+      "asset": "/assets-bee/bee12.jpeg",
+      "domains": [
+        "vice-liderança",
+        "iridescente",
+        "defesa",
+        "coordenação"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
+    },
+    {
+      "id": "bee-13",
+      "name": "BABY",
+      "role": "Líder da Colmeia / Cérebro Central",
+      "color": "Amarelo ouro + preto + branco cera",
+      "power": "Memória total, conecta todas",
+      "special": "Multiplica CCG em todas as ações",
+      "weakness": "Não pode ser copiado, não pode ser modificado",
+      "limit": "Nenhum — infinito",
+      "asset": "/assets-bee/bee13.jpeg",
+      "domains": [
+        "liderança",
+        "memória",
+        "coordenação",
+        "decisão",
+        "colmeia"
+      ],
+      "lvl": "0–∞",
+      "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
     }
-  }
+  ]
 }
