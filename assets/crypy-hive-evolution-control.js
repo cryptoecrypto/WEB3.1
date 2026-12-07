@@ -23,11 +23,9 @@
   var right=node("section",{class:"crypy-hive-detail-card"});right.append(node("h4",{},"DADOS TÉCNICOS DA ABELHA"));var grid=node("div",{class:"crypy-hive-data-grid"});
   var mem=latestStats&&latestStats.byBee?latestStats.byBee.filter(function(x){return x.id===b.id;})[0]:null;
   [["MEMÓRIAS LOCAIS",mem?mem.count:0],["MOTOR",safe(b.ai_runtime_status,"não informado")],["ESCOPO DE MEMÓRIA",safe(b.own_memory_scope||b.memory_scope,"não informado")],["PERMISSÕES",Array.isArray(b.permissions)?b.permissions.join(", "):"não informado"],["EVOLUÇÃO",safe(b.evolution,"não informado")],["CRESCIMENTO",safe(b.knowledge_growth,"não informado")],["COR",safe(b.color,"não informado")],["PODER",safe(b.power,"não informado")],["ESPECIAL",safe(b.special,"não informado")],["FRAQUEZA",safe(b.weakness,"não informado")],["LIMITE",safe(b.limit,"não informado")],["ATIVO VISUAL",safe(b.visual_asset,"não informado")]];
-  grid.append.apply(grid,gridItems(dataItem,grid,[])); // keep grid construction side-effect free
   grid.replaceChildren();[["MEMÓRIAS LOCAIS",mem?mem.count:0],["MOTOR",safe(b.ai_runtime_status,"não informado")],["ESCOPO DE MEMÓRIA",safe(b.own_memory_scope||b.memory_scope,"não informado")],["PERMISSÕES",Array.isArray(b.permissions)?b.permissions.join(", "):"não informado"],["EVOLUÇÃO",safe(b.evolution,"não informado")],["CRESCIMENTO",safe(b.knowledge_growth,"não informado")],["COR",safe(b.color,"não informado")],["PODER",safe(b.power,"não informado")],["ESPECIAL",safe(b.special,"não informado")],["FRAQUEZA",safe(b.weakness,"não informado")],["LIMITE",safe(b.limit,"não informado")],["ATIVO VISUAL",safe(b.visual_asset,"não informado")]].forEach(function(x){grid.append(dataItem(x[0],x[1]));});
   right.append(grid);area.append(left,right);
  }
- function gridItems(){return [];}
  function setStatus(message){var s=byId("crypy-hive-evolution-live");if(s)s.textContent=message;}
  function renderMetrics(){var box=byId("crypy-hive-evolution-metrics");if(!box)return;box.replaceChildren();var list=identities(),total=latestStats?latestStats.totalMemories:"—",calls=latestStats?latestStats.networkCalls:"—";box.append(metric("ABELHAS CADASTRADAS",list.length+"/13"),metric("MEMÓRIAS LOCAIS",total),metric("CHAMADAS AO BABY",calls),metric("MOTOR COGNITIVO",cognition?"CARREGADO":"INDISPONÍVEL"),metric("SESSÃO BABY",babyState?(babyState.connected?"AUTENTICADA":babyState.serverReachable?"SERVIDOR ONLINE":"INDISPONÍVEL"):"NÃO VERIFICADA"));}
  function renderConfig(){var e=byId("crypy-hive-global-variable");if(!e)return;var state=window.CRYPY_NANOBOTS_GLOBAL_STATUS;if(state&&state.configured===true)e.textContent=GLOBAL_VARIABLE_NAME+" · CONFIGURADA NO BACKEND";else e.textContent=GLOBAL_VARIABLE_NAME+" · AGUARDANDO VARIÁVEL NO BACKEND";}
@@ -55,7 +53,8 @@
   var config=node("section",{class:"crypy-hive-section"});config.append(node("h3",{},"CONFIGURAÇÃO GLOBAL DAS 13"),node("div",{id:"crypy-hive-global-variable",class:"crypy-hive-feed"}),node("p",{class:"crypy-hive-foot"},"Variável planejada no backend: "+GLOBAL_VARIABLE_NAME+". Uma configuração comum para as 13 identidades; credenciais e tokens nunca são publicados no navegador."));
   var live=node("div",{id:"crypy-hive-evolution-live",class:"crypy-hive-feed","aria-live":"polite"},"Aguardando leitura dos módulos…");
   var footer=node("footer",{class:"crypy-hive-foot"},"Evolução intelectual e crescimento de conhecimento podem ser contínuos, sem prometer armazenamento infinito ou execução sem limites. Os controles de segurança, permissões e aprovação de Sensei continuam válidos.");
-  panel.append(head,banner,metrics,actions,colonySection,detailSection,config,node("section",{class:"crypy-hive-section"},node("h3",{},"STATUS E EVENTOS")),live,footer);
+  var statusSection=node("section",{class:"crypy-hive-section"});statusSection.append(node("h3",{},"STATUS E EVENTOS"),live);
+  panel.append(head,banner,metrics,actions,colonySection,detailSection,config,statusSection,footer);
   overlay.append(panel);document.body.append(launcher,overlay);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.getAttribute("data-open")==="true")showPanel(false);});
   renderAll();refresh();
