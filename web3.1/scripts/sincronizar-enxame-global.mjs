@@ -71,9 +71,9 @@ function loaderTag(file) {
     const dir = path.posix.dirname(relativePage);
     let src = path.posix.relative(dir === "." ? "" : dir, navAsset);
     if (!src.startsWith(".")) src = "./" + src;
-    return '<script src="' + src + '?v=20261207-bees13-sync1" defer data-crypy-swarm-runtime="true"></script>';
+    return '<script src="' + src + '?v=20261207-theme-sync-v2" defer data-crypy-swarm-runtime="true"></script>';
   }
-  return '<script src="https://cryptoecrypto.github.io/WEB3.1/dev/micro-clock.js?v=20261207-bees13-sync1" defer data-crypy-swarm-runtime="true"></script>';
+  return '<script src="https://cryptoecrypto.github.io/WEB3.1/dev/micro-clock.js?v=20261207-theme-sync-v2" defer data-crypy-swarm-runtime="true"></script>';
 }
 
 const nanobots = fs.readFileSync(nanobotsPath, "utf8");

@@ -16,7 +16,7 @@
   if (!document.querySelector('script[data-crypy-global-nav="true"]')) {
     const globalNav = document.createElement("script");
     const globalNavUrl = new URL("../assets/js/crypy-global-nav.js", scriptUrl);
-    globalNavUrl.searchParams.set("v", "20261207-bees13-sync1");
+    globalNavUrl.searchParams.set("v", "20261207-theme-sync-v2");
     globalNav.src = globalNavUrl.href;
     globalNav.async = true;
     globalNav.dataset.crypyGlobalNav = "true";
