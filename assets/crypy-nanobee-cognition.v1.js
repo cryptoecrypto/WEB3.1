@@ -7,7 +7,7 @@
   "use strict";
   if(root.CRYPY_NANOBEE_COGNITION) return;
 
-  var VERSION="1.0.0";
+  var VERSION="1.1.0";
   var DB_NAME="crypy-nanobee-cognition";
   var DB_VERSION=1;
   var STORE="records";
