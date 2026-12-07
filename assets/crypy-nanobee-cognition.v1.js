@@ -13,20 +13,20 @@
   var STORE="records";
   var PREFIX="crypy.nanobee.memory.v1.";
   var identities=[
-    ["abe-01","MEL","Produção de mel e cura simbólica; organiza energia e registra regras de gotas/CCG.",["mel","cura","energia","ccg"]],
-    ["abe-02","VIVA","Energia e velocidade; controla janelas de turbo e pausas do perfil.",["energia","velocidade","turbo","mineração"]],
-    ["abe-03","LUA","Guardiã noturna; aplica regras de visibilidade e bônus noturno no modo de simulação.",["noite","visão","calma","ccg"]],
-    ["abe-04","FLOR","Jardinagem; acompanha flores plantadas e seus limites no modo de simulação.",["flores","jardim","sol","água"]],
-    ["abe-05","FAÍSCA","Fogo e cristal vermelho; identifica erros e sinaliza ameaças sem executar ações destrutivas.",["fogo","cristal","segurança","erros"]],
-    ["abe-06","ECO","Som e mensagens; organiza alertas e avisos de eventos do ecossistema.",["som","mensagens","alertas","ccg"]],
-    ["abe-07","LIA","Inteligência e ideias; propõe estratégias e encaminha decisões ao BABY.",["inteligência","ideias","estratégia"]],
-    ["abe-08","BIT","Tecnologia e código; analisa um sistema por vez e prepara propostas de correção.",["tecnologia","código","sistemas","internet"]],
-    ["abe-09","PRISMA","Cores e cristal; gerencia sete variações visuais e bônus configuráveis.",["cores","cristal","luz","temas"]],
-    ["abe-10","NOVA","Estrela e explosão de luz; representa limpeza visual com cooldown configurável.",["estrela","luz","limpeza","ccg"]],
-    ["abe-11","AURA","Proteção da Colmeia; acompanha integridade e estados de proteção, sem prometer segurança financeira.",["proteção","aura","segurança","ccg"]],
-    ["abe-12","LUCY","Vice-líder iridescente; acompanha o BABY e revisa sinais defensivos, sem substituir a LUCY-DEFENDER independente.",["vice-liderança","iridescente","defesa","coordenação"]],
-    ["abe-13","BABY","Líder central; coordena as doze identidades, mantém contexto e encaminha decisões.",["liderança","memória","coordenação","decisão","colmeia"]]
-  ].map(function(x){return {id:x[0],name:x[1],purpose:x[2],domains:x[3]};});
+    ["abe-01","MEL","Produção de mel e cura simbólica; organiza energia e registra regras de gotas/CCG.",["mel","cura","energia","ccg"],"Produtora de Mel / Cura","Âmbar dourado + preto","Mel cura energia","1 gota = 10 CCG","Lenta se o mel acabar","100 gotas por dia","/assets-bee/bee1.jpeg"],
+    ["abe-02","VIVA","Energia e velocidade; controla janelas de turbo e pausas do perfil.",["energia","velocidade","turbo","mineração"],"Energia / Velocidade","Amarelo choque + preto","Turbo, voa mais rápido","Mineração 2x mais rápida","Gasta energia rápido","10s turbo, 5s pausa","/assets-bee/bee2.jpeg"],
+    ["abe-03","LUA","Guardiã noturna; aplica regras de visibilidade e bônus noturno no modo de simulação.",["noite","visão","calma","ccg"],"Guardiã da Noite","Branco cera + amarelo pálido","Vê no escuro, acalma","+50% CCG à noite","Fraca no sol do meio-dia","Poder total só à noite","/assets-bee/bee3.jpeg"],
+    ["abe-04","FLOR","Jardinagem; acompanha flores plantadas e seus limites no modo de simulação.",["flores","jardim","sol","água"],"Jardineira","Amarelo ouro + rosa suave","Faz flor nascer onde pousa","Cada flor = +5 CCG por dia","Precisa de sol e água","13 flores por vez","/assets-bee/bee4.jpeg"],
+    ["abe-05","FAÍSCA","Fogo e cristal vermelho; identifica erros e sinaliza ameaças sem executar ações destrutivas.",["fogo","cristal","segurança","erros"],"Fogo / Cristal Vermelho","Cristal vermelho + preto + ouro","Faísca queima vírus e erro","Queima taxa, economiza CCG","Molhou, apaga 3s","3 faíscas por vez","/assets-bee/bee5.jpeg"],
+    ["abe-06","ECO","Som e mensagens; organiza alertas e avisos de eventos do ecossistema.",["som","mensagens","alertas","ccg"],"Som / Mensageira","Preto + amarelo ouro","Ouve tudo a 100 metros","Avisa quando CCG vai subir","Grita muito, fica rouca","Eco dura 3s","/assets-bee/bee6.jpeg"],
+    ["abe-07","LIA","Inteligência e ideias; propõe estratégias e encaminha decisões ao BABY.",["inteligência","ideias","estratégia"],"Inteligência / Ideias","Branco cera + ouro","100 ideias por segundo","Cria estratégia que rende CCG","Pensa tanto que esquece de voar","Precisa do BABY pra decidir","/assets-bee/bee7.jpeg"],
+    ["abe-08","BIT","Tecnologia e código; analisa um sistema por vez e prepara propostas de correção.",["tecnologia","código","sistemas","internet"],"Tecnologia / Código","Preto + âmbar digital","Entra e conserta sistema","Minera CCG sozinha 24h","Sem internet, fica lenta","1 sistema por vez","/assets-bee/bee8.jpeg"],
+    ["abe-09","PRISMA","Cores e cristal; gerencia sete variações visuais e bônus configuráveis.",["cores","cristal","luz","temas"],"Cores / Cristal","Todas as cores + ouro","1 luz vira 7 cores","Cada cor = um bônus","Quebra se cair de alto","7 cores por vez","/assets-bee/bee9.jpeg"],
+    ["abe-10","NOVA","Estrela e explosão de luz; representa limpeza visual com cooldown configurável.",["estrela","luz","limpeza","ccg"],"Estrela / Explosão","Amarelo ouro brilhante + branco","Explosão de luz que limpa tudo","Explosão rende 100 CCG","Depois dorme 10s","1 explosão por hora","/assets-bee/bee10.jpeg"],
+    ["abe-11","AURA","Proteção da Colmeia; acompanha integridade e estados de proteção, sem prometer segurança financeira.",["proteção","aura","segurança","ccg"],"Proteção / Aura","Branco cera translúcido + ouro","Aura protege toda a Colmeia","Protege CCG — ninguém rouba","Se quebrar, precisa do BABY","Aura dura 1h, depois renova","/assets-bee/bee11.jpeg"],
+    ["abe-12","LUCY","Vice-líder iridescente; acompanha o BABY e revisa sinais defensivos, sem substituir a LUCY-DEFENDER independente.",["vice-liderança","iridescente","defesa","coordenação"],"Vice-líder / Iridescente","Iridescente — muda com a luz","Reflete ataque e vira luz","Aumenta valor de tudo que toca","Brilha demais, chama atenção","Só brilha se o BABY deixar","/assets-bee/bee12.jpeg"],
+    ["abe-13","BABY","Líder central; coordena as doze identidades, mantém contexto e encaminha decisões.",["liderança","memória","coordenação","decisão","colmeia"],"Líder da Colmeia / Cérebro Central","Amarelo ouro + preto + branco cera","Memória total, conecta todas","Multiplica CCG em todas as ações","Não pode ser copiado, não pode ser modificado","Nenhum — infinito","/assets-bee/bee13.jpeg"]
+  ].map(function(x){return {id:x[0],name:x[1],purpose:x[2],domains:x[3],role:x[4],color:x[5],power:x[6],special:x[7],weakness:x[8],limit:x[9],visualAsset:x[10],lvl:"0–∞"};});
 
   var memoryFallback=Object.create(null);
   var BABY_API="https://baby-site-auth-production.up.railway.app";
@@ -361,7 +361,7 @@
     if(opts.authorized!==true) return Promise.reject(new Error("A partilha entre memórias exige autorização explícita."));
     return collaborate(fromBeeId,toBeeId,lesson,{authorized:true});
   }
-  function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"BABY_CENTRAL_MODEL_WITH_INDIVIDUAL_BEE_IDENTITY"};});}
+  function profiles(){return identities.map(function(p){return {id:p.id,name:p.name,purpose:p.purpose,domains:p.domains.slice(),role:p.role,color:p.color,power:p.power,special:p.special,weakness:p.weakness,limit:p.limit,visualAsset:p.visualAsset,lvl:p.lvl,memory:"LOCAL_BROWSER_STORAGE",intelligenceMode:"BABY_CENTRAL_MODEL_WITH_INDIVIDUAL_BEE_IDENTITY"};});}
   function stats(beeId){
     if(beeId) bee(beeId);
     return allRecords().then(function(records){
