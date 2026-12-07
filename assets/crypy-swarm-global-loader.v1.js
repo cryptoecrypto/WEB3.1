@@ -37,6 +37,11 @@
     head.appendChild(script);
   }
 
+  /* Remove only the already-rendered legacy sprites; keep each page source intact. */
+  document.querySelectorAll(".crypy-bee").forEach(function (node) { node.remove(); });
+  var legacyRoot = document.getElementById("crypy-enxame");
+  if (legacyRoot) legacyRoot.remove();
+
   addStyle("crypy-nanobots-style-global-v1", "/assets/crypy-nanobots.css");
   loadScript("crypy-nanobots-runtime-global-v1", "/assets/crypy-nanobots.js", function () {
     loadScript("crypy-nanobee-cognition-runtime-global-v1", "/assets/crypy-nanobee-cognition.v1.js", function () {
