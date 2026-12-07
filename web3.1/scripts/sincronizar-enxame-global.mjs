@@ -12,14 +12,16 @@ const widgetPath = path.join(webRoot, "dev", "baby-chat-widget.js");
 const nanobotsPath = path.join(repoRoot, "assets", "crypy-nanobots.js");
 const registryPath = path.join(repoRoot, "assets", "crypy-bee-registry.v1.json");
 
-const skipDirs = new Set([
+const skipTraversalDirs = new Set([
   ".git", "node_modules", ".baby", ".tmp", ".cache", ".venv", "__pycache__",
-  "dist", "build", "coverage", "out", "target", ".next", ".vite",
+  "dist", "build", "coverage", "out", "target", ".next", ".vite"
+]);
+const excludedSegments = new Set([
   "crypy-server-bridge", "crypy-sync", "crypy-13-chatboots", "hd-matriz",
-  "hd-oculto", "hd-knowledge", "backup-geral", "memory-boost", "momory-boost",
-  "padrao", "pluguin", "sincronizacao", "config", "auth", "vault", "private",
-  "secrets", "seed", "wallet", "memoria", "memory", "backup", "backups",
-  "credentials", "tokens"
+  "hd-oculto", "hd-baby", "hd-memory", "hd-knowledge", "backup-geral",
+  "memory-boost", "momory-boost", "padrao", "pluguin", "sincronizacao",
+  "config", "auth", "vault", "private", "secrets", "seed", "wallet",
+  "memoria", "memory", "backup", "backups", "credentials", "tokens"
 ]);
 const hiddenBases = new Set([
   "hd-baby-ia.html", "hd-babyia.html", "hd-memory.html",
@@ -31,7 +33,7 @@ const hiddenBases = new Set([
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      if (!skipDirs.has(entry.name.toLowerCase())) walk(path.join(dir, entry.name), out);
+      if (!skipTraversalDirs.has(entry.name.toLowerCase())) walk(path.join(dir, entry.name), out);
     } else if (entry.isFile() && /\\.html?$/i.test(entry.name)) {
       out.push(path.relative(repoRoot, path.join(dir, entry.name)).split(path.sep).join("/"));
     }
@@ -42,7 +44,7 @@ function isExcluded(file) {
   const parts = file.toLowerCase().split("/");
   const base = parts.at(-1);
   if (parts.some(part => part.startsWith("."))) return true;
-  if (parts.some(part => skipDirs.has(part))) return true;
+  if (parts.some(part => excludedSegments.has(part))) return true;
   if (hiddenBases.has(base) || /pluguin|relogio-mundial|memory-boost|momory-boost/i.test(base)) return true;
   if (/crypy-server-bridge\\/i.test(file)) return true;
   return false;
@@ -55,7 +57,8 @@ function inlineBeeCount(html) {
   return (list.match(/\\{\\s*nome\\s*:/g) || []).length;
 }
 function hasLoader(html) {
-  return /(?:crypy-global-nav\\.js|micro-clock\\.js)/i.test(html);
+  return /<script\\b[^>]*\\bsrc=[\"'][^\"']*(?:crypy-global-nav\\.js|micro-clock\\.js)[^\"']*[\"']/i.test(html)
+    || (widgetLoadsNav && /<script\\b[^>]*\\bsrc=[\"'][^\"']*baby-chat-widget\\.js[^\"']*[\"']/i.test(html));
 }
 function injectTag(html, tag) {
   if (/<\\/body\\s*>/i.test(html)) return html.replace(/<\\/body\\s*>/i, tag + "\\n</body>");
