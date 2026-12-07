@@ -1,0 +1,28 @@
+name: Build CRYPY Nanoboots Sync DLL
+on:
+  pull_request:
+    paths:
+      - "crypy-sync/nanoboots-sync/**"
+  push:
+    branches: [main]
+    paths:
+      - "crypy-sync/nanoboots-sync/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build native .NET library
+        run: dotnet build crypy-sync/nanoboots-sync/dll/Crypy.Nanoboots.Sync.csproj --configuration Release
+      - name: Upload compiled DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Crypy.Nanoboots.Sync-dll
+          path: crypy-sync/nanoboots-sync/dll/bin/Release/netstandard2.0/Crypy.Nanoboots.Sync.dll
+          if-no-files-found: error
