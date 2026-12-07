@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: crypy-bee-coverage-${{ github.run_id }}
-          path: assets/data/crypy-bee-coverage.v1.json
+          path: web3.1/assets/data/crypy-bee-coverage.v1.json
           if-no-files-found: error
           retention-days: 7
       - name: Preservar alterações para aplicação controlada via PR
