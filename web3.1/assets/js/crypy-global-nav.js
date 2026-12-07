@@ -25,16 +25,16 @@
     head.appendChild(script);
   }
 
-  addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-bees13");
-  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-bees13");
-  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-bees13");
-  addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-bees13");
-  addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-bees13");
-  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-bees13");
-  addStyle("crypy-hive-command-panel-style-v1", "/assets/crypy-hive-command-panel.css?v=20261207-bees13");
-  addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261207-bees13");
-  addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-bees13");
-  addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-bees13");
+  addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-bees13-mini1");
+  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-bees13-mini1");
+  addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-bees13-mini1");
+  addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-bees13-mini1");
+  addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-bees13-mini1");
+  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261207-bees13-mini1");
+  addStyle("crypy-hive-command-panel-style-v1", "/assets/crypy-hive-command-panel.css?v=20261207-bees13-mini1");
+  addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261207-bees13-mini1");
+  addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-bees13-mini1");
+  addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-bees13-mini1");
   addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261207-settings");
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-settings");
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-6");
