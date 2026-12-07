@@ -2070,8 +2070,8 @@ Error generating stack: `+p.message+`
 <style id="crypy-regedit-tree-style">
 :root{--crypy-tree-radius:14px;--crypy-tree-width:340px;--crypy-tree-gap:12px}
 #crypy-regedit-panel .crypy-tree-theme{list-style:none;margin:12px 8px 5px;padding:8px 9px;border-left:3px solid var(--crypy-accent,#00ff88);border-radius:0 7px 7px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--crypy-accent,#00ff88) 12%,transparent),transparent);color:var(--crypy-accent2,var(--crypy-accent,#8dffbf));font-size:10px;font-weight:950;letter-spacing:.09em}
-#crypy-regedit-toggle{position:fixed;left:16px;top:82px;z-index:2147482000;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#06140d);color:var(--crypy-accent,#00ff88);padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
-#crypy-regedit-panel{position:fixed;left:16px;top:128px;z-index:2147482000;width:min(var(--crypy-tree-width),calc(100vw - 32px));max-height:calc(100dvh - 148px);display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-panel,#030906);color:var(--crypy-text,#eafff3);box-shadow:0 16px 48px #000d,0 0 24px color-mix(in srgb,var(--crypy-accent,#00ff88) 14%,transparent);font:13px/1.4 system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,width .25s}
+#crypy-regedit-toggle{position:fixed;left:16px;top:12px;z-index:2147482001;border:1px solid var(--crypy-accent,#00ff88);border-radius:999px;background:var(--crypy-panel,#06140d);color:var(--crypy-accent,#00ff88);padding:10px 14px;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 6px 22px #0009;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+#crypy-regedit-panel{position:fixed;left:0;top:0;bottom:0;z-index:2147482000;width:min(var(--crypy-tree-width),calc(100vw - 32px));height:100dvh;max-height:100dvh;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-left:0;border-top:0;border-bottom:0;border-radius:0 var(--crypy-tree-radius) var(--crypy-tree-radius) 0;background:var(--crypy-panel,#030906);color:var(--crypy-text,#eafff3);box-shadow:0 16px 48px #000d,0 0 24px color-mix(in srgb,var(--crypy-accent,#00ff88) 14%,transparent);font:13px/1.4 system-ui,sans-serif;transition:background .25s,color .25s,border-color .25s,width .25s}
 #crypy-regedit-panel[data-open="true"]{display:flex}
 #crypy-regedit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--crypy-line,#174b31);background:var(--crypy-surface,#06140d)}
 #crypy-regedit-title{font-weight:900;letter-spacing:.08em;color:var(--crypy-accent,#00ff88);font-size:11px}
@@ -2084,7 +2084,7 @@ Error generating stack: `+p.message+`
 #crypy-regedit-list a:hover,#crypy-regedit-list a:focus-visible{background:color-mix(in srgb,var(--crypy-accent,#00ff88) 13%,var(--crypy-surface,#0b2b1a));outline:1px solid var(--crypy-accent,#00ff88)}
 #crypy-regedit-list strong{display:block;font-size:12px;font-weight:800;overflow-wrap:anywhere}
 #crypy-regedit-list small{display:block;margin-top:2px;color:var(--crypy-muted,#86aa95);font-size:10px;overflow-wrap:anywhere}
-#crypy-hive-portal{position:fixed;inset:76px 16px 16px 372px;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-bg,#020704);box-shadow:0 18px 60px #000d;transition:background .25s,border-color .25s}
+#crypy-hive-portal{position:fixed;inset:0;z-index:2147481000;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--crypy-line,#00ff88);border-radius:var(--crypy-tree-radius);background:var(--crypy-bg,#020704);box-shadow:0 18px 60px #000d;transition:background .25s,border-color .25s}
 #crypy-hive-portal[data-open="true"]{display:flex}
 #crypy-hive-portal-head{display:flex;align-items:center;gap:8px;min-height:48px;padding:7px 10px;background:var(--crypy-surface,#06140d);border-bottom:1px solid var(--crypy-line,#174b31);color:var(--crypy-text,#eafff3);font:700 12px system-ui,sans-serif}
 #crypy-hive-portal-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--crypy-accent,#00ff88)}
@@ -2103,8 +2103,8 @@ body.crypy-layout-09{--crypy-tree-width:330px;--crypy-tree-radius:20px}
 body.crypy-layout-10{--crypy-tree-width:290px;--crypy-tree-radius:2px}
 body.crypy-layout-11{--crypy-tree-width:390px;--crypy-tree-radius:14px}
 body.crypy-layout-12{--crypy-tree-width:320px;--crypy-tree-radius:24px}
-@media(max-width:899px){#crypy-hive-portal{inset:116px 8px 8px 8px;border-radius:10px}}
-@media(max-width:640px){#crypy-regedit-toggle{top:72px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:116px;left:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 130px)}}
+@media(max-width:899px){#crypy-hive-portal{inset:0;border-radius:0}}
+@media(max-width:640px){#crypy-regedit-toggle{top:10px;left:10px;padding:9px 11px}#crypy-regedit-panel{top:0;left:0;bottom:0;width:min(88vw,360px);height:100dvh;max-height:100dvh;border-radius:0 12px 12px 0}}
 </style>
 <script id="crypy-regedit-tree-integration">
 (function(){
