@@ -40,4 +40,6 @@
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-6");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
+  addStyle("crypy-hive-evolution-control-style-v1", "/assets/crypy-hive-evolution-control.css?v=20261207-global1");
+  addScript("crypy-hive-evolution-control-runtime-v1", "/assets/crypy-hive-evolution-control.js?v=20261207-global1");
 })();
