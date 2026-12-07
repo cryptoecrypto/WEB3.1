@@ -8,8 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   update-tree:
@@ -44,24 +43,10 @@ jobs:
           };
           fs.writeFileSync('crypy-tree-main.json', JSON.stringify(manifest));
           NODE
-      - name: Open or update manifest pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git diff --quiet -- crypy-tree-main.json; then
-            echo "Manifest already current."
-            exit 0
-          fi
-          branch="automation/web31-tree-manifest"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
-          git add crypy-tree-main.json
-          git commit -m "chore(web31): refresh navigation tree manifest"
-          git push --force origin "$branch"
-          pr_number="$(gh pr list --state open --base main --head "$branch" --json number --jq '.[0].number')"
-          if [ -n "$pr_number" ]; then
-            gh pr edit "$pr_number" --title "Atualiza manifesto da árvore WEB3.1" --body "Manifesto gerado automaticamente a partir da árvore recursiva da branch main. Revisar e aprovar antes de integrar; o workflow não altera main diretamente."
-          else
-            gh pr create --base main --head "$branch" --title "Atualiza manifesto da árvore WEB3.1" --body "Manifesto gerado automaticamente a partir da árvore recursiva da branch main. Revisar e aprovar antes de integrar; o workflow não altera main diretamente."
-          fi
+      - name: Publicar manifesto como artefato para revisão
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-tree-main-${{ github.sha }}
+          path: crypy-tree-main.json
+          if-no-files-found: error
+          retention-days: 7
