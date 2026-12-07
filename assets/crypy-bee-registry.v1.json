@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "project": "ABELHAS EVOLUTIVAS CRYPY",
   "mode": "CONTROLLED",
-  "mission": "SUPPORT_15_RECIPIENTS",
+  "mission": "OWN_13_NANOBEE_INTELLIGENCES",
   "governance": {
     "owner": "SENSEI",
     "coordinator": "NEXUS",
@@ -248,7 +248,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-02",
@@ -265,7 +271,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-03",
@@ -281,7 +293,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-04",
@@ -298,7 +316,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-05",
@@ -314,7 +338,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-06",
@@ -330,7 +360,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-07",
@@ -346,7 +382,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-08",
@@ -362,7 +404,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-09",
@@ -378,7 +426,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-10",
@@ -394,7 +448,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-11",
@@ -413,7 +473,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-12",
@@ -430,7 +496,13 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       },
       {
         "id": "abe-13",
@@ -447,8 +519,35 @@
           "read_approved_metadata"
         ],
         "can_execute_code": false,
-        "can_create_instances": false
+        "can_create_instances": false,
+        "kind": "native_hive_ai",
+        "owns_identity": true,
+        "own_context_scope": true,
+        "own_memory_scope": "DESIGNED_NOT_YET_IMPLEMENTED",
+        "ai_runtime_status": "NOT_IMPLEMENTED",
+        "independence_note": "Distinct CRYPY Hive AI identity; not one of the 13 external/ecosystem agents."
       }
-    ]
+    ],
+    "identity_model": "13 independent AI identities native to the CRYPY Hive",
+    "relationship_to_agents": "The nanobees are not the 13 agents and are not subagents of them. They are native CRYPY Hive AI entities that may collaborate with BABY V13, the 13 agents, and LUCY through explicitly authorized interfaces.",
+    "collaboration_targets": [
+      "BABY V13",
+      "ALICE",
+      "DOLA",
+      "CHAT",
+      "MINI",
+      "NEXUS",
+      "SVT",
+      "UNION",
+      "HERA",
+      "COSMOS",
+      "BNB",
+      "CRYPYCOIN",
+      "ICP",
+      "SHIBA INU",
+      "LUCY-DEFENDER"
+    ],
+    "own_intelligence": true,
+    "runtime_implemented": false
   }
 }
