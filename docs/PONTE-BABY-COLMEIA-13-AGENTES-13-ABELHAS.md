@@ -67,3 +67,17 @@ A versão atual do motor também oferece:
 - A LUCY não é simulada nem declarada conectada. Sua ponte independente permanece pendente.
 - Memória das abelhas permanece no armazenamento local do navegador e não sincroniza automaticamente entre dispositivos.
 - A análise não autoriza alterações de produção, deploys ou movimentações externas.
+
+
+## Painel visual de comando da Colmeia
+
+A Central de Configurações inclui agora a seção **Comando da Colmeia**, com:
+- verificação do servidor e da sessão BABY V13;
+- campo de solicitação e consulta individual de cada uma das 13 abelhas;
+- análise coordenada das 13 abelhas, mediante confirmação antes de até 13 consultas ao modelo;
+- planejamento dos 13 agentes oficiais sem executar os agentes;
+- identificação explícita da LUCY como integração pendente, sem simular revisão;
+- indicadores de memórias locais e chamadas feitas pelo motor;
+- retorno técnico em painel de evidências.
+
+O painel é carregado pelo script global, mas aparece dentro da seção de configurações já existente. A interface adapta-se a desktop e mobile. Código JavaScript validado sintaticamente; ainda requer teste visual em navegador e sessão autenticada real.
