@@ -344,8 +344,8 @@ function removeWhiteBackground(src: string): Promise<string> {
           const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
           if (a === 0) return false;
           const max = Math.max(r, g, b), min = Math.min(r, g, b);
-          // Inclui branco puro e fundos branco-acinzentados/JPEG, sem apagar cores da abelha.
-          return min >= 198 && max - min <= 48;
+          // Tolera variações de JPEG e fundos branco/cinza claro nas bordas.
+          return min >= 165 && max - min <= 85;
         };
         const push = (idx: number) => {
           if (idx < 0 || idx >= w * h || visited[idx] || !isBackgroundWhite(idx)) return;
@@ -357,10 +357,15 @@ function removeWhiteBackground(src: string): Promise<string> {
         let head = 0;
         while (head < tail) {
           const idx = queue[head++], x = idx % w, y = Math.floor(idx / w);
+          // Conectividade em 8 direções alcança o fundo mesmo com ruído JPEG diagonal.
           if (x > 0) push(idx - 1);
           if (x + 1 < w) push(idx + 1);
           if (y > 0) push(idx - w);
           if (y + 1 < h) push(idx + w);
+          if (x > 0 && y > 0) push(idx - w - 1);
+          if (x + 1 < w && y > 0) push(idx - w + 1);
+          if (x > 0 && y + 1 < h) push(idx + w - 1);
+          if (x + 1 < w && y + 1 < h) push(idx + w + 1);
         }
         // Suaviza somente a franja clara adjacente ao fundo removido.
         for (let idx = 0; idx < w * h; idx += 1) {
