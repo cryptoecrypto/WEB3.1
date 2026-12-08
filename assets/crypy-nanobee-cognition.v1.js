@@ -480,6 +480,12 @@
       totalMotorAssignments:TOPOLOGY_COUNTS.total*motorDefinitions.length,
       materializedUnitObjects:0,mode:"SHARED_CATALOG_LAZY_RESOLUTION"};
   }
+  function runUnitMotor(unitIndex,motorId,input){
+    var unit=resolveNanobotUnit(unitIndex);
+    return runMotor(unit.parentBeeId,motorId,input).then(function(result){
+      return Object.assign({unitId:unit.id,unitLevel:unit.level,unitMotorInstanceId:unit.id+"::"+motorId},result);
+    });
+  }
   function motorStatus(){
     var matrix=motorMatrix(),totalUnits=TOPOLOGY_COUNTS.total;
     return {version:"1.1.0",beeCount:matrix.length,motorsPerBee:motorDefinitions.length,
@@ -686,7 +692,7 @@
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
     learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
     offlineThink:offlineThink,evolutionStatus:evolutionStatus,
-    motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,nanobotMotorMatrix:nanobotMotorMatrix,resolveNanobotUnit:resolveNanobotUnit,runMotor:runMotor,
+    motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,nanobotMotorMatrix:nanobotMotorMatrix,resolveNanobotUnit:resolveNanobotUnit,runUnitMotor:runUnitMotor,runMotor:runMotor,
     connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});},
     creativePlan:creativePlan,runResilient:runResilient,creativityResilienceStatus:creativityResilienceStatus
   });
