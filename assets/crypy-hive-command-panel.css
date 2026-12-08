@@ -16,3 +16,14 @@
 .crypy-hive-recipients{display:flex;flex-wrap:wrap;gap:5px}.crypy-hive-agent{padding:5px 7px;border:1px solid #ffffff20;border-radius:6px;background:#101c14;font-size:9px}
 .crypy-hive-output{max-height:340px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border:1px solid #ffffff22;border-radius:9px;background:#030906;color:#d7f8dd;font:10px/1.5 ui-monospace,monospace}
 @media(max-width:420px){.crypy-hive-roster{grid-template-columns:1fr}.crypy-hive-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.crypy-hive-stat strong{font-size:16px}.crypy-hive-actions{display:grid;grid-template-columns:1fr}.crypy-hive-btn{width:100%}}
+
+/* 13 motores individuais em cada uma das 13 abelhas */
+.crypy-hive-motor-details{margin-top:12px;padding:10px;border:1px solid var(--crypy-line,#38513e);border-radius:12px;background:var(--crypy-panel,#07120c)}
+.crypy-hive-motor-details>summary{cursor:pointer;color:var(--crypy-accent,#8dff72);font-weight:800;font-size:12px;letter-spacing:.04em}
+.crypy-hive-motor-list{display:grid;gap:7px;margin-top:10px}
+.crypy-hive-motor-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px;border:1px solid var(--crypy-line,#38513e);border-radius:9px;background:var(--crypy-surface,#102116)}
+.crypy-hive-motor-info{display:grid;gap:3px;min-width:0}
+.crypy-hive-motor-info strong{font-size:11px;color:var(--crypy-text,#edf5ef)}
+.crypy-hive-motor-info small{font-size:10px;line-height:1.35;color:var(--crypy-muted,#a7c49d)}
+.crypy-hive-motor-row .crypy-hive-btn{flex:0 0 auto;padding:6px 9px;font-size:10px}
+@media(max-width:520px){.crypy-hive-motor-row{align-items:flex-start}.crypy-hive-motor-row .crypy-hive-btn{margin-top:2px}}
