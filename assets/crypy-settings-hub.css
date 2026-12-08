@@ -1,8 +1,8 @@
 /* CRYPY WEB3.1 — CENTRAL ÚNICA COM ÁRVORE DE CONFIGURAÇÕES */
-#crypy-settings-hub{position:fixed;right:14px;top:14px;bottom:auto;z-index:2147483100;font:13px/1.45 Oxanium,system-ui,sans-serif;color:#effff5}
+#crypy-settings-hub{position:fixed!important;right:78px!important;top:0!important;bottom:auto!important;z-index:2147483100;font:13px/1.45 Oxanium,system-ui,sans-serif;color:#effff5}
 #crypy-settings-hub *{box-sizing:border-box}
 #crypy-settings-open{border:1px solid var(--crypy-rgb-primary,var(--crypy-accent,#39ff88));border-radius:999px;padding:11px 15px;background:rgba(0,0,0,.94);color:#fff;font:700 12px Michroma,Oxanium,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 18px color-mix(in srgb,var(--crypy-rgb-primary,#39ff88) 30%,transparent)}
-#crypy-settings-panel{display:none;position:absolute;right:0;top:54px;bottom:auto;width:min(560px,calc(100vw - 24px));height:min(76vh,690px);max-height:calc(100dvh - 100px);overflow:hidden;border:1px solid var(--crypy-rgb-primary,var(--crypy-accent,#39ff88));border-radius:18px;background:rgba(3,7,5,.985);box-shadow:0 20px 70px #000e,0 0 26px color-mix(in srgb,var(--crypy-rgb-primary,#39ff88) 18%,transparent);backdrop-filter:blur(20px)}
+#crypy-settings-panel{display:none;position:absolute;right:0;top:46px;bottom:auto;width:min(560px,calc(100vw - 24px));height:min(76vh,690px);max-height:calc(100dvh - 100px);overflow:hidden;border:1px solid var(--crypy-rgb-primary,var(--crypy-accent,#39ff88));border-radius:18px;background:rgba(3,7,5,.985);box-shadow:0 20px 70px #000e,0 0 26px color-mix(in srgb,var(--crypy-rgb-primary,#39ff88) 18%,transparent);backdrop-filter:blur(20px)}
 #crypy-settings-hub[data-open="true"] #crypy-settings-panel{display:flex;flex-direction:column}
 #crypy-settings-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid #ffffff20}
 #crypy-settings-head strong{font:700 13px Michroma,Oxanium,sans-serif;color:var(--crypy-rgb-primary,#8dff72)}
@@ -40,8 +40,8 @@
 body > #crypy-rgb-quantum,body > #crypy-nanobot-toggle,body > #crypy-tema-flutuante{display:none!important}
 #crypy-settings-hub button,#crypy-settings-hub select,#crypy-settings-hub input{font-family:Oxanium,system-ui,sans-serif}
 @media(max-width:600px){
- #crypy-settings-hub{right:9px;top:9px;bottom:auto}
- #crypy-settings-panel{top:48px;width:calc(100vw - 18px);height:min(78dvh,720px);max-height:calc(100dvh - 66px)}
+ #crypy-settings-hub{right:62px!important;top:0!important;bottom:auto!important}
+ #crypy-settings-panel{top:44px;width:calc(100vw - 18px);height:min(78dvh,720px);max-height:calc(100dvh - 66px)}
  #crypy-settings-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:7px;padding:8px}
  #crypy-settings-tree{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:5px}
  .crypy-tree-group{flex:none;margin:0}
