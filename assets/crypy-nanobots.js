@@ -53,7 +53,7 @@ const tokenNames=["BTC","ETH","USDT"];
 const tokenColors={BTC:"#f7931a",ETH:"#8b9cff",USDT:"#26a17b"};
 const originalBeeSources=bees.map(b=>b.el.src);
 let cycleStartedAt=performance.now(),lastDesignAt=0,designIndex=-1;
-const designs=["orbit","spiral","wave","diamond","star","infinity","heart","grid"];
+const designs=["orbit","spiral","wave","diamond","star","infinity","heart","grid","flower","clover","lissajous","polygon","hexagon","rosette","vortex","concentric","sine","zigzag","double-orbit","butterfly","ribbon","radial","cross","fractal"];
 function tokenSvg(symbol,color){const label=symbol==="USDT"?"₮":symbol==="BTC"?"₿":"◆";return "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='#07120c' stroke='"+color+"' stroke-width='5'/><circle cx='32' cy='32' r='21' fill='"+color+"' opacity='.16'/><text x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='"+(symbol==="USDT"?30:36)+"' font-weight='900' fill='"+color+"'>"+label+"</text><text x='32' y='55' text-anchor='middle' font-family='Arial,sans-serif' font-size='7' font-weight='700' fill='#fff'>"+symbol+"</text></svg>"}
 const tokenSources=bees.map((b,i)=>{const symbol=i<5?"BTC":i<9?"ETH":"USDT";const color=tokenColors[symbol];return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(tokenSvg(symbol,color))});
 let showingTokens=false;
@@ -66,17 +66,33 @@ else if(shape==="diamond"){const q=(i%4)/4,side=Math.floor(i/4);const p=side===0
 else if(shape==="star"){const r=scale*(i%2?.48:1);x=Math.cos(a*2)*r;y=Math.sin(a*2)*r*.7}
 else if(shape==="infinity"){const u=a;x=scale*.82*Math.cos(u)/(1+Math.sin(u)*Math.sin(u));y=scale*.48*Math.sin(u)*Math.cos(u)/(1+Math.sin(u)*Math.sin(u))}
 else if(shape==="heart"){x=scale*.055*16*Math.pow(Math.sin(a),3);y=-scale*.055*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))}
+else if(shape==="flower"){const r=scale*(.35+.65*Math.abs(Math.cos(a*6)));x=Math.cos(a)*r;y=Math.sin(a)*r*.7}
+else if(shape==="clover"){const r=scale*.72*Math.cos(2*a);x=Math.cos(a)*r;y=Math.sin(a)*r*.7}
+else if(shape==="lissajous"){x=scale*.9*Math.sin(a*3+t*.0003);y=scale*.62*Math.sin(a*4+t*.0002)}
+else if(shape==="polygon"){const sides=5+Math.floor((t/1700)%5),q=(i/n)*sides,edge=Math.floor(q),f=q-edge;x=scale*(Math.cos((edge+f)*Math.PI*2/sides));y=scale*.68*Math.sin((edge+f)*Math.PI*2/sides)}
+else if(shape==="hexagon"){const q=(i/n)*6,edge=Math.floor(q),f=q-edge,aa=(edge+f)*Math.PI/3;x=Math.cos(aa)*scale;y=Math.sin(aa)*scale*.72}
+else if(shape==="rosette"){const r=scale*(.55+.4*Math.sin(a*7));x=Math.cos(a)*r;y=Math.sin(a)*r*.72}
+else if(shape==="vortex"){const r=scale*(.12+.88*i/(n-1||1));x=Math.cos(a*3+t*.0005)*r;y=Math.sin(a*3+t*.0005)*r*.7}
+else if(shape==="concentric"){const ring=i%4,r=scale*(.25+ring*.22),aa=Math.floor(i/4)*Math.PI*2/Math.ceil(n/4);x=Math.cos(aa)*r;y=Math.sin(aa)*r*.7}
+else if(shape==="sine"){x=(u-.5)*scale*2;y=Math.sin(u*Math.PI*5+t*.001)*scale*.5}
+else if(shape==="zigzag"){x=(u-.5)*scale*2;y=(i%2?1:-1)*scale*.42}
+else if(shape==="double-orbit"){const r=i%2?scale*.85:scale*.42;x=Math.cos(a*2+t*.0004)*r;y=Math.sin(a*2+t*.0004)*r*.7}
+else if(shape==="butterfly"){const r=scale*.55*(Math.exp(Math.cos(a))-2*Math.cos(4*a)-Math.pow(Math.sin(a/12),5));x=Math.sin(a)*r*.55;y=Math.cos(a)*r*.4}
+else if(shape==="ribbon"){x=Math.cos(a*2+t*.0004)*scale*.9;y=Math.sin(a)*scale*.62}
+else if(shape==="radial"){const r=i%2?scale:scale*.24;x=Math.cos(a)*r;y=Math.sin(a)*r*.7}
+else if(shape==="cross"){const q=i%4;x=q<2?(i%2?scale:-scale)*.75:((i%2?1:-1)*scale*.75);y=q<2?((i%2?1:-1)*scale*.42):(i%2?scale*.42:-scale*.42)}
+else if(shape==="fractal"){const r=scale*(.2+.8*((i*7)%n)/(n-1||1));x=Math.cos(a*5+t*.0002)*r;y=Math.sin(a*5+t*.0002)*r*.68}
 else{x=((i%5)-2)*scale*.42;y=(Math.floor(i/5)-1)*scale*.55}
 return{x:centerX+x,y:centerY+y}}
 function tick(t){if(!state.enabled){raf=0;started=false;return}if(t-lastFrame<42){raf=requestAnimationFrame(tick);return}const dt=Math.min(2,(t-lastFrame)/42||1);lastFrame=t;
 if(state.cursor!==0&&!cursor.hidden){const dx=cursorTarget.x-cursorPos.x,dy=cursorTarget.y-cursorPos.y;cursorVel.x=(cursorVel.x+dx*.16)*.72;cursorVel.y=(cursorVel.y+dy*.16)*.72;cursorPos.x+=cursorVel.x;cursorPos.y+=cursorVel.y;cursor.style.transform="translate3d("+(cursorPos.x-2)+"px,"+(cursorPos.y-2)+"px,0) rotate("+Math.max(-22,Math.min(22,cursorVel.x*.7))+"deg)"}
-const elapsed=(t-cycleStartedAt)%40000;const phase=elapsed<5000?"flight":elapsed<35000?"design":"tokens";setTokenMode(phase==="tokens");
+const elapsed=(t-cycleStartedAt)%40000;const phase=elapsed<5000?"flight":elapsed<35000?"design":"tokens";setTokenMode(phase==="tokens");if(!tick.lastRGB||t-tick.lastRGB>520){tick.lastRGB=t;bees.forEach(b=>{const r=Math.floor(Math.random()*256),g=Math.floor(Math.random()*256),bl=Math.floor(Math.random()*256);b.el.style.setProperty("--crypy-rgb-color","rgb("+r+" "+g+" "+bl+")")})}
 if(phase==="design"&&t-lastDesignAt>3600){designIndex=(designIndex+1+Math.floor(Math.random()*designs.length))%designs.length;lastDesignAt=t}
-if(phase==="flight"){bees.forEach((b,i)=>{const angle=t*.001*(.75+i*.055)+b.offset;const radius=18+(i%5)*5;b.tx=pointer.x+Math.cos(angle)*radius;b.ty=pointer.y+Math.sin(angle*1.2)*radius*.7;b.x+=(b.tx-b.x)*Math.min(.28,b.speed*dt);b.y+=(b.ty-b.y)*Math.min(.28,b.speed*dt);b.el.style.transform="translate3d("+b.x+"px,"+b.y+"px,0) rotate("+(Math.sin(angle)*18)+"deg)"})}
+if(phase==="flight"){bees.forEach((b,i)=>{if(!b.roamUntil||t>b.roamUntil){chooseRoamTarget(b);b.roamUntil=t+650+Math.random()*1450}const angle=t*.001*(.75+i*.055)+b.offset;b.tx=b.roamX+Math.cos(angle)*12;b.ty=b.roamY+Math.sin(angle*1.2)*10;b.x+=(b.tx-b.x)*Math.min(.22,b.speed*dt);b.y+=(b.ty-b.y)*Math.min(.22,b.speed*dt);b.el.style.transform="translate3d("+b.x+"px,"+b.y+"px,0) rotate("+(Math.sin(angle)*22)+"deg)"})}
 else if(phase==="design"){const shape=designs[Math.max(0,designIndex)];bees.forEach((b,i)=>{const p=shapePoint(shape,i,bees.length,t);b.x+=(p.x-b.x)*Math.min(.18,.075*dt);b.y+=(p.y-b.y)*Math.min(.18,.075*dt);b.el.style.transform="translate3d("+b.x+"px,"+b.y+"px,0) rotate("+Math.sin(t*.001+i)*12+"deg)"})}
 else{bees.forEach((b,i)=>{const angle=(i/bees.length)*Math.PI*2+t*.00035;const radius=26+(i%4)*5;const x=innerWidth*.5+Math.cos(angle)*radius,y=innerHeight*.5+Math.sin(angle)*radius*.7;b.x+=(x-b.x)*.12;b.y+=(y-b.y)*.12;b.el.style.transform="translate3d("+b.x+"px,"+b.y+"px,0) rotate(0deg)"})}
 raf=requestAnimationFrame(tick)}
-function start(){if(started||!state.enabled)return;started=true;lastFrame=0;cycleStartedAt=performance.now();lastDesignAt=0;designIndex=-1;setTokenMode(false);lastPointerAt=performance.now();if(!pointer.seen){pointer.x=innerWidth*.5;pointer.y=innerHeight*.5;pointer.seen=true}bees.forEach(b=>{b.x=pointer.x;b.y=pointer.y;b.tx=pointer.x;b.ty=pointer.y;b.roamX=NaN;b.roamY=NaN});raf=requestAnimationFrame(tick)}
+function start(){if(started||!state.enabled)return;started=true;lastFrame=0;cycleStartedAt=performance.now();lastDesignAt=0;designIndex=-1;setTokenMode(false);lastPointerAt=performance.now();if(!pointer.seen){pointer.x=innerWidth*.5;pointer.y=innerHeight*.5;pointer.seen=true}bees.forEach(b=>{b.x=pointer.x;b.y=pointer.y;b.tx=pointer.x;b.ty=pointer.y;b.roamX=NaN;b.roamY=NaN;b.roamUntil=0});raf=requestAnimationFrame(tick)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;started=false;setTokenMode(false)}
 doc.addEventListener("pointermove",onMove,{passive:true});doc.addEventListener("pointerdown",onPress,{passive:true});doc.addEventListener("pointerup",onRelease,{passive:true});doc.addEventListener("pointercancel",onRelease,{passive:true});
 doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else if(state.enabled)start()});
