@@ -1,6 +1,4 @@
-// COLMEIA GLOBAL — catálogo de participantes e diagnóstico honesto de conectividade.
-// Este módulo não cria conexões fictícias: "conectado" exige transporte e ida-e-volta comprovados.
-
+// COLMEIA GLOBAL — catálogo oficial e conectividade baseada em evidência.
 export const OFFICIAL_AGENT_IDS = [
   'alice', 'dola', 'chat', 'mini', 'nexus', 'svt', 'union',
   'hera', 'cosmos', 'bnb', 'crypycoin', 'icp', 'shiba-inu',
@@ -12,46 +10,76 @@ export const BEE_IDENTITIES = [
   ['abe-07', 'LIA'], ['abe-08', 'BIT'], ['abe-09', 'PRISMA'],
   ['abe-10', 'NOVA'], ['abe-11', 'AURA'], ['abe-12', 'LUCY'],
   ['abe-13', 'BABY'],
-].map(([id, name]) => ({ id, name, group: 'bee', transport: 'local-browser-only', roundTripVerified: false }));
+].map(([id, name]) => ({ id, name, group: 'bee' }));
 
-export function buildMeshStatus(registryAgents = []) {
+function hasRoundTrip(messages, id) {
+  return messages.some((message) =>
+    (message.to === id || message.from === id)
+    && message.delivery?.delivered === true
+    && message.delivery?.roundTripVerified === true,
+  );
+}
+
+export function buildMeshStatus(registryAgents = [], busMessages = []) {
   const byId = new Map(registryAgents.map((agent) => [agent.id, agent]));
   const agents = OFFICIAL_AGENT_IDS.map((id) => {
     const registered = byId.get(id) || null;
+    const roundTripVerified = hasRoundTrip(busMessages, id);
     return {
       id,
       name: registered?.name || id.toUpperCase(),
       group: 'agent',
       registryState: registered?.state || 'nao-cadastrado',
-      transport: registered?.state === 'conectada' ? 'probe-only' : 'pending',
-      roundTripVerified: false,
-      operational: false,
-      note: registered?.state === 'conectada'
-        ? 'Sondagem de integração registrada; ainda falta teste de mensagem com resposta.'
-        : 'Integração autenticada e permissão operacional ainda não comprovadas.',
+      transport: registered?.integration?.kind || 'pending',
+      roundTripVerified,
+      operational: roundTripVerified,
+      note: roundTripVerified
+        ? 'Mensagem entregue e resposta confirmada pelo adaptador.'
+        : 'Integração, permissão e mensagem com resposta ainda não foram comprovadas.',
     };
   });
 
-  // A abelha BABY (abe-13) é a identidade visual/especializada do mesmo núcleo BABY,
-  // não um 28º participante independente.
-  const bees = BEE_IDENTITIES.map((bee) => ({
-    ...bee,
-    operational: false,
-    note: bee.id === 'abe-13'
-      ? 'Identidade de abelha associada ao núcleo BABY; não é um participante de rede separado.'
-      : 'Motor cognitivo local no navegador; não possui transporte servidor-servidor comprovado.',
-  }));
+  const bees = BEE_IDENTITIES.map((bee) => {
+    const registered = bee.id === 'abe-13' ? byId.get('baby') : byId.get(bee.id);
+    const roundTripVerified = bee.id === 'abe-13' ? hasRoundTrip(busMessages, 'baby') : hasRoundTrip(busMessages, bee.id);
+    return {
+      ...bee,
+      registryState: bee.id === 'abe-13' ? 'alias-do-nucleo' : (registered?.state || 'nao-cadastrado'),
+      transport: bee.id === 'abe-13' ? 'baby-core-alias' : (registered?.integration?.kind || 'local-browser-only'),
+      roundTripVerified,
+      operational: roundTripVerified,
+      note: bee.id === 'abe-13'
+        ? 'Identidade de abelha associada ao núcleo BABY; não é uma conexão separada.'
+        : (roundTripVerified
+          ? 'Mensagem entregue e resposta confirmada pelo adaptador.'
+          : 'Memória local existe; transporte autenticado e ida-e-volta ainda não comprovados.'),
+    };
+  });
 
   const beeOnly = bees.filter((bee) => bee.id !== 'abe-13');
+  const babyRoundTrip = hasRoundTrip(busMessages, 'baby');
+  const lucyRecord = byId.get('lucy-defender');
+  const lucyRoundTrip = hasRoundTrip(busMessages, 'lucy-defender');
   const participants = [
-    { id: 'baby', name: 'BABY V13', group: 'core', beeAlias: 'abe-13', transport: 'local-server', roundTripVerified: false, operational: true, note: 'Núcleo local do servidor disponível; conectividade externa não inferida.' },
+    {
+      id: 'baby', name: 'BABY V13', group: 'core', beeAlias: 'abe-13',
+      transport: 'local-server', roundTripVerified: babyRoundTrip, operational: true,
+      note: 'Núcleo local do servidor disponível; comunicação externa é medida separadamente.',
+    },
     ...agents,
     ...beeOnly,
-    { id: 'lucy-defender', name: 'LUCY-DEFENDER', group: 'defense', transport: 'pending-independent-endpoint', roundTripVerified: false, operational: false, note: 'Endpoint independente da LUCY ainda não configurado/verificado.' },
+    {
+      id: 'lucy-defender', name: 'LUCY-DEFENDER', group: 'defense',
+      registryState: lucyRecord?.state || 'nao-cadastrado',
+      transport: lucyRecord?.integration?.kind || 'pending-independent-endpoint',
+      roundTripVerified: lucyRoundTrip, operational: lucyRoundTrip,
+      note: lucyRoundTrip ? 'Resposta independente confirmada.' : 'Endpoint independente e resposta autenticada ainda não comprovados.',
+    },
   ];
 
+  const roundTrips = participants.filter((participant) => participant.roundTripVerified).length;
   return {
-    version: '1.0.0',
+    version: '1.1.0',
     mode: 'HONEST_CONNECTIVITY_DIAGNOSTIC',
     participantCount: participants.length,
     expected: { agents: 13, bees: 13, core: 1, independentDefense: 1, uniqueParticipants: 27 },
@@ -59,19 +87,18 @@ export function buildMeshStatus(registryAgents = []) {
       agents: agents.length,
       bees: bees.length,
       connected: participants.filter((participant) => participant.operational).length,
-      roundTripVerified: participants.filter((participant) => participant.roundTripVerified).length,
+      roundTripVerified: roundTrips,
       pending: participants.filter((participant) => !participant.operational).length,
     },
-    communicationRule: 'Nenhum participante é declarado comunicante sem transporte e confirmação de ida-e-volta.',
+    communicationRule: 'Conectado exige entrega autenticada e resposta confirmada; health-check isolado não basta.',
     participants,
     beeIdentities: bees,
     blockers: [
-      'Os 13 agentes oficiais ainda não estão todos cadastrados no registro operacional do servidor.',
-      'As 12 abelhas especialistas usam memória/motor local do navegador; falta adaptador autenticado para o barramento do servidor.',
-      'A identidade BABY da abelha abe-13 é um alias do núcleo BABY, não uma conexão separada.',
-      'A LUCY-DEFENDER precisa de endpoint independente e autenticado.',
-      'NEXUS precisa de integração própria; o papel de coordenador não prova conexão.',
-      'É necessário executar teste de mensagem e resposta para cada participante.',
+      'Configure CRYPY_PARTICIPANT_ENDPOINTS e um CRYPY_PARTICIPANT_TOKEN_<ID> por endpoint.',
+      'Cada endpoint deve implementar CRYPY-COLMEIA/1: GET /health e POST /messages com recibo e resposta.',
+      'As permissões de cada identidade devem ser concedidas pelo Sensei; cadastro não concede autoridade.',
+      'As abelhas no navegador ainda precisam de um adaptador autenticado de sessão para usar o transporte do servidor.',
+      'LUCY-DEFENDER requer endpoint e credencial independentes.',
     ],
   };
 }
