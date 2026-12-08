@@ -115,7 +115,7 @@
       const summary=document.createElement("summary");summary.textContent=group.name||group.folder||"ÁREA";details.append(summary);
       const pages=(group.pages||[]).filter(page=>page&&page.path&&/\.html?$/i.test(page.path));
       pages.forEach(page=>{
-        const a=document.createElement("a");a.className="crypy-menu-link-v2";a.href="/"+page.path.split("/").map(encodeURIComponent).join("/");
+        const a=document.createElement("a");a.className="crypy-menu-link-v2";a.href="/web3.1/"+page.path.split("/").map(encodeURIComponent).join("/");
         a.textContent=page.label||page.path.split("/").pop();a.title=page.path;details.append(a);
       });
       const meta=document.createElement("div");meta.className="crypy-menu-meta-v2";meta.textContent=pages.length+" páginas HTML";details.append(meta);
