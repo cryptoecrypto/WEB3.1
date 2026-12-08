@@ -56,7 +56,7 @@
     var assets = Object.create(null);
     manifest.forEach(function (entry) {
       if (entry && entry.path && entry.file && entry.file.href) {
-        assets[entry.path.split("/").pop()] = entry.file.href;
+        assets[entry.path.split("/").pop()] = entry.path.indexOf("assets/") === 0 ? BASE + entry.path : entry.file.href;
       }
     });
 
