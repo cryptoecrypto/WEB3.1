@@ -492,6 +492,8 @@ export default function App() {
 
         const el = refs.current[i];
         if (el) {
+          // Mouse em movimento: só a líder (copy 0) fica visível. No repouso, libera o enxame completo.
+          el.style.visibility = following && INSTANCES[i].copy > 0 ? "hidden" : "visible";
           const tilt = Math.max(-22, Math.min(22, bee.vx * 3.2));
           const bob = Math.sin(now * 2.4 + i * 1.4) * 1.4;
           const half = SIZES[i] / 2;
