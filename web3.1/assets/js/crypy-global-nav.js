@@ -40,6 +40,7 @@
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-theme-sync-v2");
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-7");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
+  addScript("crypy-global-back-runtime-v1", "/assets/crypy-back-button.js?v=20261207-1");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
   addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261207-folder-access-v2");
 })();
