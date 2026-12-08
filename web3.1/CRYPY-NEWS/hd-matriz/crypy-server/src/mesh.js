@@ -63,8 +63,8 @@ export function buildMeshStatus(registryAgents = [], busMessages = []) {
   const participants = [
     {
       id: 'baby', name: 'BABY V13', group: 'core', beeAlias: 'abe-13',
-      transport: 'local-server', roundTripVerified: babyRoundTrip, operational: true,
-      note: 'Núcleo local do servidor disponível; comunicação externa é medida separadamente.',
+      transport: 'local-server', roundTripVerified: babyRoundTrip, operational: babyRoundTrip,
+      note: babyRoundTrip ? 'Núcleo local com ida-e-volta comprovada.' : 'Núcleo local disponível; nenhuma ida-e-volta externa comprovada ainda.',
     },
     ...agents,
     ...beeOnly,
