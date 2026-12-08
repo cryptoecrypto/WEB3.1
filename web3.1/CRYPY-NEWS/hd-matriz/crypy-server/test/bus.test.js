@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { describe, it } from 'node:test';
