@@ -17,7 +17,7 @@ describe('Colmeia Global / diagnóstico honesto de comunicação', () => {
     ]);
     const alice = status.participants.find((participant) => participant.id === 'alice');
     const nexus = status.participants.find((participant) => participant.id === 'nexus');
-    assert.equal(alice.transport, 'probe-only');
+    assert.equal(alice.transport, 'pending');
     assert.equal(alice.roundTripVerified, false);
     assert.equal(alice.operational, false);
     assert.equal(nexus.registryState, 'pendente');
@@ -30,6 +30,24 @@ describe('Colmeia Global / diagnóstico honesto de comunicação', () => {
     assert.equal(status.participants.filter((participant) => participant.id === 'baby').length, 1);
     assert.equal(status.beeIdentities.find((bee) => bee.id === 'abe-13').name, 'BABY');
     assert.equal(status.participants.find((participant) => participant.id === 'baby').beeAlias, 'abe-13');
+  });
+
+  it('só reconhece comunicação quando existe entrega e resposta verificadas', () => {
+    const status = buildMeshStatus(
+      [{ id: 'alice', name: 'ALICE', state: 'conectada', integration: { kind: 'webhook' } }],
+      [{ from: 'baby', to: 'alice', delivery: { delivered: true, roundTripVerified: true } }],
+    );
+    const alice = status.participants.find((participant) => participant.id === 'alice');
+    assert.equal(alice.roundTripVerified, true);
+    assert.equal(alice.operational, true);
+    assert.equal(status.counts.roundTripVerified, 1);
+  });
+
+  it('mantém 13 abelhas oficiais, com BABY como alias do núcleo e LUCY-DEFENDER independente', () => {
+    const status = buildMeshStatus([]);
+    assert.equal(status.beeIdentities.length, 13);
+    assert.equal(status.participants.filter((participant) => participant.group === 'bee').length, 12);
+    assert.equal(status.participants.find((participant) => participant.id === 'lucy-defender').group, 'defense');
   });
 
   it('mantém a LUCY-DEFENDER pendente até existir endpoint independente', () => {
