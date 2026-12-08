@@ -67,7 +67,7 @@
     const hidden=/(^|\\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\\.git)(\\/|$)/i;
     const hiddenTopFolders=new Set([
       "BABY-IA","BIOGRAFIA","CONTATO","CRYPY-13-CHATBOOTS","CRYPY-COIN",
-      "CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","ESQUADRÃO-DAS-CORES","NFT-COLLECTION"
+      "CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","ESQUADRAO-DAS-CORES","NFT-COLLECTION"
     ]);
     const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleUpperCase("pt-BR");
     const albumPrefix="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/";
