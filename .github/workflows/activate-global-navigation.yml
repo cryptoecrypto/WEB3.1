@@ -1,4 +1,4 @@
-name: CRYPY — preparar navegação global em PR
+name: CRYPY — auditar e preparar sincronização global
 on:
   push:
     branches: [main]
@@ -11,10 +11,9 @@ on:
       - "web3.1/assets/js/crypy-global-nav.js"
       - "web3.1/scripts/sincronizar-crypy-global.mjs"
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 jobs:
-  sync-public-pages:
+  audit-public-pages:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -27,30 +26,31 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Validar sintaxe do sincronizador
         run: node --check scripts/sincronizar-crypy-global.mjs
-      - name: Aplicar navegação global às páginas HTML elegíveis
+      - name: Gerar alterações candidatas em ambiente isolado
         run: node scripts/sincronizar-crypy-global.mjs --apply
-      - name: Proteger a HOME oficial
-        run: git -C .. diff --exit-code HEAD -- index.html
-      - name: Abrir PR para revisão das páginas afetadas
-        uses: peter-evans/create-pull-request@v7
+      - name: Validar HOME e preparar patch revisável
+        run: |
+          git -C .. diff --exit-code HEAD -- index.html
+          git -C .. diff --check
+          git -C .. diff --binary > /tmp/crypy-global-navigation.patch
+          git -C .. diff --name-only > /tmp/crypy-global-navigation-files.txt
+          {
+            echo '## Auditoria da navegação global'
+            echo ''
+            echo 'A HOME oficial index.html permaneceu intacta.'
+            echo ''
+            echo '### Arquivos candidatos'
+            cat /tmp/crypy-global-navigation-files.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publicar patch e lista para revisão
+        uses: actions/upload-artifact@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/global-navigation-sync
-          delete-branch: false
-          commit-message: "CRYPY: aplicar navegação global às páginas públicas"
-          title: "CRYPY: sincronizar navegação global nas páginas públicas"
-          body: |
-            ## Objetivo
-            Aplicar o carregador global às páginas HTML elegíveis do WEB3.1.
-
-            ## Salvaguardas
-            - A index.html oficial deve permanecer intocada.
-            - O sincronizador mantém suas exclusões de caminhos internos e arquivos protegidos.
-            - Nenhuma alteração é enviada diretamente para main.
-            - Este PR precisa de revisão do diff e dos testes antes de merge.
-
-            ## Revisão obrigatória
-            Conferir quantidade e lista de HTMLs alterados, ausência de scripts duplicados e preservação da HOME.
+          name: crypy-global-navigation-candidate
+          path: |
+            /tmp/crypy-global-navigation.patch
+            /tmp/crypy-global-navigation-files.txt
+          if-no-files-found: error
+          retention-days: 7
