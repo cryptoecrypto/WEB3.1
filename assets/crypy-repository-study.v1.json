@@ -1,0 +1,49 @@
+{
+  "schema_version": "crypy-repository-study-v1",
+  "purpose": "Inventario de fontes para estudo e indexacao pela Colmeia",
+  "mode": "READ_ONLY_METADATA_AND_APPROVED_SOURCE",
+  "authority": {
+    "human": "SENSEI",
+    "orchestrator": "BABY V13",
+    "technical_coordinator": "NEXUS",
+    "independent_security": "LUCY-DEFENDER",
+    "lucy_role": "REVIEW_AND_SECURITY_GATE",
+    "sensei_approval_required_for": ["repository_mutations", "production_changes", "deployments", "persistent_shared_memory"]
+  },
+  "repositories": [
+    {"name":"WEB3.1","branch":"main","role":"public-client-and-hive-runtime","access":"read-only","study":["public source","non-sensitive documentation","tests","schemas"]},
+    {"name":"HD-MATRIZ","branch":"main","role":"private-core-memory-and-backend-authority","access":"read-only-restricted","study":["approved application source","non-sensitive technical documentation"],"exclude":["private memory","HD-OCULTO","backups","secrets","sessions","runtime state","Memorias.json","memory*.json"]},
+    {"name":"CRYPY-SECURITY","branch":"main","role":"security-policies-and-agent-catalogue","access":"read-only","study":["security policy","tests","schemas","non-sensitive source"]},
+    {"name":"LOGO-OFICIAL","branch":"main","role":"official-brand-assets","access":"read-only-reference","study":["asset metadata","brand documentation"],"exclude":["binary asset contents"]},
+    {"name":"CRYPY-LAND","branch":"main","role":"game-and-world-project","access":"read-only","study":["project source","non-sensitive documentation","schemas"]},
+    {"name":"CRYPYKUT","branch":"main","role":"social-platform","access":"read-only","study":["project source","non-sensitive documentation","schemas"]},
+    {"name":"LUCY-DEFENDER","branch":"main","role":"independent-security-control-plane","access":"read-only","study":["security policies","threat models","integration contracts","schemas","scanner source"]},
+    {"name":"CRYPY-SHOTS","branch":"main","role":"short-video-media-project","access":"read-only","study":["project source","non-sensitive documentation","schemas"]},
+    {"name":"BABY","branch":"main","role":"reserved-central-ai-repository","access":"read-only","status":"EMPTY_REPOSITORY_AT_LAST_INSPECTION","study":[]}
+  ],
+  "global_exclusions": [
+    ".env", ".env.*", "secrets", "credentials", "tokens", "wallet seeds", "private keys",
+    "Memorias.json", "memory.json", "memory*.json", "backups", "backup-geral",
+    "HD-OCULTO", "private memory", "sessions", "user private data", "binary executables"
+  ],
+  "learning_policy": {
+    "indexing_requires_authenticated_read_access": true,
+    "source_hashes_required": true,
+    "store_source_commit": true,
+    "store_repository_and_path": true,
+    "separate_facts_from_inferences": true,
+    "retain_citations_to_source_files": true,
+    "no_automatic_model_weight_training": true,
+    "no_automatic_repository_writes": true,
+    "no_automatic_memory_overwrite": true,
+    "lucy_independent_review_required_before_shared_security_or_policy_changes": true,
+    "sensei_approval_required_before_promotion": true
+  },
+  "status": {
+    "repository_inventory": "DISCOVERED",
+    "full_content_index": "NOT_RUN",
+    "semantic_study": "NOT_RUN",
+    "persistent_cross_device_sync": "NOT_IMPLEMENTED",
+    "lucy_runtime_endpoint": "NOT_VERIFIED"
+  }
+}
