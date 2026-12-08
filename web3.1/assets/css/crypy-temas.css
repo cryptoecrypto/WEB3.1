@@ -51,8 +51,12 @@ html[data-crypy-tema]{
  --crypy-accent-3:var(--accent-3,#2d5b40);
 }
 html[data-crypy-tema] body{background:var(--crypy-bg)!important;color:var(--crypy-text)!important}
-html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree,#crypy-global-theme-panel,#crypy-nanobot-panel){color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
-html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree){background-color:var(--crypy-panel)!important}
-html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) a,html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) button{color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
-html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a:hover,button:hover,[aria-current="page"]){border-color:var(--crypy-accent)!important;color:var(--crypy-accent)!important}
+/* Menus e REGEDIT consomem diretamente a paleta ativa; evita tokens inline antigos do RGB Quantum. */
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],[class*="regedit"],[id*="regedit"],[data-crypy-menu],#crypy-global-theme-panel,#crypy-nanobot-panel){
+ color:var(--text,#edf5ef)!important;border-color:var(--line,#26332a)!important;
+}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],[class*="regedit"],[id*="regedit"],[data-crypy-menu]){background-color:var(--panel,#050806)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],[class*="regedit"],[id*="regedit"],[data-crypy-menu]) :is(a,button,[role="button"],[role="menuitem"]){color:var(--text,#edf5ef)!important;border-color:var(--line,#26332a)!important}
+html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],[class*="regedit"],[id*="regedit"],[data-crypy-menu]) :is(a:hover,button:hover,[role="menuitem"]:hover,[aria-current="page"],[aria-selected="true"]){border-color:var(--accent,#55d98b)!important;color:var(--accent,#55d98b)!important}
+html[data-crypy-tema] body :is([class*="regedit"],[id*="regedit"]) :is(svg,[class*="icon"],[class*="Icon"]){color:var(--accent,#55d98b)!important}
 html[data-crypy-tema="mulheres"]{color-scheme:light}
