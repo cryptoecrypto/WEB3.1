@@ -1,3 +1,31 @@
+<!-- colmeia - enxame perfeito salvo - 57 abelhas - baby e lucy nao multiplicam -->
+<style>
+.crypy-swarm{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:visible}
+.crypy-bee{position:absolute;object-fit:contain;will-change:transform;pointer-events:none}
+</style>
+<div class="crypy-swarm" id="swarm"></div>
+<script>
+const BEES=[
+{id:"mel",src:"mel.png",w:26,copies:5},{id:"viva",src:"viva.png",w:26,copies:5},
+{id:"lua",src:"lua.png",w:26,copies:5},{id:"flor",src:"flor.png",w:26,copies:5},
+{id:"faisca",src:"faisca.png",w:26,copies:5},{id:"eco",src:"eco.png",w:26,copies:5},
+{id:"lia",src:"lia.png",w:26,copies:5},{id:"bit",src:"bit.png",w:26,copies:5},
+{id:"prisma",src:"prisma.png",w:26,copies:5},{id:"nova",src:"nova.png",w:26,copies:5},
+{id:"aura",src:"aura.png",w:26,copies:5},
+{id:"lucy",src:"lucy.png",w:34,copies:1},
+{id:"baby",src:"baby.png",w:34,copies:1}];
+const swarm=document.getElementById('swarm');
+let mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now();
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;lastMove=Date.now();});
+addEventListener('touchmove',e=>{mx=e.touches[0].clientX;my=e.touches[0].clientY;lastMove=Date.now();},{passive:true});
+function makeTransparent(src,cb){
+  let img=new Image(); img.src=src;
+  img.onload=()=>{
+    let c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+    let ctx=c.getContext('2d'); ctx.drawImage(img,0,0);
+    let d=ctx.getImageData(0,0,c.width,c.height);
+    for(let i=0;i<d.data.length;i+=4){ if(d.data[i]>235&&d.data[i+1]>235&&d.data[i+2]>235) d.data[i+3]=0; }
+    ctx
 <!DOCTYPE html>
 <html lang="en">
 <head>
