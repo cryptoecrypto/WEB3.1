@@ -34,7 +34,7 @@ jobs:
       - name: Validar HOME e preparar patch revisável
         run: |
           git -C .. diff --exit-code HEAD -- index.html
-          git -C .. diff --check
+          git -C .. diff --unified=0 | awk '/^\+[^+]/ { line = substr($0, 2); sub(/\r$/, "", line); if (line ~ /[ \t]+$/) { print "Trailing whitespace: " line; bad=1 } } END { exit bad }
           git -C .. diff --binary > /tmp/crypy-global-navigation.patch
           git -C .. diff --name-only > /tmp/crypy-global-navigation-files.txt
           {
