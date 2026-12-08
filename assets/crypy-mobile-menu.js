@@ -4,16 +4,16 @@
   window.__CRYPY_MOBILE_MENU_V1__ = true;
 
   const items = [
-    { label: "INÍCIO", icon: "⌂", targets: ["CRYPY INFINYT", "INÍCIO"] },
+    { label: "INÍCIO", icon: "⌂", href: "/index.html" },
     { label: "PORTAIS", icon: "▦", action: "portals" },
-    { label: "BABY I.A.", icon: "✺", targets: ["BABY I.A."] },
-    { label: "COLMEIA", icon: "⬡", targets: ["CRYPY INFINYT", "COLMEIA-WEB3.1"] },
-    { label: "ACADEMIA", icon: "▤", targets: ["CRYPY ACADEMY"] },
-    { label: "NEWS", icon: "◉", targets: ["CRYPY NEWS"] },
+    { label: "BABY I.A.", icon: "✺", href: "/web3.1/BABY-IA/BABY%20LIVE.html" },
+    { label: "COLMEIA", icon: "⬡", href: "/index.html" },
+    { label: "ACADEMIA", icon: "▤", href: "/web3.1/CRYPY-ACADEMY/academia.html" },
+    { label: "NEWS", icon: "◉", href: "/web3.1/CRYPY-NEWS/portal-crypy-news.html" },
     { label: "TEMAS", icon: "◈", action: "themes" },
-    { label: "GAMES", icon: "▣", targets: ["CRYPY GAMES-ARCADE"] },
-    { label: "MUSEU", icon: "▧", targets: ["MUSEU DIGITAL"] },
-    { label: "CRYPY COIN", icon: "◉", targets: ["WHITE PAPER / CRYPY COIN", "CRYPY COIN"] },
+    { label: "GAMES", icon: "▣", href: "/web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html" },
+    { label: "MUSEU", icon: "▧", href: "/web3.1/MUSEU-DIGITAL/museu-digital-live.html" },
+    { label: "CRYPY COIN", icon: "◉", href: "/web3.1/CRYPY-COIN/Crypy-Coin.html" },
     { label: "SEGURANÇA", icon: "⬟", action: "security" },
     { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" }
   ];
@@ -98,6 +98,7 @@
     return openPortalTree();
   }
   function runItem(item) {
+    if (item.href) { window.location.assign(item.href); return true; }
     if (item.action === "themes" || item.action === "settings") {
       const settings = document.getElementById("crypy-settings-open");
       const panel = document.getElementById("crypy-settings-hub");
