@@ -4,7 +4,7 @@
   if (window.__CRYPY_REGEDIT_MENU_V2__) return;
   window.__CRYPY_REGEDIT_MENU_V2__ = true;
 
-  const TREE_URL = "/crypy-tree-main.json?v=20261207-folder-access-v2";
+  const TREE_URL = "/crypy-tree-main.json?v=20261207-tree-visibility-v1";
   const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261207-folder-access-v2";
   const style = document.createElement("style");
   style.textContent = `
@@ -64,8 +64,22 @@
   };
   function buildTree(entries){
     const root={name:"",path:"",children:new Map(),files:[]};
-    const hidden=/(^|\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\.git)(\/|$)/i;
-    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path)&&!hidden.test(e.path));
+    const hidden=/(^|\\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\\.git)(\\/|$)/i;
+    const hiddenTopFolders=new Set([
+      "BABY-IA","BIOGRAFIA","CONTATO","CRYPY-13-CHATBOOTS","CRYPY-COIN",
+      "CRYPY-GAMES-ARCADE","CRYPY-LEGENDS","ESQUADRÃO-DAS-CORES","NFT-COLLECTION"
+    ]);
+    const normalize=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleUpperCase("pt-BR");
+    const albumPrefix="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/";
+    const artPrefix="web3.1/ART-FIGURE-MARKETPLACE/";
+    const artAllowed=new Set(["art-figure-esquadrao-sentinela.html","art-figure.html","ESQUADRÃO.html"].map(normalize));
+    const isHiddenFolder=path=>path.split("/").some(part=>hiddenTopFolders.has(normalize(part)));
+    const isAllowedSpecialPage=path=>{
+      if(path.startsWith(albumPrefix))return normalize(path.slice(albumPrefix.length))===normalize("wallpaper.html");
+      if(path.startsWith(artPrefix))return artAllowed.has(normalize(path.slice(artPrefix.length)));
+      return true;
+    };
+    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path)&&!hidden.test(e.path)&&!isHiddenFolder(e.path)&&isAllowedSpecialPage(e.path));
     const ensureFolder=(parent,name,path)=>{
       if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
       return parent.children.get(name);
