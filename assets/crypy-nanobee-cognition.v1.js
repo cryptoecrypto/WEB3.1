@@ -329,6 +329,62 @@
     }
     return next();
   }
+  /* Ponte bidirecional: BABY entrega contexto por prepare-response; a lição
+   * especializada retorna à memória operacional por captureConversation.
+   * A gravação remota exige autorização explícita e sessão BABY autenticada.
+   */
+  function shareLessonWithBaby(beeId,lesson,options){
+    var opts=options||{},profile=bee(beeId),data=lesson||{};
+    if(opts.authorized!==true)return Promise.reject(new Error("O envio de conhecimento ao BABY exige autorização explícita."));
+    var text=cleanText(data.text||data.lesson,12000);
+    var title=cleanText(data.title||("Lição especializada · "+profile.name),180);
+    if(!text)return Promise.reject(new Error("A lição para o BABY está vazia."));
+    if(looksLikeSecret(title+" "+text))return Promise.reject(new Error("Possível credencial/segredo detectado; envio ao BABY bloqueado."));
+    return connectBaby().then(function(status){
+      if(!status.connected||status.sessionAuthenticated!==true)throw new Error("BABY_REQUIRES_AUTHENTICATED_SESSION");
+      return babyPost("/api/baby/capture",{
+        user:"Conhecimento compartilhado pela "+profile.name+" ("+profile.id+"). Título: "+title+".",
+        assistant:text,
+        source:"WEB3.1-COLMEIA/"+profile.id
+      }).then(function(result){
+        return {ok:true,status:"KNOWLEDGE_RETURNED_TO_BABY",bee:{id:profile.id,name:profile.name},
+          captured:result.captured||null,central:"BABY V13",destination:"BABY_OPERATIONAL_MEMORY",
+          createdAt:Date.now()};
+      });
+    });
+  }
+  function exchangeBeeKnowledge(beeId,question,options){
+    var opts=options||{};
+    if(opts.authorized!==true)return Promise.reject(new Error("A troca BABY ↔ abelha exige autorização explícita para devolver a lição ao BABY."));
+    return askBee(beeId,question).then(function(answer){
+      return shareLessonWithBaby(beeId,{title:"Síntese · "+cleanText(question,100),text:answer.reply},{authorized:true})
+        .then(function(receipt){answer.knowledgeReturnedToBaby=true;answer.babyCapture=receipt;return answer;});
+    });
+  }
+  function exchangeAllBees(question,options){
+    var opts=options||{};
+    if(opts.confirmBeeInference!==true)return Promise.reject(new Error("Confirme explicitamente a execução sequencial de até 13 inferências no BABY."));
+    if(opts.authorized!==true)return Promise.reject(new Error("Confirme explicitamente o retorno das 13 lições à memória BABY."));
+    var results=[],index=0;
+    function next(){
+      if(index>=identities.length)return Promise.resolve({ok:true,status:"BIDIRECTIONAL_HIVE_EXCHANGE_COMPLETED",
+        central:"BABY V13",total:results.length,results:results,completedAt:Date.now()});
+      var profile=identities[index++];
+      return exchangeBeeKnowledge(profile.id,question,{authorized:true}).then(function(result){
+        results.push({bee:profile.name,ok:true,memoryStored:result.memoryStored===true,knowledgeReturnedToBaby:result.knowledgeReturnedToBaby===true,
+          babyCapture:result.babyCapture||null});
+        return next();
+      }).catch(function(error){
+        results.push({bee:profile.name,ok:false,error:String(error&&error.message||error)});
+        return next();
+      });
+    }
+    return connectBaby().then(function(status){
+      if(!status.connected||status.sessionAuthenticated!==true)throw new Error("BABY_REQUIRES_AUTHENTICATED_SESSION");
+      return next();
+    });
+  }
+
   function consultAllRecipients(question){
     return planAgents(question,OFFICIAL_AGENT_IDS).then(function(plan){
       return {
@@ -693,7 +749,7 @@
     learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
     offlineThink:offlineThink,evolutionStatus:evolutionStatus,
     motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,nanobotMotorMatrix:nanobotMotorMatrix,resolveNanobotUnit:resolveNanobotUnit,runUnitMotor:runUnitMotor,runMotor:runMotor,
-    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});},
+    connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,shareLessonWithBaby:shareLessonWithBaby,exchangeBeeKnowledge:exchangeBeeKnowledge,exchangeAllBees:exchangeAllBees,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});},
     creativePlan:creativePlan,runResilient:runResilient,creativityResilienceStatus:creativityResilienceStatus
   });
   Object.defineProperty(root,"CRYPY_NANOBEE_COGNITION",{value:api,writable:false,configurable:false});
