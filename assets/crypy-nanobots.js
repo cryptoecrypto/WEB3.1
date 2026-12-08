@@ -28,12 +28,28 @@ const cursor=doc.createElement("div");cursor.id="crypy-custom-cursor";cursor.set
 function cursorCss(){if(touch||reduced){doc.documentElement.style.cursor="auto";doc.querySelectorAll("a,button,[role=button],input,select,textarea,label").forEach(el=>el.style.cursor="auto");cursor.hidden=true;return}const c=cursors[state.cursor]||cursors[0];const uri="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(c.svg);if(state.cursor===0){doc.documentElement.style.cursor="url('"+uri+"') 3 3, auto";doc.querySelectorAll("a,button,[role=button],input,select,textarea,label").forEach(el=>el.style.cursor="url('"+uri+"') 3 3, pointer");cursor.hidden=true}else{doc.documentElement.style.cursor="none";doc.querySelectorAll("a,button,[role=button],input,select,textarea,label").forEach(el=>el.style.cursor="none");cursor.hidden=false;cursor.innerHTML=c.svg}}
 function setEnabled(on){state.enabled=!!on;persist();if(layer)layer.hidden=!state.enabled;toggle.textContent=state.enabled?"🐝 NANOBOTS: ON":"🐝 NANOBOTS: OFF";status.textContent=state.enabled?"Enxame ativo · mouse e touch":"Abelhas desligadas";if(state.enabled)start();else stop()}
 doc.querySelectorAll("#crypy-enxame,.crypy-bee").forEach(function(legacy){legacy.setAttribute("aria-hidden","true");legacy.style.setProperty("display","none","important");});
-const layer=doc.createElement("div");layer.id="crypy-nanobee-layer";layer.setAttribute("aria-hidden","true");layer.hidden=true;
-const beeProfiles=[
-{name:"MEL",file:"bee1.jpeg"},{name:"VIVA",file:"bee2.jpeg"},{name:"LUA",file:"bee3.jpeg"},{name:"FLOR",file:"bee4.jpeg"},{name:"FAÍSCA",file:"bee5.jpeg"},{name:"ECO",file:"bee6.jpeg"},{name:"LIA",file:"bee7.jpeg"},{name:"BIT",file:"bee8.jpeg"},{name:"PRISMA",file:"bee9.jpeg"},{name:"NOVA",file:"bee10.jpeg"},{name:"AURA",file:"bee11.jpeg"},{name:"LUCY",file:"bee12.jpeg"},{name:"BABY",file:"bee13.jpeg"}
-];
-const bees=beeProfiles.map((p,i)=>{const el=doc.createElement("img");el.className="crypy-nanobee";el.alt="";el.title=p.name+" · LVL 0–∞";el.dataset.bee=p.name;el.src="https://raw.githubusercontent.com/cryptoecrypto/WEB3.1/main/assets-bee/"+p.file;el.decoding="async";el.draggable=false;el.style.width=(i===12?8:i===11?7:6+(i%2))+"px";el.style.height="auto";el.style.maxWidth="8px";el.style.maxHeight="8px";layer.append(el);return{x:0,y:0,tx:0,ty:0,el,offset:i*1.13,speed:i===12?.11:i===11?.085:.035+(i%4)*.006,name:p.name}});
+const layer=doc.createElement("iframe");
+layer.id="crypy-nanobee-layer";
+layer.title="Enxame oficial BEE-IMUTAVEL";
+layer.setAttribute("aria-hidden","true");
+layer.tabIndex=-1;
+layer.hidden=true;
+layer.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;border:0;background:transparent;pointer-events:none;z-index:2147482500";
+layer.addEventListener("load",function(){
+ try{
+  const frameDoc=layer.contentDocument;
+  if(!frameDoc)throw new Error("documento oficial indisponível");
+  const style=frameDoc.createElement("style");
+  style.id="crypy-immutable-bee-embed-style";
+  style.textContent="html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:transparent!important}body>*{display:none!important}body>div[class*='pointer-events-none'][class*='fixed'][class*='inset-0'][class*='overflow-visible']{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:visible!important;pointer-events:none!important;z-index:2147482500!important}";
+  frameDoc.head.appendChild(style);
+ }catch(error){
+  window.__CRYPY_IMMUTABLE_BEE_ERROR__=String(error&&error.message||error);
+  if(typeof status!=="undefined")status.textContent="Não foi possível iniciar a referência BEE-IMUTAVEL.";
+ }
+});
 doc.body.append(layer);
+layer.src="/web3.1/CRYPY-BEE/BEE-IMUTAVEL.html?embed=home";
 const toggle=doc.createElement("button");toggle.id="crypy-nanobot-toggle";toggle.type="button";
 const panel=doc.createElement("section");panel.id="crypy-nanobot-panel";panel.setAttribute("aria-label","Controle dos nanobots e cursores");
 panel.innerHTML='<h3>🐝 ENXAME NANOBOT · COLMEIA</h3><p>Abelhas digitais acompanham o cursor. Desligue quando quiser.</p><div class="crypy-nanobot-row"><strong>Enxame de abelhas</strong><button id="crypy-bee-switch" type="button">LIGAR / DESLIGAR</button></div><div class="crypy-nanobot-row"><strong>12 cursores personalizados</strong><span id="crypy-cursor-current"></span></div><div class="crypy-cursor-grid" id="crypy-cursor-grid"></div><div id="crypy-nanobot-status" role="status"></div>';
@@ -45,12 +61,30 @@ const grid=panel.querySelector("#crypy-cursor-grid");
 cursors.forEach((c,i)=>{const b=doc.createElement("button");b.type="button";b.className="crypy-cursor-choice";b.setAttribute("aria-pressed",String(state.cursor===i));b.setAttribute("aria-label","Selecionar cursor "+(i+1)+": "+c.name);const icon=doc.createElement("span");icon.className="crypy-cursor-preview";icon.innerHTML=c.svg;const label=doc.createElement("span");label.textContent=(i+1)+". "+c.name;b.append(icon,label);b.addEventListener("click",()=>{state.cursor=i;persist();cursorCss();panel.querySelector("#crypy-cursor-current").textContent=c.name;grid.querySelectorAll("button").forEach((el,j)=>el.setAttribute("aria-pressed",String(j===i)));status.textContent="Cursor "+(i+1)+"/12 selecionado"});grid.append(b)});
 panel.querySelector("#crypy-cursor-current").textContent=cursors[state.cursor].name;
 let pointer={x:innerWidth/2,y:innerHeight/2,seen:true,down:false},cursorTarget={x:innerWidth/2,y:innerHeight/2},cursorPos={x:innerWidth/2,y:innerHeight/2},cursorVel={x:0,y:0},raf=0,started=false,lastFrame=0,lastPointerAt=performance.now();
-function onMove(e){if(!e)return;pointer.x=e.clientX;pointer.y=e.clientY;pointer.seen=true;lastPointerAt=performance.now();cursorTarget.x=e.clientX;cursorTarget.y=e.clientY}
+function forwardImmutablePointer(type,e){
+ try{
+  const w=layer.contentWindow;
+  if(!w)return;
+  const EventCtor=w.PointerEvent||w.MouseEvent;
+  w.dispatchEvent(new EventCtor(type,{bubbles:true,cancelable:false,clientX:e.clientX,clientY:e.clientY,pointerId:e.pointerId||1,pointerType:e.pointerType||"mouse",buttons:e.buttons||0}));
+ }catch(error){}
+}
+function onMove(e){if(!e)return;pointer.x=e.clientX;pointer.y=e.clientY;pointer.seen=true;lastPointerAt=performance.now();cursorTarget.x=e.clientX;cursorTarget.y=e.clientY;forwardImmutablePointer("pointermove",e)}
 function onPress(e){onMove(e);pointer.down=true}
 function onRelease(){pointer.down=false}
-function chooseRoamTarget(b){const pad=24;b.roamX=pad+Math.random()*Math.max(1,innerWidth-pad*2);b.roamY=pad+Math.random()*Math.max(1,innerHeight-pad*2)}
-function tick(t){if(!state.enabled){raf=0;started=false;return}if(t-lastFrame<33){raf=requestAnimationFrame(tick);return}const dt=Math.min(2,(t-lastFrame)/33||1);lastFrame=t;if(state.cursor!==0&&!cursor.hidden){const dx=cursorTarget.x-cursorPos.x,dy=cursorTarget.y-cursorPos.y;cursorVel.x=(cursorVel.x+dx*.16)*.72;cursorVel.y=(cursorVel.y+dy*.16)*.72;cursorPos.x+=cursorVel.x;cursorPos.y+=cursorVel.y;cursor.style.transform="translate3d("+(cursorPos.x-2)+"px,"+(cursorPos.y-2)+"px,0) rotate("+Math.max(-22,Math.min(22,cursorVel.x*.7))+"deg)"}if(pointer.seen){const roaming=!pointer.down&&t-lastPointerAt>1800;bees.forEach((b,i)=>{const isBaby=i===12,isLucy=i===11;let angle;if(roaming){if(!Number.isFinite(b.roamX)||Math.hypot(b.roamX-b.x,b.roamY-b.y)<22)chooseRoamTarget(b);const dx=b.roamX-b.x,dy=b.roamY-b.y,dist=Math.max(1,Math.hypot(dx,dy)),step=(.85+(i%4)*.14)*dt;b.x+=dx/dist*Math.min(step,dist);b.y+=dy/dist*Math.min(step,dist);angle=Math.atan2(dy,dx)}else{angle=t*.001*(pointer.down?1.25:.7+i*.09)+b.offset;const radius=isBaby?0:isLucy?38:(pointer.down?62+i*5:48+i*5);b.tx=pointer.x+Math.cos(angle)*radius-(isBaby?0:10);b.ty=pointer.y+Math.sin(angle*1.17)*radius*.62-(isBaby?0:10);b.x+=(b.tx-b.x)*Math.min(.24,b.speed*dt);b.y+=(b.ty-b.y)*Math.min(.24,b.speed*dt);b.roamX=NaN;b.roamY=NaN}b.el.style.transform="translate3d("+b.x+"px,"+b.y+"px,0) rotate("+(Math.sin(angle)*13)+"deg)"})}raf=requestAnimationFrame(tick)}
-function start(){if(started||!state.enabled)return;started=true;lastFrame=0;lastPointerAt=performance.now();if(!pointer.seen){pointer.x=innerWidth*.5;pointer.y=innerHeight*.5;pointer.seen=true}bees.forEach(b=>{b.x=pointer.x;b.y=pointer.y;b.tx=pointer.x;b.ty=pointer.y;b.roamX=NaN;b.roamY=NaN});raf=requestAnimationFrame(tick)}
+function tick(t){
+ if(!state.enabled){raf=0;started=false;return}
+ if(t-lastFrame<33){raf=requestAnimationFrame(tick);return}
+ const dt=Math.min(2,(t-lastFrame)/33||1);lastFrame=t;
+ if(state.cursor!==0&&!cursor.hidden){
+  const dx=cursorTarget.x-cursorPos.x,dy=cursorTarget.y-cursorPos.y;
+  cursorVel.x=(cursorVel.x+dx*.16)*.72;cursorVel.y=(cursorVel.y+dy*.16)*.72;
+  cursorPos.x+=cursorVel.x;cursorPos.y+=cursorVel.y;
+  cursor.style.transform="translate3d("+(cursorPos.x-2)+"px,"+(cursorPos.y-2)+"px,0) rotate("+Math.max(-22,Math.min(22,cursorVel.x*.7))+"deg)"
+ }
+ raf=requestAnimationFrame(tick)
+}
+function start(){if(started||!state.enabled)return;started=true;lastFrame=0;lastPointerAt=performance.now();raf=requestAnimationFrame(tick)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;started=false}
 doc.addEventListener("pointermove",onMove,{passive:true});doc.addEventListener("pointerdown",onPress,{passive:true});doc.addEventListener("pointerup",onRelease,{passive:true});doc.addEventListener("pointercancel",onRelease,{passive:true});
 doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else if(state.enabled)start()});
