@@ -4,7 +4,7 @@
  if(window.__CRYPY_BACK_BUTTON_V1__) return;
  window.__CRYPY_BACK_BUTTON_V1__=true;
  function mount(){
-  var path=window.location.pathname.replace(/\\/+$/, "") || "/";
+  var path=window.location.pathname.replace(/\/+$/, "") || "/";
   if(path==="/" || path.toLowerCase()==="/index.html") return;
   if(!document.body || document.getElementById("crypy-global-back")) return;
   var style=document.createElement("style");
