@@ -14,11 +14,6 @@ export const BEE_IDENTITIES = [
   ['abe-13', 'BABY'],
 ].map(([id, name]) => ({ id, name, group: 'bee', transport: 'local-browser-only', roundTripVerified: false }));
 
-export const CORE_PARTICIPANTS = [
-  { id: 'baby', name: 'BABY V13', group: 'core', transport: 'local-server', roundTripVerified: false },
-  { id: 'lucy-defender', name: 'LUCY-DEFENDER', group: 'defense', transport: 'pending-independent-endpoint', roundTripVerified: false },
-];
-
 export function buildMeshStatus(registryAgents = []) {
   const byId = new Map(registryAgents.map((agent) => [agent.id, agent]));
   const agents = OFFICIAL_AGENT_IDS.map((id) => {
@@ -37,37 +32,43 @@ export function buildMeshStatus(registryAgents = []) {
     };
   });
 
+  // A abelha BABY (abe-13) é a identidade visual/especializada do mesmo núcleo BABY,
+  // não um 28º participante independente.
   const bees = BEE_IDENTITIES.map((bee) => ({
     ...bee,
     operational: false,
-    note: 'Motor cognitivo local no navegador; não possui transporte servidor-servidor comprovado.',
+    note: bee.id === 'abe-13'
+      ? 'Identidade de abelha associada ao núcleo BABY; não é um participante de rede separado.'
+      : 'Motor cognitivo local no navegador; não possui transporte servidor-servidor comprovado.',
   }));
 
+  const beeOnly = bees.filter((bee) => bee.id !== 'abe-13');
   const participants = [
-    { ...CORE_PARTICIPANTS[0], operational: true, note: 'Núcleo local do servidor disponível; conectividade externa não inferida.' },
+    { id: 'baby', name: 'BABY V13', group: 'core', beeAlias: 'abe-13', transport: 'local-server', roundTripVerified: false, operational: true, note: 'Núcleo local do servidor disponível; conectividade externa não inferida.' },
     ...agents,
-    ...bees,
-    { ...CORE_PARTICIPANTS[1], operational: false, note: 'Endpoint independente da LUCY ainda não configurado/verificado.' },
+    ...beeOnly,
+    { id: 'lucy-defender', name: 'LUCY-DEFENDER', group: 'defense', transport: 'pending-independent-endpoint', roundTripVerified: false, operational: false, note: 'Endpoint independente da LUCY ainda não configurado/verificado.' },
   ];
 
-  const verified = participants.filter((participant) => participant.roundTripVerified).length;
   return {
     version: '1.0.0',
     mode: 'HONEST_CONNECTIVITY_DIAGNOSTIC',
     participantCount: participants.length,
-    expected: { agents: 13, bees: 13, core: 1, independentDefense: 1 },
+    expected: { agents: 13, bees: 13, core: 1, independentDefense: 1, uniqueParticipants: 27 },
     counts: {
       agents: agents.length,
       bees: bees.length,
       connected: participants.filter((participant) => participant.operational).length,
-      roundTripVerified: verified,
+      roundTripVerified: participants.filter((participant) => participant.roundTripVerified).length,
       pending: participants.filter((participant) => !participant.operational).length,
     },
     communicationRule: 'Nenhum participante é declarado comunicante sem transporte e confirmação de ida-e-volta.',
     participants,
+    beeIdentities: bees,
     blockers: [
       'Os 13 agentes oficiais ainda não estão todos cadastrados no registro operacional do servidor.',
-      'As 13 abelhas usam memória/motor local do navegador; falta adaptador autenticado para o barramento do servidor.',
+      'As 12 abelhas especialistas usam memória/motor local do navegador; falta adaptador autenticado para o barramento do servidor.',
+      'A identidade BABY da abelha abe-13 é um alias do núcleo BABY, não uma conexão separada.',
       'A LUCY-DEFENDER precisa de endpoint independente e autenticado.',
       'NEXUS precisa de integração própria; o papel de coordenador não prova conexão.',
       'É necessário executar teste de mensagem e resposta para cada participante.',
