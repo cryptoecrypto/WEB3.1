@@ -1,0 +1,47 @@
+name: CRYPY Hive Evolution Panel Validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/crypy-hive-evolution-control.js"
+      - "assets/crypy-hive-evolution-control.css"
+      - "assets/crypy-bee-registry.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "web3.1/assets/js/crypy-global-nav.js"
+      - "docs/PAINEL-GLOBAL-EVOLUCAO-COLMEIA.md"
+      - ".github/workflows/crypy-hive-evolution-panel.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        run: |
+          node --check assets/crypy-hive-evolution-control.js
+          node --check assets/crypy-bee-registry.js
+          node --check assets/crypy-nanobee-cognition.v1.js
+          node --check web3.1/assets/js/crypy-global-nav.js
+      - name: Validate official bee roster and safe backend boundary
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const registry = JSON.parse(fs.readFileSync('assets/crypy-bee-registry.v1.json', 'utf8'));
+          const panel = fs.readFileSync('assets/crypy-hive-evolution-control.js', 'utf8');
+          const nav = fs.readFileSync('web3.1/assets/js/crypy-global-nav.js', 'utf8');
+          const cognition = fs.readFileSync('assets/crypy-nanobee-cognition.v1.js', 'utf8');
+          const ids = registry.swarm.identities.map(x => x.id);
+          const names = registry.swarm.identities.map(x => x.name);
+          if (ids.length !== 13 || new Set(ids).size !== 13) throw new Error('Registro precisa ter 13 identidades únicas.');
+          if (names[0] !== 'MEL' || names[1] !== 'VIVA' || names[2] !== 'LUA' || names[3] !== 'FLOR' || names[4] !== 'FAÍSCA' || names[5] !== 'ECO' || names[6] !== 'LIA' || names[7] !== 'BIT') throw new Error('Ordem oficial das abelhas divergente.');
+          if (!cognition.includes('creativePlan:creativePlan') || !cognition.includes('runResilient:runResilient') || !cognition.includes('fallbackAuthorized!==true')) throw new Error('Motores de criatividade/resiliência ou autorização explícita ausentes.');
+          if (!nav.includes('crypy-hive-evolution-control.js') || !nav.includes('crypy-bee-registry.js')) throw new Error('Painel/registro ausente do carregador global.');
+          if (panel.includes('/api/colmeia/global/status') || panel.includes('/api/colmeia/global/bees/')) throw new Error('Painel não pode chamar endpoints BABY ainda não comprovados.');
+          if (!panel.includes('Sincronização persistente bloqueada')) throw new Error('Limite de sincronização não está explícito.');
+          if (!panel.includes('cognition.motorMatrix()') || !panel.includes('INSTÂNCIAS REGISTRADAS')) throw new Error('Painel não exibe a matriz real dos motores por abelha.');
+          console.log('PASS: 13 identidades; ordem oficial; painel global carregado; endpoints BABY não implementados bloqueados.');
+          NODE
