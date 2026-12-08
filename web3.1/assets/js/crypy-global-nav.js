@@ -40,7 +40,7 @@
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-theme-sync-v2");
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-layout-organized-v1");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
-  var homePath = window.location.pathname.replace(/\\/+$/, "") || "/";
+  var homePath = window.location.pathname.replace(/\/+$/, "") || "/";
   if (homePath !== "/" && homePath.toLowerCase() !== "/index.html") {
     addScript("crypy-global-back-runtime-v1", "/assets/crypy-back-button.js?v=20261207-back-all-except-home-v2");
   }
