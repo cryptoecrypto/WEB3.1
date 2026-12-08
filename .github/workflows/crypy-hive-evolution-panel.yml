@@ -5,6 +5,9 @@ on:
     paths:
       - "assets/crypy-hive-evolution-control.js"
       - "assets/crypy-hive-evolution-control.css"
+      - "assets/crypy-hive-life.v1.js"
+      - "assets/crypy-repository-study.v1.json"
+      - "assets/crypy-nanobee-swarm-runtime.v1.js"
       - "assets/crypy-bee-registry.js"
       - "assets/crypy-bee-registry.v1.json"
       - "web3.1/assets/js/crypy-global-nav.js"
@@ -23,6 +26,9 @@ jobs:
       - name: Validate JavaScript syntax
         run: |
           node --check assets/crypy-hive-evolution-control.js
+          node --check assets/crypy-hive-life.v1.js
+          node --check assets/crypy-nanobee-cognition.v1.js
+          node --check assets/crypy-nanobee-swarm-runtime.v1.js
           node --check assets/crypy-bee-registry.js
           node --check assets/crypy-nanobee-cognition.v1.js
           node --check web3.1/assets/js/crypy-global-nav.js
@@ -34,14 +40,21 @@ jobs:
           const panel = fs.readFileSync('assets/crypy-hive-evolution-control.js', 'utf8');
           const nav = fs.readFileSync('web3.1/assets/js/crypy-global-nav.js', 'utf8');
           const cognition = fs.readFileSync('assets/crypy-nanobee-cognition.v1.js', 'utf8');
+          const life = fs.readFileSync('assets/crypy-hive-life.v1.js', 'utf8');
+          const swarm = fs.readFileSync('assets/crypy-nanobee-swarm-runtime.v1.js', 'utf8');
+          const study = JSON.parse(fs.readFileSync('assets/crypy-repository-study.v1.json', 'utf8'));
           const ids = registry.swarm.identities.map(x => x.id);
           const names = registry.swarm.identities.map(x => x.name);
           if (ids.length !== 13 || new Set(ids).size !== 13) throw new Error('Registro precisa ter 13 identidades únicas.');
           if (names[0] !== 'MEL' || names[1] !== 'VIVA' || names[2] !== 'LUA' || names[3] !== 'FLOR' || names[4] !== 'FAÍSCA' || names[5] !== 'ECO' || names[6] !== 'LIA' || names[7] !== 'BIT') throw new Error('Ordem oficial das abelhas divergente.');
+          if (!life.includes('SAME_ORIGIN_BROWSER_TABS') || !life.includes('LUCY_REVIEW')) throw new Error('Barramento local e gate independente LUCY ausentes.');
+          if (!swarm.includes('nanobot:2197,total:2379') || !swarm.includes('MOTORS_PER_UNIT=13')) throw new Error('Topologia 2379 x 13 divergente.');
+          if (study.repositories.length !== 9 || !study.repositories.some(x => x.name === 'LUCY-DEFENDER')) throw new Error('Inventário de repositórios incompleto.');
+          if (study.status.full_content_index !== 'NOT_RUN' || study.status.persistent_cross_device_sync !== 'NOT_IMPLEMENTED') throw new Error('Status de estudo/sincronização não pode ser falsamente declarado.');
           if (!cognition.includes('creativePlan:creativePlan') || !cognition.includes('runResilient:runResilient') || !cognition.includes('fallbackAuthorized!==true')) throw new Error('Motores de criatividade/resiliência ou autorização explícita ausentes.');
-          if (!nav.includes('crypy-hive-evolution-control.js') || !nav.includes('crypy-bee-registry.js')) throw new Error('Painel/registro ausente do carregador global.');
+          if (!nav.includes('crypy-hive-life.v1.js') || !nav.includes('crypy-hive-evolution-control.js') || !nav.includes('crypy-bee-registry.js')) throw new Error('Painel/registro ausente do carregador global.');
           if (panel.includes('/api/colmeia/global/status') || panel.includes('/api/colmeia/global/bees/')) throw new Error('Painel não pode chamar endpoints BABY ainda não comprovados.');
           if (!panel.includes('Sincronização persistente bloqueada')) throw new Error('Limite de sincronização não está explícito.');
           if (!panel.includes('cognition.motorMatrix()') || !panel.includes('INSTÂNCIAS REGISTRADAS')) throw new Error('Painel não exibe a matriz real dos motores por abelha.');
-          console.log('PASS: 13 identidades; ordem oficial; painel global carregado; endpoints BABY não implementados bloqueados.');
+          console.log('PASS: 13 identidades; topologia 2379 x 13; barramento local; inventário read-only; Lucy independente; sem falsa sincronização remota.');
           NODE
