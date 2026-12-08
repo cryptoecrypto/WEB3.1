@@ -87,6 +87,8 @@
         });
         if(visibleParent!==root)visibleParent.files.push({name:fileName,path:entry.path});
       });
+    const indexFolder=ensureFolder(root,"INDEX PRINCIPAIS","");
+    ["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"].forEach(name=>indexFolder.files.push({name,path:name}));
     return root;
   }
   function renderNodes(parent,container){
