@@ -12,6 +12,7 @@ on:
       - "assets/crypy-bee-registry.v1.json"
       - "web3.1/assets/js/crypy-global-nav.js"
       - "docs/PAINEL-GLOBAL-EVOLUCAO-COLMEIA.md"
+      - "docs/ESTUDO-INICIAL-REPOSITORIOS-COLMEIA-2026-12-08.md"
       - ".github/workflows/crypy-hive-evolution-panel.yml"
 permissions:
   contents: read
@@ -30,7 +31,6 @@ jobs:
           node --check assets/crypy-nanobee-cognition.v1.js
           node --check assets/crypy-nanobee-swarm-runtime.v1.js
           node --check assets/crypy-bee-registry.js
-          node --check assets/crypy-nanobee-cognition.v1.js
           node --check web3.1/assets/js/crypy-global-nav.js
       - name: Validate official bee roster and safe backend boundary
         run: |
