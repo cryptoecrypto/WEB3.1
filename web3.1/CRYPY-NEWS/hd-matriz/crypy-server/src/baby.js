@@ -67,12 +67,12 @@ export async function createBaby(overrides = {}) {
   }
 
   async function status() {
-    const [ledgerStatus, auditV, idx, roots, squadron, busV] = await Promise.all([
-      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(),
+    const [ledgerStatus, auditV, idx, roots, squadron, busV, busMessages] = await Promise.all([
+      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(), bus.messages(),
     ]);
     const latestManifest = await vault.latest();
     const vaultV = latestManifest ? await vault.verify(latestManifest.id, { quiet: true }) : { ok: false, reason: 'cofre vazio' };
-    const mesh = buildMeshStatus(squadron);
+    const mesh = buildMeshStatus(squadron, busMessages);
     return {
       version: VERSION, startedAt, now: nowIso(), principle: PRINCIPLE,
       capabilities: ledgerStatus,
