@@ -21,7 +21,7 @@
   var output=el("pre",{class:"crypy-hive-output","aria-live":"polite"},"Os resultados e estados reais aparecerão aqui.");
   var roster=el("div",{class:"crypy-hive-roster"});
   var recipients=el("div",{class:"crypy-hive-recipients"});
-  var note=el("p",{class:"crypy-hive-note"},"Cada uma das 13 abelhas recebe 13 motores próprios (169 instâncias registradas): criatividade, resiliência, memória, aprendizagem, raciocínio, planejamento, percepção, comunicação, colaboração, adaptação, verificação, defesa/segurança e evolução. Os motores locais são determinísticos; consultas generativas usam o modelo central BABY, não 13 LLMs independentes. Aprendizagem persistente exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
+  var note=el("p",{class:"crypy-hive-note"},"Cada uma das 2.379 unidades da Colmeia recebe 13 motores lógicos (30.927 atribuições): criatividade, resiliência, memória, aprendizagem, raciocínio, planejamento, percepção, comunicação, colaboração, adaptação, verificação, defesa/segurança e evolução. Os motores locais são determinísticos; consultas generativas usam o modelo central BABY, não 13 LLMs independentes. Aprendizagem persistente exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
   function show(message,data){status.textContent=message;if(data)output.textContent=JSON.stringify(data,function(k,v){if(k==="reply"&&typeof v==="string"&&v.length>1800)return v.slice(0,1800)+"…";return v;},2);}
   function busy(btn,value){[connect,plan,analyze].forEach(function(b){b.disabled=value;});if(btn)btn.textContent=value?"PROCESSANDO…":btn.dataset.label;}
   [connect,plan,analyze].forEach(function(b){b.dataset.label=b.textContent;});
@@ -85,9 +85,9 @@
   var agents=["ALICE","DOLA","CHAT","MINI","NEXUS","SVT","UNION","HERA","COSMOS","BNB","CRYPYCOIN","ICP","SHIBA INU"];
   agents.forEach(function(a){recipients.append(el("span",{class:"crypy-hive-agent"},a));});
   hive.stats().then(function(s){
-   [["ABELHAS",13],["MOTORES",hive.motorStatus().totalInstances],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
+   [["ABELHAS PRINCIPAIS",13],["UNIDADES TOTAIS",hive.motorStatus().totalUnits],["MOTORES LÓGICOS",hive.motorStatus().totalInstances],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
   }).catch(function(){});
-  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"13 INTELIGÊNCIAS · 169 MOTORES REGISTRADOS"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
+  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"2.379 UNIDADES · 30.927 ATRIBUIÇÕES DE MOTORES (13 POR UNIDADE)"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
   actions.append(connect,plan,analyze);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
