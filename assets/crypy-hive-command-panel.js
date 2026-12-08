@@ -18,13 +18,14 @@
   var connect=el("button",{type:"button",class:"crypy-hive-btn"},"VERIFICAR BABY V13");
   var plan=el("button",{type:"button",class:"crypy-hive-btn"},"PLANEJAR 13 AGENTES");
   var analyze=el("button",{type:"button",class:"crypy-hive-btn primary"},"ANALISAR COM 13 ABELHAS");
+  var whole=el("button",{type:"button",class:"crypy-hive-btn primary"},"CICLO COMPLETO · BABY + 13 AGENTES + 13 ABELHAS");
   var output=el("pre",{class:"crypy-hive-output","aria-live":"polite"},"Os resultados e estados reais aparecerão aqui.");
   var roster=el("div",{class:"crypy-hive-roster"});
   var recipients=el("div",{class:"crypy-hive-recipients"});
   var note=el("p",{class:"crypy-hive-note"},"Cada uma das 2.379 unidades da Colmeia recebe 13 motores lógicos (30.927 atribuições): criatividade, resiliência, memória, aprendizagem, raciocínio, planejamento, percepção, comunicação, colaboração, adaptação, verificação, defesa/segurança e evolução. Os motores locais são determinísticos; consultas generativas usam o modelo central BABY, não 13 LLMs independentes. Aprendizagem persistente exige confirmação. LUCY vice-líder não substitui LUCY-DEFENDER, sentinela independente.");
   function show(message,data){status.textContent=message;if(data)output.textContent=JSON.stringify(data,function(k,v){if(k==="reply"&&typeof v==="string"&&v.length>1800)return v.slice(0,1800)+"…";return v;},2);}
-  function busy(btn,value){[connect,plan,analyze].forEach(function(b){b.disabled=value;});if(btn)btn.textContent=value?"PROCESSANDO…":btn.dataset.label;}
-  [connect,plan,analyze].forEach(function(b){b.dataset.label=b.textContent;});
+  function busy(btn,value){[connect,plan,analyze,whole].forEach(function(b){b.disabled=value;});if(btn)btn.textContent=value?"PROCESSANDO…":btn.dataset.label;}
+  [connect,plan,analyze,whole].forEach(function(b){b.dataset.label=b.textContent;});
   connect.addEventListener("click",function(){
    busy(connect,true);show("Verificando servidor e sessão BABY…");
    hive.connectBaby().then(function(r){show(r.connected?"BABY conectado com sessão autenticada.":r.serverReachable?"Servidor BABY alcançável; sessão não autenticada.":"BABY indisponível.",r);})
@@ -42,6 +43,16 @@
    busy(analyze,true);show("Colmeia em análise: 13 consultas sequenciais ao BABY…");
    hive.analyzeHive(q,{confirmBeeInference:true}).then(function(r){show("Análise das 13 abelhas concluída. Planejamento dos agentes incluído; LUCY não foi consultada.",r);})
    .catch(function(e){show("Análise não concluída: "+e.message);}).finally(function(){busy(null,false);});
+  });
+  whole.addEventListener("click",function(){
+   var q=question.value.trim();if(!q){show("Digite uma solicitação antes de iniciar o ciclo completo.");return;}
+   var ok=window.confirm("CICLO COMPLETO: até 13 consultas das abelhas + execução dos 13 agentes oficiais em lotes + gravação de conhecimento na memória BABY. Pode consumir cota do modelo. A LUCY-DEFENDER continuará pendente até existir endpoint independente. Confirma?");
+   if(!ok)return;
+   busy(whole,true);show("Iniciando ciclo coordenado BABY + 13 agentes + 13 abelhas. LUCY será reportada sem simulação…");
+   hive.exchangeWholeColony(q,{confirmWholeColony:true,authorized:true,confirmCost:true}).then(function(r){
+    show("Ciclo coordenado finalizado. Confira os estados individuais, falhas e a integração pendente da LUCY.",r);
+   }).catch(function(e){show("Ciclo completo não iniciado/concluído: "+e.message);})
+    .finally(function(){busy(null,false);});
   });
   hive.identities().forEach(function(b){
    var card=el("article",{class:"crypy-hive-bee"});
@@ -88,7 +99,7 @@
    [["ABELHAS PRINCIPAIS",13],["UNIDADES TOTAIS",hive.motorStatus().totalUnits],["MOTORES LÓGICOS",hive.motorStatus().totalInstances],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
   }).catch(function(){});
   root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"2.379 UNIDADES · 30.927 ATRIBUIÇÕES DE MOTORES (13 POR UNIDADE)"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
-  actions.append(connect,plan,analyze);
+  actions.append(connect,plan,analyze,whole);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
  var observer=new MutationObserver(function(){if(document.getElementById("crypy-hive-command-root")){observer.disconnect();boot();}});
