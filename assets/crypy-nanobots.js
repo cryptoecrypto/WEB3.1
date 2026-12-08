@@ -58,7 +58,7 @@ function tokenSvg(symbol,color){const label=symbol==="USDT"?"₮":symbol==="BTC"
 const tokenSources=bees.map((b,i)=>{const symbol=i<5?"BTC":i<9?"ETH":"USDT";const color=tokenColors[symbol];return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(tokenSvg(symbol,color))});
 let showingTokens=false;
 function setTokenMode(on){if(showingTokens===on)return;showingTokens=on;bees.forEach((b,i)=>{b.el.src=on?tokenSources[i]:originalBeeSources[i];b.el.style.objectFit="contain";b.el.style.width=on?"9px":"";b.el.style.height=on?"9px":"";b.el.style.maxWidth=on?"9px":"";b.el.style.maxHeight=on?"9px":"";b.el.dataset.token=on?(i<5?"BTC":i<9?"ETH":"USDT"):"";});layer.dataset.phase=on?"tokens":"bees"}
-function shapePoint(shape,i,n,t){const a=(i/n)*Math.PI*2,centerX=innerWidth*.5,centerY=innerHeight*.5,scale=Math.max(34,Math.min(innerWidth,innerHeight)*.22);let x=0,y=0;
+function shapePoint(shape,i,n,t){const a=(i/n)*Math.PI*2,u=i/(n-1||1),centerX=innerWidth*.5,centerY=innerHeight*.5,scale=Math.max(34,Math.min(innerWidth,innerHeight)*.22);let x=0,y=0;
 if(shape==="orbit"){x=Math.cos(a+t*.0005)*scale;y=Math.sin(a+t*.0005)*scale*.62}
 else if(shape==="spiral"){const r=scale*(.15+.85*i/Math.max(1,n-1));x=Math.cos(a*2+t*.0004)*r;y=Math.sin(a*2+t*.0004)*r*.7}
 else if(shape==="wave"){x=(i/(n-1||1)-.5)*scale*2;y=Math.sin(i*.9+t*.002)*scale*.45}
