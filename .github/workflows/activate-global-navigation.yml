@@ -1,4 +1,4 @@
-name: CRYPY — ativar navegação em todas as páginas públicas
+name: CRYPY — preparar navegação global em PR
 on:
   push:
     branches: [main]
@@ -11,6 +11,7 @@ on:
       - "web3.1/scripts/sincronizar-crypy-global.mjs"
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   sync-public-pages:
     runs-on: ubuntu-latest
@@ -23,23 +24,33 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Validar sintaxe do sincronizador
         run: node --check scripts/sincronizar-crypy-global.mjs
-      - name: Aplicar navegação global em todas as páginas HTML públicas
+      - name: Aplicar navegação global às páginas HTML elegíveis
         run: node scripts/sincronizar-crypy-global.mjs --apply
-      - name: Registrar sincronização sem tocar na HOME oficial
-        run: |
-          git -C .. diff --exit-code HEAD -- index.html
-          git -C .. config user.name "github-actions[bot]"
-          git -C .. config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C .. add -A
-          if git -C .. diff --cached --quiet; then
-            echo "Nenhuma alteração de navegação pendente."
-          else
-            git -C .. commit -m "CRYPY: aplicar navegação global às páginas públicas [skip ci]"
-            git -C .. push origin main
-          fi
+      - name: Proteger a HOME oficial
+        run: git -C .. diff --exit-code HEAD -- index.html
+      - name: Abrir PR para revisão das páginas afetadas
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/global-navigation-sync
+          delete-branch: false
+          commit-message: "CRYPY: aplicar navegação global às páginas públicas"
+          title: "CRYPY: sincronizar navegação global nas páginas públicas"
+          body: |
+            ## Objetivo
+            Aplicar o carregador global às páginas HTML elegíveis do WEB3.1.
+
+            ## Salvaguardas
+            - A index.html oficial deve permanecer intocada.
+            - O sincronizador mantém suas exclusões de caminhos internos e arquivos protegidos.
+            - Nenhuma alteração é enviada diretamente para main.
+            - Este PR precisa de revisão do diff e dos testes antes de merge.
+
+            ## Revisão obrigatória
+            Conferir quantidade e lista de HTMLs alterados, ausência de scripts duplicados e preservação da HOME.
+          labels: "automation,web3.1"
