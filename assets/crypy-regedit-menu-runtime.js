@@ -64,8 +64,8 @@
   };
   function buildTree(entries){
     const root={name:"",path:"",children:new Map(),files:[]};
-    const hidden=/(^|\\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\\.git)(\\/|$)/i;
-    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path)&&!hidden.test(e.path));
+    const hidden=/(^|\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\.git)(\/|$)/i;
+    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path)&&!hidden.test(e.path));
     const ensureFolder=(parent,name,path)=>{
       if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
       return parent.children.get(name);
@@ -89,7 +89,7 @@
     return root;
   }
   function renderNodes(parent,container){
-    const nodes=Array.from(parent.children.values()).sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+    const nodes=Array.from(parent.children.values()).sort((a,b)=>a.name==="INDEX PRINCIPAIS"?-1:b.name==="INDEX PRINCIPAIS"?1:a.name.localeCompare(b.name,"pt-BR"));
     if(!nodes.length){container.innerHTML='<div class="crypy-tree-empty-v2">Nenhuma pasta com inicial maiúscula neste nível</div>';return;}
     nodes.forEach(node=>{
       const row=document.createElement("div");row.className="crypy-tree-row-v2";
