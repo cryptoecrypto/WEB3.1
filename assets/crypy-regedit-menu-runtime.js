@@ -8,10 +8,10 @@
   const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261207-folder-access-v2";
   const style = document.createElement("style");
   style.textContent = `
-    #crypy-nav-launcher-v2{position:fixed;right:16px;top:16px;z-index:2147483000;display:flex;gap:8px}
+    #crypy-nav-launcher-v2{position:fixed;left:16px;right:16px;top:12px;z-index:2147483000;display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}
     .crypy-nav-btn-v2{border:1px solid #00ff88;border-radius:10px;background:#06110c;color:#eafff2;padding:10px 14px;font:900 11px/1.2 Michroma,system-ui,sans-serif;letter-spacing:.1em;box-shadow:0 0 18px #00ff8840;cursor:pointer}
     #crypy-menu-open-v2{background:#f5c400;color:#090909;border-color:#ffe56a;box-shadow:0 0 20px #f5c40055}
-    #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{position:fixed;z-index:2147482999;top:64px;bottom:16px;width:min(360px,calc(100vw - 28px));overflow:auto;background:#050b08f5;color:#eafff2;border:1px solid #00ff8877;border-radius:14px;box-shadow:0 18px 60px #000c;padding:14px;font:12px/1.45 Michroma,system-ui,sans-serif;display:none;backdrop-filter:blur(12px)}
+    #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{position:fixed;z-index:2147482999;top:68px;bottom:86px;width:calc(50vw - 24px);max-width:760px;min-width:300px;overflow:auto;background:#050b08f5;color:#eafff2;border:1px solid #00ff8877;border-radius:14px;box-shadow:0 18px 60px #000c;padding:14px;font:12px/1.45 Michroma,system-ui,sans-serif;display:none;backdrop-filter:blur(12px)}
     #crypy-regedit-panel-v2{left:14px}#crypy-main-menu-panel-v2{right:14px;border-color:#f5c40099}
     .crypy-panel-title-v2{color:#00ff88;font-weight:900;letter-spacing:.12em;margin:2px 0 12px}
     #crypy-main-menu-panel-v2 .crypy-panel-title-v2{color:#ffe16a}
@@ -28,9 +28,17 @@
     .crypy-menu-link-v2:hover,.crypy-tree-name-v2:hover{color:#00ff88}
     .crypy-menu-meta-v2{font-size:10px;color:#91a99a;padding:5px 8px}
     @media(max-width:767px){
-      #crypy-nav-launcher-v2{top:auto;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));flex-direction:column}
-      .crypy-nav-btn-v2{padding:11px 13px}
-      #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{top:12px;bottom:145px;width:min(360px,calc(100vw - 24px))}
+      #crypy-nav-launcher-v2{left:8px;right:8px;top:8px;bottom:auto;gap:6px;flex-direction:row}
+      .crypy-nav-btn-v2{padding:9px 10px;font-size:9px}
+      #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{top:58px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:calc(50vw - 14px);min-width:0;max-width:none;padding:9px}
+      #crypy-regedit-panel-v2{left:8px;right:auto}
+      #crypy-main-menu-panel-v2{right:8px;left:auto}
+      .crypy-tree-name-v2{font-size:9px}
+      .crypy-menu-link-v2{font-size:10px;padding:7px}
+    }
+    @media(max-width:380px){
+      #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{width:calc(50vw - 12px);padding:7px}
+      .crypy-panel-title-v2{font-size:10px}
     }
   `;
   document.head.appendChild(style);
@@ -47,8 +55,8 @@
   document.body.append(launcher,menu,tree);
 
   const closePanels=()=>{menu.style.display="none";tree.style.display="none";};
-  document.getElementById("crypy-menu-open-v2").addEventListener("click",()=>{const open=menu.style.display!=="block";closePanels();menu.style.display=open?"block":"none";});
-  document.getElementById("crypy-tree-open-v2").addEventListener("click",()=>{const open=tree.style.display!=="block";closePanels();tree.style.display=open?"block":"none";});
+  document.getElementById("crypy-menu-open-v2").addEventListener("click",()=>{menu.style.display=menu.style.display==="block"?"none":"block";});
+  document.getElementById("crypy-tree-open-v2").addEventListener("click",()=>{tree.style.display=tree.style.display==="block"?"none":"block";});
 
   const startsUpper=value=>{
     const first=Array.from(value||"")[0]||"";
