@@ -9,6 +9,8 @@
   if(!window.CRYPY_NANOBEE_COGNITION){setTimeout(boot,250);return;}
   var hive=window.CRYPY_NANOBEE_COGNITION;
   root.replaceChildren();
+  var motorRoot=el("section",{id:"crypy-nanobee-motors-root"});
+  motorRoot.append(el("p",{class:"crypy-motors-loading"},"Carregando os 169 motores locais…"));
   var status=el("div",{class:"crypy-hive-status","aria-live":"polite"},"BABY: aguardando verificação");
   var stats=el("div",{class:"crypy-hive-stats"});
   var question=el("textarea",{class:"crypy-hive-question",rows:"3",maxlength:"6000",placeholder:"Digite a solicitação que será analisada pela Colmeia..."});
@@ -60,8 +62,10 @@
   hive.stats().then(function(s){
    [["ABELHAS",13],["MEMÓRIAS LOCAIS",s.totalMemories],["CHAMADAS BABY",s.networkCalls]].forEach(function(x){var item=el("div",{class:"crypy-hive-stat"});item.append(el("small",{},x[0]),el("strong",{},String(x[1])));stats.append(item);});
   }).catch(function(){});
-  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"13 INTELIGÊNCIAS NANOBOT"),roster,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
+  root.append(status,stats,el("h4",{},"SOLICITAÇÃO"),question,actions,note,el("h4",{},"13 INTELIGÊNCIAS NANOBOT"),roster,el("h4",{},"LEGION-CONECT · 13 MOTORES POR ABELHA"),motorRoot,el("h4",{},"LUCY · DEFESA INDEPENDENTE"),recipients,el("h4",{},"RETORNO E EVIDÊNCIAS"),output);
   actions.append(connect,plan,analyze);
+  function activateMotors(){if(window.CRYPY_NANOBEE_MOTORS_V1){motorRoot.replaceChildren();window.CRYPY_NANOBEE_MOTORS_V1.mount(motorRoot,hive);return;}var script=document.createElement("script");script.src="/assets/crypy-nanobee-motors.v1.js?v=20261207-legion-13x13";script.onload=activateMotors;script.onerror=function(){motorRoot.textContent="Falha ao carregar o motor LEGION-CONECT. Os motores não foram ativados.";};document.head.appendChild(script);}
+  activateMotors();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
  var observer=new MutationObserver(function(){if(document.getElementById("crypy-hive-command-root")){observer.disconnect();boot();}});
