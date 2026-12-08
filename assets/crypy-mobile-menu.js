@@ -14,7 +14,7 @@
     { label: "GAMES", icon: "▣", href: "/web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html" },
     { label: "MUSEU", icon: "▧", href: "/web3.1/MUSEU-DIGITAL/museu-digital-live.html" },
     { label: "CRYPY COIN", icon: "◉", href: "/web3.1/CRYPY-COIN/Crypy-Coin.html" },
-    { label: "SEGURANÇA", icon: "⬟", action: "security" },
+    { label: "SEGURANÇA", icon: "⬟", href: "/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html" },
     { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" }
   ];
 
@@ -104,8 +104,10 @@
       const panel = document.getElementById("crypy-settings-hub");
       if (settings && panel) {
         if (panel.dataset.open !== "true") settings.click();
-        const leaf = panel.querySelector('[data-settings-item="themes"]');
-        if (leaf) leaf.click();
+        if (item.action === "themes") {
+          const leaf = panel.querySelector('[data-settings-item="themes"]');
+          if (leaf) leaf.click();
+        }
         return true;
       }
       return false;
