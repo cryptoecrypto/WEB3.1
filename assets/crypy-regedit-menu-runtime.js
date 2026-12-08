@@ -11,8 +11,8 @@
     #crypy-nav-launcher-v2{position:fixed;left:16px;right:16px;top:12px;z-index:2147483000;display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}
     .crypy-nav-btn-v2{border:1px solid #00ff88;border-radius:10px;background:#06110c;color:#eafff2;padding:10px 14px;font:900 11px/1.2 Michroma,system-ui,sans-serif;letter-spacing:.1em;box-shadow:0 0 18px #00ff8840;cursor:pointer}
     #crypy-menu-open-v2{background:#f5c400;color:#090909;border-color:#ffe56a;box-shadow:0 0 20px #f5c40055}
-    #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{position:fixed;z-index:2147482999;top:68px;bottom:86px;width:calc(50vw - 24px);max-width:760px;min-width:300px;overflow:auto;background:#050b08f5;color:#eafff2;border:1px solid #00ff8877;border-radius:14px;box-shadow:0 18px 60px #000c;padding:14px;font:12px/1.45 Michroma,system-ui,sans-serif;display:none;backdrop-filter:blur(12px)}
-    #crypy-regedit-panel-v2{left:14px}#crypy-main-menu-panel-v2{right:14px;border-color:#f5c40099}
+    #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{position:fixed;z-index:2147482999;top:68px;bottom:86px;overflow:auto;background:#050b08f5;color:#eafff2;border:1px solid #00ff8877;border-radius:14px;box-shadow:0 18px 60px #000c;padding:14px;font:12px/1.45 Michroma,system-ui,sans-serif;display:none;backdrop-filter:blur(12px)}
+    #crypy-regedit-panel-v2{left:14px;width:clamp(250px,25vw,390px);max-width:calc(100vw - 110px)}#crypy-main-menu-panel-v2{left:calc(clamp(250px,25vw,390px) + 28px);right:86px;width:auto;border-color:#f5c40099}
     .crypy-panel-title-v2{color:#00ff88;font-weight:900;letter-spacing:.12em;margin:2px 0 12px}
     #crypy-main-menu-panel-v2 .crypy-panel-title-v2{color:#ffe16a}
     .crypy-tree-row-v2{display:flex;align-items:center;gap:7px;padding:5px 4px;border-bottom:1px solid #ffffff12}
