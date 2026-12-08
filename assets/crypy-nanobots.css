@@ -72,6 +72,6 @@
 .crypy-nanobee{transition:none!important;backface-visibility:hidden}
 
 
-/* Nanobees ultra-compactas: somente os sprites, sem caixas CSS adicionais. */
-.crypy-nanobee{width:7px!important;height:7px!important;max-width:8px!important;max-height:8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
-@media(max-width:600px){.crypy-nanobee{width:6px!important;height:6px!important;max-width:7px!important;max-height:7px!important}}
+/* Nanobees micro: sprites menores, preservando o enxame e suas animações. */
+.crypy-nanobee{width:5px!important;height:5px!important;max-width:5px!important;max-height:5px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
+@media(max-width:600px){.crypy-nanobee{width:4px!important;height:4px!important;max-width:4px!important;max-height:4px!important}}
