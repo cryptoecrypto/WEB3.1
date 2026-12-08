@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY</title>
@@ -112,5 +113,7 @@ function runAuto(){if(!needActive('automation'))return;const name=document.getEl
 const canvas=document.getElementById('matrixCanvas');const ctx=canvas.getContext('2d');function size(){canvas.width=innerWidth;canvas.height=innerHeight;}size();addEventListener('resize',size);const chars='01アイウエオカキクケコサシスセソタチツテトナニヌネノ';const drops=Array(Math.floor(innerWidth/14)).fill(1);setInterval(()=>{ctx.fillStyle='rgba(0,0,0,0.05)';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#00ff00';ctx.font='14px monospace';for(let i=0;i<drops.length;i++){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*14,drops[i]*14);if(drops[i]*14>canvas.height&&Math.random()>0.975)drops[i]=0;drops[i]++;}},35);
 render();
 </script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
 </body>
 </html>

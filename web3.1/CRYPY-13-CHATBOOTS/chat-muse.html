@@ -2,6 +2,7 @@
 <!-- CRYPY · Chat do BABY estilo Muse — base: CRYPY-13-CHATBOOTS/chat-global.html (main 64d06085) · mesma persona BABY aprovada 2026-12-05 · mesmo fluxo ao vivo (/api/auth/session, /api/baby/prepare-response, /api/nvidia/chat, /api/baby/capture) · source:'chat-muse' · BABY animado com CSS (idle/talking/celebrate) · vídeos .mp4 do Tamagotchi NÃO incluídos: o conector GitHub só aceita texto, upload binário é impossível — push local pendente -->
 <html lang="pt-BR">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
@@ -218,5 +219,7 @@ $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.p
 fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
 </body>
 </html>
