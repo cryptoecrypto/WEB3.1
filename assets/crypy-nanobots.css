@@ -72,6 +72,6 @@
 .crypy-nanobee{transition:none!important;backface-visibility:hidden}
 
 
-/* Nanobees ainda menores: enxame discreto sem alterar identidades ou movimento. */
-.crypy-nanobee{width:3px!important;height:3px!important;max-width:3px!important;max-height:3px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
-@media(max-width:600px){.crypy-nanobee{width:2px!important;height:2px!important;max-width:2px!important;max-height:2px!important}}
+/* Nanobees ultracompactos: preserva as 13 identidades com custo visual mínimo. */
+.crypy-nanobee{width:2px!important;height:2px!important;max-width:2px!important;max-height:2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;filter:none!important;}
+@media(max-width:600px){.crypy-nanobee{width:1.5px!important;height:1.5px!important;max-width:1.5px!important;max-height:1.5px!important}}
