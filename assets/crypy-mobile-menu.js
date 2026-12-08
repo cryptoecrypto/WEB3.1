@@ -4,18 +4,18 @@
   window.__CRYPY_MOBILE_MENU_V1__ = true;
 
   const items = [
-    { label: "INÍCIO", icon: "⌂", href: "/index.html" },
-    { label: "PORTAIS", icon: "▦", action: "portals" },
-    { label: "BABY I.A.", icon: "✺", href: "/web3.1/BABY-IA/BABY%20LIVE.html" },
-    { label: "COLMEIA", icon: "⬡", href: "/index.html" },
-    { label: "ACADEMIA", icon: "▤", href: "/web3.1/CRYPY-ACADEMY/academia.html" },
-    { label: "NEWS", icon: "◉", href: "/web3.1/CRYPY-NEWS/portal-crypy-news.html" },
-    { label: "TEMAS", icon: "◈", action: "themes" },
-    { label: "GAMES", icon: "▣", href: "/web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html" },
-    { label: "MUSEU", icon: "▧", href: "/web3.1/MUSEU-DIGITAL/museu-digital-live.html" },
-    { label: "CRYPY COIN", icon: "◉", href: "/web3.1/CRYPY-COIN/Crypy-Coin.html" },
-    { label: "SEGURANÇA", icon: "⬟", href: "/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html" },
-    { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" }
+    { label: "INDEX 1 · HOME", icon: "⌂", href: "/index.html" },
+    { label: "INDEX 2", icon: "▦", href: "/index2.html" },
+    { label: "INDEX 3", icon: "▦", href: "/index3.html" },
+    { label: "INDEX 4", icon: "▦", href: "/index4.html" },
+    { label: "INDEX 5", icon: "▦", href: "/index5.html" },
+    { label: "INDEX 6", icon: "▦", href: "/index6.html" },
+    { label: "INDEX 7", icon: "▦", href: "/index7.html" },
+    { label: "INDEX 8", icon: "▦", href: "/index8.html" },
+    { label: "INDEX 9", icon: "▦", href: "/index9.html" },
+    { label: "BABY LIVE", icon: "✺", href: "/web3.1/BABY-IA/BABY%20LIVE.html" },
+    { label: "CRYPY-BEE-ADVENTURE", icon: "🐝", href: "/web3.1/CRYPY-BEE/crypy-bee-adventure.html" },
+    { label: "BEE QUEEN", icon: "♛", href: "/web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html" }
   ];
 
   const style = document.createElement("style");
