@@ -1,0 +1,22 @@
+name: BABY Nanobee motor validation
+on:
+  push:
+    branches: [feat/baby-nanobee-engines]
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/crypy-nanobee-cognition.v1.js"
+      - "assets/crypy-nanobee-swarm-runtime.v1.js"
+      - "web3.1/CRYPY-13-CHATBOOTS/**"
+      - ".github/workflows/baby-nanobee-engines.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check assets/crypy-nanobee-cognition.v1.js
+      - run: node --check web3.1/CRYPY-13-CHATBOOTS/baby-core/nanobee-engine.js
+      - run: node --test web3.1/CRYPY-13-CHATBOOTS/test/nanobee-engine.test.cjs
