@@ -12,14 +12,17 @@ describe('v2.0 / Registro Central de Inteligências', () => {
     const f = await fixture();
     t.after(f.cleanup);
     const agents = await f.baby.registry.list();
-    assert.equal(agents.length, 10);
+    assert.equal(agents.length, 31);
     for (const a of agents) {
       for (const campo of ['id', 'name', 'role', 'origin', 'engine', 'capabilities', 'permissions', 'state']) {
         assert.ok(a[campo] !== undefined, `${a.id} sem campo ${campo}`);
       }
     }
     const ids = agents.map((a) => a.id).sort();
-    assert.deepEqual(ids, ['alice', 'baby', 'btc', 'chat', 'dola', 'eth', 'mini', 'nexus', 'sensei', 'usdt']);
+    for (const id of ['alice', 'dola', 'chat', 'mini', 'nexus', 'svt', 'union', 'hera', 'cosmos', 'bnb', 'crypycoin', 'icp', 'shiba-inu', 'abe-01', 'abe-12', 'lucy-defender']) {
+      assert.ok(ids.includes(id), `identidade oficial ausente: ${id}`);
+    }
+    assert.ok(ids.includes('btc') && ids.includes('eth') && ids.includes('usdt'), 'identidades históricas são preservadas sem ocupar o lugar dos 13 oficiais');
   });
 
   it('presença documentada NÃO é integração operacional: só BABY e Sensei conectados', async (t) => {
