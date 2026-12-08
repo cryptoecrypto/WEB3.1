@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: transparent;
+  background-color: transparent;
+}
+
+html,
+body,
+#root {
+  background: transparent !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+  background-image: none !important;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: transparent !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+  background-image: none !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+*,
+*::before,
+*::after {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent;
+}
+
+canvas {
+  background: transparent !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+}
+
+img {
+  background: transparent !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+  -webkit-user-drag: none;
+  user-select: none;
+}
