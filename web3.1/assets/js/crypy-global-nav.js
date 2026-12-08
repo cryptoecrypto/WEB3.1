@@ -27,7 +27,7 @@
 
   addStyle("crypy-global-layouts-style-v1", "/assets/crypy-global-layouts.css?v=20261207-theme-sync-v2");
   addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-theme-sync-v2");
-  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-bees-ultra-compact-v2");
+  addStyle("crypy-nanobots-style-v2", "/assets/crypy-nanobots.css?v=20261207-topbar-v1");
   addScript("crypy-nanobots-runtime-v2", "/assets/crypy-nanobots.js?v=20261207-bees-ultra-compact-v2");
   addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-theme-sync-v2");
   addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-theme-sync-v2");
@@ -38,7 +38,7 @@
   addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-theme-sync-v2");
   addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261207-menu-color-sync-v1");
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-theme-sync-v2");
-  addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-7");
+  addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-8");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
   addScript("crypy-global-back-runtime-v1", "/assets/crypy-back-button.js?v=20261207-1");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
