@@ -69,6 +69,23 @@ A versão atual do motor também oferece:
 - A análise não autoriza alterações de produção, deploys ou movimentações externas.
 
 
+## Ponte bidirecional BABY ↔ Colmeia — extensão em branch
+
+A extensão no WEB3.1 acrescenta três métodos ao motor cognitivo:
+
+- `shareLessonWithBaby(beeId, lesson, { authorized: true })`: envia uma síntese/ lição da abelha para `POST /api/baby/capture`.
+- `exchangeBeeKnowledge(beeId, question, { authorized: true })`: consulta BABY com a identidade especializada, grava a resposta na memória local da abelha e devolve a síntese ao BABY.
+- `exchangeAllBees(question, { authorized: true, confirmBeeInference: true })`: executa o ciclo sequencial para as 13 identidades; exige confirmação porque pode realizar até 13 inferências no modelo central e 13 capturas na memória operacional BABY.
+
+Fluxo de conhecimento:
+1. A abelha consulta `POST /api/baby/prepare-response`; BABY entrega contexto recuperado.
+2. O núcleo central gera a resposta sob a especialidade solicitada.
+3. A resposta é guardada na memória local da abelha.
+4. Com autorização explícita, uma síntese sem a pergunta original é enviada a `POST /api/baby/capture`, com a identidade da abelha no campo `source`.
+5. O BABY registra a captura na memória operacional, com evento e trilha de auditoria; capturas futuras podem entrar no contexto recuperado.
+
+Controles: sessão BABY autenticada via cookie `credentials: include`; origem WEB3.1 precisa estar autorizada no CORS; envio bloqueia padrões conhecidos de credenciais/segredos; nenhuma chave é colocada no JavaScript público. A troca em lote é sequencial e não dispara os 13 agentes externos. Não treina pesos do modelo. A extensão está em branch/PR e não é considerada produção ativa até merge, deploy e teste com sessão real.
+
 ## Painel visual de comando da Colmeia
 
 A Central de Configurações inclui agora a seção **Comando da Colmeia**, com:
