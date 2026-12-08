@@ -1,43 +1,19 @@
-name: CRYPY Nanobee rollout — all HTML
+name: CRYPY Nanobee rollout — audit
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  inject-runtime:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+  verify-runtime-coverage:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
-          fetch-depth: 0
-          persist-credentials: true
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Inject visual runtime and 169-swarm topology into HTML files
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node crypy-bee-rollout-v1.mjs --apply
-      - name: Verify coverage
+      - name: Verify HTML runtime coverage without modifying protected branches
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node crypy-bee-rollout-v1.mjs --check
-      - name: Commit HTML rollout to the PR branch
-        if: github.event_name == 'pull_request'
-        env:
-          GITHUB_HEAD_REF: ${{ github.head_ref }}
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "chore(hive): inject Nanobee runtime into all HTML pages"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          else
-            echo "Todos os HTMLs já estavam cobertos."
-          fi
