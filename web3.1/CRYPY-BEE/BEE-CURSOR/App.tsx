@@ -321,6 +321,8 @@ const cosFast = (a: number) => COS_TABLE[((a * 163.84) | 0) & 1023];
 function removeWhiteBackground(src: string): Promise<string> {
   return new Promise((resolve) => {
     const img = new Image();
+    // Assets locais permitem leitura do canvas; crossOrigin também cobre CDN autorizada.
+    img.crossOrigin = "anonymous";
     img.onload = () => {
       try {
         const w = img.naturalWidth || img.width;
@@ -328,29 +330,60 @@ function removeWhiteBackground(src: string): Promise<string> {
         if (!w || !h) { resolve(src); return; }
         const canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext("2d");
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
         if (!ctx) { resolve(src); return; }
         ctx.clearRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0);
         const imageData = ctx.getImageData(0, 0, w, h);
         const data = imageData.data;
         const visited = new Uint8Array(w * h);
-        const queue: number[] = [];
+        const queue = new Int32Array(w * h);
+        let tail = 0;
         const isBackgroundWhite = (idx: number) => {
-          const i = idx * 4; const r = data[i]; const g = data[i + 1]; const b = data[i + 2]; const a = data[i + 3];
+          const i = idx * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
           if (a === 0) return false;
-          const max = Math.max(r, g, b); const min = Math.min(r, g, b);
-          return max >= 232 && max - min <= 28;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          // Inclui branco puro e fundos branco-acinzentados/JPEG, sem apagar cores da abelha.
+          return min >= 198 && max - min <= 48;
         };
-        const push = (idx: number) => { if (idx < 0 || idx >= w * h || visited[idx]) return; if (!isBackgroundWhite(idx)) return; visited[idx] = 1; queue.push(idx); };
+        const push = (idx: number) => {
+          if (idx < 0 || idx >= w * h || visited[idx] || !isBackgroundWhite(idx)) return;
+          visited[idx] = 1;
+          queue[tail++] = idx;
+        };
         for (let x = 0; x < w; x += 1) { push(x); push((h - 1) * w + x); }
         for (let y = 0; y < h; y += 1) { push(y * w); push(y * w + (w - 1)); }
         let head = 0;
-        while (head < queue.length) { const idx = queue[head]; head += 1; const x = idx % w; const y = Math.floor(idx / w); if (x > 0) push(idx - 1); if (x < w - 1) push(idx + 1); if (y > 0) push(idx - w); if (y < h - 1) push(idx + w); }
-        for (let idx = 0; idx < w * h; idx += 1) { if (visited[idx]) data[idx * 4 + 3] = 0; }
+        while (head < tail) {
+          const idx = queue[head++], x = idx % w, y = Math.floor(idx / w);
+          if (x > 0) push(idx - 1);
+          if (x + 1 < w) push(idx + 1);
+          if (y > 0) push(idx - w);
+          if (y + 1 < h) push(idx + w);
+        }
+        // Suaviza somente a franja clara adjacente ao fundo removido.
+        for (let idx = 0; idx < w * h; idx += 1) {
+          if (visited[idx]) { data[idx * 4 + 3] = 0; continue; }
+          const i = idx * 4;
+          if (data[i + 3] === 0) continue;
+          const x = idx % w, y = Math.floor(idx / w);
+          let edge = false;
+          if (x > 0 && visited[idx - 1]) edge = true;
+          else if (x + 1 < w && visited[idx + 1]) edge = true;
+          else if (y > 0 && visited[idx - w]) edge = true;
+          else if (y + 1 < h && visited[idx + w]) edge = true;
+          if (edge && data[i] >= 180 && data[i + 1] >= 180 && data[i + 2] >= 180) {
+            const whiteness = Math.min(data[i], data[i + 1], data[i + 2]);
+            data[i + 3] = Math.round(data[i + 3] * (255 - whiteness) / 75);
+          }
+        }
         ctx.putImageData(imageData, 0, 0);
         resolve(canvas.toDataURL("image/png"));
-      } catch { resolve(src); }
+      } catch (error) {
+        console.warn("[BEE-CURSOR] Não foi possível processar transparência da imagem:", error);
+        resolve(src);
+      }
     };
     img.onerror = () => resolve(src);
     img.src = src;
