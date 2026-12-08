@@ -4,7 +4,7 @@
 .crypy-nanobee .wing{transform-box:fill-box;transform-origin:center;animation:crypyBeeWing .12s ease-in-out infinite alternate}
 .crypy-nanobee .wing.w2{animation-delay:-.06s}
 .crypy-nanobee .bee-core{animation:crypyBeePulse 1.4s ease-in-out infinite}
-#crypy-nanobot-toggle{position:fixed;right:154px;top:8px;z-index:2147483002;border:1px solid var(--crypy-accent,#8dff72);border-radius:999px;background:var(--crypy-panel,#07120c);color:var(--crypy-accent-2,#baff9c);padding:10px 13px;font:900 11px system-ui;letter-spacing:.06em;box-shadow:0 5px 20px #0009;cursor:pointer}
+#crypy-nanobot-toggle{position:fixed;right:240px;top:0;z-index:2147483002;border:1px solid var(--crypy-accent,#8dff72);border-radius:999px;background:var(--crypy-panel,#07120c);color:var(--crypy-accent-2,#baff9c);padding:10px 13px;font:900 11px system-ui;letter-spacing:.06em;box-shadow:0 5px 20px #0009;cursor:pointer}
 #crypy-nanobot-panel{position:fixed;right:14px;top:54px;z-index:2147483003;width:min(340px,calc(100vw - 28px));max-height:min(65dvh,520px);overflow:auto;display:none;padding:13px;border:1px solid var(--crypy-accent,#8dff72);border-radius:15px;background:var(--crypy-panel,#07120c)f2;color:var(--crypy-text,#eaffdf);box-shadow:0 16px 48px #000c;font:12px/1.4 system-ui;backdrop-filter:blur(16px)}
 #crypy-nanobot-panel[data-open=true]{display:block}
 #crypy-nanobot-panel h3{margin:0 0 8px;color:var(--crypy-accent-2,#baff9c);font-size:14px}
@@ -20,7 +20,7 @@
 @keyframes crypyBeeWing{from{transform:rotate(-24deg) scaleY(.72)}to{transform:rotate(24deg) scaleY(1.08)}}
 @keyframes crypyBeePulse{0%,100%{opacity:1}50%{opacity:.72}}
 @media(prefers-reduced-motion:reduce){.crypy-nanobee .wing,.crypy-nanobee .bee-core{animation:none!important}}
-@media(max-width:600px){#crypy-nanobot-toggle{right:142px;top:8px;padding:9px 11px}#crypy-nanobot-panel{right:8px;top:50px;width:calc(100vw - 16px)}}
+@media(max-width:600px){#crypy-nanobot-toggle{right:174px;top:0;padding:8px 9px}#crypy-nanobot-panel{right:8px;top:50px;width:calc(100vw - 16px)}}
 
 /* Cursores seta: rastro cinético, brilho RGB e sombra */
 #crypy-custom-cursor{transform-origin:4px 4px;animation:crypyCursorGlow 2.8s ease-in-out infinite}
@@ -34,7 +34,7 @@
 .crypy-nanobee{opacity:1!important;visibility:visible!important}
 #crypy-nanobot-toggle{white-space:nowrap;min-height:38px}
 #crypy-nanobot-toggle:hover{transform:translateY(-1px);box-shadow:0 0 18px var(--crypy-accent,#8dff72)88,0 5px 20px #0009}
-@media(max-width:380px){#crypy-nanobot-toggle{right:136px;font-size:10px;padding:8px 9px}}
+@media(max-width:380px){#crypy-nanobot-toggle{right:166px;font-size:10px;padding:8px 9px}}
 
 /* Desktop: o enxame permanece visível também com mouse/trackpad. */
 @media (hover:hover) and (pointer:fine){#crypy-nanobee-layer:not([hidden]){visibility:visible!important;opacity:1!important}.crypy-nanobee{display:block!important;visibility:visible!important;opacity:1!important}}
