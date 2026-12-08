@@ -64,31 +64,28 @@
   };
   function buildTree(entries){
     const root={name:"",path:"",children:new Map(),files:[]};
+    const hidden=/(^|\\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\\.git)(\\/|$)/i;
+    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path)&&!hidden.test(e.path));
     const ensureFolder=(parent,name,path)=>{
       if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
       return parent.children.get(name);
     };
-    entries.filter(e=>e.type==="tree"&&typeof e.path==="string").sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
+    htmlEntries.sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
       let visibleParent=root,full="";
-      entry.path.split("/").forEach(part=>{
+      const parts=entry.path.split("/");
+      parts.forEach((part,index)=>{
         full=full?full+"/"+part:part;
-        if(!startsUpper(part))return;
-        visibleParent=ensureFolder(visibleParent,part,full);
+        if(index===parts.length-1){
+          if(visibleParent!==root)visibleParent.files.push({name:part,path:entry.path});
+          return;
+        }
+        if(startsUpper(part))visibleParent=ensureFolder(visibleParent,part,full);
       });
     });
-    entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path))
-      .sort((a,b)=>a.path.localeCompare(b.path,"pt-BR")).forEach(entry=>{
-        let visibleParent=root,full="",fileName="";
-        const parts=entry.path.split("/");
-        parts.forEach((part,index)=>{
-          full=full?full+"/"+part:part;
-          if(index===parts.length-1){fileName=part;return;}
-          if(startsUpper(part))visibleParent=ensureFolder(visibleParent,part,full);
-        });
-        if(visibleParent!==root)visibleParent.files.push({name:fileName,path:entry.path});
-      });
     const indexFolder=ensureFolder(root,"INDEX PRINCIPAIS","");
-    ["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"].forEach(name=>indexFolder.files.push({name,path:name}));
+    ["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"].forEach(name=>{
+      if(!indexFolder.files.some(file=>file.path===name))indexFolder.files.push({name,path:name});
+    });
     return root;
   }
   function renderNodes(parent,container){
@@ -118,7 +115,7 @@
       const summary=document.createElement("summary");summary.textContent=group.name||group.folder||"ÁREA";details.append(summary);
       const pages=(group.pages||[]).filter(page=>page&&page.path&&/\.html?$/i.test(page.path));
       pages.forEach(page=>{
-        const a=document.createElement("a");a.className="crypy-menu-link-v2";a.href="/web3.1/"+page.path.replace(/^\/+/, "");
+        const a=document.createElement("a");a.className="crypy-menu-link-v2";a.href="/"+page.path.split("/").map(encodeURIComponent).join("/");
         a.textContent=page.label||page.path.split("/").pop();a.title=page.path;details.append(a);
       });
       const meta=document.createElement("div");meta.className="crypy-menu-meta-v2";meta.textContent=pages.length+" páginas HTML";details.append(meta);
