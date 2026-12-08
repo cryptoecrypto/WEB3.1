@@ -1,513 +1,536 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Bot, Crown, Hexagon, MessageCircle, Save, Sparkles, X, Zap } from 'lucide-react';
-import photo2 from 'container:///mnt/data/src/assets/ccbef8b33985bbcc-img-u7535626855270538446-2.jpg';
-import photo4 from 'container:///mnt/data/src/assets/9b8a315848936946-img-u7535626855270538446-4.jpg';
-import swarmPhoto from 'container:///mnt/data/src/assets/643644e863c05415-img-u7535598247552803521-2.jpg';
-import photoBabyBeeGallery from 'container:///mnt/data/src/assets/8179bece7b199b9b-img-u7535598247552803521-3.jpg';
-import photoLucy from 'container:///mnt/data/src/assets/48763b02ebca2794-img-u7535598247552803521-6.jpg';
-import photoMel from 'container:///mnt/data/src/assets/1134cc5a27674894-img-u7535596311871701974-2.jpg';
-import photoViva from 'container:///mnt/data/src/assets/90c7c7e346021970-img-u7535596311871701974-5.jpg';
-import photoLua from 'container:///mnt/data/src/assets/326708511c17c588-img-u7535596311871701974-6.jpg';
-import photoFlor from 'container:///mnt/data/src/assets/a128e1b7cee26c98-img-u7535596311871701974-1.jpg';
-import photoFaisca from 'container:///mnt/data/src/assets/373f5dae625ef813-img-u7535596311871701974-8.jpg';
-import photoEco from 'container:///mnt/data/src/assets/0d19fb948cfad858-img-u7535596311871701974-3.jpg';
-import photoLia from 'container:///mnt/data/src/assets/6deb703da85d38dc-img-u7535596311871701974-7.jpg';
-import photoBit from 'container:///mnt/data/src/assets/db678c5b694f0190-img-u7535596311871701974-4.jpg';
-import photoPrisma from 'container:///mnt/data/src/assets/fae4dcaf57915842-img-u7535598247552803521-1.jpg';
-import photoNova from 'container:///mnt/data/src/assets/e6187f3533896632-img-u7535598247552803521-5.jpg';
-import photoAura from 'container:///mnt/data/src/assets/fca62fbae1edb884-img-u7535598247552803521-4.jpg';
-import createdBees from 'container:///mnt/data/src/assets/44a99a0feb613d70-image_20261207_055759.webp';
+import { useEffect, useRef, useState } from "react";
+import mel from "container:///mnt/data/src/assets/8d3e796274b13009-img-u7536133876149838167-2.png";
+import viva from "container:///mnt/data/src/assets/71ea5438e9c1ed5e-img-u7536133369068082817-8.png";
+import lua from "container:///mnt/data/src/assets/12a3d4fccd072ae7-img-u7536133369068082817-2.png";
+import flor from "container:///mnt/data/src/assets/c478e43303d498d2-img-u7536133369068082817-1.png";
+import faisca from "container:///mnt/data/src/assets/b8f36c06347f6497-img-u7536133369068082817-4.png";
+import eco from "container:///mnt/data/src/assets/2621a3e968efeca0-img-u7536133369068082817-3.png";
+import lia from "container:///mnt/data/src/assets/6f64b0b7c332dc39-img-u7536133369068082817-5.png";
+import bit from "container:///mnt/data/src/assets/1aa1afddee3509b9-img-u7536133369068082817-6.png";
+import prisma from "container:///mnt/data/src/assets/d3134cf9feb1acc5-img-u7536133369068082817-7.png";
+import nova from "container:///mnt/data/src/assets/8e535780500c18ef-img-u7536133876149838167-1.png";
+import aura from "container:///mnt/data/src/assets/c1733b8a246d10b2-img-u7536133369068082817-9.png";
+import lucy from "container:///mnt/data/src/assets/07dd46525e70f728-img-u7536133876149838167-4.png";
+import baby from "container:///mnt/data/src/assets/12e94dcebd70b62d-img-u7536133876149838167-3.png";
 
-type Bee = {
-  id: number;
-  name: string;
-  colorName: string;
-  specialty: string;
-  color: string;
-  soft: string;
-  role: string;
-  greeting: string;
-  babyNote: string;
-  leader?: boolean;
-  codigo: string;
-  funcao: string;
-  temperamento: string;
-  ritmo: string;
-};
+const BEES = [
+  { src: mel, alt: "mel amarelo mel" },
+  { src: viva, alt: "viva laranja vivo" },
+  { src: lua, alt: "lua azul noite" },
+  { src: flor, alt: "flor rosa" },
+  { src: faisca, alt: "faísca vermelho" },
+  { src: eco, alt: "eco verde" },
+  { src: lia, alt: "lia lilás" },
+  { src: bit, alt: "bit prata" },
+  { src: prisma, alt: "prisma colorida" },
+  { src: nova, alt: "nova branca" },
+  { src: aura, alt: "aura dourado claro" },
+  { src: lucy, alt: "lucy bee iridescente" },
+  { src: baby, alt: "baby bee preto absoluto verde neon" },
+] as const;
 
-// Cores oficiais da Colmeia: amarelo ouro, preto, âmbar / mel, branco cera.
-// BABY NÃO muda: foto, cor e card exatamente como estavam.
-const BEES: Bee[] = [
-  { id: 1, name: 'BABY - LÍDER', colorName: 'Dourada', specialty: 'Liderança', color: '#ffc61a', soft: 'rgba(255,198,26,.22)', role: 'Protetor e calmo, comanda tudo, coordena as outras 12 abelhas e centraliza o contexto da colmeia.', greeting: 'Eu sou a BABY, líder da colmeia. Com calma, eu comando tudo, coordeno as outras 12 abelhas e centralizo o contexto para ninguém se perder.', babyNote: 'BABY lembra: proteger, manter a calma e coordenar as outras 12. Nenhuma abelha fica para trás e o contexto fica centralizado.', leader: true, codigo: 'AB-01', funcao: 'Coordenação geral da colmeia', temperamento: 'Calmo e protetor', ritmo: 'Constante' },
-  { id: 2, name: 'LUCY', colorName: 'Ouro claro', specialty: 'Defesa independente', color: '#f5c542', soft: 'rgba(245,197,66,.18)', role: 'Vigilante e séria, defesa independente: analisa o risco e fiscaliza tudo na colmeia.', greeting: 'Colmeia sob vigilância. Analiso cada risco e fiscalizo tudo, com seriedade e brilho dourado.', babyNote: 'BABY pede para LUCY reforçar a vigilância, analisar os riscos e fiscalizar cada acesso.', codigo: 'AB-02', funcao: 'Vigilância e defesa da colmeia', temperamento: 'Séria e vigilante', ritmo: 'Atento' },
-  { id: 3, name: 'MEL', colorName: 'Dourada ouro cristal', specialty: 'Memória', color: '#ffcf2e', soft: 'rgba(255,207,46,.18)', role: 'Quietinha, lembra de tudo, guarda cada aprendizado e recupera a memória quando a colmeia precisa.', greeting: 'Sou a MEL. Lembro de tudo. Guardo cada aprendizado e recupero a memória quando você precisar.', babyNote: 'BABY pede para MEL guardar cada aprendizado e deixar a memória fácil de recuperar.', codigo: 'AB-03', funcao: 'Memória da colmeia', temperamento: 'Quietinha e atenta', ritmo: 'Constante' },
-  { id: 4, name: 'VIVA', colorName: 'Laranja âmbar cristal', specialty: 'Coordenação', color: '#ff7a00', soft: 'rgba(255,122,0,.18)', role: 'Organizadora, liga uma abelha na outra e faz o planejamento chegar certinho.', greeting: 'Vamos alinhar o voo: eu ligo uma abelha na outra para o planejamento chegar certinho.', babyNote: 'BABY pede para VIVA organizar o planejamento e ligar cada abelha à próxima tarefa.', codigo: 'AB-04', funcao: 'Coordenação do voo', temperamento: 'Organizada', ritmo: 'Rítmico' },
-  { id: 5, name: 'LUA', colorName: 'Azul escura cristal', specialty: 'Criação', color: '#2f6df6', soft: 'rgba(47,109,246,.20)', role: 'Criativa e sonhadora, inventa ideia nova toda hora.', greeting: 'Sou a LUA. Tenho uma ideia nova brilhando aqui. Vamos sonhar e transformar imaginação em algo para ver e tocar?', babyNote: 'BABY pede para LUA guardar cada ideia nova com um exemplo e um nome fácil de lembrar.', codigo: 'AB-05', funcao: 'Criação de ideias', temperamento: 'Sonhadora', ritmo: 'Criativo' },
-  { id: 6, name: 'FLOR', colorName: 'Rosa com rosas cristal', specialty: 'Comunicação', color: '#ff7eb6', soft: 'rgba(255,126,182,.20)', role: 'Falante e carinhosa, adora conversar e traduz tudo em palavra fácil.', greeting: 'Oi! Sou a FLOR. Adoro conversar. Vou dizer isso com carinho e em palavra fácil, do jeito que todo mundo entende.', babyNote: 'BABY pede para FLOR escutar primeiro, resumir com carinho e só depois responder.', codigo: 'AB-06', funcao: 'Comunicação da colmeia', temperamento: 'Carinhosa e falante', ritmo: 'Leve' },
-  { id: 7, name: 'FAÍSCA', colorName: 'Vermelha fogo cristal', specialty: 'Energia', color: '#ff2d20', soft: 'rgba(255,45,32,.20)', role: 'Agitada e elétrica, cuida da energia do enxame e da velocidade do voo.', greeting: 'Bora voar! Sou a FAÍSCA. Vou transformar essa energia em velocidade, com leveza e foco.', babyNote: 'BABY pede para FAÍSCA dividir a energia em blocos curtos e deixar pausas para a colmeia respirar.', codigo: 'AB-07', funcao: 'Energia do enxame', temperamento: 'Agitada e elétrica', ritmo: 'Rápido em blocos curtos' },
-  { id: 8, name: 'ECO', colorName: 'Verde cristal', specialty: 'Pesquisa', color: '#22c55e', soft: 'rgba(34,197,94,.20)', role: 'Curiosa e perguntadora, pesquisa, compara e traz a resposta certa.', greeting: 'Sou a ECO. Já estou pesquisando. Vou perguntar, comparar as pistas e trazer a resposta certa.', babyNote: 'BABY pede para ECO registrar a fonte da pista e o que ainda falta verificar.', codigo: 'AB-08', funcao: 'Pesquisa', temperamento: 'Curiosa', ritmo: 'Investigativo' },
-  { id: 9, name: 'LIA', colorName: 'Roxa cristal', specialty: 'Tradução', color: '#a855f7', soft: 'rgba(168,85,247,.20)', role: 'Calma e poliglota, traduz e explica sem complicar.', greeting: 'Sou a LIA. Posso dizer isso de outro jeito, sem complicar. Qual idioma, tom ou formato você prefere?', babyNote: 'BABY pede para LIA manter o sentido original e explicar a palavra que mudou de significado.', codigo: 'AB-09', funcao: 'Tradução', temperamento: 'Calma e poliglota', ritmo: 'Suave' },
-  { id: 10, name: 'BIT', colorName: 'Azul prateada cristal', specialty: 'Código', color: '#7dd3fc', soft: 'rgba(125,211,252,.20)', role: 'Lógico, preciso e direto: código que nunca quebra.', greeting: 'Sou o BIT. Vamos olhar o código por partes: o que entra, o que sai e onde pode travar — direto e preciso.', babyNote: 'BABY pede para BIT testar um passo de cada vez e registrar o erro com calma.', codigo: 'AB-10', funcao: 'Código', temperamento: 'Lógico e preciso', ritmo: 'Direto' },
-  { id: 11, name: 'PRISMA', colorName: 'Ouro', specialty: 'Gráficos', color: '#ffc61a', soft: 'rgba(255,198,26,.15)', role: 'Vaidosa e perfeccionista, cuida dos gráficos, das fotos e do visual.', greeting: 'Sou a PRISMA. Posso transformar isso em um visual perfeito. Que cor, forma e tamanho contam melhor essa história?', babyNote: 'BABY pede para PRISMA usar contraste forte e deixar cada gráfico fácil de ler.', codigo: 'AB-11', funcao: 'Gráficos e visual', temperamento: 'Perfeccionista', ritmo: 'Detalhado' },
-  { id: 12, name: 'NOVA', colorName: 'Âmbar', specialty: 'Notícias', color: '#ffb703', soft: 'rgba(255,183,3,.16)', role: 'Apressada e antenada, traz a notícia do dia na hora.', greeting: 'Sou a NOVA. Resumo rápido, na hora: o que mudou, por que importa e o que a colmeia pode fazer agora.', babyNote: 'BABY pede para NOVA separar novidade de boato e avisar com data e contexto.', codigo: 'AB-12', funcao: 'Notícias', temperamento: 'Apressada e antenada', ritmo: 'Rápido' },
-  { id: 13, name: 'AURA', colorName: 'Mel claro', specialty: 'Todas as especialidades', color: '#ffe08a', soft: 'rgba(255,224,138,.12)', role: 'Sábia e misteriosa, junta todas as especialidades e resolve.', greeting: 'Sou a AURA, todas as cores juntas. Com sabedoria, junto todas as especialidades e resolvo com você.', babyNote: 'BABY pede para AURA conectar as especialidades e transformar a colmeia inteira em um time só.', codigo: 'AB-13', funcao: 'Integração das especialidades', temperamento: 'Sábia', ritmo: 'Equilibrado' },
+// Lucy (rainha) do mesmo tamanho do Baby (rei); as outras 11 bem minúsculas.
+const SIZES = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 12, 12];
+const PARTICLES_PER_BEE = 4;
+
+async function callRecords(action: string, args: Record<string, unknown>) {
+  try {
+    const response = await fetch("actions", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ action, args }),
+    });
+    if (!response.ok) return null;
+    const json = await response.json();
+    if (json?.error) return null;
+    return json.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+type Pattern =
+  | "spiral" | "circle" | "heart" | "star" | "infinity" | "honeycomb"
+  | "wave" | "zigzag" | "flower" | "crown" | "letter-b" | "letter-l"
+  | "butterfly" | "diamond" | "cloud" | "lightning";
+
+const PATTERNS: Pattern[] = [
+  "spiral", "circle", "heart", "star", "infinity", "honeycomb",
+  "wave", "zigzag", "flower", "crown", "letter-b", "letter-l",
+  "butterfly", "diamond", "cloud", "lightning",
 ];
 
-// Novas abelhas minúsculas, soltas, independentes, inteligentes, de cristal.
-// BABY não muda: foto, cor e card exatamente como estavam.
-const BEE_LEVEL = 'LVL 0 → ∞';
-
-type Learning = { id: string; beeId: number; text: string; source: string; createdAt: string };
-type ApiResult = { data?: any; error?: string };
-
-async function callApi(action: string, args: Record<string, unknown>) {
-  const res = await fetch('actions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const json = (await res.json().catch(() => ({}))) as ApiResult;
-  if (!res.ok || json.error) throw new Error(json.error || 'A conexão com os registros falhou.');
-  return json.data;
+function patternOffset(pattern: Pattern, t: number, radius: number, phase: number) {
+  switch (pattern) {
+    case "circle": { const a = t * 0.62 + phase; return { x: Math.cos(a) * radius, y: Math.sin(a) * radius * 0.86 }; }
+    case "spiral": { const a = t * 1.35 + phase; const cycle = (t % 7) / 7; const r = 10 + cycle * radius * 1.15; return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.9 }; }
+    case "heart": { const a = t * 0.72 + phase; const s = radius / 16; const x = 16 * Math.pow(Math.sin(a), 3) * s; const y = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * s; return { x, y }; }
+    case "star": { const a = t * 0.58 + phase; const r = radius * (0.62 + 0.38 * Math.cos(5 * a)); return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.92 }; }
+    case "infinity": { const a = t * 0.6 + phase; const d = 1 + Math.pow(Math.sin(a), 2); return { x: (radius * 1.18 * Math.cos(a)) / d, y: (radius * 1.05 * Math.sin(a) * Math.cos(a)) / d }; }
+    case "honeycomb": { const a = t * 0.62 + phase; const seg = Math.PI / 3; const local = (((a % seg) + seg) % seg) - seg / 2; const r = (radius * Math.cos(Math.PI / 6)) / Math.cos(local); return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.9 }; }
+    case "wave": { const span = radius * 2.5; const x = ((t * 28) % span) - span / 2; const y = Math.sin(t * 2.1 + phase) * radius * 0.48; return { x, y }; }
+    case "zigzag": { const span = radius * 2.4; const progress = (((t * 0.55 + phase / (Math.PI * 2)) % 1) + 1) % 1; const x = progress * span - span / 2; const tri = progress < 0.5 ? progress * 2 : 2 - progress * 2; const y = (tri - 0.5) * radius * 1.1 + Math.sin(t * 2 + phase) * 3; return { x, y }; }
+    case "flower": { const a = t * 0.58 + phase; const r = radius * (0.42 + 0.58 * Math.pow(Math.abs(Math.cos(2.5 * a)), 0.75)); return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.9 }; }
+    case "crown": { const a = t * 0.6 + phase; const x = Math.cos(a) * radius * 1.18; const peaks = Math.max(0, Math.cos(3 * a)) * radius * 0.52; const y = Math.sin(a) * radius * 0.42 - peaks + radius * 0.18; return { x, y }; }
+    case "letter-b": { const u = ((((t * 0.22 + phase / (Math.PI * 2)) % 1) + 1) % 1); if (u < 0.34) { const p = u / 0.34; return { x: -radius * 0.55, y: radius * 0.95 - p * radius * 1.9 }; } const a = ((u - 0.34) / 0.66) * Math.PI * 2; return { x: -radius * 0.55 + Math.cos(a) * radius * 0.58 + radius * 0.12, y: radius * 0.18 + Math.sin(a) * radius * 0.62 }; }
+    case "letter-l": { const u = ((((t * 0.22 + phase / (Math.PI * 2)) % 1) + 1) % 1); if (u < 0.78) { const p = u / 0.78; return { x: -radius * 0.45, y: radius * 0.95 - p * radius * 1.9 }; } const p = (u - 0.78) / 0.22; return { x: -radius * 0.45 + p * radius * 0.9, y: radius * 0.95 }; }
+    case "butterfly": { const a = t * 0.62 + phase; const e = Math.exp(Math.cos(a)) - 2 * Math.cos(4 * a) - Math.pow(Math.sin(a / 12), 5); const s = radius / 3.1; return { x: Math.sin(a) * e * s, y: -Math.cos(a) * e * s * 0.82 }; }
+    case "diamond": { const a = t * 0.62 + phase; const x = radius * 1.22 * Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 0.62); const y = radius * 0.98 * Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 0.62); return { x, y }; }
+    case "cloud": { const a = t * 0.55 + phase; const bump = Math.max(0, Math.cos(3 * a)) * radius * 0.38; return { x: Math.cos(a) * radius * 1.35, y: Math.sin(a) * radius * 0.5 - bump + radius * 0.12 }; }
+    case "lightning": { const u = ((((t * 0.28 + phase / (Math.PI * 2)) % 1) + 1) % 1); const y = (u - 0.5) * radius * 2.1; const zig = u < 0.33 ? (u / 0.33) * radius * 0.42 : u < 0.66 ? radius * 0.42 - ((u - 0.33) / 0.33) * radius * 0.84 : -radius * 0.42 + ((u - 0.66) / 0.34) * radius * 0.42; return { x: zig, y }; }
+  }
 }
 
-// Comportamento próprio de cada abelha — só o voo muda, nada de foto, nome ou cor.
-const BEHAVIOR_BY_BEE: Record<number, string> = {
-  1: 'BABY voa no centro, observa a colmeia inteira e coordena: quando uma abelha precisa, ela se aproxima com calma.',
-  2: 'LUCY vigia de longe, circula devagar nas bordas e se afasta quando alguém chega perto.',
-  3: 'MEL procura mel: voa baixo, devagar, para em cada cantinho e fareja antes de seguir.',
-  4: 'VIVA procura energia: faz voltas rápidas e rítmicas, ligando um lado ao outro da tela.',
-  5: 'LUA voa à noite: prefere a parte de cima da tela, flutua devagar e brilha com calma.',
-  6: 'FLOR procura flores: desce devagar, para perto de cada canto e se aproxima de quem chega.',
-  7: 'FAÍSCA defende: dispara em rajadas curtas, faz curvas rápidas e se afasta num salto.',
-  8: 'ECO ecoa: vai e volta no mesmo caminho, repete o trajeto e escuta antes de mudar de direção.',
-  9: 'LIA ilumina: flutua suave no meio da tela e se aproxima para clarear o caminho.',
-  10: 'BIT calcula: voa em linhas retas, para, recalcula e só então escolhe a próxima direção.',
-  11: 'PRISMA refrata: muda de direção em ângulos precisos, como a luz atravessando um cristal.',
-  12: 'NOVA busca notícias: cruza a tela depressa, de um lado ao outro, sem ficar parada.',
-  13: 'AURA apoia: fica perto do centro, voa equilibrada e se aproxima de quem precisa de ajuda.',
-};
-// Quem se aproxima do dedo e quem foge — decisão individual, abelha por abelha.
-const APPROACHES_FINGER: Record<number, boolean> = { 1: true, 2: false, 3: true, 4: false, 5: false, 6: true, 7: false, 8: false, 9: true, 10: false, 11: false, 12: false, 13: true };
-// Velocidade própria (px/s) e altura preferida na tela (0 = topo, 1 = base).
-const SPEED_BY_BEE: Record<number, number> = { 1: 16, 2: 22, 3: 14, 4: 28, 5: 12, 6: 18, 7: 34, 8: 20, 9: 15, 10: 24, 11: 17, 12: 32, 13: 16 };
-const HEIGHT_BY_BEE: Record<number, number> = { 1: 0.5, 2: 0.3, 3: 0.58, 4: 0.45, 5: 0.22, 6: 0.72, 7: 0.4, 8: 0.6, 9: 0.5, 10: 0.5, 11: 0.35, 12: 0.3, 13: 0.5 };
-
-// Novo estilo para todas, exceto BABY: foto individual de cristal, colorida, bem pequena.
-// BABY mantém a foto que já estava. NOVA e AURA também ganham foto individual nova.
-const PHOTO_BY_BEE: Record<number, string> = { 2: photoLucy, 3: photoMel, 4: photoViva, 5: photoLua, 6: photoFlor, 7: photoFaisca, 8: photoEco, 9: photoLia, 10: photoBit, 11: photoPrisma, 12: photoNova, 13: photoAura };
-
-// Recorte de cada abelhinha de cristal criada, na ordem em que elas aparecem
-// enfileiradas na foto: [início X, fim X] em fração da largura. BABY não usa isso.
-const CREATED_BEE_CROP: Record<number, [number, number]> = {
-  2: [0.122, 0.186], 3: [0.183, 0.245], 4: [0.243, 0.312], 5: [0.310, 0.375],
-  6: [0.373, 0.438], 7: [0.438, 0.500], 8: [0.505, 0.567], 9: [0.575, 0.637],
-  10: [0.637, 0.700], 11: [0.700, 0.765], 12: [0.765, 0.812], 13: [0.812, 0.885],
-};
-
-function BeePhoto({ bee, variant, className }: { bee: Bee; variant: 'portrait' | 'square'; className?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    let alive = true;
+function removeWhiteBackground(src: string): Promise<string> {
+  return new Promise((resolve) => {
     const img = new Image();
-    // BABY mantém exatamente a foto que já estava. As outras 12 usam só
-    // o recorte da sua abelhinha de cristal criada — nada das abelhas antigas.
-    const src = bee.id === 1 ? photo2 : createdBees;
-    img.src = src;
     img.onload = () => {
-      if (!alive || !ref.current) return;
-      const ctx = ref.current.getContext('2d');
-      const w = img.naturalWidth || img.width;
-      const h = img.naturalHeight || img.height;
-      if (!ctx || !w || !h) return;
-      const dw = ref.current.width;
-      const dh = ref.current.height;
-      ctx.clearRect(0, 0, dw, dh);
-      const crop = bee.id === 1 ? null : CREATED_BEE_CROP[bee.id];
-      if (crop) {
-        const cw = (crop[1] - crop[0]) * w;
-        const ch = variant === 'portrait' ? cw * (dh / dw) : cw;
-        const cx = ((crop[0] + crop[1]) / 2) * w;
-        const cy = 0.70 * h;
-        const sx = Math.max(0, Math.min(w - cw, cx - cw / 2));
-        const sy = Math.max(0, Math.min(h - ch, cy - ch / 2));
-        ctx.drawImage(img, sx, sy, cw, ch, 0, 0, dw, dh);
-        return;
-      }
-      const targetRatio = dw / dh;
-      const sourceRatio = w / h;
-      let sw = w;
-      let sh = h;
-      if (sourceRatio > targetRatio) { sw = h * targetRatio; } else { sh = w / targetRatio; }
-      const sx = (w - sw) / 2;
-      const sy = variant === 'portrait' ? Math.max(0, (h - sh) / 2) : Math.max(0, Math.min(h - sh, 0.42 * h - sh / 2));
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+      try {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        if (!w || !h) { resolve(src); return; }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) { resolve(src); return; }
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        const imageData = ctx.getImageData(0, 0, w, h);
+        const data = imageData.data;
+        const visited = new Uint8Array(w * h);
+        const queue: number[] = [];
+        const isBackgroundWhite = (idx: number) => {
+          const i = idx * 4; const r = data[i]; const g = data[i + 1]; const b = data[i + 2]; const a = data[i + 3];
+          if (a === 0) return false;
+          const max = Math.max(r, g, b); const min = Math.min(r, g, b);
+          return max >= 232 && max - min <= 28;
+        };
+        const push = (idx: number) => { if (idx < 0 || idx >= w * h || visited[idx]) return; if (!isBackgroundWhite(idx)) return; visited[idx] = 1; queue.push(idx); };
+        for (let x = 0; x < w; x += 1) { push(x); push((h - 1) * w + x); }
+        for (let y = 0; y < h; y += 1) { push(y * w); push(y * w + (w - 1)); }
+        let head = 0;
+        while (head < queue.length) { const idx = queue[head]; head += 1; const x = idx % w; const y = Math.floor(idx / w); if (x > 0) push(idx - 1); if (x < w - 1) push(idx + 1); if (y > 0) push(idx - w); if (y < h - 1) push(idx + w); }
+        for (let idx = 0; idx < w * h; idx += 1) { if (visited[idx]) data[idx * 4 + 3] = 0; }
+        ctx.putImageData(imageData, 0, 0);
+        resolve(canvas.toDataURL("image/png"));
+      } catch { resolve(src); }
     };
-    return () => { alive = false; };
-  }, [bee.id, variant]);
-  return <canvas ref={ref} width={variant === 'portrait' ? 200 : 160} height={variant === 'portrait' ? 280 : 160} className={className} role="img" aria-label={`Abelha ${bee.name}, de vidro colorida`} style={{ background: bee.soft }} />;
+    img.onerror = () => resolve(src);
+    img.src = src;
+  });
 }
 
-function BeeArt({ bee, large = false }: { bee: Bee; large?: boolean }) {
-  return (
-    <div className={`relative overflow-hidden rounded-2xl border-2 bg-black/50 ${large ? (bee.leader ? 'h-40 w-32 sm:h-48 sm:w-36' : 'h-16 w-12 sm:h-20 sm:w-14') : bee.leader ? 'h-32 w-24 sm:h-36 sm:w-28' : 'h-10 w-8 sm:h-12 sm:w-10'} ${bee.leader ? 'leader-art' : ''}`} style={{ borderColor: bee.color, boxShadow: `0 0 22px ${bee.soft}` }}>
-      <BeePhoto bee={bee} variant="portrait" className="block h-full w-full" />
-      {bee.leader && <span className="absolute left-1.5 top-1.5 flex items-center gap-1 rounded-full bg-[#ffc61a] px-2 py-0.5 text-[10px] font-black text-black"><Crown size={11} /> LÍDER</span>}
-    </div>
-  );
-}
+// SÓ DOIS ESTADOS, SEM MISTURA:
+// - mouse mexendo  -> seguir o mouse (as 13, juntas, rápidas, zigue-zague leve)
+// - mouse parado 1,8s -> solta do mouse e faz os movimentos livres (desenhos,
+//   voar livre, inteligente, rápido / lento / partículas — tudo aleatório)
+type SwarmMode = "explore" | "gather" | "scatter" | "draw" | "particle" | "drift";
+type Micro = "swarm" | "wander" | "corner" | "solo";
 
-type SoloState = {
-  x: number; y: number; angle: number; speed: number;
-  nextTurnAt: number; pauseUntil: number; reactUntil: number; lastReactAt: number;
-  reactAngle: number; wasActive: boolean;
+type BeeState = {
+  x: number; y: number; vx: number; vy: number;
+  phase: number; radius: number;
+  micro: Micro; nextDecision: number;
+  microX: number; microY: number;
+  bold: number; social: number; curious: number;
+  particleAngle: number[]; particleDist: number[];
+  seed: number;
 };
 
-function FlyingSwarm({ onBeeTap, activeBeeId }: { onBeeTap: (bee: Bee, x: number, y: number) => void; activeBeeId: number | null }) {
-  const dotRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const soloRef = useRef<SoloState[]>([]);
-  const pointerRef = useRef({ x: -9999, y: -9999, seen: false });
-  const activeRef = useRef<number | null>(activeBeeId);
-  activeRef.current = activeBeeId;
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
+
+export default function App() {
+  const refs = useRef<Array<HTMLElement | null>>([]);
+  const imgRefs = useRef<Array<HTMLImageElement | null>>([]);
+  const particleRefs = useRef<Array<Array<HTMLImageElement | null>>>(BEES.map(() => Array(PARTICLES_PER_BEE).fill(null)));
+  const pointer = useRef({ x: 0, y: 0, has: false });
+  const sessionKey = useRef(`swarm-${Math.random().toString(36).slice(2)}`);
+  const recorded = useRef(false);
 
   useEffect(() => {
-    const now = performance.now();
-    if (soloRef.current.length === 0) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      soloRef.current = BEES.map((bee, i) => {
-        const col = i % 4;
-        const row = Math.floor(i / 4);
-        // Posição inicial espalhada: cada uma já nasce longe da outra.
-        const x = ((col + 0.5) / 4) * w + (Math.random() - 0.5) * 110;
-        const y = ((row + 0.5) / 4) * h + (Math.random() - 0.5) * 90;
-        return {
-          x: Math.max(28, Math.min(w - 28, x)),
-          y: Math.max(60, Math.min(h - 28, y)),
-          angle: Math.random() * Math.PI * 2,
-          speed: SPEED_BY_BEE[bee.id] ?? 18,
-          nextTurnAt: now + 1200 + Math.random() * 2800,
-          pauseUntil: 0,
-          reactUntil: 0,
-          lastReactAt: 0,
-          reactAngle: 0,
-          wasActive: false,
-        };
-      });
-    }
+    const root = document.documentElement; const body = document.body;
+    root.style.background = "transparent"; root.style.backgroundColor = "transparent"; root.style.backgroundImage = "none";
+    body.style.background = "transparent"; body.style.backgroundColor = "transparent"; body.style.backgroundImage = "none";
+  }, []);
 
-    const onPointer = (e: PointerEvent) => { pointerRef.current = { x: e.clientX, y: e.clientY, seen: true }; };
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('pointerdown', onPointer, { passive: true });
+  useEffect(() => { callRecords("records.list", { collection: "swarm" }).catch(() => null); }, []);
+  const [transparent, setTransparent] = useState<Array<string | null>>(() => BEES.map(() => null));
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(BEES.map((bee) => removeWhiteBackground(bee.src))).then((urls) => { if (!cancelled) setTransparent(urls); });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    const W = () => window.innerWidth; const H = () => window.innerHeight;
+    const cx = W() / 2; const cy = H() / 2;
+    const start = performance.now() / 1000;
+    pointer.current = { x: cx, y: cy, has: true };
+
+    // REGRA CLARA — um único interruptor:
+    // following = true  -> mouse mexendo (ou < 1,8s parado): SÓ seguir.
+    // following = false -> mouse parado >= 1,8s: SÓ movimentos livres.
+    // Nenhum movimento livre roda enquanto following = true.
+    let following = true;
+    let lastMove = start;
+
+    // Movimentos livres — só usados quando following = false.
+    const FREE_MODES: SwarmMode[] = ["explore", "gather", "scatter", "draw", "particle", "drift"];
+    let mode: SwarmMode = pick(FREE_MODES);
+    let modeUntil = start + rand(2.5, 4.5);
+    let speedFactor = rand(0.75, 1.25);
+    let lastMode: SwarmMode | null = null;
+
+    const swarmCenter = { x: W() * rand(0.25, 0.75), y: H() * rand(0.25, 0.75) };
+    let swarmWaypoint = { x: W() * rand(0.1, 0.9), y: H() * rand(0.1, 0.9) };
+    let waypointUntil = start + rand(1, 3);
+
+    let drawing = { pattern: "circle" as Pattern, cx, cy, scale: 1, rotation: 0, direction: 1, started: start, radius: 70 };
+    let lastPattern: Pattern | null = null;
+    let lastDrawingKey = "";
+
+    // Seguir: órbita, velocidade alta e zigue-zague leve sorteados a cada
+    // vez que o mouse volta a mexer — nunca o mesmo seguir duas vezes.
+    let followOrbit = rand(16, 38);
+    let followZig = rand(4, 9);
+    const reshuffleFollow = () => {
+      followOrbit = rand(14, 36);
+      followZig = rand(4.5, 9.5);
+    };
+
+    const bees: BeeState[] = BEES.map((_, i) => {
+      const angle = (i / BEES.length) * Math.PI * 2;
+      return {
+        x: swarmCenter.x + Math.cos(angle) * rand(10, 90), y: swarmCenter.y + Math.sin(angle) * rand(10, 90),
+        vx: 0, vy: 0,
+        phase: (i / BEES.length) * Math.PI * 2 + Math.random() * 0.8,
+        radius: 56 + (i % 3) * 8,
+        micro: "swarm", nextDecision: start + rand(0.3, 1.2),
+        microX: cx, microY: cy,
+        bold: Math.random(), social: Math.random(), curious: Math.random(),
+        particleAngle: Array.from({ length: PARTICLES_PER_BEE }, () => Math.random() * Math.PI * 2),
+        particleDist: Array.from({ length: PARTICLES_PER_BEE }, () => rand(6, 18)),
+        seed: Math.random() * 100,
+      };
+    });
+
+    const setParticlesVisible = (visible: boolean) => {
+      bees.forEach((_, i) => {
+        const img = imgRefs.current[i];
+        if (img) img.style.opacity = visible ? "0" : "1";
+        particleRefs.current[i]?.forEach((el) => { if (el) el.style.opacity = visible ? "1" : "0"; });
+      });
+    };
+
+    const startDrawing = (now: number) => {
+      let pattern = pick(PATTERNS);
+      let guard = 0;
+      while (pattern === lastPattern && guard < 8) { pattern = pick(PATTERNS); guard += 1; }
+      lastPattern = pattern;
+      const base = Math.min(W(), H());
+      const scale = rand(0.55, 1.45);
+      const radius = base * rand(0.16, 0.3) * scale;
+      const dCx = W() * rand(0.28, 0.72);
+      const dCy = H() * rand(0.26, 0.74);
+      const rotation = rand(0, Math.PI * 2);
+      const direction = Math.random() < 0.5 ? 1 : -1;
+      const key = `${pattern}|${Math.round(dCx / 20)}|${Math.round(dCy / 20)}|${Math.round(rotation * 4)}|${direction}|${Math.round(scale * 10)}`;
+      if (key === lastDrawingKey) {
+        drawing = { pattern, cx: dCx, cy: dCy, scale, rotation: rotation + 0.7, direction: -direction, started: now, radius };
+      } else {
+        drawing = { pattern, cx: dCx, cy: dCy, scale, rotation, direction, started: now, radius };
+      }
+      lastDrawingKey = key;
+      bees.forEach((bee, i) => { bee.phase = (i / BEES.length) * Math.PI * 2 + rand(0, 0.9); });
+    };
+
+    const pickSpeed = () => {
+      const r = Math.random();
+      if (r < 1 / 3) return rand(1.9, 2.7);
+      if (r < 2 / 3) return rand(0.22, 0.45);
+      return rand(0.75, 1.25);
+    };
+
+    const pickNextMode = (now: number) => {
+      let next = pick(FREE_MODES);
+      let guard = 0;
+      while (next === mode && guard < 8) { next = pick(FREE_MODES); guard += 1; }
+      lastMode = mode;
+      mode = next;
+      speedFactor = pickSpeed();
+      const durations: Record<SwarmMode, [number, number]> = {
+        explore: [3, 6], gather: [2.5, 4.5], scatter: [2.5, 4.5],
+        draw: [5, 8], particle: [2.6, 4.2], drift: [2.5, 4.5],
+      };
+      const [lo, hi] = durations[next];
+      modeUntil = now + rand(lo, hi) * rand(0.7, 1.5);
+      if (next === "draw") startDrawing(now);
+      if (next === "particle") setParticlesVisible(true);
+      else if (lastMode === "particle") setParticlesVisible(false);
+      if (lastMode === "particle" && next !== "draw") { bees.forEach((b) => { b.micro = "swarm"; }); }
+    };
+
+    const randomCorner = () => {
+      const pad = 34;
+      const corners = [
+        { x: pad, y: pad }, { x: W() - pad, y: pad },
+        { x: pad, y: H() - pad }, { x: W() - pad, y: H() - pad },
+        { x: W() / 2, y: pad }, { x: W() / 2, y: H() - pad },
+        { x: pad, y: H() / 2 }, { x: W() - pad, y: H() / 2 },
+      ];
+      return pick(corners);
+    };
+
+    const decideMicro = (bee: BeeState, now: number) => {
+      bee.nextDecision = now + rand(0.4, 3.2);
+      let options: Micro[];
+      if (mode === "explore") options = ["corner", "wander", "solo", "swarm"];
+      else if (mode === "scatter") options = ["wander", "corner", "swarm"];
+      else if (mode === "gather") options = ["swarm", "wander"];
+      else if (mode === "draw" || mode === "particle") options = ["swarm"];
+      else options = ["wander", "corner", "solo", "swarm"];
+      bee.micro = pick(options);
+      if (bee.micro === "corner") { const c = randomCorner(); bee.microX = c.x + rand(-14, 14); bee.microY = c.y + rand(-14, 14); }
+      else if (bee.micro === "wander" || bee.micro === "solo") { bee.microX = rand(30, Math.max(31, W() - 30)); bee.microY = rand(30, Math.max(31, H() - 30)); }
+      if (bee.curious > 0.75 && Math.random() < 0.4) { const c = randomCorner(); bee.micro = "corner"; bee.microX = c.x; bee.microY = c.y; }
+      if (bee.bold < 0.25 && Math.random() < 0.3) bee.micro = "solo";
+    };
+
+    // Entrar em seguir: para NA HORA qualquer movimento livre.
+    const enterFollow = (now: number) => {
+      if (following) return;
+      following = true;
+      reshuffleFollow();
+      // Desmonta partícula na hora e devolve o corpo das abelhas.
+      setParticlesVisible(false);
+      // Solta desenho / voo livre / microdecisão: todas voltam a voar juntas.
+      bees.forEach((b) => { b.micro = "swarm"; b.nextDecision = now + rand(0.6, 1.6); });
+      // O centro do enxame passa a ser o cursor, para a transição ser suave.
+      swarmCenter.x = pointer.current.x;
+      swarmCenter.y = pointer.current.y;
+      swarmWaypoint = { x: pointer.current.x, y: pointer.current.y };
+    };
+
+    // Entrar nos movimentos livres: solta do mouse de verdade.
+    const enterFree = (now: number) => {
+      if (!following) return;
+      following = false;
+      setParticlesVisible(false);
+      // Começa a partir de onde o enxame largou o cursor.
+      swarmCenter.x = pointer.current.x;
+      swarmCenter.y = pointer.current.y;
+      swarmWaypoint = { x: rand(W() * 0.1, W() * 0.9), y: rand(H() * 0.1, H() * 0.9) };
+      waypointUntil = now + rand(1, 3);
+      bees.forEach((b) => { b.micro = "swarm"; b.nextDecision = now + rand(0.2, 0.8); });
+      pickNextMode(now);
+    };
+
+    const onPointer = (e: PointerEvent) => {
+      pointer.current = { x: e.clientX, y: e.clientY, has: true };
+      lastMove = performance.now() / 1000;
+      // Mexeu de novo -> para os movimentos na hora e volta a seguir.
+      enterFollow(performance.now() / 1000);
+    };
+    const onTouch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) {
+        pointer.current = { x: t.clientX, y: t.clientY, has: true };
+        lastMove = performance.now() / 1000;
+        enterFollow(performance.now() / 1000);
+      }
+    };
+    const onFirstDown = () => {
+      if (recorded.current) return;
+      recorded.current = true;
+      callRecords("records.create", { collection: "swarm", value: { kind: "swarm-opened" }, idempotency_key: sessionKey.current }).catch(() => null);
+    };
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onFirstDown, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchstart", onTouch, { passive: true });
 
     let raf = 0;
-    let last = performance.now();
-    const tick = (tNow: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (tNow - last) / 1000));
-      last = tNow;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const pointer = pointerRef.current;
-      BEES.forEach((bee, i) => {
-        const s = soloRef.current[i];
-        const el = dotRefs.current[i];
-        if (!s || !el) return;
-        const isActive = activeRef.current === bee.id;
-        if (isActive) {
-          // Só ela para e olha: as outras continuam no loop normalmente.
-          s.wasActive = true;
-          s.pauseUntil = tNow + 200;
-          const look = Math.sin(tNow / 260) * 7;
-          el.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -50%) rotate(${look}deg) scale(2.6)`;
-          el.style.zIndex = '30';
-          return;
+    let lastTick = performance.now();
+    const tick = () => {
+      const nowMs = performance.now();
+      const now = nowMs / 1000;
+      const dt = Math.min(0.05, Math.max(0.008, (nowMs - lastTick) / 1000));
+      const step = dt * 60;
+      lastTick = nowMs;
+      const p = pointer.current;
+
+      // O relógio decide, sozinho: parado há 1,8s -> solta do mouse.
+      // Mexendo -> só seguir. Nenhum outro gatilho troca de estado.
+      if (following && now - lastMove >= 1.8) {
+        enterFree(now);
+      } else if (!following && now - lastMove < 1.8) {
+        enterFollow(now);
+      }
+
+      if (!following) {
+        // MOVIMENTOS LIVRES — só aqui, só com o mouse parado.
+        if (now >= modeUntil) {
+          pickNextMode(now);
+        } else if (Math.random() < 0.0012) {
+          pickNextMode(now);
         }
-        if (s.wasActive) {
-          // Ela volta a voar sozinha: nova direção própria, sem puxar ninguém.
-          s.wasActive = false;
-          s.angle = Math.random() * Math.PI * 2;
-          s.pauseUntil = tNow + 350;
-          s.nextTurnAt = tNow + 1000 + Math.random() * 2000;
-          s.lastReactAt = tNow;
+        if (now >= waypointUntil) {
+          waypointUntil = now + rand(1, 4);
+          swarmWaypoint = { x: rand(W() * 0.1, W() * 0.9), y: rand(H() * 0.1, H() * 0.9) };
         }
-        el.style.zIndex = bee.leader ? '10' : '1';
-        // Dedo perto: só a abelha mais perto reage. As demais nem percebem.
-        let nearest = true;
-        if (pointer.seen) {
-          let best = Infinity;
-          BEES.forEach((other, j) => { const o = soloRef.current[j]; if (o) best = Math.min(best, Math.hypot(o.x - pointer.x, o.y - pointer.y)); });
-          const dist = Math.hypot(s.x - pointer.x, s.y - pointer.y);
-          nearest = dist === best;
-        }
-        if (pointer.seen && nearest) {
-          const dist = Math.hypot(s.x - pointer.x, s.y - pointer.y);
-          if (dist < 120 && tNow - s.lastReactAt > 900 && tNow > s.reactUntil) {
-            const away = Math.atan2(s.y - pointer.y, s.x - pointer.x);
-            // Inteligente: umas fogem, outras se aproximam — cada uma do seu jeito.
-            s.reactAngle = APPROACHES_FINGER[bee.id] ? away + Math.PI : away;
-            s.reactUntil = tNow + 650;
-            s.lastReactAt = tNow;
-            s.pauseUntil = 0;
+        swarmCenter.x += (swarmWaypoint.x - swarmCenter.x) * 0.008 * step;
+        swarmCenter.y += (swarmWaypoint.y - swarmCenter.y) * 0.008 * step;
+      } else {
+        // SEGUIR — o centro acompanha o cursor, sem desenho, sem voo livre.
+        swarmCenter.x += (p.x - swarmCenter.x) * 0.22 * step;
+        swarmCenter.y += (p.y - swarmCenter.y) * 0.22 * step;
+      }
+
+      const isParticle = !following && mode === "particle";
+      const particleProgress = isParticle ? Math.min(1, (now - (modeUntil - 3.4)) / 3.4) : 0;
+      const expand = isParticle ? (particleProgress < 0.5 ? particleProgress * 2 : 2 - particleProgress * 2) : 0;
+
+      bees.forEach((bee, i) => {
+        if (!following) {
+          if (now >= bee.nextDecision) decideMicro(bee, now);
+          if ((bee.micro === "wander" || bee.micro === "solo" || bee.micro === "corner") && Math.hypot(bee.microX - bee.x, bee.microY - bee.y) < 26) {
+            decideMicro(bee, now);
           }
         }
-        const reacting = tNow < s.reactUntil;
-        const pausing = !reacting && tNow < s.pauseUntil;
-        if (!pausing) {
-          if (reacting) {
-            s.angle = s.reactAngle;
-          } else if (tNow > s.nextTurnAt) {
-            // Direção própria: vira sozinha, às vezes pausa sozinha.
-            const turn = bee.id === 11 ? (Math.random() > 0.5 ? Math.PI / 3 : -Math.PI / 3) : (Math.random() - 0.5) * 2.2;
-            s.angle += turn;
-            s.nextTurnAt = tNow + 1400 + Math.random() * 2600;
-            if (Math.random() < 0.35) s.pauseUntil = tNow + 700 + Math.random() * 1500;
-          }
-          const speed = reacting ? s.speed * 2.1 : s.speed;
-          // Altura preferida puxa de leve: LUA em cima, FLOR embaixo, sem travar ninguém.
-          const preferredY = h * (HEIGHT_BY_BEE[bee.id] ?? 0.5);
-          const steer = Math.max(-0.35, Math.min(0.35, (preferredY - s.y) / Math.max(1, h) * 2));
-          const effectiveAngle = s.angle + steer;
-          s.x += Math.cos(effectiveAngle) * speed * dt;
-          s.y += Math.sin(effectiveAngle) * speed * dt;
-          // Quica sozinha na borda e segue em outra direção.
-          if (s.x < 26) { s.x = 26; s.angle = Math.PI - s.angle; }
-          if (s.x > w - 26) { s.x = w - 26; s.angle = Math.PI - s.angle; }
-          if (s.y < 58) { s.y = 58; s.angle = -s.angle; }
-          if (s.y > h - 26) { s.y = h - 26; s.angle = -s.angle; }
+
+        let tx: number; let ty: number; let maxSpeed: number;
+        let isFollowingBee = false;
+
+        if (following) {
+          // AS 13 JUNTAS, RÁPIDAS, GRUDADAS NO CURSOR, COM ZIGUE-ZAGUE LEVE.
+          // Todas orbitam o mesmo cursor; cada uma com sua fase e sua
+          // distância própria, para o grupo ficar junto mas nunca em fila.
+          isFollowingBee = true;
+          const followAngle = (i / BEES.length) * Math.PI * 2 + Math.sin(now * 0.6 + bee.seed) * 0.5;
+          const orbitR = followOrbit + ((bee.seed * 13) % 18);
+          const zigT = now * followZig + bee.seed * 2.1 + i * 1.3;
+          // Zigue-zague leve de abelha de verdade: quebra para os lados,
+          // nunca em linha reta, em duas frequências sobrepostas.
+          const zigX = Math.sin(zigT) * 8 + Math.sin(zigT * 0.53 + 1.2) * 3;
+          const zigY = Math.cos(zigT * 0.82) * 6 + Math.sin(zigT * 1.31) * 3;
+          tx = p.x + Math.cos(followAngle) * orbitR + zigX;
+          ty = p.y + Math.sin(followAngle) * orbitR + zigY;
+          // Perseguição rápida e fixa no seguir: gruda no mouse, sem ficar para trás.
+          maxSpeed = 3.6;
+        } else if (mode === "draw") {
+          const elapsed = now - drawing.started;
+          const off = patternOffset(drawing.pattern, elapsed, drawing.radius, bee.phase);
+          const ox = off.x * drawing.direction;
+          const oy = off.y;
+          const cos = Math.cos(drawing.rotation); const sin = Math.sin(drawing.rotation);
+          tx = drawing.cx + ox * cos - oy * sin + Math.sin(now * 0.7 + i * 1.7) * 4;
+          ty = drawing.cy + ox * sin + oy * cos + Math.cos(now * 0.55 + i * 2.3) * 4;
+          maxSpeed = 2.6;
+        } else {
+          const spread = mode === "gather" ? 34 : mode === "scatter" ? 175 : mode === "explore" ? 165 : mode === "drift" ? 85 : mode === "particle" ? 120 : 55;
+          const angle = (i / BEES.length) * Math.PI * 2 + Math.sin(now * 0.11 + bee.seed) * 0.9;
+          const ring = (mode === "scatter" || mode === "explore") ? rand(0.4, 1) : 0.65 + 0.35 * Math.sin(now * 0.4 + i);
+          const baseX = swarmCenter.x + Math.cos(angle) * spread * ring;
+          const baseY = swarmCenter.y + Math.sin(angle) * spread * ring * 0.85;
+          if (bee.micro === "wander" || bee.micro === "solo" || bee.micro === "corner") { tx = bee.microX; ty = bee.microY; }
+          else { tx = baseX; ty = baseY; }
+          if (bee.micro === "swarm" && bee.social < 0.3) { tx += Math.sin(now * 0.5 + bee.seed) * 42; ty += Math.cos(now * 0.43 + bee.seed) * 42; }
+          maxSpeed = mode === "explore" ? 2.4 : mode === "gather" ? 1.8 : 2.2;
         }
-        const wobble = Math.sin(tNow / 1000 * 1.4 + i * 1.15) * 1.2;
-        const tilt = pausing ? 0 : Math.max(-8, Math.min(8, Math.cos(s.angle) * 4));
-        const scale = reacting ? 1.35 : 1;
-        el.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, -50%) rotate(${tilt}deg) translateY(${wobble}px) scale(${scale})`;
+
+        // Desvio: não bate uma na outra — repulsão entre vizinhas.
+        let avoidX = 0; let avoidY = 0;
+        for (let j = 0; j < bees.length; j += 1) {
+          if (j === i) continue;
+          const dx = bee.x - bees[j].x; const dy = bee.y - bees[j].y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 26 * 26 && d2 > 0.01) { const d = Math.sqrt(d2); const f = (26 - d) / 26; avoidX += (dx / d) * f * 3.2; avoidY += (dy / d) * f * 3.2; }
+        }
+
+        const wantX = tx - bee.x + avoidX * 8;
+        const wantY = ty - bee.y + avoidY * 8;
+        const wantD = Math.max(1, Math.hypot(wantX, wantY));
+        const targetSpeed = isFollowingBee ? maxSpeed : maxSpeed * speedFactor;
+        const desiredVx = (wantX / wantD) * targetSpeed;
+        const desiredVy = (wantY / wantD) * targetSpeed;
+        // Seguir acelera rápido, para responder na hora, sem atraso.
+        const accel = isFollowingBee ? 0.24 : 0.09 + speedFactor * 0.035;
+        bee.vx += (desiredVx - bee.vx) * Math.min(1, accel * step);
+        bee.vy += (desiredVy - bee.vy) * Math.min(1, accel * step);
+        bee.x += bee.vx * step;
+        bee.y += bee.vy * step;
+
+        const m = 10;
+        if (bee.x < m) { bee.x = m; bee.vx = Math.abs(bee.vx) * 0.6; }
+        if (bee.x > W() - m) { bee.x = W() - m; bee.vx = -Math.abs(bee.vx) * 0.6; }
+        if (bee.y < m) { bee.y = m; bee.vy = Math.abs(bee.vy) * 0.6; }
+        if (bee.y > H() - m) { bee.y = H() - m; bee.vy = -Math.abs(bee.vy) * 0.6; }
+
+        const el = refs.current[i];
+        if (el) {
+          const tilt = Math.max(-22, Math.min(22, bee.vx * 3.2));
+          const bob = Math.sin(now * 2.4 + i * 1.4) * 1.4;
+          const half = SIZES[i] / 2;
+          el.style.transform = `translate3d(${bee.x - half}px, ${bee.y - half + bob}px, 0) rotate(${tilt}deg)`;
+        }
+        if (isParticle) {
+          particleRefs.current[i]?.forEach((pel, k) => {
+            if (!pel) return;
+            const a = bee.particleAngle[k] + now * 0.9;
+            const dist = bee.particleDist[k] * (0.4 + expand * 1.6);
+            pel.style.transform = `translate3d(${Math.cos(a) * dist}px, ${Math.sin(a) * dist}px, 0)`;
+          });
+        }
       });
+
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
+
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("pointerdown", onFirstDown);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchstart", onTouch);
     };
   }, []);
 
   return (
-    <div aria-hidden="false" className="swarm pointer-events-none fixed inset-0 z-[70] overflow-hidden">
-      {BEES.map((bee, i) => (
-        <button
-          key={bee.id}
-          type="button"
-          ref={(el) => { dotRefs.current[i] = el; }}
-          className={`swarm-dot ${bee.leader ? 'leader-dot' : ''}`}
-          aria-label={`Tocar na abelha ${bee.name}, I.A. de ${bee.specialty}, ${BEE_LEVEL}${bee.leader ? ', líder da colmeia' : ''}`}
-          title={`${bee.name} · ${bee.specialty} · ${BEE_LEVEL}${bee.leader ? ' · Líder da colmeia' : ''} · ${BEHAVIOR_BY_BEE[bee.id] ?? ''}`}
-          style={{ left: 0, top: 0, width: bee.leader ? 18 : 12, aspectRatio: '1 / 1', color: bee.color, zIndex: bee.leader ? 10 : 1 } as React.CSSProperties}
-          onClick={(e) => { onBeeTap(bee, e.clientX, e.clientY); }}
-        >
-          <span className="relative block h-full w-full overflow-visible" aria-hidden="true">
-            {!bee.leader && <span className="absolute -left-[3px] -top-[2px] h-[5px] w-[6px] rotate-[-28deg] rounded-[50%] bg-white/85" />}
-            {!bee.leader && <span className="absolute -right-[3px] -top-[2px] h-[5px] w-[6px] rotate-[28deg] rounded-[50%] bg-white/85" />}
-            <span className="block h-full w-full overflow-hidden rounded-full border-2 bg-black/60" style={{ borderColor: bee.color }}>
-              <BeePhoto bee={bee} variant="square" className="block h-full w-full" />
+    <div
+      data-safe-area-inset-root
+      style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", width: "100%", background: "transparent", backgroundColor: "transparent", backgroundImage: "none", position: "relative" }}
+    >
+      <h1 className="sr-only">Enxame</h1>
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0" style={{ background: "transparent", backgroundColor: "transparent", backgroundImage: "none", overflow: "visible" }}>
+        {BEES.map((bee, i) =>
+          transparent[i] ? (
+            <span
+              key={bee.alt}
+              ref={(el) => { refs.current[i] = el; }}
+              style={{ position: "absolute", left: 0, top: 0, width: SIZES[i], height: SIZES[i], background: "transparent", backgroundColor: "transparent", backgroundImage: "none", willChange: "transform", pointerEvents: "none" }}
+            >
+              <img
+                ref={(el) => { imgRefs.current[i] = el; }}
+                src={transparent[i] as string} alt={bee.alt} draggable={false}
+                style={{ display: "block", width: SIZES[i], height: SIZES[i], objectFit: "contain", background: "transparent", backgroundColor: "transparent", backgroundImage: "none", willChange: "transform", pointerEvents: "none" }}
+              />
+              {Array.from({ length: PARTICLES_PER_BEE }).map((_, k) => (
+                <img
+                  key={k}
+                  ref={(el) => { if (!particleRefs.current[i]) particleRefs.current[i] = Array(PARTICLES_PER_BEE).fill(null); particleRefs.current[i][k] = el; }}
+                  src={transparent[i] as string} alt="" draggable={false}
+                  style={{ position: "absolute", left: SIZES[i] / 2 - 1, top: SIZES[i] / 2 - 1, width: 2, height: 2, objectFit: "contain", background: "transparent", backgroundColor: "transparent", backgroundImage: "none", willChange: "transform", pointerEvents: "none", opacity: 0 }}
+                />
+              ))}
             </span>
-          </span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export default function App() {
-  const [learnings, setLearnings] = useState<Learning[]>([]);
-  const [loadError, setLoadError] = useState('');
-  const [selected, setSelected] = useState<Bee | null>(null);
-  const [mode, setMode] = useState<'talk' | 'baby'>('talk');
-  const [message, setMessage] = useState('');
-  const [chat, setChat] = useState<{ from: string; text: string }[]>([]);
-  const [learningText, setLearningText] = useState('');
-  const [saving, setSaving] = useState(false);
-  const [saveNote, setSaveNote] = useState('');
-  const [filter, setFilter] = useState('Todas');
-  const [tappedBee, setTappedBee] = useState<{ bee: Bee; x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    if (!tappedBee) return;
-    const timer = window.setTimeout(() => setTappedBee(null), 3400);
-    return () => window.clearTimeout(timer);
-  }, [tappedBee]);
-  const loadLearnings = async () => {
-    try {
-      const data = await callApi('records.list', { collection: 'abelhas-aprendizados', limit: 100 });
-      const rows = (data?.records || []).map((r: any) => ({ id: r.id, beeId: Number(r.value?.beeId), text: String(r.value?.text || ''), source: String(r.value?.source || 'Aprendizado'), createdAt: String(r.value?.createdAt || r.created_at || '') })).filter((x: Learning) => x.text);
-      setLearnings(rows.sort((a: Learning, b: Learning) => b.createdAt.localeCompare(a.createdAt)));
-      setLoadError('');
-    } catch (e) { setLoadError('Os aprendizados salvos não puderam ser carregados agora.'); }
-  };
-
-  useEffect(() => { loadLearnings(); }, []);
-
-  const byBee = useMemo(() => {
-    const map = new Map<number, Learning[]>();
-    learnings.forEach((l) => { if (!map.has(l.beeId)) map.set(l.beeId, []); map.get(l.beeId)!.push(l); });
-    return map;
-  }, [learnings]);
-
-  const filtered = useMemo(() => filter === 'Todas' ? BEES : BEES.filter((b) => b.specialty === filter), [filter]);
-  const specialties = useMemo(() => ['Todas', ...Array.from(new Set(BEES.map((b) => b.specialty)))], []);
-
-  function openBee(bee: Bee, nextMode: 'talk' | 'baby') {
-    setSelected(bee);
-    setMode(nextMode);
-    setChat([{ from: bee.name, text: nextMode === 'baby' ? bee.babyNote : bee.greeting }]);
-    setMessage('');
-    setLearningText(nextMode === 'baby' ? bee.babyNote : '');
-    setSaveNote('');
-  }
-
-  function handleBeeTap(bee: Bee, x: number, y: number) {
-    setTappedBee({ bee, x, y });
-  }
-
-  function sendMessage() {
-    if (!selected || !message.trim()) return;
-    const text = message.trim();
-    const reply = text.includes('?')
-      ? `${selected.name}: Boa pergunta. Pela minha especialidade em ${selected.specialty.toLowerCase()}, eu começaria pelo passo mais simples e registraria o que aprendemos.`
-      : `${selected.name}: Entendi. Vou usar minha especialidade em ${selected.specialty.toLowerCase()} para ajudar nisso — e podemos guardar o aprendizado para a colmeia.`;
-    setChat((old) => [...old, { from: 'Você', text }, { from: selected.name, text: reply }]);
-    setMessage('');
-  }
-
-  async function saveLearning(source: string) {
-    if (!selected || !learningText.trim() || saving) return;
-    setSaving(true); setSaveNote('');
-    const value = { beeId: selected.id, text: learningText.trim(), source, createdAt: new Date().toISOString() };
-    try {
-      await callApi('records.create', { collection: 'abelhas-aprendizados', value, idempotency_key: `abelha-${selected.id}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` });
-      await loadLearnings();
-      setSaveNote('Aprendizado guardado na colmeia.');
-      setLearningText('');
-    } catch (e) { setSaveNote('Não foi possível guardar agora. Tente novamente.'); }
-    setSaving(false);
-  }
-
-  return (
-    <div data-safe-area-inset-root style={{ boxSizing: 'border-box', paddingTop: 'var(--safe-area-inset-top)' }} className="min-h-screen bg-[var(--bg)] text-[var(--text)] overflow-x-clip">
-      <FlyingSwarm onBeeTap={handleBeeTap} activeBeeId={tappedBee?.bee.id ?? null} />
-      {tappedBee && (
-        <div className="fixed z-[80] w-[min(20rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-[118%] rounded-3xl border bg-[var(--panel)] p-4 shadow-2xl" style={{ left: `${Math.min(Math.max(tappedBee.x, 170), typeof window !== 'undefined' ? window.innerWidth - 170 : tappedBee.x)}px`, top: `${Math.max(tappedBee.y, 190)}px`, borderColor: tappedBee.bee.color }}>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="font-display text-sm font-black tracking-wide" style={{ color: tappedBee.bee.color }}>{tappedBee.bee.name}</p>
-              <p className="mt-1 text-sm leading-snug [overflow-wrap:anywhere]"><span className="font-bold">Cor:</span> {tappedBee.bee.colorName}</p>
-              <p className="text-sm leading-snug [overflow-wrap:anywhere]"><span className="font-bold">Função:</span> {tappedBee.bee.funcao}</p>
-              <p className="mt-2 text-sm leading-relaxed [overflow-wrap:anywhere]">{BEHAVIOR_BY_BEE[tappedBee.bee.id]}</p>
-            </div>
-            <button onClick={() => setTappedBee(null)} aria-label="Fechar ficha da abelha" className="rounded-full border border-white/20 p-1.5"><X size={14} /></button>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button onClick={() => { openBee(tappedBee.bee, 'talk'); setTappedBee(null); }} className="flex items-center justify-center gap-1.5 rounded-full bg-[var(--gold)] px-3 py-2 text-xs font-bold text-black"><MessageCircle size={14} /> Falar com ela</button>
-            <button onClick={() => { openBee(tappedBee.bee, 'baby'); setTappedBee(null); }} className="flex items-center justify-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold" style={{ borderColor: tappedBee.bee.color, color: tappedBee.bee.color }}><Bot size={14} /> Consultar BABY</button>
-            <button onClick={() => setTappedBee(null)} className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-xs font-bold">Voltar a voar</button>
-          </div>
-          <p className="mt-2 text-[11px] text-[var(--muted)]">Só ela parou. As outras continuam voando sozinhas. Ela volta a voar em alguns segundos.</p>
-        </div>
-      )}
-      <header data-safe-area-sticky-top style={{ top: 'var(--safe-area-inset-top)' }} className="sticky z-20 border-b border-[var(--line)] bg-[#070400]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--gold)] text-black"><Hexagon size={21} /></span><div><p className="font-display text-[13px] font-bold tracking-[.2em] text-[var(--gold)]">COLMEIA WEB3.1</p><p className="text-xs text-[var(--muted)]">13 abelhas • 13 especialidades • um enxame só</p></div></div>
-          <nav className="flex flex-wrap items-center gap-2 text-sm"><a href="#abelhas" className="rounded-full border border-[var(--line)] px-3 py-1.5 hover:border-[var(--gold)]">Abelhas</a><a href="#galeria" className="rounded-full border border-[var(--line)] px-3 py-1.5 hover:border-[var(--gold)]">Galeria</a><a href="#ficha-tecnica" className="rounded-full border border-[var(--line)] px-3 py-1.5 hover:border-[var(--gold)]">Ficha técnica</a><a href="#como-funciona" className="rounded-full border border-[var(--line)] px-3 py-1.5 hover:border-[var(--gold)]">Como funciona</a></nav>
-        </div>
-      </header>
-
-      <main className="hive-pattern relative z-[1]">
-        <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-9">
-          <div className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-black shadow-[0_0_70px_rgba(255,198,26,.12)]">
-            <div className="relative"><img src={swarmPhoto} alt="Enxame completo: BABY líder, LUCY rainha e 10 abelhas pequenas da Colmeia" className="h-[250px] w-full object-cover sm:h-[420px]" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-8"><p className="mb-2 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-3 py-1 text-xs font-bold text-black"><Zap size={14} /> ENXAME ATIVO</p><h1 className="font-display max-w-4xl text-[clamp(1.9rem,6vw,4.4rem)] font-black leading-[.95] text-[var(--gold)] drop-shadow-[0_0_24px_rgba(255,198,26,.45)]">13 ABELHAS NANOBOTS<br />COLMEIA WEB3.1</h1><p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">Cada abelha tem uma cor e uma missão. Fale com ela, consulte a BABY e guarde o que o enxame aprender.</p><a href="#abelhas" className="mt-4 inline-block rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-bold text-black">Ver as abelhas</a></div>
-            </div>
-          </div>
-          {loadError && <p className="mt-4 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">{loadError}</p>}
-        </section>
-
-        <section id="galeria" className="mx-auto max-w-7xl px-4 pb-2 sm:px-6">
-          <div className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-[var(--panel)]">
-            <div className="grid gap-0 md:grid-cols-2">
-              <img src={photoBabyBeeGallery} alt="BABY BEE verde, versão guardada na galeria do enxame" className="h-64 w-full object-cover sm:h-80 md:h-full" />
-              <div className="flex flex-col justify-center p-5 sm:p-7">
-                <h2 className="font-display text-2xl font-bold sm:text-3xl">Galeria do enxame</h2>
-                <p className="mt-3 font-display text-lg font-bold text-[#8be28b] [overflow-wrap:anywhere]">BABY BEE · Verde</p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">Versão guardada na galeria do enxame. O card principal da BABY líder continua exatamente igual, sem troca.</p>
-                <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--gold)] px-3 py-1.5 text-xs font-bold text-black"><Sparkles size={14} /> BABY líder · Dourada · Coordenação geral da colmeia</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="como-funciona" className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="grid gap-3 md:grid-cols-3">
-            {[['1 · Escolha a abelha', 'Use a cor e a especialidade para encontrar a ajuda certa.'], ['2 · Fale com ela', 'Faça uma pergunta e veja a resposta pensada para a missão dela.'], ['3 · Guarde o aprendizado', 'O que a BABY ensinar fica salvo no card da abelha.']].map(([t, d]) => (
-              <div key={t} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4"><p className="font-display text-sm font-bold text-[var(--gold)]">{t}</p><p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{d}</p></div>
-            ))}
-          </div>
-        </section>
-
-        <section id="abelhas" className="relative overflow-hidden px-4 pb-8 sm:px-6">
-          <img src={photo4} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-black/55 to-[var(--bg)]" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4"><div><h2 className="font-display text-2xl font-bold sm:text-3xl">O enxame</h2><p className="mt-1 text-sm text-[var(--muted)]">13 cards. Escolha pela cor, pelo nome ou pela especialidade.</p></div><label className="text-sm text-[var(--muted)]">Filtrar por especialidade<select value={filter} onChange={(e) => setFilter(e.target.value)} className="ml-2 rounded-full border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-white">{specialties.map((s) => <option key={s}>{s}</option>)}</select></label></div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-            {filtered.map((bee) => {
-              return (
-                <article key={bee.id} className="bee-card flex flex-col overflow-hidden rounded-3xl border bg-[var(--panel)]">
-                  <div className="flex items-start justify-between gap-2 p-4 pb-0"><span className="font-display text-4xl font-black text-white/15">{String(bee.id).padStart(2, '0')}</span><span className="flex flex-wrap justify-end gap-1">{bee.leader && <span className="inline-flex items-center gap-1 rounded-full bg-[#ffc61a] px-2.5 py-1 text-[11px] font-black text-black"><Crown size={12} /> LÍDER DA COLMEIA</span>}<span className="rounded-full px-3 py-1 text-xs font-bold text-black" style={{ background: bee.color }}>{bee.colorName}</span></span></div>
-                  <div className="mx-auto -my-1 grid place-items-center"><BeeArt bee={bee} /></div>
-                  <div className="flex flex-1 flex-col p-4 pt-1">
-                    <h3 className="font-display text-lg font-bold tracking-wide [overflow-wrap:anywhere]">{bee.name}</h3>
-                    <p className="mt-1 text-sm leading-snug text-white/85 [overflow-wrap:anywhere]">{bee.colorName}</p>
-                    <p className="mt-1 text-sm leading-snug text-white/85 [overflow-wrap:anywhere]">{bee.funcao}</p>
-                    <div className="mt-4 grid grid-cols-2 gap-2"><button onClick={() => openBee(bee, 'talk')} className="flex items-center justify-center gap-1.5 rounded-full bg-[var(--gold)] px-3 py-2.5 text-xs font-bold text-black"><MessageCircle size={15} /> Falar com ela</button><button onClick={() => openBee(bee, 'baby')} className="flex items-center justify-center gap-1.5 rounded-full border px-3 py-2.5 text-xs font-bold" style={{ borderColor: bee.color, color: bee.color }}><Bot size={15} /> Consultar BABY</button></div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          </div>
-        </section>
-
-        <section id="ficha-tecnica" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-display text-2xl font-bold sm:text-3xl">Ficha técnica</h2>
-            </div>
-            <span className="rounded-full border border-[var(--gold)] px-3 py-1.5 text-xs font-bold text-[#ffe9a8]">13 fichas · Colmeia Web3.1</span>
-          </div>
-          <ul className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--panel)]">
-            {BEES.map((bee, index) => (
-              <li key={bee.id} className={`flex items-center gap-3 px-4 py-3 ${index > 0 ? 'border-t border-white/5' : ''}`}>
-                <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-full border-2 bg-black/50" style={{ borderColor: bee.color }}><BeePhoto bee={bee} variant="square" className="block h-full w-full" /></span>
-                <p className="min-w-0 flex-1 text-sm leading-snug [overflow-wrap:anywhere]"><span className="font-display font-bold tracking-wide">{bee.name}</span><span className="text-white/60"> · </span><span className="text-white/85">{bee.colorName} · {bee.funcao}</span></p>
-                <span className="hidden shrink-0 font-display text-xs font-black text-white/15 sm:block">{String(bee.id).padStart(2, '0')}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
-
-      {selected && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 p-4 pt-[max(1rem,var(--safe-area-inset-top))] backdrop-blur-sm">
-          <div className="min-h-full flex items-center justify-center">
-            <div className="w-full max-w-2xl overflow-hidden rounded-3xl border bg-[var(--panel)] shadow-2xl" style={{ borderColor: selected.color }}>
-              <div className="flex items-start justify-between gap-4 p-5" style={{ background: selected.soft }}><div className="flex items-center gap-4"><BeeArt bee={selected} large /><div><p className="font-display text-sm text-[var(--muted)]">{String(selected.id).padStart(2, '0')} · {selected.colorName}</p><h2 className="font-display text-2xl font-black">{selected.name}</h2><p className="font-bold" style={{ color: selected.color }}>{selected.specialty}</p></div></div><button onClick={() => setSelected(null)} aria-label="Fechar conversa" className="rounded-full border border-white/20 p-2"><X size={18} /></button></div>
-              <div className="flex gap-2 border-b border-[var(--line)] px-5 pt-2"><button onClick={() => setMode('talk')} className={`rounded-t-lg px-3 py-2 text-sm font-bold ${mode === 'talk' ? 'bg-[var(--gold)] text-black' : 'text-[var(--muted)]'}`}>Falar com ela</button><button onClick={() => { setMode('baby'); setLearningText(selected.babyNote); }} className={`rounded-t-lg px-3 py-2 text-sm font-bold ${mode === 'baby' ? 'bg-[var(--gold)] text-black' : 'text-[var(--muted)]'}`}>Consultar BABY</button></div>
-              <div className="space-y-4 p-5">
-                <p className="rounded-2xl border border-[var(--line)] bg-black/25 p-3 text-sm leading-snug [overflow-wrap:anywhere]"><span className="font-bold">{selected.name}</span> · {selected.colorName} · {selected.funcao}</p>
-                <div className="rounded-2xl border border-[var(--line)] bg-black/25 p-3"><p className="flex items-center gap-2 text-xs font-bold text-[#ffe9a8]"><Sparkles size={14} /> Aprendizados guardados: {(byBee.get(selected.id) || []).length}</p>{(byBee.get(selected.id) || []).length === 0 ? <p className="mt-2 text-xs text-[var(--muted)]">Nenhum aprendizado guardado ainda.</p> : <ul className="mt-2 space-y-2">{(byBee.get(selected.id) || []).map((l) => <li key={l.id} className="border-t border-white/5 pt-2 text-xs leading-relaxed text-white/80 [overflow-wrap:anywhere]"><span className="text-[var(--muted)]">{l.source} · </span>{l.text}</li>)}</ul>}</div>
-                <div className="max-h-64 space-y-3 overflow-y-auto pr-1">{chat.map((c, i) => <div key={i} className={`max-w-[88%] rounded-2xl px-3 py-2 text-sm leading-relaxed [overflow-wrap:anywhere] ${c.from === 'Você' ? 'ml-auto bg-white/10' : 'bg-black/30'}`}><strong>{c.from}:</strong> {c.text}</div>)}</div>
-                {mode === 'talk' && <div className="flex gap-2"><input value={message} onChange={(e) => setMessage(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') sendMessage(); }} placeholder={`Escreva para ${selected.name}…`} className="min-w-0 flex-1 rounded-full border border-[var(--line)] bg-black/30 px-4 py-2.5 text-sm" /><button onClick={sendMessage} className="rounded-full bg-[var(--gold)] px-4 py-2.5 text-sm font-bold text-black">Enviar</button></div>}
-                <div><label className="mb-2 block text-sm font-bold">Guardar aprendizado {mode === 'baby' ? 'da BABY' : 'desta conversa'}</label><textarea value={learningText} onChange={(e) => setLearningText(e.target.value)} rows={3} placeholder="O que esta abelha aprendeu?" className="w-full rounded-2xl border border-[var(--line)] bg-black/30 p-3 text-sm leading-relaxed [overflow-wrap:anywhere]" /><div className="mt-2 flex flex-wrap items-center gap-3"><button disabled={saving || !learningText.trim()} onClick={() => saveLearning(mode === 'baby' ? 'BABY' : 'Conversa')} className="flex items-center gap-2 rounded-full bg-[var(--gold)] px-4 py-2 text-sm font-bold text-black disabled:opacity-50"><Save size={15} /> {saving ? 'Guardando…' : 'Guardar aprendizado'}</button>{saveNote && <span className="text-sm text-[#ffe9a8]">{saveNote}</span>}</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+          ) : null,
+        )}
+      </div>
     </div>
   );
 }
