@@ -53,4 +53,3 @@ jobs:
 
             ## Revisão obrigatória
             Conferir quantidade e lista de HTMLs alterados, ausência de scripts duplicados e preservação da HOME.
-          labels: "automation,web3.1"
