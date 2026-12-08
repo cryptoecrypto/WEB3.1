@@ -70,3 +70,8 @@
 
 /* Movimento otimizado: 30 FPS no runtime, sprites compactos e sem transições de layout. */
 .crypy-nanobee{transition:none!important;backface-visibility:hidden}
+
+
+/* Nanobees ultra-compactas: somente os sprites, sem caixas CSS adicionais. */
+.crypy-nanobee{width:7px!important;height:7px!important;max-width:8px!important;max-height:8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
+@media(max-width:600px){.crypy-nanobee{width:6px!important;height:6px!important;max-width:7px!important;max-height:7px!important}}
