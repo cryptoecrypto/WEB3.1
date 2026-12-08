@@ -40,7 +40,7 @@ describe('Colmeia Global / diagnóstico honesto de comunicação', () => {
     const alice = status.participants.find((participant) => participant.id === 'alice');
     assert.equal(alice.roundTripVerified, true);
     assert.equal(alice.operational, true);
-    assert.equal(status.counts.roundTripVerified, 1);
+    assert.equal(status.counts.roundTripVerified, 2, 'BABY e ALICE participaram da mesma ida-e-volta confirmada');
   });
 
   it('mantém 13 abelhas oficiais, com BABY como alias do núcleo e LUCY-DEFENDER independente', () => {
