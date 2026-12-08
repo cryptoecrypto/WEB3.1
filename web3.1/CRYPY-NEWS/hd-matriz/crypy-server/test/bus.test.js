@@ -7,12 +7,12 @@ import { fixture } from './helpers.js';
 const APPROVAL = { by: 'sensei', token: 'token-de-teste' };
 
 describe('v2.0 / barramento: colaboração sem transferência de identidade', () => {
-  it('mensagem assinada pela própria identidade é entregue e verificável', async (t) => {
+  it('mensagem assinada é registrada sem fingir entrega local', async (t) => {
     const f = await fixture();
     t.after(f.cleanup);
     const { bus } = f.baby;
     const m = await bus.send({ from: 'baby', key: bus.keyFor('baby'), to: 'sensei', intent: 'memory.index', payload: { raiz: 'corpus' } });
-    assert.equal(m.status, 'entregue');
+    assert.equal(m.status, 'aguardando-adaptador');
     assert.equal(m.seq, 1);
     assert.match(m.sig, /^[0-9a-f]{64}$/);
     assert.equal((await bus.verify()).ok, true);
