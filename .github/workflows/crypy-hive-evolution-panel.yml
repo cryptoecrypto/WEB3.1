@@ -42,5 +42,6 @@ jobs:
           if (!nav.includes('crypy-hive-evolution-control.js') || !nav.includes('crypy-bee-registry.js')) throw new Error('Painel/registro ausente do carregador global.');
           if (panel.includes('/api/colmeia/global/status') || panel.includes('/api/colmeia/global/bees/')) throw new Error('Painel não pode chamar endpoints BABY ainda não comprovados.');
           if (!panel.includes('Sincronização persistente bloqueada')) throw new Error('Limite de sincronização não está explícito.');
+          if (!panel.includes('cognition.motorMatrix()') || !panel.includes('INSTÂNCIAS REGISTRADAS')) throw new Error('Painel não exibe a matriz real dos motores por abelha.');
           console.log('PASS: 13 identidades; ordem oficial; painel global carregado; endpoints BABY não implementados bloqueados.');
           NODE
