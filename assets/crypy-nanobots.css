@@ -75,3 +75,13 @@
 /* Nanobees ultracompactos: preserva as 13 identidades com custo visual mínimo. */
 .crypy-nanobee{width:2px!important;height:2px!important;max-width:2px!important;max-height:2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;filter:none!important;}
 @media(max-width:600px){.crypy-nanobee{width:1.5px!important;height:1.5px!important;max-width:1.5px!important;max-height:1.5px!important}}
+
+
+/* RGB dinâmico e ciclo visual dos nanobots da Colmeia. */
+#crypy-nanobee-layer .crypy-nanobee{animation:crypyNanobeeRGB 4.8s linear infinite;filter:drop-shadow(0 0 2px hsl(var(--crypy-rgb-hue,0) 100% 65%));}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(2n){animation-delay:-1.2s}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(3n){animation-delay:-2.4s}
+#crypy-nanobee-layer[data-phase="tokens"] .crypy-nanobee{animation:crypyTokenRGB 1.4s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
+@keyframes crypyNanobeeRGB{0%{filter:drop-shadow(0 0 2px #ff3030) hue-rotate(0deg)}33%{filter:drop-shadow(0 0 2px #39ff14) hue-rotate(120deg)}66%{filter:drop-shadow(0 0 2px #00c8ff) hue-rotate(240deg)}100%{filter:drop-shadow(0 0 2px #ff3030) hue-rotate(360deg)}}
+@keyframes crypyTokenRGB{0%,100%{filter:drop-shadow(0 0 2px #ff3030)}33%{filter:drop-shadow(0 0 3px #39ff14)}66%{filter:drop-shadow(0 0 3px #00c8ff)}}
+@media(prefers-reduced-motion:reduce){#crypy-nanobee-layer .crypy-nanobee{animation:none!important}}
