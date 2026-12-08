@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".github/workflows/activate-global-navigation.yml"
       - "dev/micro-clock.js"
       - "assets/crypy-back-button.js"
       - "assets/crypy-mobile-menu.js"
