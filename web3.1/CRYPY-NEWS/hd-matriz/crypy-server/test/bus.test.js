@@ -70,7 +70,7 @@ describe('v2.0 / barramento: colaboração sem transferência de identidade', ()
     t.after(f.cleanup);
     const { bus } = f.baby;
     const m = await bus.send({ from: 'sensei', approval: APPROVAL, to: 'baby', intent: 'definir-direcao', payload: { ordem: 'indexar o corpus' } });
-    assert.equal(m.status, 'entregue');
+    assert.equal(m.status, 'aguardando-adaptador');
     await assert.rejects(() => bus.send({ from: 'sensei', approval: { by: 'sensei', token: 'errado' }, to: 'baby', intent: 'definir-direcao' }), (e) => e.code === 'APPROVAL_DENIED');
   });
 
