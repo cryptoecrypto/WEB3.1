@@ -1,4 +1,4 @@
-/* CRYPY WEB3.1 — carregador global de tipografia e enxame */
+/* CRYPY WEB3.1 — carregador global de tipografia, navegação pública e enxame. */
 (function () {
   "use strict";
   if (window.__CRYPY_GLOBAL_UI_V2__) return;
