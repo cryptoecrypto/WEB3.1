@@ -35,13 +35,12 @@ function nextDesenho(){di=(di+1)%desenhos.length;label.textContent=desenhos[di];
 function toggleSwarm(){livre=!livre;}
 function togglePausa(){pausa=!pausa;}
 let bees=[];
+// Uma instância por abelha oficial: evita duplicar sprites e trabalho de layout.
 BEES.forEach((b,i)=>{
- for(let k=0;k<3;k++){
-  let img=document.createElement('img');
-  img.src=b.src; img.className='crypy-bee'+((b.id==='baby'||b.id==='lucy')?' big':'');
-  swarm.appendChild(img);
-  bees.push({el:img,off:i*0.55+k*0.9,x:Math.random()*innerWidth,y:Math.random()*innerHeight});
- }
+ let img=document.createElement('img');
+ img.src=b.src; img.className='crypy-bee'+((b.id==='baby'||b.id==='lucy')?' big':'');
+ swarm.appendChild(img);
+ bees.push({el:img,off:i*0.55,x:Math.random()*innerWidth,y:Math.random()*innerHeight});
 });
 function alvo(desenho,i,total,t){
  let cx=livre?mx:innerWidth/2, cy=livre?my:innerHeight/2;
@@ -55,18 +54,22 @@ function alvo(desenho,i,total,t){
  if(desenho==='favo de mel'){let hx=(i%5-2)*36, hy=(Math.floor(i/5)-1)*32; return {x:cx+hx,y:cy+hy};}
  return {x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r};
 }
-function loop(){
- requestAnimationFrame(loop); if(pausa) return; t++;
- if(t%900===0) nextDesenho();
+let ultimoFrame=0, acumulado=0, quadro=0;
+function loop(agora){
+ requestAnimationFrame(loop);
+ if(pausa || document.hidden) return;
+ if(agora-ultimoFrame<33) return; // limita a aproximadamente 30 atualizações por segundo
+ ultimoFrame=agora; quadro++; t++;
+ if(quadro%900===0) nextDesenho();
  let desenho=desenhos[di];
  bees.forEach((b,i)=>{
   let p=alvo(desenho,i,bees.length,t+b.off*100);
-  b.x+=(p.x-b.x)*0.03; b.y+=(p.y-b.y)*0.03;
-  b.el.style.transform='translate('+b.x+'px,'+b.y+'px) rotate('+Math.sin(t*0.02+i)*8+'deg)';
-  if(i%4===0 && t%12===0){let tr=document.createElement('div'); tr.className='crypy-trail'; tr.style.left=b.x+'px'; tr.style.top=b.y+'px'; swarm.appendChild(tr); setTimeout(()=>tr.remove(),900);}
+  b.x+=(p.x-b.x)*0.045; b.y+=(p.y-b.y)*0.045;
+  b.el.style.transform='translate3d('+b.x+'px,'+b.y+'px,0) rotate('+Math.sin(t*0.02+i)*8+'deg)';
  });
 }
-loop();
+document.addEventListener('visibilitychange',()=>{ultimoFrame=0;});
+requestAnimationFrame(loop);
 </script>
 <style>
   .crypy-bee{ position:fixed; z-index:9999; width:28px; height:28px; object-fit:cover; border-radius:50%; cursor:pointer; filter:drop-shadow(0 0 6px #ffcc00); }
