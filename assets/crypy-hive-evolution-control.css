@@ -1,0 +1,37 @@
+/* CRYPY · Painel Global de Evolução e Controle da Colmeia */
+#crypy-hive-evolution-launcher{position:fixed;left:16px;bottom:18px;z-index:2147482990;border:1px solid #9cff70;border-radius:999px;background:#07140c;color:#caffad;padding:12px 16px;font:800 12px/1.1 Oxanium,system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 8px 28px #000b,0 0 18px #8dff7244;cursor:pointer}
+#crypy-hive-evolution-launcher:hover{box-shadow:0 0 24px #8dff7280}
+#crypy-hive-evolution-overlay{position:fixed;inset:0;z-index:2147482991;display:none;background:#020805eF;color:#eaffdf;overflow:auto;padding:clamp(8px,2vw,24px);font-family:Oxanium,system-ui,sans-serif}
+#crypy-hive-evolution-overlay[data-open="true"]{display:block}
+#crypy-hive-evolution-panel{max-width:1440px;margin:0 auto;border:1px solid #7bdc72;border-radius:18px;background:radial-gradient(ellipse at top,#16331d 0,#08140d 48%,#040a06 100%);box-shadow:0 22px 80px #000d;min-height:calc(100dvh - 48px);padding:clamp(12px,2vw,24px);box-sizing:border-box}
+#crypy-hive-evolution-panel *{box-sizing:border-box}
+.crypy-hive-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #7bdc7255;padding-bottom:14px}
+.crypy-hive-brand{display:grid;gap:4px}.crypy-hive-brand strong{font-size:clamp(18px,2.5vw,27px);color:#caffad;letter-spacing:.05em}.crypy-hive-brand small{font:11px/1.4 Michroma,system-ui,sans-serif;color:#9bb89a}
+.crypy-hive-head-actions,.crypy-hive-actions{display:flex;gap:8px;flex-wrap:wrap}
+.crypy-hive-close,.crypy-hive-action{border:1px solid #689c61;border-radius:9px;background:#102317;color:#eaffdf;padding:10px 13px;font:700 11px Oxanium,system-ui,sans-serif;cursor:pointer}
+.crypy-hive-action.primary{background:#214528;border-color:#b4f68b;color:#dfffca}
+.crypy-hive-action:disabled{opacity:.45;cursor:wait}
+.crypy-hive-banner{margin:14px 0;padding:11px 13px;border:1px solid #b78a43;border-radius:10px;background:#49330e55;color:#ffe5a8;font:11px/1.55 Michroma,system-ui,sans-serif}
+.crypy-hive-status-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+.crypy-hive-metric{padding:12px;border:1px solid #6ca45a55;border-radius:11px;background:#07150d}
+.crypy-hive-metric small{display:block;color:#a8c5a0;font:9px Michroma,system-ui,sans-serif;letter-spacing:.06em}
+.crypy-hive-metric strong{display:block;margin-top:7px;color:#d2ffb4;font-size:clamp(16px,2vw,23px);overflow-wrap:anywhere}
+.crypy-hive-section{margin-top:18px}.crypy-hive-section h3{margin:0 0 10px;color:#caffad;font-size:14px;letter-spacing:.06em}
+.crypy-hive-actions{margin:12px 0}
+.crypy-hive-colony{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;padding:14px;border:1px solid #6ca45a55;border-radius:14px;background:radial-gradient(circle at center,#17371d,#07120c 70%)}
+.crypy-hive-bee-card{display:grid;justify-items:center;gap:6px;min-width:0;padding:10px 5px;border:1px solid #67945b55;border-radius:11px;background:#09170fe8;color:#eaffdf;cursor:pointer;text-align:center;transition:transform .18s,border-color .18s}
+.crypy-hive-bee-card:hover,.crypy-hive-bee-card[aria-pressed="true"]{transform:translateY(-2px);border-color:#baff91;box-shadow:0 0 16px #8dff7233}
+.crypy-hive-bee-card img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 0 7px #8dff7266)}
+.crypy-hive-bee-card strong{font-size:11px;overflow-wrap:anywhere}.crypy-hive-bee-card small{font:8px Michroma,system-ui,sans-serif;color:#9db99a}
+.crypy-hive-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.2fr);gap:14px;margin-top:12px}
+.crypy-hive-detail-card{padding:14px;border:1px solid #6ca45a55;border-radius:12px;background:#07150d}
+.crypy-hive-detail-card h4{margin:0 0 9px;color:#caffad;font-size:13px}
+.crypy-hive-detail-card p{margin:6px 0;color:#d4e8ce;font:10px/1.6 Michroma,system-ui,sans-serif;overflow-wrap:anywhere}
+.crypy-hive-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.crypy-hive-data{padding:9px;border:1px solid #52794b66;border-radius:8px;background:#0a1c11;min-width:0}
+.crypy-hive-data small{display:block;color:#91ad8c;font:8px Michroma,system-ui,sans-serif}.crypy-hive-data strong{display:block;margin-top:4px;font-size:10px;overflow-wrap:anywhere}
+.crypy-hive-feed{max-height:250px;overflow:auto;padding:10px;border:1px solid #52794b66;border-radius:9px;background:#030a05;color:#b8d8ae;font:10px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+.crypy-hive-foot{margin-top:16px;color:#91ad8c;font:9px/1.6 Michroma,system-ui,sans-serif}
+@media(max-width:900px){.crypy-hive-status-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.crypy-hive-colony{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:560px){#crypy-hive-evolution-launcher{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:10px 12px;font-size:10px}#crypy-hive-evolution-overlay{padding:5px}#crypy-hive-evolution-panel{padding:10px;border-radius:12px;min-height:calc(100dvh - 10px)}.crypy-hive-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crypy-hive-colony{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.crypy-hive-bee-card{padding:8px 3px}.crypy-hive-bee-card img{width:40px;height:40px}.crypy-hive-detail{grid-template-columns:1fr}.crypy-hive-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crypy-hive-close,.crypy-hive-action{padding:9px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.crypy-hive-bee-card{transition:none}}
