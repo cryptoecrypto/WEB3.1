@@ -4,6 +4,7 @@
 // Presença documentada ≠ integração operacional: 'conectada' só com sondagem real.
 import path from 'node:path';
 import { hashFile, nowIso, readJson, writeJsonAtomic } from './util.js';
+import { ParticipantAdapter } from './participant-adapter.js';
 
 export const AGENT_STATES = ['pendente', 'conectada', 'desconectada'];
 export const ORIGINS = ['interna', 'externa', 'humana'];
@@ -82,6 +83,49 @@ export const SEED_AGENTS = [
     permissions: { tasks: [], roots: [], approve: false },
     state: 'pendente', integration: null,
   },
+
+  ...[
+    ['svt', 'SVT', 'Validação e consistência entre módulos', ['validar', 'consistência']],
+    ['union', 'UNION', 'Colaboração e integração entre módulos', ['colaborar', 'integrar']],
+    ['hera', 'HERA', 'Continuidade histórica e controle de versões', ['historico', 'versoes']],
+    ['cosmos', 'COSMOS', 'Visão sistêmica e arquitetura', ['arquitetura', 'analisar-sistema']],
+    ['bnb', 'BNB', 'Contexto do ecossistema BNB', ['ecossistema-bnb']],
+    ['crypycoin', 'CRYPYCOIN', 'Contexto CRYPY COIN e utilidade', ['crypycoin']],
+    ['icp', 'ICP', 'Ecossistema Internet Computer', ['internet-computer']],
+    ['shiba-inu', 'SHIBA INU', 'Contexto do ecossistema Shiba Inu', ['shiba-inu']],
+  ].map(([id, name, role, capabilities]) => ({
+    id, name, origin: 'externa', engine: 'adaptador webhook CRYPY-COLMEIA/1',
+    role, capabilities, permissions: { tasks: [], roots: [], approve: false },
+    state: 'pendente', integration: null,
+  })),
+  ...[
+    ['abe-01', 'MEL', 'Produção de mel e cura simbólica'],
+    ['abe-02', 'VIVA', 'Energia e velocidade'],
+    ['abe-03', 'LUA', 'Guardiã da noite'],
+    ['abe-04', 'FLOR', 'Jardinagem'],
+    ['abe-05', 'FAÍSCA', 'Fogo e cristal vermelho'],
+    ['abe-06', 'ECO', 'Som e mensagens'],
+    ['abe-07', 'LIA', 'Inteligência e ideias'],
+    ['abe-08', 'BIT', 'Tecnologia e código'],
+    ['abe-09', 'PRISMA', 'Cores e cristal'],
+    ['abe-10', 'NOVA', 'Estrela e luz'],
+    ['abe-11', 'AURA', 'Proteção da Colmeia'],
+    ['abe-12', 'LUCY', 'Vice-líder iridescente'],
+  ].map(([id, name, role]) => ({
+    id, name, origin: 'externa', engine: 'adaptador webhook CRYPY-COLMEIA/1',
+    role, capabilities: ['bee.message', 'bee.collaborate'],
+    permissions: { tasks: [], roots: [], approve: false },
+    state: 'pendente', integration: null, group: 'bee',
+  })),
+  {
+    id: 'lucy-defender', name: 'LUCY-DEFENDER', origin: 'externa',
+    engine: 'endpoint independente CRYPY-COLMEIA/1',
+    role: 'Sentinela independente de segurança, revisão e defesa',
+    capabilities: ['security.review', 'integrity.check'],
+    permissions: { tasks: [], roots: [], approve: false },
+    state: 'pendente', integration: null, group: 'defense',
+  },
+
 ];
 
 export class RegistryError extends Error {
@@ -98,11 +142,24 @@ export class Registry {
     this.projectRoot = projectRoot;
     this.policy = policy;
     this.audit = audit;
+    this.participantAdapter = new ParticipantAdapter();
   }
 
   async init() {
     const existing = await readJson(this.file, null);
-    if (existing) return this;
+    if (existing) {
+      let changed = false;
+      for (const seed of SEED_AGENTS) {
+        if (existing.agents[seed.id]) continue;
+        existing.agents[seed.id] = {
+          ...seed, declaredOnly: true, createdAt: nowIso(), updatedAt: nowIso(),
+          history: [{ ts: nowIso(), event: 'registrada', by: 'system-migration', detail: { state: 'pendente', origin: seed.origin } }],
+        };
+        changed = true;
+      }
+      if (changed) await writeJsonAtomic(this.file, existing);
+      return this;
+    }
     const agents = {};
     for (const a of SEED_AGENTS) {
       agents[a.id] = {
@@ -178,6 +235,9 @@ export class Registry {
         return { ok: false, reason: err.message };
       }
     }
+    if (integration.kind === 'webhook') {
+      return this.participantAdapter.probe(integration.participantId, integration.endpoint || null);
+    }
     if (integration.kind === 'http') {
       const url = integration.endpoint;
       if (!/^https?:\/\//.test(url || '')) return { ok: false, reason: 'endpoint http inválido' };
@@ -208,7 +268,7 @@ export class Registry {
     const db = await this.read();
     const a = db.agents[id];
     if (!a) throw new RegistryError(`identidade desconhecida: ${id}`, 'UNKNOWN_ID');
-    const result = await this.probe(integration);
+    const result = await this.probe({ ...(integration || {}), participantId: id });
     if (!result.ok) {
       a.state = 'desconectada';
       a.declaredOnly = true;
