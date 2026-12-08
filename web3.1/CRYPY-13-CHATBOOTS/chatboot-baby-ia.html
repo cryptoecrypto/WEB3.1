@@ -969,6 +969,7 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
    try{
      if(window.CRPYColmeia&&window.CRPYColmeia.ready){await window.CRPYColmeia.ready;}
      var route=window.CRPYColmeia&&window.CRPYColmeia.route?window.CRPYColmeia.route(v):null;
+     var nanobeeContext=window.BABY_NANOBEE_ENGINE?await window.BABY_NANOBEE_ENGINE.prepareContext(v):null;
      var knowledge=window.BabyKnowledge||(window.parent!==window?window.parent.BabyKnowledge:null);
      var hits=knowledge?await knowledge.search(v,5):[];
      var response="",sources=[];
@@ -990,6 +991,7 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
        response+="\n\nNão consegui confirmar isso na base da Colmeia. Pesquise também no Google antes de considerar a resposta definitiva.";
        addResearchLinks(v,[]);
      }
+     if(nanobeeContext)response+="\n\n"+nanobeeContext.summary;
      if(route)response+="\n\nEncaminhamento local sugerido: "+route.primary.name+". Isso não significa que um modelo especialista tenha sido executado.";
      if(pending&&pending.parentNode)pending.remove();
      var visiblePending=document.getElementById("chatMsgs");if(visiblePending&&visiblePending.lastElementChild&&visiblePending.lastElementChild.textContent==="Estou consultando a Colmeia e verificando fontes confiáveis…")visiblePending.lastElementChild.remove();
@@ -1026,6 +1028,9 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
 })();
 </script>
 
+<script src="../../assets/crypy-nanobee-cognition.v1.js?v=20261208-baby-nanobee-v1" defer></script>
+<script src="../../assets/crypy-nanobee-swarm-runtime.v1.js?v=20261208-baby-nanobee-v1" defer></script>
+<script src="baby-core/nanobee-engine.js?v=20261208-baby-nanobee-v1" defer></script>
 </body>
 
 
