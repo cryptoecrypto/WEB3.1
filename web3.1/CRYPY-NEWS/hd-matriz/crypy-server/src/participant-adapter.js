@@ -58,8 +58,12 @@ export class ParticipantAdapter {
         ...(body === null ? {} : { body: JSON.stringify(body) }),
         signal: controller.signal,
         cache: 'no-store',
+        redirect: 'error',
       });
-      const data = await response.json().catch(() => ({}));
+      const raw = await response.text();
+      if (Buffer.byteLength(raw, 'utf8') > 64 * 1024) return { ok: false, status: response.status, reason: 'resposta do participante excede 64 KB' };
+      let data = {};
+      try { data = raw ? JSON.parse(raw) : {}; } catch { return { ok: false, status: response.status, reason: 'resposta do participante não é JSON válido' }; }
       if (!response.ok || data.ok === false) {
         return { ok: false, status: response.status, reason: data.reason || data.error || `HTTP ${response.status}` };
       }
