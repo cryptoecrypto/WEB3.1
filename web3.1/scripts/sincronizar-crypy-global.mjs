@@ -174,11 +174,12 @@ for(const file of files) {
     continue;
   }
   let clean=html.replace(navTag,"");
+  const newline=html.includes("\r\n")?"\r\n":"\n";
   const next=/<\/body\s*>/i.test(clean)
-    ? clean.replace(/<\/body\s*>/i,tag+"\n</body>")
+    ? clean.replace(/<\/body\s*>/i,tag+newline+"</body>")
     : /<\/html\s*>/i.test(clean)
-      ? clean.replace(/<\/html\s*>/i,tag+"\n</html>")
-      : clean+"\n"+tag+"\n";
+      ? clean.replace(/<\/html\s*>/i,tag+newline+"</html>")
+      : clean+newline+tag+newline;
   if(injectNavigation){fs.writeFileSync(absolute,next,"utf8");updated++;if(matches.length)repaired++;}
   else{planned++;if(matches.length)repaired++;}
 }
