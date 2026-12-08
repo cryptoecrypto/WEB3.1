@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#050806;
+  --surface:#0b120c;
+  --surface-2:#101a11;
+  --line:#223322;
+  --ink:#f2fff4;
+  --muted:#a9bfae;
+  --neon:#00e676;
+  --gold:#d4af37;
+  --violet:#c64bff;
+  --honey:#ffc400;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;text-transform:lowercase}
+input,button,textarea{ text-transform:lowercase; }
+.font-display{font-family:'Archivo Black',Impact,sans-serif;letter-spacing:-.02em}
+.honey-bg{
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(0,230,118,.13), transparent 28%),
+    radial-gradient(circle at 84% 22%, rgba(198,75,255,.12), transparent 30%),
+    radial-gradient(circle at 70% 88%, rgba(212,175,55,.10), transparent 28%);
+}
+.hex{
+  background:
+    linear-gradient(135deg, rgba(255,196,0,.18), rgba(0,230,118,.08));
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+}
+.card-shadow{box-shadow:0 18px 55px rgba(0,0,0,.42)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
