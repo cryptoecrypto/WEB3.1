@@ -20,6 +20,52 @@ describe('v2.0 / barramento: colaboração sem transferência de identidade', ()
     assert.equal((await bus.outbox('baby'))[0].id, m.id);
   });
 
+  it('entrega pelo adaptador autenticado e exige resposta para confirmar ida-e-volta', async (t) => {
+    const f = await fixture();
+    t.after(f.cleanup);
+    const previousNodeEnv = process.env.NODE_ENV;
+    const previousToken = process.env.CRYPY_PARTICIPANT_TOKEN_ALICE;
+    process.env.NODE_ENV = 'test';
+    process.env.CRYPY_PARTICIPANT_TOKEN_ALICE = 'alice-test-token';
+    t.after(() => {
+      if (previousNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = previousNodeEnv;
+      if (previousToken === undefined) delete process.env.CRYPY_PARTICIPANT_TOKEN_ALICE; else process.env.CRYPY_PARTICIPANT_TOKEN_ALICE = previousToken;
+    });
+
+    const srv = http.createServer((req, res) => {
+      if (req.headers.authorization !== 'Bearer alice-test-token') {
+        res.writeHead(401).end();
+        return;
+      }
+      res.setHeader('content-type', 'application/json');
+      if (req.method === 'GET' && req.url === '/health') {
+        res.end(JSON.stringify({ protocol: 'CRYPY-COLMEIA/1', participantId: 'alice', ready: true }));
+        return;
+      }
+      if (req.method === 'POST' && req.url === '/messages') {
+        res.end(JSON.stringify({ accepted: true, receiptId: 'alice-receipt-1', reply: { text: 'ALICE respondeu' } }));
+        return;
+      }
+      res.writeHead(404).end();
+    });
+    await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
+    t.after(() => new Promise((resolve) => srv.close(resolve)));
+
+    await f.baby.registry.grant('alice', { permissions: { tasks: ['pesquisar'] }, approval: APPROVAL });
+    const endpoint = `http://127.0.0.1:${srv.address().port}`;
+    const connected = await f.baby.registry.connect('alice', { integration: { kind: 'webhook', endpoint }, approval: APPROVAL });
+    assert.equal(connected.ok, true);
+
+    const message = await f.baby.bus.send({
+      from: 'baby', key: f.baby.bus.keyFor('baby'), to: 'alice',
+      intent: 'memory.index', payload: { test: true },
+    });
+    assert.equal(message.status, 'entregue-com-resposta');
+    assert.equal(message.delivery.roundTripVerified, true);
+    assert.equal(message.delivery.reply.text, 'ALICE respondeu');
+    assert.equal((await f.baby.bus.verify()).ok, true);
+  });
+
   it('Regra de Ouro: ninguém fala em nome de outra inteligência (impostor bloqueado)', async (t) => {
     const f = await fixture();
     t.after(f.cleanup);
