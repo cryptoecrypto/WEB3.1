@@ -42,5 +42,5 @@
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
   addScript("crypy-global-back-runtime-v1", "/assets/crypy-back-button.js?v=20261207-1");
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-4");
-  addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261207-layout-organized-v1");
+  addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261207-layout-organized-v2");
 })();
