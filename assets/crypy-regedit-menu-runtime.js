@@ -27,6 +27,24 @@
     .crypy-menu-link-v2{display:block;color:#eafff2;text-decoration:none;padding:8px 10px;margin:4px 7px;border:1px solid #3c3518;border-radius:7px;background:#0b100b;font-weight:700;overflow-wrap:anywhere}
     .crypy-menu-link-v2:hover,.crypy-tree-name-v2:hover{color:#00ff88}
     .crypy-menu-meta-v2{font-size:10px;color:#91a99a;padding:5px 8px}
+    .crypy-hive-dashboard-v1{margin:14px 0 4px;padding-top:12px;border-top:1px solid #8b741f}
+    .crypy-hive-dashboard-title-v1{color:#ffe16a;font-weight:900;letter-spacing:.1em;font-size:12px;margin:0 0 10px}
+    .crypy-hive-widget-v1{border:1px solid #63531b;border-radius:9px;margin:8px 0;background:#0b100b;overflow:hidden}
+    .crypy-hive-widget-v1>summary{cursor:pointer;color:#ffe16a;padding:9px 10px;font-weight:900;font-size:10px;letter-spacing:.05em}
+    .crypy-hive-widget-body-v1{padding:8px}
+    .crypy-hive-chart-grid-v1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .crypy-hive-chart-v1{min-width:0;border:1px solid #23412f;border-radius:7px;overflow:hidden;background:#050b08}
+    .crypy-hive-chart-v1 strong{display:block;padding:6px 7px;color:#9dffc2;font-size:9px;letter-spacing:.06em}
+    .crypy-hive-chart-v1 iframe{display:block;width:100%;height:142px;border:0;background:#050b08}
+    .crypy-hive-news-v1{display:grid;gap:7px}
+    .crypy-hive-news-item-v1{display:block;padding:8px;border:1px solid #263d2d;border-radius:7px;color:#eafff2;text-decoration:none;font:11px/1.4 system-ui,sans-serif}
+    .crypy-hive-news-item-v1 small{display:block;color:#9db6a5;margin-top:4px;font-size:9px}
+    .crypy-hive-shortcuts-v1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .crypy-hive-shortcuts-v1 a{display:block;padding:8px 7px;border:1px solid #3c3518;border-radius:7px;background:#111208;color:#eafff2;text-decoration:none;font-size:10px;font-weight:700}
+    .crypy-hive-shortcuts-v1 a:hover,.crypy-hive-news-item-v1:hover{border-color:#00ff88;color:#00ff88}
+    .crypy-hive-museum-v1{display:grid;gap:8px}
+    .crypy-hive-museum-v1 iframe{width:100%;height:260px;border:1px solid #263d2d;border-radius:7px;background:#050b08}
+    .crypy-hive-note-v1{font:10px/1.4 system-ui,sans-serif;color:#91a99a}
     @media(max-width:767px){
       #crypy-nav-launcher-v2{left:8px;right:8px;top:8px;bottom:auto;gap:6px;flex-direction:row}
       .crypy-nav-btn-v2{padding:9px 10px;font-size:9px}
@@ -122,6 +140,64 @@
       links.append(details);
     });
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
+    const dashboard=document.createElement("section");
+    dashboard.className="crypy-hive-dashboard-v1";
+    dashboard.innerHTML=`
+      <div class="crypy-hive-dashboard-title-v1">CENTRAL DE WIDGETS CRYPY</div>
+      <details class="crypy-hive-widget-v1" open>
+        <summary>04 GRÁFICOS · MERCADO AO VIVO</summary>
+        <div class="crypy-hive-widget-body-v1">
+          <div class="crypy-hive-chart-grid-v1">
+            <div class="crypy-hive-chart-v1"><strong>BTC / USDT</strong><iframe title="Gráfico Bitcoin BTC USDT" loading="lazy" referrerpolicy="no-referrer" src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&theme=dark&style=1&locale=br&hide_top_toolbar=true&hide_legend=true&saveimage=0&hide_side_toolbar=true&allow_symbol_change=false&details=false&hotlist=false&calendar=false"></iframe></div>
+            <div class="crypy-hive-chart-v1"><strong>ETH / USDT</strong><iframe title="Gráfico Ethereum ETH USDT" loading="lazy" referrerpolicy="no-referrer" src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3AETHUSDT&interval=60&theme=dark&style=1&locale=br&hide_top_toolbar=true&hide_legend=true&saveimage=0&hide_side_toolbar=true&allow_symbol_change=false&details=false&hotlist=false&calendar=false"></iframe></div>
+            <div class="crypy-hive-chart-v1"><strong>BNB / USDT</strong><iframe title="Gráfico BNB USDT" loading="lazy" referrerpolicy="no-referrer" src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3ABNBUSDT&interval=60&theme=dark&style=1&locale=br&hide_top_toolbar=true&hide_legend=true&saveimage=0&hide_side_toolbar=true&allow_symbol_change=false&details=false&hotlist=false&calendar=false"></iframe></div>
+            <div class="crypy-hive-chart-v1"><strong>SOL / USDT</strong><iframe title="Gráfico Solana SOL USDT" loading="lazy" referrerpolicy="no-referrer" src="https://www.tradingview.com/widgetembed/?symbol=BINANCE%3ASOLUSDT&interval=60&theme=dark&style=1&locale=br&hide_top_toolbar=true&hide_legend=true&saveimage=0&hide_side_toolbar=true&allow_symbol_change=false&details=false&hotlist=false&calendar=false"></iframe></div>
+          </div>
+          <div class="crypy-hive-note-v1">Dados e gráficos fornecidos pelo TradingView. Ativos iniciais: BTC, ETH, BNB e SOL.</div>
+        </div>
+      </details>
+      <details class="crypy-hive-widget-v1" open>
+        <summary>NOTÍCIAS · FONTES DA INTERNET</summary>
+        <div class="crypy-hive-widget-body-v1"><div id="crypy-hive-news-feed-v1" class="crypy-hive-news-v1"><div class="crypy-hive-note-v1">Carregando notícias…</div></div></div>
+      </details>
+      <details class="crypy-hive-widget-v1">
+        <summary>MUSEU DIGITAL · ACERVO</summary>
+        <div class="crypy-hive-widget-body-v1"><div class="crypy-hive-museum-v1">
+          <a class="crypy-menu-link-v2" href="/web3.1/MUSEU-DIGITAL/museu-digital-live.html">ABRIR MUSEU DIGITAL LIVE</a>
+          <a class="crypy-menu-link-v2" href="/web3.1/MUSEU-DIGITAL/MUSEU%20DIGITAL-MV.html">ABRIR MUSEU DIGITAL MV</a>
+          <div class="crypy-hive-note-v1">A prévia usa o endereço oficial do Museu Digital, sem duplicar nem mover o acervo.</div>
+          <iframe title="Prévia do Museu Digital" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="/web3.1/MUSEU-DIGITAL/museu-digital-live.html"></iframe>
+        </div></div>
+      </details>
+      <details class="crypy-hive-widget-v1">
+        <summary>FERRAMENTAS CRYPY · ACESSO RÁPIDO</summary>
+        <div class="crypy-hive-widget-body-v1"><div class="crypy-hive-shortcuts-v1">
+          <a href="/web3.1/CRYPY-QUANTUN/colisor-quantum.html">COLISOR QUANTUM</a>
+          <a href="/web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html">PAINEL RGB QUANTUM</a>
+          <a href="/web3.1/CRYPY-NEWS/crypy-news-market-painel.html">PAINEL DE MERCADO</a>
+          <a href="/web3.1/CRYPY-NEWS/grafico-7-ativos.html">GRÁFICO 7 ATIVOS</a>
+          <a href="/web3.1/BABY-IA/centro.html">CENTRO BABY-IA</a>
+          <a href="/web3.1/BABY-IA/SSD-QUANTUM.html">SSD QUANTUM</a>
+          <a href="/web3.1/CRYPY-COIN/Crypy-Coin.html">CRYPY-COIN</a>
+          <a href="/web3.1/CRYPY-COIN/white-paper.html">WHITE PAPER</a>
+        </div></div>
+      </details>`;
+    links.append(dashboard);
+    const feed=document.getElementById("crypy-hive-news-feed-v1");
+    const rss="https://news.google.com/rss/search?q=(cripto+OR+blockchain+OR+bitcoin+OR+ethereum)&hl=pt-BR&gl=BR&ceid=BR:pt-419";
+    const fallback=()=>{feed.innerHTML='<a class="crypy-hive-news-item-v1" href="https://news.google.com/search?q=criptomoedas&hl=pt-BR&gl=BR&ceid=BR%3Apt-419" target="_blank" rel="noopener noreferrer">Abrir notícias de criptomoedas no Google News<small>Feed externo indisponível nesta conexão</small></a>';};
+    fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss),{mode:"cors"})
+      .then(response=>{if(!response.ok)throw Error("Feed HTTP "+response.status);return response.json();})
+      .then(data=>{
+        const items=(data.items||[]).slice(0,6);
+        if(!items.length)throw Error("Feed sem notícias");
+        feed.replaceChildren();
+        items.forEach(item=>{
+          const a=document.createElement("a");a.className="crypy-hive-news-item-v1";a.href=item.link||"https://news.google.com/";a.target="_blank";a.rel="noopener noreferrer";
+          const title=document.createElement("span");title.textContent=item.title||"Notícia";a.append(title);
+          const meta=document.createElement("small");meta.textContent=[item.author||item.source||"Fonte externa",item.pubDate||""].filter(Boolean).join(" · ");a.append(meta);feed.append(a);
+        });
+      }).catch(fallback);
   }
   Promise.all([
     fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}),
