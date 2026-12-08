@@ -46,7 +46,7 @@ const INSTANCES: BeeInstance[] = (() => {
 })();
 
 // Lucy e Baby do mesmo tamanho de antes; as outras 11 bem minúsculas.
-const SIZES = INSTANCES.map((bee) => (bee.source >= 11 ? 12 : 5));
+const SIZES = INSTANCES.map((bee) => (bee.source >= 11 ? 10 : 4));
 const TOTAL = INSTANCES.length;
 const PARTICLES_PER_BEE = 4;
 
