@@ -98,3 +98,20 @@ A Central de Configurações inclui agora a seção **Comando da Colmeia**, com:
 - retorno técnico em painel de evidências.
 
 O painel é carregado pelo script global, mas aparece dentro da seção de configurações já existente. A interface adapta-se a desktop e mobile. Código JavaScript validado sintaticamente; ainda requer teste visual em navegador e sessão autenticada real.
+
+
+## Ciclo coordenado da Colmeia inteira — extensão em branch
+
+O método `exchangeWholeColony(pergunta, opções)` e o botão **CICLO COMPLETO · BABY + 13 AGENTES + 13 ABELHAS** foram acrescentados ao painel:
+
+1. Verifica servidor BABY e sessão autenticada.
+2. Executa a troca bidirecional sequencial das 13 identidades de abelha: BABY fornece contexto, cada identidade recebe resposta do modelo central, atualiza sua memória local e devolve uma síntese à memória operacional BABY.
+3. Executa os 13 agentes oficiais em cinco lotes (máximo de três agentes por chamada, conforme o contrato do backend) e captura os resultados dos lotes na memória operacional BABY.
+4. Retorna os resultados por lote, incluindo falhas individuais.
+5. Mantém LUCY-DEFENDER como sentinela independente. Como ainda não foi localizado um endpoint/consumidor autenticado próprio, a chamada informa a integração pendente e não simula conexão, revisão ou aprovação.
+
+**Confirmações exigidas:** o botão pede confirmação antes de iniciar; o método exige `confirmWholeColony: true`, `authorized: true` e `confirmCost: true`. O ciclo pode realizar até 13 consultas das abelhas e executar os 13 agentes oficiais, além das capturas de memória. Não inicia sozinho ao carregar a página.
+
+**Limites MODO REAL:** esta é uma rodada coordenada sob demanda, não uma transmissão contínua em tempo real. A memória local individual das abelhas continua restrita ao navegador/origem; os resultados dos agentes e lições das abelhas retornam à memória operacional BABY. Os 2.379 endereços/unidades e 30.927 atribuições lógicas de motores permanecem na topologia compartilhada: esta função não dispara 2.379 inferências independentes nem cria 30.927 processos de IA. O canal persistente para sincronização contínua e a integração própria da LUCY ainda precisam ser implementados e testados.
+
+A função está na branch de desenvolvimento desta PR. Não está ativa na `main` nem em produção até revisão, merge e validação de sessão real no navegador.
