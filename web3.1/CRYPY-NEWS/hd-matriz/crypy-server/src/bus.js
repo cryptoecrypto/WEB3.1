@@ -138,13 +138,13 @@ export class Bus {
     const agents = await this.registry.list();
     const candidates = [];
     for (const a of agents) {
-      if (a.id === 'sensei') continue;
+      if (a.id === 'sensei' || a.legacy) continue;
       const can = await this.registry.assertCanOperate(a.id, intent);
       if (can.allowed) candidates.push(a);
     }
     candidates.sort((a, b) => (a.origin === 'interna' ? -1 : 1) - (b.origin === 'interna' ? -1 : 1) || (a.id < b.id ? -1 : 1));
     const chosen = candidates[0] || null;
-    const declaredButPending = agents.filter((a) => a.state !== 'conectada' && a.capabilities.includes(intent)).map((a) => a.id);
+    const declaredButPending = agents.filter((a) => !a.legacy && a.state !== 'conectada' && a.capabilities.includes(intent)).map((a) => a.id);
     return {
       intent, executor: chosen?.id || null,
       candidates: candidates.map((a) => a.id),
