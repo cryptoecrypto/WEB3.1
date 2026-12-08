@@ -34,11 +34,12 @@
     console.error("[BEE-CURSOR] Não foi possível iniciar o enxame:", error);
   }
 
-  Promise.all([
-    loadScript("https://unpkg.com/react@18.3.1/umd/react.production.min.js", function () { return !!window.React; }),
-    loadScript("https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", function () { return !!window.ReactDOM; }),
-    loadScript("https://unpkg.com/@babel/standalone@7.26.10/babel.min.js", function () { return !!window.Babel; })
-  ]).then(function () {
+  loadScript("https://unpkg.com/react@18.3.1/umd/react.production.min.js", function () { return !!window.React; })
+  .then(function () {
+    return loadScript("https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", function () { return !!window.ReactDOM; });
+  }).then(function () {
+    return loadScript("https://unpkg.com/@babel/standalone@7.26.10/babel.min.js", function () { return !!window.Babel; });
+  }).then(function () {
     return Promise.all([
       fetch(BASE + "vfs-manifest.json", { cache: "no-cache" }).then(function (r) {
         if (!r.ok) throw new Error("Manifesto BEE-CURSOR indisponível: HTTP " + r.status);
