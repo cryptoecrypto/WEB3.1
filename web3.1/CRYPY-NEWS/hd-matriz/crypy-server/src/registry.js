@@ -67,21 +67,21 @@ export const SEED_AGENTS = [
     role: 'Memória de mercado — referência Bitcoin',
     capabilities: ['memoria-mercado:btc'],
     permissions: { tasks: [], roots: [], approve: false },
-    state: 'pendente', integration: null,
+    legacy: true, state: 'pendente', integration: null,
   },
   {
     id: 'eth', name: 'ETH', origin: 'externa', engine: 'a definir na integração',
     role: 'Arquitetura de dados — referência Ethereum',
     capabilities: ['arquitetura-dados:eth'],
     permissions: { tasks: [], roots: [], approve: false },
-    state: 'pendente', integration: null,
+    legacy: true, state: 'pendente', integration: null,
   },
   {
     id: 'usdt', name: 'USDT', origin: 'externa', engine: 'a definir na integração',
     role: 'Equilíbrio do sistema — referência de estabilidade',
     capabilities: ['equilibrio-sistema:usdt'],
     permissions: { tasks: [], roots: [], approve: false },
-    state: 'pendente', integration: null,
+    legacy: true, state: 'pendente', integration: null,
   },
 
   ...[
@@ -150,7 +150,13 @@ export class Registry {
     if (existing) {
       let changed = false;
       for (const seed of SEED_AGENTS) {
-        if (existing.agents[seed.id]) continue;
+        if (existing.agents[seed.id]) {
+          if (['btc', 'eth', 'usdt'].includes(seed.id) && existing.agents[seed.id].legacy !== true) {
+            existing.agents[seed.id].legacy = true;
+            changed = true;
+          }
+          continue;
+        }
         existing.agents[seed.id] = {
           ...seed, declaredOnly: true, createdAt: nowIso(), updatedAt: nowIso(),
           history: [{ ts: nowIso(), event: 'registrada', by: 'system-migration', detail: { state: 'pendente', origin: seed.origin } }],
@@ -181,7 +187,7 @@ export class Registry {
       id: a.id, name: a.name, role: a.role, origin: a.origin, engine: a.engine,
       capabilities: a.capabilities, permissions: a.permissions, state: a.state,
       declaredOnly: a.state !== 'conectada', integration: a.integration,
-      historyCount: a.history.length, updatedAt: a.updatedAt,
+      historyCount: a.history.length, updatedAt: a.updatedAt, legacy: a.legacy === true,
     }));
   }
 
