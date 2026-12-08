@@ -16,13 +16,13 @@
     var root=document.createElement("div");root.id="crypy-baby-global-root";
     var style=document.createElement("style");
     style.textContent=[
-      "#crypy-baby-global-root{position:fixed;right:10px;top:0;z-index:2147483005;font-family:system-ui,-apple-system,Segoe UI,sans-serif}",
+      "#crypy-baby-global-root{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:2147483005;font-family:system-ui,-apple-system,Segoe UI,sans-serif}",
       "#crypy-baby-global-root *{box-sizing:border-box}",
       "#crypy-baby-global-toggle{width:60px;height:60px;border:2px solid #00ff88;border-radius:50%;background:#03130a;color:#00ff88;box-shadow:0 0 18px rgba(0,255,136,.45);font-size:27px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
-      "#crypy-baby-global-panel{display:none;position:fixed;right:10px;top:66px;width:min(760px,calc(100vw - 20px));height:min(860px,calc(100dvh - 78px));min-height:360px;background:#000;border:1px solid #00ff88;border-radius:18px;overflow:hidden;box-shadow:0 0 28px rgba(0,255,136,.25)}",
+      "#crypy-baby-global-panel{display:none;position:fixed;right:76px;top:50%;transform:translateY(-50%);width:min(760px,calc(100vw - 110px));height:min(820px,calc(100dvh - 48px));min-height:360px;background:#000;border:1px solid #00ff88;border-radius:18px;overflow:hidden;box-shadow:0 0 28px rgba(0,255,136,.25)}",
       "#crypy-baby-global-panel[data-open='true']{display:block}",
       "#crypy-baby-global-frame{display:block;width:100%;height:100%;border:0;background:#000}",
-      "@media(max-width:600px){#crypy-baby-global-root{right:6px;top:0}#crypy-baby-global-panel{top:58px;right:6px;left:6px;width:auto;height:calc(100dvh - 64px);min-height:0;border-radius:12px}#crypy-baby-global-toggle{width:48px;height:48px;font-size:23px}}",
+      "@media(max-width:600px){#crypy-baby-global-root{right:6px;top:50%;transform:translateY(-50%)}#crypy-baby-global-panel{top:50%;right:58px;left:8px;transform:translateY(-50%);width:auto;height:min(78dvh,760px);min-height:0;border-radius:12px}#crypy-baby-global-toggle{width:46px;height:46px;font-size:22px}}",
       "@media(prefers-reduced-motion:no-preference){#crypy-baby-global-toggle{transition:transform .15s ease,box-shadow .15s ease}#crypy-baby-global-toggle:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(0,255,136,.65)}}"
     ].join("\n");
     var panel=document.createElement("section");panel.id="crypy-baby-global-panel";panel.dataset.open="false";panel.setAttribute("aria-label","Chat Global do BABY");
