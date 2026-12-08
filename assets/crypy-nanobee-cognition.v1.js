@@ -461,13 +461,37 @@
           description:m.description,capability:m.capability,status:"REGISTERED_LOCAL",specialty:profile.role,domains:profile.domains.slice()};})};
     });
   }
+  var TOPOLOGY_COUNTS=Object.freeze({primary:13,secondary:169,nanobot:2197,total:2379});
+  function resolveNanobotUnit(index){
+    var n=Number(index);
+    if(!Number.isSafeInteger(n)||n<1||n>TOPOLOGY_COUNTS.total) throw new Error("NANOBOT_UNIT_INDEX_INVALID");
+    var level,parentIndex,localIndex,id;
+    if(n<=13){level="PRIMARY";parentIndex=n;localIndex=1;id="bee-"+String(n).padStart(2,"0");}
+    else if(n<=182){var s=n-14;level="SECONDARY";parentIndex=Math.floor(s/13)+1;localIndex=(s%13)+1;id="secondary-"+String(s+1).padStart(3,"0");}
+    else{var z=n-183;level="NANOBOT";parentIndex=Math.floor(z/169)+1;localIndex=(z%169)+1;id="nanobot-"+String(z+1).padStart(4,"0");}
+    var beeId="abe-"+String(((parentIndex-1)%13)+1).padStart(2,"0");
+    return {index:n,id:id,level:level,parentBeeId:beeId,parentIndex:parentIndex,localIndex:localIndex,
+      motorCount:motorDefinitions.length,motorIds:motorDefinitions.map(function(m){return m.id;}),
+      motorInstanceIds:motorDefinitions.map(function(m){return id+"::"+m.id;}),execution:"VIRTUAL_ON_DEMAND"};
+  }
+  function nanobotMotorMatrix(index){
+    if(index!==undefined&&index!==null) return resolveNanobotUnit(index);
+    return {unitCount:TOPOLOGY_COUNTS.total,motorsPerUnit:motorDefinitions.length,
+      totalMotorAssignments:TOPOLOGY_COUNTS.total*motorDefinitions.length,
+      materializedUnitObjects:0,mode:"SHARED_CATALOG_LAZY_RESOLUTION"};
+  }
   function motorStatus(){
-    var matrix=motorMatrix();
-    return {version:"1.0.0",beeCount:matrix.length,motorsPerBee:motorDefinitions.length,
-      totalInstances:matrix.length*motorDefinitions.length,registeredInstances:matrix.length*motorDefinitions.length,
-      mode:"LOCAL_DETERMINISTIC_MOTORS_WITH_BABY_CENTRAL_MODEL_OPTION",
+    var matrix=motorMatrix(),totalUnits=TOPOLOGY_COUNTS.total;
+    return {version:"1.1.0",beeCount:matrix.length,motorsPerBee:motorDefinitions.length,
+      baseBeeMotorInstances:matrix.length*motorDefinitions.length,
+      totalUnits:totalUnits,motorsPerUnit:motorDefinitions.length,
+      totalInstances:totalUnits*motorDefinitions.length,
+      registeredInstances:totalUnits*motorDefinitions.length,
+      materializedMotorObjects:0,mode:"SHARED_DETERMINISTIC_MOTOR_CATALOG_LAZY_PER_UNIT",
       automaticWeightTraining:false,externalActionsAutomatic:false,
-      byBee:matrix.map(function(row){return {beeId:row.beeId,beeName:row.beeName,motorCount:row.motorCount};})};
+      topology:TOPOLOGY_COUNTS,
+      byBee:matrix.map(function(row){return {beeId:row.beeId,beeName:row.beeName,motorCount:row.motorCount,
+        assignedUnits:Math.floor((totalUnits+12)/13)};})};
   }
   function runMotor(beeId,motorId,input){
     var profile=bee(beeId),data=input||{},question=cleanText(data.question||data.goal||data.text||"Objetivo não informado.",3000);
@@ -662,7 +686,7 @@
     collaborate:collaborate,stats:stats,forget:forget,exportMemory:exportMemory,
     learnHive:learnHive,exportHiveMemory:exportHiveMemory,importHiveMemory:importHiveMemory,
     offlineThink:offlineThink,evolutionStatus:evolutionStatus,
-    motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,runMotor:runMotor,
+    motorCatalog:motorCatalog,motorMatrix:motorMatrix,motorStatus:motorStatus,nanobotMotorMatrix:nanobotMotorMatrix,resolveNanobotUnit:resolveNanobotUnit,runMotor:runMotor,
     connectBaby:connectBaby,askBee:askBee,askAllBees:askAllBees,analyzeHive:analyzeHive,shareValidatedLesson:shareValidatedLesson,planAgents:planAgents,runAgents:runAgents,consultRecipient:consultRecipient,consultAllRecipients:consultAllRecipients,recipients: function(){return recipientIdentities.map(function(x){return Object.assign({},x);});},
     creativePlan:creativePlan,runResilient:runResilient,creativityResilienceStatus:creativityResilienceStatus
   });
