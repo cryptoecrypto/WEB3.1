@@ -440,6 +440,7 @@
           lucy:{id:"lucy-defender",name:"LUCY-DEFENDER",connected:false,requestSent:false,reviewed:false,
             status:"INDEPENDENT_ENDPOINT_REQUIRED",
             reason:"A integração própria da LUCY-DEFENDER não foi localizada. Ela não foi simulada nem substituída por uma resposta do BABY."},
+          nanobotTopology:{units:2379,logicalMotorAssignments:30927,independentModelProcesses:0,dispatch:"SHARED_ON_DEMAND_RUNTIME"},
           continuousStreaming:false,
           note:"Esta execução é uma rodada coordenada sob demanda. Sincronização contínua ao vivo requer um canal persistente no backend.",
           completedAt:Date.now()
