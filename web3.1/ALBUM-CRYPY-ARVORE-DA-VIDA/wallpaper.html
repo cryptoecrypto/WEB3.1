@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050907">
 <title>WALLPAPER | CRYPY</title>
@@ -88,4 +89,6 @@ function resetEdit(){rotation=0;['brightness','contrast','saturation'].forEach(i
 function saveEdit(){const c=$('canvas'),mime=$('format').value;c.toBlob(blob=>{if(!blob){alert('Falha ao exportar imagem.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='WALLPAPER-CRYPY-editado.'+(mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg');a.click();URL.revokeObjectURL(url)},mime,.94)}
 async function runOCR(){if(!activeFile){$('ocrResult').style.display='block';$('ocrResult').textContent='Abra primeiro uma imagem em Editar na galeria.';return}const out=$('ocrResult');out.style.display='block';out.textContent='Carregando mecanismo OCR...';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}out.textContent='Reconhecendo texto...';const result=await Tesseract.recognize(activeImage,'por+eng',{logger:m=>{if(m.status)out.textContent=m.status+' '+Math.round((m.progress||0)*100)+'%'}});out.textContent=result.data.text||'Nenhum texto identificado.'}catch(e){out.textContent='OCR indisponível. Verifique a conexão e tente novamente. '+e.message}}
 async function showMetadata(){const out=$('ocrResult');out.style.display='block';if(!activeFile){out.textContent='Abra uma imagem pelo botão Editar para consultar os metadados.';return}out.textContent='Arquivo: '+activeFile+'\nDimensões: '+activeImage.naturalWidth+' × '+activeImage.naturalHeight+' px\nFormato original: '+(activeFile.split('.').pop()||'desconhecido').toUpperCase()}
-</script></body></html>
+</script><script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body></html>
