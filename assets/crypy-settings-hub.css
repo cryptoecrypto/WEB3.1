@@ -66,3 +66,10 @@ body > #crypy-rgb-quantum,body > #crypy-nanobot-toggle,body > #crypy-tema-flutua
  #crypy-settings-hub{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;right:10px!important}
  #crypy-settings-panel{top:auto!important;bottom:48px!important;right:0!important;width:calc(100vw - 20px)!important;height:min(78dvh,740px)!important;max-height:calc(100dvh - 76px)!important}
 }
+
+/* CONTROLE DOS ENXAMES — painel realocado para a Central de Configurações */
+#crypy-settings-swarm-area{border:1px solid #ffffff1c;border-radius:11px;padding:9px;margin-top:8px;background:#050b07}
+#crypy-settings-swarm-mount .crypy-hud{position:static!important;inset:auto!important;z-index:auto!important;width:100%;max-width:100%;padding:12px!important;border:1px solid #6ca45a66!important;border-radius:12px!important;background:#07150d!important;color:#eaffdf!important;box-sizing:border-box!important;font:11px/1.6 Oxanium,system-ui,sans-serif!important;text-transform:none!important}
+#crypy-settings-swarm-mount .crypy-hud b{color:#caffad!important}
+#crypy-settings-swarm-mount .crypy-hud button{min-height:40px;margin:7px 6px 0 0!important;padding:9px 12px!important;border:1px solid #8dff72!important;border-radius:9px!important;background:#102b19!important;color:#eaffdf!important;font:700 10px Oxanium,system-ui,sans-serif!important;white-space:normal}
+@media(max-width:600px){#crypy-settings-swarm-mount .crypy-hud{padding:10px!important}#crypy-settings-swarm-mount .crypy-hud button{width:100%;margin:7px 0 0!important;min-height:44px}}
