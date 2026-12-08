@@ -56,3 +56,13 @@ body > #crypy-rgb-quantum,body > #crypy-nanobot-toggle,body > #crypy-tema-flutua
 /* Painel de comando da Colmeia: layout desktop e mobile */
 #crypy-settings-content:has(#crypy-hive-command-root){min-width:0}
 #crypy-settings-content #crypy-hive-command-root{width:100%;max-width:100%}
+
+
+/* HOME WEB3.1 — distribuição organizada: navegação em duas caixas, chat lateral e configurações no rodapé */
+#crypy-settings-hub{top:auto!important;bottom:14px!important;right:14px!important;z-index:2147483100!important}
+#crypy-settings-panel{top:auto!important;bottom:48px!important;right:0!important;width:min(760px,calc(100vw - 28px))!important;height:min(78vh,760px)!important;max-height:calc(100dvh - 90px)!important}
+#crypy-settings-open{min-height:42px!important}
+@media(max-width:600px){
+ #crypy-settings-hub{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;right:10px!important}
+ #crypy-settings-panel{top:auto!important;bottom:48px!important;right:0!important;width:calc(100vw - 20px)!important;height:min(78dvh,740px)!important;max-height:calc(100dvh - 76px)!important}
+}
