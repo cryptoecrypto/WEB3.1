@@ -61,7 +61,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
     if (p.startsWith('/api/')) {
       const expected = process.env.CRYPY_API_TOKEN || '';
       if (!expected) return json(res, 503, { ok: false, code: 'API_TOKEN_NOT_CONFIGURED', reason: 'API bloqueada: configure CRYPY_API_TOKEN no ambiente do servidor.' });
-      const supplied = (req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+      const supplied = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
       const a = Buffer.from(supplied);
       const e = Buffer.from(expected);
       if (a.length !== e.length || !timingSafeEqual(a, e)) return json(res, 401, { ok: false, code: 'UNAUTHORIZED', reason: 'Token de acesso ausente ou inválido.' });
@@ -144,7 +144,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       }
       if (req.method === 'GET' && p === '/api/evidence/file') {
         const name = url.searchParams.get('name') || '';
-        if (!/^[\\w.-]+$/.test(name)) return json(res, 400, { ok: false, reason: 'nome inválido' });
+        if (!/^[\w.-]+$/.test(name)) return json(res, 400, { ok: false, reason: 'nome inválido' });
         const { abs } = await b.policy.resolve(path.join(b.config.evidenceDir, name), 'read');
         const txt = await fsp.readFile(abs, 'utf8');
         res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
