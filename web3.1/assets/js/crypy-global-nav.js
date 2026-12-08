@@ -45,5 +45,5 @@
     addScript("crypy-global-back-runtime-v1", "/assets/crypy-back-button.js?v=20261207-back-all-except-home-v2");
   }
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-connected-links-v5");
-  addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261207-indexes-in-tree-v4");
+  addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261207-tree-visibility-v1");
 })();
