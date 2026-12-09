@@ -1,6 +1,7 @@
 /* CRYPY WEB3.1 — ciclo de vida e barramento local da Colmeia.
  * Sincroniza eventos entre abas do mesmo navegador/origem.
  * Não declara sincronização remota, inferência independente ou processos físicos.
+ * A revisão independente LUCY_REVIEW permanece pendente até existir evidência do serviço próprio.
  */
 (function(root){
  "use strict";
@@ -11,9 +12,9 @@
  var CHANNEL="crypy-hive-v1";
  var channel=null, listeners=[], started=false, sequence=0;
  var state={status:"WAITING_RUNTIME",scope:"SAME_ORIGIN_BROWSER_TABS",
-  primaryBees:13,secondaryBees:169,nanobots:2197,totalUnits:2379,
-  motorsPerUnit:13,totalMotorAssignments:30927,materializedUnits:0,
-  remoteSync:"NOT_CONNECTED",lucyReview:"INDEPENDENT_GATE_PENDING"};
+  primaryBees:13,secondaryBees:169,nanobots:4394,totalUnits:4576,
+  motorsPerUnit:13,totalMotorAssignments:59488,materializedUnits:0,
+  remoteSync:"NOT_CONNECTED",lucyReview:"LUCY_REVIEW_PENDING"};
  function emit(message){
   var packet={schema:"crypy-hive-event-v1",id:"evt-"+Date.now().toString(36)+"-"+(++sequence),
    at:new Date().toISOString(),origin:root.location&&root.location.origin||"unknown",
@@ -41,7 +42,8 @@
   state.status="ACTIVE_LOCAL_BUS";
   state.lastStartedAt=new Date().toISOString();
   started=true;
-  emit({type:"HIVE_ONLINE",payload:{units:2379,motorsPerUnit:13,transport:channel?"BroadcastChannel":"storage-event"}});
+  emit({type:"HIVE_ONLINE",payload:{units:4576,motorsPerUnit:13,totalMotorAssignments:59488,
+   transport:channel?"BroadcastChannel":"storage-event",remoteSync:"NOT_CONNECTED",lucyReview:"LUCY_REVIEW_PENDING"}});
   return status();
  }
  function status(){return Object.assign({},state,{started:started,transport:channel?"BroadcastChannel":(started?"storage-event":"none")});}
@@ -71,10 +73,10 @@
   var report={ok:true,status:"LOCAL_ROSTER_SYNCHRONIZED",bees:motor.beeCount,
    units:colony.totalUnits,motorsPerUnit:colony.motorsPerUnit,
    totalMotorAssignments:colony.totalMotorAssignments,
-   remoteSync:"NOT_CONNECTED",lucyReview:"INDEPENDENT_GATE_PENDING"};
+   remoteSync:"NOT_CONNECTED",lucyReview:"LUCY_REVIEW_PENDING"};
   emit({type:"ROSTER_SYNC_CHECK",payload:report});return report;
  }
- var api=Object.freeze({version:"1.0.0",start:start,status:status,subscribe:subscribe,
+ var api=Object.freeze({version:"1.1.0",start:start,status:status,subscribe:subscribe,
   emit:emit,addressUnit:addressUnit,dispatchMotor:dispatchMotor,syncRoster:syncRoster});
  Object.defineProperty(root,"CRYPY_HIVE_LIFE",{value:api,writable:false,configurable:false});
  function boot(attempt){

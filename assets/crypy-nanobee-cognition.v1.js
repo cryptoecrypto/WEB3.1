@@ -7,7 +7,7 @@
   "use strict";
   if(root.CRYPY_NANOBEE_COGNITION) return;
 
-  var VERSION="1.2.0";
+  var VERSION="1.3.0";
   var DB_NAME="crypy-nanobee-cognition";
   var DB_VERSION=1;
   var STORE="records";
@@ -461,7 +461,7 @@
           description:m.description,capability:m.capability,status:"REGISTERED_LOCAL",specialty:profile.role,domains:profile.domains.slice()};})};
     });
   }
-  var TOPOLOGY_COUNTS=Object.freeze({primary:13,secondary:169,nanobot:2197,total:2379});
+  var TOPOLOGY_COUNTS=Object.freeze({primary:13,secondary:169,nanobot:4394,total:4576});
   function resolveNanobotUnit(index){
     var n=Number(index);
     if(!Number.isSafeInteger(n)||n<1||n>TOPOLOGY_COUNTS.total) throw new Error("NANOBOT_UNIT_INDEX_INVALID");
