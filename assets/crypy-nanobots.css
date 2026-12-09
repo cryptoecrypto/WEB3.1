@@ -93,3 +93,41 @@
 #crypy-nanobee-layer[data-phase="tokens"] .crypy-nanobee{filter:drop-shadow(0 0 3px var(--crypy-rgb-color,#fff))!important}
 @keyframes crypyNanobeePulse{0%,100%{opacity:.82}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#crypy-nanobee-layer .crypy-nanobee{animation:none!important}}
+
+ 
+/* RESPONSIVO PC + MOBILE — desktop recupera tamanho visível das abelhas; mobile mantém microescala atual. */
+@media (min-width: 601px) {
+  #crypy-nanobee-layer:not([hidden]) .crypy-nanobee {
+    width: 8px !important;
+    height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+  }
+}
+@media (max-width: 600px) {
+  #crypy-nanobee-layer:not([hidden]) .crypy-nanobee {
+    width: 1.5px !important;
+    height: 1.5px !important;
+    max-width: 1.5px !important;
+    max-height: 1.5px !important;
+  }
+  #crypy-nanobot-panel {
+    right: 8px;
+    width: calc(100vw - 16px);
+    max-height: min(70dvh, 520px);
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  #crypy-nanobot-toggle {
+    right: max(166px, calc(env(safe-area-inset-right) + 166px));
+    top: max(0px, env(safe-area-inset-top));
+    max-width: calc(100vw - 180px);
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  #crypy-nanobot-toggle { right: 190px; }
+  #crypy-nanobot-panel { right: 12px; width: min(340px, calc(100vw - 24px)); }
+}
