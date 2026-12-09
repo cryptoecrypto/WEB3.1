@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, ChevronLeft, ChevronRight, Maximize2, X, Search, Plus, ScanEye, Hexagon, Clock3, Images, Frame, CheckCircle2, AlertCircle } from "lucide-react";
-import imgV1 from "./assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp";
-import imgV2 from "./assets/af0f3471f1375517-img-u7532173449733445874-7.webp";
-import imgV3 from "./assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp";
-import imgV4 from "./assets/d8ebef10ef29e586-img-u7532173449733445874-3.webp";
-import imgV5 from "./assets/fe6e760e96fdfe5a-img-u7532173449733445874-8.webp";
-import imgV6 from "./assets/3223deaf379819b1-img-u7532173449733445874-2.webp";
-import imgV7 from "./assets/3dc2fd3355b24ab1-img-u7532173449733445874-5.webp";
-import imgV8 from "./assets/594d45b67ce280c8-img-u7532173449733445874-1.webp";
-import imgV12Guardiao from "./assets/f07e92a7ca10ac3a-img-u7532174009095742433-2.webp";
-import imgV12Sinergia from "./assets/efc51a6c94ae5995-img-u7532174009095742433-1.webp";
-import imgLucy from "./assets/b088746ac45cb92a-img-u7532193603611642147-1.jpg";
-import imgLegion1 from "./assets/25971ff14b091062-image_20261127_173236.webp";
-import imgLegion2 from "./assets/78ee6af5772c8d70-image_20261127_173324.webp";
+import imgV1 from "./assets/crypy-museu-113.webp";
+import imgV2 from "./assets/crypy-museu-148.webp";
+import imgV3 from "./assets/crypy-museu-150.webp";
+import imgV4 from "./assets/crypy-museu-152.webp";
+import imgV5 from "./assets/crypy-museu-159.webp";
+import imgV6 from "./assets/crypy-museu-111.webp";
+import imgV7 from "./assets/crypy-museu-118.webp";
+import imgV8 from "./assets/crypy-museu-126.webp";
+import imgV12Guardiao from "./assets/crypy-museu-158.webp";
+import imgV12Sinergia from "./assets/crypy-museu-157.webp";
+import imgLucy from "./assets/crypy-museu-149.jpg";
+import imgLegion1 from "./assets/crypy-museu-107.webp";
+import imgLegion2 from "./assets/crypy-museu-131.webp";
 import catalogo from "./catalogo.json";
 
 type Piece = { id: string; name: string; group: string; tags: string[]; confidence: number; era: string; src: string; note: string };
@@ -63,6 +63,14 @@ const ACERVO_PIECES: Piece[] = ((catalogo as { pecas: CatalogoEntry[] }).pecas |
     note: p.nota,
   }));
 const ALL_PIECES: Piece[] = [...BASE, ...ACERVO_PIECES];
+function shufflePieces<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 const FILTERS = ["TODAS", "V1–V8", "V12", "LUCY", "BABY", "LEGION", "ACERVO"] as const;
 const nowLabel = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -130,7 +138,7 @@ export default function App() {
 
   const queue = useMemo(() => {
     const extra = added.map((entry) => ALL_PIECES.find((p) => p.id === entry.pieceId)).filter(Boolean) as Piece[];
-    return [...ALL_PIECES, ...extra];
+    return shufflePieces([...ALL_PIECES, ...extra]);
   }, [added]);
 
   const current = queue[Math.min(index, Math.max(0, queue.length - 1))] ?? BASE[0];
