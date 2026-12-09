@@ -1,0 +1,52 @@
+name: Update WEB3.1 navigation manifest
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - crypy-tree-main.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-tree:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate repository tree manifest
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const raw = execFileSync('git', ['ls-tree', '-r', '-t', '--full-tree', '-z', 'HEAD'], { encoding: 'utf8' });
+          const entries = raw.split('\0').filter(Boolean).map((record) => {
+            const tab = record.indexOf('\t');
+            const meta = record.slice(0, tab).split(' ');
+            return { type: meta[1], path: record.slice(tab + 1) };
+          }).filter((entry) => (entry.type === 'tree' || entry.type === 'blob') && entry.path);
+          const html = entries.filter((entry) => entry.type === 'blob' && /\.html?$/i.test(entry.path)).length;
+          const manifest = {
+            schema: 'crypy-web31-tree-v1',
+            branch: 'main',
+            commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+            truncated: false,
+            generatedAt: new Date().toISOString(),
+            totalEntries: entries.length,
+            totalHtml: html,
+            entries
+          };
+          fs.writeFileSync('crypy-tree-main.json', JSON.stringify(manifest));
+          NODE
+      - name: Publicar manifesto como artefato para revisão
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-tree-main-${{ github.sha }}
+          path: crypy-tree-main.json
+          if-no-files-found: error
+          retention-days: 7

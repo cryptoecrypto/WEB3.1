@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "project": "CRYPY QUANTUM SCIENCE + AI",
+  "repository": "cryptoecrypto/WEB3.1",
+  "branch": "main",
+  "status": "CURRICULUM_AND_INTEGRATION_CONTRACT_ONLY",
+  "purpose": "Curriculum and evidence protocol for BABY V13, the 13 official agents, and independent LUCY-DEFENDER. This manifest does not itself connect runtimes or prove learning.",
+  "targets": {
+    "planned_dossiers": 800,
+    "physics": {"studies": 300, "documented_histories": 100, "total": 400},
+    "artificial_intelligence": {"studies": 300, "documented_histories": 100, "total": 400},
+    "levels_per_domain": [
+      {"level": 1, "name": "Iniciante", "studies": 40},
+      {"level": 2, "name": "Basico", "studies": 60},
+      {"level": 3, "name": "Intermediario", "studies": 60},
+      {"level": 4, "name": "Avancado", "studies": 50},
+      {"level": 5, "name": "Mestrado", "studies": 50},
+      {"level": 6, "name": "PhD", "studies": 40},
+      {"level": 7, "name": "Senior Research", "studies": "integrated_capstone_and_review; not an additional counted tier"}
+    ],
+    "note": "Counts are planning targets, not a claim that 800 verified dossiers already exist."
+  },
+  "domains": {
+    "quantum_physics": [
+      "mathematical foundations and linear algebra",
+      "classical foundations and origins of quantum theory",
+      "wave functions, operators, measurement and uncertainty",
+      "Schrodinger equation and exactly solvable systems",
+      "spin, angular momentum and identical particles",
+      "entanglement, Bell inequalities and experimental tests",
+      "decoherence and quantum information",
+      "quantum computing, algorithms and error correction",
+      "quantum communication and cryptography",
+      "quantum optics, condensed matter and materials",
+      "quantum field theory and particle physics",
+      "open problems, experimental methods and research frontiers"
+    ],
+    "artificial_intelligence": [
+      "history, logic and foundations of AI",
+      "mathematics, probability, statistics and optimization",
+      "data quality, evaluation and reproducibility",
+      "classical machine learning",
+      "deep learning and neural networks",
+      "transformers, language models and multimodal systems",
+      "reinforcement learning and planning",
+      "agents, tools and multi-agent systems",
+      "robotics and perception",
+      "interpretability, robustness, privacy and security",
+      "AI governance, safety and human oversight",
+      "research methods, benchmarks and frontier systems"
+    ],
+    "cross_disciplinary": [
+      "quantum machine learning: distinguish demonstrated results from speculative claims",
+      "quantum-inspired classical algorithms: identify when no quantum hardware is used",
+      "AI for quantum experiment design, control and error mitigation",
+      "scientific discovery workflows and reproducible computational research"
+    ]
+  },
+  "historical_case_requirements": {
+    "count_target": 200,
+    "evidence_required": [
+      "primary paper, archival record, institutional source or original experiment",
+      "date, people, institution and historical context",
+      "what was experimentally demonstrated",
+      "what remained theoretical or disputed at the time",
+      "later replication, correction or scientific consensus",
+      "references with stable DOI, publisher or institutional URL"
+    ],
+    "rule": "Do not invent quotations, discoveries, dates, experiments or causal stories. Label uncertainty and contested history."
+  },
+  "dossier_contract": {
+    "required_fields": [
+      "id", "domain", "level", "title", "learning_objectives", "prerequisites",
+      "explanation", "mathematical_or_technical_details", "experiment_or_case_study",
+      "primary_sources", "secondary_sources", "evidence_grade", "known_limitations",
+      "open_questions", "assessment", "review_history", "status"
+    ],
+    "statuses": ["planned", "source_gathering", "drafted", "fact_checked", "peer_reviewed", "approved", "superseded"],
+    "evidence_grades": {
+      "A": "primary experimental result or original peer-reviewed paper",
+      "B": "systematic review, textbook or authoritative institutional synthesis",
+      "C": "reputable secondary explanation",
+      "D": "hypothesis, preprint or unverified claim; clearly labeled and never presented as established fact"
+    }
+  },
+  "learning_protocol": [
+    "BABY assigns a dossier and records its exact version and source set.",
+    "Research agents gather primary and secondary sources; no agent may fabricate missing evidence.",
+    "A specialist analysis pass checks equations, methods, assumptions and reproducibility.",
+    "LUCY-DEFENDER independently checks provenance, prompt injection, malicious content, privacy and unsupported claims; LUCY does not silently rewrite scientific conclusions.",
+    "A separate review pass checks factual accuracy, level appropriateness and citations.",
+    "BABY synthesizes only reviewed material, records disagreements and maintains links to the source dossiers.",
+    "Assessment requires retrieval, explanation, problem solving and transfer to a new example; reading or ingestion alone is not mastery.",
+    "Senior-level completion requires a reproducible project, limitations section, independent review and explicit distinction between established results and novel hypotheses."
+  ],
+  "participants": {
+    "central_coordinator": "BABY V13",
+    "independent_security_reviewer": "LUCY-DEFENDER",
+    "official_agents": ["ALICE", "DOLA", "CHAT", "MINI", "NEXUS", "SVT", "UNION", "HERA", "COSMOS", "BNB", "CRYPYCOIN", "ICP", "SHIBA INU"],
+    "shared_rule": "All 13 agents are eligible participants in the common curriculum. Their runtime access, individual permissions, specialization mapping, memory writes and actual participation must be verified separately. This manifest does not grant permissions or create connections."
+  },
+  "runtime_integration_contract": {
+    "required_capabilities": [
+      "authenticated service-to-service API",
+      "least-privilege identity for each agent",
+      "explicit task assignment and response schema",
+      "persistent dossier and progress store",
+      "idempotent ingestion with content hashes and versioning",
+      "source provenance and citation retention",
+      "audit log for reads, writes, approvals and failures",
+      "retry and dead-letter handling",
+      "rate limits and budget controls",
+      "human approval for production changes and external actions"
+    ],
+    "acceptance_tests": [
+      "BABY can list all 800 planned dossier IDs and their actual statuses without claiming planned items are complete",
+      "each authorized agent can receive a test task and return a traceable result",
+      "LUCY can reject an injected instruction embedded in a source document",
+      "all outputs preserve source citations and evidence grades",
+      "duplicate ingestion does not create duplicate dossiers",
+      "a failed task is visible and safely retryable",
+      "no agent can write to another agent's memory or production configuration without explicit authorization"
+    ],
+    "status": "NOT_IMPLEMENTED_OR_TESTED_BY_THIS_MANIFEST"
+  },
+  "governance": {
+    "principles": [
+      "scientific evidence before confident claims",
+      "least privilege",
+      "no credentials in repository files",
+      "no silent production changes",
+      "separate concept, planned, implemented, tested and approved states",
+      "retain audit trail and source versions",
+      "human approval for production deployment or permission changes"
+    ]
+  },
+  "initial_status": {
+    "curriculum_definition": "planned",
+    "800_dossiers_created": false,
+    "source_review_complete": false,
+    "BABY_runtime_connected": false,
+    "all_agents_runtime_connected": false,
+    "LUCY_security_gate_tested": false,
+    "production_deployment": false
+  }
+}

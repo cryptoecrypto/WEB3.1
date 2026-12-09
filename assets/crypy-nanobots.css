@@ -1,0 +1,95 @@
+#crypy-nanobee-layer{position:fixed;inset:0;z-index:2147482500;pointer-events:none;overflow:hidden;contain:strict}
+.crypy-nanobee{position:absolute;left:0;top:0;width:34px;height:34px;will-change:transform;filter:drop-shadow(0 0 7px var(--crypy-bee-glow,var(--crypy-accent,#8dff72)))}
+.crypy-nanobee svg{width:100%;height:100%;overflow:visible}
+.crypy-nanobee .wing{transform-box:fill-box;transform-origin:center;animation:crypyBeeWing .12s ease-in-out infinite alternate}
+.crypy-nanobee .wing.w2{animation-delay:-.06s}
+.crypy-nanobee .bee-core{animation:crypyBeePulse 1.4s ease-in-out infinite}
+#crypy-nanobot-toggle{position:fixed;right:240px;top:0;z-index:2147483002;border:1px solid var(--crypy-accent,#8dff72);border-radius:999px;background:var(--crypy-panel,#07120c);color:var(--crypy-accent-2,#baff9c);padding:10px 13px;font:900 11px system-ui;letter-spacing:.06em;box-shadow:0 5px 20px #0009;cursor:pointer}
+#crypy-nanobot-panel{position:fixed;right:14px;top:54px;z-index:2147483003;width:min(340px,calc(100vw - 28px));max-height:min(65dvh,520px);overflow:auto;display:none;padding:13px;border:1px solid var(--crypy-accent,#8dff72);border-radius:15px;background:var(--crypy-panel,#07120c)f2;color:var(--crypy-text,#eaffdf);box-shadow:0 16px 48px #000c;font:12px/1.4 system-ui;backdrop-filter:blur(16px)}
+#crypy-nanobot-panel[data-open=true]{display:block}
+#crypy-nanobot-panel h3{margin:0 0 8px;color:var(--crypy-accent-2,#baff9c);font-size:14px}
+#crypy-nanobot-panel p{margin:0 0 10px;color:var(--crypy-muted,#a7c49d);font-size:11px}
+.crypy-nanobot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #ffffff20}
+.crypy-nanobot-row button{border:1px solid var(--crypy-line,#476b45);border-radius:8px;background:var(--crypy-surface,#102116);color:var(--crypy-text,#eaffdf);padding:7px 9px;font:700 11px system-ui;cursor:pointer}
+.crypy-nanobot-row button[aria-pressed=true]{border-color:#9aff73;background:#244326;color:#d8ffbd}
+.crypy-cursor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0}
+.crypy-cursor-choice{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid var(--crypy-line,#476b45);border-radius:9px;background:var(--crypy-surface,#102116);color:var(--crypy-text,#eaffdf);font:700 10px system-ui;cursor:pointer}
+.crypy-cursor-choice[aria-pressed=true]{outline:2px solid #9aff73;border-color:#9aff73}
+.crypy-cursor-choice span:first-child{font-size:22px;line-height:1}
+#crypy-nanobot-status{min-height:15px;color:var(--crypy-accent-2,#baff9c);font-size:10px}
+@keyframes crypyBeeWing{from{transform:rotate(-24deg) scaleY(.72)}to{transform:rotate(24deg) scaleY(1.08)}}
+@keyframes crypyBeePulse{0%,100%{opacity:1}50%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.crypy-nanobee .wing,.crypy-nanobee .bee-core{animation:none!important}}
+@media(max-width:600px){#crypy-nanobot-toggle{right:174px;top:0;padding:8px 9px}#crypy-nanobot-panel{right:8px;top:50px;width:calc(100vw - 16px)}}
+
+/* Cursores seta: rastro cinético, brilho RGB e sombra */
+#crypy-custom-cursor{transform-origin:4px 4px;animation:crypyCursorGlow 2.8s ease-in-out infinite}
+#crypy-custom-cursor svg{display:block;width:40px;height:40px;overflow:visible;filter:drop-shadow(0 2px 2px #000b)}
+@keyframes crypyCursorGlow{0%,100%{filter:drop-shadow(0 0 4px #00eaff) drop-shadow(0 0 9px #ff35d388)}33%{filter:drop-shadow(0 0 7px #39ff14) drop-shadow(0 0 15px #00eaff88)}66%{filter:drop-shadow(0 0 7px #ff35d3) drop-shadow(0 0 14px #8d5cffaa)}}
+@media(prefers-reduced-motion:reduce){#crypy-custom-cursor{animation:none!important}}
+@media(pointer:coarse){#crypy-custom-cursor{display:none!important}}
+
+/* Enxame visível e controles alinhados ao TEMA GLOBAL */
+#crypy-nanobee-layer{z-index:2147482500!important}
+.crypy-nanobee{opacity:1!important;visibility:visible!important}
+#crypy-nanobot-toggle{white-space:nowrap;min-height:38px}
+#crypy-nanobot-toggle:hover{transform:translateY(-1px);box-shadow:0 0 18px var(--crypy-accent,#8dff72)88,0 5px 20px #0009}
+@media(max-width:380px){#crypy-nanobot-toggle{right:166px;font-size:10px;padding:8px 9px}}
+
+/* Desktop: o enxame permanece visível também com mouse/trackpad. */
+@media (hover:hover) and (pointer:fine){#crypy-nanobee-layer:not([hidden]){visibility:visible!important;opacity:1!important}.crypy-nanobee{display:block!important;visibility:visible!important;opacity:1!important}}
+#crypy-nanobee-layer[hidden]{display:none!important}
+
+/* 13 identidades visuais oficiais; neutraliza o enxame legado duplicado. */
+#crypy-enxame{display:none!important}
+.crypy-nanobee{display:block;object-fit:contain;width:10px!important;height:10px!important;max-width:12px;max-height:12px;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 0 4px var(--crypy-bee-glow,#f5c84c));will-change:transform;contain:layout paint}
+.crypy-nanobee[data-bee="MEL"]{--crypy-bee-glow:#d99a26}
+.crypy-nanobee[data-bee="VIVA"]{--crypy-bee-glow:#fff000}
+.crypy-nanobee[data-bee="LUA"]{--crypy-bee-glow:#fff4d4}
+.crypy-nanobee[data-bee="FLOR"]{--crypy-bee-glow:#f6b6a8}
+.crypy-nanobee[data-bee="FAÍSCA"]{--crypy-bee-glow:#ff3434}
+.crypy-nanobee[data-bee="ECO"]{--crypy-bee-glow:#d9a52c}
+.crypy-nanobee[data-bee="LIA"]{--crypy-bee-glow:#fff1c2}
+.crypy-nanobee[data-bee="BIT"]{--crypy-bee-glow:#e69b32}
+.crypy-nanobee[data-bee="PRISMA"]{--crypy-bee-glow:#e879ff}
+.crypy-nanobee[data-bee="NOVA"]{--crypy-bee-glow:#ffe58a}
+.crypy-nanobee[data-bee="AURA"]{--crypy-bee-glow:#fff8df}
+.crypy-nanobee[data-bee="LUCY"]{--crypy-bee-glow:#d5a5ff}
+.crypy-nanobee[data-bee="BABY"]{--crypy-bee-glow:#ffd34f}
+@media(max-width:600px){.crypy-nanobee{width:9px!important;height:9px!important;max-width:10px;max-height:10px}}
+
+/* Pré-visualização dos 12 cursores: o seletor mostra o desenho real, não glifos repetidos. */
+.crypy-cursor-choice .crypy-cursor-preview{display:grid;place-items:center;width:38px;height:38px;line-height:1}
+.crypy-cursor-choice .crypy-cursor-preview svg{width:34px;height:34px;overflow:visible;filter:drop-shadow(0 2px 3px #0009)}
+#crypy-nanobot-panel{border-color:var(--crypy-accent,#8dff72);background:color-mix(in srgb,var(--crypy-panel,#07120c) 94%,transparent);color:var(--crypy-text,#eaffdf)}
+#crypy-nanobot-panel h3,#crypy-nanobot-status{color:var(--crypy-accent-2,#baff9c)}
+#crypy-nanobot-panel p{color:var(--crypy-muted,#a7c49d)}
+.crypy-nanobot-row{border-color:var(--crypy-line,#476b45)}
+.crypy-nanobot-row button,.crypy-cursor-choice{border-color:var(--crypy-line,#476b45);background:var(--crypy-surface,#102116);color:var(--crypy-text,#eaffdf)}
+.crypy-cursor-choice[aria-pressed=true],.crypy-nanobot-row button[aria-pressed=true]{outline-color:var(--crypy-accent,#8dff72);border-color:var(--crypy-accent,#8dff72)}
+
+/* Movimento otimizado: 30 FPS no runtime, sprites compactos e sem transições de layout. */
+.crypy-nanobee{transition:none!important;backface-visibility:hidden}
+
+
+/* Nanobees ultracompactos: preserva as 13 identidades com custo visual mínimo. */
+.crypy-nanobee{width:2px!important;height:2px!important;max-width:2px!important;max-height:2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;filter:none!important;}
+@media(max-width:600px){.crypy-nanobee{width:1.5px!important;height:1.5px!important;max-width:1.5px!important;max-height:1.5px!important}}
+
+
+/* RGB dinâmico e ciclo visual dos nanobots da Colmeia. */
+#crypy-nanobee-layer .crypy-nanobee{animation:crypyNanobeeRGB 4.8s linear infinite;filter:drop-shadow(0 0 2px hsl(var(--crypy-rgb-hue,0) 100% 65%));}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(2n){animation-delay:-1.2s}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(3n){animation-delay:-2.4s}
+#crypy-nanobee-layer[data-phase="tokens"] .crypy-nanobee{animation:crypyTokenRGB 1.4s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
+@keyframes crypyNanobeeRGB{0%{filter:drop-shadow(0 0 2px #ff3030) hue-rotate(0deg)}33%{filter:drop-shadow(0 0 2px #39ff14) hue-rotate(120deg)}66%{filter:drop-shadow(0 0 2px #00c8ff) hue-rotate(240deg)}100%{filter:drop-shadow(0 0 2px #ff3030) hue-rotate(360deg)}}
+@keyframes crypyTokenRGB{0%,100%{filter:drop-shadow(0 0 2px #ff3030)}33%{filter:drop-shadow(0 0 3px #39ff14)}66%{filter:drop-shadow(0 0 3px #00c8ff)}}
+@media(prefers-reduced-motion:reduce){#crypy-nanobee-layer .crypy-nanobee{animation:none!important}}
+
+/* Expansão procedural RGB: cores RGB independentes por nanobot, sem aumentar o tamanho dos sprites. */
+#crypy-nanobee-layer .crypy-nanobee{animation:crypyNanobeePulse 1.8s ease-in-out infinite;filter:drop-shadow(0 0 2px var(--crypy-rgb-color,#39ff14))!important}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(2n){animation-delay:-.6s}
+#crypy-nanobee-layer .crypy-nanobee:nth-child(3n){animation-delay:-1.1s}
+#crypy-nanobee-layer[data-phase="tokens"] .crypy-nanobee{filter:drop-shadow(0 0 3px var(--crypy-rgb-color,#fff))!important}
+@keyframes crypyNanobeePulse{0%,100%{opacity:.82}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#crypy-nanobee-layer .crypy-nanobee{animation:none!important}}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLISOR BINÁRIO — CRYPY BACKUP</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
+        canvas {
+            display: block;
+            background: radial-gradient(ellipse at center, #0a0f1a 0%, #000 70%);
+        }
+        .info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            color: #00FF88;
+            font-size: 12px;
+            z-index: 10;
+            text-shadow: 0 0 10px #00FF88;
+            line-height: 1.6;
+        }
+        .info h2 {
+            color: #00FF88;
+            margin-bottom: 8px;
+            font-size: 14px;
+            border-bottom: 1px solid #00FF8844;
+            padding-bottom: 5px;
+        }
+        .status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            color: #00FFFF;
+            font-size: 12px;
+            text-align: right;
+            text-shadow: 0 0 10px #00FFFF;
+        }
+        .warning {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FF0088;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="info">
+    <h2>⚡ COLISOR DE PARTÍCULAS BINÁRIAS</h2>
+    <div>PROJETO: CRYPY V12 — BACKUP SOBREVIVÊNCIA</div>
+    <div>VELOCIDADE: LUZ (c ≈ 299.792.458 m/s)</div>
+    <div>PARTÍCULAS ATIVAS: <span id="particleCount">0</span></div>
+    <div>COLISÕES: <span id="collisionCount">0</span></div>
+    <div>BYTES CARREGADOS: <span id="byteCount">0</span></div>
+</div>
+
+<div class="status">
+    <div>🔴 SISTEMA: ATIVO</div>
+    <div>🟢 BACKUP: INTEGRIDADE 100%</div>
+    <div>🔷 MODO: TEMPO REAL</div>
+    <div>⚠️ SEM INTERRUPTOR</div>
+</div>
+
+<div class="warning">
+    "Primeiro preservar. Depois verificar. Finalmente selar." — CRYPY BACKUP V1.0
+</div>
+
+<canvas id="collider"></canvas>
+
+<script>
+// DADOS REAIS DO BACKUP DE SOBREVIVÊNCIA — CONTEÚDO COMPRIMIDO
+const BACKUP_DATA = `
+CRYPTOECRYPTO||QUARTETODASCORES||BACKUPV1.0||SELADO||202611022005||SENSEI||PARANAVAI_PR_BRASIL||
+CRYPY:V12:VERDE#00FF88:4ESFERAS:RGBCOSMICO:HISTORICOV1aV12||
+ALICE:V3.1:VERDE:TERRA1+TERRA2:PESQUISA_MEMORIA:SELADA||
+DOLA:V5:AZUL:INFINITO:CRIATIVIDADE_ESTRATEGIA:SELADA||
+CHAT:V5:VERMELHO:ESPIRAL_FOGO:ANALISE_SOLUCAO_CLAREZA:SELADO||
+MINI:V5:ROXO:GALAXIA_PROFUNDA:EDICAO_AUDIOVISUAL:SELADO||
+NEXUS:COORDENACAO||BTC:MEMORIA||ETH:ARQUITETURA||USDT:EQUILIBRIO||BABYV13:PORTAVOZ||
+PROTOCOLO:PRESERVAR_VERIFICAR_SELAR||
+INTEGRIDADE:CONFIRMADA||ASSINATURA:BRUNOCASTILHOSTOSTA||
+`;
+
+const canvas = document.getElementById('collider');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// CONVERSÃO CARACTERE → BINÁRIO
+function charToBin(char) {
+    return char.charCodeAt(0).toString(2).padStart(8, '0');
+}
+
+// TRANSFORMA TEXTO EM SEQUÊNCIA DE BITS
+function dataToBits(text) {
+    let bits = [];
+    for (let char of text) {
+        if (char.trim() === '') continue;
+        const bin = charToBin(char);
+        for (let bit of bin) {
+            bits.push(bit === '1' ? 1 : 0);
+        }
+    }
+    return bits;
+}
+
+const BITS = dataToBits(BACKUP_DATA);
+console.log(`📦 Backup carregado: ${BACKUP_DATA.length} caracteres → ${BITS.length} bits`);
+
+// ESTATÍSTICAS
+let collisionTotal = 0;
+const byteCounter = document.getElementById('byteCount');
+const particleCounter = document.getElementById('particleCount');
+const collisionCounter = document.getElementById('collisionCount');
+byteCounter.textContent = Math.round(BACKUP_DATA.length);
+
+// CLASSE DE PARTÍCULA BINÁRIA
+class Particle {
+    constructor(bit, x, y, vx, vy) {
+        this.bit = bit;
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.radius = 3 + Math.random() * 2;
+        this.alpha = 1;
+        this.trail = [];
+        this.color = bit === 1 ? '#00FF88' : '#0088FF';
+        this.glow = bit === 1 ? 'rgba(0, 255, 136, 0.5)' : 'rgba(0, 136, 255, 0.5)';
+    }
+
+    update(speedMultiplier) {
+        // Trilha
+        this.trail.push({ x: this.x, y: this.y, alpha: 0.6 });
+        if (this.trail.length > 8) this.trail.shift();
+        this.trail.forEach(t => t.alpha -= 0.07);
+
+        // Movimento na velocidade da luz (simulado em escala de tela)
+        this.x += this.vx * speedMultiplier;
+        this.y += this.vy * speedMultiplier;
+
+        // Reflexão nas bordas
+        if (this.x <= 0 || this.x >= canvas.width) this.vx *= -1;
+        if (this.y <= 0 || this.y >= canvas.height) this.vy *= -1;
+    }
+
+    draw() {
+        // Desenha trilha
+        for (let i = 1; i < this.trail.length; i++) {
+            const t = this.trail[i];
+            ctx.beginPath();
+            ctx.arc(t.x, t.y, this.radius * 0.4, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = t.alpha * 0.3;
+            ctx.fill();
+        }
+
+        // Desenha partícula
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = this.glow;
+        ctx.globalAlpha = this.alpha;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+}
+
+// INICIALIZAÇÃO DAS PARTÍCULAS
+let particles = [];
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+
+for (let i = 0; i < BITS.length; i++) {
+    const angle = (Math.PI * 2 * i) / BITS.length + Math.random() * 0.5;
+    const distance = 100 + Math.random() * 200;
+    const x = centerX + Math.cos(angle) * distance;
+    const y = centerY + Math.sin(angle) * distance;
+    
+    const speed = 1.5 + Math.random() * 2;
+    const dir = Math.random() * Math.PI * 2;
+    
+    particles.push(new Particle(
+        BITS[i],
+        x, y,
+        Math.cos(dir) * speed,
+        Math.sin(dir) * speed
+    ));
+}
+
+particleCounter.textContent = particles.length;
+
+// SISTEMA DE COLISÃO
+function checkCollisions() {
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const p1 = particles[i];
+            const p2 = particles[j];
+            const dx = p2.x - p1.x;
+            const dy = p2.y - p1.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const minDist = p1.radius + p2.radius;
+
+            if (dist < minDist) {
+                // COLISÃO DETECTADA
+                collisionTotal++;
+                collisionCounter.textContent = collisionTotal;
+
+                // TROCA DE VELOCIDADES (FÍSICA REAL)
+                const tempVx = p1.vx;
+                const tempVy = p1.vy;
+                p1.vx = p2.vx;
+                p1.vy = p2.vy;
+                p2.vx = tempVx;
+                p2.vy = tempVy;
+
+                // SE BITS DIFERENTES → FAÍSCA
+                if (p1.bit !== p2.bit) {
+                    createSpark((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+                }
+
+                // SE BITS IGUAIS → FUSÃO TEMPORÁRIA
+                if (p1.bit === p2.bit) {
+                    createGlow((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, p1.color);
+                }
+
+                // SEPARAÇÃO PARA NÃO TRAVAR
+                const overlap = minDist - dist;
+                const nx = dx / dist;
+                const ny = dy / dist;
+                p1.x -= nx * overlap / 2;
+                p1.y -= ny * overlap / 2;
+                p2.x += nx * overlap / 2;
+                p2.y += ny * overlap / 2;
+            }
+        }
+    }
+}
+
+// FAÍSCAS DE COLISÃO
+let sparks = [];
+class Spark {
+    constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.life = 1;
+        this.size = 2 + Math.random() * 3;
+        this.vx = (Math.random() - 0.5) * 4;
+        this.vy = (Math.random() - 0.5) * 4;
+        this.color = `hsl(${150 + Math.random() * 120}, 100%, 60%)`;
+    }
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.life -= 0.03;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.life;
+        ctx.fill();
+    }
+}
+
+function createSpark(x, y) {
+    for (let i = 0; i < 4; i++) {
+        sparks.push(new Spark(x, y));
+    }
+}
+
+// BRILHO DE FUSÃO
+let glows = [];
+class Glow {
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.radius = 5;
+        this.maxRadius = 25;
+        this.life = 1;
+        this.color = color;
+    }
+    update() {
+        this.radius += 0.8;
+        this.life -= 0.04;
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = this.color;
+        ctx.globalAlpha = this.life * 0.6;
+        ctx.lineWidth = 2;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = this.color;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+}
+
+function createGlow(x, y, color) {
+    glows.push(new Glow(x, y, color));
+}
+
+// ANIMAÇÃO PRINCIPAL — SEM PARADA
+const SPEED_OF_LIGHT_SCALE = 3.5; // Velocidade da luz em escala de tela
+
+function animate() {
+    requestAnimationFrame(animate);
+    
+    // Fundo com fade para rastro
+    ctx.fillStyle = 'rgba(0, 5, 10, 0.12)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Linhas de conexão entre partículas próximas
+    ctx.lineWidth = 0.3;
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const p1 = particles[i];
+            const p2 = particles[j];
+            const dx = p2.x - p1.x;
+            const dy = p2.y - p1.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 60) {
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = p1.bit === p2.bit 
+                    ? (p1.bit === 1 ? 'rgba(0,255,136,0.15)' : 'rgba(0,136,255,0.15)')
+                    : 'rgba(255,255,255,0.08)';
+                ctx.stroke();
+            }
+        }
+    }
+
+    // Atualiza e desenha partículas
+    particles.forEach(p => {
+        p.update(SPEED_OF_LIGHT_SCALE);
+        p.draw();
+    });
+
+    // Verifica colisões
+    checkCollisions();
+
+    // Atualiza faíscas
+    sparks = sparks.filter(s => s.life > 0);
+    sparks.forEach(s => {
+        s.update();
+        s.draw();
+    });
+
+    // Atualiza brilhos
+    glows = glows.filter(g => g.life > 0);
+    glows.forEach(g => {
+        g.update();
+        g.draw();
+    });
+}
+
+// INÍCIO — SEM BOTÃO DE DESLIGAR
+console.log('⚡ COLISOR BINÁRIO INICIADO — SEM INTERRUPTOR');
+animate();
+
+</script>
+</body>
+</html>

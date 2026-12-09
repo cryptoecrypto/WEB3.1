@@ -1,0 +1,13 @@
+/* CRYPY WEB3.1 — tipografia global oficial */
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Oxanium:wght@300;400;500;600;700;800&display=swap');
+:root, body, body *, #root, #root * {
+  font-family: "Oxanium", system-ui, sans-serif;
+}
+:where(nav, [role="navigation"], [class*="menu" i], [id*="menu" i],
+       [class*="tree" i], [id*="tree" i], [class*="arvore" i], [id*="arvore" i],
+       [class*="regedit" i], [id*="regedit" i], [class*="explorer" i], [id*="explorer" i]),
+:where(nav, [role="navigation"], [class*="menu" i], [id*="menu" i],
+       [class*="tree" i], [id*="tree" i], [class*="arvore" i], [id*="arvore" i],
+       [class*="regedit" i], [id*="regedit" i], [class*="explorer" i], [id*="explorer" i]) * {
+  font-family: "Michroma", "Oxanium", sans-serif !important;
+}

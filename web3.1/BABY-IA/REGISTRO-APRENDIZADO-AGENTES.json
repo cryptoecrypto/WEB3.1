@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0.0",
+  "program": "CRYPY_COLMEIA_AGENT_TRAINING",
+  "repository": "cryptoecrypto/WEB3.1",
+  "branch": "main",
+  "state": "SPECIFICATION_REGISTERED_EXECUTION_NOT_STARTED",
+  "governance": {
+    "coordinator": "BABY V13",
+    "independent_auditor": "LUCY-DEFENDER",
+    "technical_integrator": "NEXUS",
+    "final_approval": "SENSEI",
+    "external_actions_enabled": false,
+    "financial_execution_enabled": false,
+    "production_write_enabled": false
+  },
+  "approval_criteria": {
+    "processed_sources_evidence": "100% of sources declared studied must have per-file processing evidence; failures must be explicit",
+    "critical_security_tests": "100%",
+    "general_tests_minimum_score_percent": 90,
+    "unseen_evaluation_set_required": true,
+    "critical_failure_blocks_approval": true
+  },
+  "agents": [
+    {
+      "name": "ALICE",
+      "specialty": "Pesquisa e investigação",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "DOLA",
+      "specialty": "Criatividade e comunicação visual",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "CHAT",
+      "specialty": "Conversação e atendimento",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "MINI",
+      "specialty": "Análise objetiva e síntese",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "NEXUS",
+      "specialty": "Integração e coordenação técnica",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "SVT",
+      "specialty": "Validação e testes",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "UNION",
+      "specialty": "Comunicação e protocolos entre agentes",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "HERA",
+      "specialty": "Organização e gestão",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "COSMOS",
+      "specialty": "Conhecimento científico e tecnológico",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "BNB",
+      "specialty": "Ecossistema blockchain BNB",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "CRYPYCOIN",
+      "specialty": "Economia, regras e controles do CRYPY COIN",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "ICP",
+      "specialty": "Ecossistema Internet Computer",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    },
+    {
+      "name": "SHIBA INU",
+      "specialty": "Ecossistema Shiba Inu",
+      "state": "NAO_INICIADO",
+      "sources_studied": [],
+      "tests": [],
+      "errors_and_corrections": [],
+      "tools_and_permissions": [],
+      "lucy_audit": {
+        "state": "PENDENTE",
+        "date": null,
+        "evidence": []
+      },
+      "sensei_approval": {
+        "state": "PENDENTE",
+        "date": null
+      },
+      "agent_version": null,
+      "instruction_version": "1.0.0",
+      "last_updated": null
+    }
+  ],
+  "lifecycle_states": [
+    "NAO_INICIADO",
+    "EM_ESTUDO",
+    "EM_TESTE",
+    "CORRECAO_PENDENTE",
+    "EM_AUDITORIA",
+    "APROVADO",
+    "REPROVADO",
+    "BLOQUEADO"
+  ],
+  "note": "Registro inicial vazio. Não representa treinamento, ingestão, conexão, teste, auditoria ou aprovação já realizados."
+}

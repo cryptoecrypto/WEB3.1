@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #070400;
+  --panel: #171105;
+  --panel-2: #221a08;
+  --line: #6b4e12;
+  --gold: #ffc61a;
+  --amber: #ff9d00;
+  --honey: #ffb020;
+  --wax: #fff8e1;
+  --neon: #ffc61a;
+  --neon-soft: #ffe9a8;
+  --text: #fff8e1;
+  --muted: #d9c69a;
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', system-ui, sans-serif; }
+.font-display { font-family: 'Orbitron', 'Space Grotesk', system-ui, sans-serif; }
+
+/* Colmeia de verdade: favo de mel hexagonal em dourado sobre preto.
+   O padrão se repete por toda a página, como cera. */
+.hive-pattern {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 2 L54 17 L54 49 L28 64 L2 49 L2 17 Z' fill='none' stroke='%23ffc61a' stroke-opacity='0.10' stroke-width='1.5'/%3E%3Cpath d='M28 64 L54 79 L54 100 L28 100 L2 100 L2 79 Z' fill='none' stroke='%23ffb020' stroke-opacity='0.06' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+}
+.hex-line { background: linear-gradient(90deg, transparent, var(--gold), transparent); height: 1px; }
+
+/* Card favo de mel: borda dourada dupla, como cera, com favo sutil por dentro. */
+.bee-card {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  border: 2px solid #c9971a !important;
+  box-shadow: inset 0 0 0 1px rgba(255,198,26,.35), 0 0 22px rgba(255,176,32,.12) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 2 L54 17 L54 49 L28 64 L2 49 L2 17 Z' fill='none' stroke='%23ffc61a' stroke-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 56px 100px;
+}
+.bee-card:hover { transform: translateY(-3px); border-color: var(--gold) !important; box-shadow: inset 0 0 0 1px rgba(255,198,26,.55), 0 0 30px rgba(255,198,26,.22) !important; }
+.bee-card:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+input, textarea { outline: none; }
+input:focus, textarea:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(255,198,26,.18); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Enxame solto e minúsculo: abelhinhas bem minúsculas, espalhadas por
+   uma área bem grande, em câmera lenta. A posição é controlada por
+   requestAnimationFrame no App.tsx: o enxame persegue o ponteiro com
+   suavização bem lenta, cada abelha balança solta e fica um pouco atrás
+   do movimento. Cada abelha é um botão: tocar nela abre a resposta
+   inteligente dela. Arrastar não abre. */
+.swarm { opacity: 1; }
+.swarm-cluster { position: absolute; left: 0; top: 0; width: min(560px, 92vw); height: 380px; will-change: transform; }
+.swarm-dot { position: absolute; transform: translate(-50%, -50%); opacity: 1; filter: drop-shadow(0 0 3px rgba(255,198,26,.7)); will-change: transform; background: transparent; border: 0; padding: 2px; cursor: pointer; pointer-events: auto; }
+.swarm-dot svg { filter: drop-shadow(0 0 2px rgba(255,198,26,.7)); }
+.flying-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: wing-flap .9s ease-in-out infinite alternate; }
+.wing-right { animation-delay: -.45s; }
+@keyframes wing-flap { from { transform: scaleY(1) rotate(-8deg); } to { transform: scaleY(.35) rotate(10deg); } }
+@keyframes leader-glow { 0%, 100% { filter: drop-shadow(0 0 3px rgba(255,198,26,.85)); } 50% { filter: drop-shadow(0 0 8px rgba(255,198,26,1)); } }
+.leader-art { animation: leader-glow 4.5s ease-in-out infinite; }
+.leader-dot { filter: drop-shadow(0 0 7px rgba(255,198,26,.95)); animation: leader-glow 4.5s ease-in-out infinite; }
+.leader-dot svg { filter: drop-shadow(0 0 3px rgba(255,198,26,.9)); }
+@media (prefers-reduced-motion: reduce) { .leader-art, .leader-dot { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .flying-wing { animation: none; } .swarm-dot { transition: none; } }

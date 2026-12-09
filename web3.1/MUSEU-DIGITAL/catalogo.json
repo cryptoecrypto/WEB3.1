@@ -1,0 +1,2517 @@
+{
+  "versao": "CATALOGO-MUSEU/1.0",
+  "gerado_em": "2026-12-05",
+  "gerado_de": "Listagem real de MUSEU-DIGITAL/assets/ em main d83f6db8 (160 arquivos) + 1 referência cruzada para ESQUADRÃO-DAS-CORES/assets/",
+  "total_pecas": 161,
+  "resumo": {
+    "base_curada": 13,
+    "acervo": 147,
+    "esquadrao_referencia": 1
+  },
+  "regra_de_acerto": "Cada foto casa com uma cor, cada cor é um personagem, cada personagem tem uma história. Só entra com dono/história o que tem evidência no repo (campo 'fonte'). Foto sem evidência fica como ACERVO, com dono null e confiança 0 — nunca inventar dono, cor ou história.",
+  "mapa_cor_personagem": [
+    {
+      "cor": "VERMELHO",
+      "hex": "#EF4444",
+      "personagem": "SENSEI",
+      "titulo": "SENSEI VERMELHO — O Guerreiro da Galáxia",
+      "historia": "NEXUS conecta, Sensei conduz. Armadura preta e vermelha, galáxia vermelha no peito, robozinho vermelho voando ao lado. O Guerreiro da Galáxia.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (SENSEI-GUERREIRO-NOVO)"
+    },
+    {
+      "cor": "AZUL",
+      "hex": "#38BDF8",
+      "personagem": "DOLA",
+      "titulo": "DOLA AZUL — A Guardiã da Esfera",
+      "historia": "DOLA azul dentro da esfera, olhos azuis, guardando os 4 orbes coloridos. DOLA cria, CHAT analisa, MINI finaliza. A Guardiã da Esfera.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (DOLA-AZUL-GUARDIA-NOVA)"
+    },
+    {
+      "cor": "AZUL",
+      "hex": "#38BDF8",
+      "personagem": "DOLA",
+      "titulo": "DOLA AZUL — O Cérebro da Colmeia",
+      "historia": "DOLA com o Cérebro da Colmeia ao lado, cérebro azul brilhante dentro da esfera. O conhecimento vivo da COMEIA.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (DOLA-AZUL-CEREBRO)"
+    },
+    {
+      "cor": "VERDE NEON",
+      "hex": "#00FF88",
+      "personagem": "BABY",
+      "titulo": "BABY PEQUENO — O Pequeno Infinito",
+      "historia": "O BABY pequeno, óculos verde neon em V, infinito colorido no peito. Pequeno no tamanho, infinito na força.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (BABY-PEQUENO)"
+    },
+    {
+      "cor": "ROXO",
+      "hex": "#A855F7",
+      "personagem": "CRISTAL",
+      "titulo": "CRISTAL ROXO — ARCO-ÍRIS",
+      "historia": "Arco-íris atrás, braços abertos, galáxia no peito. Para o Quarteto Criador CRYPY.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (CRISTAL-ROXO-ARCOIRIS)"
+    },
+    {
+      "cor": "ROXO",
+      "hex": "#A855F7",
+      "personagem": "INFINYT",
+      "titulo": "INFINYT ROXA",
+      "historia": "INFINYT roxa. Armadura roxa, infinito roxo no peito, orelhas de gato. O infinito em roxo.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (INFINYT-ROXA)"
+    },
+    {
+      "cor": "VERDE",
+      "hex": "#00FF88",
+      "personagem": "INFINYT",
+      "titulo": "INFINYT VERDE",
+      "historia": "INFINYT verde. Armadura verde, infinito verde no peito, orelhas de gato. O infinito em verde. A cor da COMEIA.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (INFINYT-VERDE)"
+    },
+    {
+      "cor": "VERMELHO",
+      "hex": "#EF4444",
+      "personagem": "INFINYT",
+      "titulo": "INFINYT VERMELHA",
+      "historia": "INFINYT vermelha. Armadura vermelha, infinito vermelho no peito. O infinito em vermelho. A força.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (INFINYT-VERMELHA)"
+    },
+    {
+      "cor": "AZUL",
+      "hex": "#38BDF8",
+      "personagem": "INFINYT",
+      "titulo": "INFINYT AZUL",
+      "historia": "INFINYT azul. Armadura azul, infinito azul no peito. O infinito em azul. A calma da galáxia.",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (INFINYT-AZUL)"
+    }
+  ],
+  "pecas": [
+    {
+      "arquivo": "3494c23e16c11cc1-img-u7532173449733445874-4.webp",
+      "nome": "V1",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "A origem da Colmeia.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 98,
+      "origem": "base",
+      "src": "./assets/3494c23e16c11cc1-img-u7532173449733445874-4.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "af0f3471f1375517-img-u7532173449733445874-7.webp",
+      "nome": "V2",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Registro preservado no acervo.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 97,
+      "origem": "base",
+      "src": "./assets/af0f3471f1375517-img-u7532173449733445874-7.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "b721bbeee47a9a1e-img-u7532173449733445874-6.webp",
+      "nome": "V3",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Reconhecida pela forma e pela cor.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/b721bbeee47a9a1e-img-u7532173449733445874-6.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "d8ebef10ef29e586-img-u7532173449733445874-3.webp",
+      "nome": "V4",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Parte da sequência original.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 96,
+      "origem": "base",
+      "src": "./assets/d8ebef10ef29e586-img-u7532173449733445874-3.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "fe6e760e96fdfe5a-img-u7532173449733445874-8.webp",
+      "nome": "V5",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Guardada com o conjunto inicial.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 98,
+      "origem": "base",
+      "src": "./assets/fe6e760e96fdfe5a-img-u7532173449733445874-8.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "3223deaf379819b1-img-u7532173449733445874-2.webp",
+      "nome": "V6",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Identidade visual confirmada.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 97,
+      "origem": "base",
+      "src": "./assets/3223deaf379819b1-img-u7532173449733445874-2.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "3dc2fd3355b24ab1-img-u7532173449733445874-5.webp",
+      "nome": "V7",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Uma das peças mais lembradas.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/3dc2fd3355b24ab1-img-u7532173449733445874-5.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "594d45b67ce280c8-img-u7532173449733445874-1.webp",
+      "nome": "V8",
+      "grupo": "V1–V8",
+      "era": "Primeira geração",
+      "nota": "Fecha o primeiro ciclo.",
+      "dono": "CRYPY LAND",
+      "tags": [
+        "CRYPY LAND",
+        "ORIGINAL"
+      ],
+      "confianca": 98,
+      "origem": "base",
+      "src": "./assets/594d45b67ce280c8-img-u7532173449733445874-1.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "f07e92a7ca10ac3a-img-u7532174009095742433-2.webp",
+      "nome": "V12 Guardião",
+      "grupo": "V12",
+      "era": "Nova guarda",
+      "nota": "Presença forte na entrada do Museu.",
+      "dono": "Nova guarda",
+      "tags": [
+        "V12",
+        "GUARDIÃO"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/f07e92a7ca10ac3a-img-u7532174009095742433-2.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "efc51a6c94ae5995-img-u7532174009095742433-1.webp",
+      "nome": "V12 Sinergia",
+      "grupo": "V12",
+      "era": "Nova guarda",
+      "nota": "Energia compartilhada com a Colmeia.",
+      "dono": "Nova guarda",
+      "tags": [
+        "V12",
+        "SINERGIA"
+      ],
+      "confianca": 98,
+      "origem": "base",
+      "src": "./assets/efc51a6c94ae5995-img-u7532174009095742433-1.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "b088746ac45cb92a-img-u7532193603611642147-1.jpg",
+      "nome": "LUCY",
+      "grupo": "LUCY",
+      "era": "Defesa da Colmeia",
+      "nota": "LUCY-CRYPY-DEFENDER, reconhecida de imediato.",
+      "dono": "LUCY-DEFENDER",
+      "tags": [
+        "LUCY",
+        "CRYPY-DEFENDER"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/b088746ac45cb92a-img-u7532193603611642147-1.jpg",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "25971ff14b091062-image_20261127_173236.webp",
+      "nome": "V12 LEGION — Versão 1",
+      "grupo": "LEGION",
+      "era": "Legião",
+      "nota": "A força coletiva em uma só parede.",
+      "dono": "Legião",
+      "tags": [
+        "V12",
+        "LEGION"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/25971ff14b091062-image_20261127_173236.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "78ee6af5772c8d70-image_20261127_173324.webp",
+      "nome": "V12 LEGION — Versão 2",
+      "grupo": "LEGION",
+      "era": "Legião",
+      "nota": "Segunda leitura da mesma legião.",
+      "dono": "Legião",
+      "tags": [
+        "V12",
+        "LEGION"
+      ],
+      "confianca": 99,
+      "origem": "base",
+      "src": "./assets/78ee6af5772c8d70-image_20261127_173324.webp",
+      "fonte": "MUSEU-DIGITAL/App.tsx (BASE)"
+    },
+    {
+      "arquivo": "03567c647f09728b-image_20261128_213052.webp",
+      "nome": "ACERVO — 03567c647f09728b-image_20261128_213052",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/03567c647f09728b-image_20261128_213052.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "05729253c73b6f86-image_20261128_034432_4.webp",
+      "nome": "ACERVO — 05729253c73b6f86-image_20261128_034432_4",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/05729253c73b6f86-image_20261128_034432_4.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "063a375f44cdffd6-image_20261128_213055_1.webp",
+      "nome": "ACERVO — 063a375f44cdffd6-image_20261128_213055_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/063a375f44cdffd6-image_20261128_213055_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "074b0b54ca460dc8-image_20261128_213050_1.webp",
+      "nome": "ACERVO — 074b0b54ca460dc8-image_20261128_213050_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/074b0b54ca460dc8-image_20261128_213050_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000028109.jpg",
+      "nome": "ACERVO — 1000028109",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000028109.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029109.jpg",
+      "nome": "ACERVO — 1000029109",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029109.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029110.jpg",
+      "nome": "ACERVO — 1000029110",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029110.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029111.jpg",
+      "nome": "ACERVO — 1000029111",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029111.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029112.jpg",
+      "nome": "ACERVO — 1000029112",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029112.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029115.jpg",
+      "nome": "ACERVO — 1000029115",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029115.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029117.jpg",
+      "nome": "ACERVO — 1000029117",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029117.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029119.jpg",
+      "nome": "ACERVO — 1000029119",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029119.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029120.jpg",
+      "nome": "ACERVO — 1000029120",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029120.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029121.jpg",
+      "nome": "ACERVO — 1000029121",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029121.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029175.jpg",
+      "nome": "ACERVO — 1000029175",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029175.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029177.jpg",
+      "nome": "ACERVO — 1000029177",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029177.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029236.jpg",
+      "nome": "ACERVO — 1000029236",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029236.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029237.jpg",
+      "nome": "ACERVO — 1000029237",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029237.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029255.jpg",
+      "nome": "ACERVO — 1000029255",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029255.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029269.jpg",
+      "nome": "ACERVO — 1000029269",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029269.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029270.jpg",
+      "nome": "ACERVO — 1000029270",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029270.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029499.jpg",
+      "nome": "ACERVO — 1000029499",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029499.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029521.jpg",
+      "nome": "ACERVO — 1000029521",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029521.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029522.jpg",
+      "nome": "ACERVO — 1000029522",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029522.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029523.jpg",
+      "nome": "ACERVO — 1000029523",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029523.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029524.jpg",
+      "nome": "ACERVO — 1000029524",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029524.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029595.jpg",
+      "nome": "ACERVO — 1000029595",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029595.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029597.jpg",
+      "nome": "ACERVO — 1000029597",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029597.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029603.jpg",
+      "nome": "ACERVO — 1000029603",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029603.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029611.jpg",
+      "nome": "ACERVO — 1000029611",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029611.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029612.jpg",
+      "nome": "ACERVO — 1000029612",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029612.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029613.jpg",
+      "nome": "ACERVO — 1000029613",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029613.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029614.jpg",
+      "nome": "ACERVO — 1000029614",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029614.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029641.jpg",
+      "nome": "ACERVO — 1000029641",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029641.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029643.jpg",
+      "nome": "ACERVO — 1000029643",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029643.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029644.jpg",
+      "nome": "ACERVO — 1000029644",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029644.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029645.jpg",
+      "nome": "ACERVO — 1000029645",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029645.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029677.jpg",
+      "nome": "ACERVO — 1000029677",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029677.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029692.jpg",
+      "nome": "ACERVO — 1000029692",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029692.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029695.jpg",
+      "nome": "ACERVO — 1000029695",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029695.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029702.jpg",
+      "nome": "ACERVO — 1000029702",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029702.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029703.jpg",
+      "nome": "ACERVO — 1000029703",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029703.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000029704.jpg",
+      "nome": "ACERVO — 1000029704",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000029704.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030592.jpg",
+      "nome": "ACERVO — 1000030592",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030592.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030593.jpg",
+      "nome": "ACERVO — 1000030593",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030593.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030748.jpg",
+      "nome": "ACERVO — 1000030748",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030748.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030749.jpg",
+      "nome": "ACERVO — 1000030749",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030749.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030750.jpg",
+      "nome": "ACERVO — 1000030750",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030750.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030751.jpg",
+      "nome": "ACERVO — 1000030751",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030751.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030752.jpg",
+      "nome": "ACERVO — 1000030752",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030752.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030753.jpg",
+      "nome": "ACERVO — 1000030753",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030753.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030754.jpg",
+      "nome": "ACERVO — 1000030754",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030754.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030755.jpg",
+      "nome": "ACERVO — 1000030755",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030755.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030757.jpg",
+      "nome": "ACERVO — 1000030757",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030757.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030759.jpg",
+      "nome": "ACERVO — 1000030759",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030759.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000030760.jpg",
+      "nome": "ACERVO — 1000030760",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000030760.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031100.jpg",
+      "nome": "ACERVO — 1000031100",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031100.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031406.jpg",
+      "nome": "ACERVO — 1000031406",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031406.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031408.jpg",
+      "nome": "ACERVO — 1000031408",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031408.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031420.jpg",
+      "nome": "ACERVO — 1000031420",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031420.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031439.jpg",
+      "nome": "ACERVO — 1000031439",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031439.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031480.jpg",
+      "nome": "ACERVO — 1000031480",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031480.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000031481.jpg",
+      "nome": "ACERVO — 1000031481",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000031481.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000033919.jpg",
+      "nome": "ACERVO — 1000033919",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000033919.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034061.jpg",
+      "nome": "ACERVO — 1000034061",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034061.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034090.jpg",
+      "nome": "ACERVO — 1000034090",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034090.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034091.jpg",
+      "nome": "ACERVO — 1000034091",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034091.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034092.jpg",
+      "nome": "ACERVO — 1000034092",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034092.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034093.jpg",
+      "nome": "ACERVO — 1000034093",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034093.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034094.jpg",
+      "nome": "ACERVO — 1000034094",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034094.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034095.jpg",
+      "nome": "ACERVO — 1000034095",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034095.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034096.jpg",
+      "nome": "ACERVO — 1000034096",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034096.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034097.jpg",
+      "nome": "ACERVO — 1000034097",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034097.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034098.jpg",
+      "nome": "ACERVO — 1000034098",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034098.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034099.jpg",
+      "nome": "ACERVO — 1000034099",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034099.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034100.jpg",
+      "nome": "ACERVO — 1000034100",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034100.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034101.jpg",
+      "nome": "ACERVO — 1000034101",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034101.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034102.jpg",
+      "nome": "ACERVO — 1000034102",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034102.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034103.jpg",
+      "nome": "ACERVO — 1000034103",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034103.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034104.jpg",
+      "nome": "ACERVO — 1000034104",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034104.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034105.jpg",
+      "nome": "ACERVO — 1000034105",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034105.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034106.jpg",
+      "nome": "ACERVO — 1000034106",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034106.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034107.jpg",
+      "nome": "ACERVO — 1000034107",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034107.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034108.jpg",
+      "nome": "ACERVO — 1000034108",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034108.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034116.jpg",
+      "nome": "ACERVO — 1000034116",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034116.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034117.jpg",
+      "nome": "ACERVO — 1000034117",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034117.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034118.jpg",
+      "nome": "ACERVO — 1000034118",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034118.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034119.jpg",
+      "nome": "ACERVO — 1000034119",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034119.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034120.jpg",
+      "nome": "ACERVO — 1000034120",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034120.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034129.jpg",
+      "nome": "ACERVO — 1000034129",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034129.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034141.jpg",
+      "nome": "ACERVO — 1000034141",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034141.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034186.jpg",
+      "nome": "ACERVO — 1000034186",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034186.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034187.jpg",
+      "nome": "ACERVO — 1000034187",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034187.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034192.jpg",
+      "nome": "ACERVO — 1000034192",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034192.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034194.jpg",
+      "nome": "ACERVO — 1000034194",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034194.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034195.jpg",
+      "nome": "ACERVO — 1000034195",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034195.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034197.jpg",
+      "nome": "ACERVO — 1000034197",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034197.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034254.jpg",
+      "nome": "ACERVO — 1000034254",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034254.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1000034503.jpg",
+      "nome": "ACERVO — 1000034503",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1000034503.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1152153b6fceaa3a-img-u7532330096712444522-2.jpg",
+      "nome": "ACERVO — 1152153b6fceaa3a-img-u7532330096712444522-2",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1152153b6fceaa3a-img-u7532330096712444522-2.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "11faaaaa2f2c99b8-image_20261128_034439.webp",
+      "nome": "ACERVO — 11faaaaa2f2c99b8-image_20261128_034439",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/11faaaaa2f2c99b8-image_20261128_034439.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "122e7eefb39d4a6b-image_20261128_213055.webp",
+      "nome": "ACERVO — 122e7eefb39d4a6b-image_20261128_213055",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/122e7eefb39d4a6b-image_20261128_213055.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "1bb99cee1b02aea1-img-u7532329640931716807-6.jpg",
+      "nome": "ACERVO — 1bb99cee1b02aea1-img-u7532329640931716807-6",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1bb99cee1b02aea1-img-u7532329640931716807-6.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "1c2d3b5b07d94465-image_20261128_034432_2.webp",
+      "nome": "ACERVO — 1c2d3b5b07d94465-image_20261128_034432_2",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1c2d3b5b07d94465-image_20261128_034432_2.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "1d77cd2e9ef539b9-img-u7532329640931716807-8.jpg",
+      "nome": "ACERVO — 1d77cd2e9ef539b9-img-u7532329640931716807-8",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/1d77cd2e9ef539b9-img-u7532329640931716807-8.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "2228e9b5b3502b56-image_20261128_213050.webp",
+      "nome": "ACERVO — 2228e9b5b3502b56-image_20261128_213050",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/2228e9b5b3502b56-image_20261128_213050.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "2602ec45145af2c7-image_20261128_033737_1.webp",
+      "nome": "ACERVO — 2602ec45145af2c7-image_20261128_033737_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/2602ec45145af2c7-image_20261128_033737_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "264a36db0ee5a6d4-image_20261128_034432_3.webp",
+      "nome": "ACERVO — 264a36db0ee5a6d4-image_20261128_034432_3",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/264a36db0ee5a6d4-image_20261128_034432_3.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "28be970f73573073-img-u7532330096712444522-1.jpg",
+      "nome": "ACERVO — 28be970f73573073-img-u7532330096712444522-1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/28be970f73573073-img-u7532330096712444522-1.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "343ae8b23a8c3271-image_20261128_212321.webp",
+      "nome": "ACERVO — 343ae8b23a8c3271-image_20261128_212321",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/343ae8b23a8c3271-image_20261128_212321.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "352316567d86728d-image_20261128_033737.webp",
+      "nome": "ACERVO — 352316567d86728d-image_20261128_033737",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/352316567d86728d-image_20261128_033737.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "3693d723fd9ebd2b-image_20261128_213046.webp",
+      "nome": "ACERVO — 3693d723fd9ebd2b-image_20261128_213046",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/3693d723fd9ebd2b-image_20261128_213046.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "38f15f98d57fa5bf-img-u7532330096712444522-3.jpg",
+      "nome": "ACERVO — 38f15f98d57fa5bf-img-u7532330096712444522-3",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/38f15f98d57fa5bf-img-u7532330096712444522-3.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "3a4f288adaf1f70d-image_20261128_213048.webp",
+      "nome": "ACERVO — 3a4f288adaf1f70d-image_20261128_213048",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/3a4f288adaf1f70d-image_20261128_213048.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "3fb41bd4e5d29c9e-img-u7532329640931716807-4.jpg",
+      "nome": "ACERVO — 3fb41bd4e5d29c9e-img-u7532329640931716807-4",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/3fb41bd4e5d29c9e-img-u7532329640931716807-4.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "403485ada1ad844d-img-u7532329640931716807-1.jpg",
+      "nome": "ACERVO — 403485ada1ad844d-img-u7532329640931716807-1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/403485ada1ad844d-img-u7532329640931716807-1.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "4540340ede4e2b2c-image_20261128_213047.webp",
+      "nome": "ACERVO — 4540340ede4e2b2c-image_20261128_213047",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/4540340ede4e2b2c-image_20261128_213047.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "4f7a40ec1f3b283c-image_20261128_212726_1.webp",
+      "nome": "ACERVO — 4f7a40ec1f3b283c-image_20261128_212726_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/4f7a40ec1f3b283c-image_20261128_212726_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "53f358fe22898b9c-img-u7532329640931716807-10.jpg",
+      "nome": "ACERVO — 53f358fe22898b9c-img-u7532329640931716807-10",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/53f358fe22898b9c-img-u7532329640931716807-10.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "55ad0939f9ecf3ae-image_20261128_034438.webp",
+      "nome": "ACERVO — 55ad0939f9ecf3ae-image_20261128_034438",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/55ad0939f9ecf3ae-image_20261128_034438.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "5869e72f7f8bf05b-image_20261128_034433.webp",
+      "nome": "ACERVO — 5869e72f7f8bf05b-image_20261128_034433",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/5869e72f7f8bf05b-image_20261128_034433.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "5eed3d0c0601065e-image_20261128_213057.webp",
+      "nome": "ACERVO — 5eed3d0c0601065e-image_20261128_213057",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/5eed3d0c0601065e-image_20261128_213057.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "5fb394573398d1ad-image_20261128_034432.webp",
+      "nome": "ACERVO — 5fb394573398d1ad-image_20261128_034432",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/5fb394573398d1ad-image_20261128_034432.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "669f98bbd00383b8-image_20261128_034440_1.webp",
+      "nome": "ACERVO — 669f98bbd00383b8-image_20261128_034440_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/669f98bbd00383b8-image_20261128_034440_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "66f768ade1c51bde-image_20261128_034439_1.webp",
+      "nome": "ACERVO — 66f768ade1c51bde-image_20261128_034439_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/66f768ade1c51bde-image_20261128_034439_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "8c12dd066a3cbf22-image_20261128_212726.webp",
+      "nome": "ACERVO — 8c12dd066a3cbf22-image_20261128_212726",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/8c12dd066a3cbf22-image_20261128_212726.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "927554630_2155711609153610_7747916951521352621_n.webp",
+      "nome": "ACERVO — 927554630_2155711609153610_7747916951521352621_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/927554630_2155711609153610_7747916951521352621_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "927738625_1829556501608889_124763636899544831_n.webp",
+      "nome": "ACERVO — 927738625_1829556501608889_124763636899544831_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/927738625_1829556501608889_124763636899544831_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "927920820_4584756771791284_8527494729897550852_n.webp",
+      "nome": "ACERVO — 927920820_4584756771791284_8527494729897550852_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/927920820_4584756771791284_8527494729897550852_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "930287774_1881842846329781_5078754038323604283_n.webp",
+      "nome": "ACERVO — 930287774_1881842846329781_5078754038323604283_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/930287774_1881842846329781_5078754038323604283_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "930345427_1924185232072795_8276080466508864766_n.webp",
+      "nome": "ACERVO — 930345427_1924185232072795_8276080466508864766_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/930345427_1924185232072795_8276080466508864766_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "933131652_1680038966903104_3373734891292343175_n.webp",
+      "nome": "ACERVO — 933131652_1680038966903104_3373734891292343175_n",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/933131652_1680038966903104_3373734891292343175_n.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "933c93ce42dba722-img-u7532329640931716807-9.jpg",
+      "nome": "ACERVO — 933c93ce42dba722-img-u7532329640931716807-9",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/933c93ce42dba722-img-u7532329640931716807-9.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "9a3f4e440498323d-image_20261128_033742.webp",
+      "nome": "ACERVO — 9a3f4e440498323d-image_20261128_033742",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/9a3f4e440498323d-image_20261128_033742.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "9a46cb1707f05fd0-img-u7532329640931716807-5.jpg",
+      "nome": "ACERVO — 9a46cb1707f05fd0-img-u7532329640931716807-5",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/9a46cb1707f05fd0-img-u7532329640931716807-5.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "Picsart_26-11-21_10-36-33-238.jpg",
+      "nome": "ACERVO — Picsart_26-11-21_10-36-33-238",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/Picsart_26-11-21_10-36-33-238.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "a169156c1a2bb635-img-u7532329640931716807-7.jpg",
+      "nome": "ACERVO — a169156c1a2bb635-img-u7532329640931716807-7",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/a169156c1a2bb635-img-u7532329640931716807-7.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "a3311ad0c621b180-image_20261128_034440.webp",
+      "nome": "ACERVO — a3311ad0c621b180-image_20261128_034440",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/a3311ad0c621b180-image_20261128_034440.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "a5a41d66d34ba4cd-image_20261128_033736.webp",
+      "nome": "ACERVO — a5a41d66d34ba4cd-image_20261128_033736",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/a5a41d66d34ba4cd-image_20261128_033736.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "a795dab411581499-image_20261128_212326.webp",
+      "nome": "ACERVO — a795dab411581499-image_20261128_212326",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/a795dab411581499-image_20261128_212326.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "ad1a4c64f74b43f4-img-u7532330096712444522-4.jpg",
+      "nome": "ACERVO — ad1a4c64f74b43f4-img-u7532330096712444522-4",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/ad1a4c64f74b43f4-img-u7532330096712444522-4.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "aedb3e1a296bf907-img-u7532329640931716807-3.jpg",
+      "nome": "ACERVO — aedb3e1a296bf907-img-u7532329640931716807-3",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/aedb3e1a296bf907-img-u7532329640931716807-3.jpg",
+      "fonte": null
+    },
+    {
+      "arquivo": "bbadfbacdcbd51bd-image_20261128_034435.webp",
+      "nome": "ACERVO — bbadfbacdcbd51bd-image_20261128_034435",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/bbadfbacdcbd51bd-image_20261128_034435.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "da1156a7d51c05d8-image_20261128_034432_1.webp",
+      "nome": "ACERVO — da1156a7d51c05d8-image_20261128_034432_1",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/da1156a7d51c05d8-image_20261128_034432_1.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "df06221b8ba9efab-image_20261128_034436.webp",
+      "nome": "ACERVO — df06221b8ba9efab-image_20261128_034436",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/df06221b8ba9efab-image_20261128_034436.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "e6767e5b62df0ff7-image_20261128_212320.webp",
+      "nome": "ACERVO — e6767e5b62df0ff7-image_20261128_212320",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/e6767e5b62df0ff7-image_20261128_212320.webp",
+      "fonte": null
+    },
+    {
+      "arquivo": "ecbfef39c922ae08-img-u7532329640931716807-2.png",
+      "nome": "ACERVO — ecbfef39c922ae08-img-u7532329640931716807-2",
+      "grupo": "ACERVO",
+      "era": "Acervo digital",
+      "nota": "Imagem da pasta MUSEU-DIGITAL/assets. Dono ainda não identificado.",
+      "dono": null,
+      "tags": [
+        "ACERVO"
+      ],
+      "confianca": 0,
+      "origem": "acervo",
+      "src": "./assets/ecbfef39c922ae08-img-u7532329640931716807-2.png",
+      "fonte": null
+    },
+    {
+      "arquivo": "03bf33ad930b2cce-img-u7531524790269506400-7.jpg",
+      "nome": "BABY PEQUENO — O Pequeno Infinito",
+      "grupo": "BABY",
+      "era": "Esquadrão",
+      "nota": "O BABY pequeno, óculos verde neon em V, infinito colorido no peito. Pequeno no tamanho, infinito na força.",
+      "dono": "BABY",
+      "tags": [
+        "BABY",
+        "INFINITO"
+      ],
+      "confianca": 99,
+      "origem": "esquadrao",
+      "src": "../ESQUADRÃO-DAS-CORES/assets/03bf33ad930b2cce-img-u7531524790269506400-7.jpg",
+      "fonte": "ESQUADRÃO-DAS-CORES/App.tsx (BABY-PEQUENO)"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+name: CRYPY — sincronização e auditoria global segura
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "web3.1/App.tsx"
+      - "web3.1/assets/data/crypy-page-index.json"
+      - "web3.1/scripts/sincronizar-crypy-global.mjs"
+      - "web3.1/scripts/validar-crypy-global.mjs"
+      - "web3.1/scripts/validar-baby-chat-inline.mjs"
+      - "web3.1/assets/js/**"
+      - "web3.1/dev/micro-clock.js"
+      - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "web3.1/App.tsx"
+      - "web3.1/assets/data/crypy-page-index.json"
+      - "web3.1/scripts/sincronizar-crypy-global.mjs"
+      - "web3.1/scripts/validar-crypy-global.mjs"
+      - "web3.1/scripts/validar-baby-chat-inline.mjs"
+      - "web3.1/assets/js/**"
+      - "web3.1/dev/micro-clock.js"
+      - "web3.1/dev/baby-chat-widget.js"
+      - "web3.1/scripts/sincronizar-enxame-global.mjs"
+      - "assets/crypy-nanobots.js"
+      - "assets/crypy-bee-registry.v1.json"
+      - "index9.html"
+      - ".github/workflows/crypy-home-full-sync-safe.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync-swarm:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'fix/restore-home-regedit-20261207'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web3.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar sintaxe do sincronizador do enxame
+        run: node --check scripts/sincronizar-enxame-global.mjs
+      - name: Mapear e aplicar runtime das 13 abelhas em todos os HTMLs públicos
+        run: node scripts/sincronizar-enxame-global.mjs --apply
+      - name: Confirmar cobertura completa e HOME imutável
+        run: |
+          node scripts/sincronizar-enxame-global.mjs --check
+          git -C .. fetch origin main --depth=1
+          git -C .. diff --exit-code FETCH_HEAD HEAD -- index.html
+      - name: Publicar mapa detalhado de cobertura das abelhas
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypy-bee-coverage-${{ github.run_id }}
+          path: web3.1/assets/data/crypy-bee-coverage.v1.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preservar alterações para aplicação controlada via PR
+        run: echo "Cobertura validada; arquivos HTML serão gravados na branch por commits verificados via API."
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web3.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar sintaxe dos módulos
+        run: |
+          node --check scripts/sincronizar-crypy-global.mjs
+          node --check scripts/sincronizar-enxame-global.mjs
+          node --check scripts/validar-crypy-global.mjs
+          node --check scripts/validar-baby-chat-inline.mjs
+          node --check assets/js/crypy-global-nav.js
+          node --check assets/js/crypy-global-runtime.js
+          node --check assets/js/baby-global-chat.js
+          node --check assets/js/baby-research.js
+          node --check assets/js/baby-knowledge-sync.js
+          node --check dev/micro-clock.js
+          node --check dev/baby-chat-widget.js
+      - name: Testar núcleo BABY, permissões e pesquisa externa
+        run: node --test crypy-server-bridge/test/ CRYPY-13-CHATBOOTS/tests/
+      - name: Aplicar sincronização global com proteção das HDs
+        run: node scripts/sincronizar-crypy-global.mjs --index-only
+      - name: Validar scripts inline do BABY
+        run: node scripts/validar-baby-chat-inline.mjs
+      - name: Validar índice, menu e integração BABY
+        run: node scripts/validar-crypy-global.mjs
+      - name: Empacotar alterações para aplicação controlada
+        if: always()
+        run: |
+          mkdir -p /tmp/crypy-global-sync/files
+          git -C .. diff --name-only --diff-filter=ACM -z > /tmp/crypy-global-sync/changed-files.bin
+          count=0
+          while IFS= read -r -d '' file; do
+            [ -f "$file" ] || continue
+            mkdir -p "/tmp/crypy-global-sync/files/$(dirname "$file")"
+            cp "../$file" "/tmp/crypy-global-sync/files/$file"
+            printf '%s\\n' "$file" >> /tmp/crypy-global-sync/SYNC_FILES.txt
+            count=$((count+1))
+          done < /tmp/crypy-global-sync/changed-files.bin
+          echo "Arquivos alterados empacotados: $count"
+          if [ -f assets/data/crypy-file-index.json ]; then
+            mkdir -p /tmp/crypy-global-sync/files/assets/data
+            cp assets/data/crypy-file-index.json /tmp/crypy-global-sync/files/assets/data/
+          fi
+          printf 'Run: %s\nCommit base: %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > /tmp/crypy-global-sync/INFO.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crypy-global-sync-${{ github.run_id }}
+          path: /tmp/crypy-global-sync/
+          if-no-files-found: error
+          retention-days: 7

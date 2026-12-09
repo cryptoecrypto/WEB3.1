@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Chakra+Petch:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#000000;
+  --surface:#000000;
+  --surface-2:#0a0a0a;
+  --surface-3:#111111;
+  --text:#FFFFFF;
+  --muted:#CCCCCC;
+  --muted-2:#8a8a8a;
+  --red:#FF0000;
+  --red-2:#FF2222;
+  --red-soft:#FF6b6b;
+  --border:#FF0000;
+  --border-soft:#5a0a0a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000;
+    --surface:#000000;
+    --surface-2:#0a0a0a;
+    --text:#FFFFFF;
+    --muted:#CCCCCC;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#000000;
+  color:#FFFFFF;
+  font-family:'Chakra Petch', ui-monospace, monospace;
+  -webkit-font-smoothing:antialiased;
+}
+.font-creep{font-family:'Creepster', 'Chakra Petch', cursive; letter-spacing:.02em; font-weight:400}
+.red-glow{color:#FF2222; text-shadow:0 0 14px rgba(255,0,0,.65), 0 0 38px rgba(255,0,0,.28)}
+.scanlines{
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+}
+.card-red{transition:transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease}
+.card-red:hover{transform:translateY(-3px); border-color:#FF2222; box-shadow:0 12px 34px rgba(255,0,0,.22), 0 0 0 1px rgba(255,0,0,.35); background:#0a0a0a}
+.card-red:active{transform:translateY(0) scale(.99)}
+.btn-red{transition:all .15s ease}
+.btn-red:hover{filter:brightness(1.15); box-shadow:0 0 24px rgba(255,0,0,.45)}
+.btn-red:active{transform:scale(.98)}
+.btn-ghost-red{transition:all .15s ease}
+.btn-ghost-red:hover{border-color:#FF0000; color:#FF2222; background:rgba(255,0,0,.08)}
+::selection{background:#FF0000; color:#FFFFFF}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.marquee-track{
+  animation:marquee 38s linear infinite;
+  will-change:transform;
+}
+.marquee-track.paused{animation-play-state:paused}
+@keyframes mural-pan{
+  0%{transform:scale(1) translateX(0)}
+  50%{transform:scale(1.08) translateX(-1.5%)}
+  100%{transform:scale(1) translateX(0)}
+}
+.mural-pan{animation:mural-pan 18s ease-in-out infinite; will-change:transform}
+@keyframes flicker{
+  0%,100%{opacity:1}
+  92%{opacity:1}
+  93%{opacity:.55}
+  94%{opacity:1}
+  96%{opacity:.7}
+  97%{opacity:1}
+}
+.flicker{animation:flicker 4.5s linear infinite}
