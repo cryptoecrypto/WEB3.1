@@ -60,3 +60,92 @@ html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[cl
 html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],[class*="regedit"],[id*="regedit"],[data-crypy-menu]) :is(a:hover,button:hover,[role="menuitem"]:hover,[aria-current="page"],[aria-selected="true"]){border-color:var(--accent,#55d98b)!important;color:var(--accent,#55d98b)!important}
 html[data-crypy-tema] body :is([class*="regedit"],[id*="regedit"]) :is(svg,[class*="icon"],[class*="Icon"]){color:var(--accent,#55d98b)!important}
 html[data-crypy-tema="mulheres"]{color-scheme:light}
+
+
+/* =========================================================
+   CRYPY · TEMA FIXO OFICIAL — PRETO ABSOLUTO + VERDE NEON
+   Bloqueio global: temas sazonais, seletores e paletas não
+   podem substituir esta identidade visual.
+   ========================================================= */
+:root,
+html,
+html[data-crypy-tema],
+html[class*="theme"],
+html[class*="tema"]{
+  color-scheme:dark!important;
+  --bg:#000000!important;
+  --panel:#000000!important;
+  --line:#123d20!important;
+  --text:#eaffef!important;
+  --muted:#9bd8aa!important;
+  --accent:#39ff14!important;
+  --accent-2:#39ff14!important;
+  --accent-3:#39ff14!important;
+  --gold:#39ff14!important;
+  --gold2:#39ff14!important;
+  --green:#39ff14!important;
+  --green2:#39ff14!important;
+  --crypy-bg:#000000!important;
+  --crypy-panel:#000000!important;
+  --crypy-surface:#030803!important;
+  --crypy-line:#123d20!important;
+  --crypy-text:#eaffef!important;
+  --crypy-muted:#9bd8aa!important;
+  --crypy-accent:#39ff14!important;
+  --crypy-accent-2:#39ff14!important;
+  --crypy-accent-3:#39ff14!important;
+  --crypy-rgb-primary:#39ff14!important;
+  --crypy-rgb-secondary:#39ff14!important;
+  --crypy-rgb-tertiary:#39ff14!important;
+  --crypy-rgb-bg:#000000!important;
+}
+html,html body,html body.crypy-portal-mode,#root,#root>div{
+  background:#000000!important;
+  background-color:#000000!important;
+  background-image:none!important;
+  color:#eaffef!important;
+}
+html body::before,html body::after,html body.crypy-portal-mode::before{
+  background-image:none!important;
+  background-color:transparent!important;
+}
+html body :is(header,nav,main,aside,section,article,footer,[role="banner"],[role="navigation"],[role="main"],.panel,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"],[class*="sidebar"],[class*="menu"],[id*="menu"],[class*="regedit"],[id*="regedit"]){
+  background-color:#000000!important;
+  background-image:none!important;
+  color:#eaffef!important;
+  border-color:#123d20!important;
+  box-shadow:none;
+}
+html body :is(a,[role="link"],button,[role="button"],.gold,.btn-gold,[class*="text-yellow"],[class*="text-amber"],[class*="text-orange"]){
+  color:#39ff14!important;
+  border-color:#39ff14!important;
+}
+html body :is(h1,h2,h3,h4,h5,h6,strong,b,.green,.gold){
+  color:#39ff14!important;
+}
+html body :is(input,select,textarea,option){
+  color:#eaffef!important;
+  background:#000000!important;
+  border-color:#39ff14!important;
+  accent-color:#39ff14!important;
+  color-scheme:dark!important;
+}
+html body :is(button,[role="button"],.btn,.button){
+  background-color:#000000!important;
+  background-image:none!important;
+  color:#39ff14!important;
+  border-color:#39ff14!important;
+}
+html body :is(svg,[class*="icon"],[class*="Icon"]){ }
+#crypy-tema-flutuante,[data-crypy-tema-seletor],#crypy-settings-theme-mount{display:none!important}
+#crypy-rgb-quantum .rgb-presets,
+#crypy-rgb-quantum .rgb-row,
+#crypy-rgb-quantum .rgb-check,
+#crypy-rgb-quantum .rgb-actions{display:none!important}
+#crypy-rgb-quantum #crypy-rgb-quantum-panel{
+  background:#000000!important;
+  color:#eaffef!important;
+  border-color:#39ff14!important;
+}
+#crypy-rgb-quantum #crypy-rgb-quantum-toggle,
+#crypy-rgb-quantum h3{color:#39ff14!important;border-color:#39ff14!important}
