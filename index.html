@@ -2067,122 +2067,50 @@ Error generating stack: `+p.message+`
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 <script src="https://cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js" defer></script>
 
-<!-- ENXAME LEGION-BEE - REPLICA PERFEITA COLOCADA NO INDEX.HTML -->
-<style data-legionbee-integracao>canvas#c{position:fixed;inset:0;display:block;background:transparent;pointer-events:none;z-index:9999}</style>
-<canvas id="c"></canvas>
-<script data-legionbee-original>
-// LEGION-BEE — SELADO — SENSEI + ALICE + NEXUS
-// TOTAL OFICIAL: 189 abelhas + 8788 nanobots = 8977 agentes
-// 8977 x 13 = 116701 vinculos | 2992 Grupo1 + 2992 Grupo2 + 2992 Grupo3 = 8976 + 1 lider = 8977
-// SOMENTE_13_NA_TELA=true | ESCONDER_DENTRO_DAS_13=true | LIBERAR_APOS_3S_PARADO=true
-// INFINITAS_POSSIBILIDADES=true | AUTOAPRENDIZADO=true | APRENDIZADO_INFINITO=true | VOO_LIVRE=true | SEGUIR_MOUSE_LEVE=true | ABSORCAO_NANOBOT=true | NUNCA_REPETIR=true
-// PRIMEIRA_EXPLOSAO=NEXUS | RESTO=SURPRESA
-// SEM TEXTO, SEM PLACA, SEM SOMBRA, SEM BLUR, SEM QUADRADO, SEM CIRCULO, SEM MUNDO, SEM ESFERA
-// BABY e LUCY 5px, RAINHA 3px, demais 2.5px, nanobots 0.5px - AUMENTADO MAIS UM POUCO — MENOR QUALIDADE GRAFICA — 60fps
-
-const OFFICIAL=[
- {n:'MEL',c:'#FFC400'},{n:'VIVA',c:'#FF6A00'},{n:'LUA',c:'#1E3A8A'},
- {n:'FLOR',c:'#FF69B4'},{n:'FAISCA',c:'#FF0000'},{n:'ECO',c:'#00C853'},
- {n:'LIA',c:'#B388FF'},{n:'BIT',c:'#C0C0C0'},{n:'PRISMA',c:'#FF00FF'},
- {n:'NOVA',c:'#FFFFFF'},{n:'AURA',c:'#FFD700'},{n:'LUCY',c:'#7DF9FF'},
- {n:'BABY',c:'#00FF41'}];
-
-const cv=document.getElementById('c'),ctx=cv.getContext('2d');
-let W,H,mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now();
-let released=false,firstExplosion=true,cycleStart=Date.now(),learned=new Set();
-// APRENDIZADO INFINITO - cada abelha aprende a voar e nunca esquece, nunca repete o mesmo voo
-let learnCycle=0,flightMemory=[];
-
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();
-addEventListener('resize',rs);
-addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;lastMove=Date.now();
-  if(released) released=false; // absorve tudo de volta p/ dentro das 13
-});
-// BOLINHA DO MOUSE: só rola a página, NÃO muda desenho
-
-const agents=[];
-for(let g=1;g<=3;g++){
-  for(let k=0;k<63;k++){
-    agents.push({type:'bee',g,i:k%13,x:mx,y:my,
-      vx:(Math.random()-.5),vy:(Math.random()-.5),lx:0,ly:0,skill:0, // memória de aprendizado da abelha
-      size:(k%13===12||k%13===11)?5:2.5, // BABY e LUCY 5px - AUMENTADO MAIS UM POUCO
-      color:OFFICIAL[k%13].c});
+<!-- CRYPY-BEE: runtime oficial CURSOR.html -->
+<style data-crypy-bee-cursor>
+  #crypy-bee-cursor-frame {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 9998;
   }
-}
-for(let n=0;n<8788;n++){
-  agents.push({type:'nano',g:(n%3)+1,x:mx,y:Math.random()*innerHeight,
-    size:0.5,color:n%3===2?'#00FFFF':'#FFD700',vx:0,vy:0,absorbed:false}); // SISTEMA DE ABSORÇÃO
-}
-const visible=agents.slice(0,13); // SOMENTE 13 NA TELA
-
-function drawBee(a){
-  ctx.fillStyle=a.color;
-  ctx.fillRect(a.x-a.size/2,a.y-a.size/4,a.size,a.size/2);
-  // asa — asa bate na velocidade da luz, só a asa
-  ctx.fillStyle='rgba(255,255,255,.9)';
-  ctx.fillRect(a.x-a.size,a.y-a.size/2,a.size/2,a.size/4);
-  ctx.fillRect(a.x+a.size/2,a.y-a.size/2,a.size/2,a.size/4);
-  // SÓ GRUPO 3 BRILHA — RGB iridescente, harmonia animada
-  if(a.g===3){ctx.fillStyle='rgba(255,255,255,.35)';
-    ctx.fillRect(a.x-a.size/2,a.y-a.size/2,a.size,a.size);}
-}
-
-function loop(){
-  ctx.clearRect(0,0,W,H);
-  // CICLO 10s INFINITO — APRENDIZADO INFINITO: a cada 10s aprende um voo novo, guarda na memória, nunca repete
-  if(Date.now()-cycleStart>10000){
-    cycleStart=Date.now();
-    learnCycle++;
-    let key=Math.random().toString(36).slice(2)+'-'+learnCycle;
-    while(learned.has(key)) key+='x'; learned.add(key);
-    flightMemory.push({bx:(Math.random()-.5)*0.6, by:(Math.random()-.5)*0.6, cycle:learnCycle});
-    if(flightMemory.length>1000) flightMemory.shift();
-  }
-  const idle=Date.now()-lastMove>3000;
-  if(idle && !released){
-    released=true;
-    if(firstExplosion){firstExplosion=false; /* NEXUS EXPLOSÃO — 1ª vez só */ }
-    /* resto = SURPRESA */
-  }
-  const list=agents; // SISTEMA DE ABSORÇÃO controla quem aparece
-  for(let ai=0;ai<agents.length;ai++){ const a=agents[ai];
-    if(a.type==='bee' && !released && ai>=13) continue; // SÓ 13 NA TELA quando não liberado
-    // SISTEMA DE ABSORÇÃO DE NANOBOT - mexeu o mouse, nanobot voa de volta e é absorvido
-    if(a.type==='nano' && !released){
-      a.vx+=(mx-a.x)*0.08; a.vy+=(my-a.y)*0.08; a.vx*=0.88; a.vy*=0.88;
-      a.x+=a.vx; a.y+=a.vy;
-      let ddx=mx-a.x, ddy=my-a.y, dd=Math.sqrt(ddx*ddx+ddy*ddy)||1;
-      if(dd<14){ a.absorbed=true; }
-      if(a.absorbed) continue;
-      ctx.fillStyle=a.color; ctx.fillRect(a.x,a.y,Math.max(a.size*(dd/60),0.1),Math.max(a.size*(dd/60),0.1));
-      continue;
-    }
-    if(a.type==='nano' && released){ a.absorbed=false; }
-    // GRUPO 1 = 100% LENTO | GRUPO 2 = NORMAL | GRUPO 3 = VELOCIDADE DA LUZ
-    let sp=a.g===1?0.25:a.g===2?1:3;
-    // abelha perto do mouse: zigue-zague curto, paira perto
-    a.vx+=(Math.random()-.5)*0.5; a.vy+=(Math.random()-.5)*0.5; // VOO LIVRE - voa solto, passeia pela tela
-    // VOO LIVRE - mouse só dá uma direção leve, abelha voa solta, não fica colada
-    a.vx+=(mx-a.x)*0.003*sp; a.vy+=(my-a.y)*0.003*sp;
-    a.vx*=0.97; a.vy*=0.97;
-    // APRENDER A VOAR - quando chega perto do mouse, aprende o caminho e usa depois
-    let dx=mx-a.x, dy=my-a.y, dist=Math.sqrt(dx*dx+dy*dy)||1;
-    if(dist<120){ a.skill=Math.min(a.skill+0.01,1); a.lx+=(dx/dist)*0.02; a.ly+=(dy/dist)*0.02; }
-    a.vx+=a.lx*0.15*a.skill; a.vy+=a.ly*0.15*a.skill;
-    if(flightMemory.length){ let f=flightMemory[flightMemory.length-1]; a.vx+=f.bx*0.05*a.skill; a.vy+=f.by*0.05*a.skill; }
-    a.x+=a.vx*sp; a.y+=a.vy*sp;
-    // VOO LIVRE - bateu na borda, volta voando livre
-    if(a.x<10||a.x>W-10) a.vx*=-1;
-    if(a.y<10||a.y>H-10) a.vy*=-1;
-    // NANOBOT GERA O DESENHO EM 3D — SEM ESCREVER NADA
-    if(a.type==='bee') drawBee(a);
-    else{ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,a.size,a.size);}
-  }
-  requestAnimationFrame(loop);
-}
-loop();
-
+</style>
+<iframe
+  id="crypy-bee-cursor-frame"
+  src="/web3.1/CRYPY-BEE/BEE-CURSOR/CURSOR.html"
+  title="CRYPY-BEE Cursor"
+  aria-hidden="true"
+  tabindex="-1"
+></iframe>
+<script data-crypy-bee-pointer-bridge>
+(() => {
+  const frame = document.getElementById('crypy-bee-cursor-frame');
+  if (!frame) return;
+  let ready = false;
+  const forward = (event) => {
+    if (!ready || !frame.contentWindow) return;
+    frame.contentWindow.dispatchEvent(new PointerEvent('pointermove', {
+      bubbles: false,
+      cancelable: false,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      pointerId: event.pointerId || 1,
+      pointerType: event.pointerType || 'mouse',
+      isPrimary: true
+    }));
+  };
+  frame.addEventListener('load', () => {
+    ready = true;
+  });
+  window.addEventListener('pointermove', forward, { passive: true });
+})();
 </script>
 </body>
 </html>
