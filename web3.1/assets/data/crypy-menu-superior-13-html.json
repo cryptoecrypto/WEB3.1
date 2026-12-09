@@ -2,13 +2,13 @@
   "version": "3.1",
   "generated_at": "2026-12-09",
   "categoryCount": 13,
-  "total": 109,
+  "total": 96,
   "groups": [
     {
       "id": "m01",
       "name": "CRYPY INFINYT",
       "folder": "CRYPY-INFINYT",
-      "count": 33,
+      "count": 32,
       "pages": [
         {
           "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -96,11 +96,6 @@
           "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
         },
         {
-          "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
-          "label": "CRYPY-INFINYT",
-          "section": "CRYPY-INFINYT"
-        },
-        {
           "path": "CRYPY-QUANTUN/binarie-colisor.html",
           "label": "CRYPY-QUANTUN",
           "section": "CRYPY-QUANTUN"
@@ -181,7 +176,7 @@
       "id": "m02",
       "name": "CRYPY NEWS",
       "folder": "CRYPY-NEWS",
-      "count": 6,
+      "count": 5,
       "pages": [
         {
           "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
@@ -207,11 +202,6 @@
           "path": "BLOG/BLOG.html",
           "label": "BLOG",
           "section": "BLOG"
-        },
-        {
-          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY-NEWS",
-          "section": "CRYPY-NEWS"
         }
       ]
     },
@@ -219,17 +209,12 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 7,
+      "count": 6,
       "pages": [
         {
           "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
           "label": "13 SENTINELAS",
           "section": "ESQUADRÃO-DAS-CORES"
-        },
-        {
-          "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
-          "label": "ESQUADRAO DAS CORES",
-          "section": "hq-collection"
         },
         {
           "path": "ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html",
@@ -262,7 +247,7 @@
       "id": "m04",
       "name": "CRYPY ACADEMY",
       "folder": "CRYPY-ACADEMY",
-      "count": 6,
+      "count": 5,
       "pages": [
         {
           "path": "CRYPY-ACADEMY/academia.html",
@@ -288,11 +273,6 @@
           "path": "CRYPY-ACADEMY/trilhas-completas.html",
           "label": "TRILHAS COMPLETAS",
           "section": "CRYPY-ACADEMY"
-        },
-        {
-          "path": "CRYPY-ACADEMY/academia.html",
-          "label": "CRYPY-ACADEMY",
-          "section": "CRYPY-ACADEMY"
         }
       ]
     },
@@ -300,20 +280,14 @@
       "id": "m05",
       "name": "BIOGRAFIA",
       "folder": "BIOGRAFIA",
-      "count": 1,
-      "pages": [
-        {
-          "path": "BIOGRAFIA/BIOGRAFIA.html",
-          "label": "BIOGRAFIA",
-          "section": "BIOGRAFIA"
-        }
-      ]
+      "count": 0,
+      "pages": []
     },
     {
       "id": "m06",
       "name": "MUSEU DIGITAL",
       "folder": "MUSEU-DIGITAL",
-      "count": 3,
+      "count": 2,
       "pages": [
         {
           "path": "MUSEU-DIGITAL/museu-digital-live.html",
@@ -324,11 +298,6 @@
           "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
           "label": "MUSEU DIGITAL MV",
           "section": "MUSEU-DIGITAL"
-        },
-        {
-          "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
-          "label": "MUSEU-DIGITAL",
-          "section": "MUSEU-DIGITAL"
         }
       ]
     },
@@ -336,7 +305,7 @@
       "id": "m07",
       "name": "ART FIGURE / MARKETPLACE",
       "folder": "ART-FIGURE-MARKETPLACE",
-      "count": 4,
+      "count": 3,
       "pages": [
         {
           "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
@@ -352,11 +321,6 @@
           "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
           "label": "ESQUADRÃO",
           "section": "ART-FIGURE-MARKETPLACE"
-        },
-        {
-          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentinela.html",
-          "label": "ART-FIGURE-MARKETPLACE",
-          "section": "ART-FIGURE-MARKETPLACE"
         }
       ]
     },
@@ -364,7 +328,7 @@
       "id": "m08",
       "name": "NFT COLLECTION",
       "folder": "NFT-COLLECTION",
-      "count": 16,
+      "count": 15,
       "pages": [
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
@@ -428,11 +392,6 @@
         },
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
-          "label": "NFT-COLLECTION",
-          "section": "NFT-COLLECTION"
-        },
-        {
-          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
           "label": "NFT-CRYPY-COIN-GENESIS",
           "section": "NFT-CRYPY-COIN-GENESIS"
         },
@@ -452,7 +411,7 @@
       "id": "m09",
       "name": "CRYPY-GAMES-ARCADE",
       "folder": "CRYPY-GAMES-ARCADE",
-      "count": 8,
+      "count": 7,
       "pages": [
         {
           "path": "crypy-game-engine.html",
@@ -480,11 +439,6 @@
           "section": "CRYPY-MANPAC"
         },
         {
-          "path": "CRYPY-GAMES-ARCADE/chatboot-baby-ia.html",
-          "label": "CRYPY-GAMES-ARCADE",
-          "section": "CRYPY-GAMES-ARCADE"
-        },
-        {
           "path": "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
           "label": "CRYPY-MANPAC",
           "section": "CRYPY-MANPAC"
@@ -500,7 +454,7 @@
       "id": "m10",
       "name": "BABY-IA",
       "folder": "BABY-IA",
-      "count": 21,
+      "count": 20,
       "pages": [
         {
           "path": "BABY-IA/baby-agente-cons.html",
@@ -511,11 +465,6 @@
           "path": "BABY-IA/baby-home.html",
           "label": "BABY HOME",
           "section": "BABY-IA"
-        },
-        {
-          "path": "baby-ia.html",
-          "label": "BABY IA",
-          "section": "RAIZ"
         },
         {
           "path": "baby-ia-agente.html",
@@ -613,39 +562,22 @@
       "id": "m11",
       "name": "CRYPY-COIN",
       "folder": "CRYPY-COIN",
-      "count": 1,
-      "pages": [
-        {
-          "path": "CRYPY-COIN/Crypy-Coin.html",
-          "label": "CRYPY COIN",
-          "section": "CRYPY-COIN"
-        }
-      ]
+      "count": 0,
+      "pages": []
     },
     {
       "id": "m12",
       "name": "CONTATO",
       "folder": "CONTATO",
-      "count": 1,
-      "pages": [
-        {
-          "path": "CONTATO/CONTATO.html",
-          "label": "CONTATO",
-          "section": "CONTATO"
-        }
-      ]
+      "count": 0,
+      "pages": []
     },
     {
       "id": "m13",
       "name": "WHITE PAPER",
       "folder": "CRYPY-COIN",
-      "count": 2,
+      "count": 1,
       "pages": [
-        {
-          "path": "CRYPY-COIN/white-paper.html",
-          "label": "WHITE PAPER",
-          "section": "CRYPY-COIN"
-        },
         {
           "path": "WHITEPAPER/WHITEPAPER.html",
           "label": "WHITEPAPER",
