@@ -69,6 +69,23 @@ A versão atual do motor também oferece:
 - A análise não autoriza alterações de produção, deploys ou movimentações externas.
 
 
+## Ponte bidirecional BABY ↔ Colmeia — extensão em branch
+
+A extensão no WEB3.1 acrescenta três métodos ao motor cognitivo:
+
+- `shareLessonWithBaby(beeId, lesson, { authorized: true })`: envia uma síntese/ lição da abelha para `POST /api/baby/capture`.
+- `exchangeBeeKnowledge(beeId, question, { authorized: true })`: consulta BABY com a identidade especializada, grava a resposta na memória local da abelha e devolve a síntese ao BABY.
+- `exchangeAllBees(question, { authorized: true, confirmBeeInference: true })`: executa o ciclo sequencial para as 13 identidades; exige confirmação porque pode realizar até 13 inferências no modelo central e 13 capturas na memória operacional BABY.
+
+Fluxo de conhecimento:
+1. A abelha consulta `POST /api/baby/prepare-response`; BABY entrega contexto recuperado.
+2. O núcleo central gera a resposta sob a especialidade solicitada.
+3. A resposta é guardada na memória local da abelha.
+4. Com autorização explícita, uma síntese sem a pergunta original é enviada a `POST /api/baby/capture`, com a identidade da abelha no campo `source`.
+5. O BABY registra a captura na memória operacional, com evento e trilha de auditoria; capturas futuras podem entrar no contexto recuperado.
+
+Controles: sessão BABY autenticada via cookie `credentials: include`; origem WEB3.1 precisa estar autorizada no CORS; envio bloqueia padrões conhecidos de credenciais/segredos; nenhuma chave é colocada no JavaScript público. A troca em lote é sequencial e não dispara os 13 agentes externos. Não treina pesos do modelo. A extensão está em branch/PR e não é considerada produção ativa até merge, deploy e teste com sessão real.
+
 ## Painel visual de comando da Colmeia
 
 A Central de Configurações inclui agora a seção **Comando da Colmeia**, com:
@@ -81,3 +98,20 @@ A Central de Configurações inclui agora a seção **Comando da Colmeia**, com:
 - retorno técnico em painel de evidências.
 
 O painel é carregado pelo script global, mas aparece dentro da seção de configurações já existente. A interface adapta-se a desktop e mobile. Código JavaScript validado sintaticamente; ainda requer teste visual em navegador e sessão autenticada real.
+
+
+## Ciclo coordenado da Colmeia inteira — extensão em branch
+
+O método `exchangeWholeColony(pergunta, opções)` e o botão **CICLO COMPLETO · BABY + 13 AGENTES + 13 ABELHAS** foram acrescentados ao painel:
+
+1. Verifica servidor BABY e sessão autenticada.
+2. Executa a troca bidirecional sequencial das 13 identidades de abelha: BABY fornece contexto, cada identidade recebe resposta do modelo central, atualiza sua memória local e devolve uma síntese à memória operacional BABY.
+3. Executa os 13 agentes oficiais em cinco lotes (máximo de três agentes por chamada, conforme o contrato do backend) e captura os resultados dos lotes na memória operacional BABY.
+4. Retorna os resultados por lote, incluindo falhas individuais.
+5. Mantém LUCY-DEFENDER como sentinela independente. Como ainda não foi localizado um endpoint/consumidor autenticado próprio, a chamada informa a integração pendente e não simula conexão, revisão ou aprovação.
+
+**Confirmações exigidas:** o botão pede confirmação antes de iniciar; o método exige `confirmWholeColony: true`, `authorized: true` e `confirmCost: true`. O ciclo pode realizar até 13 consultas das abelhas e executar os 13 agentes oficiais, além das capturas de memória. Não inicia sozinho ao carregar a página.
+
+**Limites MODO REAL:** esta é uma rodada coordenada sob demanda, não uma transmissão contínua em tempo real. A memória local individual das abelhas continua restrita ao navegador/origem; os resultados dos agentes e lições das abelhas retornam à memória operacional BABY. Os 2.379 endereços/unidades e 30.927 atribuições lógicas de motores permanecem na topologia compartilhada: esta função não dispara 2.379 inferências independentes nem cria 30.927 processos de IA. O canal persistente para sincronização contínua e a integração própria da LUCY ainda precisam ser implementados e testados.
+
+A função está na branch de desenvolvimento desta PR. Foi validada por teste de fluxo com endpoints simulados: 13 respostas de abelhas, cinco lotes dos 13 agentes e 18 capturas de memória simuladas; isso comprova o encadeamento do código, não a comunicação real com Railway. A função não está ativa na `main` nem em produção até revisão, merge e validação de sessão real no navegador.

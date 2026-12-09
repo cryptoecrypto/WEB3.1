@@ -81,7 +81,7 @@ validateEntries(menuPaths,"Menu superior",true);
 const regeditMenuRuntime=fs.readFileSync(path.resolve(root,"../assets/crypy-regedit-menu-runtime.js"),"utf8");
 const homeEntry=fs.readFileSync(path.resolve(root,"../dev/baby-chat-widget.js"),"utf8");
 const treeManifest=JSON.parse(fs.readFileSync(path.resolve(root,"../crypy-tree-main.json"),"utf8"));
-const sharedModules=["crypy-nanobots.js","crypy-bee-evolution.js","crypy-nanobee-cognition.v1.js","crypy-hive-command-panel.js","crypy-rgb-quantum.js","crypy-temas.js","crypy-settings-hub.js","crypy-mobile-menu.js","crypy-regedit-menu-runtime.js"];
+const sharedModules=["crypy-bee-evolution.js","crypy-bee-registry.js","crypy-nanobee-cognition.v1.js","crypy-nanobee-swarm-runtime.v1.js","crypy-hive-life.v1.js","crypy-hive-workers.v1.js","crypy-hive-thought-engine.v1.js","crypy-hive-command-panel.js","crypy-hive-evolution-control.js","crypy-rgb-quantum.js","crypy-temas.js","crypy-settings-hub.js","crypy-mobile-menu.js","crypy-regedit-menu-runtime.js"];
 if(sharedModules.some(module=>!nav.includes(module))) errors.push("Navegação global não carrega todos os módulos compartilhados atuais.");
 if(!regeditMenuRuntime.includes("crypy-menu-superior-13-html.json")||!regeditMenuRuntime.includes("crypy-tree-main.json")||!regeditMenuRuntime.includes("EXPLORADOR · REGEDIT")||!regeditMenuRuntime.includes("startsUpper")) errors.push("Menu oficial ou árvore REGEDIT não está ligado ao catálogo/manifesto.");
 if(!homeEntry.includes("crypy-global-nav.js")||!homeEntry.includes("baby-global-chat.js")) errors.push("Ponto de entrada da HOME não carrega navegação e chat BABY.");
@@ -111,7 +111,7 @@ if(!cognition||typeof cognition.motorMatrix!=="function"||typeof cognition.runMo
   const expectedMotors=["creativity","resilience","memory","learning","reasoning","planning","perception","communication","collaboration","adaptation","verification","security","evolution"];
   if(JSON.stringify(actualBees)!==JSON.stringify(expectedBees)) errors.push("As 13 identidades oficiais não estão na ordem definida.");
   if(matrix.length!==13||matrix.some(row=>row.motors.length!==13||row.motorCount!==13)) errors.push("Nem todas as 13 abelhas possuem 13 instâncias de motores.");
-  if(motorStatus.totalInstances!==169||motorStatus.registeredInstances!==169) errors.push("A matriz não registra exatamente 169 instâncias.");
+  if(motorStatus.baseBeeMotorInstances!==169||motorStatus.totalInstances!==30927||motorStatus.registeredInstances!==30927) errors.push("A matriz deve registrar 169 combinações base e 30.927 atribuições lógicas (2.379 unidades × 13 motores).");
   if(matrix.some(row=>JSON.stringify(row.motors.map(m=>m.id))!==JSON.stringify(expectedMotors))) errors.push("Catálogo de motores incompleto ou fora da ordem oficial.");
   if(!hivePanelSource.includes("hive.motorMatrix()")||!hivePanelSource.includes("hive.runMotor")) errors.push("Painel da Colmeia não exibe/testa os motores individuais.");
   if(!nav.includes("20261207-motors169-v1")) errors.push("Carregador global não atualizou o cache dos 169 motores.");

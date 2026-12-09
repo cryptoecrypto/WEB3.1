@@ -31,11 +31,13 @@
   addStyle("crypy-bee-evolution-style-v1", "/assets/crypy-bee-evolution.css?v=20261207-theme-sync-v2");
   addScript("crypy-bee-evolution-runtime-v1", "/assets/crypy-bee-evolution.js?v=20261207-theme-sync-v2");
   addScript("crypy-bee-registry-runtime-v1", "/assets/crypy-bee-registry.js?v=20261208-registry-v1");
-  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261208-motors-per-unit-v2");
+  addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261208-whole-colony-exchange-v1");
   addScript("crypy-nanobee-swarm-topology-runtime-v1", "/assets/crypy-nanobee-swarm-runtime.v1.js?v=20261208-topology-2379x13-v2");
   addScript("crypy-hive-life-runtime-v1", "/assets/crypy-hive-life.v1.js?v=20261208-life-sync-v1");
+  addScript("crypy-hive-workers-runtime-v1", "/assets/crypy-hive-workers.v1.js?v=20261208-local-workers-v1");
+  addScript("crypy-hive-thought-engine-runtime-v1", "/assets/crypy-hive-thought-engine.v1.js?v=20261208-thought-bus-v1");
   addStyle("crypy-hive-command-panel-style-v1", "/assets/crypy-hive-command-panel.css?v=20261207-motors169-v1");
-  addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261207-motors169-v1");
+  addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261208-whole-colony-exchange-v1");
   addStyle("crypy-hive-evolution-control-style-v1", "/assets/crypy-hive-evolution-control.css?v=20261208-panel-v1");
   addScript("crypy-hive-evolution-control-runtime-v1", "/assets/crypy-hive-evolution-control.js?v=20261208-panel-v1");
   addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-theme-sync-v2");
