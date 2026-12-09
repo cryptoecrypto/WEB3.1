@@ -22,13 +22,13 @@
  for(var i=0;i<GROUPS[0].visual;i++)dots.push({group:1,index:i,x:0,y:0,phase:i*.48});
  for(var j=0;j<GROUPS[1].visual;j++)dots.push({group:2,index:j,x:Math.random()*innerWidth,y:Math.random()*innerHeight,tx:Math.random()*innerWidth,ty:Math.random()*innerHeight,phase:j*.71,next:0});
  var symbols=["₿","◆","₮","C"];
- var last=0,raf=0,alive=true;
+ var last=0,raf=0,alive=true,paused=document.visibilityState==="hidden";
  function resize(){var dpr=Math.min(root.devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
  function primaryNodes(){return Array.prototype.slice.call(document.querySelectorAll(".crypy-nanobee,[data-bee]")).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}).slice(0,13);}
  function draw(t){
-  if(!alive)return;
-  if(reduced&&t-last<500){raf=requestAnimationFrame(draw);return;}
-  if(!reduced&&t-last<45){raf=requestAnimationFrame(draw);return;}
+  if(!alive||paused)return;
+  var frameInterval=reduced?1000:50;
+  if(t-last<frameInterval){raf=requestAnimationFrame(draw);return;}
   last=t;ctx.clearRect(0,0,innerWidth,innerHeight);
   var prim=primaryNodes();
   dots.forEach(function(p){
@@ -61,8 +61,16 @@
   raf=requestAnimationFrame(draw);
  }
  root.addEventListener("resize",resize,{passive:true});
- root.addEventListener("pagehide",function(){alive=false;if(raf)cancelAnimationFrame(raf);},{once:true});
- resize();raf=requestAnimationFrame(draw);
+ document.addEventListener("visibilitychange",function(){
+  paused=document.visibilityState==="hidden";
+  if(paused&&raf){cancelAnimationFrame(raf);raf=0;}
+  else if(alive&&!raf){last=0;raf=requestAnimationFrame(draw);}
+ });
+ root.addEventListener("pagehide",function(){alive=false;if(raf)cancelAnimationFrame(raf);raf=0;},{once:true});
+ resize();
+ // Inicializa o primeiro grupo próximo das posições-alvo para evitar salto a partir do canto.
+ dots.forEach(function(p){if(p.group===1){p.x=innerWidth*.5;p.y=innerHeight*.5;}});
+ if(!paused)raf=requestAnimationFrame(draw);
  root.CRYPY_NANOBOT_GROUPS=Object.freeze({
   version:"1.0.0",status:"LOGICAL_GROUPS_RENDERING_OPTIMIZED",
   total:total,groups:GROUPS.map(function(g){return Object.freeze({id:g.id,name:g.name,count:g.count,visualRepresentatives:g.visual});}),
