@@ -1,0 +1,6 @@
+#crypy-nanobot-groups-canvas{position:fixed;inset:0;z-index:2147482400;pointer-events:none;contain:strict}
+#crypy-nanobot-groups-status{position:fixed;left:12px;bottom:12px;z-index:2147482401;display:grid;gap:3px;padding:8px 10px;border:1px solid #39ff8866;border-radius:10px;background:rgba(0,0,0,.78);color:#dfffea;font:10px/1.35 system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(8px)}
+#crypy-nanobot-groups-status strong{color:#39ff88;letter-spacing:.08em}
+#crypy-nanobot-groups-status span{opacity:.86}
+@media(max-width:600px){#crypy-nanobot-groups-status{left:7px;bottom:7px;padding:6px 8px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){#crypy-nanobot-groups-status{opacity:.85}}
