@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout do repositorio
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: web3.1/CRYPY-NEWS/hd-matriz/crypy-server
 
       - name: Configuracao Node.js 20
         uses: actions/setup-node@v4
