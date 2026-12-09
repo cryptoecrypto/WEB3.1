@@ -2,7 +2,7 @@
   "version": "3.1",
   "generated_at": "2026-12-09",
   "categoryCount": 13,
-  "total": 96,
+  "total": 102,
   "groups": [
     {
       "id": "m01",
@@ -209,7 +209,7 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 6,
+      "count": 7,
       "pages": [
         {
           "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
@@ -240,6 +240,11 @@
           "path": "CRYPY-BEE/quantum-bee-control.html",
           "label": "QUANTUM BEE CONTROL",
           "section": "CRYPY-BEE"
+        },
+        {
+          "path": "ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+          "label": "ESQUADRAO DAS CORES",
+          "section": "hq-collection"
         }
       ]
     },
@@ -280,8 +285,14 @@
       "id": "m05",
       "name": "BIOGRAFIA",
       "folder": "BIOGRAFIA",
-      "count": 0,
-      "pages": []
+      "count": 1,
+      "pages": [
+        {
+          "path": "BIOGRAFIA/BIOGRAFIA.html",
+          "label": "BIOGRAFIA",
+          "section": "BIOGRAFIA"
+        }
+      ]
     },
     {
       "id": "m06",
@@ -454,7 +465,7 @@
       "id": "m10",
       "name": "BABY-IA",
       "folder": "BABY-IA",
-      "count": 20,
+      "count": 21,
       "pages": [
         {
           "path": "BABY-IA/baby-agente-cons.html",
@@ -555,6 +566,11 @@
           "path": "CRYPY-13-CHATBOOTS/pluguin/pluguin.html",
           "label": "PLUGUIN",
           "section": "pluguin"
+        },
+        {
+          "path": "baby-ia.html",
+          "label": "BABY IA",
+          "section": "RAIZ"
         }
       ]
     },
@@ -562,26 +578,43 @@
       "id": "m11",
       "name": "CRYPY-COIN",
       "folder": "CRYPY-COIN",
-      "count": 0,
-      "pages": []
+      "count": 1,
+      "pages": [
+        {
+          "path": "CRYPY-COIN/Crypy-Coin.html",
+          "label": "CRYPY COIN",
+          "section": "CRYPY-COIN"
+        }
+      ]
     },
     {
       "id": "m12",
       "name": "CONTATO",
       "folder": "CONTATO",
-      "count": 0,
-      "pages": []
+      "count": 1,
+      "pages": [
+        {
+          "path": "CONTATO/CONTATO.html",
+          "label": "CONTATO",
+          "section": "CONTATO"
+        }
+      ]
     },
     {
       "id": "m13",
       "name": "WHITE PAPER",
       "folder": "CRYPY-COIN",
-      "count": 1,
+      "count": 2,
       "pages": [
         {
           "path": "WHITEPAPER/WHITEPAPER.html",
           "label": "WHITEPAPER",
           "section": "WHITEPAPER"
+        },
+        {
+          "path": "CRYPY-COIN/white-paper.html",
+          "label": "WHITE PAPER",
+          "section": "CRYPY-COIN"
         }
       ]
     }
