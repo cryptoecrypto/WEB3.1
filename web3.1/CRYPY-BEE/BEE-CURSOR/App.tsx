@@ -1099,6 +1099,7 @@ export default function App() {
           <svg
             key={`main-${i}`}
             ref={(el) => { principalRefs.current[i] = el; }}
+            data-bee-primary={i}
             width={SIZES[i]} height={SIZES[i]}
             viewBox={`0 0 ${SIZES[i]} ${SIZES[i]}`}
             style={{ position: "absolute", left: 0, top: 0, width: SIZES[i], height: SIZES[i], background: "transparent", willChange: "transform", pointerEvents: "none", overflow: "visible" }}
