@@ -15,7 +15,9 @@
     { label: "INDEX 9", icon: "▦", href: "/index9.html" },
     { label: "BABY LIVE", icon: "✺", href: "/web3.1/BABY-IA/BABY%20LIVE.html" },
     { label: "CRYPY-BEE-ADVENTURE", icon: "🐝", href: "/web3.1/CRYPY-BEE/crypy-bee-adventure.html" },
-    { label: "BEE QUEEN", icon: "♛", href: "/web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html" }
+    { label: "BEE QUEEN", icon: "♛", href: "/web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html" },
+    { label: "EVOLUÇÃO DAS ABELHAS", icon: "🐝", action: "evolution" },
+    { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" }
   ];
 
   const style = document.createElement("style");
@@ -38,6 +40,7 @@
       #crypy-mobile-menu-note{margin:11px 2px 0;color:var(--crypy-muted,#91b9a0);font-size:10px;line-height:1.4;text-align:center}
       @media(max-width:360px){#crypy-mobile-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crypy-mobile-menu-item{min-height:68px}}
     }
+    @media(max-width:767px){#crypy-hive-evolution-launcher,#crypy-settings-open{display:none!important}}
     @media(prefers-reduced-motion:reduce){#crypy-mobile-menu-sheet,.crypy-mobile-menu-item{transition:none!important}}
   `;
   document.head.append(style);
@@ -99,6 +102,11 @@
   }
   function runItem(item) {
     if (item.href) { window.location.assign(item.href); return true; }
+    if (item.action === "evolution") {
+      const launcher = document.getElementById("crypy-hive-evolution-launcher");
+      if (launcher) { launcher.click(); return true; }
+      return false;
+    }
     if (item.action === "themes" || item.action === "settings") {
       const settings = document.getElementById("crypy-settings-open");
       const panel = document.getElementById("crypy-settings-hub");
