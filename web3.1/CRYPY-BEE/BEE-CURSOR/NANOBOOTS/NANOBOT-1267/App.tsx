@@ -435,8 +435,8 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement; const body = document.body;
-    root.style.background = "transparent"; root.style.backgroundColor = "transparent"; root.style.backgroundImage = "none";
-    body.style.background = "transparent"; body.style.backgroundColor = "transparent"; body.style.backgroundImage = "none";
+    root.style.background = "#000000"; root.style.backgroundColor = "#000000"; root.style.backgroundImage = "none"; root.style.colorScheme = "dark";
+    body.style.background = "#000000"; body.style.backgroundColor = "#000000"; body.style.backgroundImage = "none"; body.style.color = "#39ff14";
   }, []);
 
   useEffect(() => {
@@ -1083,7 +1083,7 @@ export default function App() {
   return (
     <div
       data-safe-area-inset-root
-      style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", width: "100%", background: "transparent", backgroundColor: "transparent", backgroundImage: "none", position: "relative" }}
+      style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", minHeight: "100dvh", width: "100%", background: "#000000", backgroundColor: "#000000", backgroundImage: "none", color: "#39ff14", position: "relative", isolation: "isolate" }}
     >
       <h1 className="sr-only">Enxame</h1>
       <canvas
