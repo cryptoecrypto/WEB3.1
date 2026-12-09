@@ -1055,7 +1055,7 @@ export default function App() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchmove", onTouch); window.removeEventListener("touchstart", onTouch); };
   }, []);
   return (
-    <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
+    <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "#000000", overflow: "hidden" }}>
       <h1 className="sr-only">Enxame</h1>
       <canvas ref={canvasRef} aria-label="Enxame de abelhas em canvas. As 13 oficiais em forma de abelha seguem o mouse. Grupo 1 e Grupo 3 em câmera lenta, Grupo 2 na velocidade da luz. Todas as unidades aparecem na tela. Com o cursor parado, a cada 10 segundos as abelhas aprendem algo novo e formam um desenho novo que nunca se repete, voltam a voar soltas como abelhas e formam o próximo desenho novo, em ciclo infinito; a LUCY escolhe o centro do desenho. Mova o cursor para voltar a seguir o mouse." />
     </div>
