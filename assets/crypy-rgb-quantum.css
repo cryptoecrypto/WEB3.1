@@ -44,3 +44,25 @@ html.crypy-rgb-active :is(h1,h2,h3,.brand,.logo){text-shadow:0 0 18px color-mix(
 #crypy-rgb-quantum .rgb-check{display:flex;align-items:center;gap:8px;margin:10px 0;color:#eafff0;font-size:12px}
 #crypy-rgb-quantum .rgb-check input{accent-color:var(--crypy-rgb-primary)}
 @media(max-width:600px){#crypy-rgb-quantum{right:9px;bottom:9px}#crypy-rgb-quantum-panel{max-height:70vh}}
+
+ 
+/* FIX CENTRAL DE CONFIGURAÇÕES: o Settings Hub move o painel para fora do wrapper original #crypy-rgb-quantum. */
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-sub{display:block;margin:0 0 12px;color:#a9c2b2;font-size:11px}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:10px 0}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel label{color:#eafff0;font-size:12px}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel input[type=color]{width:46px;height:34px;padding:2px;border:1px solid var(--crypy-rgb-primary,#39ff88);border-radius:7px;background:#07100a}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel input[type=range]{display:block;width:100%;min-height:24px;accent-color:var(--crypy-rgb-primary,#39ff88);touch-action:pan-y}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-swatch{width:100%;min-height:30px;border:1px solid #ffffff55;border-radius:8px;cursor:pointer;touch-action:manipulation}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-actions{display:flex;gap:8px;margin-top:13px}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-actions button{flex:1;min-height:40px;border:1px solid var(--crypy-rgb-primary,#39ff88);border-radius:9px;padding:9px 8px;background:#07130b;color:#effff5;font:700 11px Oxanium,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-actions button[data-primary]{background:var(--crypy-rgb-gradient);color:#001308;border:0}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-check{display:flex;align-items:center;gap:9px;margin:12px 0;line-height:1.5}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-check input{width:18px;height:18px;flex:none;accent-color:var(--crypy-rgb-primary,#39ff88)}
+#crypy-settings-rgb-area #crypy-rgb-quantum-panel #crypy-rgb-status{min-height:16px;margin:8px 0 0;color:var(--crypy-rgb-secondary,#00d9ff);font-size:11px}
+@media(max-width:600px){
+ #crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-row{margin:12px 0}
+ #crypy-settings-rgb-area #crypy-rgb-quantum-panel input[type=color]{width:52px;height:38px}
+ #crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-actions button{min-height:44px;font-size:12px}
+ #crypy-settings-rgb-area #crypy-rgb-quantum-panel .rgb-presets{gap:6px}
+}
