@@ -28,6 +28,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /CNAME
+            /assets/
+            /web3.1/assets/
+            /web3.1/CRYPY-BEE/BEE-CURSOR/App.tsx
+            /web3.1/CRYPY-BEE/BEE-CURSOR/index.css
+            /web3.1/CRYPY-BEE/BEE-CURSOR/bee-cursor-runtime.js
+            /web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json
+            /web3.1/CRYPY-BEE/BEE-CURSOR/assets/
+            /web3.1/CRYPY-5G/crypy-5g-client.js
+            /web3.1/FUNDO OFICIAL/
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
