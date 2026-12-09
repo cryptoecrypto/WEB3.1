@@ -9,7 +9,7 @@
  var swarm=root.CRYPY_NANOBEE_SWARM;
  var KEY="crypy.hive.bus.v1";
  var CHANNEL="crypy-hive-v1";
- var channel=null, listeners=[], started=false, sequence=0;
+ var channel=null, listeners=[], started=false, sequence=0;\n var taskQueue=[],activeTasks=0,inFlight=Object.create(null),MAX_ACTIVE_TASKS=2,MAX_QUEUED_TASKS=64;
  var state={status:"WAITING_RUNTIME",scope:"SAME_ORIGIN_BROWSER_TABS",
   primaryBees:13,secondaryBees:169,nanobots:2197,totalUnits:2379,
   motorsPerUnit:13,totalMotorAssignments:30927,materializedUnits:0,
@@ -53,18 +53,35 @@
   if(!swarm||typeof swarm.resolveUnit!=="function")throw new Error("SWARM_RUNTIME_NOT_READY");
   return swarm.resolveUnit(index);
  }
+ function pumpTasks(){
+  while(activeTasks<MAX_ACTIVE_TASKS&&taskQueue.length){
+   (function(task){
+    activeTasks++;
+    emit({type:"UNIT_TASK_STARTED",payload:{unitId:task.unit.id,unitLevel:task.unit.level,motorId:task.motorId,active:activeTasks,queued:taskQueue.length}});
+    Promise.resolve().then(function(){return cognition.runUnitMotor(task.index,task.motorId,task.input);})
+     .then(function(result){task.resolve(result);emit({type:"UNIT_TASK_COMPLETED",payload:{unitId:task.unit.id,motorId:task.motorId,ok:true}});})
+     .catch(function(error){task.reject(error);emit({type:"UNIT_TASK_FAILED",payload:{unitId:task.unit.id,motorId:task.motorId,error:String(error&&error.message||error)}});})
+     .then(function(){activeTasks--;if(task.dedupeKey)delete inFlight[task.dedupeKey];pumpTasks();});
+   })(taskQueue.shift());
+  }
+ }
  function dispatchMotor(index,motorId,input){
   if(!cognition||typeof cognition.runUnitMotor!=="function")return Promise.reject(new Error("UNIT_MOTOR_RUNTIME_NOT_READY"));
-  var unit=addressUnit(index);
-  emit({type:"UNIT_TASK_STARTED",payload:{unitId:unit.id,unitLevel:unit.level,motorId:motorId}});
-  return cognition.runUnitMotor(index,motorId,input||{}).then(function(result){
-   emit({type:"UNIT_TASK_COMPLETED",payload:{unitId:unit.id,motorId:motorId,ok:true}});
-   return result;
-  }).catch(function(error){
-   emit({type:"UNIT_TASK_FAILED",payload:{unitId:unit.id,motorId:motorId,error:String(error&&error.message||error)}});
-   throw error;
-  });
+  var unit;
+  try{unit=addressUnit(index);}catch(error){return Promise.reject(error);}
+  var payload=input||{},dedupeKey=payload.taskId?String(index)+":"+String(motorId)+":"+String(payload.taskId):"";
+  if(dedupeKey&&inFlight[dedupeKey])return inFlight[dedupeKey];
+  if(taskQueue.length>=MAX_QUEUED_TASKS)return Promise.resolve({ok:false,status:"QUEUE_FULL",retryable:true});
+  var resolveTask,rejectTask;
+  var promise=new Promise(function(resolve,reject){resolveTask=resolve;rejectTask=reject;});
+  var task={index:index,motorId:motorId,input:payload,unit:unit,dedupeKey:dedupeKey,resolve:resolveTask,reject:rejectTask};
+  if(dedupeKey)inFlight[dedupeKey]=promise;
+  taskQueue.push(task);
+  emit({type:"UNIT_TASK_QUEUED",payload:{unitId:unit.id,motorId:motorId,active:activeTasks,queued:taskQueue.length,deduplicated:!!dedupeKey}});
+  pumpTasks();
+  return promise;
  }
+ function queueStats(){return {active:activeTasks,queued:taskQueue.length,maxActive:MAX_ACTIVE_TASKS,maxQueued:MAX_QUEUED_TASKS,deduplicatedInFlight:Object.keys(inFlight).length};}
  function syncRoster(){
   if(!cognition||!swarm)return {ok:false,status:"RUNTIME_NOT_READY"};
   var motor=cognition.motorStatus(),colony=swarm.stats();
@@ -75,7 +92,7 @@
   emit({type:"ROSTER_SYNC_CHECK",payload:report});return report;
  }
  var api=Object.freeze({version:"1.0.0",start:start,status:status,subscribe:subscribe,
-  emit:emit,addressUnit:addressUnit,dispatchMotor:dispatchMotor,syncRoster:syncRoster});
+  emit:emit,addressUnit:addressUnit,dispatchMotor:dispatchMotor,queueStats:queueStats,syncRoster:syncRoster});
  Object.defineProperty(root,"CRYPY_HIVE_LIFE",{value:api,writable:false,configurable:false});
  function boot(attempt){
   if(root.CRYPY_HIVE_LIFE.start().status==="WAITING_RUNTIME_DEPENDENCIES"&&attempt<40)
