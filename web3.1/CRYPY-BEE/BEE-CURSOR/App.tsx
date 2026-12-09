@@ -657,6 +657,11 @@ export default function App() {
     let stopped = false;
     let frameCount = 0;
     let avgFrameMs = 16;
+    // Perfil local de desempenho: não depende de 5G; a animação é processada no dispositivo.
+    const cores = Number(navigator.hardwareConcurrency || 4);
+    const memory = Number(navigator.deviceMemory || 4);
+    const lowPowerDevice = cores <= 4 || memory <= 4;
+    const reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const onVisibility = () => {
       hidden = document.hidden;
       if (!hidden && !stopped) {
@@ -703,10 +708,13 @@ export default function App() {
     const tick = () => {
       if (hidden || stopped) return;
       const nowMs = performance.now();
-      // FPS adaptativo: 60 só com as 13, 30 com 2379. Se o PC estiver lento, cai para 24.
+      // FPS adaptativo por capacidade do dispositivo; o 5G afeta rede, não o custo de renderização.
       const heavy = phase === "draw" || nanobotsOn || nowMs / 1000 < absorbUntil;
-      let interval = heavy ? 1000 / 30 : 1000 / 60;
-      if (heavy && avgFrameMs > 40) interval = 1000 / 24;
+      let interval = heavy
+        ? 1000 / (lowPowerDevice ? 24 : 30)
+        : 1000 / (lowPowerDevice ? 30 : 60);
+      if (heavy && avgFrameMs > 40) interval = 1000 / 20;
+      if (reducedMotion) interval = Math.max(interval, 1000 / 20);
       // Pular frames: não calcula nem desenha se ainda não chegou a hora.
       if (nowMs - lastRender < interval) { raf = requestAnimationFrame(tick); return; }
       const frameMs = nowMs - lastRender;
@@ -931,11 +939,6 @@ export default function App() {
           const el = extraRefs.current[i];
           if (el) el.setAttribute("transform", `translate(${(e.x | 0)} ${(e.y | 0)}) rotate(${(Math.max(-22, Math.min(22, e.vx * 3)) | 0)})`);
         }
-      } else {
-        for (let i = 0; i < EXTRA_COUNT; i += 1) {
-          extras[i].x = bees[i % 13].x; extras[i].y = bees[i % 13].y;
-          extras[i].vx = 0; extras[i].vy = 0;
-        }
       }
 
       // Partículas reutilizadas — nunca cria elemento novo.
@@ -1010,11 +1013,6 @@ export default function App() {
             ctx.stroke();
           }
           ctx.globalAlpha = 1;
-        } else {
-          for (let i = 0; i < NANO_COUNT; i += 1) {
-            nanos[i].x = bees[i % 13].x; nanos[i].y = bees[i % 13].y;
-            nanos[i].vx = 0; nanos[i].vy = 0;
-          }
         }
         // Faíscas: sprite pré-renderizado, sem path por partícula.
         for (let i = 0; i < PARTICLE_MAX; i += 1) {
