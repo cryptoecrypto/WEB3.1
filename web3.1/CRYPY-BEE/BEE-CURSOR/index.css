@@ -3,21 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --surface: transparent;
-  --ink: #fff7cc;
+  color-scheme: dark;
+  --surface: #000000;
+  --surface-raised: #050805;
+  --ink: #00ff41;
+  --neon-green: #00ff41;
+  --neon-green-soft: #00c832;
+  background: #000000;
 }
 
 html, body, #root {
   margin: 0;
   width: 100%;
   height: 100%;
-  background: transparent;
+  min-height: 100%;
+  background: #000000 !important;
+  color: var(--neon-green);
   overflow: hidden;
 }
 
 body {
   font-family: ui-sans-serif, system-ui, sans-serif;
   overscroll-behavior: none;
+}
+
+#root {
+  isolation: isolate;
 }
 
 .sr-only {
