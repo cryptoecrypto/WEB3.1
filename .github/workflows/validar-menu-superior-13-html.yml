@@ -6,9 +6,9 @@ on:
     paths:
       - "App.tsx"
       - "index.html"
-      - "assets/data/crypy-menu-superior-13-html.json"
-      - "assets/js/crypy-menu-superior-13-html.js"
-      - "scripts/validar-menu-superior-13-html.mjs"
+      - "web3.1/assets/data/crypy-menu-superior-13-html.json"
+      - "web3.1/assets/js/crypy-menu-superior-13-html.js"
+      - "web3.1/scripts/validar-menu-superior-13-html.mjs"
       - ".github/workflows/validar-menu-superior-13-html.yml"
   push:
     branches: [feature/menu-superior-13-html-20261128]
