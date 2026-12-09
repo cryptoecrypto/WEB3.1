@@ -77,3 +77,17 @@ Este documento registra a identidade documental, o escopo, os limites e os crit�
 
 ### Registro de referência 020
 Este documento registra a identidade documental, o escopo, os limites e os critérios de auditoria de um nanobot da Colmeia CRYPY. A existência deste arquivo comprova apenas o registro no repositório; não comprova processo at
+
+## Registro compartilhado LEGION-BEE — 2026-12-09
+
+Ficha técnica oficial: `web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json`.
+
+- População-alvo: 8.788 nanobots; modelo único; tamanho 0,3 px.
+- Forma visual: ponto 3D com aparência de nanobot, dourado/ciano conforme o desenho; sem aura, brilho, halo, sombra ou blur; nítido e leve.
+- Função visual desejada: formar desenhos e volumes 3D com o próprio corpo, sem texto, letras, números ou placas.
+- Divisão: 2.992 unidades por grupo, mais 1 líder. Grupo 1 lento; Grupo 2 normal; Grupo 3 com efeitos visuais RGB/holográficos.
+- Visibilidade: 13 abelhas oficiais visíveis inicialmente; 8.964 unidades ocultas. Mouse parado por 3 segundos libera o enxame; movimento do mouse recolhe as unidades.
+- Ciclo visual: 10 segundos. Primeira explosão NEXUS; seguintes, surpresa. Rotação reta de 360 graus; somente as asas têm efeito visual de batimento em velocidade da luz; espelhamento somente de partículas.
+- Aprendizado persistente, sincronização com BABY e 60 FPS reais não são comprovados por este registro; exigem integração e telemetria próprias.
+
+Cobertura verificada: 4.394 diretórios existentes (`NANOBOT-0001` a `NANOBOT-4394`) receberão esta referência compartilhada. As outras 4.394 unidades da população-alvo ainda não possuem pastas individuais nesta árvore do Git.
