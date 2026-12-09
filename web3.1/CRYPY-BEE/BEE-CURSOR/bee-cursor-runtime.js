@@ -34,7 +34,11 @@
     console.error("[BEE-CURSOR] Não foi possível iniciar o enxame:", error);
   }
 
-  loadScript("https://unpkg.com/react@18.3.1/umd/react.production.min.js", function () { return !!window.React; })
+  loadScript("/web3.1/CRYPY-5G/crypy-5g-client.js", function () { return !!window.Crpy5G; })
+  .catch(function (error) { console.warn("[CRYPY-5G] Camada de conectividade indisponível; enxame seguirá sem ela:", error); })
+  .then(function () {
+    return loadScript("https://unpkg.com/react@18.3.1/umd/react.production.min.js", function () { return !!window.React; });
+  })
   .then(function () {
     return loadScript("https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", function () { return !!window.ReactDOM; });
   }).then(function () {
