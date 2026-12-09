@@ -64,8 +64,21 @@
       }
     });
 
-    source = source.replace(/^import\s+\{\s*useEffect,\s*useRef,\s*useState\s*\}\s+from\s+"react";\s*$/m,
-      "const { useEffect, useRef, useState } = React;");
+    // Resolve the actual App.tsx imports: React hooks plus the CSS side-effect import.
+    source = source.replace(/^import\\s+React\\s*,\\s*\\{([^}]+)\\}\\s+from\\s+["']react["'];?\\s*$/m,
+      function (_match, hooks) { return "const ReactHooks = React;\\nconst { " + hooks.trim() + " } = ReactHooks;"; });
+    source = source.replace(/^import\\s+["']\\.\\/index\\.css["'];?\\s*$/m, "");
+
+    // App.tsx is mounted directly in the HOME, so load its stylesheet explicitly.
+    var cssHref = BASE + "index.css";
+    var cssLink = document.querySelector('link[data-bee-cursor-css="true"]');
+    if (!cssLink) {
+      cssLink = document.createElement("link");
+      cssLink.rel = "stylesheet";
+      cssLink.href = cssHref;
+      cssLink.dataset.beeCursorCss = "true";
+      document.head.appendChild(cssLink);
+    }
     source = source.replace(/^import\s+(\w+)\s+from\s+"container:\/\/\/mnt\/data\/src\/assets\/([^"]+)";\s*$/gm,
       function (_match, variable, filename) {
         var url = assets[filename];
@@ -85,7 +98,7 @@
     var App = factory(window.React, window.ReactDOM);
     window.ReactDOM.createRoot(root).render(window.React.createElement(App));
     root.dataset.beeRuntimeState = "mounted";
-    root.dataset.beeRuntimeVersion = "2026-12-08";
+    root.dataset.beeRuntimeVersion = "2026-12-09";
     console.info("[BEE-CURSOR] Runtime montado a partir do App.tsx oficial.");
   }).catch(fail);
 })();
