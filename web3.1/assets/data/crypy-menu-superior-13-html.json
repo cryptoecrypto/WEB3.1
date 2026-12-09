@@ -1,14 +1,14 @@
 {
   "version": "3.1",
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-09",
   "categoryCount": 13,
-  "total": 74,
+  "total": 109,
   "groups": [
     {
       "id": "m01",
       "name": "CRYPY INFINYT",
       "folder": "CRYPY-INFINYT",
-      "count": 19,
+      "count": 33,
       "pages": [
         {
           "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
@@ -24,11 +24,6 @@
           "path": "colisor-quantum.html",
           "label": "COLISOR QUANTUM",
           "section": "RAIZ"
-        },
-        {
-          "path": "CRYPY-QUANTUN/colisor-quantum.html",
-          "label": "COLISOR QUANTUM",
-          "section": "CRYPY-QUANTUN"
         },
         {
           "path": "CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html",
@@ -66,11 +61,6 @@
           "section": "CRYPY-QUANTUN"
         },
         {
-          "path": "painel-rgb-quantum.html",
-          "label": "PAINEL RGB QUANTUM",
-          "section": "RAIZ"
-        },
-        {
           "path": "PROCESSOR-QUANTUM.html",
           "label": "PROCESSOR QUANTUM",
           "section": "RAIZ"
@@ -91,11 +81,6 @@
           "section": "CRYPY-QUANTUN"
         },
         {
-          "path": "rgb-quantum.htm",
-          "label": "RGB QUANTUM",
-          "section": "RAIZ"
-        },
-        {
           "path": "CRYPY-QUANTUN/sinergia-quantum.html",
           "label": "SINERGIA QUANTUM",
           "section": "CRYPY-QUANTUN"
@@ -104,6 +89,91 @@
           "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html",
           "label": "WALLPAPER",
           "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
+        },
+        {
+          "path": "ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
+          "label": "ALBUM-CRYPY-ARVORE-DA-VIDA",
+          "section": "ALBUM-CRYPY-ARVORE-DA-VIDA"
+        },
+        {
+          "path": "CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html",
+          "label": "CRYPY-INFINYT",
+          "section": "CRYPY-INFINYT"
+        },
+        {
+          "path": "CRYPY-QUANTUN/binarie-colisor.html",
+          "label": "CRYPY-QUANTUN",
+          "section": "CRYPY-QUANTUN"
+        },
+        {
+          "path": "BEE-WEB3.1.html",
+          "label": "BEE WEB3.1",
+          "section": "RAIZ"
+        },
+        {
+          "path": "central-comando.html",
+          "label": "CENTRAL COMANDO",
+          "section": "RAIZ"
+        },
+        {
+          "path": "chatboot-live.html",
+          "label": "CHATBOOT LIVE",
+          "section": "RAIZ"
+        },
+        {
+          "path": "COMEIA-BEE-WEB3.1.html",
+          "label": "COMEIA BEE WEB3.1",
+          "section": "RAIZ"
+        },
+        {
+          "path": "CRYPY-GOD OF MATRIX.html",
+          "label": "CRYPY GOD OF MATRIX",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index.html",
+          "label": "INDEX PRINCIPAL",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index2.html",
+          "label": "INDEX 2",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index3.html",
+          "label": "INDEX 3",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index4.html",
+          "label": "INDEX 4",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index5.html",
+          "label": "INDEX 5",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index6.html",
+          "label": "INDEX 6",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index7.html",
+          "label": "INDEX 7",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index8.html",
+          "label": "INDEX 8",
+          "section": "RAIZ"
+        },
+        {
+          "path": "/index9.html",
+          "label": "INDEX 9",
+          "section": "RAIZ"
         }
       ]
     },
@@ -111,15 +181,10 @@
       "id": "m02",
       "name": "CRYPY NEWS",
       "folder": "CRYPY-NEWS",
-      "count": 5,
+      "count": 6,
       "pages": [
         {
           "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
-          "label": "CRYPY NEWS MARKET LIVE",
-          "section": "CRYPY-NEWS"
-        },
-        {
-          "path": "CRYPY-NEWS/crypy-news-market-live.html",
           "label": "CRYPY NEWS MARKET LIVE",
           "section": "CRYPY-NEWS"
         },
@@ -137,6 +202,16 @@
           "path": "CRYPY-NEWS/portal-crypy-news.html",
           "label": "PORTAL CRYPY NEWS",
           "section": "CRYPY-NEWS"
+        },
+        {
+          "path": "BLOG/BLOG.html",
+          "label": "BLOG",
+          "section": "BLOG"
+        },
+        {
+          "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
+          "label": "CRYPY-NEWS",
+          "section": "CRYPY-NEWS"
         }
       ]
     },
@@ -144,7 +219,7 @@
       "id": "m03",
       "name": "ESQUADRÃO DAS CORES",
       "folder": "ESQUADRÃO-DAS-CORES",
-      "count": 4,
+      "count": 7,
       "pages": [
         {
           "path": "ESQUADRÃO-DAS-CORES/13 SENTINELAS.html",
@@ -165,6 +240,21 @@
           "path": "ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html",
           "label": "TEAM SENTILENA",
           "section": "ESQUADRÃO-DAS-CORES"
+        },
+        {
+          "path": "CRYPY-BEE/BEE-WEB3.1.html",
+          "label": "CRYPY-BEE",
+          "section": "CRYPY-BEE"
+        },
+        {
+          "path": "CRYPY-BEE/crypy-bee-adventure.html",
+          "label": "CRYPY BEE ADVENTURE",
+          "section": "CRYPY-BEE"
+        },
+        {
+          "path": "CRYPY-BEE/quantum-bee-control.html",
+          "label": "QUANTUM BEE CONTROL",
+          "section": "CRYPY-BEE"
         }
       ]
     },
@@ -172,7 +262,7 @@
       "id": "m04",
       "name": "CRYPY ACADEMY",
       "folder": "CRYPY-ACADEMY",
-      "count": 5,
+      "count": 6,
       "pages": [
         {
           "path": "CRYPY-ACADEMY/academia.html",
@@ -198,6 +288,11 @@
           "path": "CRYPY-ACADEMY/trilhas-completas.html",
           "label": "TRILHAS COMPLETAS",
           "section": "CRYPY-ACADEMY"
+        },
+        {
+          "path": "CRYPY-ACADEMY/academia.html",
+          "label": "CRYPY-ACADEMY",
+          "section": "CRYPY-ACADEMY"
         }
       ]
     },
@@ -218,7 +313,7 @@
       "id": "m06",
       "name": "MUSEU DIGITAL",
       "folder": "MUSEU-DIGITAL",
-      "count": 2,
+      "count": 3,
       "pages": [
         {
           "path": "MUSEU-DIGITAL/museu-digital-live.html",
@@ -229,6 +324,11 @@
           "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
           "label": "MUSEU DIGITAL MV",
           "section": "MUSEU-DIGITAL"
+        },
+        {
+          "path": "MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "label": "MUSEU-DIGITAL",
+          "section": "MUSEU-DIGITAL"
         }
       ]
     },
@@ -236,7 +336,7 @@
       "id": "m07",
       "name": "ART FIGURE / MARKETPLACE",
       "folder": "ART-FIGURE-MARKETPLACE",
-      "count": 3,
+      "count": 4,
       "pages": [
         {
           "path": "ART-FIGURE-MARKETPLACE/art-figure.html",
@@ -252,6 +352,11 @@
           "path": "ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
           "label": "ESQUADRÃO",
           "section": "ART-FIGURE-MARKETPLACE"
+        },
+        {
+          "path": "ART-FIGURE-MARKETPLACE/art-figure-esquadrao-sentinela.html",
+          "label": "ART-FIGURE-MARKETPLACE",
+          "section": "ART-FIGURE-MARKETPLACE"
         }
       ]
     },
@@ -259,7 +364,7 @@
       "id": "m08",
       "name": "NFT COLLECTION",
       "folder": "NFT-COLLECTION",
-      "count": 12,
+      "count": 16,
       "pages": [
         {
           "path": "NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html",
@@ -320,6 +425,26 @@
           "path": "NFT-COLLECTION/nft-hub.html",
           "label": "NFT HUB",
           "section": "NFT-COLLECTION"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+          "label": "NFT-COLLECTION",
+          "section": "NFT-COLLECTION"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html",
+          "label": "NFT-CRYPY-COIN-GENESIS",
+          "section": "NFT-CRYPY-COIN-GENESIS"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html",
+          "label": "NFT-CRYPY-COLLECTION",
+          "section": "NFT-CRYPY-COLLECTION"
+        },
+        {
+          "path": "NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
+          "label": "NFT-CRYPY-GAMES",
+          "section": "NFT-CRYPY-GAMES"
         }
       ]
     },
@@ -327,17 +452,12 @@
       "id": "m09",
       "name": "CRYPY-GAMES-ARCADE",
       "folder": "CRYPY-GAMES-ARCADE",
-      "count": 6,
+      "count": 8,
       "pages": [
         {
           "path": "crypy-game-engine.html",
           "label": "CRYPY GAME ENGINE",
           "section": "RAIZ"
-        },
-        {
-          "path": "crypy-game-engine/crypy-game-engine.html",
-          "label": "CRYPY GAME ENGINE",
-          "section": "crypy-game-engine"
         },
         {
           "path": "crypy-game-engine-bee.html",
@@ -358,6 +478,21 @@
           "path": "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
           "label": "CRYPY PAC CRYPYMAN",
           "section": "CRYPY-MANPAC"
+        },
+        {
+          "path": "CRYPY-GAMES-ARCADE/chatboot-baby-ia.html",
+          "label": "CRYPY-GAMES-ARCADE",
+          "section": "CRYPY-GAMES-ARCADE"
+        },
+        {
+          "path": "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
+          "label": "CRYPY-MANPAC",
+          "section": "CRYPY-MANPAC"
+        },
+        {
+          "path": "CRYPY-GAMES-ARCADE/pluguin/pluguins-tuto.html",
+          "label": "PLUGUINS TUTO",
+          "section": "pluguin"
         }
       ]
     },
@@ -365,13 +500,8 @@
       "id": "m10",
       "name": "BABY-IA",
       "folder": "BABY-IA",
-      "count": 14,
+      "count": 21,
       "pages": [
-        {
-          "path": "13-ia-sentinela.html",
-          "label": "13 IA SENTINELA",
-          "section": "RAIZ"
-        },
         {
           "path": "BABY-IA/baby-agente-cons.html",
           "label": "BABY AGENTE CONS",
@@ -418,11 +548,6 @@
           "section": "BABY-IA"
         },
         {
-          "path": "comeia-quantum-ia.html",
-          "label": "COMEIA QUANTUM IA",
-          "section": "RAIZ"
-        },
-        {
           "path": "CPU-BABY-QUANTUM.html",
           "label": "CPU BABY QUANTUM",
           "section": "RAIZ"
@@ -433,9 +558,54 @@
           "section": "BABY-IA"
         },
         {
-          "path": "SSD-QUANTUM.html",
-          "label": "SSD QUANTUM",
-          "section": "RAIZ"
+          "path": "CRYPY-13-CHATBOOTS/13-ia-sentinela.html",
+          "label": "CRYPY-13-CHATBOOTS",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "BABY-IA/auto-config.html",
+          "label": "AUTO CONFIG",
+          "section": "BABY-IA"
+        },
+        {
+          "path": "BABY-IA/chatboot-baby-ia.html",
+          "label": "CHATBOOT BABY IA",
+          "section": "BABY-IA"
+        },
+        {
+          "path": "BABY-IA/esquadrao-auto-config.html",
+          "label": "ESQUADRAO AUTO CONFIG",
+          "section": "BABY-IA"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/chat-baby-nexus.html",
+          "label": "CHAT BABY NEXUS",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/chat-global.html",
+          "label": "CHAT GLOBAL",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/chat-muse.html",
+          "label": "CHAT MUSE",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/health.html",
+          "label": "HEALTH",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+          "label": "MAPA COLMEIA",
+          "section": "CRYPY-13-CHATBOOTS"
+        },
+        {
+          "path": "CRYPY-13-CHATBOOTS/pluguin/pluguin.html",
+          "label": "PLUGUIN",
+          "section": "pluguin"
         }
       ]
     },
@@ -469,12 +639,17 @@
       "id": "m13",
       "name": "WHITE PAPER",
       "folder": "CRYPY-COIN",
-      "count": 1,
+      "count": 2,
       "pages": [
         {
           "path": "CRYPY-COIN/white-paper.html",
           "label": "WHITE PAPER",
           "section": "CRYPY-COIN"
+        },
+        {
+          "path": "WHITEPAPER/WHITEPAPER.html",
+          "label": "WHITEPAPER",
+          "section": "WHITEPAPER"
         }
       ]
     }
