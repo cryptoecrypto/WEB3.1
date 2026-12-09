@@ -65,9 +65,9 @@
     });
 
     // Resolve the actual App.tsx imports: React hooks plus the CSS side-effect import.
-    source = source.replace(/^import\\s+React\\s*,\\s*\\{([^}]+)\\}\\s+from\\s+["']react["'];?\\s*$/m,
-      function (_match, hooks) { return "const ReactHooks = React;\\nconst { " + hooks.trim() + " } = ReactHooks;"; });
-    source = source.replace(/^import\\s+["']\\.\\/index\\.css["'];?\\s*$/m, "");
+    source = source.replace(/^import React\s*,\s*\{([^}]+)\}\s+from\s+["']react["'];?\s*$/m,
+      function (_match, hooks) { return "const ReactHooks = React;\nconst { " + hooks.trim() + " } = ReactHooks;"; });
+    source = source.replace(/^import\s+["']\.\/index\.css["'];?\s*$/m, "");
 
     // App.tsx is mounted directly in the HOME, so load its stylesheet explicitly.
     var cssHref = BASE + "index.css";
