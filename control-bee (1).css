@@ -5,15 +5,15 @@
 
 :root{
   --bg:#000000;
-  --surface:#050a06;
-  --surface-2:#08120b;
+  --surface:#000000;
+  --surface-2:#000000;
   --gold:#ffd500;
   --gold-2:#ffe766;
   --gold-dim:#8a7410;
   --ink:#eaffef;
   --muted:#91b99b;
   --line:rgba(0,255,102,.24);
-  --card:#040805;
+  --card:#000000;
   --neon:#00ff66;
   --neon-soft:#00cc55;
 }
@@ -21,13 +21,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif}
 .font-display{font-family:'Cinzel',serif}
 .honey-bg{
-  background-color:#000000;
-  background-image:
-    radial-gradient(circle at 12% 8%, rgba(0,255,102,.13) 0 2px, transparent 3px),
-    radial-gradient(circle at 88% 22%, rgba(255,213,0,.10) 0 2px, transparent 3px),
-    radial-gradient(circle at 45% 90%, rgba(0,255,102,.08) 0 2px, transparent 3px),
-    linear-gradient(135deg, rgba(0,255,102,.045), transparent 42%),
-    repeating-linear-gradient(115deg, transparent 0 34px, rgba(0,255,102,.025) 34px 35px);
+  background:#000000;
 }
 .hex{
   clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0% 50%);
@@ -36,9 +30,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',s
 .card-shadow{box-shadow:0 18px 45px rgba(0,0,0,.72), inset 0 1px 0 rgba(0,255,102,.08)}
 .btn-gold{background:linear-gradient(180deg,#ffe766,#ffd500);color:#080900;font-weight:800}
 .btn-gold:hover{filter:brightness(1.08)}
-.btn-dark{background:#061109;color:#00ff66;border:1px solid var(--line)}
-.btn-dark:hover{background:#0a1a0e}
-.chip{border:1px solid var(--line);background:rgba(0,255,102,.07)}
+.btn-dark{background:#000000;color:#00ff66;border:1px solid var(--line)}
+.btn-dark:hover{background:#000000}
+.chip{border:1px solid var(--line);background:#000000}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:#075b2b;border-radius:99px}
 ::-webkit-scrollbar-track{background:#000000}
