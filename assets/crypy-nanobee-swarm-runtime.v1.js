@@ -1,7 +1,7 @@
 /* CRYPY — topologia lógica oficial da Colmeia BEE-CURSOR.
- * 13 abelhas principais + 169 secundárias + 2.197 nanobots = 2.379 unidades.
- * Cada unidade recebe 13 motores lógicos do catálogo cognitivo compartilhado.
- * Resolução sob demanda: não cria 30.927 processos ou objetos de motor em paralelo.
+ * 13 abelhas principais + 169 secundárias + 4.394 nanobots = 4.576 unidades.
+ * Cada unidade recebe vínculo com os mesmos 13 motores lógicos do catálogo cognitivo compartilhado.
+ * Resolução sob demanda: não cria 59.488 processos ou objetos de motor em paralelo.
  */
 (function(root){
  "use strict";
@@ -11,7 +11,7 @@
   ["abe-06","ECO"],["abe-07","LIA"],["abe-08","BIT"],["abe-09","PRISMA"],["abe-10","NOVA"],
   ["abe-11","AURA"],["abe-12","LUCY BEE"],["abe-13","BABY BEE"]
  ].map(function(x){return Object.freeze({id:x[0],name:x[1]});});
- var COUNTS=Object.freeze({primary:13,secondary:169,nanobot:2197,total:2379});
+ var COUNTS=Object.freeze({primary:13,secondary:169,nanobot:4394,total:4576});
  var MOTORS_PER_UNIT=13;
  function resolveUnit(index){
   var cognition=root.CRYPY_NANOBEE_COGNITION;
@@ -32,6 +32,6 @@
   autonomousReplication:false,identities:Object.freeze(identities),
   stats:stats,resolveUnit:resolveUnit,
   listSwarms:function(){return identities.map(function(bee){return {beeId:bee.id,beeName:bee.name,
-    secondaryCount:13,nanobotCount:169,unitCount:183,motorsPerUnit:MOTORS_PER_UNIT};});}});
+    secondaryCount:13,nanobotCount:338,unitCount:352,motorsPerUnit:MOTORS_PER_UNIT};});}});
  Object.defineProperty(root,"CRYPY_NANOBEE_SWARM",{value:api,writable:false,configurable:false,enumerable:false});
 })(window);
