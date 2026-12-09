@@ -231,7 +231,8 @@
     ],
     "append_only": true,
     "last_character_profile_update": "2026-12-07",
-    "last_nanobot_registry_update": "2026-12-09"
+    "last_nanobot_registry_update": "2026-12-09",
+    "last_legion_bee_spec_update": "2026-12-09"
   },
   "swarm": {
     "name": "CRYPY EVOLUTIVE NANOBEE SWARM",
@@ -1069,5 +1070,16 @@
     "total_validation": 4394,
     "status": "REGISTERED_TARGET_NOT_PHYSICAL_EXECUTION_VERIFIED",
     "note": "Contagem lógica registrada após duplicação x2 do valor-base de 2.197. Não implica criação física de diretórios, processos ativos ou execução individual de 4.394 unidades."
+  },
+  "legion_bee_technical_spec": {
+    "path": "web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json",
+    "status": "SPECIFICATION_RECORDED_NOT_RUNTIME_VERIFIED",
+    "official_bees": 13,
+    "secondary_bees": 176,
+    "nanobots": 8788,
+    "total_units": 8977,
+    "hidden_initially": 8964,
+    "links_to_13_motors": 116701,
+    "last_specification_update": "2026-12-09"
   }
 }
