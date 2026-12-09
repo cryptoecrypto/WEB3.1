@@ -24,7 +24,7 @@
  var symbols=["₿","◆","₮","C"];
  var last=0,raf=0,alive=true,paused=document.visibilityState==="hidden";
  function resize(){var dpr=Math.min(root.devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
- function primaryNodes(){return Array.prototype.slice.call(document.querySelectorAll(".crypy-nanobee,[data-bee]")).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}).slice(0,13);}
+ function primaryNodes(){return Array.prototype.slice.call(document.querySelectorAll("[data-bee-primary],.crypy-nanobee,[data-bee]")).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0;}).slice(0,13);}
  function draw(t){
   if(!alive||paused)return;
   var frameInterval=reduced?1000:50;
