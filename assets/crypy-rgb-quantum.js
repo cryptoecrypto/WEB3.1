@@ -43,12 +43,12 @@
   root.style.setProperty("--crypy-accent-2",state.secondary);
   var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute("content",state.bg);
   document.querySelectorAll("#crypy-settings-rgb-area input[data-key], #crypy-rgb-quantum input[data-key]").forEach(function(el){el.value=state[el.dataset.key];});
-  var range=document.querySelector('#crypy-settings-rgb-area input[data-key="glow"], #crypy-rgb-quantum input[data-key="glow"]');if(range)range.value=state.glow;
+  var range=document.querySelector('#crypy-settings-rgb-area input[data-key="glow"], #crypy-rgb-quantum input[data-key="glow"]');if(range)range.value=state.glow;var glowLabel=document.getElementById("cr-rgb-glow-value");if(glowLabel)glowLabel.textContent=state.glow+"%";
   var check=document.querySelector('#crypy-settings-rgb-area input[data-key="iridescent"], #crypy-rgb-quantum input[data-key="iridescent"]');if(check)check.checked=!!state.iridescent;
   document.querySelectorAll("#crypy-settings-rgb-area .rgb-swatch, #crypy-rgb-quantum .rgb-swatch").forEach(function(el){el.setAttribute("aria-pressed",el.dataset.preset===state.preset?"true":"false");});
   document.querySelectorAll("#root :is(header,section,article,.panel,[class*='card'],[class*='Panel'])").forEach(function(el){if(state.iridescent)el.classList.add("crypy-rgb-iridescent");else el.classList.remove("crypy-rgb-iridescent");});
  }
- function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}apply();var s=document.getElementById("crypy-rgb-status");if(s){s.textContent="Preferências salvas neste dispositivo.";setTimeout(function(){if(s)s.textContent="";},2200);}}
+ function save(){var s=document.getElementById("crypy-rgb-status");try{localStorage.setItem(KEY,JSON.stringify(state));apply();if(s)s.textContent="Preferências salvas neste dispositivo.";}catch(e){apply();if(s)s.textContent="Não foi possível salvar neste navegador. As cores seguem aplicadas nesta sessão.";return;}if(s)setTimeout(function(){if(s&&s.textContent==="Preferências salvas neste dispositivo.")s.textContent="";},3000);}
  function setPreset(p){state.primary=p[1];state.secondary=p[2];state.tertiary=p[3];if(p[4])state.bg=p[4];state.preset=p[0];apply();}
  function build(){
   if(!document.body||document.getElementById("crypy-rgb-quantum"))return;
