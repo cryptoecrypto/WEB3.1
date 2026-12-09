@@ -8,10 +8,9 @@ const script=read("assets/js/crypy-menu-superior-13-html.js");
 const nav=read("assets/js/crypy-global-nav.js");
 const loader=read("dev/micro-clock.js");
 const expected=[
-  "CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
-  "BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE",
-  "CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.",
-  "WHITE PAPER / CRYPY COIN","CONTATO","BLOG"
+  "CRYPY INFINYT","CRYPY NEWS","ESQUADRÃO DAS CORES","CRYPY ACADEMY",
+  "BIOGRAFIA","MUSEU DIGITAL","ART FIGURE / MARKETPLACE","NFT COLLECTION",
+  "CRYPY-GAMES-ARCADE","BABY-IA","CRYPY-COIN","CONTATO","WHITE PAPER"
 ];
 const hidden=[
   "hd-matriz","hd-oculto","hd-baby","hd-memory","crypy-server-bridge",
@@ -21,7 +20,7 @@ const hidden=[
   "memoria","memory","backup","backups","credentials","tokens"
 ];
 const errors=[];
-if(manifest.categoryCount!==14||!Array.isArray(manifest.groups)||manifest.groups.length!==14) errors.push("O catálogo não contém exatamente 14 categorias.");
+if(manifest.categoryCount!==13||!Array.isArray(manifest.groups)||manifest.groups.length!==13) errors.push("O catálogo não contém exatamente 13 categorias.");
 const seen=new Set();
 let total=0;
 (manifest.groups||[]).forEach((group,index)=>{
@@ -50,4 +49,4 @@ if(!script.includes('button.textContent')||!script.includes('"MENU"')) errors.pu
 if(!nav.includes("crypy-menu-superior-13-html.js")) errors.push("Navegação global não carrega o menu superior.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte de navegação das páginas legadas ausente.");
 if(errors.length){console.error(errors.join("\n"));process.exit(1);}
-console.log("PASS: 14 categorias oficiais; "+total+" HTMLs existentes, sem duplicatas ou destinos privados; botão MENU ligado ao catálogo.");
+console.log("PASS: 13 áreas oficiais; "+total+" HTMLs existentes, sem duplicatas ou destinos privados; botão MENU ligado ao catálogo.");
