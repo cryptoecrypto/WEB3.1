@@ -62,10 +62,14 @@
     const first=Array.from(value||"")[0]||"";
     return first!==first.toLocaleLowerCase("pt-BR")&&first===first.toLocaleUpperCase("pt-BR");
   };
-  function buildTree(entries){
+  const normalizeName=value=>(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g," ").trim();
+  function buildTree(entries,menuData){
     const root={name:"",path:"",children:new Map(),files:[]};
-    const hidden=/(^|\/)(memory-boost|hd-baby|hd-memory|relogio-mundial|node_modules|\.git)(\/|$)/i;
-    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path)&&!hidden.test(e.path));
+    const menuWords=new Set((menuData.groups||[]).flatMap(group=>[
+      group.name,group.folder,...(group.pages||[]).map(page=>page.label||page.path.split("/").pop().replace(/\\.html?$/i,""))
+    ]).filter(Boolean).map(normalizeName));
+    const hidden=/(^|\\/)[^/]*(?:memory-boost|momory-boost|hd-baby|hd-memory|relogio-mundial|hd-matriz|ssd-baby|crypy-server-bridge|crypy-server|node_modules|\\.git)[^/]*(?:\\/|$)/i;
+    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path)&&!hidden.test(e.path));
     const ensureFolder=(parent,name,path)=>{
       if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
       return parent.children.get(name);
@@ -76,7 +80,8 @@
       parts.forEach((part,index)=>{
         full=full?full+"/"+part:part;
         if(index===parts.length-1){
-          if(visibleParent!==root)visibleParent.files.push({name:part,path:entry.path});
+          const label=part.replace(/\\.html?$/i,"");
+          if(visibleParent!==root&&!menuWords.has(normalizeName(label)))visibleParent.files.push({name:part,path:entry.path});
           return;
         }
         if(startsUpper(part)&&!menuWords.has(normalizeName(part)))visibleParent=ensureFolder(visibleParent,part,full);
