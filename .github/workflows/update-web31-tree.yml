@@ -28,7 +28,7 @@ jobs:
           node <<'NODE'
           const { execFileSync } = require('node:child_process');
           const fs = require('node:fs');
-          const raw = execFileSync('git', ['ls-tree', '-r', '-t', '--full-tree', '-z', 'HEAD'], { encoding: 'utf8' });
+          const raw = execFileSync('git', ['ls-tree', '-r', '-t', '--full-tree', '-z', 'HEAD'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
           const entries = raw.split('\0').filter(Boolean).map((record) => {
             const tab = record.indexOf('\t');
             const meta = record.slice(0, tab).split(' ');
