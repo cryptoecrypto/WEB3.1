@@ -212,5 +212,24 @@
     "light_speed_is_visual_effect": true,
     "registry_does_not_prove_activation": true,
     "registry_does_not_prove_persistent_learning": true
+  },
+  "record_coverage": {
+    "official_bee_profiles": 13,
+    "secondary_bee_units": 176,
+    "total_bees": 189,
+    "nanobot_target_records": 8788,
+    "existing_nanobot_directories_verified": 4394,
+    "existing_nanobot_directories_range": "NANOBOT-0001 through NANOBOT-4394",
+    "nanobot_directories_not_yet_present": 4394,
+    "note": "The 4,394 existing nanobot folders share the same versioned record template. The remaining 4,394 target units are included in the official population count but do not yet have individual folders in this repository tree."
+  },
+  "secondary_bee_record_model": {
+    "count": 176,
+    "id_pattern": "BEE-SECONDARY-001..176",
+    "initial_visibility": "hidden",
+    "individual_names": "not specified",
+    "individual_colors": "not specified",
+    "individual_permissions": "not granted by this record",
+    "runtime_status": "not individually verified"
   }
 }
