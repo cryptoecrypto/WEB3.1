@@ -275,7 +275,13 @@
         "special": "1 gota = 10 CCG",
         "weakness": "Lenta se o mel acabar",
         "limit": "100 gotas por dia",
-        "character_order": 1
+        "character_order": 1,
+        "legion_bee_visual": {
+          "color": "#FFC400",
+          "size_px": 1.5,
+          "group": 1,
+          "speed": "100% lenta"
+        }
       },
       {
         "id": "abe-02",
@@ -310,7 +316,13 @@
         "special": "Mineração 2x mais rápida",
         "weakness": "Gasta energia rápido",
         "limit": "10s turbo, 5s pausa",
-        "character_order": 2
+        "character_order": 2,
+        "legion_bee_visual": {
+          "color": "#FF6A00",
+          "size_px": 1.5,
+          "group": 1,
+          "speed": "100% lenta"
+        }
       },
       {
         "id": "abe-03",
@@ -344,7 +356,13 @@
         "special": "+50% CCG à noite",
         "weakness": "Fraca no sol do meio-dia",
         "limit": "Poder total só à noite",
-        "character_order": 3
+        "character_order": 3,
+        "legion_bee_visual": {
+          "color": "#1E3A8A",
+          "size_px": 1.5,
+          "group": 1,
+          "speed": "100% lenta"
+        }
       },
       {
         "id": "abe-04",
@@ -379,7 +397,13 @@
         "special": "Cada flor = +5 CCG por dia",
         "weakness": "Precisa de sol e água",
         "limit": "13 flores por vez",
-        "character_order": 4
+        "character_order": 4,
+        "legion_bee_visual": {
+          "color": "#FF69B4",
+          "size_px": 1.5,
+          "group": 2,
+          "speed": "Normal"
+        }
       },
       {
         "id": "abe-05",
@@ -413,7 +437,13 @@
         "special": "Queima taxa, economiza CCG",
         "weakness": "Molhou, apaga 3s",
         "limit": "3 faíscas por vez",
-        "character_order": 5
+        "character_order": 5,
+        "legion_bee_visual": {
+          "color": "#FF0000",
+          "size_px": 1.5,
+          "group": 2,
+          "speed": "Normal"
+        }
       },
       {
         "id": "abe-06",
@@ -447,7 +477,13 @@
         "special": "Avisa quando CCG vai subir",
         "weakness": "Grita muito, fica rouca",
         "limit": "Eco dura 3s",
-        "character_order": 6
+        "character_order": 6,
+        "legion_bee_visual": {
+          "color": "#00C853",
+          "size_px": 1.5,
+          "group": 2,
+          "speed": "Normal"
+        }
       },
       {
         "id": "abe-07",
@@ -481,7 +517,13 @@
         "special": "Cria estratégia que rende CCG",
         "weakness": "Pensa tanto que esquece de voar",
         "limit": "Precisa do BABY pra decidir",
-        "character_order": 7
+        "character_order": 7,
+        "legion_bee_visual": {
+          "color": "#B388FF",
+          "size_px": 1.5,
+          "group": 3,
+          "speed": "Luz"
+        }
       },
       {
         "id": "abe-08",
@@ -515,7 +557,13 @@
         "special": "Minera CCG sozinha 24h",
         "weakness": "Sem internet, fica lenta",
         "limit": "1 sistema por vez",
-        "character_order": 8
+        "character_order": 8,
+        "legion_bee_visual": {
+          "color": "#C0C0C0",
+          "size_px": 1.5,
+          "group": 3,
+          "speed": "Luz"
+        }
       },
       {
         "id": "abe-09",
@@ -549,7 +597,14 @@
         "special": "Cada cor = um bônus",
         "weakness": "Quebra se cair de alto",
         "limit": "7 cores por vez",
-        "character_order": 9
+        "character_order": 9,
+        "legion_bee_visual": {
+          "color": "#FF00FF",
+          "size_px": 1.5,
+          "group": 3,
+          "speed": "Luz",
+          "color_change": "allowed"
+        }
       },
       {
         "id": "abe-10",
@@ -583,7 +638,13 @@
         "special": "Explosão rende 100 CCG",
         "weakness": "Depois dorme 10s",
         "limit": "1 explosão por hora",
-        "character_order": 10
+        "character_order": 10,
+        "legion_bee_visual": {
+          "color": "#FFFFFF",
+          "size_px": 1.5,
+          "group": 3,
+          "speed": "Luz"
+        }
       },
       {
         "id": "abe-11",
@@ -620,7 +681,13 @@
         "special": "Protege CCG — ninguém rouba",
         "weakness": "Se quebrar, precisa do BABY",
         "limit": "Aura dura 1h, depois renova",
-        "character_order": 11
+        "character_order": 11,
+        "legion_bee_visual": {
+          "color": "#FFD700",
+          "size_px": 1.5,
+          "group": 3,
+          "speed": "Luz"
+        }
       },
       {
         "id": "abe-12",
@@ -655,7 +722,14 @@
         "special": "Aumenta valor de tudo que toca",
         "weakness": "Brilha demais, chama atenção",
         "limit": "Só brilha se o BABY deixar",
-        "character_order": 12
+        "character_order": 12,
+        "legion_bee_visual": {
+          "color": "#7DF9FF",
+          "size_px": 3,
+          "group": 3,
+          "speed": "Luz",
+          "color_change": "fixed_iridescent_identity"
+        }
       },
       {
         "id": "abe-13",
@@ -690,7 +764,17 @@
         "special": "Multiplica CCG em todas as ações",
         "weakness": "Não pode ser copiado, não pode ser modificado",
         "limit": "Nenhum — infinito",
-        "character_order": 13
+        "character_order": 13,
+        "legion_bee_visual": {
+          "color": "#00FF41",
+          "size_px": 3,
+          "group": "Líder",
+          "speed": "Luz",
+          "color_base": "#000000",
+          "color_change": "forbidden",
+          "shape_change": "forbidden",
+          "identity_change": "forbidden"
+        }
       }
     ],
     "identity_model": "13 independent AI identities native to the CRYPY Hive",
@@ -1081,5 +1165,18 @@
     "hidden_initially": 8964,
     "links_to_13_motors": 116701,
     "last_specification_update": "2026-12-09"
+  },
+  "legion_bee_population": {
+    "total_bees": 189,
+    "official_bees": 13,
+    "secondary_bees": 176,
+    "nanobots": 8788,
+    "total_units": 8977,
+    "links_to_13_motors": 116701,
+    "initially_visible": 13,
+    "initially_hidden": 8964,
+    "nanobot_folder_records_present": 4394,
+    "nanobot_folder_records_missing": 4394,
+    "technical_spec_path": "web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json"
   }
 }
