@@ -395,13 +395,13 @@ function removeWhiteBackground(src: string): Promise<string> {
   });
 }
 
-type BeeState = { x: number; y: number; vx: number; vy: number; phase: number; seed: number; mode: "follow" | "hover" | "loop" | "land" | "sniff"; modeUntil: number; hx: number; hy: number; loopA: number; loopR: number; sniffA: number; sniffR: number; scatterX: number; scatterY: number };
+type BeeState = { x: number; y: number; vx: number; vy: number; phase: number; seed: number; mode: "follow" | "hover" | "loop" | "land" | "sniff" | "explore"; modeUntil: number; hx: number; hy: number; loopA: number; loopR: number; sniffA: number; sniffR: number; scatterX: number; scatterY: number };
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
 const VIVID_HUES = [0, 28, 52, 88, 125, 158, 186, 214, 246, 276, 305, 325, 348];
 function shuffledVividHues(previous: number[] | null): number[] {
-  const pool = [...VIVID_HUES];
+  const pool = Array.from({ length: 13 }, (_, i) => (Math.floor(Math.random() * 360) + i * 27.7) % 360);
   for (let i = pool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -786,12 +786,12 @@ export default function App() {
           } else {
             if (now >= bee.modeUntil) {
               const r = Math.random();
-              bee.mode = r < 0.22 ? "hover" : r < 0.47 ? "loop" : r < 0.65 ? "sniff" : r < 0.78 ? "land" : "follow";
-              bee.modeUntil = now + (bee.mode === "land" ? rand(0.45, 0.9) : bee.mode === "hover" ? rand(0.6, 1.4) : bee.mode === "loop" ? rand(0.7, 1.3) : bee.mode === "sniff" ? rand(0.8, 1.5) : rand(0.5, 1));
+              bee.mode = r < 0.18 ? "hover" : r < 0.38 ? "loop" : r < 0.55 ? "sniff" : r < 0.67 ? "land" : r < 0.88 ? "explore" : "follow";
+              bee.modeUntil = now + (bee.mode === "land" ? rand(0.45, 0.9) : bee.mode === "hover" ? rand(0.6, 1.4) : bee.mode === "loop" ? rand(0.7, 1.3) : bee.mode === "sniff" ? rand(0.8, 1.5) : bee.mode === "explore" ? rand(1.8, 3.6) : rand(0.5, 1));
               if (bee.mode === "land") { bee.hx = bee.x; bee.hy = bee.y; }
               else { const a = Math.random() * Math.PI * 2; bee.hx = pointer.x + Math.cos(a) * rand(4, 12); bee.hy = pointer.y + Math.sin(a) * rand(4, 12); }
               bee.loopA = Math.random() * Math.PI * 2; bee.loopR = rand(9, 17);
-              bee.sniffA = Math.random() * Math.PI * 2; bee.sniffR = rand(18, 30);
+              bee.sniffA = Math.random() * Math.PI * 2; bee.sniffR = rand(18, 30); bee.scatterX = rand(18, Math.max(19, vw - 18)); bee.scatterY = rand(18, Math.max(19, vh - 18));
             }
             if (bee.mode === "hover") {
               // Pairar: quase parada, só tremidinha de asa no lugar.
@@ -811,6 +811,11 @@ export default function App() {
               tx = pointer.x + Math.cos(bee.sniffA) * bee.sniffR * s;
               ty = pointer.y + Math.sin(bee.sniffA) * bee.sniffR * s;
               maxSpeed = 2.8;
+            } else if (bee.mode === "explore") {
+              // Voo livre: cada abelha escolhe pontos independentes pelo espaço visível.
+              tx = bee.scatterX + sinFast(now * 1.7 + bee.seed) * 18;
+              ty = bee.scatterY + cosFast(now * 1.4 + bee.seed) * 18;
+              maxSpeed = 2.4 + (i % 4) * 0.35;
             } else if (bee.mode === "land") {
               // Pousar: fica parada um pouquinho, depois sai voando de novo.
               tx = bee.hx; ty = bee.hy; maxSpeed = 0.1;
