@@ -458,6 +458,7 @@ export default function App() {
     type Phase = "follow" | "draw";
     let phase: Phase = "follow";
     let lastPattern: Pattern | null = null;
+    let patternDeck: Pattern[] = [];
     let currentHues: number[] = shuffledVividHues(null);
     let nanobotsOn = false;
     let absorbUntil = 0;
@@ -497,7 +498,8 @@ export default function App() {
       rotation: 0,
       direction: 1,
       started: start,
-      duration: 6,
+      duration: 13,
+      motionRate: 26,
       radius: 70,
       points: buildPatternPoints("galaxy", 70),
     };
@@ -568,9 +570,18 @@ export default function App() {
     const avoidY = new Float32Array(13);
 
     const startDrawing = (now: number) => {
-      let pattern = pick(PATTERNS);
-      let guard = 0;
-      while (pattern === lastPattern && guard < 20) { pattern = pick(PATTERNS); guard += 1; }
+      if (patternDeck.length === 0) {
+        patternDeck = [...PATTERNS];
+        for (let i = patternDeck.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [patternDeck[i], patternDeck[j]] = [patternDeck[j], patternDeck[i]];
+        }
+        if (lastPattern && patternDeck[patternDeck.length - 1] === lastPattern) {
+          const swap = Math.floor(Math.random() * (patternDeck.length - 1));
+          [patternDeck[swap], patternDeck[patternDeck.length - 1]] = [patternDeck[patternDeck.length - 1], patternDeck[swap]];
+        }
+      }
+      const pattern = patternDeck.pop() as Pattern;
       lastPattern = pattern;
       const base = Math.min(vw, vh);
       const radius = base * rand(0.17, 0.31);
@@ -582,15 +593,16 @@ export default function App() {
         rotation: rand(0, Math.PI * 2),
         direction: Math.random() < 0.5 ? 1 : -1,
         started: now,
-        duration: rand(5, 7.5),
+        duration: 13,
+        motionRate: rand(13, 43),
         radius,
         points: buildPatternPoints(pattern, radius),
       };
       currentHues = shuffledVividHues(currentHues);
       applyHues();
-      bees.forEach((bee, i) => { bee.phase = (i / 13) * Math.PI * 2 + rand(0, 0.5); });
-      extras.forEach((e, i) => { e.phase = (i / EXTRA_COUNT) * Math.PI * 2 + rand(0, 0.4); });
-      nanos.forEach((n, i) => { n.phase = (i / NANO_COUNT) * Math.PI * 2 + rand(0, 0.3); });
+      bees.forEach((bee, i) => { bee.phase = (i / 13) * Math.PI * 2 + rand(0, Math.PI * 2); bee.seed = rand(0, 10000); });
+      extras.forEach((e, i) => { e.phase = (i / EXTRA_COUNT) * Math.PI * 2 + rand(0, Math.PI * 2); e.seed = rand(0, 10000); });
+      nanos.forEach((n, i) => { n.phase = (i / NANO_COUNT) * Math.PI * 2 + rand(0, Math.PI * 2); n.seed = rand(0, 10000); });
       phase = "draw";
       nextCollisionAt = now + rand(0.9, 1.9);
     };
@@ -671,7 +683,7 @@ export default function App() {
 
     const drawTarget = (phaseValue: number, elapsed: number, out: { x: number; y: number }) => {
       const pts = drawing.points;
-      const base = Math.floor(elapsed * 26) % pts.length;
+      const base = Math.floor(elapsed * drawing.motionRate) % pts.length;
       const offset = Math.floor((phaseValue / (Math.PI * 2)) * pts.length) % pts.length;
       const p = pts[(base + offset + pts.length) % pts.length];
       const ox = p.x * drawing.direction; const oy = p.y;
