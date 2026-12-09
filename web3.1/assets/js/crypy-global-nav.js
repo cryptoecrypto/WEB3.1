@@ -42,7 +42,7 @@
   addScript("crypy-hive-evolution-control-runtime-v1", "/assets/crypy-hive-evolution-control.js?v=20261208-panel-v1");
   addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-theme-sync-v2");
   addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-theme-sync-v2");
-  addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261207-menu-color-sync-v1");
+  addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261209-absolute-black-neon-lock-v1");
   addScript("crypy-global-themes-runtime-v1", "/web3.1/assets/js/crypy-temas.js?v=20261207-theme-sync-v2");
   addStyle("crypy-settings-hub-style-v1", "/assets/crypy-settings-hub.css?v=20261207-layout-organized-v1");
   addScript("crypy-settings-hub-runtime-v1", "/assets/crypy-settings-hub.js?v=20261207-6");
