@@ -9,7 +9,8 @@
  var swarm=root.CRYPY_NANOBEE_SWARM;
  var KEY="crypy.hive.bus.v1";
  var CHANNEL="crypy-hive-v1";
- var channel=null, listeners=[], started=false, sequence=0;\n var taskQueue=[],activeTasks=0,inFlight=Object.create(null),MAX_ACTIVE_TASKS=2,MAX_QUEUED_TASKS=64;
+ var channel=null, listeners=[], started=false, sequence=0;
+ var taskQueue=[],activeTasks=0,inFlight=Object.create(null),MAX_ACTIVE_TASKS=2,MAX_QUEUED_TASKS=64;
  var state={status:"WAITING_RUNTIME",scope:"SAME_ORIGIN_BROWSER_TABS",
   primaryBees:13,secondaryBees:169,nanobots:2197,totalUnits:2379,
   motorsPerUnit:13,totalMotorAssignments:30927,materializedUnits:0,
