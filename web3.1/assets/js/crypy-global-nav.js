@@ -34,7 +34,7 @@
   addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261208-motors-per-unit-v2");
   addScript("crypy-nanobee-swarm-topology-runtime-v1", "/assets/crypy-nanobee-swarm-runtime.v1.js?v=20261208-topology-2379x13-v2");
   addStyle("crypy-nanobot-groups-style-v1", "/assets/crypy-nanobot-groups.v1.css?v=20261209-groups-v1");
-  addScript("crypy-nanobot-groups-runtime-v1", "/assets/crypy-nanobot-groups.v1.js?v=20261209-groups-v1");
+  addScript("crypy-nanobot-groups-runtime-v1", "/assets/crypy-nanobot-groups.v1.js?v=20261209-groups-v2");
   addScript("crypy-hive-life-runtime-v1", "/assets/crypy-hive-life.v1.js?v=20261208-life-sync-v1");
   addStyle("crypy-hive-command-panel-style-v1", "/assets/crypy-hive-command-panel.css?v=20261207-motors169-v1");
   addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261207-motors169-v1");
