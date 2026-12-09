@@ -230,7 +230,8 @@
       "evidence_reference"
     ],
     "append_only": true,
-    "last_character_profile_update": "2026-12-07"
+    "last_character_profile_update": "2026-12-07",
+    "last_nanobot_registry_update": "2026-12-09"
   },
   "swarm": {
     "name": "CRYPY EVOLUTIVE NANOBEE SWARM",
@@ -1037,5 +1038,36 @@
       "lvl": "0–∞",
       "status": "VISUAL_RUNTIME_ACTIVE_COGNITION_ON_DEMAND"
     }
-  ]
+  ],
+  "nanobots": {
+    "registry_version": "1.0.0",
+    "base_registered_count": 2197,
+    "duplication_factor": 2,
+    "target_registered_count": 4394,
+    "identifier_prefix": "NANOBOT-",
+    "identifier_range": {
+      "first": "NANOBOT-0001",
+      "last": "NANOBOT-4394"
+    },
+    "groups": [
+      {
+        "id": 1,
+        "name": "ENXAME",
+        "count": 1465
+      },
+      {
+        "id": 2,
+        "name": "EXPLORADORES",
+        "count": 1465
+      },
+      {
+        "id": 3,
+        "name": "HOLOGRÁFICO RGB",
+        "count": 1464
+      }
+    ],
+    "total_validation": 4394,
+    "status": "REGISTERED_TARGET_NOT_PHYSICAL_EXECUTION_VERIFIED",
+    "note": "Contagem lógica registrada após duplicação x2 do valor-base de 2.197. Não implica criação física de diretórios, processos ativos ou execução individual de 4.394 unidades."
+  }
 }
