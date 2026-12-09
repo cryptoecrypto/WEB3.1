@@ -26,6 +26,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /web3.1/CRYPY-NEWS/hd-matriz/crypy-server/
+            /web3.1/CRYPY-NEWS/hd-matriz/ABECEDARIO-BINARIO-BABY-IA.txt
+            /web3.1/CRYPY-NEWS/hd-matriz/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md
             /.github/
             /.github/workflows/
 
