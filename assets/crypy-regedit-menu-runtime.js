@@ -4,8 +4,8 @@
   if (window.__CRYPY_REGEDIT_MENU_V2__) return;
   window.__CRYPY_REGEDIT_MENU_V2__ = true;
 
-  const TREE_URL = "/crypy-tree-main.json?v=20261207-folder-access-v2";
-  const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261207-folder-access-v2";
+  const TREE_URL = "/crypy-tree-main.json?v=20261209-tree-menu-dedup-v1";
+  const MENU_URL = "/web3.1/assets/data/crypy-menu-superior-13-html.json?v=20261209-tree-menu-dedup-v1";
   const style = document.createElement("style");
   style.textContent = `
     #crypy-nav-launcher-v2{position:fixed;left:16px;right:16px;top:12px;z-index:2147483000;display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}
@@ -79,12 +79,8 @@
           if(visibleParent!==root)visibleParent.files.push({name:part,path:entry.path});
           return;
         }
-        if(startsUpper(part))visibleParent=ensureFolder(visibleParent,part,full);
+        if(startsUpper(part)&&!menuWords.has(normalizeName(part)))visibleParent=ensureFolder(visibleParent,part,full);
       });
-    });
-    const indexFolder=ensureFolder(root,"INDEX PRINCIPAIS","");
-    ["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"].forEach(name=>{
-      if(!indexFolder.files.some(file=>file.path===name))indexFolder.files.push({name,path:name});
     });
     return root;
   }
@@ -127,7 +123,7 @@
     fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}),
     fetch(MENU_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu HTTP "+r.status);return r.json();})
   ]).then(([treeData,menuData])=>{
-    renderNodes(buildTree(treeData.entries||[]),document.getElementById("crypy-tree-content-v2"));
+    renderNodes(buildTree(treeData.entries||[],menuData),document.getElementById("crypy-tree-content-v2"));
     renderMenu(menuData);
     window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
   }).catch(error=>{
