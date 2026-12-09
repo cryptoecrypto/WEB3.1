@@ -29,7 +29,7 @@ const BEES = [
   { src: baby, alt: "baby bee preto absoluto verde neon" },
 ] as const;
 
-const SIZES = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 12, 12];
+const SIZES = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 13, 13];
 const EXTRA_COUNT = 169;
 const NANO_COUNT = 2197;
 const EXTRA_SIZE = 4;
