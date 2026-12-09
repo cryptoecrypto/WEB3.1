@@ -19,6 +19,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: .github/workflows
       - name: Generate repository tree manifest
         run: |
           node <<'NODE'
