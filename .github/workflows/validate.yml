@@ -26,6 +26,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /web3.1/CRYPY-NEWS/hd-matriz/crypy-server/
+            /.github/workflows/validate.yml
 
       - name: Configuracao Node.js 20
         uses: actions/setup-node@v4
