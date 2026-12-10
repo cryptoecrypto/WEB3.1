@@ -28,7 +28,7 @@
   var definitions=[
    {group:"APARÊNCIA",icon:"◈",items:[{id:"themes",label:"Temas da Colmeia",title:"TEMAS DA COLMEIA",note:"Escolha a identidade visual global."},{id:"fonts",label:"Tipografia",title:"FONTES GLOBAIS",note:"Oxanium em todas as páginas e Michroma nos menus e árvores."}]},
    {group:"CORES E EFEITOS",icon:"✺",items:[{id:"rgb",label:"RGB Quantum",title:"PAINEL RGB QUANTUM",note:"Paletas, cores personalizadas, brilho e efeitos iridescentes."}]},
-   {group:"INTERAÇÃO",icon:"⬡",items:[{id:"bees",label:"Abelhas e cursores",title:"ENXAME E CURSORES",note:"Ligue ou desligue as abelhas e escolha um dos 12 cursores personalizados."},{id:"evolution",label:"Comando da Colmeia",title:"BABY V13 · PAINEL DA COLMEIA",note:"Comando central, 13 inteligências nanobot, memória individual, planejamento dos agentes e estado da LUCY."}]}
+   {group:"INTERAÇÃO",icon:"⬡",items:[{id:"bees",label:"Abelhas e cursores",title:"ENXAME E CURSORES",note:"Ligue ou desligue as abelhas e escolha um dos 12 cursores personalizados."},{id:"swarm",label:"Enxames e desenhos",title:"CONTROLE DOS 169 ENXAMES",note:"Controle o movimento dos enxames e alterne os desenhos da Colmeia: espiral, círculo, coração, estrela, infinito, favo de mel, onda e zigue-zague."},{id:"evolution",label:"Comando da Colmeia",title:"BABY V13 · PAINEL DA COLMEIA",note:"Comando central, 169 enxames, memória individual, planejamento dos agentes e estado da LUCY."}]}
   ];
   var sections={};var first=true;
   function select(id){
@@ -54,6 +54,7 @@
     }
     if(item.id==="rgb"){var areaRgb=el("div",{id:"crypy-settings-rgb-area"});areaRgb.append(el("div",{id:"crypy-settings-rgb-mount"}));section.append(areaRgb);}
     if(item.id==="bees"){var areaBee=el("div",{id:"crypy-settings-bee-area"});areaBee.append(el("div",{id:"crypy-settings-bee-mount"}));section.append(areaBee);}
+    if(item.id==="swarm"){var areaSwarm=el("div",{id:"crypy-settings-swarm-area"});areaSwarm.append(el("div",{id:"crypy-settings-swarm-mount"}));section.append(areaSwarm);}
     if(item.id==="evolution"){section.append(el("div",{id:"crypy-hive-command-root"}));}
     leaf.addEventListener("click",function(){select(item.id);});
     children.append(leaf);content.append(section);sections[item.id]={section:section,leaf:leaf,group:group};
@@ -79,6 +80,8 @@
    });
   }
   function organize(){
+   var swarmHud=document.querySelector(".crypy-hud");var swarmMount=document.getElementById("crypy-settings-swarm-mount");
+   if(swarmHud&&swarmMount&&swarmHud.parentNode!==swarmMount){swarmMount.appendChild(swarmHud);swarmHud.style.position="static";swarmHud.style.left="auto";swarmHud.style.top="auto";swarmHud.style.zIndex="auto";swarmHud.style.width="100%";swarmHud.style.boxSizing="border-box";var swarmCount=swarmHud.children[1];if(swarmCount)swarmCount.textContent="169 enxames · 2.197 nanobees · 13 × 13 × 13";}
    move("crypy-rgb-quantum-panel","crypy-settings-rgb-mount","crypy-rgb-quantum-toggle");
    move("crypy-nanobot-panel","crypy-settings-bee-mount","crypy-nanobot-toggle");
    var theme=document.getElementById("crypy-tema-flutuante-painel");var themeMount=document.getElementById("crypy-settings-theme-mount");
