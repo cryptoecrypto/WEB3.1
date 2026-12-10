@@ -218,3 +218,50 @@ html,body{
 html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"],#crypy-regedit,#crypy-regedit-tree){background-color:var(--crypy-panel)!important;color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
 html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a,button,[role="button"]){color:var(--crypy-text)!important;border-color:var(--crypy-line)!important}
 html[data-crypy-tema] body :is(nav,[role="navigation"],.menu,.menu-container,[class*="menu"],[id*="menu"],.sidebar,[class*="sidebar"],[id*="sidebar"]) :is(a:hover,button:hover,[aria-current="page"]){color:var(--crypy-accent)!important;border-color:var(--crypy-accent)!important}
+
+
+/* MOBILE REWORK · 2026-12-08
+   Mobile-first spacing, readable cards and touch targets.
+   Desktop rules and the immutable HOME entry remain untouched. */
+@media (max-width: 767px) {
+  html, body, #root { width:100%; max-width:100%; overflow-x:clip; }
+  #root > div { padding:10px max(10px, env(safe-area-inset-left)) calc(82px + env(safe-area-inset-bottom)) !important; }
+  #root :is(header,[role="banner"]) { position:relative!important; top:auto!important; padding:12px 10px!important; }
+  #root :is(main,[role="main"]) { padding:8px 2px!important; }
+  #root :is(h1) { font-size:clamp(1.7rem,7vw,2.35rem)!important; line-height:1.06!important; }
+  #root :is(h2) { font-size:clamp(1.25rem,5.4vw,1.7rem)!important; }
+  #root :is(button,a,[role="button"]) { min-height:44px; }
+  #root :is(.grid,[class*="grid-cols"]) {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    min-width:0!important;
+  }
+  #root :is(.grid,[class*="grid-cols"]) > * { min-width:0!important; }
+  #root :is(section,article,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"]) {
+    padding:12px!important;
+    border-radius:14px!important;
+    min-width:0!important;
+  }
+  #root :is(img,video,canvas,iframe) { max-width:100%!important; }
+  #root :is(table) { display:block; width:100%; overflow-x:auto; }
+  #root :is(input,select,textarea) { min-height:44px; font-size:16px!important; }
+  body.crypy-layout-01 #root :is(nav,[role="navigation"],aside) {
+    max-height:30vh!important; overflow:auto!important;
+    position:relative!important; top:auto!important;
+  }
+  #crypy-mobile-menu-sheet { max-height:min(74dvh,640px)!important; }
+  #crypy-mobile-menu-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px!important; }
+  .crypy-mobile-menu-item { min-height:64px!important; padding:10px 8px!important; font-size:11px!important; }
+  .crypy-mobile-menu-item .menu-icon { font-size:21px!important; }
+  #crypy-mobile-menu-trigger { min-height:48px!important; bottom:calc(12px + env(safe-area-inset-bottom,0px))!important; }
+}
+@media (max-width:380px) {
+  #root > div { padding-inline:8px!important; }
+  #root :is(.grid,[class*="grid-cols"]) { gap:8px!important; }
+  #root :is(section,article,[class*="card"],[class*="Card"],[class*="panel"],[class*="Panel"]) { padding:10px!important; }
+  #crypy-mobile-menu-sheet { left:7px!important; right:7px!important; }
+}
+@media (min-width:768px) {
+  #crypy-mobile-menu-root { display:none!important; }
+}
