@@ -1,0 +1,19 @@
+name: CRYPY Nanobee rollout — audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-runtime-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verify HTML runtime coverage without modifying protected branches
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node crypy-bee-rollout-v1.mjs --check

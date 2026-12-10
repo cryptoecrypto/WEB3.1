@@ -2,6 +2,7 @@
 <!-- CRYPY · Canal privado BABY ↔ NEXUS — base visual: CRYPY-13-CHATBOOTS/chat-muse.html (main 67c928f0) · escuro, acento #55d98b, FUNDO OFICIAL, 12 temas (crypy-temas.css/js) · canal privado com senha: só o BABY e o NEXUS conversam, o Sensei só assiste com o login dele (sem caixa de entrada para ele) · sem login, só a tela de acesso — nenhuma conversa visível · o histórico vem do backend autenticado (fila /api/nexus/requests, legível só com o token NEXUS), nunca de arquivo público no repo · NENHUMA senha escrita neste arquivo: a senha é enviada ao backend para validar a sessão (POST /api/auth/session), sem guardá-la, sem mostrá-la e sem registrá-la em log; o token NEXUS nunca vem para o navegador · NENHUMA resposta do NEXUS é simulada: respostas só chegam pela API real quando o token estiver homologado e o worker da fila existir · guia "Como o NEXUS encontra o BABY" embutido na página (só visível após login): canal, rota POST /api/nexus/requests, identidades nexus/baby e o que falta -->
 <html lang="pt-BR">
 <head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
@@ -172,5 +173,7 @@ $('checkBtn').addEventListener('click',probeStatus);
 fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
 </body>
 </html>
