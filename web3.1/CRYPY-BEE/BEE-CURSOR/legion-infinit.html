@@ -47,7 +47,7 @@ function criarFichaAbelha(of){
   var id = 'BEE-' + String(of.foto+1).padStart(2,'0');
   return {
     id:id, nome:of.nome, nomeAnterior:of.nomeAnterior || null, cargo:cargo,
-    cor:of.cor, status:'REGISTRADA',
+    motorPackId:id+'-MOTOR-PACK-13', cor:of.cor, status:'REGISTRADA',
     motores:MOTORES_PADRAO.map(function(nome,i){ return {id:id+'-M'+String(i+1).padStart(2,'0'), nome:nome, perfil:'PADRAO'}; })
   };
 }
@@ -67,8 +67,8 @@ function fichaNanobot(indice){
 var FICHA_COLMEIA_V1 = {
   versao:1,
   abelhas:OFICIAIS.map(criarFichaAbelha),
-  nanobots:{quantidade:N_NANO, identificacao:'NANO-RGB-00001 a NANO-RGB-13000', fichaIndividualPorIndice:true, motor:'VINCULADO_AO_PACOTE_DE_13_MOTORES_DA_ABELHA_RESPONSAVEL'},
-  totalRegistrado:13+N_NANO,
+  nanobots:{quantidade:13000, identificacao:'NANO-RGB-00001 a NANO-RGB-13000', fichaIndividualPorIndice:true, motor:'VINCULADO_AO_PACOTE_DE_13_MOTORES_DA_ABELHA_RESPONSAVEL'},
+  totalRegistrado:13013,
   nota:'Fichas e vínculos lógicos; não representam 13.000 instâncias extras de motor nem comprovam execução autônoma.'
 };
 /* FIM FICHA_COLMEIA_V1 */
