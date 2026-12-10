@@ -47,7 +47,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       res.setHeader('access-control-allow-origin', origin);
       res.setHeader('vary', 'Origin');
       res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
-      res.setHeader('access-control-allow-headers', 'Content-Type');
+      res.setHeader('access-control-allow-headers', 'Content-Type, Authorization');
       res.setHeader('access-control-max-age', '600');
     }
     if (req.method === 'OPTIONS') {
@@ -74,6 +74,10 @@ export async function createServer({ baby = null, ...overrides } = {}) {
       }
       if (req.method === 'GET' && p === '/health') return json(res, 200, { ok: true, version: b.version, now: new Date().toISOString() });
       if (req.method === 'GET' && p === '/api/status') return json(res, 200, await b.status());
+      if (req.method === 'GET' && p === '/api/mesh/status') {
+        const status = await b.status();
+        return json(res, 200, { ok: true, mesh: status.mesh });
+      }
       if (req.method === 'GET' && p === '/api/tasks') return json(res, 200, { tasks: b.taskList() });
       if (req.method === 'GET' && p === '/api/ledger') return json(res, 200, { capabilities: await b.ledger.status() });
       if (req.method === 'GET' && p === '/api/memory/search') {

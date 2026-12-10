@@ -7,6 +7,7 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { appendLine, ensureDir, nowIso, readLines, stableStringify } from './util.js';
+import { ParticipantAdapter } from './participant-adapter.js';
 
 export class BusError extends Error {
   constructor(message, code = 'BUS_DENIED') {
@@ -30,6 +31,7 @@ export class Bus {
     this.registry = registry;
     this.policy = policy;
     this.audit = audit;
+    this.participantAdapter = new ParticipantAdapter();
   }
 
   async init() {
@@ -88,8 +90,21 @@ export class Bus {
       seq: all.length + 1,
       id: `msg-${String(all.length + 1).padStart(5, '0')}`,
       ts: nowIso(), from, to, intent, payload,
-      status: target.state === 'conectada' ? 'entregue' : 'aguardando-integracao',
+      status: 'aguardando-integracao',
+      delivery: { delivered: false, roundTripVerified: false },
     };
+
+    if (target.state === 'conectada' && target.integration?.kind === 'webhook') {
+      const delivery = await this.participantAdapter.deliver(to, msg, target.integration.endpoint || null);
+      msg.delivery = delivery;
+      msg.status = delivery.roundTripVerified
+        ? 'entregue-com-resposta'
+        : (delivery.delivered ? 'entregue-sem-resposta' : 'falha-entrega');
+    } else if (target.state === 'conectada') {
+      msg.status = 'aguardando-adaptador';
+      msg.delivery.reason = 'destino marcado conectado, mas não possui adaptador webhook de entrega';
+    }
+
     msg.sig = this.#sign(msg);
     await appendLine(this.file, JSON.stringify(msg));
     if (this.audit) await this.audit.append({ action: 'bus.send', target: to, actor: from, detail: { id: msg.id, intent, status: msg.status } });
@@ -123,13 +138,13 @@ export class Bus {
     const agents = await this.registry.list();
     const candidates = [];
     for (const a of agents) {
-      if (a.id === 'sensei') continue;
+      if (a.id === 'sensei' || a.legacy) continue;
       const can = await this.registry.assertCanOperate(a.id, intent);
       if (can.allowed) candidates.push(a);
     }
     candidates.sort((a, b) => (a.origin === 'interna' ? -1 : 1) - (b.origin === 'interna' ? -1 : 1) || (a.id < b.id ? -1 : 1));
     const chosen = candidates[0] || null;
-    const declaredButPending = agents.filter((a) => a.state !== 'conectada' && a.capabilities.includes(intent)).map((a) => a.id);
+    const declaredButPending = agents.filter((a) => !a.legacy && a.state !== 'conectada' && a.capabilities.includes(intent)).map((a) => a.id);
     return {
       intent, executor: chosen?.id || null,
       candidates: candidates.map((a) => a.id),
