@@ -785,7 +785,7 @@ export default function App() {
         } else if (now >= cycleEndsAt) {
           cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
-          if (cyclePhase === "drawing") { cyclePhase = "bee"; if (!isMobilePerformance) triggerQuantumExplosion(now); }
+          if (cyclePhase === "drawing") { cyclePhase = "bee"; if (!isReducedEffects) triggerQuantumExplosion(now); }
           else { cyclePhase = "drawing"; startDrawing(now); }
           void cycleBehavior; void learnedFlight;
         }
@@ -1042,7 +1042,7 @@ export default function App() {
         const px = cx + a.x; const py = cy + a.y; if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isReducedEffects && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isReducedEffects && !isReducedEffects && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isReducedEffects && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isReducedEffects && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // Exploradoras do Grupo 1 — câmera lenta.
@@ -1078,7 +1078,7 @@ export default function App() {
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
         ctx.globalAlpha = Math.min(1, ep);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isReducedEffects && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isReducedEffects && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // 13 OFICIAIS — sempre prioridade máxima, sem espelho, sem sombra. AURA SOMENTE AQUI.
