@@ -760,7 +760,7 @@ export default function App() {
         } else if (now >= cycleEndsAt) {
           cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
-          if (cyclePhase === "drawing") { cyclePhase = "bee"; triggerQuantumExplosion(now); }
+          if (cyclePhase === "drawing") { cyclePhase = "bee"; if (!isMobilePerformance) triggerQuantumExplosion(now); }
           else { cyclePhase = "drawing"; startDrawing(now); }
           void cycleBehavior; void learnedFlight;
         }
