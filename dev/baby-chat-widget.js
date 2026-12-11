@@ -21,6 +21,7 @@
   function start() {
     load("crypy-global-nav-entry-v1", "/web3.1/assets/js/crypy-global-nav.js?v=20261207-global-back-all-v3");
     load("crypy-baby-global-chat-entry-v1", "/web3.1/assets/js/baby-global-chat.js?v=20261207-home-tree-v1");
+    load("crypy-windows-menu-entry-v1", "/assets/crypy-mobile-menu.js?v=20261211-bee-performance-win11-v1");
   }
 
   if (document.readyState === "loading") {
