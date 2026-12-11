@@ -6,6 +6,7 @@ on:
       - ".github/workflows/activate-global-navigation.yml"
       - "dev/micro-clock.js"
       - "assets/crypy-back-button.js"
+      - "assets/crypy-portal-shell.js"
       - "assets/crypy-mobile-menu.js"
       - "assets/crypy-regedit-menu-runtime.js"
       - "web3.1/assets/js/crypy-global-nav.js"
@@ -27,8 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Validar sintaxe do sincronizador
-        run: node --check scripts/sincronizar-crypy-global.mjs
+      - name: Validar sintaxe dos módulos de navegação
+        run: |
+          node --check scripts/sincronizar-crypy-global.mjs
+          node --check ../assets/crypy-portal-shell.js
       - name: Gerar alterações candidatas em ambiente isolado
         run: node scripts/sincronizar-crypy-global.mjs --apply
       - name: Validar HOME e preparar patch revisável
