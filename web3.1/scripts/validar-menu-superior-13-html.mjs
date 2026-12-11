@@ -44,7 +44,7 @@ let total=0;
 });
 if(total!==manifest.total) errors.push("Total do catálogo não confere: "+total+" vs "+manifest.total);
 if(!script.includes("crypy-menu-superior-13-html.json")) errors.push("Script não carrega o catálogo.");
-if(!script.includes('textContent = String(index + 1).padStart(2, "0")')) errors.push("Script não apresenta as 14 categorias numeradas.");
+if(!script.includes('textContent = String(index + 1).padStart(2, "0")')) errors.push("Script não apresenta as 13 áreas numeradas.");
 if(!script.includes('button.textContent')||!script.includes('"MENU"')) errors.push("Script não está ligado ao botão MENU.");
 if(!nav.includes("crypy-menu-superior-13-html.js")) errors.push("Navegação global não carrega o menu superior.");
 if(!loader.includes("../assets/js/crypy-global-nav.js")) errors.push("Ponte de navegação das páginas legadas ausente.");
