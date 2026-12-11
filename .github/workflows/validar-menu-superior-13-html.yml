@@ -4,10 +4,11 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "App.tsx"
       - "index.html"
       - "web3.1/assets/data/crypy-menu-superior-13-html.json"
       - "web3.1/assets/js/crypy-menu-superior-13-html.js"
+      - "web3.1/assets/js/crypy-global-nav.js"
+      - "web3.1/dev/micro-clock.js"
       - "web3.1/scripts/validar-menu-superior-13-html.mjs"
       - ".github/workflows/validar-menu-superior-13-html.yml"
   push:
@@ -28,8 +29,10 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
+        working-directory: web3.1
         run: |
           node --check assets/js/crypy-menu-superior-13-html.js
           node --check scripts/validar-menu-superior-13-html.mjs
       - name: Validate all menu HTML links
+        working-directory: web3.1
         run: node scripts/validar-menu-superior-13-html.mjs
