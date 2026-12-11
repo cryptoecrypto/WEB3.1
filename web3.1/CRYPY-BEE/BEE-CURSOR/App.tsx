@@ -478,7 +478,7 @@ export default function App() {
       if (!valid.includes(mode)) return;
       performanceMode = mode;
       isReducedEffects = mode === "MINIMO" || mode === "MEDIO";
-      MOBILE_FRAME_INTERVAL_MS = mode === "MINIMO" ? 1000 / 30 : mode === "MEDIO" ? 1000 / 45 : 0;
+      MOBILE_FRAME_INTERVAL_MS = mode === "MINIMO" ? 1000 / 30 : mode === "MEDIO" ? 1000 / 45 : mode === "ALTO" ? 1000 / 60 : 0;
       MOBILE_NANOBOT_STRIDE = mode === "MINIMO" ? 15 : mode === "MEDIO" ? 5 : 1;
       quantumActiveCount = 0;
       if (mode === "MINIMO" || mode === "MEDIO") {
