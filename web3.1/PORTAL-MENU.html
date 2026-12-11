@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050805">
+<title>CRYPY · Portal WEB3.1</title>
+<style>
+:root{color-scheme:dark;--g:#00ff41;--bg:#050805;--panel:#0c150e;--line:#25442b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eaffed;font-family:Oxanium,"Arial",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#050805ed;border-bottom:1px solid var(--line);padding:14px clamp(14px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:var(--g);font-weight:900;letter-spacing:2px}.menu-btn,.back{border:1px solid var(--g);background:#102514;color:var(--g);padding:10px 14px;font-weight:800;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:28px clamp(14px,4vw,42px) 50px}.eyebrow{font-size:11px;letter-spacing:3px;color:#8eae94}.hero h1{font-size:clamp(26px,5vw,48px);margin:8px 0;color:var(--g)}.hero p{color:#9db6a1;max-width:650px;line-height:1.6}
+h2{font-size:12px;letter-spacing:2px;color:#8eae94;margin:28px 0 10px}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{min-height:112px;text-decoration:none;color:#eaffed;background:var(--panel);border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;justify-content:space-between;transition:.15s}
+.tile:hover{border-color:var(--g);background:#15351b;transform:translateY(-2px)}.tile b{font-size:13px;letter-spacing:.6px}.tile small{color:#8eae94;font-size:11px}.tile.home{background:#12351a;border-color:var(--g)}
+.viewer{position:fixed;inset:0;z-index:10;background:#000e;display:none;flex-direction:column;padding:10px}.viewer.active{display:flex}.viewer-bar{height:44px;flex:none;background:#071009;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--g);font-size:12px}.viewer iframe{width:100%;height:calc(100% - 44px);border:1px solid var(--line);border-top:0;background:#050805}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.tiles{grid-template-columns:1fr}.tile{min-height:84px}}@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style></head>
+<body>
+<header><div class="brand">CRYPY · WEB3.1</div><button class="menu-btn" id="menuBtn" aria-label="Voltar ao início do menu">☰ MENU</button></header>
+<main>
+<section class="hero"><div class="eyebrow">PORTAL ÚNICO · COLMEIA DIGITAL</div><h1>Conhecimento que Protege.</h1><p>Central de acesso aos módulos CRYPY. Escolha um bloco para abrir o conteúdo dentro deste portal, sem criar uma nova aba.</p></section>
+<h2>INÍCIO E COLMEIA</h2><section class="tiles">
+<a class="tile home" href="/" data-title="HOME"><b>⌂ HOME</b><small>Portal principal</small></a>
+<a class="tile" href="/web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html" data-title="COLMEIA DIGITAL"><b>🐝 COLMEIA DIGITAL</b><small>Grupos e sincronização</small></a>
+<a class="tile" href="/web3.1/BABY-IA/BABY%20LIVE.html" data-title="BABY I.A."><b>👶 BABY I.A.</b><small>Conhecimento que Protege</small></a>
+<a class="tile" href="/web3.1/ESQUADRÃO-DAS-CORES/13%20SENTINELAS.html" data-title="ESQUADRÃO DAS CORES"><b>◈ ESQUADRÃO DAS CORES</b><small>13 sentinelas</small></a>
+</section>
+<h2>AS NOVE INDEX OFICIAIS</h2><section class="tiles" aria-label="Nove índices oficiais">
+<a class="tile" href="/index.html" data-title="INDEX 1"><b>01 · INDEX</b><small>HOME oficial</small></a>
+<a class="tile" href="/index2.html" data-title="INDEX 2"><b>02 · INDEX 2</b><small>Índice oficial</small></a>
+<a class="tile" href="/index3.html" data-title="INDEX 3"><b>03 · INDEX 3</b><small>Índice oficial</small></a>
+<a class="tile" href="/index4.html" data-title="INDEX 4"><b>04 · INDEX 4</b><small>Índice oficial</small></a>
+<a class="tile" href="/index5.html" data-title="INDEX 5"><b>05 · INDEX 5</b><small>Índice oficial</small></a>
+<a class="tile" href="/index6.html" data-title="INDEX 6"><b>06 · INDEX 6</b><small>Índice oficial</small></a>
+<a class="tile" href="/index7.html" data-title="INDEX 7"><b>07 · INDEX 7</b><small>Índice oficial</small></a>
+<a class="tile" href="/index8.html" data-title="INDEX 8"><b>08 · INDEX 8</b><small>Índice oficial</small></a>
+<a class="tile" href="/index9.html" data-title="INDEX 9</b><small>Índice oficial</small></a>
+</section>
+<h2>PORTAIS CRYPY</h2><section class="tiles">
+<a class="tile" href="/web3.1/CRYPY-INFINYT/CRYPY%20INFINIT%20O%20INÍCIO.html" data-title="CRYPY INFINYT"><b>∞ CRYPY INFINYT</b><small>Universo CRYPY</small></a>
+<a class="tile" href="/web3.1/CRYPY-NEWS/portal-crypy-news.html" data-title="CRYPY NEWS"><b>▤ CRYPY NEWS</b><small>Notícias e mercado</small></a>
+<a class="tile" href="/web3.1/CRYPY-ACADEMY/academia.html" data-title="CRYPY ACADEMY"><b>⌘ CRYPY ACADEMY</b><small>Conhecimento e cursos</small></a>
+<a class="tile" href="/web3.1/BIOGRAFIA/BIOGRAFIA.html" data-title="BIOGRAFIA"><b>◎ BIOGRAFIA</b><small>História CRYPY</small></a>
+<a class="tile" href="/web3.1/MUSEU-DIGITAL/museu-digital-live.html" data-title="MUSEU DIGITAL"><b>▣ MUSEU DIGITAL</b><small>Acervo e memória</small></a>
+<a class="tile" href="/web3.1/ART-FIGURE-MARKETPLACE/art-figure.html" data-title="ART FIGURE / MARKETPLACE"><b>◇ ART FIGURE / MARKETPLACE</b><small>Arte e colecionáveis</small></a>
+<a class="tile" href="/web3.1/NFT-COLLECTION/nft-hub.html" data-title="NFT COLLECTION"><b>⬡ NFT COLLECTION</b><small>Coleção digital</small></a>
+<a class="tile" href="/web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html" data-title="CRYPY GAMES ARCADE"><b>▣ CRYPY GAMES ARCADE</b><small>Jogos e desafios</small></a>
+<a class="tile" href="/web3.1/CRYPY-COIN/Crypy-Coin.html" data-title="CRYPY COIN"><b>◉ CRYPY COIN</b><small>Ecossistema de moeda</small></a>
+<a class="tile" href="/web3.1/CONTATO/CONTATO.html" data-title="CONTATO"><b>✉ CONTATO</b><small>Fale conosco</small></a>
+<a class="tile" href="/web3.1/WHITEPAPER/WHITEPAPER.html" data-title="WHITEPAPER"><b>▤ WHITEPAPER</b><small>Documentação oficial</small></a>
+</section></main>
+<section class="viewer" id="viewer" aria-label="Conteúdo do módulo"><div class="viewer-bar"><span id="viewerTitle">MÓDULO CRYPY</span><button class="back" id="back">← VOLTAR AO MENU</button></div><iframe title="Módulo CRYPY" loading="lazy"></iframe></section>
+<script>
+(()=>{const viewer=document.getElementById('viewer'),frame=viewer.querySelector('iframe'),title=document.getElementById('viewerTitle');document.querySelectorAll('a.tile').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='/')return;e.preventDefault();title.textContent=a.dataset.title||a.textContent.trim();frame.src=a.href;viewer.classList.add('active')}));function close(){viewer.classList.remove('active');frame.src='about:blank'}document.getElementById('back').addEventListener('click',close);document.getElementById('menuBtn').addEventListener('click',()=>{close();window.scrollTo({top:0,behavior:'smooth'})});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})})();
+</script></body></html>
