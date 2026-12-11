@@ -471,7 +471,7 @@ export default function App() {
     try { performanceMode = window.localStorage.getItem("crypy-bee-performance") || "MINIMO"; } catch (_) {}
     const isMobilePerformance = window.matchMedia("(pointer: coarse)").matches;
     let isReducedEffects = performanceMode === "MINIMO" || performanceMode === "MEDIO";
-    let MOBILE_FRAME_INTERVAL_MS = performanceMode === "MINIMO" ? 1000 / 30 : performanceMode === "MEDIO" ? 1000 / 45 : 0;
+    let MOBILE_FRAME_INTERVAL_MS = performanceMode === "MINIMO" ? 1000 / 30 : performanceMode === "MEDIO" ? 1000 / 45 : performanceMode === "ALTO" ? 1000 / 60 : 0;
     let MOBILE_NANOBOT_STRIDE = performanceMode === "MINIMO" ? 15 : performanceMode === "MEDIO" ? 5 : 1;
     const applyPerformanceMode = (mode: string) => {
       const valid = ["MINIMO", "MEDIO", "ALTO", "NVIDIA TOP"];
