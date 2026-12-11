@@ -126,6 +126,7 @@
         if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw) || anchor.hasAttribute("download")) return;
         var target;
         try { target = new URL(raw, win.location.href); } catch (e) { return; }
+        if (target.origin !== window.location.origin) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         openRoute(target.href, anchor.textContent.trim(), true);
@@ -140,9 +141,17 @@
         } catch (e) {}
       }, true);
       try {
-        win.open = function (url) {
-          if (url) { try { openRoute(new URL(String(url), win.location.href).href, "MÓDULO INTERNO", true); } catch (e) { openRoute(String(url), "MÓDULO INTERNO", true); } }
-          return win;
+        var nativeOpen = win.open.bind(win);
+        win.open = function (url, targetName, features) {
+          if (!url) return nativeOpen(url, targetName, features);
+          try {
+            var target = new URL(String(url), win.location.href);
+            if (target.origin !== window.location.origin) return nativeOpen(url, targetName, features);
+            openRoute(target.href, "MÓDULO INTERNO", true);
+            return win;
+          } catch (e) {
+            return nativeOpen(url, targetName, features);
+          }
         };
       } catch (e) {}
     } catch (e) {}
