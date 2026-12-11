@@ -467,9 +467,33 @@ export default function App() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
-    const isMobilePerformance = window.matchMedia("(pointer: coarse)").matches;
-    const MOBILE_FRAME_INTERVAL_MS = 1000 / 30;
-    const MOBILE_NANOBOT_STRIDE = 15;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+    const PROFILE_KEY = "crypy.bee.performance.profile";
+    const VALID_PROFILES = ["minimum", "medium", "high", "nvidia-top"];
+    const readProfile = () => {
+      try {
+        const saved = window.localStorage.getItem(PROFILE_KEY);
+        return saved && VALID_PROFILES.includes(saved) ? saved : "minimum";
+      } catch { return "minimum"; }
+    };
+    let performanceProfile = readProfile();
+    let isMobilePerformance = performanceProfile === "minimum";
+    let frameIntervalMs = performanceProfile === "minimum" ? 1000 / 30
+      : performanceProfile === "medium" ? 1000 / 45 : 1000 / 60;
+    let nanobotStride = performanceProfile === "minimum" ? 15
+      : performanceProfile === "medium" ? 8 : performanceProfile === "high" ? 3 : 1;
+    const onPerformanceProfileChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ profile?: string }>).detail;
+      const next = detail?.profile;
+      if (!next || !VALID_PROFILES.includes(next)) return;
+      performanceProfile = next;
+      isMobilePerformance = next === "minimum";
+      frameIntervalMs = next === "minimum" ? 1000 / 30
+        : next === "medium" ? 1000 / 45 : 1000 / 60;
+      nanobotStride = next === "minimum" ? 15 : next === "medium" ? 8 : next === "high" ? 3 : 1;
+      try { window.localStorage.setItem(PROFILE_KEY, next); } catch { /* armazenamento opcional */ }
+    };
+    window.addEventListener("crypy:bee-performance-change", onPerformanceProfileChange);
     let lastRenderedFrame = 0;
     let raf = 0; let width = 0; let height = 0; let dpr = 1; let cx = 0; let cy = 0; let maxR = 0;
     let officials: { x: number; y: number; vx: number; vy: number; px: number; py: number }[] = [];
@@ -715,7 +739,7 @@ export default function App() {
     };
     const onMove = (e: PointerEvent) => {
       // Toque não é cursor: em telas touch, mover o dedo nunca libera nem guia o enxame.
-      if (isMobilePerformance || e.pointerType === "touch") return;
+      if (isTouchDevice || e.pointerType === "touch") return;
       setMouse(e.clientX, e.clientY);
       for (let i = 0; i < OFFICIALS; i++) { const a = agents[i]; if (!a) continue; const dx = a.x - mouseX, dy = a.y - mouseY; const d2 = dx * dx + dy * dy; if (d2 < 9000) { const inv = 0.35 / (Math.sqrt(d2) + 1); a.vx += dx * inv; a.vy += dy * inv; officials[i].vx += dx * inv; officials[i].vy += dy * inv; } }
     };
@@ -723,7 +747,7 @@ export default function App() {
     // O mouse só move/posiciona o enxame (pointermove/touch); o desenho troca sozinho no ciclo de 10s.
     // Toque apenas calibra o estado ativo: mantém os nanobots recolhidos enquanto o dedo se move,
     // mas nunca reposiciona o enxame nem transforma o dedo em cursor.
-    const onTouchActivity = () => { if (isMobilePerformance) lastMove = performance.now(); };
+    const onTouchActivity = () => { if (isTouchDevice) lastMove = performance.now(); };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("touchstart", onTouchActivity, { passive: true });
     window.addEventListener("touchmove", onTouchActivity, { passive: true });
@@ -741,7 +765,7 @@ export default function App() {
     const groupSlow = (g: number) => (g === 2 ? 2.8 : g === 1 ? 1 : 0.08);
     const frame = (now: number) => {
       // Mobile em modo desempenho: limitar a 30 FPS sem acumular frames atrasados.
-      if (isMobilePerformance && now - lastRenderedFrame < MOBILE_FRAME_INTERVAL_MS) {
+      if (now - lastRenderedFrame < frameIntervalMs) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -907,7 +931,7 @@ export default function App() {
         ctx.fillStyle = nanoPalettes[off].body;
         for (let n = off; n < NANOBOTS; n += OFFICIALS) {
           // No celular, desenhar 1 de cada 15 nanobots mantém a colmeia visível com custo menor.
-          if (isMobilePerformance && n % MOBILE_NANOBOT_STRIDE !== 0) continue;
+          if (n % nanobotStride !== 0) continue;
           const idx = BEES + n;
           const b = agents[idx];
           // SOMENTE_13_NA_TELA: antes de liberar, nanobot nem é desenhado — fica guardado dentro da oficial.
@@ -1069,7 +1093,7 @@ export default function App() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); window.removeEventListener("crypy:bee-performance-change", onPerformanceProfileChange); };
   }, []);
   return (
     <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
