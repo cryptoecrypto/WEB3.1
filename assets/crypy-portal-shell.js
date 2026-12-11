@@ -57,6 +57,7 @@
   document.body.appendChild(shell);
 
   var frame = document.getElementById("crypy-portal-frame");
+  frame.name = "crypy-portal-frame";
   var areas = document.getElementById("crypy-portal-areas");
   var pages = document.getElementById("crypy-portal-pages");
   var empty = document.getElementById("crypy-portal-empty");
@@ -125,7 +126,6 @@
         if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw) || anchor.hasAttribute("download")) return;
         var target;
         try { target = new URL(raw, win.location.href); } catch (e) { return; }
-        if (target.origin !== window.location.origin) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         openRoute(target.pathname + target.search + target.hash, anchor.textContent.trim(), true);
@@ -141,7 +141,7 @@
       }, true);
       try {
         win.open = function (url) {
-          if (url) openRoute(String(url), "MÓDULO INTERNO", true);
+          if (url) { try { openRoute(new URL(String(url), win.location.href).href, "MÓDULO INTERNO", true); } catch (e) { openRoute(String(url), "MÓDULO INTERNO", true); } }
           return win;
         };
       } catch (e) {}
