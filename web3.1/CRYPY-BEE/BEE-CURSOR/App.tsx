@@ -467,9 +467,33 @@ export default function App() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
-    const isMobilePerformance = window.matchMedia("(pointer: coarse)").matches;
-    const MOBILE_FRAME_INTERVAL_MS = 1000 / 30;
-    const MOBILE_NANOBOT_STRIDE = 15;
+    let performanceMode = "MINIMO";
+    try { performanceMode = window.localStorage.getItem("crypy-bee-performance") || "MINIMO"; } catch (_) {}
+    let isMobilePerformance = performanceMode === "MINIMO" || performanceMode === "MEDIO";
+    let MOBILE_FRAME_INTERVAL_MS = performanceMode === "MINIMO" ? 1000 / 30 : performanceMode === "MEDIO" ? 1000 / 45 : 0;
+    let MOBILE_NANOBOT_STRIDE = performanceMode === "MINIMO" ? 15 : performanceMode === "MEDIO" ? 5 : 1;
+    const applyPerformanceMode = (mode: string) => {
+      const valid = ["MINIMO", "MEDIO", "ALTO", "NVIDIA TOP"];
+      if (!valid.includes(mode)) return;
+      performanceMode = mode;
+      isMobilePerformance = mode === "MINIMO" || mode === "MEDIO";
+      MOBILE_FRAME_INTERVAL_MS = mode === "MINIMO" ? 1000 / 30 : mode === "MEDIO" ? 1000 / 45 : 0;
+      MOBILE_NANOBOT_STRIDE = mode === "MINIMO" ? 15 : mode === "MEDIO" ? 5 : 1;
+      quantumActiveCount = 0;
+      if (mode === "MINIMO" || mode === "MEDIO") {
+        for (let q = 0; q < QUANTUM_MAX; q++) quantum[q].active = false;
+        explosionBurst = 0;
+      }
+    };
+    const onPerformanceModeChange = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      applyPerformanceMode(detail && detail.mode ? detail.mode : performanceMode);
+    };
+    const onPerformanceStorage = (event: StorageEvent) => {
+      if (event.key === "crypy-bee-performance" && event.newValue) applyPerformanceMode(event.newValue);
+    };
+    window.addEventListener("crypy:bee-performance-change", onPerformanceModeChange);
+    window.addEventListener("storage", onPerformanceStorage);
     let lastRenderedFrame = 0;
     let raf = 0; let width = 0; let height = 0; let dpr = 1; let cx = 0; let cy = 0; let maxR = 0;
     let officials: { x: number; y: number; vx: number; vy: number; px: number; py: number }[] = [];
@@ -1069,7 +1093,7 @@ export default function App() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("crypy:bee-performance-change", onPerformanceModeChange); window.removeEventListener("storage", onPerformanceStorage); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
   }, []);
   return (
     <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
