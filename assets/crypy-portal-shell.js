@@ -128,7 +128,7 @@
         try { target = new URL(raw, win.location.href); } catch (e) { return; }
         event.preventDefault();
         event.stopImmediatePropagation();
-        openRoute(target.pathname + target.search + target.hash, anchor.textContent.trim(), true);
+        openRoute(target.href, anchor.textContent.trim(), true);
       }, true);
       doc.addEventListener("submit", function (event) {
         var form = event.target;
