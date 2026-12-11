@@ -125,14 +125,18 @@
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
   }
   Promise.all([
-    fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}),
+    fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}).catch(error=>({__error:String(error),entries:[]})),
     fetch(MENU_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu HTTP "+r.status);return r.json();})
   ]).then(([treeData,menuData])=>{
-    renderNodes(buildTree(treeData.entries||[],menuData),document.getElementById("crypy-tree-content-v2"));
     renderMenu(menuData);
-    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
+    if(treeData.__error){
+      document.getElementById("crypy-tree-content-v2").textContent="Árvore indisponível; menu carregado normalmente.";
+    }else{
+      renderNodes(buildTree(treeData.entries||[],menuData),document.getElementById("crypy-tree-content-v2"));
+    }
+    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:treeData.__error?"unavailable":"loaded",menu:"loaded",treeError:treeData.__error||null,folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
   }).catch(error=>{
-    document.getElementById("crypy-tree-content-v2").textContent="Falha ao carregar árvore: "+error.message;
+    document.getElementById("crypy-tree-content-v2").textContent="Árvore indisponível.";
     document.getElementById("crypy-menu-links-v2").textContent="Falha ao carregar menu: "+error.message;
     window.__CRYPY_REGEDIT_MENU_ERROR__=String(error);
   });
