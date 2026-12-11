@@ -17,7 +17,8 @@
     { label: "CRYPY-BEE-ADVENTURE", icon: "🐝", href: "/web3.1/CRYPY-BEE/crypy-bee-adventure.html" },
     { label: "BEE QUEEN", icon: "♛", href: "/web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html" },
     { label: "EVOLUÇÃO DAS ABELHAS", icon: "🐝", action: "evolution" },
-    { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" }
+    { label: "CONFIGURAÇÕES", icon: "⚙", action: "settings" },
+    { label: "PERFORMANCE DAS ABELHAS", icon: "⚡", action: "performance" }
   ];
 
   const style = document.createElement("style");
@@ -38,6 +39,14 @@
       .crypy-mobile-menu-item:active{transform:scale(.96);border-color:var(--crypy-accent,#00ff88)}
       .crypy-mobile-menu-item .menu-icon{font-size:23px;line-height:1;color:var(--crypy-accent,#00ff88)}
       #crypy-mobile-menu-note{margin:11px 2px 0;color:var(--crypy-muted,#91b9a0);font-size:10px;line-height:1.4;text-align:center}
+      #crypy-bee-performance{display:none;margin-top:10px;padding:12px;border:1px solid var(--crypy-accent,#00ff88);border-radius:14px;background:linear-gradient(145deg,#101d29f2,#07130df5);box-shadow:inset 0 1px 0 #ffffff12}
+      #crypy-bee-performance[data-open="true"]{display:block}
+      #crypy-bee-performance h3{margin:0 0 9px;color:var(--crypy-accent,#00ff88);font-size:11px;letter-spacing:.1em}
+      #crypy-bee-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      .crypy-bee-profile{min-height:52px;border:1px solid #334b5e;border-radius:10px;background:#172535;color:#eaf4ff;font-size:10px;font-weight:900;text-align:left;padding:8px;cursor:pointer}
+      .crypy-bee-profile[aria-pressed="true"]{border-color:#00ff88;background:#0c2b20;box-shadow:inset 0 0 0 1px #00ff8855}
+      .crypy-bee-profile small{display:block;margin-top:4px;color:#9fb4c6;font-size:9px;font-weight:500}
+
       @media(max-width:360px){#crypy-mobile-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crypy-mobile-menu-item{min-height:68px}}
     }
     @media(max-width:767px){#crypy-hive-evolution-launcher,#crypy-settings-open{display:none!important}}
@@ -54,7 +63,16 @@
     </button>
     <section id="crypy-mobile-menu-sheet" role="dialog" aria-label="Menu mobile WEB3.1" aria-modal="false">
       <div id="crypy-mobile-menu-head"><strong>COLMEIA · NAVEGAÇÃO MOBILE</strong><button id="crypy-mobile-menu-close" type="button">FECHAR ×</button></div>
-      <nav id="crypy-mobile-menu-grid" aria-label="12 menus principais"></nav>
+      <nav id="crypy-mobile-menu-grid" aria-label="Menus principais"></nav>
+      <section id="crypy-bee-performance" data-open="false" aria-label="Performance das Abelhas">
+        <h3>PERFORMANCE · COLMEIA</h3>
+        <div id="crypy-bee-profiles">
+          <button class="crypy-bee-profile" type="button" data-bee-profile="minimum" aria-pressed="true">MÍNIMO<small>Máxima performance · efeitos reduzidos</small></button>
+          <button class="crypy-bee-profile" type="button" data-bee-profile="medium" aria-pressed="false">MÉDIO<small>Efeitos moderados</small></button>
+          <button class="crypy-bee-profile" type="button" data-bee-profile="high" aria-pressed="false">ALTO<small>RGB completo</small></button>
+          <button class="crypy-bee-profile" type="button" data-bee-profile="nvidia-top" aria-pressed="false">NVIDIA TOP<small>Efeitos gráficos máximos</small></button>
+        </div>
+      </section>
       <p id="crypy-mobile-menu-note">Menu central da HOME · toque para abrir e recolher · navegação dentro da Colmeia</p>
     </section>`;
   document.body.append(root);
@@ -102,6 +120,14 @@
   }
   function runItem(item) {
     if (item.href) { window.location.assign(item.href); return true; }
+    if (item.action === "performance") {
+      const panel = root.querySelector("#crypy-bee-performance");
+      if (panel) {
+        panel.dataset.open = panel.dataset.open !== "true" ? "true" : "false";
+        return true;
+      }
+      return false;
+    }
     if (item.action === "evolution") {
       const launcher = document.getElementById("crypy-hive-evolution-launcher");
       if (launcher) { launcher.click(); return true; }
@@ -145,6 +171,20 @@
     grid.append(button);
   });
 
+  const profileButtons = Array.from(root.querySelectorAll("[data-bee-profile]"));
+  const savedProfile = (() => { try { return localStorage.getItem("crypy.bee.performance.profile") || "minimum"; } catch { return "minimum"; } })();
+  profileButtons.forEach(button => {
+    const active = button.dataset.beeProfile === savedProfile;
+    button.setAttribute("aria-pressed", String(active));
+    button.addEventListener("click", () => {
+      const profile = button.dataset.beeProfile;
+      try { localStorage.setItem("crypy.bee.performance.profile", profile); } catch { /* armazenamento opcional */ }
+      profileButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      window.dispatchEvent(new CustomEvent("crypy:bee-performance-change", { detail: { profile } }));
+      const note = root.querySelector("#crypy-mobile-menu-note");
+      note.textContent = "PERFIL APLICADO: " + button.textContent.replace(/\s+/g, " ").trim();
+    });
+  });
   trigger.addEventListener("click", () => setOpen(root.dataset.open !== "true"));
   root.querySelector("#crypy-mobile-menu-close").addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
