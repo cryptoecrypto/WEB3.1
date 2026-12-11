@@ -721,8 +721,12 @@ export default function App() {
     };
     // REMOVIDO: bolinha do mouse para mudar o desenho — sem wheel, sem mousedown, sem click.
     // O mouse só move/posiciona o enxame (pointermove/touch); o desenho troca sozinho no ciclo de 10s.
-    // Mobile: não registrar touchstart/touchmove como atividade do cursor.
+    // Toque apenas calibra o estado ativo: mantém os nanobots recolhidos enquanto o dedo se move,
+    // mas nunca reposiciona o enxame nem transforma o dedo em cursor.
+    const onTouchActivity = () => { if (isMobilePerformance) lastMove = performance.now(); };
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("touchstart", onTouchActivity, { passive: true });
+    window.addEventListener("touchmove", onTouchActivity, { passive: true });
     const exploreTarget = (a: Agent, tt: number) => {
       const bucket = Math.floor(tt / 5 + a.seed * 0.17);
       const rx = hashRand(bucket * 131 + a.seed * 17.3 + 3);
@@ -1065,7 +1069,7 @@ export default function App() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
   }, []);
   return (
     <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
