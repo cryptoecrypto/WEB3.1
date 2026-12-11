@@ -39,6 +39,9 @@
       var active = b.getAttribute("data-bee-mode") === mode;
       b.setAttribute("aria-pressed", String(active));
       b.classList.toggle("active", active);
+      b.style.borderColor = active ? "#00ff41" : "#315d3b";
+      b.style.background = active ? "#12301b" : "#0b1b10";
+      b.style.boxShadow = active ? "inset 0 0 18px #00ff4120" : "none";
     });
   }
   function mount() {
