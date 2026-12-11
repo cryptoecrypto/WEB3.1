@@ -467,6 +467,10 @@ export default function App() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
+    const isMobilePerformance = window.matchMedia("(pointer: coarse)").matches;
+    const MOBILE_FRAME_INTERVAL_MS = 1000 / 30;
+    const MOBILE_NANOBOT_STRIDE = 15;
+    let lastRenderedFrame = 0;
     let raf = 0; let width = 0; let height = 0; let dpr = 1; let cx = 0; let cy = 0; let maxR = 0;
     let officials: { x: number; y: number; vx: number; vy: number; px: number; py: number }[] = [];
     let officialsMeta: OfficialMeta[] = [];
@@ -710,14 +714,19 @@ export default function App() {
       if (mode === "ejected" || mode === "ejecting") mode = "absorbing";
     };
     const onMove = (e: PointerEvent) => {
+      // Toque não é cursor: em telas touch, mover o dedo nunca libera nem guia o enxame.
+      if (isMobilePerformance || e.pointerType === "touch") return;
       setMouse(e.clientX, e.clientY);
       for (let i = 0; i < OFFICIALS; i++) { const a = agents[i]; if (!a) continue; const dx = a.x - mouseX, dy = a.y - mouseY; const d2 = dx * dx + dy * dy; if (d2 < 9000) { const inv = 0.35 / (Math.sqrt(d2) + 1); a.vx += dx * inv; a.vy += dy * inv; officials[i].vx += dx * inv; officials[i].vy += dy * inv; } }
     };
     // REMOVIDO: bolinha do mouse para mudar o desenho — sem wheel, sem mousedown, sem click.
     // O mouse só move/posiciona o enxame (pointermove/touch); o desenho troca sozinho no ciclo de 10s.
+    // Toque apenas calibra o estado ativo: mantém os nanobots recolhidos enquanto o dedo se move,
+    // mas nunca reposiciona o enxame nem transforma o dedo em cursor.
+    const onTouchActivity = () => { if (isMobilePerformance) lastMove = performance.now(); };
     window.addEventListener("pointermove", onMove, { passive: true });
-    const onTouch = (e: TouchEvent) => { if (e.touches.length > 0) setMouse(e.touches[0].clientX, e.touches[0].clientY); lastMove = performance.now(); if (mode !== "absorbed") mode = "absorbing"; };
-    window.addEventListener("touchmove", onTouch, { passive: true }); window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchstart", onTouchActivity, { passive: true });
+    window.addEventListener("touchmove", onTouchActivity, { passive: true });
     const exploreTarget = (a: Agent, tt: number) => {
       const bucket = Math.floor(tt / 5 + a.seed * 0.17);
       const rx = hashRand(bucket * 131 + a.seed * 17.3 + 3);
@@ -731,6 +740,12 @@ export default function App() {
     // O fator do Grupo 2 é exatamente 1 — nem rápido, nem lento — e fica no meio.
     const groupSlow = (g: number) => (g === 2 ? 2.8 : g === 1 ? 1 : 0.08);
     const frame = (now: number) => {
+      // Mobile em modo desempenho: limitar a 30 FPS sem acumular frames atrasados.
+      if (isMobilePerformance && now - lastRenderedFrame < MOBILE_FRAME_INTERVAL_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastRenderedFrame = now;
       const dt = Math.min(32, now - lastTime); lastTime = now; const dtSec = Math.max(0.001, dt / 1000); const t = now / 1000;
       frameCount += 1;
       const idle = LIBERAR_APOS_3S_PARADO && now - lastMove > MOUSE_PARADO_MS;
@@ -741,7 +756,7 @@ export default function App() {
         if (!cycleStarted) {
           cycleStarted = true; cyclePhase = "bee"; cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
-          triggerQuantumExplosion(now);
+          if (!isMobilePerformance) triggerQuantumExplosion(now);
         } else if (now >= cycleEndsAt) {
           cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
@@ -772,7 +787,7 @@ export default function App() {
       ctx.clearRect(0, 0, width, height);
       // EXPLOSÃO QUÂNTICA — só dispersão pura em rects, sem círculo, sem anel, sem quadrado de contorno.
       // Otimizado: sem fissão por par (era O(n²) implícito), só movimento + arrasto + 1 rect por partícula.
-      if (quantumActiveCount > 0 || explosionBurst > 0.01) {
+      if (!isMobilePerformance && (quantumActiveCount > 0 || explosionBurst > 0.01)) {
         ctx.globalAlpha = 1;
         for (let qi = 0; qi < QUANTUM_MAX; qi++) {
           const q = quantum[qi]; if (!q.active) continue;
@@ -891,6 +906,8 @@ export default function App() {
         // MENOR QUALIDADE: 1 cor plana por lote, sem brilho, sem camada extra.
         ctx.fillStyle = nanoPalettes[off].body;
         for (let n = off; n < NANOBOTS; n += OFFICIALS) {
+          // No celular, desenhar 1 de cada 15 nanobots mantém a colmeia visível com custo menor.
+          if (isMobilePerformance && n % MOBILE_NANOBOT_STRIDE !== 0) continue;
           const idx = BEES + n;
           const b = agents[idx];
           // SOMENTE_13_NA_TELA: antes de liberar, nanobot nem é desenhado — fica guardado dentro da oficial.
@@ -1000,7 +1017,7 @@ export default function App() {
         const px = cx + a.x; const py = cy + a.y; if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // Exploradoras do Grupo 1 — câmera lenta.
@@ -1036,7 +1053,7 @@ export default function App() {
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
         ctx.globalAlpha = Math.min(1, ep);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // 13 OFICIAIS — sempre prioridade máxima, sem espelho, sem sombra. AURA SOMENTE AQUI.
@@ -1052,7 +1069,7 @@ export default function App() {
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchmove", onTouch); window.removeEventListener("touchstart", onTouch); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
   }, []);
   return (
     <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
