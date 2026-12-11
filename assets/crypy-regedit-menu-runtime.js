@@ -59,18 +59,56 @@
       .crypy-panel-title-v2{font-size:10px}
     }
   `;
+
+  /* NEXUS OS — fusão visual Windows 12 + 13, sem tocar na HOME ou no acervo */
+  style.textContent += `
+    #crypy-nav-launcher-v2{left:auto;right:18px;top:14px;justify-content:flex-end;align-items:center;gap:8px}
+    .crypy-nav-btn-v2{border-radius:7px;background:linear-gradient(180deg,#101b15,#050b08);border-color:#00ff41;color:#dfffea;box-shadow:0 0 12px #00ff4130}
+    #crypy-menu-open-v2{background:linear-gradient(180deg,#12351f,#07130b);border-color:#00ff41;color:#baffcc}
+    #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{top:66px;bottom:66px;border-radius:12px;border:1px solid #00ff4188;background:rgba(3,8,5,.97);box-shadow:0 22px 70px #000e,0 0 24px #00ff4118}
+    #crypy-regedit-panel-v2{left:18px;width:clamp(260px,27vw,410px);max-width:calc(100vw - 36px)}
+    #crypy-main-menu-panel-v2{left:calc(clamp(260px,27vw,410px) + 30px);right:18px;border-color:#00ff4188}
+    .crypy-panel-title-v2{padding:9px 10px;border-bottom:1px solid #00ff4144;background:linear-gradient(90deg,#0b2113,#080d09);color:#00ff66;letter-spacing:.14em}
+    #crypy-main-menu-panel-v2 .crypy-panel-title-v2{color:#00ff66}
+    .crypy-menu-group-v2{border-color:#245b36;background:#07110b}
+    .crypy-menu-group-v2>summary{color:#aaffbf}
+    .crypy-hive-dashboard-title-v1{color:#00ff66}
+    .crypy-hive-widget-v1{border-color:#245b36;background:#050b08}
+    .crypy-hive-widget-v1>summary{color:#aaffbf}
+    #crypy-nexus-taskbar-v1{position:fixed;z-index:2147483001;left:14px;right:14px;bottom:12px;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border:1px solid #00ff4166;border-radius:10px;background:rgba(3,9,5,.94);backdrop-filter:blur(14px);box-shadow:0 0 22px #00ff4118;color:#caffd8;font:10px/1.2 Michroma,system-ui,sans-serif}
+    #crypy-nexus-taskbar-v1 strong{color:#00ff66;letter-spacing:.12em}
+    #crypy-nexus-taskbar-v1 span{color:#91b99d}
+    #crypy-nexus-taskbar-v1 button{border:1px solid #245b36;border-radius:6px;background:#08150c;color:#caffd8;padding:7px 10px;font:700 10px system-ui;cursor:pointer}
+    #crypy-nexus-taskbar-v1 button:hover{border-color:#00ff41;color:#00ff66}
+    @media(max-width:767px){
+      #crypy-nav-launcher-v2{left:8px;right:8px;top:8px;justify-content:flex-end;flex-wrap:wrap}
+      #crypy-regedit-panel-v2,#crypy-main-menu-panel-v2{top:64px;bottom:68px;width:calc(100vw - 16px);left:8px;right:8px;max-width:none}
+      #crypy-main-menu-panel-v2{z-index:2147483000}
+      #crypy-regedit-panel-v2{z-index:2147482999}
+      #crypy-nexus-taskbar-v1{left:8px;right:8px;bottom:8px;min-height:38px;padding:5px 8px}
+    }
+  `;
+
   document.head.appendChild(style);
 
   const launcher=document.createElement("div");
   launcher.id="crypy-nav-launcher-v2";
-  launcher.innerHTML='<button class="crypy-nav-btn-v2" id="crypy-menu-open-v2" type="button">MENU</button><button class="crypy-nav-btn-v2" id="crypy-tree-open-v2" type="button">REGEDIT · ÁRVORE</button>';
+  launcher.innerHTML='<button class="crypy-nav-btn-v2" id="crypy-menu-open-v2" type="button">NEXUS · MENU</button><button class="crypy-nav-btn-v2" id="crypy-tree-open-v2" type="button">EXPLORADOR</button>';
   const menu=document.createElement("aside");
   menu.id="crypy-main-menu-panel-v2";
-  menu.innerHTML='<div class="crypy-panel-title-v2">COLMEIA · 13 ÁREAS OFICIAIS</div><div id="crypy-menu-links-v2">Carregando menu…</div>';
+  menu.innerHTML='<div class="crypy-panel-title-v2">NEXUS OS · COLMEIA CRYPY · 13 ÁREAS OFICIAIS</div><div id="crypy-menu-links-v2">Carregando menu…</div>';
   const tree=document.createElement("aside");
   tree.id="crypy-regedit-panel-v2";
   tree.innerHTML='<div class="crypy-panel-title-v2">EXPLORADOR · REGEDIT</div><div id="crypy-tree-content-v2">Carregando pastas…</div>';
   document.body.append(launcher,menu,tree);
+
+
+  const taskbar=document.createElement("div");
+  taskbar.id="crypy-nexus-taskbar-v1";
+  taskbar.innerHTML='<strong>NEXUS OS</strong><span>COLMEIA DIGITAL · WINDOWS 12 + 13</span><button type="button" id="crypy-taskbar-home-v1">INÍCIO</button><button type="button" id="crypy-taskbar-tree-v1">ÁRVORE</button>';
+  document.body.append(taskbar);
+  document.getElementById("crypy-taskbar-home-v1").addEventListener("click",()=>{tree.style.display="none";menu.style.display=menu.style.display==="block"?"none":"block";});
+  document.getElementById("crypy-taskbar-tree-v1").addEventListener("click",()=>{menu.style.display="none";tree.style.display=tree.style.display==="block"?"none":"block";});
 
   const closePanels=()=>{menu.style.display="none";tree.style.display="none";};
   document.getElementById("crypy-menu-open-v2").addEventListener("click",()=>{menu.style.display=menu.style.display==="block"?"none":"block";});
