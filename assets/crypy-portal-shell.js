@@ -22,6 +22,11 @@
     ".crypy-portal-tile{min-height:72px;border:1px solid #155b2a;border-radius:8px;background:linear-gradient(145deg,#102817,#07130a);color:#baffc7;text-align:left;padding:10px;font:800 10px/1.35 Oxanium,system-ui,sans-serif;cursor:pointer}",
     ".crypy-portal-tile:hover,.crypy-portal-tile.active{border-color:#00ff41;box-shadow:inset 0 0 18px #00ff4118;color:#00ff41}",
     "#crypy-portal-pages{margin-top:12px;display:grid;gap:5px}",
+    "#crypy-portal-indexes{margin-top:14px;padding-top:10px;border-top:1px solid #00ff4155}",
+    "#crypy-portal-indexes-title{color:#00ff41;font:900 10px Oxanium,system-ui,sans-serif;letter-spacing:.12em;margin:0 0 8px}",
+    "#crypy-portal-index-links{display:grid;grid-template-columns:1fr 1fr;gap:5px}",
+    ".crypy-portal-index{border:1px solid #28783a;border-radius:6px;background:#07130a;color:#caffd3;padding:8px 5px;font:800 10px Oxanium,system-ui,sans-serif;cursor:pointer}",
+    ".crypy-portal-index:hover{border-color:#00ff41;color:#00ff41}",
     ".crypy-portal-page{width:100%;text-align:left;border:1px solid #193d22;border-radius:6px;background:#08120a;color:#d9ffe0;padding:9px;font:600 11px Oxanium,system-ui,sans-serif;cursor:pointer;overflow-wrap:anywhere}",
     ".crypy-portal-page:hover{border-color:#00ff41;color:#00ff41}",
     "#crypy-portal-view{min-width:0;min-height:0;position:relative;background:#000}",
@@ -50,7 +55,7 @@
       '<button class="crypy-portal-action" id="crypy-portal-close" type="button">FECHAR ×</button>' +
     '</header>' +
     '<div id="crypy-portal-body">' +
-      '<aside id="crypy-portal-side"><div id="crypy-portal-areas"></div><div id="crypy-portal-pages"></div></aside>' +
+      '<aside id="crypy-portal-side"><div id="crypy-portal-areas"></div><div id="crypy-portal-pages"></div><section id="crypy-portal-indexes"><div id="crypy-portal-indexes-title">9 INDEX PRINCIPAIS</div><div id="crypy-portal-index-links"></div></section></aside>' +
       '<main id="crypy-portal-view"><div id="crypy-portal-empty"><div><strong>PORTAL ÚNICO</strong>Escolha uma área e abra qualquer módulo HTML aqui, sem criar novas guias.</div></div><iframe id="crypy-portal-frame" title="Conteúdo interno CRYPY" hidden></iframe></main>' +
     '</div>';
   document.body.appendChild(launch);
@@ -60,6 +65,7 @@
   frame.name = "crypy-portal-frame";
   var areas = document.getElementById("crypy-portal-areas");
   var pages = document.getElementById("crypy-portal-pages");
+  var indexLinks = document.getElementById("crypy-portal-index-links");
   var empty = document.getElementById("crypy-portal-empty");
   var activeGroup = null;
   var historyStack = [];
@@ -109,6 +115,10 @@
       tile.addEventListener("click", function () { renderPages(group); });
       areas.appendChild(tile);
     });
+    var indexPages = (data.groups || []).reduce(function (all, group) { return all.concat(group.pages || []); }, []).filter(function (page) { return /^INDEX(?: PRINCIPAL| ?[2-9])?$/i.test((page.label || "").trim()); });
+    indexPages.sort(function (a, b) { var an = /([2-9])$/.exec(a.label || ""); var bn = /([2-9])$/.exec(b.label || ""); return (an ? Number(an[1]) : 1) - (bn ? Number(bn[1]) : 1); });
+    indexLinks.replaceChildren();
+    indexPages.slice(0, 9).forEach(function (page, i) { var button = document.createElement("button"); button.type = "button"; button.className = "crypy-portal-index"; button.textContent = page.label || ("INDEX " + (i + 1)); button.addEventListener("click", function () { openRoute(page.path, page.label || "INDEX", true); }); indexLinks.appendChild(button); });
     var initial = (data.groups || []).find(function (g) { return /COLMEIA|BABY|INFINYT/i.test(g.name); }) || (data.groups || [])[0];
     if (initial) renderPages(initial);
   }
