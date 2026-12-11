@@ -467,9 +467,34 @@ export default function App() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
+    let performanceMode = "MINIMO";
+    try { performanceMode = window.localStorage.getItem("crypy-bee-performance") || "MINIMO"; } catch (_) {}
     const isMobilePerformance = window.matchMedia("(pointer: coarse)").matches;
-    const MOBILE_FRAME_INTERVAL_MS = 1000 / 30;
-    const MOBILE_NANOBOT_STRIDE = 15;
+    let isReducedEffects = performanceMode === "MINIMO" || performanceMode === "MEDIO";
+    let MOBILE_FRAME_INTERVAL_MS = performanceMode === "MINIMO" ? 1000 / 30 : performanceMode === "MEDIO" ? 1000 / 45 : performanceMode === "ALTO" ? 1000 / 60 : 0;
+    let MOBILE_NANOBOT_STRIDE = performanceMode === "MINIMO" ? 15 : performanceMode === "MEDIO" ? 5 : 1;
+    const applyPerformanceMode = (mode: string) => {
+      const valid = ["MINIMO", "MEDIO", "ALTO", "NVIDIA TOP"];
+      if (!valid.includes(mode)) return;
+      performanceMode = mode;
+      isReducedEffects = mode === "MINIMO" || mode === "MEDIO";
+      MOBILE_FRAME_INTERVAL_MS = mode === "MINIMO" ? 1000 / 30 : mode === "MEDIO" ? 1000 / 45 : mode === "ALTO" ? 1000 / 60 : 0;
+      MOBILE_NANOBOT_STRIDE = mode === "MINIMO" ? 15 : mode === "MEDIO" ? 5 : 1;
+      quantumActiveCount = 0;
+      if (mode === "MINIMO" || mode === "MEDIO") {
+        for (let q = 0; q < QUANTUM_MAX; q++) quantum[q].active = false;
+        explosionBurst = 0;
+      }
+    };
+    const onPerformanceModeChange = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      applyPerformanceMode(detail && detail.mode ? detail.mode : performanceMode);
+    };
+    const onPerformanceStorage = (event: StorageEvent) => {
+      if (event.key === "crypy-bee-performance" && event.newValue) applyPerformanceMode(event.newValue);
+    };
+    window.addEventListener("crypy:bee-performance-change", onPerformanceModeChange);
+    window.addEventListener("storage", onPerformanceStorage);
     let lastRenderedFrame = 0;
     let raf = 0; let width = 0; let height = 0; let dpr = 1; let cx = 0; let cy = 0; let maxR = 0;
     let officials: { x: number; y: number; vx: number; vy: number; px: number; py: number }[] = [];
@@ -741,7 +766,7 @@ export default function App() {
     const groupSlow = (g: number) => (g === 2 ? 2.8 : g === 1 ? 1 : 0.08);
     const frame = (now: number) => {
       // Mobile em modo desempenho: limitar a 30 FPS sem acumular frames atrasados.
-      if (isMobilePerformance && now - lastRenderedFrame < MOBILE_FRAME_INTERVAL_MS) {
+      if (MOBILE_FRAME_INTERVAL_MS > 0 && now - lastRenderedFrame < MOBILE_FRAME_INTERVAL_MS) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -756,11 +781,11 @@ export default function App() {
         if (!cycleStarted) {
           cycleStarted = true; cyclePhase = "bee"; cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
-          if (!isMobilePerformance) triggerQuantumExplosion(now);
+          if (!isReducedEffects) triggerQuantumExplosion(now);
         } else if (now >= cycleEndsAt) {
           cycleEndsAt = now + CICLO_10S_MS;
           cycleCount += 1; cycleBehavior = pickLearnedBehavior(now); learnedFlight += 1;
-          if (cyclePhase === "drawing") { cyclePhase = "bee"; if (!isMobilePerformance) triggerQuantumExplosion(now); }
+          if (cyclePhase === "drawing") { cyclePhase = "bee"; if (!isReducedEffects) triggerQuantumExplosion(now); }
           else { cyclePhase = "drawing"; startDrawing(now); }
           void cycleBehavior; void learnedFlight;
         }
@@ -787,7 +812,7 @@ export default function App() {
       ctx.clearRect(0, 0, width, height);
       // EXPLOSÃO QUÂNTICA — só dispersão pura em rects, sem círculo, sem anel, sem quadrado de contorno.
       // Otimizado: sem fissão por par (era O(n²) implícito), só movimento + arrasto + 1 rect por partícula.
-      if (!isMobilePerformance && (quantumActiveCount > 0 || explosionBurst > 0.01)) {
+      if (!isReducedEffects && (quantumActiveCount > 0 || explosionBurst > 0.01)) {
         ctx.globalAlpha = 1;
         for (let qi = 0; qi < QUANTUM_MAX; qi++) {
           const q = quantum[qi]; if (!q.active) continue;
@@ -907,7 +932,7 @@ export default function App() {
         ctx.fillStyle = nanoPalettes[off].body;
         for (let n = off; n < NANOBOTS; n += OFFICIALS) {
           // No celular, desenhar 1 de cada 15 nanobots mantém a colmeia visível com custo menor.
-          if (isMobilePerformance && n % MOBILE_NANOBOT_STRIDE !== 0) continue;
+          if (MOBILE_NANOBOT_STRIDE > 1 && n % MOBILE_NANOBOT_STRIDE !== 0) continue;
           const idx = BEES + n;
           const b = agents[idx];
           // SOMENTE_13_NA_TELA: antes de liberar, nanobot nem é desenhado — fica guardado dentro da oficial.
@@ -1017,7 +1042,7 @@ export default function App() {
         const px = cx + a.x; const py = cy + a.y; if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isReducedEffects && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isReducedEffects && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // Exploradoras do Grupo 1 — câmera lenta.
@@ -1053,7 +1078,7 @@ export default function App() {
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
         ctx.globalAlpha = Math.min(1, ep);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isReducedEffects && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isReducedEffects && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // 13 OFICIAIS — sempre prioridade máxima, sem espelho, sem sombra. AURA SOMENTE AQUI.
@@ -1063,13 +1088,14 @@ export default function App() {
         const s = a.size; const px = cx + tx; const py = cy + ty; if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
         const angle = beeHeading(officials[i].vx, officials[i].vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
-        drawBeeFull(ctx, dpr, px, py, s, angle, flap, palettes[i], a.isBaby, a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        if (isReducedEffects) drawBeeMedium(ctx, dpr, px, py, s, angle, flap, palettes[i], a.isBaby, null);
+        else drawBeeFull(ctx, dpr, px, py, s, angle, flap, palettes[i], a.isBaby, a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("crypy:bee-performance-change", onPerformanceModeChange); window.removeEventListener("storage", onPerformanceStorage); window.removeEventListener("resize", resize); window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouchActivity); window.removeEventListener("touchmove", onTouchActivity); };
   }, []);
   return (
     <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)", width: "100%", height: "100dvh", background: "transparent", overflow: "hidden" }}>
