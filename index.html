@@ -6,15 +6,15 @@
 <title>COMEIA WEB3.1</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark}
 html,body{margin:0;min-height:100%;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
 header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#000;border-bottom:1px solid #2aff00}
 .brand{color:#2aff00;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
 nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1px solid #2aff00;border-radius:999px;background:#101010;color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.5px}
 nav a:hover,nav a:focus-visible{background:#2aff00;color:#000;outline:none}
-main{min-height:calc(100vh - 58px);width:100%;background:#000}
-@media(max-width:520px){header{align-items:flex-start;flex-direction:column;padding:9px 10px}.brand{font-size:14px}nav{width:100%}nav a{flex:1;padding:7px 8px}}
+main{width:100%;min-height:calc(100vh - 58px);background:#000}
+iframe{display:block;width:100%;height:calc(100vh - 58px);min-height:600px;border:0;background:#000}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column;padding:9px 10px}.brand{font-size:14px}nav{width:100%}nav a{flex:1;padding:7px 8px}iframe{height:calc(100vh - 100px);min-height:500px}}
 </style>
 </head>
 <body>
@@ -25,6 +25,8 @@ main{min-height:calc(100vh - 58px);width:100%;background:#000}
     <a href="index2.html">INFINIT</a>
   </nav>
 </header>
-<main id="portal" aria-label="Conteúdo do portal"></main>
+<main>
+  <iframe id="view" name="view" src="index.html" title="Portal COMEIA WEB3.1"></iframe>
+</main>
 </body>
 </html>
