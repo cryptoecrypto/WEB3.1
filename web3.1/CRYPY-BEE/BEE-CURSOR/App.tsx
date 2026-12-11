@@ -1041,7 +1041,7 @@ export default function App() {
         const px = cx + a.x; const py = cy + a.y; if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        (performanceProfile === "high" || performanceProfile === "nvidia-top" ? drawBeeFull : drawBeeMedium)(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // Exploradoras do Grupo 1 — câmera lenta.
@@ -1077,7 +1077,7 @@ export default function App() {
         const angle = beeHeading(a.vx, a.vy, t, a.seed, a.group);
         const flap = wingFlap(t, a.seed, a.group);
         ctx.globalAlpha = Math.min(1, ep);
-        drawBeeMedium(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
+        (performanceProfile === "high" || performanceProfile === "nvidia-top" ? drawBeeFull : drawBeeMedium)(ctx, dpr, px, py, s, angle, flap, !isMobilePerformance && a.group === 2 ? g3Palettes[a.official] : palettes[a.official], a.isBaby, !isMobilePerformance && a.group === 2 && !a.isBaby ? brilhoGrupo3(t, a.seed) : null);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
       // 13 OFICIAIS — sempre prioridade máxima, sem espelho, sem sombra. AURA SOMENTE AQUI.
