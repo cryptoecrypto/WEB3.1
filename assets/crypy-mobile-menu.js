@@ -21,6 +21,30 @@
     { label: "PERFORMANCE DAS ABELHAS", icon: "⚡", action: "performance" }
   ];
 
+
+    @media(min-width:768px){
+      #crypy-mobile-menu-root{display:block;position:fixed;inset:0;z-index:2147482500;pointer-events:none;font-family:"Segoe UI",system-ui,sans-serif}
+      #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;top:18px;right:22px;min-height:42px;padding:0 16px;border:1px solid #00ff41;border-radius:12px;background:#07130df2;color:#eafff3;box-shadow:0 10px 35px #000a,0 0 16px #00ff4122;font-size:11px;font-weight:900;letter-spacing:.08em;display:flex;align-items:center;gap:9px;cursor:pointer}
+      #crypy-mobile-menu-trigger .crypy-mobile-menu-mark{color:#00ff41;font-size:19px}
+      #crypy-mobile-menu-sheet{pointer-events:auto;position:fixed;top:70px;right:22px;left:auto;bottom:auto;width:min(480px,calc(100vw - 44px));max-height:min(78vh,720px);overflow:auto;padding:16px;border:1px solid #00ff41;border-radius:18px;background:linear-gradient(145deg,#111d28f5,#06110cf7);color:#eafff3;box-shadow:0 24px 70px #000c,0 0 28px #00ff4118;backdrop-filter:blur(22px);transform:translateY(-8px) scale(.98);opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+      #crypy-mobile-menu-root[data-open="true"] #crypy-mobile-menu-sheet{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+      #crypy-mobile-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+      #crypy-mobile-menu-head strong{font-size:12px;letter-spacing:.14em;color:#00ff41}
+      #crypy-mobile-menu-close{border:1px solid #28523b;border-radius:9px;background:#10221b;color:inherit;padding:7px 11px;font-weight:800;cursor:pointer}
+      #crypy-mobile-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+      .crypy-mobile-menu-item{min-width:0;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 7px;border:1px solid #29483a;border-radius:12px;background:#101e19;color:#eafff3;font-size:10px;font-weight:900;line-height:1.25;text-align:center;overflow-wrap:anywhere;cursor:pointer;transition:transform .14s,border-color .14s,background .14s}
+      .crypy-mobile-menu-item:hover{transform:translateY(-2px);border-color:#00ff41;background:#142b20}
+      .crypy-mobile-menu-item .menu-icon{font-size:24px;line-height:1;color:#00ff41}
+      #crypy-mobile-menu-note{margin:12px 2px 0;color:#91b9a0;font-size:10px;line-height:1.4;text-align:center}
+      #crypy-bee-performance{display:none;margin-top:12px;padding:14px;border:1px solid #00ff41;border-radius:14px;background:linear-gradient(145deg,#101d29f2,#07130df5);box-shadow:inset 0 1px 0 #ffffff12}
+      #crypy-bee-performance[data-open="true"]{display:block}
+      #crypy-bee-performance h3{margin:0 0 10px;color:#00ff41;font-size:11px;letter-spacing:.1em}
+      #crypy-bee-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .crypy-bee-profile{min-height:58px;border:1px solid #334b5e;border-radius:10px;background:#172535;color:#eaf4ff;font-size:10px;font-weight:900;text-align:left;padding:9px;cursor:pointer}
+      .crypy-bee-profile[aria-pressed="true"]{border-color:#00ff41;background:#0c2b20;box-shadow:inset 0 0 0 1px #00ff4155}
+      .crypy-bee-profile small{display:block;margin-top:4px;color:#9fb4c6;font-size:9px;font-weight:500}
+    }
+
   const style = document.createElement("style");
   style.id = "crypy-mobile-menu-style";
   style.textContent = `
@@ -162,6 +186,10 @@
     button.querySelector(".menu-label").textContent = item.label;
     button.addEventListener("click", () => {
       const ok = runItem(item);
+      if (item.action === "performance") {
+        if (!ok) root.querySelector("#crypy-mobile-menu-note").textContent = "Painel de performance indisponível nesta tela.";
+        return;
+      }
       setOpen(false);
       if (!ok) {
         const note = root.querySelector("#crypy-mobile-menu-note");
