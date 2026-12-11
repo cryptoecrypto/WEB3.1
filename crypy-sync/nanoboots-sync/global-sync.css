@@ -1,0 +1,10 @@
+/* CRYPY Nanoboots Global Sync status UI — presentation only */
+.crypy-sync-status{display:inline-flex;align-items:center;gap:.55rem;padding:.45rem .75rem;border:1px solid rgba(0,255,160,.35);border-radius:999px;background:rgba(0,18,14,.82);color:#b8ffe2;font:600 .78rem/1.2 system-ui,sans-serif}
+.crypy-sync-status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#89939a;box-shadow:0 0 0 3px rgba(137,147,154,.14)}
+.crypy-sync-status[data-state="prepared"]::before{background:#ffc857;box-shadow:0 0 0 3px rgba(255,200,87,.15)}
+.crypy-sync-status[data-state="connected"]::before{background:#39ff9b;box-shadow:0 0 0 3px rgba(57,255,155,.16)}
+.crypy-sync-status[data-state="error"]::before{background:#ff5c75;box-shadow:0 0 0 3px rgba(255,92,117,.16)}
+.crypy-sync-panel{display:grid;gap:.65rem;padding:1rem;border:1px solid rgba(0,255,160,.25);border-radius:1rem;background:rgba(2,12,10,.94);color:#eafff6}
+.crypy-sync-panel button{min-height:2.5rem;border:1px solid rgba(0,255,160,.4);border-radius:.65rem;background:#08251b;color:#d8ffec;font:600 .9rem system-ui,sans-serif}
+@media(prefers-reduced-motion:no-preference){.crypy-sync-status[data-state="connected"]::before{animation:crypy-sync-pulse 1.8s ease-in-out infinite}}
+@keyframes crypy-sync-pulse{50%{box-shadow:0 0 0 6px rgba(57,255,155,0)}}
