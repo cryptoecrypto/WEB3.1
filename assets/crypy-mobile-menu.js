@@ -22,6 +22,9 @@
   ];
 
 
+  const style = document.createElement("style");
+  style.id = "crypy-mobile-menu-style";
+  style.textContent = `
     @media(min-width:768px){
       #crypy-mobile-menu-root{display:block;position:fixed;inset:0;z-index:2147482500;pointer-events:none;font-family:"Segoe UI",system-ui,sans-serif}
       #crypy-mobile-menu-trigger{pointer-events:auto;position:fixed;top:18px;right:22px;min-height:42px;padding:0 16px;border:1px solid #00ff41;border-radius:12px;background:#07130df2;color:#eafff3;box-shadow:0 10px 35px #000a,0 0 16px #00ff4122;font-size:11px;font-weight:900;letter-spacing:.08em;display:flex;align-items:center;gap:9px;cursor:pointer}
@@ -45,9 +48,6 @@
       .crypy-bee-profile small{display:block;margin-top:4px;color:#9fb4c6;font-size:9px;font-weight:500}
     }
 
-  const style = document.createElement("style");
-  style.id = "crypy-mobile-menu-style";
-  style.textContent = `
     #crypy-mobile-menu-root{display:none}
     @media(max-width:767px){
       #crypy-mobile-menu-root{display:block;position:fixed;inset:auto 0 0;z-index:2147482500;pointer-events:none;font-family:system-ui,sans-serif}
