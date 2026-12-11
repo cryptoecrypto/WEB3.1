@@ -52,4 +52,5 @@
   }
   addScript("crypy-mobile-menu-runtime-v1", "/assets/crypy-mobile-menu.js?v=20261207-connected-links-v5");
   addScript("crypy-regedit-menu-runtime-v2", "/assets/crypy-regedit-menu-runtime.js?v=20261209-tree-menu-dedup-v1");
+  addScript("crypy-portal-shell-runtime-v1", "/assets/crypy-portal-shell.js?v=20261211-portal-v1");
 })();
