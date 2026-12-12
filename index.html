@@ -107,7 +107,7 @@ const tree=[
   ["ESQUADRÃO ESPECIAL HQ.html","web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"],
   ["TEAM SENTILENA.html","web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html"]
  ]},
- {label:"CRYPY ACADEMY",files:[
+ {label:"CRYPY ACADEMY-WEB3.1",files:[
   ["academia.html","web3.1/CRYPY-ACADEMY/academia.html"],
   ["cursos.html","web3.1/CRYPY-ACADEMY/cursos.html"],
   ["mapa-cursos.html","web3.1/CRYPY-ACADEMY/mapa-cursos.html"],
@@ -120,12 +120,12 @@ const tree=[
   ["museu-digital-live.html","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],
   ["MUSEU DIGITAL-MV.html","web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"]
  ]},
- {label:"ART FIGURE / MARKETPLACE",files:[
+ {label:"ART-FIGURE / MARKETPLACE",files:[
   ["ART-FIGURE-INFINIT.html","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],
   ["ART -FIGURE-ESQUADÃO SENTINELA.html","web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html"],
   ["ESQUADRÃO.html","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"]
  ]},
- {label:"CRYPY GAMES ARCADE",files:[
+ {label:"CRYPY GAMES-DESAFIO",files:[
   ["crypy-games-desafios.html","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],
   ["pluguin.html","web3.1/CRYPY-GAMES-ARCADE/pluguin.html"],
   ["crypy-pac-crypyman.html","web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html"]
@@ -184,7 +184,7 @@ renderTree();
 // 9 INDEX — CADA UM DENTRO DA SUA CAIXA
 const pages=["index1.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
 const pe=document.getElementById('pages');
-pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?''index '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
+pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent='index '+(i+1)+' — '+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
 const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
 const se=document.getElementById('social');
 social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
