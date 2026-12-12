@@ -78,20 +78,83 @@ const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYP
 const se=document.getElementById('social');
 social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
 
-// Cria somente o segundo menu lateral oficial (B); não há clonagem recursiva.
-const leftMenu=document.querySelector('.layout > aside');
-const rightMenu=leftMenu.cloneNode(true);
-rightMenu.classList.add('mirror-right');
-rightMenu.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-rightMenu.querySelectorAll('button[data-src]').forEach(button=>{
-  button.addEventListener('click',function(ev){
-    ev.preventDefault(); ev.stopPropagation();
-    openInside(button.dataset.src);
+// MENU AZUL: QUANTUM & BEE — atalhos para os ativos originais, sem mover/copiar arquivos.
+const rightMenu=document.createElement('aside');
+rightMenu.className='mirror-right';
+function addRightSection(title, items){
+  const section=document.createElement('section');
+  section.className='box open';
+  const head=document.createElement('div');
+  head.className='box-head';
+  head.innerHTML='<h3></h3><span>−</span>';
+  head.querySelector('h3').textContent=title;
+  head.addEventListener('click',()=>section.classList.toggle('open'));
+  const body=document.createElement('div');
+  body.className='box-body';
+  items.forEach(([label,src])=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.dataset.src=src;
+    button.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      openInside(src);
+    });
+    body.appendChild(button);
   });
-});
-rightMenu.querySelectorAll('.box').forEach(box=>box.classList.add('open'));
-leftMenu.parentNode.insertBefore(rightMenu,document.querySelector('main'));
-// HOME reabre os dois painéis simultaneamente sem apagar a seleção atual.
-
+  section.append(head,body);
+  rightMenu.appendChild(section);
+}
+const q='web3.1/CRYPY-QUANTUN/';
+addRightSection('QUANTUM — PAINÉIS',[
+  ['CRYPY QUANTUM',''+q+'CRYPY-QUANTUM.html'],
+  ['COLISOR SELADO',''+q+'CRYPY-COLISOR-SELADO.html'],
+  ['COLISOR QUANTUM',''+q+'colisor-quantum.html'],
+  ['CRYPY WEB3.1 COLISOR',''+q+'crypy-web3.1-colisor-quantum.html'],
+  ['BINARIE COLISOR',''+q+'binarie-colisor.html'],
+  ['PAINEL RGB QUANTUM',''+q+'painel-rgb-quantum.html'],
+  ['RGB QUANTUM',''+q+'rgb-quantum.htm'],
+  ['SINERGIA QUANTUM',''+q+'sinergia-quantum.html']
+]);
+addRightSection('QUANTUM — CONFIGURAÇÕES',[
+  ['QUANTUM COLISOR SEAL — JSON',''+q+'QUANTUM-COLISOR-SEAL.json'],
+  ['QUANTUM SCIENCE ACADEMY — JSON',''+q+'QUANTUM-SCIENCE-ACADEMY.json'],
+  ['QUANTUM SCIENCE DOSSIERS — JSON',''+q+'QUANTUM-SCIENCE-DOSSIERS.json'],
+  ['SENTILENAS',''+q+'SENTILENAS']
+]);
+const b='web3.1/CRYPY-BEE/BEE-CURSOR/';
+addRightSection('BEE — ENXAME PRINCIPAL',[
+  ['LEGIONBEE — HTML',''+b+'LEGIONBEE.html'],
+  ['LEGIONBEE — FICHA TÉCNICA',''+b+'LEGION-BEE-FICHA-TECNICA.json'],
+  ['GRUPO 9 — HTML',''+b+'GRUPO9.html'],
+  ['NANO-CLOCK — HTML',''+b+'NANO-CLOCK.html'],
+  ['NANO-SOND — GRUPO 9',''+b+'NANO-SOND/GRUPO9.html'],
+  ['NANOBOOTS — 13 MINI ABELHAS',''+b+'NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html'],
+  ['NANOBOOTS — APRENDIZADO INFINITO',''+b+'NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html']
+]);
+addRightSection('BEE — 13 GRUPOS',[
+  ['GRUPO 1 — RED',''+b+'NANOBOOTS/GRUPO1-R.html'],
+  ['GRUPO 2 — GREEN',''+b+'NANOBOOTS/GRUPO2-G.html'],
+  ['GRUPO 3 — BLUE',''+b+'NANOBOOTS/GRUPO3-B.html'],
+  ['GRUPO 4 — CONFIGURAÇÃO',''+b+'NANOBOOTS/GRUPO4-config.html'],
+  ['GRUPO 5 — QUANTUM',''+b+'NANOBOOTS/GRUPO5-quantum.html'],
+  ['GRUPO 6',''+b+'NANOBOOTS/GRUPO6.html'],
+  ['GRUPO 7',''+b+'NANOBOOTS/GRUPO7.html'],
+  ['GRUPO 8',''+b+'NANOBOOTS/GRUPO8.html'],
+  ['GRUPO 9',''+b+'NANOBOOTS/GRUPO9.html'],
+  ['GRUPO 10',''+b+'NANOBOOTS/GRUPO10.html'],
+  ['GRUPO 11',''+b+'NANOBOOTS/GRUPO11.html'],
+  ['GRUPO 12',''+b+'NANOBOOTS/GRUPO12.html'],
+  ['GRUPO 13',''+b+'NANOBOOTS/GRUPO13.html']
+]);
+addRightSection('BEE — ARQUIVOS DE CONTROLE',[
+  ['BEE CURSOR RUNTIME',''+b+'bee-cursor-runtime.js'],
+  ['BEE VFS MANIFEST',''+b+'vfs-manifest.json'],
+  ['LEGIONBEE MANIFEST',''+b+'LEGIONBEE.manifest'],
+  ['NANO-CLOCK CONFIG',''+b+'NANO-CLOCK.json'],
+  ['NANOBOOTS NANO-CLOCK',''+b+'NANOBOOTS/NANO-CLOCK.html']
+]);
+document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
+// O painel azul mantém sua identidade visual; apenas nome e conteúdo passam a ser QUANTUM & BEE.
 </script>
 </body></html>
