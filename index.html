@@ -143,7 +143,7 @@ document.getElementById('mobileToggle').addEventListener('click',()=>{
  document.getElementById('mobileToggle').setAttribute('aria-expanded',String(open));
 });
 
-const indexes=Array.from({length:9},(_,i)=>({name:'INDEX '+(i+1),path:'index'+(i+1)+'.html'}));
+const indexes=[{name:'INDEX 1',path:'index1.html'},{name:'INDEX 2',path:'index2.html'},{name:'INDEX 3',path:'index3.html'},{name:'INDEX 4',path:'index4.html'},{name:'INDEX 5',path:'index5.html'},{name:'INDEX 6',path:'index6.html'},{name:'INDEX 7',path:'index7.html'},{name:'INDEX 8',path:'index8.html'},{name:'INDEX 9',path:'index9.html'}];
 const indexHost=document.getElementById('indexes');
 indexes.forEach(item=>{
  const b=document.createElement('button');b.className='item';b.type='button';b.textContent=item.name;b.dataset.openPath=item.path;b.addEventListener('click',()=>openInside(item.path));indexHost.appendChild(b);
