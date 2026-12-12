@@ -35,6 +35,14 @@ button.primary{background:var(--g);color:#001b06}
 <div class="stat"><b id="groups">13</b><small>GRUPOS</small></div>
 <div class="stat"><b id="perGroup">23.013</b><small>AGENTES POR GRUPO</small></div>
 <div class="stat"><b id="total">299.169</b><small>TOTAL OFICIAL</small></div></div></section>
+<section><h2>Inventário de motores e registros</h2><div class="stats">
+<div class="stat"><b id="plannedMotors">169</b><small>MOTORES PREVISTOS (13 × 13)</small></div>
+<div class="stat"><b id="beeRecords">13</b><small>IDENTIDADES DE ABELHAS NO MANIFESTO</small></div>
+<div class="stat"><b id="motorRecords">0</b><small>REGISTROS ESPECÍFICOS DE MOTOR NO MANIFESTO CONSULTADO</small></div>
+<div class="stat"><b id="activeMotors">NÃO AUDITADO</b><small>MOTORES ATIVOS VERIFICADOS</small></div>
+<div class="stat"><b id="motorLinks">NÃO AUDITADO</b><small>VÍNCULOS DE MOTOR VERIFICADOS</small></div>
+<div class="stat"><b id="nanoFolders">1.578*</b><small>PASTAS NANOBOT (CONTAGEM PRELIMINAR)</small></div>
+</div><div class="notice" style="margin-top:10px">169 é a estrutura prevista (13 abelhas principais × 13 motores por abelha), não uma confirmação de 169 motores cadastrados ou ativos. O manifesto consultado contém 13 identidades de abelhas, mas não contém registros individuais de motores. Atividade e vínculos permanecem sem auditoria. *1.578 pastas NANOBOT é uma contagem preliminar histórica, não um total definitivo de registros.</div></section>
 <section><h2>Configurações globais</h2><div class="grid">
 <div class="field"><label for="profile">Perfil de desempenho</label><select id="profile"><option>MINIMO</option><option>MEDIO</option><option>ALTO</option><option>NVIDIA</option></select></div>
 <div class="field"><label for="fps">Limite de FPS</label><input id="fps" type="number" min="1" max="120"></div>
@@ -57,7 +65,7 @@ button.primary{background:var(--g);color:#001b06}
  const api=window.CrypyHiveConfig;if(!api){document.getElementById("status").textContent="ERRO: arquivo de configuração global não carregou.";return;}
  const $=id=>document.getElementById(id),cfg=api.get();
  function fill(){
-  const c=api.get();$("groups").textContent=c.colony.groups;$("perGroup").textContent=c.colony.agentsPerGroup.toLocaleString("pt-BR");$("total").textContent=c.colony.totalAgents.toLocaleString("pt-BR");
+  const c=api.get();$("plannedMotors").textContent=c.motorInventory.plannedMotorInstances.toLocaleString("pt-BR");$("beeRecords").textContent=c.motorInventory.beeIdentityRecords.toLocaleString("pt-BR");$("motorRecords").textContent=c.motorInventory.motorSpecificRecordsInBeeRegistry.toLocaleString("pt-BR");$("activeMotors").textContent="NÃO AUDITADO";$("motorLinks").textContent="NÃO AUDITADO";$("nanoFolders").textContent=c.motorInventory.nanobotFoldersPreviousPartial.toLocaleString("pt-BR")+"*";$("groups").textContent=c.colony.groups;$("perGroup").textContent=c.colony.agentsPerGroup.toLocaleString("pt-BR");$("total").textContent=c.colony.totalAgents.toLocaleString("pt-BR");
   $("profile").value=c.performance.profile;$("fps").value=c.performance.fpsCap;$("speed").value=c.performance.speed;$("beeScale").value=c.performance.beeScale;$("particleScale").value=c.performance.particleScale;$("idle").value=c.performance.idleReleaseSeconds;$("nano").value=c.performance.activeNanobots;$("holo").value=c.visuals.hologramIntensity;$("rgbpw").value=c.rgbpw.secondsPerGroup;
   ["rgb","hologram","core","trails","glow","shadows","learning","repeat","adaptive","lucy"].forEach(id=>$(id).checked=({rgb:c.visuals.rgb,hologram:c.visuals.hologram,core:c.visuals.core,trails:c.visuals.trails,glow:c.visuals.glow,shadows:c.visuals.shadows,learning:c.behavior.learning,repeat:c.behavior.avoidRepeats,adaptive:c.visuals.adaptiveLod,lucy:c.defense.lucySentinel})[id]);
  }
