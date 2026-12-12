@@ -91,7 +91,7 @@ function nanoboot(){
   document.getElementById("exp").textContent="NANOBOOT REAL: "+c; document.getElementById("res").textContent=c; registra("🐝 "+c);
 }
 function auditoria(){
-  var ok = (REAIS.grupos*REAIS.porGrupo===REAIS.total) && (REAIS.total+REAIS.grupos===REAIS.totalComLideres);
+  var ok = REAIS.grupos===13 && REAIS.porGrupo===23013 && REAIS.totalAbelhas===169 && REAIS.totalNanoboots===299000 && REAIS.totalAgentes===299169 && REAIS.grupos*REAIS.porGrupo===REAIS.totalAgentes;
   var txt = ok ? "✅ AUDITORIA: TUDO CERTO - VALORES REAIS CONFIRMADOS" : "❌ AUDITORIA: VALOR ERRADO - TRAVADO";
   document.getElementById("status").textContent=txt; document.getElementById("res").textContent=txt; registra("🔒 "+txt);
 }
