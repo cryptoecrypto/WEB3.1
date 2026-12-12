@@ -167,6 +167,17 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
   .layout > aside { top: 82px !important; height: calc(100vh - 82px) !important; }
 }
 
+
+/* PAINEIS LATERAIS MAIS ESTREITOS QUANDO ABERTOS */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1100px) {
+  .layout > aside.mobile-expanded {
+    width: min(70vw, 280px) !important;
+    min-width: min(70vw, 280px) !important;
+    max-width: min(70vw, 280px) !important;
+    flex: 0 0 min(70vw, 280px) !important;
+  }
+}
+
 </style></head>
 <body>
 <header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
