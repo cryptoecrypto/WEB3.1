@@ -10,6 +10,7 @@
  const DEFAULTS={
   schemaVersion:1,
   colony:{groups:13,agentsPerGroup:23013,totalAgents:299169,includeLeadersInAgentTotal:false},
+  motorInventory:{groups:13,mainBees:13,motorsPerBee:13,plannedMotorInstances:169,beeIdentityRecords:13,motorSpecificRecordsInBeeRegistry:0,activeMotorsVerified:null,linksVerified:null,nanobotFoldersPreviousPartial:1578,auditStatus:"NOT_AUDITED"},
   performance:{profile:"MINIMO",fpsCap:30,speed:1,beeScale:1,particleScale:1,idleReleaseSeconds:3,activeNanobots:13182},
   visuals:{rgb:true,hologram:false,hologramIntensity:0.35,core:false,trails:false,glow:false,shadows:false,adaptiveLod:true},
   behavior:{learning:true,avoidRepeats:true,shapeMode:"AUTO",releaseMode:"AUTO",autoGroup:true,autoImage:true},
