@@ -52,6 +52,20 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
 <section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
 </aside>
+<aside class="mirror-right" aria-label="Menu B independente — QUANTUM e BEE">
+<section class="box open">
+  <div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu B — quantum</h3><span>+</span></div>
+  <div class="box-body">
+    <button type="button" data-b-src="CRYPY-QUANTUN/CRYPY-QUANTUM.html">CRYPY QUANTUM</button>
+  </div>
+</section>
+<section class="box open">
+  <div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu B — bee</h3><span>+</span></div>
+  <div class="box-body">
+    <button type="button" data-b-src="WEB3.1/web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.html">LEGIONBEE</button>
+  </div>
+</section>
+</aside>
 <main>
 <iframe id="view" name="view" src="about:blank" title="portal comeia web3.1"></iframe>
 <div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
@@ -78,20 +92,17 @@ const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYP
 const se=document.getElementById('social');
 social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
 
-// Cria somente o segundo menu lateral oficial (B); não há clonagem recursiva.
-const leftMenu=document.querySelector('.layout > aside');
-const rightMenu=leftMenu.cloneNode(true);
-rightMenu.classList.add('mirror-right');
-rightMenu.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-rightMenu.querySelectorAll('button[data-src]').forEach(button=>{
-  button.addEventListener('click',function(ev){
-    ev.preventDefault(); ev.stopPropagation();
-    openInside(button.dataset.src);
+// MENU B: controles próprios, sem cloneNode e sem reaproveitar os botões do menu R.
+const menuB = document.querySelector('.layout > aside.mirror-right');
+menuB.querySelectorAll('button[data-b-src]').forEach(button => {
+  button.addEventListener('click', function(ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    view.src = button.dataset.bSrc;
+    menuB.querySelectorAll('button[data-b-src]').forEach(item => item.classList.toggle('on', item === button));
   });
 });
-rightMenu.querySelectorAll('.box').forEach(box=>box.classList.add('open'));
-leftMenu.parentNode.insertBefore(rightMenu,document.querySelector('main'));
-// HOME reabre os dois painéis simultaneamente sem apagar a seleção atual.
+
 
 </script>
 </body></html>
