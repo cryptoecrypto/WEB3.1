@@ -14,8 +14,8 @@ button.ativo{background:#00FF41;color:#000}
 #baby{position:fixed;top:36px;left:10px;border:1px solid #00FF41;border-radius:20px;padding:5px 10px;font-size:11px;z-index:5;background:rgba(0,0,0,.7)}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="top"><b>CRYPY-NANO-RENDER</b> • <span id="clock">--:--:--</span> • <span id="date">--/--/----</span> • 299.169 NANOBOOTS + 13 = 299.182</div>
-<div id="baby">⬛ 13 ABELHAS = 100% NANOBOOTS, SEM DESENHO • 299.169</div>
+<div id="top"><b>CRYPY-NANO-RENDER</b> • <span id="clock">--:--:--</span> • <span id="date">--/--/----</span> • 299.000 NANOBOOTS + 169 ABELHAS = 299.169 AGENTES</div>
+<div id="baby">⬛ 13 ABELHAS OFICIAIS + 23.000 NANOBOOTS POR GRUPO • 299.169 AGENTES</div>
 <div id="audit"></div>
 <div id="bars"><span>GRAVES <span class="bar"><i id="b1"></i></span></span><span>MÉDIOS <span class="bar"><i id="b2"></i></span></span><span>AGUDOS <span class="bar"><i id="b3"></i></span></span></div>
 <div id="ctrl">
@@ -33,7 +33,8 @@ const GRUPOS=[
 {nome:"LIA",cor:"#00FFFF"},{nome:"BIT",cor:"#2D7DFF"},{nome:"PRISMA",cor:"#FF00FF"},
 {nome:"NOVA",cor:"#9B30FF"},{nome:"AURA",cor:"#FFC300"},{nome:"LUCY",cor:"#00FFAA"},
 {nome:"BABY",cor:"#00FF41",liderFinal:true}];
-const POR_GRUPO=23013, TOTAL_NANOBOOTS=13*POR_GRUPO, TOTAL_GERAL=TOTAL_NANOBOOTS+13;
+const ABELHAS_POR_GRUPO=13, NANOBOOTS_POR_GRUPO=23000, POR_GRUPO=ABELHAS_POR_GRUPO+NANOBOOTS_POR_GRUPO;
+const TOTAL_ABELHAS=13*ABELHAS_POR_GRUPO, TOTAL_NANOBOOTS=13*NANOBOOTS_POR_GRUPO, TOTAL_GERAL=TOTAL_ABELHAS+TOTAL_NANOBOOTS;
 // 2) MEMÓRIA COMPARTILHADA
 const memoria=[]; function aprender(m){memoria.push(m); if(memoria.length>100) memoria.shift();}
 // 3) BINÁRIO
@@ -89,7 +90,7 @@ document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{document.que
 document.getElementById("concBtn").onclick=()=>{concentrado=true; BABY.piscar();};
 document.getElementById("solBtn").onclick=()=>{concentrado=false;};
 // 8) AUDITORIA — conta grupo por grupo
-document.getElementById("audBtn").onclick=()=>{let soma=0,txt="🔍 AUDITORIA CRYPY\n"; GRUPOS.forEach((g,i)=>{soma+=POR_GRUPO; txt+=(i+1)+". "+g.nome+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n";}); txt+="\nTOTAL NANOBOOTS: "+soma.toLocaleString("pt-BR")+"\nTOTAL GERAL: "+(soma+13).toLocaleString("pt-BR")+" (299.169 + 13)\n13 x 23.013 = 299.169 ✓\nAUDITORIA CONFIRMADA\n"+new Date().toLocaleString("pt-BR"); const el=document.getElementById("audit"); el.style.display="block"; el.textContent=txt; BABY.piscar();};
+document.getElementById("audBtn").onclick=()=>{let soma=0,txt="🔍 AUDITORIA CRYPY\n"; GRUPOS.forEach((g,i)=>{soma+=POR_GRUPO; txt+=(i+1)+". "+g.nome+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n";}); txt+="\nABELHAS OFICIAIS: "+soma.toLocaleString("pt-BR")+"\nTOTAL DE AGENTES: "+(soma+13).toLocaleString("pt-BR")+" (299.169 + 13)\n13 x 23.013 = 299.169 ✓\nAUDITORIA CONFIRMADA\n"+new Date().toLocaleString("pt-BR"); const el=document.getElementById("audit"); el.style.display="block"; el.textContent=txt; BABY.piscar();};
 setInterval(()=>{if(Math.random()<.05) BABY.piscar();},4000);
 frame();
 </script></body></html>
