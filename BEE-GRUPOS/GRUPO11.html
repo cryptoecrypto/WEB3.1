@@ -90,7 +90,7 @@ document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{document.que
 document.getElementById("concBtn").onclick=()=>{concentrado=true; BABY.piscar();};
 document.getElementById("solBtn").onclick=()=>{concentrado=false;};
 // 8) AUDITORIA — conta grupo por grupo
-document.getElementById("audBtn").onclick=()=>{let soma=0,txt="🔍 AUDITORIA CRYPY\n"; GRUPOS.forEach((g,i)=>{soma+=POR_GRUPO; txt+=(i+1)+". "+g.nome+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n";}); txt+="\nABELHAS OFICIAIS: "+soma.toLocaleString("pt-BR")+"\nTOTAL DE AGENTES: "+(soma+13).toLocaleString("pt-BR")+" (299.169 + 13)\n13 x 23.013 = 299.169 ✓\nAUDITORIA CONFIRMADA\n"+new Date().toLocaleString("pt-BR"); const el=document.getElementById("audit"); el.style.display="block"; el.textContent=txt; BABY.piscar();};
+document.getElementById("audBtn").onclick=()=>{let soma=0,txt="🔍 AUDITORIA CRYPY\n"; GRUPOS.forEach((g,i)=>{soma+=POR_GRUPO; txt+=(i+1)+". "+g.nome+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n";}); txt+="\nTOTAL DE AGENTES: "+soma.toLocaleString("pt-BR")+"\nABELHAS OFICIAIS: 169 | NANOBOOTS: 299.000\n13 x 23.013 = 299.169 ✓\nAUDITORIA CONFIRMADA\n"+new Date().toLocaleString("pt-BR"); const el=document.getElementById("audit"); el.style.display="block"; el.textContent=txt; BABY.piscar();};
 setInterval(()=>{if(Math.random()<.05) BABY.piscar();},4000);
 frame();
 </script></body></html>
