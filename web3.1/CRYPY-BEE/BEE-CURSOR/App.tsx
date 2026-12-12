@@ -27,10 +27,16 @@ const LEVELS: Record<Level,{visible:number; size:number; glow:number; target:str
 };
 const MODES = ["SÓLIDO","LÍQUIDO","HOLOGRÁFICO"];
 const SHAPE_NAMES = ["ESFERA","ANEL","ONDA","TORNADO","PLANO"];
-const MAX_PER_GROUP = 1950;
-const PER_GROUP = 23013;
-const TOTAL_NANOBOOTS = 299169;
-const TOTAL_UNITS = 299182;
+// População oficial: 13 grupos × (13 abelhas + 23.000 nanoboots).
+// O limite abaixo é somente de renderização por desempenho; não altera a população lógica.
+const MAX_RENDERED_PER_GROUP = 1950;
+const OFFICIAL_BEES_PER_GROUP = 13;
+const NANOBOOTS_PER_GROUP = 23000;
+const PER_GROUP = OFFICIAL_BEES_PER_GROUP + NANOBOOTS_PER_GROUP;
+const GROUP_COUNT = 13;
+const TOTAL_BEES = GROUP_COUNT * OFFICIAL_BEES_PER_GROUP;
+const TOTAL_NANOBOOTS = GROUP_COUNT * NANOBOOTS_PER_GROUP;
+const TOTAL_UNITS = TOTAL_BEES + TOTAL_NANOBOOTS;
 
 function hexToRgb(hex:string):[number,number,number]{
   const h=hex.replace("#","");
@@ -235,9 +241,9 @@ export default function App(){
     const aSeed = gl.getAttribLocation(prog,"aSeed"); const aColor = gl.getAttribLocation(prog,"aColor"); const aRand = gl.getAttribLocation(prog,"aRand");
     const groupVAOs = GROUPS.map((g,gi)=>{
       const rnd = mulberry(1000+gi*77);
-      const seeds = new Float32Array(MAX_PER_GROUP*3); const cols = new Float32Array(MAX_PER_GROUP*3); const rands = new Float32Array(MAX_PER_GROUP);
+      const seeds = new Float32Array(MAX_RENDERED_PER_GROUP*3); const cols = new Float32Array(MAX_RENDERED_PER_GROUP*3); const rands = new Float32Array(MAX_RENDERED_PER_GROUP);
       const [r,gg,b]=hexToRgb(g.color);
-      for(let i=0;i<MAX_PER_GROUP;i++){
+      for(let i=0;i<MAX_RENDERED_PER_GROUP;i++){
         if(i===0){ seeds.set([0,0,0],i*3); rands[i]=9; cols.set([1,1,1],i*3); continue; }
         const u=rnd()*2-1, th=rnd()*Math.PI*2, rad=Math.cbrt(rnd());
         const s=Math.sqrt(1-u*u);
@@ -346,10 +352,9 @@ export default function App(){
   const [auditInGroup,setAuditInGroup] = useState(0);
   const [auditDone,setAuditDone] = useState(false);
   const [auditStamp,setAuditStamp] = useState<Date|null>(null);
-  const [auditLeaders,setAuditLeaders] = useState(0);
 
   const startAudit=()=>{
-    setAuditOpen(true); setAuditTotal(0); setAuditGroup(0); setAuditInGroup(0); setAuditDone(false); setAuditStamp(null); setAuditLeaders(0);
+    setAuditOpen(true); setAuditTotal(0); setAuditGroup(0); setAuditInGroup(0); setAuditDone(false); setAuditStamp(null);
   };
   useEffect(()=>{
     if(!auditOpen || auditDone) return;
@@ -360,9 +365,10 @@ export default function App(){
         if(next >= PER_GROUP){
           const overflow = next - PER_GROUP;
           setAuditTotal(t=> t + (PER_GROUP - prev));
-          if(auditGroup >= 12){
-            // grupos fechados — agora conta os 13 líderes, um por um
-            setAuditGroup(13);
+          if(auditGroup >= GROUP_COUNT - 1){
+            setAuditGroup(GROUP_COUNT);
+            setAuditDone(true);
+            setAuditStamp(new Date());
             return PER_GROUP;
           }
           setAuditGroup(g=>g+1);
@@ -375,23 +381,6 @@ export default function App(){
     return ()=>window.clearInterval(id);
   },[auditOpen,auditDone,auditGroup]);
 
-  // conta os 13 líderes, um por um, depois do enxame
-  useEffect(()=>{
-    if(!auditOpen || auditGroup!==13 || auditDone) return;
-    if(auditLeaders>=13){
-      setAuditDone(true);
-      setAuditStamp(new Date());
-      return;
-    }
-    const id = window.setTimeout(()=>{
-      setAuditLeaders(l=>{
-        const n=l+1;
-        setAuditTotal(t=> t + 1);
-        return n;
-      });
-    },220);
-    return ()=>window.clearTimeout(id);
-  },[auditOpen,auditGroup,auditLeaders,auditDone]);
 
   const auditStampParts = auditStamp ? worldParts(auditStamp) : null;
   const cfg=LEVELS[level];
@@ -416,7 +405,7 @@ export default function App(){
             <span className="text-neutral-300 capitalize">{world.dateStr}</span>{" "}
             <span className="text-neutral-400">· {world.tz} ({world.tzName})</span>
           </p>
-          <p className="mt-1 text-[11px] sm:text-xs text-neutral-300 [overflow-wrap:anywhere]">299.169 nanoboots lógicos <span className="text-neutral-500">+</span> 13 líderes <span className="text-neutral-500">=</span> 299.182 unidades</p>
+          <p className="mt-1 text-[11px] sm:text-xs text-neutral-300 [overflow-wrap:anywhere]">299.000 nanoboots + 169 abelhas oficiais = 299.169 agentes</p>
           <p className="mt-0.5 text-[11px] text-neutral-400 [overflow-wrap:anywhere]"><span style={{color:"var(--gold)"}}>●</span> {fmt(cfg.visible)} visíveis por amostragem · 13 grupos · 1 draw call por grupo</p>
           {/* 3 — I.A. compartilhada: o que um líder decide, o grupo inteiro aprende */}
           <p className="mt-1.5 flex items-start gap-1.5 text-[10px] sm:text-[11px] text-neutral-300 [overflow-wrap:anywhere]">
@@ -490,14 +479,13 @@ export default function App(){
 
               <div className="mt-4 space-y-1.5" aria-label="13 líderes, um por um">
                 {GROUPS.map((g,gi)=>{
-                  const counted = gi < auditGroup ? PER_GROUP : gi===auditGroup && auditGroup<13 ? auditInGroup : gi===auditGroup && auditGroup===13 ? PER_GROUP : 0;
+                  const counted = gi < auditGroup ? PER_GROUP : gi===auditGroup ? auditInGroup : 0;
                   const isCounting = gi===auditGroup && !auditDone;
-                  const isLeaderCounted = auditGroup===13 && gi < auditLeaders;
-                  return (
+                                    return (
                     <div key={g.id} className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${isCounting?"border-[#2eff7a]/60 bg-[#2eff7a]/10":"border-[#262626]"}`}>
                       <span className="inline-block h-3 w-3 shrink-0 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />
                       <span className="text-xs font-black w-16">{g.name}</span>
-                      <span className="text-[11px] text-neutral-400">líder {isLeaderCounted || auditDone ? "✓" : gi===auditGroup && auditGroup===13 ? "…" : "·"}</span>
+                      <span className="text-[11px] text-neutral-400">{auditDone || gi<auditGroup ? "✓" : gi===auditGroup ? "…" : "·"}</span>
                       <span className="ml-auto text-xs font-bold tabular-nums">{fmt(counted)}</span>
                       <span className="text-[10px] text-neutral-500 w-14 text-right">{gi < auditGroup || auditDone ? "fechado" : isCounting ? "contando…" : "aguardando"}</span>
                     </div>
@@ -506,9 +494,9 @@ export default function App(){
               </div>
 
               <div className="mt-4 rounded-xl border border-[#262626] p-3 text-[12px] leading-relaxed [overflow-wrap:anywhere]">
-                <p>13 grupos × 23.013 = <strong className="tabular-nums">{fmt(TOTAL_NANOBOOTS)}</strong> nanoboots</p>
-                <p className="mt-1">Total geral: {fmt(TOTAL_NANOBOOTS)} + 13 líderes = <strong className="tabular-nums">{fmt(TOTAL_UNITS)}</strong> unidades</p>
-                <p className="mt-1 text-neutral-400">Prova: o contador acima somou cada grupo até {fmt(TOTAL_NANOBOOTS)} e depois os 13 líderes, um por um.</p>
+                <p>Por grupo: 13 abelhas oficiais + 23.000 nanoboots = <strong className="tabular-nums">{fmt(PER_GROUP)}</strong> agentes</p>
+                <p className="mt-1">Total: {fmt(TOTAL_BEES)} abelhas + {fmt(TOTAL_NANOBOOTS)} nanoboots = <strong className="tabular-nums">{fmt(TOTAL_UNITS)}</strong> agentes</p>
+                <p className="mt-1 text-neutral-400">Amostragem visual não altera a contagem lógica. Os 13 grupos são contabilizados uma única vez.</p>
               </div>
 
               {auditDone && auditStampParts && (
