@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY · Painel Global da Colmeia — 13 grupos</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#080d09;--line:#174d24;--green:#00ff41;--muted:#9ab3a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e9ffee;font:14px system-ui,Arial,sans-serif}
+header{padding:22px clamp(14px,4vw,42px);border-bottom:1px solid var(--line);background:#030704}
+h1{margin:0;color:var(--green);font-size:clamp(20px,3vw,30px)}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1200px;margin:auto;padding:18px clamp(12px,3vw,30px) 48px}
+section,.group{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{font-size:17px;color:var(--green);margin:0 0 12px}.muted,.note{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;color:#d9f5df}
+select,input[type=range]{accent-color:var(--green)}select{max-width:58%;background:#050805;color:#eaffef;border:1px solid #286d37;border-radius:8px;padding:7px}
+button,.link{background:#07170b;border:1px solid var(--green);color:var(--green);padding:9px 12px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.link:hover{background:#0c2a13}.status{color:var(--green);font-weight:700}
+.group h3{margin:0 0 7px;font-size:15px}.group .meta{font-size:11px;color:var(--muted);margin-bottom:10px}
+details{border-top:1px solid #17351e;margin-top:10px;padding-top:9px}summary{cursor:pointer;color:#d5ffdd}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{color:#72947a;font-size:11px;padding:16px 0}
+</style></head><body>
+<header><h1>COLMEIA DIGITAL · CONFIGURAÇÃO GLOBAL</h1><p>Fusão administrativa das configurações dos 13 grupos — originais preservados, motores independentes.</p></header>
+<main>
+<section>
+<h2>Comando global</h2>
+<p class="muted">Um padrão compartilhado de configuração. O modo mínimo é o padrão inicial. A aplicação automática em cada página depende da integração do adaptador global nessa página; este painel não altera os HTML originais.</p>
+<div class="grid">
+<label>Perfil global <select id="globalMode"><option value="MINIMO">MÍNIMO — desempenho primeiro</option><option value="MEDIO">MÉDIO — visual parcial</option><option value="ALTO">ALTO — efeitos completos</option><option value="PERSONALIZADO">PERSONALIZADO — por grupo</option></select></label>
+<label>Renderização <select id="renderMode"><option value="economico">Econômica</option><option value="adaptativo">Adaptativa</option><option value="completa">Completa</option></select></label>
+<label>FPS-alvo <select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option></select></label>
+<label>Reduzir efeitos fora da tela <input id="pauseHidden" type="checkbox" checked></label>
+<label>Reduzir movimento quando inativo <input id="reduceIdle" type="checkbox" checked></label>
+<label>Carregar somente o layout selecionado <input id="oneLayout" type="checkbox" checked></label>
+</div>
+<div class="actions"><button id="save">SALVAR CONFIGURAÇÃO GLOBAL</button><button id="reset">RESTAURAR MÍNIMO</button><span class="status" id="status" aria-live="polite">Padrão local ainda não salvo.</span></div>
+</section>
+<section><h2>13 layouts e inventário de configurações</h2><p class="muted">Cada cartão representa o HTML-fonte original. “Abrir original” consulta o enxame verdadeiro; não cria uma cópia nem altera seus efeitos. As configurações específicas identificadas são expostas abaixo. Itens ainda não classificados ficam assinalados para auditoria, nunca descartados.</p>
+<div class="grid" id="groups"></div></section>
+<section><h2>Regra de preservação</h2><p class="note">A configuração global pode limitar desempenho/renderização, mas não apaga nem reescreve configurações locais. Cada controle original permanece registrado como configuração do seu grupo. Efeitos visuais ficam desativados pelo perfil MÍNIMO, não removidos do código. Nenhum motor é fundido fisicamente: a fusão é do painel e do contrato de configuração.</p></section>
+<footer>CRYPY · WEB3.1 · Painel de trabalho da branch feat/hive-global-min-performance-13-cursor-layouts</footer>
+</main>
+<script>
+(function(){
+const KEY='crypy.hive.global-config.v1';
+const groups=[
+{id:1,name:'Cursor / LEGION + BIG-BANG-BEE',file:'GRUPO1-cursor-config-minimo.html',items:['Modos LEGION, SUPER 13728, SAIR DAS 13, voo sincronizado e BIG-BANG-BEE','Liberar, absorver, pausar e resetar','Velocidade (0,2–3x), tamanho (0,5–3x), tempo ocioso (1–10s)','Perfil MÍNIMO/MÉDIO/ALTO/NVIDIA TOP','Forma manual, aprendizado, não repetição, holograma 3D, núcleo infinito, rastro e intensidade','Tamanho-base, velocidade-base, quantidade de nanobots, liberação AUTO/TUDO/SÓ13'],audit:'Inventário dos controles visíveis no arquivo; há mais de um motor/canvas no mesmo HTML.'},
+{id:2,name:'Portal WEB3.1 / CRYPY + BABY',file:'GRUPO2.html',items:['Shell/portal e módulos incorporados','Integração LEGION-BEE encontrada no HTML','Canvas e camadas adicionais embutidas'],audit:'Arquivo grande com conteúdo e scripts incorporados; controles internos precisam de extração por módulo.'},
+{id:3,name:'Enxame 13 agentes + 13 mil nanobots',file:'GRUPO3.html',items:['13 agentes / imagens e cores originais','Canvas de cursor e seguimento do ponteiro','Absorção/liberação conforme inatividade','Pausa de renderização quando document.hidden'],audit:'Inventário parcial; não foi identificado painel próprio de controles no trecho do motor.'},
+{id:4,name:'Grupo 4 / artefato incorporado',file:'GRUPO4.html',items:['Aplicação React incorporada','Conteúdo e scripts originais mantidos'],audit:'Arquivo composto; controles de aplicação ainda exigem mapeamento integral.'},
+{id:5,name:'Abelhas / identidades e fotos',file:'GRUPO5.html',items:['Lista de 13 identidades e imagens','Animação de voo via requestAnimationFrame','Interação por clique em cada abelha'],audit:'HTML muito grande, com blocos duplicados/incorporados; não consolidar os motores sem revisão.'},
+{id:6,name:'Biografia / cosmos e portais',file:'GRUPO6.html',items:['Camadas visuais cosmos com rotação temporizada','Conteúdo biográfico e navegação do portal','Múltiplos artefatos incorporados'],audit:'Arquivo composto com páginas/scripts incorporados; controles visuais detalhados pendentes.'},
+{id:7,name:'Camaleão + polvo / adaptação',file:'GRUPO7.html',items:['Adaptação de cor ligada/desligada','Trocar ambiente','Auditoria ultra','Interação pointermove/touchmove','Ciclo de animação no canvas'],audit:'Controles identificados.'},
+{id:8,name:'LUCY / modo defesa',file:'GRUPO8.html',items:['Modo defesa ligado/desligado','Simular atividade suspeita','Auditoria ultra','Estado de sentinela e alertas','Verificação periódica temporizada'],audit:'Preservar controles de defesa; perfil mínimo não desliga a lógica de proteção.'},
+{id:9,name:'CRYPY-NANO-RENDER / áudio',file:'GRUPO9.html',items:['Microfone e arquivo de música','Pausar/continuar','Níveis ECONÔMICO, AVANÇADO e EXTREMO','Auditoria','Barras de graves, médios e agudos','Relógio/data; animação de partículas e decisões dos grupos'],audit:'Controles identificados no motor incorporado; manter áudio opcional e acionado pelo usuário.'},
+{id:10,name:'13 mini abelhas',file:'GRUPO10.html',items:['Agrupar o enxame','Explodir','Auditoria ultra','Interação ponteiro/toque','Ciclo interno de movimento'],audit:'Controles identificados.'},
+{id:11,name:'Nano-render / concentração e áudio',file:'GRUPO11.html',items:['Microfone e escolha de música','Pausar/continuar','ECONÔMICO, AVANÇADO e EXTREMO','Concentrar nas 13 abelhas / soltar enxame','Auditoria','Barras de áudio e partículas'],audit:'Controles identificados; manter captura de áudio sob ação explícita.'},
+{id:12,name:'Camaleão + polvo / galeria',file:'GRUPO12.html',items:['Gerar nova imagem','AUTO ligado/desligado','Ver código','Geração automática em intervalo de 3s'],audit:'Controles identificados; geração automática será suspensa no perfil mínimo, sem remover a função.'},
+{id:13,name:'Calculadora infinita / harmonia',file:'GRUPO13.html',items:['Teclado de cálculo e histórico/memória','NANOBOOT','Auditoria e visualizar código','Harmonia ligada/desligada','Animação de partículas de fundo'],audit:'Controles identificados; funções da calculadora não são afetadas pelo perfil visual.'}
+];
+const root=document.getElementById('groups');
+groups.forEach(g=>{const el=document.createElement('article');el.className='group';const title=document.createElement('h3');title.textContent=String(g.id).padStart(2,'0')+' · '+g.name;el.append(title);const meta=document.createElement('div');meta.className='meta';meta.textContent=g.file;el.append(meta);const link=document.createElement('a');link.className='link';link.href=g.file;link.textContent='ABRIR ORIGINAL';link.target='_blank';link.rel='noopener';el.append(link);const d=document.createElement('details');const s=document.createElement('summary');s.textContent='Configurações registradas ('+g.items.length+')';d.append(s);const ul=document.createElement('ul');g.items.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.append(li)});d.append(ul);const p=document.createElement('p');p.className='note';p.textContent='Auditoria: '+g.audit;d.append(p);el.append(d);root.append(el)});
+const ids=['globalMode','renderMode','fps','pauseHidden','reduceIdle','oneLayout'];
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function apply(v){ids.forEach(id=>{const el=document.getElementById(id);if(v[id]!==undefined){if(el.type==='checkbox')el.checked=!!v[id];else el.value=v[id]}})}
+function values(){const v={schema:1,updatedAt:new Date().toISOString()};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==='checkbox'?el.checked:el.value});return v}
+apply(read());
+document.getElementById('save').onclick=()=>{const v=values();try{localStorage.setItem(KEY,JSON.stringify(v));document.getElementById('status').textContent='Salvo neste navegador.'}catch(e){document.getElementById('status').textContent='Não foi possível salvar neste navegador.'}};
+document.getElementById('reset').onclick=()=>{apply({globalMode:'MINIMO',renderMode:'economico',fps:'60',pauseHidden:true,reduceIdle:true,oneLayout:true});document.getElementById('save').click()};
+})();
+</script></body></html>
