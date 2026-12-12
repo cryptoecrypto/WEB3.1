@@ -30,13 +30,36 @@ iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 @media(max-width:720px){.layout{display:block;padding-top:88px}aside{position:relative;top:auto;left:auto;width:100%;height:auto;max-height:44vh;overflow:auto;border-right:0;border-bottom:1px solid #2aff00}main{margin-left:0;width:100%}iframe{min-height:70vh}}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
+
+.home-dashboard{min-height:calc(100vh - 88px);padding:22px;background:radial-gradient(ellipse at 12% 0%,#09200f 0%,#030603 48%,#000 100%);color:#eafff2}
+.home-hero{border:1px solid #1b7a32;border-radius:16px;padding:24px;background:linear-gradient(135deg,#07180c,#050805 70%);box-shadow:0 0 24px #00ff4118}
+.home-kicker{color:#00ff41;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.home-hero h2{color:#00ff41;font-size:clamp(24px,4vw,38px);margin:8px 0}
+.home-hero p{max-width:850px;color:#c3d8c8;line-height:1.6}
+.home-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.home-metrics span{border:1px solid #245c31;background:#071109;color:#c9f7d2;border-radius:999px;padding:7px 11px;font-size:12px}
+.home-section{margin-top:22px}
+.home-section h2{color:#00ff41;font-size:15px;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 12px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.home-card{min-height:92px;text-align:left;border:1px solid #205b2d;border-radius:12px;background:#071109;color:#eafff2;padding:14px;cursor:pointer}
+.home-card strong{display:block;color:#00ff41;font-size:14px;margin-bottom:6px}
+.home-card span{display:block;color:#a9c5af;font-size:11px;line-height:1.45}
+.home-card:hover{border-color:#00ff41;background:#0b1b0e}
+.home-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.home-gallery a{display:block;border:1px solid #205b2d;border-radius:12px;overflow:hidden;background:#071109;color:#dfffe7;text-decoration:none;font-size:12px}
+.home-gallery img{display:block;width:100%;height:145px;object-fit:cover;background:#030603}
+.home-gallery span{display:block;padding:8px}
+.home-index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px}
+.home-index-grid button{border:1px solid #205b2d;background:#071109;color:#00ff41;border-radius:9px;padding:11px 6px;cursor:pointer;font-weight:700}
+.home-index-grid button:hover{background:#00ff41;color:#000}
+@media(max-width:720px){.home-dashboard{padding:12px}.home-hero{padding:17px}.home-gallery img{height:115px}}
 </style></head>
 <body>
-<header><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteMenu" aria-expanded="false">☰ MENU</button><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<header><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteMenu" aria-expanded="true">✕ FECHAR</button><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
 <div class="layout">
 <aside id="siteMenu">
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>árvore de portais</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>painel principal da colmeia</h3><span>+</span></div><div class="box-body"><button type="button" onclick="openInside('web3.1/CRYPY-13-CHATBOOTS/comeia-quantum-ia.html')">abrir portal da colmeia</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
@@ -44,14 +67,47 @@ iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 <section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
 </aside>
 <main>
-<iframe id="view" name="view" src="web3.1/CRYPY-INFINYT/CRYPY%20INFINIT%20O%20INÍCIO.html" title="portal comeia web3.1"></iframe>
+<div id="homeDashboard" class="home-dashboard">
+<section class="home-hero">
+<div class="home-kicker">CryptoëCrypto · WEB3.1 · Portal oficial</div>
+<h2>COLMEIA DIGITAL CRYPY</h2>
+<p>Central de acesso aos conteúdos existentes do ecossistema. Os portais e arquivos originais permanecem em seus diretórios; esta HOME reúne os caminhos confirmados e abre cada página neste painel.</p>
+<div class="home-metrics"><span>13 áreas oficiais</span><span>13 grupos da Colmeia</span><span>9 Index preservadas</span><span>HOME AMOLED · verde neon</span></div>
+</section>
+<section class="home-section"><h2>Portais e núcleos</h2>
+<div class="home-grid">
+<button class="home-card" onclick="openInside('web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html')"><strong>COLMEIA QUANTUM I.A.</strong><span>Portal visual da Colmeia e dos seus núcleos.</span></button>
+<button class="home-card" onclick="openInside('web3.1/BABY-IA/BABY LIVE.html')"><strong>BABY I.A.</strong><span>Portal, núcleo e arquivos da BABY.</span></button>
+<button class="home-card" onclick="openInside('web3.1/CRYPY-ACADEMY/academia.html')"><strong>CRYPY ACADEMY</strong><span>Academia, cursos, trilhas e conhecimento.</span></button>
+<button class="home-card" onclick="openInside('web3.1/BIOGRAFIA/BIOGRAFIA.html')"><strong>BIOGRAFIA</strong><span>Conteúdo biográfico disponível.</span></button>
+<button class="home-card" onclick="openInside('web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html')"><strong>ART FIGURE</strong><span>Acervo e páginas do marketplace.</span></button>
+<button class="home-card" onclick="openInside('index4.html')"><strong>NFT COLLECTION</strong><span>CRYPY NFT HUB — Index 4.</span></button>
+<button class="home-card" onclick="openInside('web3.1/BLOG/BLOG.html')"><strong>BLOG</strong><span>Publicações do ecossistema.</span></button>
+<button class="home-card" onclick="openInside('web3.1/CONTATO/CONTATO.html')"><strong>CONTATO</strong><span>Canais e informações de contato.</span></button>
+<button class="home-card" onclick="openInside('web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/public/index.html')"><strong>NÚCLEO OPERACIONAL</strong><span>Painel operacional BABY / CRYPY.</span></button>
+</div>
+</section>
+<section class="home-section"><h2>Acervo visual · álbum existente</h2>
+<div class="home-gallery">
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/CRYPY%20COIN.webp" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/CRYPY%20COIN.webp" alt="CRYPY COIN"><span>CRYPY COIN</span></a>
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/alice-nft.jpeg" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/alice-nft.jpeg" alt="Alice NFT"><span>ALICE</span></a>
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/dola-nft.jpeg" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/dola-nft.jpeg" alt="Dola NFT"><span>DOLA</span></a>
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/nexus-nft.jpeg" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/nexus-nft.jpeg" alt="NEXUS NFT"><span>NEXUS</span></a>
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/mini-nft.jpeg" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/mini-nft.jpeg" alt="Mini NFT"><span>MINI</span></a>
+<a href="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/chat-nft.jpeg" target="_blank" rel="noopener"><img src="web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/chat-nft.jpeg" alt="Chat NFT"><span>CHAT</span></a>
+</div>
+</section>
+<section class="home-section"><h2>As 9 Index</h2><div class="home-index-grid">
+<button type="button" onclick="openInside('index1.html')">INDEX 1</button><button type="button" onclick="openInside('index2.html')">INDEX 2</button><button type="button" onclick="openInside('index3.html')">INDEX 3</button><button type="button" onclick="openInside('index4.html')">INDEX 4</button><button type="button" onclick="openInside('index5.html')">INDEX 5</button><button type="button" onclick="openInside('index6.html')">INDEX 6</button><button type="button" onclick="openInside('index7.html')">INDEX 7</button><button type="button" onclick="openInside('index8.html')">INDEX 8</button><button type="button" onclick="openInside('index9.html')">INDEX 9</button>
+</div></section>
+</div><iframe id="view" name="view" src="about:blank" title="portal comeia web3.1" style="display:none"></iframe>
 <div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
 </main>
 </div>
 <script>
 const view=document.getElementById('view');
 const menuToggle=document.getElementById('menuToggle');
-document.body.classList.add('menu-collapsed');
+/* HOME inicia com o menu visível. */
 menuToggle.addEventListener('click',()=>{
   const collapsed=document.body.classList.toggle('menu-collapsed');
   menuToggle.setAttribute('aria-expanded',String(!collapsed));
@@ -61,31 +117,11 @@ function showBees(){
   document.getElementById('beesBox').style.display='block';
   document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});
 }
-const tree=[
- {label:'CRYPY INFINYT',files:[['CRYPY INFINIT O INÍCIO.html','web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html'],['INFINIT.html','web3.1/CRYPY-INFINYT/INFINIT.html'],['HISTORY.html','web3.1/CRYPY-INFINYT/HISTORY.html']]},
- {label:'CRYPY NEWS',files:[['portal-crypy-news.html','web3.1/CRYPY-NEWS/portal-crypy-news.html'],['CRYPY NEWS MARKET LIVE.html','web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html'],['crypy-news-market-live.html','web3.1/CRYPY-NEWS/crypy-news-market-live.html'],['crypy-news-market-painel.html','web3.1/CRYPY-NEWS/crypy-news-market-painel.html'],['GRAFICO CRYPY-MARKET.html','web3.1/CRYPY-NEWS/GRAFICO CRYPY-MARKET.html'],['grafico-7-ativos.html','web3.1/CRYPY-NEWS/grafico-7-ativos.html']]},
- {label:'ESQUADRÃO DAS CORES',files:[['13 SENTINELAS.html','web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html'],['ESQUADRÃO ESPECIAL HQ.html','web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html'],['TEAM SENTILENA.html','web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html']]},
- {label:'CRYPY ACADEMY',files:[['academia.html','web3.1/CRYPY-ACADEMY/academia.html'],['cursos.html','web3.1/CRYPY-ACADEMY/cursos.html'],['mapa-cursos.html','web3.1/CRYPY-ACADEMY/mapa-cursos.html'],['trilhas-completas.html','web3.1/CRYPY-ACADEMY/trilhas-completas.html'],['colmeia-conhecimento.html','web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html']]},
- {label:'BIOGRAFIA',files:[['BIOGRAFIA.html','web3.1/BIOGRAFIA/BIOGRAFIA.html']]},
- {label:'MUSEU DIGITAL',files:[['museu-digital-live.html','web3.1/MUSEU-DIGITAL/museu-digital-live.html'],['MUSEU DIGITAL-MV.html','web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html']]},
- {label:'ART-FIGURE / MARKETPLACE',files:[['ART-FIGURE-INFINIT.html','web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html'],['ART -FIGURE-ESQUADÃO SENTINELA.html','web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html'],['ESQUADRÃO.html','web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html']]},
- {label:'CRYPY GAMES ARCADE',files:[['crypy-games-desafios.html','web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html'],['pluguin.html','web3.1/CRYPY-GAMES-ARCADE/pluguin.html']]},
- {label:'CRYPY BEE',files:[['GRUPO2 G.html','web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO2 G.html'],['GRUPO4 N.html','web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO4 N.html'],['GRUPO9.html','web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html'],['NANO-CLOCK.html','web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html']]},
- {label:'BABY I.A.',files:[['BABY LIVE.html','web3.1/BABY-IA/BABY LIVE.html'],['baby-home.html','web3.1/BABY-IA/baby-home.html'],['centro.html','web3.1/BABY-IA/centro.html'],['SSD-QUANTUM.html','web3.1/BABY-IA/SSD-QUANTUM.html'],['auto-config.html','web3.1/BABY-IA/auto-config.html'],['comeia-quantum-ia.html','web3.1/BABY-IA/comeia-quantum-ia.html']]},
- {label:'CRYPY COIN',files:[['Crypy-Coin.html','web3.1/CRYPY-COIN/Crypy-Coin.html'],['white-paper.html','web3.1/CRYPY-COIN/white-paper.html']]},
- {label:'CRYPY QUANTUM',files:[['CRYPY-QUANTUM.html','web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html'],['painel-rgb-quantum.html','web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html'],['sinergia-quantum.html','web3.1/CRYPY-QUANTUN/sinergia-quantum.html']]},
- {label:'CRYPY LEGENDS',files:[['Crypy Legends.html','web3.1/CRYPY-LEGENDS/Crypy Legends.html']]},
- {label:'NFT COLLECTION',files:[['nft-hub.html','web3.1/NFT-COLLECTION/nft-hub.html'],['relogio-mundial.html','web3.1/NFT-COLLECTION/relogio-mundial.html']]},
- {label:'ALBUM / ÁRVORE DA VIDA',files:[['13-ia-sentinela.html','web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html'],['wallpaper.html','web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html']]},
- {label:'CRYPY 13 CHATBOOTS',files:[['13-ia-sentinela.html','web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html'],['chat-baby-nexus.html','web3.1/CRYPY-13-CHATBOOTS/chat-baby-nexus.html'],['chat-global.html','web3.1/CRYPY-13-CHATBOOTS/chat-global.html'],['mapa-colmeia.html','web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html']]},
- {label:'BLOG',files:[['BLOG.html','web3.1/BLOG/BLOG.html']]},
- {label:'CONTATO',files:[['CONTATO.html','web3.1/CONTATO/CONTATO.html']]},
- {label:'WHITE PAPER',files:[['WHITEPAPER.html','web3.1/WHITEPAPER/WHITEPAPER.html']]},
- {label:'SOCIAL',files:[],note:'A pasta SOCIAL deste repositório não contém páginas HTML. Não foi criado destino fictício; os portais sociais permanecem no repositório próprio.'}
-];
-let activeSrc='web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html';
-function openInside(src){
+const tree=[{"label":"CRYPY INFINYT","files":[["Colmeia Quantum I.A.","web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html"],["HOME MATRIX — INDEX 5","index5.html"],["Ecossistema — INDEX 8","index8.html"]]},{"label":"CRYPY NEWS","files":[],"note":"Página CRYPY NEWS não localizada entre os HTMLs existentes desta publicação. O destino não foi inventado."},{"label":"ESQUADRÃO DAS CORES","files":[["13 I.A. Sentinela","web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html"],["ESQUADRÃO — Art Figure","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"],["Arte — Esquadrão Sentinela","web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html"],["Grupo 1","web3.1/BEE-GRUPOS/GRUPO1-cursor-config-minimo.html"],["Grupo 2","web3.1/BEE-GRUPOS/GRUPO2.html"],["Grupo 3","web3.1/BEE-GRUPOS/GRUPO3.html"],["Grupo 4","web3.1/BEE-GRUPOS/GRUPO4.html"],["Grupo 5","web3.1/BEE-GRUPOS/GRUPO5.html"],["Grupo 6","web3.1/BEE-GRUPOS/GRUPO6.html"],["Grupo 7","web3.1/BEE-GRUPOS/GRUPO7.html"],["Grupo 8","web3.1/BEE-GRUPOS/GRUPO8.html"],["Grupo 9","web3.1/BEE-GRUPOS/GRUPO9.html"],["Grupo 10","web3.1/BEE-GRUPOS/GRUPO10.html"],["Grupo 11","web3.1/BEE-GRUPOS/GRUPO11.html"],["Grupo 12","web3.1/BEE-GRUPOS/GRUPO12.html"],["Grupo 13","web3.1/BEE-GRUPOS/GRUPO13.html"],["CRYPY-BEE — Grupo 9","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html"],["CRYPY-BEE — Nano Clock","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"]]},{"label":"CRYPY ACADEMY","files":[["Academia","web3.1/CRYPY-ACADEMY/academia.html"],["Cursos","web3.1/CRYPY-ACADEMY/cursos.html"],["Mapa de cursos","web3.1/CRYPY-ACADEMY/mapa-cursos.html"],["Trilhas completas","web3.1/CRYPY-ACADEMY/trilhas-completas.html"],["Colmeia do conhecimento","web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html"]]},{"label":"BIOGRAFIA","files":[["Biografia","web3.1/BIOGRAFIA/BIOGRAFIA.html"]]},{"label":"MUSEU DIGITAL","files":[["Álbum digital — Wallpaper","web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"]],"note":"O diretório MUSEU-DIGITAL não foi encontrado; o álbum existente foi mantido com seu nome real."},{"label":"ART FIGURE / MARKETPLACE","files":[["ART FIGURE INFINIT","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],["Esquadrão","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"],["Esquadrão Sentinela","web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html"]]},{"label":"NFT COLLECTION","files":[["CRYPY NFT HUB — INDEX 4","index4.html"]]},{"label":"CRYPY-GAMES-ARCADE","files":[],"note":"Nenhuma página HTML desta área foi localizada no conjunto publicado. A categoria permanece sem apontar para um arquivo inexistente."},{"label":"BABY-IA","files":[["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["BABY Home","web3.1/BABY-IA/baby-home.html"],["Centro BABY","web3.1/BABY-IA/centro.html"],["SSD Quantum","web3.1/BABY-IA/SSD-QUANTUM.html"],["Auto-configuração","web3.1/BABY-IA/auto-config.html"],["Colmeia Quantum I.A.","web3.1/BABY-IA/comeia-quantum-ia.html"],["Relógio mundial","web3.1/BABY-IA/relogio-mundial.html"]]},{"label":"CRYPY-COIN","files":[],"note":"Não há página HTML CRYPY-COIN nesta árvore publicada; nenhum destino fictício foi criado."},{"label":"CONTATO","files":[["Contato","web3.1/CONTATO/CONTATO.html"]]},{"label":"WHITE PAPER","files":[],"note":"A página WHITE PAPER não foi localizada na árvore atual do repositório."}];
+let activeSrc="web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html"function openInside(src){
   if(!src)return;
+  document.getElementById('homeDashboard').style.display='none';
+  view.style.display='block';
   view.src=src;
   activeSrc=src;
   document.querySelectorAll('.tree-file').forEach(b=>b.classList.toggle('on',b.dataset.src===src));

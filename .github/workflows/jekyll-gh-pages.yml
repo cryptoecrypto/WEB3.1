@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Build on PRs to verify the published site without deploying production.
+  pull_request:
+    branches: ["main"]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -43,6 +47,36 @@ jobs:
             /web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json
             /web3.1/CRYPY-BEE/BEE-CURSOR/assets/
             /web3.1/CRYPY-5G/crypy-5g-client.js
+            /index1.html
+            /index2.html
+            /index3.html
+            /index4.html
+            /index5.html
+            /index6.html
+            /index7.html
+            /index8.html
+            /index9.html
+            /web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/
+            /web3.1/ART-FIGURE-MARKETPLACE/
+            /web3.1/BABY-IA/
+            /web3.1/BEE-GRUPOS/
+            /web3.1/BIOGRAFIA/
+            /web3.1/BLOG/
+            /web3.1/CONTATO/
+            /web3.1/CRYPY-13-CHATBOOTS/
+            /web3.1/CRYPY-ACADEMY/
+            /web3.1/CRYPY-5G/
+            /web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.css
+            /web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.js
+            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.css
+            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.js
+            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.json
+            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html
+            /web3.1/CPU-BABY-QUANTUM.html
+            /web3.1/BEE-WEB3.1.html
+            /web3.1/COMEIA-BEE-WEB3.1.html
             /web3.1/FUNDO OFICIAL/
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -56,6 +90,7 @@ jobs:
 
   # Deployment job
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
