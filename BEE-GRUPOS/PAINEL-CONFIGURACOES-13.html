@@ -18,7 +18,7 @@ button:hover,.link:hover{background:#0c2a13}.status{color:var(--green);font-weig
 details{border-top:1px solid #17351e;margin-top:10px;padding-top:9px}summary{cursor:pointer;color:#d5ffdd}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 footer{color:#72947a;font-size:11px;padding:16px 0}
-</style></head><body>
+</style><script src="../assets/crypy-hive-global-config.js"></script></head><body>
 <header><h1>COLMEIA DIGITAL · CONFIGURAÇÃO GLOBAL</h1><p>Fusão administrativa das configurações dos 13 grupos — originais preservados, motores independentes.</p></header>
 <main>
 <section>
@@ -64,7 +64,7 @@ function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){
 function apply(v){ids.forEach(id=>{const el=document.getElementById(id);if(v[id]!==undefined){if(el.type==='checkbox')el.checked=!!v[id];else el.value=v[id]}})}
 function values(){const v={schema:1,updatedAt:new Date().toISOString()};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==='checkbox'?el.checked:el.value});return v}
 apply(read());
-document.getElementById('save').onclick=()=>{const v=values();try{localStorage.setItem(KEY,JSON.stringify(v));document.getElementById('status').textContent='Salvo neste navegador.'}catch(e){document.getElementById('status').textContent='Não foi possível salvar neste navegador.'}};
+document.getElementById('save').onclick=()=>{const v=values();try{localStorage.setItem(KEY,JSON.stringify(v));if(window.CRYPY_HIVE_CONFIG)window.CRYPY_HIVE_CONFIG.save(v);document.getElementById('status').textContent='Salvo neste navegador; evento global emitido.'}catch(e){document.getElementById('status').textContent='Não foi possível salvar neste navegador.'}};
 document.getElementById('reset').onclick=()=>{apply({globalMode:'MINIMO',renderMode:'economico',fps:'60',pauseHidden:true,reduceIdle:true,oneLayout:true});document.getElementById('save').click()};
 })();
 </script></body></html>
