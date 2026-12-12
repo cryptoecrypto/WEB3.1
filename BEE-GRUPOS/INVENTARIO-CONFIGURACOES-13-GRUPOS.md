@@ -36,6 +36,22 @@ Os mesmos 13 HTMLs aparecem em três caminhos do repositório: `BEE-GRUPOS/`, `w
 | 12 | GRUPO12.html | Camaleão + polvo: gerar imagem, auto ligado, seis formas, 6.000 partículas, 85% tons da cor predominante/15% brilho, camuflagem, galeria e código. |
 | 13 | GRUPO13.html | Calculadora, modo harmônico, aprendizado, nanoboot, auditoria, histórico e visualização de código. |
 
+## Inventário de motores e registros (correção)
+
+| Indicador | Quantidade | Estado / interpretação |
+|---|---:|---|
+| Grupos oficiais | 13 | Estrutura fixa |
+| Abelhas principais | 13 | Identidades da Colmeia |
+| Motores previstos por abelha | 13 | Arquitetura/meta declarada |
+| Instâncias de motores previstas | **169** | 13 × 13; não significa cadastro ou ativação comprovados |
+| Identidades de abelhas no manifesto consultado | 13 | Registros de identidade em `assets/crypy-bee-registry.v1.json` |
+| Registros individuais de motor nesse manifesto | **0** | O manifesto contém identidades de abelhas, não IDs de motores |
+| Motores ativos verificados | Não auditado | Não inferir atividade a partir de cadastro ou identidade |
+| Vínculos/heartbeats de motor verificados | Não auditado | Exige auditoria dos registros e runtime |
+| Pastas NANOBOT identificadas anteriormente | 1.578 | Contagem preliminar histórica; não é total definitivo nem contagem de motores |
+
+**Regra de contabilidade:** separar sempre (1) motores previstos, (2) motores cadastrados com ID próprio, (3) motores ativos com heartbeat recente e (4) motores testados. Não somar as 13 identidades da Colmeia, os 15 destinatários do registro de apoio, orçamentos de partículas ou pastas NANOBOT como se fossem registros de motores. O manifesto atual de abelhas não é um registro de motores.
+
 ## Conflitos que não podem ser apagados
 
 1. **RGBPW:** `COLMEIA-RGBPW.md` registra 13 s por grupo/65 s por ciclo; a decisão mais recente aprovada pelo usuário é 37,8 s por grupo/189 s por ciclo. A decisão mais recente é o padrão; a especificação antiga fica registrada como divergência histórica.
