@@ -4,6 +4,10 @@ Repositório: `cryptoecrypto/WEB3.1`
 Escopo desta etapa: os 13 HTMLs de `BEE-GRUPOS/` na raiz do repositório.  
 Meta oficial: 13 grupos × 23.013 agentes = **299.169 agentes**.
 
+## Espelhamento dos arquivos
+
+Os mesmos 13 HTMLs aparecem em três caminhos do repositório: `BEE-GRUPOS/`, `web3.1/BEE-GRUPOS/` e `web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/`. A comparação dos 13 SHAs confirmou que os três conjuntos são cópias byte a byte idênticas no branch `main`; portanto, são 13 fontes únicas espelhadas em três diretórios, não 39 implementações independentes. Esta proposta mantém `BEE-GRUPOS/` como diretório canônico da primeira etapa.
+
 ## Regra de integração
 
 - Uma única fonte de configuração global.
