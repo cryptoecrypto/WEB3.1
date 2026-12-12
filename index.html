@@ -17,47 +17,86 @@ aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;
 .box-body{display:none;padding:0 8px 8px}.box.open .box-body{display:block}
 .box-body button{width:100%;display:block;text-align:left;border:1px solid #333;background:#111;color:#fff;padding:8px;border-radius:8px;cursor:pointer;text-transform:lowercase;font-size:12px;margin-bottom:5px}
 .box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
+.menu-subhead{color:#2aff00;font-size:11px;font-weight:700;letter-spacing:1px;padding:10px 3px 6px;border-top:1px solid #244d19;margin-top:7px}
+.menu-group{padding-bottom:3px}
 main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px}
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
+@media(max-width:700px){aside{width:210px;flex-basis:210px}main{margin-left:210px}.topboxes button{font-size:11px;padding:6px 8px}}
 </style></head>
 <body>
 <header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
 <div class="layout">
 <aside>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
-<section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
+<section class="box open">
+<div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div>
+<div class="box-body"><div id="menuSite"></div><div class="menu-subhead">9 INDEX — ACESSO DIRETO</div><div id="indexLinks"></div></div>
+</section>
+<section class="box open">
+<div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>central de módulos, páginas e redes</h3><span>−</span></div>
+<div class="box-body">
+<div class="menu-subhead">PASTAS OFICIAIS — WEB3.1</div><div id="folderMenu" class="menu-group"></div>
+<div class="menu-subhead">REDES E PLATAFORMAS — 9 ACESSOS</div><div id="social" class="menu-group"></div>
+<div class="menu-subhead">COLMEIA — ABELHAS E QUANTUM</div>
+<button type="button" data-src="web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html">CENTRAL DA COLMEIA BEE</button>
+<button type="button" data-src="web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html">PAINEL QUANTUM</button>
+<button type="button" data-src="web3.1/CRYPY-BEE/NANO-CLOCK.html">NANO CLOCK</button>
+</div>
+</section>
 </aside>
 <main>
-<iframe id="view" name="view" src="index.html" title="portal comeia web3.1"></iframe>
+<iframe id="view" name="view" src="about:blank" title="portal comeia web3.1"></iframe>
 <div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
 </main>
 </div>
 <script>
-window.open=function(){return null;};
-document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
 function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
-function openInside(src){view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src));}
-// CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
+function openInside(src){if(!src)return; view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===src));}
+function addButton(parent,label,src){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.src=src;b.addEventListener('click',()=>openInside(src));parent.appendChild(b);return b;}
+function addFolder(parent,name,htmls){const group=document.createElement('div');group.className='menu-group';const h=document.createElement('div');h.className='menu-subhead';h.textContent=name;group.appendChild(h);if(htmls.length){htmls.forEach(([label,path])=>addButton(group,label,path));}else{const b=document.createElement('button');b.type='button';b.textContent='ABRIR PASTA NO GITHUB';b.addEventListener('click',()=>window.open('https://github.com/cryptoecrypto/WEB3.1/tree/main/web3.1/'+encodeURIComponent(name).replace(/%2F/g,'/'),'_blank','noopener'));group.appendChild(b);}parent.appendChild(group);}
 const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
 const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} openInside(src);}); tb.appendChild(b);});
+topList.forEach(([label,src])=>{const b=document.createElement('button');b.type='button';b.dataset.src=src;b.textContent=label;b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(label==='abelhas'){showBees();return;}if(src!=='index.html')openInside(src);});tb.appendChild(b);});
+/* PRIMEIRO MENU: lista original preservada, sem renomear nem reordenar. */
 const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
 const nav=document.getElementById('menuSite');
-menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); nav.appendChild(b);});
-// 9 INDEX — CADA UM DENTRO DA SUA CAIXA
+menu.forEach(([label,src],i)=>{const b=document.createElement('button');b.type='button';b.dataset.src=src;b.textContent=label.toLowerCase();if(i===0)b.classList.add('on');b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();if(src!=='index.html')openInside(src);});nav.appendChild(b);});
+/* As nove páginas já existentes: index.html e index2.html até index9.html. */
 const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
-const pe=document.getElementById('pages');
-pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?'home — ':'página '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
-const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
+const pe=document.getElementById('indexLinks');
+pages.forEach((src,i)=>addButton(pe,'INDEX '+String(i+1).padStart(2,'0')+' — '+src,src));
+/* Segundo menu renomeado: pastas reais e páginas HTML existentes nas pastas. */
+const folders=[
+["ALBUM-CRYPY-ARVORE-DA-VIDA",[["13 IA SENTINELA","web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html"],["WALLPAPER","web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"]]],
+["ART-FIGURE-MARKETPLACE",[["ART FIGURE — ESQUADRÃO SENTINELA","web3.1/ART-FIGURE-MARKETPLACE/ART%20-FIGURE-ESQUAD%C3%83O%20SENTINELA.html"],["ART FIGURE INFINIT","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],["ESQUADRÃO","web3.1/ART-FIGURE-MARKETPLACE/ESQUADR%C3%83O.html"]]],
+["BABY-IA",[["BABY LIVE","web3.1/BABY-IA/BABY%20LIVE.html"],["SSD QUANTUM","web3.1/BABY-IA/SSD-QUANTUM.html"],["BABY HOME","web3.1/BABY-IA/baby-home.html"],["CENTRO BABY","web3.1/BABY-IA/centro.html"],["CHATBOOT BABY IA","web3.1/BABY-IA/chatboot-baby-ia.html"],["COLMEIA QUANTUM IA","web3.1/BABY-IA/comeia-quantum-ia.html"],["MEMORY BOOST BABY","web3.1/BABY-IA/memory-boost-baby.html"],["RELÓGIO MUNDIAL","web3.1/BABY-IA/relogio-mundial.html"]]],
+["BIOGRAFIA",[["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"]]],
+["BLOG",[["BLOG","web3.1/BLOG/BLOG.html"]]],
+["CONTATO",[["CONTATO","web3.1/CONTATO/CONTATO.html"],["CHATBOOT BABY IA","web3.1/CONTATO/chatboot-baby-ia.html"]]],
+["CRYPY-13-CHATBOOTS",[["13 IA SENTINELA","web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html"],["BABY IA AGENTE","web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html"],["BABY IA CONECTADO","web3.1/CRYPY-13-CHATBOOTS/baby-ia-conectado.html"],["CHAT BABY NEXUS","web3.1/CRYPY-13-CHATBOOTS/chat-baby-nexus.html"],["CHAT GLOBAL","web3.1/CRYPY-13-CHATBOOTS/chat-global.html"],["CHAT MUSE","web3.1/CRYPY-13-CHATBOOTS/chat-muse.html"],["COLMEIA QUANTUM IA","web3.1/CRYPY-13-CHATBOOTS/comeia-quantum-ia.html"],["MAPA COLMEIA","web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html"]]],
+["CRYPY-5G",[]],
+["CRYPY-ACADEMY",[["ACADEMIA","web3.1/CRYPY-ACADEMY/academia.html"],["COLMEIA CONHECIMENTO","web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html"],["CURSOS","web3.1/CRYPY-ACADEMY/cursos.html"],["MAPA DE CURSOS","web3.1/CRYPY-ACADEMY/mapa-cursos.html"],["TRILHAS COMPLETAS","web3.1/CRYPY-ACADEMY/trilhas-completas.html"]]],
+["CRYPY-BEE",[["CENTRAL BEE WEB3.1","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],["GRUPO 1 — RED","web3.1/CRYPY-BEE/GRUPO1-R.html"],["GRUPO 2 — GREEN","web3.1/CRYPY-BEE/GRUPO2-G.html"],["GRUPO 3 — BLUE","web3.1/CRYPY-BEE/GRUPO3-B.html"],["GRUPO 4 — CONFIGURAÇÃO","web3.1/CRYPY-BEE/GRUPO4-config.html"],["GRUPO 5 — QUANTUM","web3.1/CRYPY-BEE/GRUPO5-quantum.html"],["NANO CLOCK","web3.1/CRYPY-BEE/NANO-CLOCK.html"],["BEE ADVENTURE","web3.1/CRYPY-BEE/crypy-bee-adventure.html"],["QUANTUM BEE CONTROL","web3.1/CRYPY-BEE/quantum-bee-control.html"]]],
+["CRYPY-COIN",[["CRYPY COIN","web3.1/CRYPY-COIN/Crypy-Coin.html"],["WHITE PAPER COIN","web3.1/CRYPY-COIN/white-paper.html"]]],
+["CRYPY-GAMES-ARCADE",[["CRYPY GAMES — DESAFIOS","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"]]],
+["CRYPY-INFINYT",[["CRYPY INFINYT — O INÍCIO","web3.1/CRYPY-INFINYT/CRYPY%20INFINIT%20O%20IN%C3%8DCIO.html"],["HISTORY","web3.1/CRYPY-INFINYT/HISTORY.html"],["INFINIT","web3.1/CRYPY-INFINYT/INFINIT.html"]]],
+["CRYPY-LEGENDS",[["CRYPY LEGENDS","web3.1/CRYPY-LEGENDS/Crypy%20Legends.html"]]],
+["CRYPY-NEWS",[["CRYPY NEWS MARKET LIVE","web3.1/CRYPY-NEWS/CRYPY%20NEWS%20MARKET%20LIVE.html"],["NEWS MARKET LIVE","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["PAINEL NEWS","web3.1/CRYPY-NEWS/crypy-news-market-painel.html"],["PORTAL CRYPY NEWS","web3.1/CRYPY-NEWS/portal-crypy-news.html"]]],
+["CRYPY-NVIDIA",[]],
+["CRYPY-QUANTUN",[["CRYPY QUANTUM","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],["COLISOR SELADO","web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"],["PAINEL RGB QUANTUM","web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],["SINERGIA QUANTUM","web3.1/CRYPY-QUANTUN/sinergia-quantum.html"]]],
+["ESQUADRÃO-DAS-CORES",[["13 SENTINELAS","web3.1/ESQUADR%C3%83O-DAS-CORES/13%20SENTINELAS.html"],["ESQUADRÃO ESPECIAL HQ","web3.1/ESQUADR%C3%83O-DAS-CORES/ESQUADR%C3%83O%20ESPECIAL%20HQ.html"],["TEAM SENTINELA","web3.1/ESQUADR%C3%83O-DAS-CORES/TEAM%20SENTILENA.html"]]],
+["FUNDO OFICIAL",[]],
+["MUSEU-DIGITAL",[["MUSEU DIGITAL MV","web3.1/MUSEU-DIGITAL/MUSEU%20DIGITAL-MV.html"],["MUSEU DIGITAL LIVE","web3.1/MUSEU-DIGITAL/museu-digital-live.html"]]],
+["NFT-COLLECTION",[["NFT HUB","web3.1/NFT-COLLECTION/nft-hub.html"]]],
+["SOCIAL",[]],
+["WHITEPAPER",[["WHITEPAPER","web3.1/WHITEPAPER/WHITEPAPER.html"]]]
+];
+const fm=document.getElementById('folderMenu');
+folders.forEach(([name,htmls])=>addFolder(fm,name,htmls));
+const social=[["REDE 01 — CRYPY CONECT","index2.html"],["REDE 02 — CRYPY LAND","index3.html"],["REDE 03 — CRYPY BEE","index4.html"],["REDE 04 — CRYPYKUT","index5.html"],["REDE 05 — BABY LIVE","index6.html"],["REDE 06 — CRYPYKUT","index7.html"],["REDE 07 — CRYPY QUEEN","index8.html"],["REDE 08 — BLOCKLAND","index9.html"],["REDE 09 — CRYPY SHOTS","index.html"]];
 const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+social.forEach(([label,src])=>addButton(se,label,src));
 </script>
 </body></html>
