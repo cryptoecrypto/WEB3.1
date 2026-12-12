@@ -1,10 +1,11 @@
 // CAPACIDADE 2 — o servidor é o núcleo operacional. BABY trabalha sobre ele.
-// HTTP puro (node:http), sem dependências, sem allowlist de host: funciona atrás do proxy de preview.
+// HTTP puro (node:http), sem dependências: funciona atrás do proxy de preview.
 import http from 'node:http';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createBaby } from './baby.js';
+import { InternetKnowledge } from './internet-knowledge.js';
 import { LedgerError } from './ledger.js';
 import { PolicyError } from './policy.js';
 
@@ -56,8 +57,9 @@ async function readBody(req) {
   }
 }
 
-export async function createServer({ baby = null, ...overrides } = {}) {
+export async function createServer({ baby = null, knowledge = null, ...overrides } = {}) {
   const b = baby || (await createBaby(overrides));
+  const knowledgeEngine = knowledge || new InternetKnowledge({ memory: b.operationalMemory, audit: b.audit });
   const indexFile = path.join(b.config.projectRoot, 'public', 'index.html');
   const sessions = new Map();
 
@@ -96,7 +98,7 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         return json(res, 200, { ok: true, expiresIn: SESSION_TTL / 1000 });
       }
       if (req.method === 'GET' && p === '/api/dropbox/callback') {
-        const result = await b.dropbox.callback({ code: url.searchParams.get('code'), state: url.searchParams.get('state') });
+        await b.dropbox.callback({ code: url.searchParams.get('code'), state: url.searchParams.get('state') });
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
         return res.end('<!doctype html><meta charset="utf-8"><title>Dropbox conectado</title><p>Dropbox autorizado para a memória BABY. Você pode fechar esta janela.</p>');
       }
@@ -156,6 +158,22 @@ export async function createServer({ baby = null, ...overrides } = {}) {
         }
         return json(res, 200, { ok: true, data });
       }
+      if (req.method === 'GET' && p === '/api/knowledge/status') {
+        if (!requireSession(req, res, sessions)) return;
+        return json(res, 200, { ok: true, knowledge: knowledgeEngine.status() });
+      }
+      if (req.method === 'POST' && p === '/api/knowledge/preview') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        const preview = await knowledgeEngine.preview(body.url);
+        return json(res, 200, { ok: true, preview });
+      }
+      if (req.method === 'POST' && p === '/api/knowledge/approve') {
+        if (!requireSession(req, res, sessions)) return;
+        const body = await readBody(req);
+        const approved = await knowledgeEngine.approve(body.pendingId);
+        return json(res, 200, { ok: true, approved });
+      }
       if (req.method === 'GET' && p === '/api/memory/search') {
         const q = url.searchParams.get('q') || '';
         const limit = Math.min(Number(url.searchParams.get('limit') || 10), 50);
@@ -203,23 +221,30 @@ export async function createServer({ baby = null, ...overrides } = {}) {
           throw err;
         }
       }
-      return json(res, 404, { ok: false, reason: `rota inexistente: ${req.method} ${p}` });
+      return json(res, 404, { ok: false, reason: \`rota inexistente: \${req.method} \${p}\` });
     } catch (err) {
-      const code = err instanceof PolicyError ? 403 : 500;
+      const statusByCode = {
+        INVALID_URL: 400, INVALID_SOURCE_DOCUMENT: 422, EMPTY_SOURCE: 422,
+        URL_HOST_BLOCKED: 403, UNSUPPORTED_CONTENT_TYPE: 415,
+        SOURCE_TOO_LARGE: 413, SOURCE_TIMEOUT: 504, SOURCE_HTTP_ERROR: 502,
+        TOO_MANY_REDIRECTS: 502, RATE_LIMITED: 429,
+        PREVIEW_NOT_FOUND: 404, DUPLICATE_SOURCE_CONTENT: 409,
+      };
+      const code = err instanceof PolicyError ? 403 : (statusByCode[err.code] || 500);
       return json(res, code, { ok: false, code: err.code || 'INTERNAL', reason: err.message });
     }
   });
 
-  return { server, baby: b };
+  return { server, baby: b, knowledge: knowledgeEngine };
 }
 
-const isMain = process.argv[1] && import.meta.url === `file://${path.resolve(process.argv[1])}`;
+const isMain = process.argv[1] && import.meta.url === \`file://\${path.resolve(process.argv[1])}\`;
 if (isMain) {
   const { server, baby } = await createServer();
   const { host, port } = baby.config;
   server.listen(port, host, () => {
-    console.log(`[BABY] núcleo operacional em http://${host}:${port}  (projeto: ${baby.config.projectRoot})`);
-    console.log(`[BABY] MODO REAL ativo — nenhuma capacidade é declarada sem evidência.`);
+    console.log(\`[BABY] núcleo operacional em http://\${host}:\${port}  (projeto: \${baby.config.projectRoot})\`);
+    console.log('[BABY] MODO REAL ativo — nenhuma capacidade é declarada sem evidência.');
   });
   const shutdown = () => server.close(() => process.exit(0));
   process.on('SIGTERM', shutdown);
