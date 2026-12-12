@@ -55,7 +55,7 @@ function gerar(){
   var grd=ctx.createRadialGradient(450,300,0,450,300,650);
   grd.addColorStop(0,corAtual.c); grd.addColorStop(1,"#000");
   ctx.globalAlpha=0.28; ctx.fillStyle=grd; ctx.fillRect(0,0,900,600); ctx.globalAlpha=1;
-  // TODOS OS 299.169 geram a imagem - cada particula assume tom da cor predominante
+  // A amostra visual representa a população lógica de 299.169 agentes - cada particula assume tom da cor predominante
   for(var i=0;i<6000;i++){
     var a=Math.random()*6.28, r=Math.sqrt(Math.random()), x,y;
     if(forma===0){ x=450+Math.cos(a)*r*380; y=300+Math.sin(a)*r*260; }
@@ -74,9 +74,9 @@ function gerar(){
   ctx.font="bold 14px Arial"; ctx.fillStyle=corAtual.c;
   ctx.fillText("COR PREDOMINANTE: "+corAtual.n,450,62);
   ctx.font="12px Arial"; ctx.fillStyle="#fff";
-  ctx.fillText("299.169 NANOBOOTS - EFEITO CAMALEAO + POLVO - NUNCA REPETE",450,580);
+  ctx.fillText("299.169 AGENTES - EFEITO CAMALEAO + POLVO - NUNCA REPETE",450,580);
   ctx.fillText(["GALAXIA","ONDA","13 GRUPOS","EXPLOSAO LIVRE","CORACAO","COLMEIA"][forma],450,565);
-  document.getElementById("cont").textContent="IMAGEM #"+num+" - COR PREDOMINANTE: "+corAtual.n+" - 299.169 NANOBOOTS";
+  document.getElementById("cont").textContent="IMAGEM #"+num+" - COR PREDOMINANTE: "+corAtual.n+" - 299.169 AGENTES";
   document.getElementById("corBox").style.background=corAtual.c;
   var wrap=document.createElement("div"); var img=new Image(); img.src=cv.toDataURL("image/png"); img.onclick=function(){ window.open(this.src); };
   var sp=document.createElement("span"); sp.textContent="#"+num+" - "+corAtual.n; sp.style.color=corAtual.c;
