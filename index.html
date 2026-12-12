@@ -44,14 +44,28 @@ window.open=function(){return null;};
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
 function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
-function openInside(src){if(src!=='index.html'){view.src=src;} document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src));}
-// CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
-const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
-const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} openInside(src);}); tb.appendChild(b);});
+// Os dois menus usam a mesma lista e o mesmo estado de navegação.
 const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
-const nav=document.getElementById('menuSite');
-menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); nav.appendChild(b);});
+let activeNavKey="HOME";
+function openInside(src,key){
+  if(src!=='index.html'){view.src=src;}
+  if(key){activeNavKey=key;}
+  document.querySelectorAll('button[data-nav-key]').forEach(b=>b.classList.toggle('on',b.dataset.navKey===activeNavKey));
+  document.querySelectorAll('button[data-src]').forEach(b=>{if(!b.hasAttribute('data-nav-key')) b.classList.toggle('on',b.dataset.src===src);});
+}
+function buildMainMenu(container){
+  menu.forEach(([label,src])=>{
+    const key=label.replace(/^♾️\\s*/,'').trim();
+    const b=document.createElement('button');
+    b.type='button'; b.dataset.src=src; b.dataset.navKey=key;
+    b.textContent=label.toLowerCase();
+    b.classList.toggle('on',key===activeNavKey);
+    b.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();openInside(src,key);});
+    container.appendChild(b);
+  });
+}
+buildMainMenu(document.getElementById('topboxes'));
+buildMainMenu(document.getElementById('menuSite'));
 // 9 INDEX — CADA UM DENTRO DA SUA CAIXA
 const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
 const pe=document.getElementById('pages');
