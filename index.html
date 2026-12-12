@@ -203,7 +203,7 @@ async function loadRootTree(){
  const host=document.getElementById('repoTree');
  try{
   const [first,second]=await Promise.all([listDirectory(ROOT,1),listDirectory(ROOT,2)]);
-  const entries=first.concat(second);
+  const entries=Array.from(new Map(first.concat(second).map(item=>[item.path,item])).values());
   const filtered=entries.filter(x=>x.type==='dir'?startsUpper(x.name):false);
   filtered.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
   host.replaceChildren();
