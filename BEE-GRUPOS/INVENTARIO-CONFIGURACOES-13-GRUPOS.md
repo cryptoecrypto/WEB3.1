@@ -1,0 +1,50 @@
+# CRYPY — Inventário inicial das configurações dos 13 grupos
+
+Repositório: `cryptoecrypto/WEB3.1`  
+Escopo desta etapa: os 13 HTMLs de `BEE-GRUPOS/` na raiz do repositório.  
+Meta oficial: 13 grupos × 23.013 agentes = **299.169 agentes**.
+
+## Regra de integração
+
+- Uma única fonte de configuração global.
+- Os 13 motores permanecem independentes e preservam suas funções.
+- Configuração global define limites e valores comuns; configuração específica do grupo continua disponível como parâmetro local.
+- Não converter orçamento de partículas em contagem lógica de agentes.
+- Não adicionar 13 líderes ao total oficial de 299.169.
+- Não apagar, substituir ou reformatar os HTMLs originais durante a integração.
+- Nenhum controle pode ser declarado aplicado ao motor sem adaptador e teste funcional.
+
+## Inventário por grupo
+
+| Grupo | HTML | Configurações encontradas |
+|---:|---|---|
+| 1 | GRUPO1-cursor-config-minimo.html | LEGION/SUPER/SAIR DAS 13/VOO SINCRONIZADO/BIG-BANG-BEE; MINIMO/MEDIO/ALTO/NVIDIA; velocidade, tamanho, inatividade, FPS, quantidade de nanobots, holograma/intensidade, núcleo, rastros, aprendizado, evitar repetição, forma, modo de liberação. |
+| 2 | GRUPO2.html | Portal COLMEIA e script LEGION-BEE incorporado; contém bundle grande e conteúdo de portal, requer separação cuidadosa dos parâmetros nativos. |
+| 3 | GRUPO3.html | Canvas RGB; 13 agentes, 13.000 nanobots, taxa de liberação 1.000, velocidade por grupo, LOD/FPS, mouse e ciclo RGB. |
+| 4 | GRUPO4.html | Aplicação/bundle React com dados individuais das abelhas, velocidade, pausa/reação e estados; preservar o modelo nativo. |
+| 5 | GRUPO5.html | Sprites das 13 abelhas, tamanho 28 px, velocidade inicial ±0,6 px/frame, mudança aleatória de direção (1%), limite de tela, hover 1,8× e clique. O HTML contém duplicação e bundle incorporado. |
+| 6 | GRUPO6.html | NANO-CLOCK/relógio e temporização com bundle visual grande. |
+| 7 | GRUPO7.html | Camaleão: leitura/adaptação de cor ambiente, troca e auditoria. |
+| 8 | GRUPO8.html | LUCY: sentinela, alertas, estados de ameaça, simulação de defesa e auditoria. |
+| 9 | GRUPO9.html | Nano Render: 13 grupos, 23.013 por grupo, total 299.169; níveis econômico/avançado/extremo (2.600/6.500/12.000), microfone, música, pausa, concentração/liberação, bandas de áudio, relógio/data e auditoria. |
+| 10 | GRUPO10.html | 13 mini abelhas, 6.000 pontos visuais, agrupar/desagrupar, explodir/concentrar, três escalas, ciclo visual de 2,5 s, mouse/toque e auditoria. |
+| 11 | GRUPO11.html | CRYPY-NANO-RENDER: níveis econômico/avançado/extremo, 2.600/6.500/12.000, microfone, música, pausa, concentração/liberação, graves/médios/agudos, relógio/data e auditoria. |
+| 12 | GRUPO12.html | Camaleão + polvo: gerar imagem, auto ligado, seis formas, 6.000 partículas, 85% tons da cor predominante/15% brilho, camuflagem, galeria e código. |
+| 13 | GRUPO13.html | Calculadora, modo harmônico, aprendizado, nanoboot, auditoria, histórico e visualização de código. |
+
+## Conflitos que não podem ser apagados
+
+1. **RGBPW:** `COLMEIA-RGBPW.md` registra 13 s por grupo/65 s por ciclo; a decisão mais recente aprovada pelo usuário é 37,8 s por grupo/189 s por ciclo. A decisão mais recente é o padrão; a especificação antiga fica registrada como divergência histórica.
+2. **Contagem:** alguns HTMLs exibem 299.182 ao somar 13 líderes. O total oficial permanece 299.169; líderes não são adicionados novamente.
+3. **Partículas:** valores 2.600, 6.000, 6.500, 12.000, 13.000 e 13.182 são parâmetros de renderização/representação em motores diferentes, não uma nova contagem oficial de agentes.
+4. **Bundles grandes:** grupos 2, 4, 5, 6 e 9 contêm bundles incorporados/artefatos grandes. Não reformatar nem substituir esses arquivos durante a primeira integração.
+
+## Arquivos adicionados nesta etapa
+
+- `assets/crypy-hive-global-config.js`: API de configuração, persistência local e evento `CRYPY_HIVE_CONFIG_CHANGE`.
+- `BEE-GRUPOS/PAINEL-CONFIG-GLOBAL.html`: painel de leitura/edição do padrão global.
+- `BEE-GRUPOS/INVENTARIO-CONFIGURACOES-13-GRUPOS.md`: inventário e divergências.
+
+## Estado real
+
+A API e o painel fornecem o contrato global e permitem editar/salvar o padrão no navegador. **Os 13 motores ainda precisam receber adaptadores individuais** para consumir e aplicar cada parâmetro; até essa etapa e seus testes, não declarar sincronização operacional concluída.
