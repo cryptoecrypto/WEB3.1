@@ -409,7 +409,7 @@ export default function App(){
       {/* Legenda dos 13 grupos */}
       <div className="relative z-10 mt-auto px-3 sm:px-5 pb-2 flex flex-wrap gap-x-3 gap-y-1 pointer-events-none" aria-label="13 grupos da Colmeia">
         {GROUPS.map(g=>(
-          <span key={g.id} className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-neutral-200"><span className="inline-block h-2 w-2 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />{g.name}<span className="text-neutral-500 font-normal">23.013 agentes</span></span>
+          <span key={g.id} className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-neutral-200"><span className="inline-block h-2 w-2 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />{g.name}<span className="text-neutral-500 font-normal">229.169 agentes</span></span>
         ))}
       </div>
 
@@ -471,7 +471,7 @@ export default function App(){
               </div>
 
               <div className="mt-4 rounded-xl border border-[#262626] p-3 text-[12px] leading-relaxed [overflow-wrap:anywhere]">
-                <p>13 grupos × 23.013 agentes = <strong className="tabular-nums">{fmt(TOTAL_AGENTS)}</strong> agentes no total</p>
+                <p>13 grupos × 229.169 agentes = <strong className="tabular-nums">{fmt(TOTAL_AGENTS)}</strong> agentes no total</p>
                 <p className="mt-1">Alocados neste renderizador: <strong className="tabular-nums">{fmt(materializedPerGroup*GROUPS.length)}</strong> · meta: {fmt(TOTAL_AGENTS)}</p>
                 <p className="mt-1 text-neutral-400">A auditoria lê o tamanho dos buffers criados; não simula a contagem com temporizadores. A amostragem visual continua configurável por nível.</p>
               </div>
