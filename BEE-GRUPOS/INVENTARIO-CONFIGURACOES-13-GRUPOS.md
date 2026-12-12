@@ -52,6 +52,32 @@ Os mesmos 13 HTMLs aparecem em três caminhos do repositório: `BEE-GRUPOS/`, `w
 
 **Regra de contabilidade:** separar sempre (1) motores previstos, (2) motores cadastrados com ID próprio, (3) motores ativos com heartbeat recente e (4) motores testados. Não somar as 13 identidades da Colmeia, os 15 destinatários do registro de apoio, orçamentos de partículas ou pastas NANOBOT como se fossem registros de motores. O manifesto atual de abelhas não é um registro de motores.
 
+## Auditoria numérica e bloqueio de resposta (12/12/2026)
+
+Padrão canônico: **13 grupos × 23.013 agentes = 299.169 agentes**; **13 abelhas principais × 13 motores = 169 motores previstos**. O total oficial não adiciona 13 líderes novamente. Orçamento de partículas continua separado da contagem lógica.
+
+| Grupo | Resultado da leitura do HTML | Estado do manifesto |
+|---:|---|---|
+| 1 | Modos legados 8.977 e 13.728 | BLOQUEADO — divergência |
+| 2 | Modelos legados 8.977 e 13.728 | BLOQUEADO — divergência |
+| 3 | Sem declaração legível suficiente da contagem lógica | PENDENTE |
+| 4 | Sem declaração legível suficiente da contagem lógica | PENDENTE |
+| 5 | Sem declaração legível suficiente da contagem lógica | PENDENTE |
+| 6 | Declara 23.013 no núcleo; total global não comprovado | PENDENTE |
+| 7 | Rotina soma 23.013 × 13 = 299.169 | APROVADO POR DECLARAÇÃO |
+| 8 | Rotina soma 23.013 × 13 = 299.169 | APROVADO POR DECLARAÇÃO |
+| 9 | Exibe 299.182 ao somar 13 líderes | BLOQUEADO — divergência |
+| 10 | Auditoria exibe 299.182 | BLOQUEADO — divergência |
+| 11 | Cabeçalho/auditoria exibem 299.182 | BLOQUEADO — divergência |
+| 12 | Declara 299.169 como população lógica | APROVADO POR DECLARAÇÃO |
+| 13 | Exibe 299.182 como total geral | BLOQUEADO — divergência |
+
+### Gate de resposta — cobertura parcial
+
+Foi criado o manifesto `assets/crypy-hive-group-gate.v1.json` e o verificador `assets/crypy-hive-group-gate.v1.js`. A proteção fail-closed foi inserida em 10 dos 13 HTMLs da pasta canônica `BEE-GRUPOS/`: grupos 1, 3, 4 e 7–13. Os grupos 2, 5 e 6 são bundles grandes e a atualização falhou no conector; permanecem sem gate. As cópias espelhadas também não foram atualizadas. Portanto, **a regra ainda não está garantida em todos os arquivos**.
+
+Os grupos 7, 8 e 12 estão liberados apenas pela consistência das declarações lidas; isso não comprova execução real de 23.013 instâncias. Os grupos pendentes e divergentes permanecem bloqueados nos HTMLs em que o gate foi instalado. Testes em navegador, heartbeat, vínculos de motor e execução real ainda não foram validados.
+
 ## Conflitos que não podem ser apagados
 
 1. **RGBPW:** `COLMEIA-RGBPW.md` registra 13 s por grupo/65 s por ciclo; a decisão mais recente aprovada pelo usuário é 37,8 s por grupo/189 s por ciclo. A decisão mais recente é o padrão; a especificação antiga fica registrada como divergência histórica.
