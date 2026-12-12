@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY • MENU DOS 13 CURSORES</title>
+<style>
+:root{color-scheme:dark;--g:#00ff41;--bg:#030604;--panel:#09110b;--line:#174b22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#d9ffe0;font:14px/1.45 Arial,sans-serif}
+header{padding:18px clamp(14px,3vw,34px);border-bottom:1px solid var(--line);background:#050a06}
+.brand{color:var(--g);font-weight:800;letter-spacing:2px}.sub{color:#91b99a;font-size:12px}
+main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
+h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px;color:var(--g)}
+h2{font-size:15px;margin:0 0 10px;color:var(--g)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.card{background:#050906;border:1px solid #193d20;border-radius:9px;padding:11px;text-align:left;color:#d9ffe0;cursor:pointer;min-height:105px}
+.card:hover,.card[aria-pressed=true]{border-color:var(--g);background:#0b1b0e;outline:1px solid #00ff4140}
+.card strong{display:block;color:var(--g);font-size:14px;margin-bottom:3px}.card small{display:block;color:#a5c5ab}
+.tag{display:inline-block;margin-top:7px;border:1px solid #426c49;border-radius:20px;padding:2px 7px;font-size:10px;color:#c2eac9}
+.tag.adapt{border-color:#a67c23;color:#ffd778}
+#preview{width:100%;height:310px;display:block;background:#000;border:1px solid #1d5327;border-radius:8px;touch-action:pan-y}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stat{background:#050906;border:1px solid #1b4523;border-radius:7px;padding:6px 9px;font-size:11px}
+.stat b{color:var(--g)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button.action{background:#07140a;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:8px 12px;cursor:pointer}
+.note{color:#a6c4aa;font-size:12px}.baby{color:var(--g);font-weight:bold}.quality{color:#b9f6c2}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#preview{height:260px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">CRYPY • COLMEIA DIGITAL</div><div class="sub">BABY I.A. 👶💚 • Conhecimento que Protege</div></header>
+<main>
+<section class="panel">
+<h1>13 TIMES • 13 CURSORES</h1>
+<p class="note">Selecione um TIME. Cada cartão preserva a identidade e o comportamento descrito no mapa de 12/12/2026. As adaptações estão identificadas.</p>
+<div class="cards" id="cards">
+<button class="card" data-id="1" aria-pressed="false"><strong>TIME 01 — LABORATÓRIO LEGION</strong><small>13 hosts seguem o ponteiro; após 3 s parado, libera o enxame. Movimento reabsorve.</small><span class="tag">LEGION • SUPER • BIG-BANG-BEE</span></button>
+<button class="card" data-id="2" aria-pressed="false"><strong>TIME 02 — PORTAL LEGION-BEE</strong><small>Overlay leve acompanha o ponteiro; ociosidade libera e movimento reabsorve.</small><span class="tag">OVERLAY • 60 FPS</span></button>
+<button class="card" data-id="3" aria-pressed="false"><strong>TIME 03 — ENXAME RGB</strong><small>Segue o ponteiro; após 1 s libera 13.000 nanobots RGB. LOD automático.</small><span class="tag">RGB • LOD AUTOMÁTICO</span></button>
+<button class="card" data-id="4" aria-pressed="false"><strong>TIME 04 — FICHAS VIVAS</strong><small>Reação ao ponteiro e personalidade individual. Selecione para abrir a ficha demonstrativa.</small><span class="tag">DOM • AB-01…AB-13</span></button>
+<button class="card" data-id="5" aria-pressed="false"><strong>TIME 05 — COLISOR ORBITAL</strong><small>Grupo original autônomo, sem cursor de enxame. Prévia adaptada para órbitas em torno do ponteiro.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
+<button class="card" data-id="6" aria-pressed="false"><strong>TIME 06 — RELÓGIO QUE SEGUE</strong><small>Relógio original autônomo, sem handler de ponteiro. Prévia adaptada para acompanhar o cursor.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
+<button class="card" data-id="7" aria-pressed="false"><strong>TIME 07 — CAMALEÃO</strong><small>13 centros em círculo ao redor do cursor suavizado; cores adaptam ao ambiente.</small><span class="tag">8 AMBIENTES • TOQUE</span></button>
+<button class="card" data-id="8" aria-pressed="false"><strong>TIME 08 — DEFESA LUCY</strong><small>Círculo sentinela, radar varrendo e linhas de defesa convergentes.</small><span class="tag">LUCY • RADAR</span></button>
+<button class="card" data-id="9" aria-pressed="false"><strong>TIME 09 — NANO-RENDER</strong><small>Fluxo de partículas reage ao ponteiro normalizado; render econômico na prévia.</small><span class="tag">PARTÍCULAS • ECONÔMICO</span></button>
+<button class="card" data-id="10" aria-pressed="false"><strong>TIME 10 — ENXAME BÁSICO</strong><small>Grade 5×3 segue mouse/toque; agrupar e explodir alteram a formação.</small><span class="tag">GRADE 5×3</span></button>
+<button class="card" data-id="11" aria-pressed="false"><strong>TIME 11 — ÁGUA</strong><small>Partículas são empurradas pelo cursor; concentrar e soltar mudam o fluxo.</small><span class="tag">REPULSÃO • FLUXO</span></button>
+<button class="card" data-id="12" aria-pressed="false"><strong>TIME 12 — PINCEL CAMALEÃO</strong><small>Gerador original por botão/auto, sem cursor. Prévia adaptada como pincel procedural.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
+<button class="card" data-id="13" aria-pressed="false"><strong>TIME 13 — HARMONIA QUE SEGUE</strong><small>Fundo harmônico original autônomo. Prévia adaptada para centro harmônico seguir o cursor.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
+</div>
+</section>
+<aside class="panel">
+<h2>PRÉVIA INTERATIVA</h2>
+<div class="baby" id="selected">BABY acompanha a seleção • escolha um TIME</div>
+<canvas id="preview" aria-label="Prévia interativa do cursor escolhido"></canvas>
+<div class="stats"><div class="stat">TIME: <b id="time">—</b></div><div class="stat">CURSOR: <b id="cursor">—</b></div><div class="stat">QUALIDADE: <b>MINÍMA</b></div></div>
+<p id="description" class="note">Mova o mouse ou toque na área de prévia para experimentar o cursor escolhido.</p>
+<div class="actions"><button class="action" id="group">AGRUPAR</button><button class="action" id="release">SOLTAR</button><button class="action" id="reset">REINICIAR PRÉVIA</button></div>
+<p class="note quality">TRAVA DE PERFORMANCE DA PRÉVIA: DPR 1, sem shadowBlur, piscina fixa de 260 pontos, sem criação/destruição de partículas durante a animação. A prévia não altera os arquivos dos grupos.</p>
+<p class="note">Escolha salva neste navegador em <code>localStorage</code> como <code>crypy-cursor-escolhido</code>.</p>
+</aside>
+</main>
+<script>
+(()=> {
+'use strict';
+const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d',{alpha:false});
+const $=id=>document.getElementById(id), cards=[...document.querySelectorAll('.card')];
+const names={1:'Laboratório LEGION',2:'Portal LEGION-BEE',3:'Enxame RGB',4:'Fichas vivas',5:'Colisor orbital (adaptação)',6:'Relógio que segue (adaptação)',7:'Camaleão',8:'Defesa LUCY',9:'NANO-RENDER',10:'Enxame básico',11:'Água',12:'Pincel camaleão (adaptação)',13:'Harmonia que segue (adaptação)'};
+const desc={1:'13 hosts perseguem o ponteiro. Parado por 3 segundos, o enxame se libera; ao mover, é reabsorvido.',2:'Overlay leve que acompanha o ponteiro. A ociosidade libera; o movimento reabsorve.',3:'O enxame RGB se solta após 1 segundo sem movimento. A prévia mantém uma amostra leve do comportamento.',4:'As fichas reagem ao ponteiro; clique na prévia para alternar a ficha demonstrativa.',5:'Adaptação visual: órbitas do colisor autônomo usam o ponteiro como centro de referência.',6:'Adaptação visual: relógio autônomo desloca seu centro em direção ao ponteiro.',7:'13 centros giram em círculo; partículas trocam de cor conforme oito ambientes simulados.',8:'Sentinela LUCY com radar varrendo e linhas de defesa convergentes.',9:'Fluxo de partículas acompanha o ponteiro em modo econômico.',10:'Grade 5×3; AGRUPAR concentra e SOLTAR espalha a formação.',11:'O ponteiro repele as partículas como água; AGRUPAR/SOLTAR mudam a concentração.',12:'Adaptação visual: o ponteiro funciona como pincel que semeia pontos de cor procedural.',13:'Adaptação visual: centro de harmonia desloca-se suavemente com o ponteiro.'};
+let selected=Number(localStorage.getItem('crypy-cursor-escolhido'))||1;
+let W=1,H=1,mx=.5,my=.5,sx=.5,sy=.5,lastMove=performance.now(),released=false,grouped=false,phase=0,frame=0;
+const P=Array.from({length:260},(_,i)=>({x:Math.random(),y:Math.random(),vx:0,vy:0,a:i/260*Math.PI*2,seed:Math.random(),h:i/260*360}));
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));canvas.width=W;canvas.height=H;}
+function choose(n){selected=n;localStorage.setItem('crypy-cursor-escolhido',String(n));cards.forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.id)===n)));$('selected').textContent='👶💚 BABY • '+names[n];$('time').textContent=String(n).padStart(2,'0');$('cursor').textContent=names[n];$('description').textContent=desc[n];reset();}
+function reset(){P.forEach(p=>{p.x=Math.random();p.y=Math.random();p.vx=p.vy=0;});released=false;grouped=false;lastMove=performance.now();}
+function pointer(e){const r=canvas.getBoundingClientRect();const p=e.touches?e.touches[0]:e;mx=Math.max(0,Math.min(1,(p.clientX-r.left)/r.width));my=Math.max(0,Math.min(1,(p.clientY-r.top)/r.height));lastMove=performance.now();if(released)released=false;}
+canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerdown',e=>{pointer(e);if(selected===4)phase+=1;});
+cards.forEach(c=>c.addEventListener('click',()=>choose(Number(c.dataset.id))));
+$('group').onclick=()=>{grouped=true;released=false;};$('release').onclick=()=>{grouped=false;released=true;};$('reset').onclick=reset;
+function draw(){requestAnimationFrame(draw);frame++;phase+=.012;const idle=(performance.now()-lastMove)/1000;if((selected===1||selected===2)&&idle>=3)released=true;if(selected===3&&idle>=1)released=true;
+sx+=(mx-sx)*.04;sy+=(my-sy)*.04;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+const cx=sx*W,cy=sy*H,env=Math.floor(frame/480)%8;
+for(let i=0;i<P.length;i++){const p=P[i],ang=p.a+phase*(.4+(i%13)*.015),ring=.07+(i%13)*.009;let tx=cx,ty=cy;
+if(selected===7||selected===8||selected===5||selected===6||selected===13){tx=cx+Math.cos(ang)*ring*W;ty=cy+Math.sin(ang)*ring*H;}
+else if(selected===10&&grouped){tx=cx+(i%15-7)*3;ty=cy+(Math.floor(i/15)-8)*3;}
+else if(selected===4){tx=cx+Math.cos(ang)*(.035+(i%7)*.004)*W;ty=cy+Math.sin(ang)*(.035+(i%7)*.004)*H;}
+else if(selected===12){tx=cx+Math.cos(i*2.4+phase)*((i%9)*4);ty=cy+Math.sin(i*2.4+phase)*((i%9)*4);}
+else if(selected===10){tx=(.2+(i%5)*.15)*W;ty=(.25+Math.floor(i/5)%3*.22)*H;}
+if(!released&&!grouped&&(selected===1||selected===2||selected===3||selected===9)){tx=cx+Math.cos(ang)*((i%13)*2);ty=cy+Math.sin(ang)*((i%13)*2);}
+if(selected===11||released||(!grouped&&selected===10)){const dx=p.x*W-cx,dy=p.y*H-cy,d=Math.hypot(dx,dy)||1;if(d<95){p.vx+=dx/d*.12;p.vy+=dy/d*.12;}}
+p.vx+=(tx-p.x*W)*.0018;p.vy+=(ty-p.y*H)*.0018;p.vx*=.965;p.vy*=.965;p.x+=p.vx/W;p.y+=p.vy/H;
+if(p.x<0||p.x>1)p.vx*=-.8;if(p.y<0||p.y>1)p.vy*=-.8;p.x=Math.max(0,Math.min(1,p.x));p.y=Math.max(0,Math.min(1,p.y));
+let color='#00ff41';if(selected===3||selected===7||selected===12)color='hsl('+((p.h+env*45+frame*.15)%360)+' 95% 60%)';else if(selected===8)color='#ff465d';else if(selected===4)color=['#ffc400','#ff6a00','#00ff41'][i%3];
+const size=selected===1||selected===2?.9:1.15;ctx.globalAlpha=.35+(i%5)*.1;ctx.fillStyle=color;ctx.fillRect(p.x*W,p.y*H,size,size);
+}
+ctx.globalAlpha=1;
+if(selected===8){ctx.strokeStyle='rgba(255,50,70,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*.3,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,Math.min(W,H)*.3,phase*2,phase*2+.55);ctx.closePath();ctx.stroke();}
+if(selected===7){ctx.strokeStyle='rgba(0,255,65,.18)';ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*.16,0,Math.PI*2);ctx.stroke();}
+ctx.fillStyle='#00ff41';ctx.fillRect(cx-2,cy-2,4,4);
+}
+addEventListener('resize',resize);resize();choose(selected);draw();
+})();
+</script>
+</body></html>
