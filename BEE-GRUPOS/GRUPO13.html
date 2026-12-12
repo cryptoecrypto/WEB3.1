@@ -34,7 +34,7 @@ button.verde{background:#00FF41;color:#000}button.roxo{background:#7B2FFF;color:
 <button id="harmBtn" onclick="toggleHarm()" style="grid-column:span 4">🌬️ HARMONIA: LIGADA - TODAS AS PARTICULAS JUNTAS</button>
 </div>
 <div id="reais"><b>VALORES REAIS - TRAVADOS:</b><br>
-13 GRUPOS<br>23.013 POR GRUPO<br>13 x 23.013 = <b>299.169</b><br>299.169 + 13 = <b>299.182 TOTAL</b><br>13 x 13 = <b>169</b> | 13 x 13 x 13 = <b>2.197</b> | 169 x 100 = <b>16.900</b><br><span id="status">✅ AUDITORIA: AGUARDANDO</span>
+13 GRUPOS<br>23.013 AGENTES POR GRUPO<br>13 x 23.013 = <b>299.169 AGENTES</b><br>169 ABELHAS OFICIAIS + 299.000 NANOBOOTS = <b>299.169 TOTAL</b><br><span id="status">✅ AUDITORIA: AGUARDANDO</span>
 </div>
 <div id="hist"><b>HISTORICO - APRENDIZADO</b><br><span id="histList">Nenhuma conta ainda.</span></div>
 <div id="codigo"></div>
@@ -72,7 +72,7 @@ animBg();
 function toggleHarm(){ harm=!harm; document.getElementById("harmBtn").textContent=harm?"🌬️ HARMONIA: LIGADA - TODAS AS PARTICULAS JUNTAS":"🌬️ HARMONIA: DESLIGADA"; document.getElementById("aprend").textContent="🧠 APRENDIZADO: "+aprendidas+" CONTAS - MEMORIA: "+Object.keys(memoria).length+" - HARMONIA: "+(harm?"LIGADA":"DESLIGADA"); }
 // CALCULADORA - MESMA, NAO MUDOU
 var exp="",hist=[],memoria={},aprendidas=0;
-var REAIS={grupos:13,porGrupo:23013,total:299169,totalComLideres:299182,secundarios:169};
+var REAIS={grupos:13,abelhasOficiaisPorGrupo:13,nanobootsPorGrupo:23000,porGrupo:23013,totalAbelhas:169,totalNanoboots:299000,totalAgentes:299169};
 function fmt(n){ if(!isFinite(n)) return "ERRO"; return n.toLocaleString("pt-BR",{maximumFractionDigits:6}); }
 function add(v){ exp+=v; document.getElementById("exp").textContent=exp; }
 function limpar(){ exp=""; document.getElementById("exp").textContent="TOQUE NOS BOTOES OU DIGITE"; document.getElementById("res").textContent="0"; }
@@ -86,7 +86,7 @@ function calc(){
   catch(e){ document.getElementById("res").textContent="ERRO"; }
 }
 function nanoboot(){
-  var contas=["13 x 23.013 = 299.169 nanoboots","299.169 + 13 = 299.182 total","13 x 13 = 169 secundarios","13 x 13 x 13 = 2.197 nanobots","169 x 100 = 16.900 nanobees","299.169 / 13 = 23.013 por grupo"];
+  var contas=["13 grupos x (13 abelhas + 23.000 nanoboots) = 299.169 agentes","169 abelhas oficiais","299.000 nanoboots","23.013 agentes por grupo","299.169 / 13 = 23.013 por grupo"];
   var c=contas[Math.floor(Math.random()*contas.length)];
   document.getElementById("exp").textContent="NANOBOOT REAL: "+c; document.getElementById("res").textContent=c; registra("🐝 "+c);
 }
