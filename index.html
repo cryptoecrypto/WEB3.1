@@ -32,7 +32,7 @@ iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
 </style></head>
 <body>
-<header><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteMenu" aria-expanded="false">☰ MENU</button><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<header><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteMenu" aria-expanded="true">✕ FECHAR</button><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
 <div class="layout">
 <aside id="siteMenu">
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>árvore de portais</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
@@ -44,14 +44,14 @@ iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 <section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
 </aside>
 <main>
-<iframe id="view" name="view" src="web3.1/CRYPY-INFINYT/CRYPY%20INFINIT%20O%20INÍCIO.html" title="portal comeia web3.1"></iframe>
+<iframe id="view" name="view" src="web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html" title="portal comeia web3.1"></iframe>
 <div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
 </main>
 </div>
 <script>
 const view=document.getElementById('view');
 const menuToggle=document.getElementById('menuToggle');
-document.body.classList.add('menu-collapsed');
+/* HOME inicia com o menu visível. */
 menuToggle.addEventListener('click',()=>{
   const collapsed=document.body.classList.toggle('menu-collapsed');
   menuToggle.setAttribute('aria-expanded',String(!collapsed));
