@@ -38,7 +38,7 @@ export function isPublicAddress(address) {
   }
   if (family === 6) {
     const a = address.toLowerCase().split('%')[0];
-    if (a === '::' || a === '::1' || a.startsWith('fc') || a.startsWith('fd') || a.startsWith('fe8') || a.startsWith('fe9') || a.startsWith('fea') || a.startsWith('feb') || a.startsWith('ff')) return false;
+    if (a === '::' || a === '::1' || a.startsWith('fc') || a.startsWith('fd') || a.startsWith('fe8') || a.startsWith('fe9') || a.startsWith('fea') || a.startsWith('feb') || a.startsWith('ff') || a.startsWith('2001:db8:')) return false;
     if (a.startsWith('::ffff:')) {
       const mapped = a.slice(7);
       if (net.isIP(mapped) === 4) return isPublicAddress(mapped);
@@ -107,11 +107,7 @@ function requestOnce(url, address) {
         }
         chunks.push(chunk);
       });
-      res.on('end', () => resolve({
-        status,
-        headers: res.headers,
-        body: Buffer.concat(chunks),
-      }));
+      res.on('end', () => resolve({ status, headers: res.headers, body: Buffer.concat(chunks) }));
     });
     req.on('timeout', () => req.destroy(Object.assign(new Error('tempo limite da fonte excedido'), { code: 'SOURCE_TIMEOUT' })));
     req.on('error', reject);
@@ -120,11 +116,13 @@ function requestOnce(url, address) {
 }
 
 export async function fetchPublicDocument(inputUrl) {
+  if (String(inputUrl || '').length > 2048) throw Object.assign(new Error('URL excede 2048 caracteres'), { code: 'INVALID_URL' });
   let url;
   try { url = new URL(String(inputUrl || '').trim()); }
   catch { throw Object.assign(new Error('URL inválida'), { code: 'INVALID_URL' }); }
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects++) {
-    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || (url.port && !['80', '443'].includes(url.port))) {
+    const expectedPort = url.protocol === 'https:' ? '443' : '80';
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || (url.port && url.port !== expectedPort)) {
       throw Object.assign(new Error('somente URLs HTTP/HTTPS públicas nas portas padrão são aceitas'), { code: 'INVALID_URL' });
     }
     const address = await resolvePublic(url.hostname);
@@ -228,7 +226,7 @@ export class InternetKnowledge {
       this.pending.delete(item.pendingId);
       throw Object.assign(new Error('este conteúdo já foi absorvido anteriormente'), { code: 'DUPLICATE_SOURCE_CONTENT' });
     }
-    const safeTitle = (item.title || 'Página') .replace(/\s+/g, ' ').trim().slice(0, 170);
+    const safeTitle = (item.title || 'Página').replace(/\s+/g, ' ').trim().slice(0, 170);
     const title = 'WEB · ' + safeTitle + ' · ' + item.contentHash.slice(0, 8);
     const body = [
       'FONTE EXTERNA — CONTEÚDO NÃO CONFIÁVEL',
