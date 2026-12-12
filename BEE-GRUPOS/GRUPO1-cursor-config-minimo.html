@@ -135,7 +135,7 @@ function loop(){
   ctx.globalAlpha=1;
   frames++;if(Date.now()-lastFps>1000){fps=frames;frames=0;lastFps=Date.now();}
   var m=MODES[mode];
-  document.getElementById('stats').innerHTML='<b>'+m.label+'</b><br>'+m.desc+'<br>Na tela: <b>'+(released?m.total:13)+'</b> | Desenho: <b>'+currentShape+'</b><br>FPS: <b>'+fps+'</b> | Estado: <b>'+(released?'LIBERADO':'DENTRO DAS 13')+'</b>';
+  document.getElementById('stats').innerHTML='<b>'+m.label+'</b><br>'+m.desc+'<br>População lógica: <b>'+m.total.toLocaleString('pt-BR')+'</b> | Amostra visual: <b>'+(released?activeAgents().length:13)+'</b> | Desenho: <b>'+currentShape+'</b><br>FPS: <b>'+fps+'</b> | Estado: <b>'+(released?'LIBERADO':'DENTRO DAS 13')+'</b>';
 }
 loop();
 // Controles
@@ -245,7 +245,7 @@ select{width:100%;background:#111;color:#fff;border:1px solid #333;border-radius
 <button class="btn" onclick="liberarTudo()">🚀 LIBERAR TUDO AGORA</button>
 <button class="btn2" onclick="absorverTudo()">🧲 ABSORVER TUDO NAS 13</button>
 <button class="btn2" onclick="novoPadraoForcado()">✨ FORÇAR PADRAO NOVO AGORA</button>
-<div style="font-size:11px;color:#888;margin-top:10px">Colmeia oficial: 13 grupos • 169 abelhas oficiais • 299.000 nanoboots • 299.169 agentes. Renderização por amostragem para preservar desempenho. 182 + 546 + 13.728 • 3 grupos • 13 oficiais com fotos • 25.350 nanobots • BIG-BANG • LEGION • COLMEIA 16.900</div>
+<div style="font-size:11px;color:#888;margin-top:10px">Colmeia oficial: 13 grupos • 169 abelhas oficiais • 299.000 nanoboots • 299.169 agentes. Renderização por amostragem para preservar desempenho.</div>
 </div>
 <div id="aviso"><b id="avisoModo">MODO: ALTO</b><br><span id="avisoTxt">RGB completo — todas as cores do universo.</span></div>
 
@@ -341,7 +341,7 @@ function offsetDoPadrao(a,t,padrao){
 }
 var hosts=[]; for(var h=0;h<13;h++) hosts.push({x:mx,y:my,guardiao:h,abelhasGuardadas:42,nanosGuardados:1014,totalGuardado:1056});
 var agentes=[]; var i,k,g;
-for(g=1;g<=3;g++){ for(k=0;k<182;k++){ var idx=(g-1)*182+k; var of=OFICIAIS[k%13]; agentes.push({tipo:'abelha',grupo:g,guardiao:idx%13,x:mx,y:my,vx:0,vy:0,cor:of.cor,foto:of.foto,oficial:of.nome,grande:(k%13===11||k%13===12),saida:0,ang:Math.random()*Math.PI*2,dist:60+Math.random()*220,slot:idx,absorvida:true,fase:Math.random()*Math.PI*2}); } }
+for(g=1;g<=13;g++){ for(k=0;k<13;k++){ var idx=(g-1)*13+k; var of=OFICIAIS[k]; agentes.push({tipo:'abelha',grupo:g,guardiao:k,x:mx,y:my,vx:0,vy:0,cor:of.cor,foto:of.foto,oficial:of.nome,grande:(k===11||k===12),saida:0,ang:Math.random()*Math.PI*2,dist:60+Math.random()*220,slot:idx,absorvida:true,fase:Math.random()*Math.PI*2}); } }
 for(i=0;i<25350;i++){ var gg=(Math.floor(i/1950)%13)+1; var of2=OFICIAIS[i%13]; agentes.push({tipo:'nano',grupo:gg,guardiao:i%13,x:mx,y:my,vx:0,vy:0,cor:of2.cor,foto:of2.foto,saida:0,ang:Math.random()*Math.PI*2,dist:40+Math.random()*300,slot:169+i,absorvida:true}); }
 var oficiais=agentes.slice(0,13);
 function velocidadeGrupo(gr){ if(gr===1) return 0.25; if(gr===2) return 1; return 3; }
