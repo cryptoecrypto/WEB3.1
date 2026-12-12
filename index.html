@@ -105,6 +105,68 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
     width: calc(100% - 84px) !important;
   }
 }
+
+/* CONTROLES R/B — recolher o conteúdo dentro da própria caixa lateral */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1100px) {
+  .layout > aside {
+    position: fixed !important;
+    top: 88px !important;
+    height: calc(100vh - 88px) !important;
+    box-sizing: border-box !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    flex: 0 0 42px !important;
+    padding: 46px 5px 8px !important;
+    overflow: hidden !important;
+    transition: width .22s ease, min-width .22s ease, max-width .22s ease !important;
+    z-index: 1000 !important;
+  }
+  .layout > aside:not(.mobile-expanded) > .box {
+    display: none !important;
+  }
+  .layout > aside > .mobile-menu-toggle {
+    display: block !important;
+    position: absolute !important;
+    top: 7px !important;
+    left: 5px !important;
+    right: 5px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 34px !important;
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    z-index: 1001 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer !important;
+  }
+  .layout > aside.mobile-expanded {
+    width: min(84vw, 340px) !important;
+    min-width: min(84vw, 340px) !important;
+    max-width: min(84vw, 340px) !important;
+    flex: 0 0 min(84vw, 340px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-shadow: 0 0 22px #000 !important;
+  }
+  .layout > aside.mobile-expanded > .box {
+    display: block !important;
+  }
+  .layout > aside.mobile-expanded > .mobile-menu-toggle {
+    width: calc(100% - 10px) !important;
+    min-width: 0 !important;
+  }
+  .layout > main {
+    margin-left: 42px !important;
+    margin-right: 42px !important;
+    width: calc(100% - 84px) !important;
+  }
+}
+@media (max-width: 640px) {
+  .layout > aside { top: 82px !important; height: calc(100vh - 82px) !important; }
+}
+
 </style></head>
 <body>
 <header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
