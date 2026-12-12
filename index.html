@@ -35,7 +35,27 @@ aside.mirror-right .box-body button:hover,
 aside.mirror-right .box-body button.on{background:#168bff!important;border-color:#168bff!important;color:#001126!important}
 
 @media(max-width:1000px){aside{width:190px;flex-basis:190px}main{margin-left:190px;margin-right:190px}}
-@media(max-width:640px){aside{width:44vw;flex-basis:44vw;padding:6px 4px}aside .box-head{padding:7px 6px}aside .box-head h3{font-size:10px}aside .box-body{padding:0 4px 5px}aside .box-body button{font-size:10px;padding:6px 5px}main{margin-left:44vw;margin-right:44vw}header h1{font-size:15px}.topboxes button{font-size:10px;padding:6px 8px}}
+@media(max-width:640px){
+  header{padding:6px 4px}
+  header h1{font-size:14px}
+  .topboxes{gap:4px;margin-top:5px}
+  .topboxes button{font-size:10px;padding:5px 7px}
+  .layout{padding-top:82px}
+  aside{width:38px;flex-basis:38px;padding:42px 4px 8px;height:calc(100vh - 82px);top:82px;overflow-x:hidden;transition:width .2s ease}
+  aside.mobile-collapsed{width:38px;flex-basis:38px}
+  aside.mobile-collapsed .box{display:none}
+  aside.mobile-expanded{width:min(82vw,320px);flex-basis:min(82vw,320px);overflow-y:auto;overflow-x:hidden;z-index:45;box-shadow:0 0 22px #000}
+  aside.mobile-expanded .box{display:block}
+  aside .box-head{padding:7px 6px}
+  aside .box-head h3{font-size:11px}
+  aside .box-body{padding:0 4px 5px}
+  aside .box-body button{font-size:10px;padding:7px 5px}
+  main{margin-left:38px;margin-right:38px;width:calc(100% - 76px)}
+  aside .mobile-menu-toggle{position:absolute;top:7px;left:4px;right:4px;width:30px;min-height:32px;padding:5px 0;border-radius:8px;border:1px solid #ff3030;background:#260609;color:#ff7777;font-size:12px;font-weight:700;cursor:pointer;z-index:2}
+  aside.mirror-right .mobile-menu-toggle{border-color:#168bff;background:#06152b;color:#69b2ff}
+  aside.mobile-expanded .mobile-menu-toggle{width:calc(100% - 8px);font-size:11px}
+  iframe{min-height:calc(100vh - 82px)}
+}
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
@@ -166,7 +186,31 @@ addRightSection('BEE — ARQUIVOS DE CONTROLE',[
   ['NANO-CLOCK CONFIG',''+b+'NANO-CLOCK.json'],
   ['NANOBOOTS NANO-CLOCK',''+b+'NANOBOOTS/NANO-CLOCK.html']
 ]);
+
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
+// MOBILE: laterais vermelha e azul começam minimizadas e abrem sob demanda.
+if (window.matchMedia('(max-width: 640px)').matches) {
+  const leftMenu = document.querySelector('.layout > aside:not(.mirror-right)');
+  [leftMenu,rightMenu].forEach((panel,index)=>{
+    if(!panel) return;
+    panel.classList.add('mobile-collapsed');
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='mobile-menu-toggle';
+    toggle.textContent=index===0?'R':'B';
+    toggle.setAttribute('aria-label',index===0?'Abrir menu vermelho':'Abrir menu azul');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.addEventListener('click',()=>{
+      const willOpen=panel.classList.contains('mobile-collapsed');
+      panel.classList.toggle('mobile-collapsed',!willOpen);
+      panel.classList.toggle('mobile-expanded',willOpen);
+      toggle.textContent=willOpen?(index===0?'R ×':'B ×'):(index===0?'R':'B');
+      toggle.setAttribute('aria-expanded',String(willOpen));
+      toggle.setAttribute('aria-label',(willOpen?'Recolher ':'Abrir ')+(index===0?'menu vermelho':'menu azul'));
+    });
+    panel.insertBefore(toggle,panel.firstChild);
+  });
+}
 // O painel azul mantém sua identidade visual; apenas nome e conteúdo passam a ser QUANTUM & BEE.
 </script>
 </body></html>
