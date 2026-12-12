@@ -1,0 +1,90 @@
+[
+  {
+    "path": "App.tsx",
+    "file": {
+      "file_name": "/mnt/data/src/App.tsx",
+      "storage_handle": "",
+      "storage_type": "BASE64"
+    }
+  },
+  {
+    "path": "index.css",
+    "file": {
+      "file_name": "/mnt/data/src/index.css",
+      "storage_handle": "",
+      "storage_type": "BASE64",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1520763667780396,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1540830461199022,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1896994984636110,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 2731032580646080,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 3205358272988020,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 30882783491321759,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-29c8b3f16e4d924d5b2f6d0cfc6e8562bb3c17a57103656b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-334681ba945070acfb814b98f7fdad85b7361f7a2409d1be/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-545e561dee009123561c4842234f1af39141aa2296f33d2c/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-bbdccd8432f24cc568e60876c112abc72aba91396b3e6a69/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://7bca6ead4ee24c7db43bfbcb802ac5a8"
+        }
+      ],
+      "source_tools": [
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.validate_react_artifact",
+        "container.view"
+      ]
+    }
+  }
+]
