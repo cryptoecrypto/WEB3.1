@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "title": "CRYPY Colmeia Digital — contrato oficial de contagem",
+  "status": "META_DECLARADA; runtime reporta alocação real",
+  "groups": 13,
+  "agents_per_group": 229169,
+  "total_agents": 2979197,
+  "counting_rule": "13 grupos × 229.169 agentes por grupo = 2.979.197 agentes. A contagem é fixa; não reduzir, aumentar, excluir, duplicar ou redistribuir. A unidade líder já está incluída na contagem oficial de cada grupo.",
+  "runtime_rule": "O runtime deve alocar 229.169 agentes por grupo. A amostragem visual pode desenhar menos agentes por desempenho, mas não altera a contagem alocada.",
+  "preservation_rule": "Correção exclusivamente aditiva. Não excluir, bloquear, desativar, substituir nem duplicar agentes existentes; acrescentar apenas o que faltar após auditoria por identidade.",
+  "verification_rule": "A auditoria lê a quantidade realmente alocada nos buffers; não simula contagem com temporizadores nem usa texto estático como prova.",
+  "scope_note": "A atualização do contrato e do runtime não significa que os 8.937.591 arquivos individuais já foram gerados ou que os vínculos dos 13 motores já foram executados e validados.",
+  "motors_per_agent": 13,
+  "total_motor_assignments": 38729561,
+  "motor_rule": "Cada agente recebe exatamente 13 vínculos de motor; total declarado: 38.729.561 atribuições.",
+  "file_rule": "Cada agente recebe três arquivos individuais: BIO.md, SOUL.md e MEMORYBOOST.md; cada arquivo deve conter exatamente 13.000 caracteres.",
+  "storage_rule": "Os arquivos individuais são artefatos de dados em lote e não devem ser commitados individualmente no Git. A geração/armazenamento real requer destino com capacidade suficiente e execução auditada; o manifesto não conta como materialização."
+}
