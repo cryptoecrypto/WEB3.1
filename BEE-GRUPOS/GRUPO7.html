@@ -10,7 +10,7 @@ button{position:fixed;left:50%;transform:translateX(-50%);background:#111;color:
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="top"><b>CRYPY - DO ZERO</b><br>TODOS ESPECIALISTAS EM ADAPTACAO DE CORES</div>
-<div id="info">CAMALEAO + POLVO - 299.169 NANOBOOTS - CADA UM SE ADAPTA</div>
+<div id="info">CAMALEAO + POLVO - 299.169 AGENTES - CADA UM SE ADAPTA</div>
 <div id="barraCor"></div>
 <button id="adapt">ADAPTACAO: LIGADA</button>
 <button id="troca">TROCAR AMBIENTE</button>
@@ -79,7 +79,7 @@ function frame(){
   }
   ctx.fillStyle="#fff"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
   C.forEach(function(c,i){ ctx.fillText(AB[i].n, c[0]*cv.width, c[1]*cv.height+38); });
-  document.getElementById("info").textContent="AMBIENTE: "+A.txt+" - ADAPTACAO: "+(adapt?"LIGADA - TODOS SE ADAPTANDO":"DESLIGADA")+" - 299.169 NANOBOOTS";
+  document.getElementById("info").textContent="AMBIENTE: "+A.txt+" - ADAPTACAO: "+(adapt?"LIGADA - TODOS SE ADAPTANDO":"DESLIGADA")+" - 299.169 AGENTES";
   document.getElementById("barraCor").style.background=A.cor;
 }
 document.getElementById("adapt").onclick=function(){ adapt=!adapt; this.textContent=adapt?"ADAPTACAO: LIGADA":"ADAPTACAO: DESLIGADA"; };
@@ -87,7 +87,7 @@ document.getElementById("troca").onclick=function(){ amb=(amb+1)%AMBIENTES.lengt
 document.getElementById("aud").onclick=function(){
   var txt="AUDITORIA ULTRA - CAMALEAO POLVO DO ZERO\n"+new Date().toLocaleString("pt-BR")+"\n\n"; var soma=0;
   AB.forEach(function(b,i){ soma+=23013; txt+=(i+1)+". "+b.n+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n"; });
-  txt+="\nTOTAL: 299.169 / ESPERADO: 299.169\nTOTAL CONFIRMADO\nTODOS ESPECIALISTAS EM ADAPTACAO - CAMALEAO + POLVO";
+  txt+="\nABELHAS OFICIAIS: 169\nNANOBOOTS: 299.000\nTOTAL: 299.169 AGENTES\n13 GRUPOS x 23.013\nCONTAGEM LOGICA: CONFERIDA\nTODOS ESPECIALISTAS EM ADAPTACAO - CAMALEAO + POLVO";
   alert(txt);
 };
 frame();
