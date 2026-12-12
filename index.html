@@ -255,6 +255,9 @@ const beeHostModules=document.getElementById('beeModules');
  ['GRUPO 5 — QUANTUM','web3.1/CRYPY-BEE/GRUPO5-quantum.html']
 ].forEach(x=>addModule(beeHostModules,x[0],x[1]));
 const quantumHost=document.getElementById('quantumModules');
+function addRepoFolder(host,label,path){const b=document.createElement('button');b.type='button';b.className='item';b.textContent=label+' ↗';b.addEventListener('click',()=>window.open('https://github.com/'+REPO+'/tree/'+BRANCH+'/'+encodePath(path),'_blank','noopener'));host.append(b);}
+addRepoFolder(beeHostModules,'NANOBOOTS — ÁRVORE COMPLETA','web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS');
+addRepoFolder(beeHostModules,'LEGIONBEE — ARQUIVOS BEE-CURSOR','web3.1/CRYPY-BEE/BEE-CURSOR');
 [
  ['CRYPY QUANTUM','web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html'],
  ['COLISOR QUANTUM SELADO','web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html'],
