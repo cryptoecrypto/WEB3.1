@@ -19,6 +19,21 @@ aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;
 .box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
 main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px;margin-right:248px}
 aside.mirror-right{left:auto;right:0;border-right:0;border-left:1px solid #2aff00}
+
+/* IDENTIDADE VISUAL DOS DOIS MENUS LATERAIS — menu superior preservado */
+.layout > aside:not(.mirror-right){background:#06152b;border-right:2px solid #168bff}
+.layout > aside:not(.mirror-right) .box{border-color:#168bff;background:#071b35}
+.layout > aside:not(.mirror-right) .box-head h3,
+.layout > aside:not(.mirror-right) .box-head span{color:#4da3ff}
+.layout > aside:not(.mirror-right) .box-body button:hover,
+.layout > aside:not(.mirror-right) .box-body button.on{background:#168bff!important;border-color:#168bff!important;color:#001126!important}
+aside.mirror-right{background:#2a080b;border-left:2px solid #ff3030}
+aside.mirror-right .box{border-color:#ff3030;background:#35090d}
+aside.mirror-right .box-head h3,
+aside.mirror-right .box-head span{color:#ff6262}
+aside.mirror-right .box-body button:hover,
+aside.mirror-right .box-body button.on{background:#ff3030!important;border-color:#ff3030!important;color:#210000!important}
+
 @media(max-width:1000px){aside{width:190px;flex-basis:190px}main{margin-left:190px;margin-right:190px}}
 @media(max-width:640px){aside{width:44vw;flex-basis:44vw;padding:6px 4px}aside .box-head{padding:7px 6px}aside .box-head h3{font-size:10px}aside .box-body{padding:0 4px 5px}aside .box-body button{font-size:10px;padding:6px 5px}main{margin-left:44vw;margin-right:44vw}header h1{font-size:15px}.topboxes button{font-size:10px;padding:6px 8px}}
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
