@@ -47,6 +47,6 @@
  function reset(){state=clone(DEFAULTS);try{w.localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}publish("reset");return get();}
  function subscribe(fn){if(typeof fn!=="function")return function(){};const h=e=>fn(e.detail);w.addEventListener("CRYPY_HIVE_CONFIG_CHANGE",h);return()=>w.removeEventListener("CRYPY_HIVE_CONFIG_CHANGE",h);}
  w.CrypyHiveConfig={key:KEY,defaults:clone(DEFAULTS),get,set,reset,subscribe,publish};
- w.CRYpy_HIVE_CONFIG=state;
+ w.CRYPY_HIVE_CONFIG=state;
  publish("init");
 })(window);
