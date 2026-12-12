@@ -279,7 +279,7 @@ var OFICIAIS = [{nome:'MEL', cor:'#FFD700', foto:0},
 {nome:'RAINHA', cor:'#C084FC', foto:11},
 {nome:'ZANGAO', cor:'#00FF41', foto:12}];
 // ===== PAINEL — ESTADO REAL =====
-var modo='ALTO', tamBase=10, velBase=1, nanoAtivos=13182, holo=true, nucleo=true, rastro=true, holoInt=1;
+var modo='MINIMO', tamBase=10, velBase=1, nanoAtivos=13182, holo=false, nucleo=true, rastro=false, holoInt=1;
 var formaManual='AUTO', aprender=true, semRepetir=true, libModo='AUTO';
 var tela=document.getElementById('tela'), ctx=tela.getContext('2d');
 var W=0,H=0,mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now(),T0=Date.now(),absorvendo=false;
@@ -289,7 +289,7 @@ addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; lastMove=
 var minis=document.getElementById('minis');
 FOTOS.forEach(function(f){ var im=document.createElement('img'); im.src=f.img; im.title=f.nome; minis.appendChild(im); });
 var imagens=[]; FOTOS.forEach(function(f,i){ var im=new Image(); im.src=f.img; imagens[i]=im; });
-function setModo(m){
+function setModo(m){ m='MINIMO'; /* QUALIDADE MINIMA TRAVADA - padrao da colmeia (Sensei 2026-12-12) */
   modo=m;
   ['Minimo','Medio','Alto','Nvidia'].forEach(function(n){ var b=document.getElementById('btn'+n); if(b) b.classList.remove('ativo'); });
   var mapa={MINIMO:'btnMinimo',MEDIO:'btnMedio',ALTO:'btnAlto',NVIDIA:'btnNvidia'};
@@ -300,7 +300,7 @@ function setModo(m){
   if(m==='ALTO'){ info.innerHTML='🌈 <b>ALTO — RGB COMPLETO</b><br>Todas as cores do universo • Brilho total • Rastro • Holograma 3D • Núcleo infinito'; aviso.textContent='MODO: ALTO'; txt.textContent='RGB completo — todas as cores do universo.'; holo=true; rastro=true; }
   if(m==='NVIDIA'){ info.innerHTML='🟩 <b>NVIDIA TOP — LIBERA TUDO</b><br>RTX • Ray Tracing • DLSS • Qualidade gráfica máxima • Sombra real • Brilho máximo • Holograma 3D total • Maior qualidade que pode liberar'; aviso.textContent='MODO: NVIDIA TOP'; txt.textContent='NVIDIA liberada — tudo no máximo para abelhas e nanobots.'; holo=true; rastro=true; }
 }
-setModo('ALTO');
+setModo('MINIMO');
 function liberarTudo(){ libModo='TUDO'; document.getElementById('libSelect').value='TUDO'; }
 function absorverTudo(){ lastMove=Date.now(); absorvendo=true; }
 var historicoPadroes={}, contadorPadroes=0, padraoAtual=null, ultimoSegundoPadrao=-1;
