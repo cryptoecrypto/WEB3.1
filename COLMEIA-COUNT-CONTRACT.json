@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "title": "CRYPY Digital Hive — Official Population Contract",
+  "status": "CANONICAL_COUNT_RULE_FOR_REVIEW",
+  "groups": 13,
+  "official_bees_per_group": 13,
+  "nanoboots_per_group": 23000,
+  "agents_per_group": 23013,
+  "total_official_bees": 169,
+  "total_nanoboots": 299000,
+  "total_agents": 299169,
+  "formulas": {
+    "agents_per_group": "13 + 23000 = 23013",
+    "total_bees": "13 groups * 13 official bees = 169",
+    "total_nanoboots": "13 groups * 23000 nanoboots = 299000",
+    "total_agents": "169 + 299000 = 299169",
+    "total_groups": "13 * 23013 = 299169"
+  },
+  "rendering": {
+    "sample_limit_per_group": 1950,
+    "sample_limit_is_population": false,
+    "note": "Rendering limits and visual particle samples are performance optimizations. They must never be added to, subtracted from, or presented as the logical population."
+  },
+  "invariants": [
+    "Every one of the 13 groups contains exactly 13 official bees and 23000 nanoboots.",
+    "The 13 official bees per group are already included in the 23013 agents per group.",
+    "Never add 13 extra leaders to the global total.",
+    "TOTAL_NANOBOOTS means nanoboots only: 299000.",
+    "TOTAL_BEES means official bees only: 169.",
+    "TOTAL_AGENTS means bees plus nanoboots: 299169.",
+    "A file or panel with a conflicting population count is not canonical and must be audited before migration or rename."
+  ]
+}
