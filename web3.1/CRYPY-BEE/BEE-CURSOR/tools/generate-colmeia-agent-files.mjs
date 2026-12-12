@@ -7,7 +7,7 @@ import { mkdir, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 
 const GROUPS = [
-  "MEL","VIVA","LUA","FLOR","FAISCA","ECO","LIA",
+  "MEL","VIVA","LUA","FLOR","FAÍSCA","ECO","LIA",
   "BIT","PRISMA","NOVA","AURA","LUCY","BABY"
 ];
 const AGENTS_PER_GROUP = 229169;
