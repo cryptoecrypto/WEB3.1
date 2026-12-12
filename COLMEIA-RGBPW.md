@@ -56,3 +56,18 @@ Invariante: em qualquer instante, exatamente um grupo pode estar `ACTIVE`; os ou
 | W | 52–65 s |
 
 Após 65 segundos, reiniciar o ciclo em R.
+
+
+## Contagem populacional canônica da Colmeia
+
+A coordenação RGBPW não altera a contagem global. A população oficial da Colmeia é:
+
+- **13 grupos independentes**;
+- **13 abelhas oficiais por grupo**;
+- **23.000 nanoboots por grupo**;
+- **23.013 agentes por grupo**;
+- **169 abelhas oficiais + 299.000 nanoboots = 299.169 agentes**.
+
+Fórmula: `13 × (13 + 23.000) = 299.169`.
+
+As 13 abelhas de cada grupo já estão incluídas nos 23.013 agentes. Não adicionar líderes extras ao total. Limites de renderização e amostras visuais não representam a população lógica. Consultar `COLMEIA-COUNT-CONTRACT.json` como contrato numérico canônico.
