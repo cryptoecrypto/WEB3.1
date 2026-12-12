@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMEIA WEB3.1</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center}
+header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-spacing:2px}
+.topboxes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.topboxes button{border:1px solid #2aff00;background:#111;color:#fff;padding:7px 11px;border-radius:999px;cursor:pointer;text-transform:lowercase;font-size:12px}
+.topboxes button:hover,.topboxes button.on{background:#2aff00;color:#000;font-weight:700}
+.layout{display:flex;padding-top:88px;min-height:100vh}
+aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;padding:10px 8px;height:calc(100vh - 88px);position:fixed;left:0;top:88px;overflow:auto;z-index:20}
+.box{border:1px solid #2aff00;border-radius:10px;margin-bottom:8px;background:#070707;overflow:hidden}
+.box-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;cursor:pointer}
+.box-head h3{margin:0;color:#2aff00;font-size:13px;text-transform:lowercase}
+.box-head span{color:#2aff00}
+.box-body{display:none;padding:0 8px 8px}.box.open .box-body{display:block}
+.box-body button{width:100%;display:block;text-align:left;border:1px solid #333;background:#111;color:#fff;padding:8px;border-radius:8px;cursor:pointer;text-transform:lowercase;font-size:12px;margin-bottom:5px}
+.box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
+main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px}
+iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
+.bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
+</style></head>
+<body>
+<header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<div class="layout">
+<aside>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
+<section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
+</aside>
+<main>
+<iframe id="view" name="view" src="index.html" title="portal comeia web3.1"></iframe>
+<div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
+</main>
+</div>
+<script>
+window.open=function(){return null;};
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
+const view=document.getElementById('view');
+function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
+function openInside(src){view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src));}
+// CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
+const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
+const tb=document.getElementById('topboxes');
+topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} openInside(src);}); tb.appendChild(b);});
+const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
+const nav=document.getElementById('menuSite');
+menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); nav.appendChild(b);});
+// 9 INDEX — CADA UM DENTRO DA SUA CAIXA
+const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
+const pe=document.getElementById('pages');
+pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?'home — ':'página '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
+const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
+const se=document.getElementById('social');
+social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+</script>
+</body></html>
