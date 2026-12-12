@@ -23,7 +23,7 @@ label{font-size:12px;color:#ccc;display:block;margin:10px 0 4px}input[type=range
 <p>Todas as variantes do histórico reunidas num único enxame. Troque de modo e experimente. Deixe o mouse parado 3s para liberar.</p>
 <div class="modes">
 <button data-mode="legion" class="active">LEGION</button>
-<button data-mode="super">SUPER 13728</button>
+<button data-mode="super">SUPER 299169</button>
 <button data-mode="sair">SAIR DAS 13</button>
 <button data-mode="sinc">VOO SINCRON.</button>
 <button data-mode="bigbang" style="grid-column:span 2">💥 BIG-BANG-BEE — A MELHOR</button>
@@ -40,11 +40,11 @@ label{font-size:12px;color:#ccc;display:block;margin:10px 0 4px}input[type=range
 var OFF=[{n:'MEL',c:'#FFC400'},{n:'VIVA',c:'#FF6A00'},{n:'LUA',c:'#1E3A8A'},{n:'FLOR',c:'#FF69B4'},{n:'FAISCA',c:'#FF0000'},{n:'ECO',c:'#00C853'},{n:'LIA',c:'#B388FF'},{n:'BIT',c:'#C0C0C0'},{n:'PRISMA',c:'#FF00FF'},{n:'NOVA',c:'#FFFFFF'},{n:'AURA',c:'#FFD700'},{n:'LUCY',c:'#7DF9FF'},{n:'BABY',c:'#00FF41'}];
 var SHAPES=["abelha","borboleta","beija-flor","aguia","lobo","tigre","dragao","gato","cao","cavalo","leao","unicornio","coracao","estrela","raio","lua","sol","infinito","espiral","triangulo","hexagono","cruz","olho","chave","cubo","piramide","octaedro","anel","tornado","flor","arvore","casa","coroa","espada","escudo","diamante"];
 var MODES={
- legion:{label:'LEGION',bees:189,nano:8788,total:8977,desc:'189 + 8788 = 8977 | 8977x13=116701'},
- super:{label:'SUPER',bees:546,nano:13182,total:13728,desc:'546 + 13182 = 13728'},
- sair:{label:'SAIR DAS 13',bees:546,nano:13182,total:13728,desc:'Nascem dentro das 13, saem e realocam'},
- sinc:{label:'VOO SINCRONIZADO',bees:546,nano:13182,total:13728,desc:'Um relogio so, mesma batida, mesma formacao'},
- bigbang:{label:'BIG-BANG-BEE',bees:189,nano:8788,total:8977,desc:'NEXUS 620+30 | pool 650 | LUCY centro | 10s desenho novo'}
+ legion:{label:'LEGION',bees:169,nano:299000,total:299169,desc:'13 grupos | 13 abelhas + 23.000 nanoboots por grupo'},
+ super:{label:'SUPER',bees:169,nano:299000,total:299169,desc:'População oficial: 299.169 agentes'},
+ sair:{label:'SAIR DAS 13',bees:169,nano:299000,total:299169,desc:'Amostra visual; população lógica preservada'},
+ sinc:{label:'VOO SINCRONIZADO',bees:169,nano:299000,total:299169,desc:'13 grupos independentes sincronizados'},
+ bigbang:{label:'BIG-BANG-BEE',bees:169,nano:299000,total:299169,desc:'13 grupos | 299.169 agentes no total'}
 };
 var mode='legion',paused=false,speedMul=1,sizeMul=1,idleSec=3;
 var cv=document.getElementById('c'),ctx=cv.getContext('2d');
@@ -54,9 +54,10 @@ addEventListener('resize',rs);
 addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;lastMove=Date.now();if(released)released=false;});
 var agents=[],hosts=[];
 for(var h=0;h<13;h++)hosts.push({x:mx,y:my});
-// Pool maximo: 546 abelhas + 13182 nanobots = 13728 — todos os modos usam um subconjunto dele
-for(var g=1;g<=3;g++){for(var k=0;k<182;k++){var idx=(g-1)*182+k;agents.push({type:'bee',g:g,i:k%13,x:mx,y:my,vx:0,vy:0,size:(k%13===12||k%13===11)?3:1.5,color:OFF[k%13].c,host:idx%13,exit:0,ang:Math.random()*Math.PI*2,dist:60+Math.random()*220,slot:idx});}}
-for(var n=0;n<13182;n++){agents.push({type:'nano',g:(n%3)+1,x:mx,y:my,size:0.3,color:n%3===2?'#00FFFF':'#FFD700',vx:0,vy:0,host:n%13,exit:0,ang:Math.random()*Math.PI*2,dist:40+Math.random()*300,slot:546+n});}
+// 13 grupos: 13 abelhas oficiais por grupo. Nanoboots são amostrados apenas para renderização.
+var MAX_RENDERED_NANOBOOTS_PER_GROUP=1950;
+for(var g=1;g<=13;g++){for(var k=0;k<13;k++){var idx=(g-1)*13+k;agents.push({type:'bee',g:g,i:k,x:mx,y:my,vx:0,vy:0,size:(k===12||k===11)?3:1.5,color:OFF[k].c,host:k,exit:0,ang:Math.random()*Math.PI*2,dist:60+Math.random()*220,slot:idx});}}
+for(var g=1;g<=13;g++){for(var n=0;n<MAX_RENDERED_NANOBOOTS_PER_GROUP;n++){var idx=(g-1)*MAX_RENDERED_NANOBOOTS_PER_GROUP+n;agents.push({type:'nano',g:g,x:mx,y:my,size:0.3,color:n%3===2?'#00FFFF':'#FFD700',vx:0,vy:0,host:n%13,exit:0,ang:Math.random()*Math.PI*2,dist:40+Math.random()*300,slot:169+idx});}}
 var visible=agents.slice(0,13);
 var pool=[];for(var p=0;p<650;p++)pool.push({active:false,x:0,y:0,vx:0,vy:0,life:0,maxLife:1,size:1,color:0});
 var poolIdx=0;
@@ -75,11 +76,8 @@ function newShape(){
   return name;
 }
 function activeAgents(){
-  var m=MODES[mode];
-  if(mode==='legion'||mode==='bigbang'){
-    // 189 abelhas = 63 por grupo + 8788 nanobots
-    var bees=agents.slice(0,189);var nano=agents.slice(546,546+8788);return bees.concat(nano);
-  }
+  // Lista visual: 169 abelhas oficiais + amostra limitada de nanoboots.
+  // A amostragem não altera a população lógica oficial de 299.169 agentes.
   return agents;
 }
 function drawBee(a){
@@ -247,7 +245,7 @@ select{width:100%;background:#111;color:#fff;border:1px solid #333;border-radius
 <button class="btn" onclick="liberarTudo()">🚀 LIBERAR TUDO AGORA</button>
 <button class="btn2" onclick="absorverTudo()">🧲 ABSORVER TUDO NAS 13</button>
 <button class="btn2" onclick="novoPadraoForcado()">✨ FORÇAR PADRAO NOVO AGORA</button>
-<div style="font-size:11px;color:#888;margin-top:10px">Todos os enxames do histórico reunidos: 182 + 546 + 13.728 • 3 grupos • 13 oficiais com fotos • 13.182 nanobots • BIG-BANG • LEGION • COLMEIA 16.900</div>
+<div style="font-size:11px;color:#888;margin-top:10px">Colmeia oficial: 13 grupos • 169 abelhas oficiais • 299.000 nanoboots • 299.169 agentes. Renderização por amostragem para preservar desempenho. 182 + 546 + 13.728 • 3 grupos • 13 oficiais com fotos • 13.182 nanobots • BIG-BANG • LEGION • COLMEIA 16.900</div>
 </div>
 <div id="aviso"><b id="avisoModo">MODO: ALTO</b><br><span id="avisoTxt">RGB completo — todas as cores do universo.</span></div>
 
@@ -279,7 +277,7 @@ var OFICIAIS = [{nome:'MEL', cor:'#FFD700', foto:0},
 {nome:'RAINHA', cor:'#C084FC', foto:11},
 {nome:'ZANGAO', cor:'#00FF41', foto:12}];
 // ===== PAINEL — ESTADO REAL =====
-var modo='ALTO', tamBase=10, velBase=1, nanoAtivos=13182, holo=true, nucleo=true, rastro=true, holoInt=1;
+var modo='ALTO', tamBase=10, velBase=1, nanoAtivos=25350, holo=true, nucleo=true, rastro=true, holoInt=1;
 var formaManual='AUTO', aprender=true, semRepetir=true, libModo='AUTO';
 var tela=document.getElementById('tela'), ctx=tela.getContext('2d');
 var W=0,H=0,mx=innerWidth/2,my=innerHeight/2,lastMove=Date.now(),T0=Date.now(),absorvendo=false;
@@ -344,7 +342,7 @@ function offsetDoPadrao(a,t,padrao){
 var hosts=[]; for(var h=0;h<13;h++) hosts.push({x:mx,y:my,guardiao:h,abelhasGuardadas:42,nanosGuardados:1014,totalGuardado:1056});
 var agentes=[]; var i,k,g;
 for(g=1;g<=3;g++){ for(k=0;k<182;k++){ var idx=(g-1)*182+k; var of=OFICIAIS[k%13]; agentes.push({tipo:'abelha',grupo:g,guardiao:idx%13,x:mx,y:my,vx:0,vy:0,cor:of.cor,foto:of.foto,oficial:of.nome,grande:(k%13===11||k%13===12),saida:0,ang:Math.random()*Math.PI*2,dist:60+Math.random()*220,slot:idx,absorvida:true,fase:Math.random()*Math.PI*2}); } }
-for(i=0;i<13182;i++){ var gg=(i%3)+1; var of2=OFICIAIS[i%13]; agentes.push({tipo:'nano',grupo:gg,guardiao:i%13,x:mx,y:my,vx:0,vy:0,cor:of2.cor,foto:of2.foto,saida:0,ang:Math.random()*Math.PI*2,dist:40+Math.random()*300,slot:546+i,absorvida:true}); }
+for(i=0;i<25350;i++){ var gg=(Math.floor(i/1950)%13)+1; var of2=OFICIAIS[i%13]; agentes.push({tipo:'nano',grupo:gg,guardiao:i%13,x:mx,y:my,vx:0,vy:0,cor:of2.cor,foto:of2.foto,saida:0,ang:Math.random()*Math.PI*2,dist:40+Math.random()*300,slot:169+i,absorvida:true}); }
 var oficiais=agentes.slice(0,13);
 function velocidadeGrupo(gr){ if(gr===1) return 0.25; if(gr===2) return 1; return 3; }
 function faseLiberacao(){
@@ -409,7 +407,7 @@ function loop(){
   }
   for(j=13;j<agentes.length;j++){
     a=agentes[j];
-    if(a.tipo==='nano' && a.slot-546 >= nanoAtivos){ continue; }
+    if(a.tipo==='nano' && a.slot-169 >= nanoAtivos){ continue; }
     var liberado=(j<limite);
     var alvoSaida=liberado?1:0;
     if(absorvendo && libModo!=='TUDO'){
@@ -440,7 +438,7 @@ function loop(){
     if(a.tipo==='abelha') desenharFotoAbelha(a,t,false);
     else { ctx.globalAlpha=a.saida; if(ctx.globalAlpha>0.01){ ctx.fillStyle=corNano(a,t); if(rastro && modo!=='MINIMO'){ ctx.shadowColor=ctx.fillStyle; ctx.shadowBlur=4; } ctx.fillRect(a.x,a.y, modo==='NVIDIA'?2:1, modo==='NVIDIA'?2:1); ctx.shadowBlur=0; } ctx.globalAlpha=1; }
   }
-  document.getElementById('stats').innerHTML = '<b>Abelhas:</b> 546 &nbsp; <b>Nanobots ativos:</b> '+nanoAtivos.toLocaleString('pt-BR')+' / 13.182<br><b>Total:</b> '+(546+nanoAtivos).toLocaleString('pt-BR')+' &nbsp; <b>FPS:</b> '+fps+'<br><b>Padrões inventados:</b> '+contadorPadroes+' (nunca repetiu)<br><b>Modo:</b> '+modo+' &nbsp; <b>Holograma:</b> '+(holo?'LIGADO':'DESLIGADO')+'<br><b>Guardia por oficial:</b> 42 + 1.014 = 1.056<br><b>Enxames reunidos:</b> 182 + 546 + 13.728 + BIG-BANG + LEGION + COLMEIA';
+  document.getElementById('stats').innerHTML = '<b>Abelhas oficiais:</b> 169 &nbsp; <b>Amostra visual de nanoboots:</b> '+nanoAtivos.toLocaleString('pt-BR')+' / 25.350<br><b>População lógica:</b> 299.169 agentes (169 + 299.000) &nbsp; <b>FPS:</b> '+fps+'<br><b>Padrões inventados:</b> '+contadorPadroes+' (nunca repetiu)<br><b>Modo:</b> '+modo+' &nbsp; <b>Holograma:</b> '+(holo?'LIGADO':'DESLIGADO')+'<br><b>Distribuição:</b> 13 grupos × (13 abelhas + 23.000 nanoboots)';
   requestAnimationFrame(loop);
 }
 loop();
