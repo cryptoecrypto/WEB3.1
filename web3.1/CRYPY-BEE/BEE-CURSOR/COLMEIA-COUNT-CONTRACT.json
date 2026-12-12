@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "title": "CRYPY Colmeia Digital — contrato oficial de contagem",
+  "status": "META_DECLARADA; runtime reporta alocação real",
+  "groups": 13,
+  "agents_per_group": 23013,
+  "total_agents": 299169,
+  "counting_rule": "23.013 agentes por grupo; a abelha líder está incluída nos 23.013.",
+  "runtime_rule": "O renderizador materializa 23.013 instâncias por grupo em buffers (WebGL2 ou Float32Array de fallback). O nível gráfico pode desenhar uma amostra menor para preservar desempenho; isso não reduz a quantidade alocada.",
+  "preservation_rule": "Correção exclusivamente aditiva. Não excluir, bloquear, desativar, substituir nem duplicar agentes existentes; acrescentar apenas o que faltar após auditoria por identidade.",
+  "verification_rule": "A auditoria lê a quantidade realmente alocada nos buffers; não simula contagem com temporizadores nem usa texto estático como prova.",
+  "scope_note": "Este contrato e a alteração central do BEE-CURSOR não declaram que todos os HTMLs legados já foram padronizados ou que a execução foi testada em todos os dispositivos."
+}

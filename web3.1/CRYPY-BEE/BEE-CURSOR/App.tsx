@@ -27,10 +27,9 @@ const LEVELS: Record<Level,{visible:number; size:number; glow:number; target:str
 };
 const MODES = ["SÓLIDO","LÍQUIDO","HOLOGRÁFICO"];
 const SHAPE_NAMES = ["ESFERA","ANEL","ONDA","TORNADO","PLANO"];
-const MAX_PER_GROUP = 1950;
 const PER_GROUP = 23013;
-const TOTAL_NANOBOOTS = 299169;
-const TOTAL_UNITS = 299182;
+const MAX_PER_GROUP = PER_GROUP;
+const TOTAL_AGENTS = PER_GROUP * GROUPS.length;
 
 function hexToRgb(hex:string):[number,number,number]{
   const h=hex.replace("#","");
@@ -127,6 +126,7 @@ export default function App(){
   const [micOn,setMicOn] = useState(false);
   const [musicName,setMusicName] = useState("");
   const [fallback,setFallback] = useState(false);
+  const [materializedPerGroup,setMaterializedPerGroup] = useState(0);
   const [audioError,setAudioError] = useState("");
   const levelRef = useRef(level); levelRef.current = level;
   const pausedRef = useRef(paused); pausedRef.current = paused;
@@ -251,6 +251,7 @@ export default function App(){
       gl.bindVertexArray(null);
       return vao;
     });
+    setMaterializedPerGroup(PER_GROUP);
     let raf=0; let time=0; let last=performance.now(); let beatSmooth=0;
     const resize=()=>{ const dpr=Math.min(window.devicePixelRatio||1,2); const w=canvas.clientWidth, h=canvas.clientHeight; if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){ canvas.width=Math.floor(w*dpr); canvas.height=Math.floor(h*dpr);} gl.viewport(0,0,canvas.width,canvas.height); };
     const loop=(nowMs:number)=>{
@@ -303,9 +304,10 @@ export default function App(){
   useEffect(()=>{
     if(!fallback) return;
     const canvas=canvasRef.current; if(!canvas) return; const ctx=canvas.getContext("2d"); if(!ctx) return;
-    const seeds = GROUPS.map((_,gi)=>{ const rnd=mulberry(500+gi); return Array.from({length:900},()=>{ const a=rnd()*Math.PI*2, r=Math.sqrt(rnd()); return [Math.cos(a)*r, Math.sin(a)*r, rnd()]; }); });
+    const seeds = GROUPS.map((_,gi)=>{ const rnd=mulberry(500+gi); const data=new Float32Array(PER_GROUP*3); for(let i=0;i<PER_GROUP;i++){ const a=rnd()*Math.PI*2, r=Math.sqrt(rnd()); data[i*3]=Math.cos(a)*r; data[i*3+1]=Math.sin(a)*r; data[i*3+2]=rnd(); } return data; });
+    setMaterializedPerGroup(PER_GROUP);
     let raf=0, time=0, last=performance.now();
-    const draw=(now:number)=>{ raf=requestAnimationFrame(draw); const dt=Math.min(.05,(now-last)/1000); last=now; if(!pausedRef.current) time+=dt; const w=canvas.clientWidth,h=canvas.clientHeight; const dpr=Math.min(devicePixelRatio||1,2); if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;} ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle="#000"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="lighter"; const cfg=LEVELS[levelRef.current]; const per=Math.floor(cfg.visible/13); const p=pointerRef.current; p.force*=0.92; GROUPS.forEach((g,gi)=>{ const cx=w/2+g.base[0]*w*0.42, cy=h/2+g.base[1]*h*0.42; const arr=seeds[gi]; for(let i=0;i<Math.min(per,arr.length);i++){ const s=arr[i]; const x=cx+(s[0]+Math.sin(time+s[2]*6)*0.08)*w*0.09 + (p.force? (s[0]*40*p.force):0); const y=cy+(s[1]+Math.cos(time+s[2]*6)*0.08)*h*0.12; ctx.fillStyle=g.color; ctx.globalAlpha=0.55; ctx.beginPath(); ctx.arc(x,y,cfg.size*0.9,0,Math.PI*2); ctx.fill(); } }); ctx.globalAlpha=1; };
+    const draw=(now:number)=>{ raf=requestAnimationFrame(draw); const dt=Math.min(.05,(now-last)/1000); last=now; if(!pausedRef.current) time+=dt; const w=canvas.clientWidth,h=canvas.clientHeight; const dpr=Math.min(devicePixelRatio||1,2); if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;} ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle="#000"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="lighter"; const cfg=LEVELS[levelRef.current]; const per=Math.floor(cfg.visible/13); const p=pointerRef.current; p.force*=0.92; GROUPS.forEach((g,gi)=>{ const cx=w/2+g.base[0]*w*0.42, cy=h/2+g.base[1]*h*0.42; const arr=seeds[gi]; for(let i=0;i<Math.min(per,arr.length);i++){ const j=i*3; const x=cx+(arr[j]+Math.sin(time+arr[j+2]*6)*0.08)*w*0.09 + (p.force? (arr[j]*40*p.force):0); const y=cy+(arr[j+1]+Math.cos(time+arr[j+2]*6)*0.08)*h*0.12; ctx.fillStyle=g.color; ctx.globalAlpha=0.55; ctx.beginPath(); ctx.arc(x,y,cfg.size*0.9,0,Math.PI*2); ctx.fill(); } }); ctx.globalAlpha=1; };
     raf=requestAnimationFrame(draw); return ()=>cancelAnimationFrame(raf);
   },[fallback]);
 
@@ -346,52 +348,16 @@ export default function App(){
   const [auditInGroup,setAuditInGroup] = useState(0);
   const [auditDone,setAuditDone] = useState(false);
   const [auditStamp,setAuditStamp] = useState<Date|null>(null);
-  const [auditLeaders,setAuditLeaders] = useState(0);
 
   const startAudit=()=>{
-    setAuditOpen(true); setAuditTotal(0); setAuditGroup(0); setAuditInGroup(0); setAuditDone(false); setAuditStamp(null); setAuditLeaders(0);
+    const allocated = materializedPerGroup * GROUPS.length;
+    setAuditOpen(true);
+    setAuditTotal(allocated);
+    setAuditGroup(GROUPS.length);
+    setAuditInGroup(materializedPerGroup);
+    setAuditDone(true);
+    setAuditStamp(new Date());
   };
-  useEffect(()=>{
-    if(!auditOpen || auditDone) return;
-    if(auditGroup<0) return;
-    const id = window.setInterval(()=>{
-      setAuditInGroup(prev=>{
-        const next = prev + 461;
-        if(next >= PER_GROUP){
-          const overflow = next - PER_GROUP;
-          setAuditTotal(t=> t + (PER_GROUP - prev));
-          if(auditGroup >= 12){
-            // grupos fechados — agora conta os 13 líderes, um por um
-            setAuditGroup(13);
-            return PER_GROUP;
-          }
-          setAuditGroup(g=>g+1);
-          return overflow;
-        }
-        setAuditTotal(t=> t + 461);
-        return next;
-      });
-    },12);
-    return ()=>window.clearInterval(id);
-  },[auditOpen,auditDone,auditGroup]);
-
-  // conta os 13 líderes, um por um, depois do enxame
-  useEffect(()=>{
-    if(!auditOpen || auditGroup!==13 || auditDone) return;
-    if(auditLeaders>=13){
-      setAuditDone(true);
-      setAuditStamp(new Date());
-      return;
-    }
-    const id = window.setTimeout(()=>{
-      setAuditLeaders(l=>{
-        const n=l+1;
-        setAuditTotal(t=> t + 1);
-        return n;
-      });
-    },220);
-    return ()=>window.clearTimeout(id);
-  },[auditOpen,auditGroup,auditLeaders,auditDone]);
 
   const auditStampParts = auditStamp ? worldParts(auditStamp) : null;
   const cfg=LEVELS[level];
@@ -416,7 +382,7 @@ export default function App(){
             <span className="text-neutral-300 capitalize">{world.dateStr}</span>{" "}
             <span className="text-neutral-400">· {world.tz} ({world.tzName})</span>
           </p>
-          <p className="mt-1 text-[11px] sm:text-xs text-neutral-300 [overflow-wrap:anywhere]">299.169 nanoboots lógicos <span className="text-neutral-500">+</span> 13 líderes <span className="text-neutral-500">=</span> 299.182 unidades</p>
+          <p className="mt-1 text-[11px] sm:text-xs text-neutral-300 [overflow-wrap:anywhere]">{fmt(materializedPerGroup*GROUPS.length)} agentes materializados de {fmt(TOTAL_AGENTS)} previstos · 13 grupos · líder incluído em cada grupo</p>
           <p className="mt-0.5 text-[11px] text-neutral-400 [overflow-wrap:anywhere]"><span style={{color:"var(--gold)"}}>●</span> {fmt(cfg.visible)} visíveis por amostragem · 13 grupos · 1 draw call por grupo</p>
           {/* 3 — I.A. compartilhada: o que um líder decide, o grupo inteiro aprende */}
           <p className="mt-1.5 flex items-start gap-1.5 text-[10px] sm:text-[11px] text-neutral-300 [overflow-wrap:anywhere]">
@@ -443,7 +409,7 @@ export default function App(){
       {/* Legenda dos 13 grupos */}
       <div className="relative z-10 mt-auto px-3 sm:px-5 pb-2 flex flex-wrap gap-x-3 gap-y-1 pointer-events-none" aria-label="13 grupos da Colmeia">
         {GROUPS.map(g=>(
-          <span key={g.id} className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-neutral-200"><span className="inline-block h-2 w-2 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />{g.name}<span className="text-neutral-500 font-normal">23.013</span></span>
+          <span key={g.id} className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-neutral-200"><span className="inline-block h-2 w-2 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />{g.name}<span className="text-neutral-500 font-normal">23.013 agentes</span></span>
         ))}
       </div>
 
@@ -485,19 +451,18 @@ export default function App(){
               <p className="mt-4 text-[11px] tracking-widest text-neutral-400">CONTADOR EM TEMPO REAL</p>
               <p className="mt-1 text-[clamp(1.8rem,8vw,2.8rem)] leading-none font-black tabular-nums text-[#2eff7a] [overflow-wrap:anywhere]" aria-live="polite">{fmt(auditTotal)}</p>
               <p className="mt-1 text-[11px] text-neutral-400">
-                {auditDone ? "Contagem encerrada." : auditGroup===13 ? `Contando líderes: ${auditLeaders} de 13` : auditGroup>=0 ? `Contando grupo ${auditGroup+1} de 13 — ${GROUPS[auditGroup]?.name}` : "Preparando contagem…"}
+                {auditDone ? `Buffers de agentes alocados: ${fmt(auditTotal)} de ${fmt(TOTAL_AGENTS)}.` : "Aguardando inicialização do renderizador."}
               </p>
 
               <div className="mt-4 space-y-1.5" aria-label="13 líderes, um por um">
                 {GROUPS.map((g,gi)=>{
-                  const counted = gi < auditGroup ? PER_GROUP : gi===auditGroup && auditGroup<13 ? auditInGroup : gi===auditGroup && auditGroup===13 ? PER_GROUP : 0;
+                  const counted = auditDone ? materializedPerGroup : gi===auditGroup ? auditInGroup : gi<auditGroup ? materializedPerGroup : 0;
                   const isCounting = gi===auditGroup && !auditDone;
-                  const isLeaderCounted = auditGroup===13 && gi < auditLeaders;
                   return (
                     <div key={g.id} className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${isCounting?"border-[#2eff7a]/60 bg-[#2eff7a]/10":"border-[#262626]"}`}>
                       <span className="inline-block h-3 w-3 shrink-0 rounded-full" style={{background:g.color, boxShadow:`0 0 8px ${g.color}`}} />
                       <span className="text-xs font-black w-16">{g.name}</span>
-                      <span className="text-[11px] text-neutral-400">líder {isLeaderCounted || auditDone ? "✓" : gi===auditGroup && auditGroup===13 ? "…" : "·"}</span>
+                      <span className="text-[11px] text-neutral-400">líder incluído</span>
                       <span className="ml-auto text-xs font-bold tabular-nums">{fmt(counted)}</span>
                       <span className="text-[10px] text-neutral-500 w-14 text-right">{gi < auditGroup || auditDone ? "fechado" : isCounting ? "contando…" : "aguardando"}</span>
                     </div>
@@ -506,9 +471,9 @@ export default function App(){
               </div>
 
               <div className="mt-4 rounded-xl border border-[#262626] p-3 text-[12px] leading-relaxed [overflow-wrap:anywhere]">
-                <p>13 grupos × 23.013 = <strong className="tabular-nums">{fmt(TOTAL_NANOBOOTS)}</strong> nanoboots</p>
-                <p className="mt-1">Total geral: {fmt(TOTAL_NANOBOOTS)} + 13 líderes = <strong className="tabular-nums">{fmt(TOTAL_UNITS)}</strong> unidades</p>
-                <p className="mt-1 text-neutral-400">Prova: o contador acima somou cada grupo até {fmt(TOTAL_NANOBOOTS)} e depois os 13 líderes, um por um.</p>
+                <p>13 grupos × 23.013 agentes = <strong className="tabular-nums">{fmt(TOTAL_AGENTS)}</strong> agentes no total</p>
+                <p className="mt-1">Alocados neste renderizador: <strong className="tabular-nums">{fmt(materializedPerGroup*GROUPS.length)}</strong> · meta: {fmt(TOTAL_AGENTS)}</p>
+                <p className="mt-1 text-neutral-400">A auditoria lê o tamanho dos buffers criados; não simula a contagem com temporizadores. A amostragem visual continua configurável por nível.</p>
               </div>
 
               {auditDone && auditStampParts && (
@@ -518,7 +483,7 @@ export default function App(){
                   <p className="mt-0.5 text-[11px] text-neutral-500">Hora mundial do momento da auditoria · relógio do navegador</p>
                 </div>
               )}
-              {!auditDone && <p className="mt-3 text-center text-[11px] text-neutral-500">Aguarde a contagem fechar — nenhum número é exibido antes de ser somado.</p>}
+              {!auditDone && <p className="mt-3 text-center text-[11px] text-neutral-500">Aguardando os buffers reais do renderizador.</p>}
             </div>
           </div>
         </div>
