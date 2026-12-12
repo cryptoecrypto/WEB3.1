@@ -58,6 +58,7 @@ button.primary{background:var(--g);color:#001b06}
 </div><div class="actions"><button class="primary" id="save">SALVAR PADRÃO GLOBAL</button><button id="reset">RESTAURAR PADRÃO</button></div><p id="status" aria-live="polite"></p></section>
 <section><h2>Inventário dos 13 HTMLs</h2><div class="list" id="groupsList"></div></section>
 <section><h2>Conflitos preservados para revisão</h2><div class="notice">RGBPW: a especificação antiga do repositório registra 13 s por grupo (65 s no ciclo); a configuração aprovada mais recente registra 37,8 s por grupo (189 s no ciclo). O painel adota 37,8 s e mantém a divergência documentada.</div><div class="notice" style="margin-top:8px">Contagem: alguns HTMLs exibem 299.182 ao somar 13 líderes. O total oficial de agentes permanece 299.169; líderes não são adicionados novamente.</div><div class="notice" style="margin-top:8px">Partículas renderizadas são orçamento visual, não contagem lógica de agentes. Cada motor mantém seu orçamento nativo até a integração e validação do adaptador.</div></section>
+<section><h2>Validação dos 13 grupos — bloqueio por divergência</h2><p id="gateCoverage" class="notice">Carregando auditoria do manifesto…</p><div id="gateRows" class="list"></div></section>
 </main>
 <script>
 (function(){
@@ -78,7 +79,9 @@ button.primary{background:var(--g);color:#001b06}
  });
  $("reset").addEventListener("click",()=>{api.reset();fill();$("status").textContent="Padrão restaurado neste navegador.";});
  api.subscribe(()=>{});
- fill();
+ 
+  fetch("../assets/crypy-hive-group-gate.v1.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Manifesto indisponível");return r.json();}).then(m=>{const cov=m.integration||{};const ok=m.groups.filter(g=>g.status==="APPROVED_TO_RESPOND").length,blocked=m.groups.filter(g=>g.status==="BLOCKED_MISMATCH").length,pending=m.groups.filter(g=>g.status==="PENDING_AUDIT").length;const missing=(cov.notGuardedDueLargeFileUpdateFailure||[]).join(", ")||"nenhum";$("gateCoverage").textContent="Padrão: 13 grupos × 23.013 = 299.169; 13 abelhas × 13 motores = 169 motores previstos. Manifesto: "+ok+" liberados por declaração, "+blocked+" bloqueados por divergência e "+pending+" aguardando auditoria. Gate instalado em "+(cov.guardedGroups||[]).length+"/13 HTMLs da pasta canônica. Sem gate: grupos "+missing+". Cópias espelhadas pendentes. Testes de runtime não executados.";const rows=$("gateRows");rows.replaceChildren();m.groups.forEach(g=>{const d=document.createElement("article");d.className="group";const b=document.createElement("b");b.textContent="GRUPO "+g.id+" · "+g.status;const sm=document.createElement("small");sm.textContent=g.file;const p=document.createElement("p");p.textContent=g.reason;d.append(b,sm,p);rows.append(d);});}).catch(e=>{$("gateCoverage").textContent="BLOQUEIO DE SEGURANÇA: não foi possível carregar a auditoria. "+e.message;});
+  fill();
 })();
 </script>
 </body></html>
