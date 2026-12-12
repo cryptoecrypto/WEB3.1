@@ -1,63 +1,272 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COMEIA WEB3.1</title>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>COMEIA WEB3.1 — Portal Oficial</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
-header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center}
-header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-spacing:2px}
-.topboxes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.topboxes button{border:1px solid #2aff00;background:#111;color:#fff;padding:7px 11px;border-radius:999px;cursor:pointer;text-transform:lowercase;font-size:12px}
-.topboxes button:hover,.topboxes button.on{background:#2aff00;color:#000;font-weight:700}
-.layout{display:flex;padding-top:88px;min-height:100vh}
-aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;padding:10px 8px;height:calc(100vh - 88px);position:fixed;left:0;top:88px;overflow:auto;z-index:20}
-.box{border:1px solid #2aff00;border-radius:10px;margin-bottom:8px;background:#070707;overflow:hidden}
-.box-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;cursor:pointer}
-.box-head h3{margin:0;color:#2aff00;font-size:13px;text-transform:lowercase}
-.box-head span{color:#2aff00}
-.box-body{display:none;padding:0 8px 8px}.box.open .box-body{display:block}
-.box-body button{width:100%;display:block;text-align:left;border:1px solid #333;background:#111;color:#fff;padding:8px;border-radius:8px;cursor:pointer;text-transform:lowercase;font-size:12px;margin-bottom:5px}
-.box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
-main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px}
-iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
-.bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
-.bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
-</style></head>
+:root{color-scheme:dark;--bg:#000;--panel:#070b08;--panel2:#0c120e;--green:#00ff41;--green2:#2aff00;--line:#174d25;--muted:#9db8a3;--text:#f2fff4}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif}
+body{overflow:hidden}
+header{height:66px;position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;background:#000;border-bottom:1px solid var(--green);box-shadow:0 4px 24px #00ff4118}
+.brand{min-width:0}.brand h1{margin:0;color:var(--green);font-size:18px;letter-spacing:.15em}.brand p{margin:3px 0 0;color:var(--muted);font-size:10px;letter-spacing:.08em}
+#mobileToggle{display:none;border:1px solid var(--green);background:#071108;color:var(--green);border-radius:9px;padding:9px 12px;font-weight:800}
+.shell{display:flex;padding-top:66px;height:100vh}
+aside{width:340px;flex:0 0 340px;height:calc(100vh - 66px);overflow:auto;background:#020402;border-right:1px solid var(--line);padding:12px;scrollbar-width:thin;scrollbar-color:#176c2a #050805}
+.menu{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.menu summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;color:var(--green);font-weight:900;letter-spacing:.08em;font-size:12px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:after{content:"＋";font-size:16px;color:var(--green)}
+.menu[open] summary:after{content:"－"}
+.menu-body{padding:0 10px 12px}
+.hint{color:var(--muted);font-size:10px;line-height:1.45;margin:0 2px 10px}
+.group-label{font-size:10px;color:#75c987;letter-spacing:.1em;font-weight:800;margin:12px 2px 6px;text-transform:uppercase}
+.item{width:100%;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid #183b20;background:#090e0a;color:#e9ffec;padding:9px 10px;border-radius:8px;margin:5px 0;cursor:pointer;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.item:hover,.item:focus-visible{outline:none;border-color:var(--green);background:#0c2111;color:var(--green)}
+.item .kind{margin-left:auto;color:#70a77b;font-size:9px;white-space:nowrap}
+.item.active{border-color:var(--green);background:#0d2914;color:var(--green)}
+.tree{font-size:11px}
+.tree-node{margin:3px 0}
+.tree-toggle{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;color:#d7f6dc;text-align:left;padding:6px 4px;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.tree-toggle:hover{color:var(--green)}
+.tree-toggle .caret{width:12px;color:var(--green);flex:0 0 12px}
+.tree-children{margin-left:14px;padding-left:8px;border-left:1px solid #174d25}
+.tree-file{display:flex;align-items:center;gap:6px;width:100%;border:0;background:transparent;color:#a9c8af;text-align:left;padding:5px 4px;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+.tree-file:hover{color:var(--green)}
+.tree-file .file-mark{color:#4a9958;flex:0 0 12px}
+.tree-status{color:var(--muted);font-size:10px;padding:8px 4px}
+.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.index-grid .item{justify-content:center;text-align:center;padding:8px 3px}
+.social-card{border:1px solid #183b20;background:#080e09;border-radius:9px;padding:9px;margin:6px 0}
+.social-card strong{display:block;color:#eaffec;font-size:11px}
+.social-card small{display:block;color:var(--muted);font-size:9px;line-height:1.4;margin:4px 0 7px}
+.social-actions{display:flex;gap:6px;flex-wrap:wrap}
+.social-actions button,.social-actions a{border:1px solid #236c32;background:#0b1b0e;color:var(--green);border-radius:7px;padding:6px 8px;font-size:10px;text-decoration:none;cursor:pointer}
+.social-actions button:hover,.social-actions a:hover{background:#103b19}
+.bee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.bee-chip{border:1px solid #1a4b28;background:#08110a;color:#c8ffd1;border-radius:8px;padding:7px;font-size:10px;text-align:center}
+main{flex:1;min-width:0;height:calc(100vh - 66px);position:relative;background:radial-gradient(ellipse at center,#07140b 0,#000 68%)}
+#welcome{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;gap:10px}
+#welcome h2{margin:0;color:var(--green);font-size:clamp(22px,4vw,40px);letter-spacing:.12em}
+#welcome p{max-width:600px;margin:0 auto;color:var(--muted);line-height:1.6;font-size:13px}
+#welcome .signature{color:#4e9b5b;font-size:10px;letter-spacing:.12em}
+#view{display:none;width:100%;height:100%;border:0;background:#000}
+#view.visible{display:block}
+#loadError{display:none;position:absolute;inset:auto 12px 12px;background:#29100e;color:#ffd5d2;border:1px solid #8d3028;border-radius:8px;padding:10px;font-size:11px}
+@media(max-width:850px){
+ body{overflow:auto}
+ header{height:60px;padding:8px 12px}
+ .brand h1{font-size:15px}
+ .shell{padding-top:60px;height:auto;min-height:100vh;display:block}
+ #mobileToggle{display:block}
+ aside{display:none;width:100%;height:calc(100vh - 60px);position:fixed;top:60px;left:0;z-index:45;border-right:0;border-bottom:1px solid var(--green)}
+ aside.open{display:block}
+ main{height:calc(100vh - 60px);min-height:460px}
+}
+</style>
+</head>
 <body>
-<header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
-<div class="layout">
-<aside>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
-<section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
+<header>
+ <div class="brand"><h1>COMEIA WEB3.1</h1><p>PORTAL OFICIAL · NAVEGAÇÃO CENTRAL</p></div>
+ <button id="mobileToggle" type="button" aria-expanded="false">☰ MENUS</button>
+</header>
+<div class="shell">
+<aside id="sidebar">
+ <details class="menu" open>
+  <summary>01 · GITHUB — ÁRVORE E 9 INDEX</summary>
+  <div class="menu-body">
+   <p class="hint">Árvore do diretório WEB3.1 no GitHub. Pastas com nomes iniciados por letras minúsculas ficam fora da navegação. Expanda cada pasta para carregar seus itens.</p>
+   <div class="group-label">NOVE INDEX OFICIAIS</div>
+   <div class="index-grid" id="indexes"></div>
+   <div class="group-label">ÁRVORE DE PASTAS EM MAIÚSCULAS</div>
+   <div class="tree" id="repoTree"><div class="tree-status">Carregando árvore do GitHub…</div></div>
+  </div>
+ </details>
+
+ <details class="menu">
+  <summary>02 · REDES SOCIAIS CRYPY</summary>
+  <div class="menu-body">
+   <p class="hint">Plataformas identificadas nos repositórios WEB3.1, CRYPYKUT e LUCY-DEFENDER. Destinos privados abrem o repositório correspondente; isso não significa que o app esteja publicado.</p>
+   <div class="group-label">REDES E COMUNIDADES</div>
+   <div id="socialNetworks"></div>
+   <div class="group-label">ÁREAS SOCIAIS DO CRYPYKUT</div>
+   <div id="socialFeatures"></div>
+  </div>
+ </details>
+
+ <details class="menu">
+  <summary>03 · COLMEIA — ABELHAS E QUANTUM</summary>
+  <div class="menu-body">
+   <p class="hint">Atalhos para os módulos existentes. Os cinco grupos permanecem independentes; esta organização altera apenas a navegação.</p>
+   <div class="group-label">13 ABELHAS OFICIAIS</div>
+   <div class="bee-grid" id="beeNames"></div>
+   <div class="group-label">COLMEIA · MOTORES E GRUPOS</div>
+   <div id="beeModules"></div>
+   <div class="group-label">QUANTUM</div>
+   <div id="quantumModules"></div>
+  </div>
+ </details>
 </aside>
 <main>
-<iframe id="view" name="view" src="index.html" title="portal comeia web3.1"></iframe>
-<div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
+ <section id="welcome">
+  <h2>CONHECIMENTO QUE CONECTA</h2>
+  <p>Escolha uma pasta, uma das nove Index, uma rede social ou um módulo da Colmeia nos três menus à esquerda. O conteúdo será aberto nesta área, sem substituir a HOME oficial.</p>
+  <div class="signature">NEXUS CONECTA · SENSEI CONDUZ</div>
+ </section>
+ <iframe id="view" name="portal-view" title="Conteúdo do portal COMEIA WEB3.1" loading="eager"></iframe>
+ <div id="loadError" role="status"></div>
 </main>
 </div>
 <script>
-window.open=function(){return null;};
-document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
+const REPO='cryptoecrypto/WEB3.1';
+const BRANCH='main';
+const ROOT='web3.1';
 const view=document.getElementById('view');
-function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
-function openInside(src){view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src));}
-// CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
-const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
-const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} openInside(src);}); tb.appendChild(b);});
-const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
-const nav=document.getElementById('menuSite');
-menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); nav.appendChild(b);});
-// 9 INDEX — CADA UM DENTRO DA SUA CAIXA
-const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
-const pe=document.getElementById('pages');
-pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?'home — ':'página '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
-const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
-const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+const welcome=document.getElementById('welcome');
+const errorBox=document.getElementById('loadError');
+const sidebar=document.getElementById('sidebar');
+
+function openInside(path){
+ const url=path.startsWith('http')?path:'/'+path.split('/').map(encodeURIComponent).join('/');
+ welcome.style.display='none';
+ errorBox.style.display='none';
+ view.classList.add('visible');
+ view.src=url;
+ document.querySelectorAll('[data-open-path]').forEach(el=>el.classList.toggle('active',el.dataset.openPath===path));
+ if(window.innerWidth<=850){sidebar.classList.remove('open');document.getElementById('mobileToggle').setAttribute('aria-expanded','false');}
+}
+view.addEventListener('error',()=>{errorBox.textContent='Não foi possível carregar este conteúdo no portal. Confira o caminho ou abra o item pelo GitHub.';errorBox.style.display='block';});
+document.getElementById('mobileToggle').addEventListener('click',()=>{
+ const open=sidebar.classList.toggle('open');
+ document.getElementById('mobileToggle').setAttribute('aria-expanded',String(open));
+});
+
+const indexes=[{name:'INDEX 1',path:'index1.html'},{name:'INDEX 2',path:'index2.html'},{name:'INDEX 3',path:'index3.html'},{name:'INDEX 4',path:'index4.html'},{name:'INDEX 5',path:'index5.html'},{name:'INDEX 6',path:'index6.html'},{name:'INDEX 7',path:'index7.html'},{name:'INDEX 8',path:'index8.html'},{name:'INDEX 9',path:'index9.html'}];
+const indexHost=document.getElementById('indexes');
+indexes.forEach(item=>{
+ const b=document.createElement('button');b.className='item';b.type='button';b.textContent=item.name;b.dataset.openPath=item.path;b.addEventListener('click',()=>openInside(item.path));indexHost.appendChild(b);
+});
+
+function startsUpper(name){return /^[A-ZÀ-ÖØ-Þ0-9]/.test(name);}
+function encodePath(path){return path.split('/').map(encodeURIComponent).join('/');}
+async function listDirectory(path,page=1){
+ const url='https://api.github.com/repos/'+REPO+'/contents/'+encodePath(path)+'?ref='+BRANCH+'&per_page=100&page='+page;
+ const response=await fetch(url,{headers:{Accept:'application/vnd.github+json'}});
+ if(!response.ok)throw new Error('GitHub respondeu '+response.status+' ao consultar '+path);
+ return response.json();
+}
+function treeNode(item){
+ const wrap=document.createElement('div');wrap.className='tree-node';
+ if(item.type==='dir'){
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='tree-toggle';
+  const caret=document.createElement('span');caret.className='caret';caret.textContent='▸';
+  const label=document.createElement('span');label.textContent=item.name;
+  toggle.append(caret,label);
+  const children=document.createElement('div');children.className='tree-children';children.hidden=true;
+  let loaded=false,loading=false,page=1;
+  toggle.addEventListener('click',async()=>{
+   children.hidden=!children.hidden;caret.textContent=children.hidden?'▸':'▾';
+   if(loaded||loading||children.hidden)return;
+   loading=true;const status=document.createElement('div');status.className='tree-status';status.textContent='Carregando…';children.append(status);
+   try{
+    const entries=await listDirectory(item.path,page);
+    status.remove();
+    const filtered=entries.filter(x=>x.type==='dir'?startsUpper(x.name):true);
+    filtered.sort((a,b)=>a.type===b.type?a.name.localeCompare(b.name,'pt-BR'):a.type==='dir'?-1:1);
+    filtered.forEach(x=>children.append(treeNode(x)));
+    loaded=true;
+    if(entries.length===100){const more=document.createElement('button');more.className='tree-file';more.textContent='＋ Carregar próxima página';more.addEventListener('click',async()=>{
+      more.disabled=true;more.textContent='Carregando…';page++;
+      try{const next=await listDirectory(item.path,page);next.filter(x=>x.type==='dir'?startsUpper(x.name):true).sort((a,b)=>a.type===b.type?a.name.localeCompare(b.name,'pt-BR'):a.type==='dir'?-1:1).forEach(x=>children.insertBefore(treeNode(x),more));if(next.length<100)more.remove();else{more.disabled=false;more.textContent='＋ Carregar próxima página';}}catch(e){more.disabled=false;more.textContent='Erro — tentar novamente';}
+    });children.append(more);}
+    if(!filtered.length){const empty=document.createElement('div');empty.className='tree-status';empty.textContent='Nenhuma pasta maiúscula ou arquivo nesta pasta.';children.append(empty);}
+   }catch(e){status.textContent=e.message;loading=false;return;}
+   loading=false;
+  });
+  wrap.append(toggle,children);
+ }else{
+  const b=document.createElement('button');b.type='button';b.className='tree-file';
+  const mark=document.createElement('span');mark.className='file-mark';mark.textContent='·';
+  const label=document.createElement('span');label.textContent=item.name;b.append(mark,label);
+  b.addEventListener('click',()=>{
+   const ext=item.name.toLowerCase().split('.').pop();
+   if(['html','htm','pdf'].includes(ext))openInside(item.path);
+   else window.open('https://github.com/'+REPO+'/blob/'+BRANCH+'/'+encodePath(item.path),'_blank','noopener');
+  });
+  wrap.append(b);
+ }
+ return wrap;
+}
+async function loadRootTree(){
+ const host=document.getElementById('repoTree');
+ try{
+  const [first,second]=await Promise.all([listDirectory(ROOT,1),listDirectory(ROOT,2)]);
+  const entries=Array.from(new Map(first.concat(second).map(item=>[item.path,item])).values());
+  const filtered=entries.filter(x=>x.type==='dir'?startsUpper(x.name):false);
+  filtered.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+  host.replaceChildren();
+  filtered.forEach(item=>host.append(treeNode(item)));
+  if(!filtered.length)host.textContent='Nenhuma pasta maiúscula encontrada.';
+ }catch(e){host.textContent='Não foi possível carregar a árvore do GitHub: '+e.message;}
+}
+loadRootTree();
+
+const networks=[
+ {name:'CRYPY CONECT',desc:'Rede central de conexão social da Colmeia.',repo:'https://github.com/cryptoecrypto/LUCY-DEFENDER/tree/main/CRYPY-SOCIAL/CRYPY-CONECT',status:'Código em repositório privado'},
+ {name:'CRYPYKUT',desc:'Rede social principal: perfis, amigos, comunidades, mensagens e publicações.',repo:'https://github.com/cryptoecrypto/CRYPYKUT/tree/main/CRYPYKUT',status:'Código em repositório privado'},
+ {name:'CRYPY SHOTS',desc:'Feed de vídeos curtos, ao vivo, descoberta e publicação.',repo:'https://github.com/cryptoecrypto/CRYPYKUT/tree/main/CRYPY-SHOTS',status:'Código em repositório privado'},
+ {name:'CRYPY LAND',desc:'Mundo social e experiências interativas da Colmeia.',repo:'https://github.com/cryptoecrypto/CRYPY-LAND',status:'Código em repositório privado'},
+ {name:'BLOCKLAND / BLOCKLAND BANK',desc:'Área social e módulos de banco/experiências do ecossistema.',repo:'https://github.com/cryptoecrypto/LUCY-DEFENDER/tree/main/CRYPY-SOCIAL/BLOCKLAND-BANK',status:'Código em repositório privado'},
+ {name:'CRYPY QUEEN',desc:'Projeto social CRYPY identificado na estrutura CRYPY-SOCIAL.',repo:'https://github.com/cryptoecrypto/LUCY-DEFENDER/tree/main/CRYPY-SOCIAL/CRYPY%20QUEEN',status:'Código em repositório privado'},
+ {name:'BABY LIVE',desc:'Canal/ambiente BABY LIVE presente no WEB3.1.',path:'web3.1/BABY-IA/BABY LIVE.html',status:'Página no WEB3.1'},
+ {name:'CRYPY BEE ADVENTURE',desc:'Experiência social e jogo da Colmeia com as 13 abelhas.',path:'web3.1/CRYPY-BEE/crypy-bee-adventure.html',status:'Página no WEB3.1'},
+ {name:'CRYPY LEGENDS',desc:'Projeto CRYPY Legends presente no WEB3.1.',path:'web3.1/CRYPY-LEGENDS/Crypy Legends.html',status:'Página no WEB3.1'}
+];
+const networkHost=document.getElementById('socialNetworks');
+networks.forEach(n=>{
+ const card=document.createElement('div');card.className='social-card';
+ const title=document.createElement('strong');title.textContent=n.name;
+ const desc=document.createElement('small');desc.textContent=n.desc+' · '+n.status;
+ const actions=document.createElement('div');actions.className='social-actions';
+ if(n.path){const b=document.createElement('button');b.type='button';b.textContent='Abrir no portal';b.addEventListener('click',()=>openInside(n.path));actions.append(b);}
+ if(n.repo){const a=document.createElement('a');a.href=n.repo;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir repositório';actions.append(a);}
+ card.append(title,desc,actions);networkHost.append(card);
+});
+const features=['PERFIL','AMIGOS','COMUNIDADES','MENSAGENS','RECADOS','FOTOS E VÍDEOS','DEPOIMENTOS','REELS / SHOTS','JOGOS','CONTA · APPS · NFT'];
+const featureHost=document.getElementById('socialFeatures');
+features.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.className='item';b.textContent=name;b.addEventListener('click',()=>window.open('https://github.com/cryptoecrypto/LUCY-DEFENDER/tree/main/social-crypykut','_blank','noopener'));featureHost.append(b);});
+
+const bees=['MEL','VIVA','LUA','FLOR','FAÍSCA','ECO','LIA','BIT','PRISMA','NOVA','AURA','LUCY','BABY'];
+const beeHost=document.getElementById('beeNames');
+bees.forEach(name=>{const chip=document.createElement('div');chip.className='bee-chip';chip.textContent=name;beeHost.append(chip);});
+function addModule(host,label,path){const b=document.createElement('button');b.type='button';b.className='item';b.textContent=label;b.dataset.openPath=path;b.addEventListener('click',()=>openInside(path));host.append(b);}
+const beeHostModules=document.getElementById('beeModules');
+[
+ ['COMEIA BEE WEB3.1','web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html'],
+ ['LEGION / BEE-CURSOR','web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.html'],
+ ['NANO-CLOCK','web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html'],
+ ['CRYPY BEE ADVENTURE','web3.1/CRYPY-BEE/crypy-bee-adventure.html'],
+ ['GRUPO 1 — RED','web3.1/CRYPY-BEE/GRUPO1-R.html'],
+ ['GRUPO 2 — GREEN','web3.1/CRYPY-BEE/GRUPO2-G.html'],
+ ['GRUPO 3 — BLUE','web3.1/CRYPY-BEE/GRUPO3-B.html'],
+ ['GRUPO 4 — CONFIGURAÇÃO','web3.1/CRYPY-BEE/GRUPO4-config.html'],
+ ['GRUPO 5 — QUANTUM','web3.1/CRYPY-BEE/GRUPO5-quantum.html']
+].forEach(x=>addModule(beeHostModules,x[0],x[1]));
+const quantumHost=document.getElementById('quantumModules');
+function addRepoFolder(host,label,path){const b=document.createElement('button');b.type='button';b.className='item';b.textContent=label+' ↗';b.addEventListener('click',()=>window.open('https://github.com/'+REPO+'/tree/'+BRANCH+'/'+encodePath(path),'_blank','noopener'));host.append(b);}
+addRepoFolder(beeHostModules,'NANOBOOTS — ÁRVORE COMPLETA','web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS');
+addRepoFolder(beeHostModules,'LEGIONBEE — ARQUIVOS BEE-CURSOR','web3.1/CRYPY-BEE/BEE-CURSOR');
+[
+ ['CRYPY QUANTUM','web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html'],
+ ['COLISOR QUANTUM SELADO','web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html'],
+ ['PAINEL RGB QUANTUM','web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html'],
+ ['SINERGIA QUANTUM','web3.1/CRYPY-QUANTUN/sinergia-quantum.html'],
+ ['CONTROLE QUANTUM BEE','web3.1/CRYPY-BEE/quantum-bee-control.html'],
+ ['CPU BABY QUANTUM','web3.1/CPU-BABY-QUANTUM.html'],
+ ['PROCESSOR QUANTUM','web3.1/PROCESSOR-QUANTUM.html']
+].forEach(x=>addModule(quantumHost,x[0],x[1]));
 </script>
-</body></html>
+</body>
+</html>
