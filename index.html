@@ -42,9 +42,14 @@ aside.mirror-right .box-body button.on{background:#168bff!important;border-color
   .topboxes button{font-size:10px;padding:5px 7px}
   .layout{padding-top:82px}
   aside{width:38px;flex-basis:38px;padding:42px 4px 8px;height:calc(100vh - 82px);top:82px;overflow-x:hidden;transition:width .2s ease}
+  aside .box{display:none}
   aside.mobile-collapsed{width:38px;flex-basis:38px}
   aside.mobile-collapsed .box{display:none}
   aside.mobile-expanded{width:min(82vw,320px);flex-basis:min(82vw,320px);overflow-y:auto;overflow-x:hidden;z-index:45;box-shadow:0 0 22px #000}
+  aside.mobile-expanded .box{display:block}
+  aside .mobile-menu-toggle{display:block;position:absolute;top:7px;left:4px;right:4px;width:30px;min-height:32px;padding:5px 0;border-radius:8px;border:1px solid #ff3030;background:#260609;color:#ff7777;font-size:12px;font-weight:700;cursor:pointer;z-index:2}
+  aside.mirror-right .mobile-menu-toggle{border-color:#168bff;background:#06152b;color:#69b2ff}
+  aside.mobile-expanded .mobile-menu-toggle{width:calc(100% - 8px);font-size:11px}
   aside.mobile-expanded .box{display:block}
   aside .box-head{padding:7px 6px}
   aside .box-head h3{font-size:11px}
@@ -188,8 +193,8 @@ addRightSection('BEE — ARQUIVOS DE CONTROLE',[
 ]);
 
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
-// MOBILE: laterais vermelha e azul começam minimizadas e abrem sob demanda.
-if (window.matchMedia('(max-width: 640px)').matches) {
+// Controles das laterais: criados sempre; CSS decide quando aparecem.
+{
   const leftMenu = document.querySelector('.layout > aside:not(.mirror-right)');
   [leftMenu,rightMenu].forEach((panel,index)=>{
     if(!panel) return;
