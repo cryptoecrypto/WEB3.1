@@ -27,7 +27,7 @@ const LEVELS: Record<Level,{visible:number; size:number; glow:number; target:str
 };
 const MODES = ["SÓLIDO","LÍQUIDO","HOLOGRÁFICO"];
 const SHAPE_NAMES = ["ESFERA","ANEL","ONDA","TORNADO","PLANO"];
-const PER_GROUP = 23013;
+const PER_GROUP = 229169;
 const MAX_PER_GROUP = PER_GROUP;
 const TOTAL_AGENTS = PER_GROUP * GROUPS.length;
 
