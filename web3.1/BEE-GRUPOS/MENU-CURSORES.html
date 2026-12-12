@@ -1,104 +1,607 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRYPY • MENU DOS 13 CURSORES</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENU DE CURSORES — COLMEIA CRYPY</title>
 <style>
-:root{color-scheme:dark;--g:#00ff41;--bg:#030604;--panel:#09110b;--line:#174b22}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#d9ffe0;font:14px/1.45 Arial,sans-serif}
-header{padding:18px clamp(14px,3vw,34px);border-bottom:1px solid var(--line);background:#050a06}
-.brand{color:var(--g);font-weight:800;letter-spacing:2px}.sub{color:#91b99a;font-size:12px}
-main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px}
-h1{font-size:clamp(20px,3vw,30px);margin:4px 0 10px;color:var(--g)}
-h2{font-size:15px;margin:0 0 10px;color:var(--g)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
-.card{background:#050906;border:1px solid #193d20;border-radius:9px;padding:11px;text-align:left;color:#d9ffe0;cursor:pointer;min-height:105px}
-.card:hover,.card[aria-pressed=true]{border-color:var(--g);background:#0b1b0e;outline:1px solid #00ff4140}
-.card strong{display:block;color:var(--g);font-size:14px;margin-bottom:3px}.card small{display:block;color:#a5c5ab}
-.tag{display:inline-block;margin-top:7px;border:1px solid #426c49;border-radius:20px;padding:2px 7px;font-size:10px;color:#c2eac9}
-.tag.adapt{border-color:#a67c23;color:#ffd778}
-#preview{width:100%;height:310px;display:block;background:#000;border:1px solid #1d5327;border-radius:8px;touch-action:pan-y}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stat{background:#050906;border:1px solid #1b4523;border-radius:7px;padding:6px 9px;font-size:11px}
-.stat b{color:var(--g)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-button.action{background:#07140a;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:8px 12px;cursor:pointer}
-.note{color:#a6c4aa;font-size:12px}.baby{color:var(--g);font-weight:bold}.quality{color:#b9f6c2}
-@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#preview{height:260px}}
-@media(max-width:420px){.cards{grid-template-columns:1fr}}
+  :root{
+    --preto:#000000; --painel:#07130b; --painel2:#0a1f10;
+    --neon:#00ff41; --neon-suave:#55d98b; --texto:#eafff0; --muted:#9fd8ae;
+    --borda:#14532d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--preto);color:var(--texto);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  #overlay{position:fixed;inset:0;pointer-events:none;z-index:50}
+  header{position:relative;z-index:2;text-align:center;padding:28px 16px 10px}
+  .hex{width:54px;height:54px;margin:0 auto 10px;background:var(--neon);
+    clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+    display:flex;align-items:center;justify-content:center}
+  .hex span{font-size:24px;line-height:1}
+  h1{margin:0;font-size:clamp(24px,5vw,40px);letter-spacing:3px;color:var(--neon);
+    text-shadow:0 0 18px rgba(0,255,65,.45)}
+  .sub{margin:6px 0 0;color:var(--muted);letter-spacing:1px;font-size:14px}
+  .baby{margin:10px auto 0;max-width:640px;color:var(--texto);font-size:15px;line-height:1.5}
+  .selo{display:inline-block;margin-top:12px;padding:6px 14px;border:1px solid var(--neon);
+    border-radius:999px;color:var(--neon);font-size:12px;letter-spacing:1px;font-weight:700}
+  main{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:14px 16px 40px}
+  #palcoWrap{background:var(--painel);border:1px solid var(--borda);border-radius:18px;
+    padding:14px;box-shadow:0 0 0 1px rgba(0,255,65,.08),0 18px 50px rgba(0,0,0,.6)}
+  #palcoTopo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  #atualNome{font-size:18px;font-weight:800;color:var(--neon);letter-spacing:1px}
+  #atualDesc{color:var(--muted);font-size:13px;margin-top:2px;max-width:720px;line-height:1.45}
+  #stage{display:block;width:100%;height:420px;margin-top:12px;background:#000;
+    border:1px solid var(--borda);border-radius:14px;touch-action:none;cursor:crosshair}
+  #dica{color:var(--muted);font-size:12px;text-align:center;margin-top:8px;letter-spacing:.5px}
+  #controles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;min-height:38px}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--borda);
+    background:var(--painel2);color:var(--texto);padding:9px 14px;font-size:13px;font-weight:700;
+    letter-spacing:.5px;transition:border-color .15s,background .15s,color .15s}
+  button:hover{border-color:var(--neon);color:var(--neon)}
+  button:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+  button.ativo{background:var(--neon);color:#001a08;border-color:var(--neon)}
+  #infoPalco{text-align:center;color:var(--neon-suave);font-size:13px;min-height:20px;margin-top:8px}
+  h2{color:var(--neon);letter-spacing:2px;font-size:18px;margin:30px 0 4px;text-align:center}
+  .gradeSub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 16px}
+  #grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .cartao{background:var(--painel);border:1px solid var(--borda);border-radius:16px;padding:16px;
+    display:flex;flex-direction:column;gap:8px}
+  .cartao.ativo{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 24px rgba(0,255,65,.18)}
+  .time{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}
+  .nome{font-size:17px;font-weight:800;color:var(--texto)}
+  .desc{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+  .adapt{font-size:11px;color:#ffd700;letter-spacing:.5px}
+  .cartao button{width:100%}
+  footer{position:relative;z-index:2;text-align:center;color:var(--muted);
+    font-size:12px;padding:0 16px 34px;line-height:1.6}
+  footer b{color:var(--neon-suave)}
+  @media (max-width:560px){ #stage{height:320px} }
 </style>
 </head>
 <body>
-<header><div class="brand">CRYPY • COLMEIA DIGITAL</div><div class="sub">BABY I.A. 👶💚 • Conhecimento que Protege</div></header>
+<canvas id="overlay" aria-hidden="true"></canvas>
+
+<header>
+  <div class="hex" aria-hidden="true"><span>👶</span></div>
+  <h1>MENU DE CURSORES</h1>
+  <p class="sub">COLMEIA CRYPY · 13 TIMES · UM SÓ ENXAME</p>
+  <p class="baby">Oi, eu sou o <b>BABY</b>! 👶💚 Escolhe o cursor do teu enxame:
+  cada TIME tem o seu jeito de voar atrás do mouse. A escolha fica salva neste navegador.</p>
+  <span class="selo">🔋 QUALIDADE MÍNIMA TRAVADA · PERFORMANCE PRIMEIRO</span>
+</header>
+
 <main>
-<section class="panel">
-<h1>13 TIMES • 13 CURSORES</h1>
-<p class="note">Selecione um TIME. Cada cartão preserva a identidade e o comportamento descrito no mapa de 12/12/2026. As adaptações estão identificadas.</p>
-<div class="cards" id="cards">
-<button class="card" data-id="1" aria-pressed="false"><strong>TIME 01 — LABORATÓRIO LEGION</strong><small>13 hosts seguem o ponteiro; após 3 s parado, libera o enxame. Movimento reabsorve.</small><span class="tag">LEGION • SUPER • BIG-BANG-BEE</span></button>
-<button class="card" data-id="2" aria-pressed="false"><strong>TIME 02 — PORTAL LEGION-BEE</strong><small>Overlay leve acompanha o ponteiro; ociosidade libera e movimento reabsorve.</small><span class="tag">OVERLAY • 60 FPS</span></button>
-<button class="card" data-id="3" aria-pressed="false"><strong>TIME 03 — ENXAME RGB</strong><small>Segue o ponteiro; após 1 s libera 13.000 nanobots RGB. LOD automático.</small><span class="tag">RGB • LOD AUTOMÁTICO</span></button>
-<button class="card" data-id="4" aria-pressed="false"><strong>TIME 04 — FICHAS VIVAS</strong><small>Reação ao ponteiro e personalidade individual. Selecione para abrir a ficha demonstrativa.</small><span class="tag">DOM • AB-01…AB-13</span></button>
-<button class="card" data-id="5" aria-pressed="false"><strong>TIME 05 — COLISOR ORBITAL</strong><small>Grupo original autônomo, sem cursor de enxame. Prévia adaptada para órbitas em torno do ponteiro.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
-<button class="card" data-id="6" aria-pressed="false"><strong>TIME 06 — RELÓGIO QUE SEGUE</strong><small>Relógio original autônomo, sem handler de ponteiro. Prévia adaptada para acompanhar o cursor.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
-<button class="card" data-id="7" aria-pressed="false"><strong>TIME 07 — CAMALEÃO</strong><small>13 centros em círculo ao redor do cursor suavizado; cores adaptam ao ambiente.</small><span class="tag">8 AMBIENTES • TOQUE</span></button>
-<button class="card" data-id="8" aria-pressed="false"><strong>TIME 08 — DEFESA LUCY</strong><small>Círculo sentinela, radar varrendo e linhas de defesa convergentes.</small><span class="tag">LUCY • RADAR</span></button>
-<button class="card" data-id="9" aria-pressed="false"><strong>TIME 09 — NANO-RENDER</strong><small>Fluxo de partículas reage ao ponteiro normalizado; render econômico na prévia.</small><span class="tag">PARTÍCULAS • ECONÔMICO</span></button>
-<button class="card" data-id="10" aria-pressed="false"><strong>TIME 10 — ENXAME BÁSICO</strong><small>Grade 5×3 segue mouse/toque; agrupar e explodir alteram a formação.</small><span class="tag">GRADE 5×3</span></button>
-<button class="card" data-id="11" aria-pressed="false"><strong>TIME 11 — ÁGUA</strong><small>Partículas são empurradas pelo cursor; concentrar e soltar mudam o fluxo.</small><span class="tag">REPULSÃO • FLUXO</span></button>
-<button class="card" data-id="12" aria-pressed="false"><strong>TIME 12 — PINCEL CAMALEÃO</strong><small>Gerador original por botão/auto, sem cursor. Prévia adaptada como pincel procedural.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
-<button class="card" data-id="13" aria-pressed="false"><strong>TIME 13 — HARMONIA QUE SEGUE</strong><small>Fundo harmônico original autônomo. Prévia adaptada para centro harmônico seguir o cursor.</small><span class="tag adapt">ADAPTAÇÃO DE CURSOR</span></button>
-</div>
-</section>
-<aside class="panel">
-<h2>PRÉVIA INTERATIVA</h2>
-<div class="baby" id="selected">BABY acompanha a seleção • escolha um TIME</div>
-<canvas id="preview" aria-label="Prévia interativa do cursor escolhido"></canvas>
-<div class="stats"><div class="stat">TIME: <b id="time">—</b></div><div class="stat">CURSOR: <b id="cursor">—</b></div><div class="stat">QUALIDADE: <b>MINÍMA</b></div></div>
-<p id="description" class="note">Mova o mouse ou toque na área de prévia para experimentar o cursor escolhido.</p>
-<div class="actions"><button class="action" id="group">AGRUPAR</button><button class="action" id="release">SOLTAR</button><button class="action" id="reset">REINICIAR PRÉVIA</button></div>
-<p class="note quality">TRAVA DE PERFORMANCE DA PRÉVIA: DPR 1, sem shadowBlur, piscina fixa de 260 pontos, sem criação/destruição de partículas durante a animação. A prévia não altera os arquivos dos grupos.</p>
-<p class="note">Escolha salva neste navegador em <code>localStorage</code> como <code>crypy-cursor-escolhido</code>.</p>
-</aside>
+  <section id="palcoWrap" aria-label="Área de prévia do cursor">
+    <div id="palcoTopo">
+      <div>
+        <div id="atualNome">—</div>
+        <div id="atualDesc">—</div>
+      </div>
+      <div>
+        <button id="btnPausa" type="button" aria-pressed="false">⏸ PAUSAR</button>
+        <button id="btnPagina" type="button" aria-pressed="true">🐝 ENXAME NA PÁGINA: LIGADO</button>
+      </div>
+    </div>
+    <canvas id="stage"></canvas>
+    <div id="dica">mova o mouse ou o dedo dentro da prévia · o enxame também te segue na página inteira</div>
+    <div id="controles" aria-label="Controles do cursor escolhido"></div>
+    <div id="infoPalco" role="status"></div>
+  </section>
+
+  <h2>OS 13 CURSORES</h2>
+  <p class="gradeSub">organizados por TIME — cada módulo mantém sua identidade</p>
+  <section id="grade" aria-label="Lista dos 13 cursores"></section>
 </main>
+
+<footer>
+  <b>Conhecimento que Protege.</b> Qualidade mínima travada em toda a colmeia:
+  sem brilho pesado, partículas amostradas, piscina fixa — nenhum nanoboot se perde,
+  só dorme e acorda por TIME. Cursores marcados como adaptação são fiéis ao tema do
+  grupo, porque o HTML original não tinha cursor de enxame.
+</footer>
+
 <script>
-(()=> {
-'use strict';
-const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d',{alpha:false});
-const $=id=>document.getElementById(id), cards=[...document.querySelectorAll('.card')];
-const names={1:'Laboratório LEGION',2:'Portal LEGION-BEE',3:'Enxame RGB',4:'Fichas vivas',5:'Colisor orbital (adaptação)',6:'Relógio que segue (adaptação)',7:'Camaleão',8:'Defesa LUCY',9:'NANO-RENDER',10:'Enxame básico',11:'Água',12:'Pincel camaleão (adaptação)',13:'Harmonia que segue (adaptação)'};
-const desc={1:'13 hosts perseguem o ponteiro. Parado por 3 segundos, o enxame se libera; ao mover, é reabsorvido.',2:'Overlay leve que acompanha o ponteiro. A ociosidade libera; o movimento reabsorve.',3:'O enxame RGB se solta após 1 segundo sem movimento. A prévia mantém uma amostra leve do comportamento.',4:'As fichas reagem ao ponteiro; clique na prévia para alternar a ficha demonstrativa.',5:'Adaptação visual: órbitas do colisor autônomo usam o ponteiro como centro de referência.',6:'Adaptação visual: relógio autônomo desloca seu centro em direção ao ponteiro.',7:'13 centros giram em círculo; partículas trocam de cor conforme oito ambientes simulados.',8:'Sentinela LUCY com radar varrendo e linhas de defesa convergentes.',9:'Fluxo de partículas acompanha o ponteiro em modo econômico.',10:'Grade 5×3; AGRUPAR concentra e SOLTAR espalha a formação.',11:'O ponteiro repele as partículas como água; AGRUPAR/SOLTAR mudam a concentração.',12:'Adaptação visual: o ponteiro funciona como pincel que semeia pontos de cor procedural.',13:'Adaptação visual: centro de harmonia desloca-se suavemente com o ponteiro.'};
-let selected=Number(localStorage.getItem('crypy-cursor-escolhido'))||1;
-let W=1,H=1,mx=.5,my=.5,sx=.5,sy=.5,lastMove=performance.now(),released=false,grouped=false,phase=0,frame=0;
-const P=Array.from({length:260},(_,i)=>({x:Math.random(),y:Math.random(),vx:0,vy:0,a:i/260*Math.PI*2,seed:Math.random(),h:i/260*360}));
-function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,Math.floor(r.width));H=Math.max(1,Math.floor(r.height));canvas.width=W;canvas.height=H;}
-function choose(n){selected=n;localStorage.setItem('crypy-cursor-escolhido',String(n));cards.forEach(c=>c.setAttribute('aria-pressed',String(Number(c.dataset.id)===n)));$('selected').textContent='👶💚 BABY • '+names[n];$('time').textContent=String(n).padStart(2,'0');$('cursor').textContent=names[n];$('description').textContent=desc[n];reset();}
-function reset(){P.forEach(p=>{p.x=Math.random();p.y=Math.random();p.vx=p.vy=0;});released=false;grouped=false;lastMove=performance.now();}
-function pointer(e){const r=canvas.getBoundingClientRect();const p=e.touches?e.touches[0]:e;mx=Math.max(0,Math.min(1,(p.clientX-r.left)/r.width));my=Math.max(0,Math.min(1,(p.clientY-r.top)/r.height));lastMove=performance.now();if(released)released=false;}
-canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerdown',e=>{pointer(e);if(selected===4)phase+=1;});
-cards.forEach(c=>c.addEventListener('click',()=>choose(Number(c.dataset.id))));
-$('group').onclick=()=>{grouped=true;released=false;};$('release').onclick=()=>{grouped=false;released=true;};$('reset').onclick=reset;
-function draw(){requestAnimationFrame(draw);frame++;phase+=.012;const idle=(performance.now()-lastMove)/1000;if((selected===1||selected===2)&&idle>=3)released=true;if(selected===3&&idle>=1)released=true;
-sx+=(mx-sx)*.04;sy+=(my-sy)*.04;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-const cx=sx*W,cy=sy*H,env=Math.floor(frame/480)%8;
-for(let i=0;i<P.length;i++){const p=P[i],ang=p.a+phase*(.4+(i%13)*.015),ring=.07+(i%13)*.009;let tx=cx,ty=cy;
-if(selected===7||selected===8||selected===5||selected===6||selected===13){tx=cx+Math.cos(ang)*ring*W;ty=cy+Math.sin(ang)*ring*H;}
-else if(selected===10&&grouped){tx=cx+(i%15-7)*3;ty=cy+(Math.floor(i/15)-8)*3;}
-else if(selected===4){tx=cx+Math.cos(ang)*(.035+(i%7)*.004)*W;ty=cy+Math.sin(ang)*(.035+(i%7)*.004)*H;}
-else if(selected===12){tx=cx+Math.cos(i*2.4+phase)*((i%9)*4);ty=cy+Math.sin(i*2.4+phase)*((i%9)*4);}
-else if(selected===10){tx=(.2+(i%5)*.15)*W;ty=(.25+Math.floor(i/5)%3*.22)*H;}
-if(!released&&!grouped&&(selected===1||selected===2||selected===3||selected===9)){tx=cx+Math.cos(ang)*((i%13)*2);ty=cy+Math.sin(ang)*((i%13)*2);}
-if(selected===11||released||(!grouped&&selected===10)){const dx=p.x*W-cx,dy=p.y*H-cy,d=Math.hypot(dx,dy)||1;if(d<95){p.vx+=dx/d*.12;p.vy+=dy/d*.12;}}
-p.vx+=(tx-p.x*W)*.0018;p.vy+=(ty-p.y*H)*.0018;p.vx*=.965;p.vy*=.965;p.x+=p.vx/W;p.y+=p.vy/H;
-if(p.x<0||p.x>1)p.vx*=-.8;if(p.y<0||p.y>1)p.vy*=-.8;p.x=Math.max(0,Math.min(1,p.x));p.y=Math.max(0,Math.min(1,p.y));
-let color='#00ff41';if(selected===3||selected===7||selected===12)color='hsl('+((p.h+env*45+frame*.15)%360)+' 95% 60%)';else if(selected===8)color='#ff465d';else if(selected===4)color=['#ffc400','#ff6a00','#00ff41'][i%3];
-const size=selected===1||selected===2?.9:1.15;ctx.globalAlpha=.35+(i%5)*.1;ctx.fillStyle=color;ctx.fillRect(p.x*W,p.y*H,size,size);
-}
-ctx.globalAlpha=1;
-if(selected===8){ctx.strokeStyle='rgba(255,50,70,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*.3,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,Math.min(W,H)*.3,phase*2,phase*2+.55);ctx.closePath();ctx.stroke();}
-if(selected===7){ctx.strokeStyle='rgba(0,255,65,.18)';ctx.beginPath();ctx.arc(cx,cy,Math.min(W,H)*.16,0,Math.PI*2);ctx.stroke();}
-ctx.fillStyle='#00ff41';ctx.fillRect(cx-2,cy-2,4,4);
-}
-addEventListener('resize',resize);resize();choose(selected);draw();
-})();
+"use strict";
+/* ============================================================
+   MENU DE CURSORES — COLMEIA CRYPY
+   Qualidade MINIMA travada (padrao da colmeia, Sensei 2026-12-12):
+   sem shadowBlur, DPR=1, teto de particulas, piscina fixa.
+   ============================================================ */
+var ABELHAS = [
+  {n:"MEL",c:"#FFD700"},{n:"VIVA",c:"#FF2D2D"},{n:"LUA",c:"#FFFFFF"},
+  {n:"FLOR",c:"#FF69B4"},{n:"FAISCA",c:"#FF8C00"},{n:"ECO",c:"#00FF7F"},
+  {n:"LIA",c:"#00FFFF"},{n:"BIT",c:"#2D7DFF"},{n:"PRISMA",c:"#FF00FF"},
+  {n:"NOVA",c:"#9B30FF"},{n:"AURA",c:"#FFC300"},{n:"LUCY",c:"#00FFAA"},
+  {n:"BABY",c:"#00FF41"}
+];
+var AMBIENTES = [
+  {n:"FLORESTA",fundo:"#0A3D0A",cor:"#00FF41"},{n:"OCEANO",fundo:"#001A4D",cor:"#00FFFF"},
+  {n:"DESERTO",fundo:"#4D2A00",cor:"#FFD700"},{n:"VULCAO",fundo:"#2A0000",cor:"#FF2D2D"},
+  {n:"GELO",fundo:"#1A2A3A",cor:"#FFFFFF"},{n:"GALAXIA",fundo:"#0A001A",cor:"#9B30FF"},
+  {n:"POR DO SOL",fundo:"#2A0A00",cor:"#FF8C00"},{n:"ROSA",fundo:"#2A001A",cor:"#FF69B4"}
+];
+var CURSORES = [
+  {id:"legion", time:1, nome:"Laboratório LEGION",
+   desc:"As 13 perseguem o cursor; para o mouse e o enxame se libera, move de novo e ele se absorve. Formações LEGION, SINCRONIZADO e BIG-BANG.",
+   controles:[{id:"liberar",label:"🚀 LIBERAR AGORA"},{id:"absorver",label:"🧲 ABSORVER"}]},
+  {id:"portal", time:2, nome:"Portal LEGION-BEE",
+   desc:"O enxame em overlay transparente sobre o portal: segue o cursor em pontos mínimos, ociosidade libera, mover reabsorve.",
+   controles:[{id:"liberar",label:"🚀 LIBERAR"},{id:"absorver",label:"🧲 ABSORVER"}]},
+  {id:"rgb", time:3, nome:"Enxame RGB",
+   desc:"13 agentes com 13 mil nanobots RGB: parado, eles se liberam em arco-íris; movendo, voltam para dentro das 13.",
+   controles:[]},
+  {id:"fichas", time:4, nome:"Fichas Vivas",
+   desc:"Cada abelha voa ao redor do cursor com seu ritmo e temperamento. Clica na prévia para ver a ficha de cada uma.",
+   controles:[{id:"ficha",label:"🃏 PRÓXIMA FICHA"}]},
+  {id:"quantum", time:5, nome:"Colisor Quântico", adaptacao:true,
+   desc:"Anéis orbitais colidem cores ao redor do cursor com o núcleo infinito no centro, como no painel V13.",
+   controles:[{id:"colidir",label:"∞ COLIDIR CORES"}]},
+  {id:"relogio", time:6, nome:"Relógio Planetário", adaptacao:true,
+   desc:"Um relógio de nanobots segue o cursor, com planetinhas orbitando e ponteiros vivos.",
+   controles:[]},
+  {id:"camaleao", time:7, nome:"Camaleão",
+   desc:"Círculo de 13 centros gira ao redor do cursor e as cores se adaptam ao ambiente, igual camaleão e polvo.",
+   controles:[{id:"ambiente",label:"🦎 TROCAR AMBIENTE"},{id:"adapt",label:"ADAPTAÇÃO: LIGADA"}]},
+  {id:"defesa", time:8, nome:"Defesa LUCY",
+   desc:"Círculo de sentinela com radar varrendo ao redor do cursor; a LUCY fica maior, de guarda.",
+   controles:[{id:"ataque",label:"⚠️ SIMULAR ATAQUE"}]},
+  {id:"nanorender", time:9, nome:"NANO-RENDER",
+   desc:"Fluxo de partículas reage ao cursor com hora mundial. Render travado no nível ECONÔMICO.",
+   controles:[]},
+  {id:"basico", time:10, nome:"Enxame Básico",
+   desc:"Grade 5×3 das 13 segue o mouse ou o dedo. Agrupa virando um corpo só, ou explode para todo lado.",
+   controles:[{id:"agrupar",label:"AGRUPAR O ENXAME"},{id:"explodir",label:"EXPLODIR"}]},
+  {id:"agua", time:11, nome:"Água",
+   desc:"O cursor empurra as partículas como água. Concentra e elas viram as 13 abelhas; solta e volta o fluxo.",
+   controles:[{id:"concentrar",label:"🐝 CONCENTRAR"},{id:"soltar",label:"✨ SOLTAR ENXAME"}]},
+  {id:"pincel", time:12, nome:"Pincel Camaleão", adaptacao:true,
+   desc:"O cursor vira pincel do gerador de imagens: pinta rastro na cor predominante e o clique gera uma forma.",
+   controles:[{id:"gerar",label:"🎨 GERAR NOVA COR"}]},
+  {id:"harmonia", time:13, nome:"Harmonia", adaptacao:true,
+   desc:"Círculo harmônico das 13 respira e gira seguindo o cursor com calma, como o fundo da calculadora infinita.",
+   controles:[{id:"harm",label:"🌬️ HARMONIA: LIGADA"}]}
+];
 </script>
-</body></html>
+<script>
+"use strict";
+/* ---------- motor do enxame (qualidade minima: sem shadowBlur, piscina fixa) ---------- */
+function hexRgb(h){var v=parseInt(h.slice(1),16);return [v>>16&255,v>>8&255,v&255];}
+function mistura(a,b,f){var A=hexRgb(a),B=hexRgb(b);
+  return "rgb("+Math.round(A[0]*(1-f)+B[0]*f)+","+Math.round(A[1]*(1-f)+B[1]*f)+","+Math.round(A[2]*(1-f)+B[2]*f)+")";}
+
+function Enxame(canvas,total){
+  this.cv=canvas; this.ctx=canvas.getContext("2d"); this.total=total;
+  this.W=0; this.H=0; this.t=0; this.modo="legion";
+  this.mx=.5; this.my=.45; this.sx=.5; this.sy=.45;
+  this.lastMove=performance.now(); this.released=false;
+  this.expl=false; this.agr=false; this.conc=false; this.concT=0;
+  this.amb=0; this.adapt=true; this.harm=true;
+  this.ataque=null; this.ataqueT=0; this.ficha=12;
+  this.corPincel=12; this.forma=0; this.colide=0; this.onInfo=null;
+  this.pts=[]; this.hosts=[];
+  for(var h=0;h<13;h++) this.hosts.push({x:.5,y:.45});
+  for(var i=0;i<total;i++){
+    var gi=i%13;
+    this.pts.push({gi:gi,c:ABELHAS[gi].c,a:Math.random()*6.28,
+      r:Math.sqrt(Math.random()),fase:Math.random()*6.28,
+      x:Math.random(),y:Math.random(),vx:0,vy:0,s:Math.random(),vida:0});
+  }
+  this.resize();
+}
+Enxame.prototype.resize=function(){
+  var r=this.cv.getBoundingClientRect();
+  this.W=this.cv.width=Math.max(50,Math.round(r.width));
+  this.H=this.cv.height=Math.max(50,Math.round(r.height));
+};
+Enxame.prototype.mover=function(x,y){
+  this.mx=x; this.my=y; this.lastMove=performance.now();
+  if(this.released) this.released=false;
+};
+Enxame.prototype.info=function(txt){ if(this.onInfo) this.onInfo(txt); };
+Enxame.prototype.circulo=function(raio,rot){
+  var C=[],m=Math.min(this.W,this.H);
+  for(var g=0;g<13;g++){ var ang=g/13*6.283+rot;
+    C.push([this.sx+Math.cos(ang)*raio*m/this.W, this.sy+Math.sin(ang)*raio*m/this.H]); }
+  return C;
+};
+/* alvo em forma de abelha: corpo / asas / cabeca (padrao dos GRUPOs 7,10,13) */
+Enxame.prototype.alvoAbelha=function(c,R,p,respiro,giro){
+  var angH=p.a+giro, tx,ty;
+  if(p.fase<2){ tx=c[0]+Math.cos(angH)*R*0.9*p.r*respiro; ty=c[1]+Math.sin(angH)*R*0.6*p.r*respiro; }
+  else if(p.fase<4){ var lado=p.fase<3?-1:1;
+    tx=c[0]+lado*R*0.6+Math.cos(angH)*R*0.4*p.r*respiro;
+    ty=c[1]-R*0.7+Math.sin(angH)*R*0.2*p.r*respiro; }
+  else { tx=c[0]+R*0.85+Math.cos(angH)*R*0.25*p.r*respiro;
+         ty=c[1]+Math.sin(angH)*R*0.25*p.r*respiro; }
+  return [tx,ty];
+};
+Enxame.prototype.rotulos=function(C){
+  var ctx=this.ctx; ctx.fillStyle="#fff"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
+  for(var i=0;i<13;i++) ctx.fillText(ABELHAS[i].n, C[i][0]*this.W, C[i][1]*this.H+34);
+};
+Enxame.prototype.acao=function(id){
+  if(id==="liberar"){ this.released=true; this.info("🚀 Enxame liberado — move o cursor para absorver de volta."); }
+  else if(id==="absorver"){ this.released=false; this.info("🧲 Enxame absorvido para dentro das 13."); }
+  else if(id==="ambiente"){ this.amb=(this.amb+1)%AMBIENTES.length;
+    this.info("🦎 Ambiente: "+AMBIENTES[this.amb].n); }
+  else if(id==="adapt"){ this.adapt=!this.adapt;
+    this.info("Adaptação de cores: "+(this.adapt?"LIGADA":"DESLIGADA")); return this.adapt; }
+  else if(id==="harm"){ this.harm=!this.harm;
+    this.info("🌬️ Harmonia: "+(this.harm?"LIGADA":"DESLIGADA")); return this.harm; }
+  else if(id==="ataque"){ this.ataque={x:.15+Math.random()*.7,y:.2+Math.random()*.5};
+    this.ataqueT=0; this.info("⚠️ ATIVIDADE SUSPEITA — LUCY AVISOU ANTES · TODOS PARA DEFESA"); }
+  else if(id==="agrupar"){ this.agr=!this.agr; this.expl=false; return this.agr; }
+  else if(id==="explodir"){ this.expl=!this.expl; this.agr=false; return this.expl; }
+  else if(id==="concentrar"){ this.conc=true; this.info("🐝 Concentrando — virando as 13 abelhas."); }
+  else if(id==="soltar"){ this.conc=false; this.info("✨ Enxame solto no fluxo."); }
+  else if(id==="gerar"){ this.corPincel=(this.corPincel+1)%13; this.forma=(this.forma+1)%4;
+    this.info("🎨 Cor predominante: "+ABELHAS[this.corPincel].n); }
+  else if(id==="colidir"){ this.colide=1; this.info("∞ Colisão de cores no núcleo infinito."); }
+  else if(id==="ficha"){ this.ficha=(this.ficha+1)%13; this.mostrarFicha(); }
+};
+Enxame.prototype.mostrarFicha=function(){
+  var b=ABELHAS[this.ficha];
+  this.info("🃏 "+b.n+" — TIME "+(this.ficha+1)+" de 13 · cor "+b.c);
+};
+
+Enxame.prototype.frame=function(){
+  var ctx=this.ctx, W=this.W, H=this.H, t=this.t+=0.016;
+  var idle=(performance.now()-this.lastMove)/1000;
+  var i,p,c,alvo,tx,ty;
+  /* fundo */
+  if(this.modo==="camaleao"){ ctx.fillStyle=AMBIENTES[this.amb].fundo; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(0,0,0,0.15)"; ctx.fillRect(0,0,W,H); }
+  else { ctx.fillStyle="rgba(0,0,0,0.35)"; ctx.fillRect(0,0,W,H); }
+
+  var respiro=1+Math.sin(t*1.2)*0.08;
+
+  if(this.modo==="legion"||this.modo==="portal"||this.modo==="rgb"){
+    if(idle>2.6) this.released=true;
+    for(i=0;i<13;i++){ var a=this.hosts[i];
+      var ox=Math.cos(t*.7+i)*0.012, oy=Math.sin(t*.9+i*1.3)*0.012;
+      a.x+=(this.mx+ox-a.x)*0.02; a.y+=(this.my+oy-a.y)*0.02; }
+    if(this.modo==="portal"){ /* anel hexagonal ao redor do cursor */
+      ctx.strokeStyle="rgba(0,255,65,0.5)"; ctx.lineWidth=1; ctx.beginPath();
+      for(i=0;i<6;i++){ var ha=i/6*6.283+t*.4, hx=this.sx*W+Math.cos(ha)*46, hy=this.sy*H+Math.sin(ha)*46;
+        if(i===0)ctx.moveTo(hx,hy); else ctx.lineTo(hx,hy); }
+      ctx.closePath(); ctx.stroke();
+      this.sx+=(this.mx-this.sx)*0.08; this.sy+=(this.my-this.sy)*0.08;
+    }
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i]; c=this.hosts[p.gi];
+      if(this.released){
+        var raio=0.16+0.10*Math.sin(t*.8+p.gi), ang=p.a+t*.25;
+        tx=.5+Math.cos(ang)*raio*p.r*1.6; ty=.5+Math.sin(ang)*raio*p.r;
+        p.x+=(tx-p.x)*0.03; p.y+=(ty-p.y)*0.03;
+      } else {
+        alvo=this.alvoAbelha([c.x,c.y],p.gi===12?0.045:0.035,p,respiro,t*0.3);
+        p.x+=(alvo[0]-p.x)*0.12; p.y+=(alvo[1]-p.y)*0.12;
+      }
+      if(this.modo==="rgb"&&this.released)
+        ctx.fillStyle="hsl("+Math.floor((t*60+i)%360)+",100%,60%)";
+      else if(this.modo==="portal")
+        ctx.fillStyle=(p.gi%3===2)?"#00FFFF":"#FFD700";
+      else ctx.fillStyle=p.c;
+      var tam=this.modo==="portal"?1.5:2;
+      ctx.fillRect(p.x*W,p.y*H,tam,tam);
+    }
+    if(this.modo==="legion"&&!this.released)
+      this.rotulos(this.hosts.map(function(h){return [h.x,h.y];}));
+  }
+
+  else if(this.modo==="fichas"){
+    this.sx+=(this.mx-this.sx)*0.05; this.sy+=(this.my-this.sy)*0.05;
+    var C=[];
+    for(i=0;i<13;i++){ var vel=0.25+((i*37)%10)*0.05, rad=0.10+(i%4)*0.05;
+      var an=i/13*6.283+t*vel;
+      C.push([this.sx+Math.cos(an)*rad*H/W*1.4, this.sy+Math.sin(an)*rad]); }
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i]; c=C[p.gi];
+      alvo=this.alvoAbelha(c,p.gi===this.ficha?0.055:0.035,p,respiro,t*0.3);
+      p.x+=(alvo[0]-p.x)*0.12; p.y+=(alvo[1]-p.y)*0.12;
+      ctx.fillStyle=p.c; ctx.fillRect(p.x*W,p.y*H,p.gi===this.ficha?2.4:1.8,p.gi===this.ficha?2.4:1.8);
+    }
+    this.rotulos(C);
+  }
+
+  else if(this.modo==="quantum"){
+    this.sx+=(this.mx-this.sx)*0.06; this.sy+=(this.my-this.sy)*0.06;
+    if(this.colide>0) this.colide=Math.max(0,this.colide-0.01);
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i];
+      var anel=p.s<0.4?0.09:(p.s<0.75?0.16:0.24);
+      var dir=p.s<0.4?1:-1, ang2=p.a+t*0.5*dir;
+      var pulso=1+this.colide*0.6*Math.sin(t*6+p.fase);
+      tx=this.sx+Math.cos(ang2)*anel*pulso*H/W; ty=this.sy+Math.sin(ang2)*anel*pulso;
+      p.x+=(tx-p.x)*0.10; p.y+=(ty-p.y)*0.10;
+      ctx.fillStyle=this.colide>0.3?"hsl("+Math.floor((t*120+i)%360)+",100%,65%)":p.c;
+      ctx.fillRect(p.x*W,p.y*H,2,2);
+    }
+    ctx.fillStyle="#fff"; ctx.font="bold 26px Arial"; ctx.textAlign="center";
+    ctx.fillText("∞",this.sx*W,this.sy*H+9);
+  }
+
+  else if(this.modo==="relogio"){
+    this.sx+=(this.mx-this.sx)*0.05; this.sy+=(this.my-this.sy)*0.05;
+    var agora=new Date(), seg=agora.getSeconds()+agora.getMilliseconds()/1000;
+    var min=agora.getMinutes()+seg/60, hor=(agora.getHours()%12)+min/60;
+    var R=Math.min(W,H)*0.34;
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i];
+      if(p.s<0.55){ var a3=p.a+t*0.05; /* aro do relogio */
+        tx=this.sx+Math.cos(a3)*R/W; ty=this.sy+Math.sin(a3)*R/H; }
+      else if(p.s<0.67){ var ah=hor/12*6.283-1.571, rh=R*0.5*p.r; /* ponteiro hora */
+        tx=this.sx+Math.cos(ah)*rh/W; ty=this.sy+Math.sin(ah)*rh/H; }
+      else if(p.s<0.82){ var am=min/60*6.283-1.571, rm=R*0.75*p.r; /* minuto */
+        tx=this.sx+Math.cos(am)*rm/W; ty=this.sy+Math.sin(am)*rm/H; }
+      else if(p.s<0.92){ var as=seg/60*6.283-1.571, rs=R*0.88*p.r; /* segundo */
+        tx=this.sx+Math.cos(as)*rs/W; ty=this.sy+Math.sin(as)*rs/H; }
+      else { var pl=p.gi%5, ap=t*(0.3+pl*0.12)+pl*1.256; /* planetinhas */
+        tx=this.sx+Math.cos(ap)*(R+26+pl*13)/W; ty=this.sy+Math.sin(ap)*(R+26+pl*13)/H; }
+      p.x+=(tx-p.x)*0.14; p.y+=(ty-p.y)*0.14;
+      ctx.fillStyle=p.c; ctx.fillRect(p.x*W,p.y*H,2,2);
+    }
+  }
+
+  else if(this.modo==="camaleao"||this.modo==="defesa"||this.modo==="harmonia"){
+    var k=this.modo==="harmonia"?0.03:0.04;
+    this.sx+=(this.mx-this.sx)*k; this.sy+=(this.my-this.sy)*k;
+    var rot=this.modo==="harmonia"?(this.harm?t*0.15:0):t*(this.modo==="defesa"?0.12:0.15);
+    var C2=this.circulo(this.modo==="defesa"?0.30:0.28,rot);
+    var coresAdapt=null;
+    if(this.modo==="camaleao"){
+      coresAdapt=ABELHAS.map(function(b){return b.c;});
+      if(this.adapt) coresAdapt=ABELHAS.map(function(b){
+        return mistura(b.c,AMBIENTES[this.amb].cor,0.75); }.bind(this));
+    }
+    if(this.modo==="defesa"){
+      var radar=(t*0.5)%1;
+      ctx.strokeStyle="rgba(0,255,170,0.3)"; ctx.lineWidth=1; ctx.beginPath();
+      ctx.arc(this.sx*W,this.sy*H,radar*Math.min(W,H)*0.5,0,6.283); ctx.stroke();
+      if(this.ataque){ this.ataqueT++;
+        if(this.ataqueT>300){ this.ataque=null; this.info("🛡️ LUCY: AMEAÇA BLOQUEADA — VOLTANDO A SENTINELA"); }
+        else{
+          ctx.fillStyle="#FF2D2D"; ctx.beginPath();
+          ctx.arc(this.ataque.x*W,this.ataque.y*H,8+Math.sin(t*10)*3,0,6.283); ctx.fill();
+          for(i=0;i<13;i++){ ctx.strokeStyle=ABELHAS[i].c; ctx.globalAlpha=0.4;
+            ctx.beginPath(); ctx.moveTo(C2[i][0]*W,C2[i][1]*H);
+            ctx.lineTo(this.ataque.x*W,this.ataque.y*H); ctx.stroke(); }
+          ctx.globalAlpha=1;
+        }
+      }
+    }
+    if(this.modo==="harmonia"){
+      ctx.globalAlpha=0.12; ctx.lineWidth=1;
+      for(i=0;i<13;i++){ ctx.strokeStyle=ABELHAS[i].c; ctx.beginPath();
+        ctx.moveTo(C2[i][0]*W,C2[i][1]*H);
+        ctx.lineTo(C2[(i+1)%13][0]*W,C2[(i+1)%13][1]*H); ctx.stroke(); }
+      ctx.globalAlpha=1;
+    }
+    var resp=this.modo==="harmonia"?(this.harm?respiro:1):respiro;
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i]; c=C2[p.gi];
+      var Rr=p.gi===12?0.045:0.035;
+      if(this.modo==="defesa"&&p.gi===11) Rr=0.065;
+      alvo=this.alvoAbelha(c,Rr,p,resp,t*0.3);
+      p.x+=(alvo[0]-p.x)*0.12; p.y+=(alvo[1]-p.y)*0.12;
+      ctx.fillStyle=coresAdapt?coresAdapt[p.gi]:p.c;
+      ctx.fillRect(p.x*W,p.y*H,2,2);
+    }
+    if(this.modo!=="camaleao") this.rotulos(C2);
+  }
+
+  else if(this.modo==="basico"){
+    this.sx+=(this.mx-this.sx)*0.06; this.sy+=(this.my-this.sy)*0.06;
+    var C3=[];
+    if(this.agr){ var partes=[[-0.06,0.12],[0.06,0.12],[-0.07,0.03],[0.07,0.03],
+      [-0.06,-0.06],[0.06,-0.06],[-0.16,0.10],[-0.22,0.03],[0.16,0.10],[0.22,0.03],
+      [0,0.22],[-0.03,-0.16],[0.03,-0.16]];
+      for(i=0;i<13;i++) C3.push([this.sx+partes[i][0],this.sy+partes[i][1]]);
+    } else for(i=0;i<13;i++) C3.push([this.sx-0.38+(i%5)*0.19,this.sy-0.20+Math.floor(i/5)*0.20]);
+    var ciclo=Math.floor(t/2.5)%3, escala=this.agr?1.8:(ciclo===1?0.3:(ciclo===2?1.3:1));
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i]; c=C3[p.gi];
+      if(this.expl){ p.vx+=(Math.random()-0.5)*0.01; p.vy+=(Math.random()-0.5)*0.01;
+        p.vx*=0.94; p.vy*=0.94; p.x+=p.vx; p.y+=p.vy;
+        p.x=Math.max(0,Math.min(1,p.x)); p.y=Math.max(0,Math.min(1,p.y));
+      } else { alvo=this.alvoAbelha(c,(p.gi===12?0.045:0.035)*escala,p,1,0);
+        p.x+=(alvo[0]-p.x)*0.15; p.y+=(alvo[1]-p.y)*0.15; }
+      ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x*W,p.y*H,2.2,0,6.283); ctx.fill();
+    }
+    this.rotulos(C3);
+  }
+
+  else if(this.modo==="nanorender"||this.modo==="agua"){
+    this.sx+=(this.mx-this.sx)*0.06; this.sy+=(this.my-this.sy)*0.06;
+    this.concT+=((this.conc?1:0)-this.concT)*0.03;
+    var C4=this.circulo(0.28,t*0.12);
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i];
+      var fx=Math.sin(p.y*4+t+p.gi)*0.0012, fy=Math.cos(p.x*4+t+p.gi)*0.0012;
+      if(this.modo==="agua"&&this.concT>0.02){
+        alvo=this.alvoAbelha(C4[p.gi],p.gi===12?0.045:0.035,p,respiro,t*0.3);
+        p.vx+=(alvo[0]-p.x)*0.05*this.concT; p.vy+=(alvo[1]-p.y)*0.05*this.concT;
+        p.vx*=0.90; p.vy*=0.90;
+      } else {
+        p.vx=(p.vx+fx+(this.mx-0.5)*0.0004)*0.96;
+        p.vy=(p.vy+fy+(this.my-0.5)*0.0004)*0.96;
+      }
+      var dx=p.x-this.mx, dy=p.y-this.my, d=Math.hypot(dx,dy)||0.001;
+      if(d<0.12){ var forca=this.modo==="agua"?0.004:-0.0015;
+        p.vx+=dx/d*forca; p.vy+=dy/d*forca; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>1)p.vx*=-1; if(p.y<0||p.y>1)p.vy*=-1;
+      p.x=Math.max(0,Math.min(1,p.x)); p.y=Math.max(0,Math.min(1,p.y));
+      ctx.fillStyle=p.c; ctx.fillRect(p.x*W,p.y*H,1.8,1.8);
+    }
+    if(this.modo==="nanorender"){
+      ctx.fillStyle="rgba(0,255,65,0.85)"; ctx.font="bold 13px monospace"; ctx.textAlign="left";
+      ctx.fillText(new Date().toLocaleTimeString("pt-BR")+" · ECONÔMICO 🔋",12,22);
+    }
+  }
+
+  else if(this.modo==="pincel"){
+    /* emite no cursor; piscina fixa recicla as mais velhas */
+    var emitir=idle<0.12?14:2;
+    for(i=0;i<emitir;i++){ p=this.pts[(this._cursor=(this._cursor||0)+1)%this.pts.length];
+      p.x=this.mx+(Math.random()-0.5)*0.02; p.y=this.my+(Math.random()-0.5)*0.02;
+      p.vx=(Math.random()-0.5)*0.002; p.vy=(Math.random()-0.5)*0.002-0.0006;
+      p.vida=1; p.c=ABELHAS[this.corPincel].c; }
+    for(i=0;i<this.pts.length;i++){ p=this.pts[i];
+      if(p.vida<=0) continue;
+      p.vida-=0.008; p.x+=p.vx; p.y+=p.vy;
+      ctx.globalAlpha=Math.max(0,p.vida)*0.9; ctx.fillStyle=p.c;
+      ctx.beginPath(); ctx.arc(p.x*W,p.y*H,1.8+p.vida*1.6,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=ABELHAS[this.corPincel].c; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(this.mx*W,this.my*H,12,0,6.283); ctx.stroke();
+  }
+};
+Enxame.prototype.estouro=function(){
+  for(var i=0;i<this.pts.length;i++){ var p=this.pts[i];
+    var a=p.a, r=Math.sqrt(p.s);
+    if(this.forma===0){ p.x=this.mx+Math.cos(a)*r*0.34; p.y=this.my+Math.sin(a)*r*0.34; }
+    else if(this.forma===1){ p.x=this.mx+Math.cos(a+this.t)*r*0.34; p.y=this.my+Math.sin(a*2)*r*0.2; }
+    else if(this.forma===2){ var gi=i%13, ang=gi/13*6.283;
+      p.x=this.mx+Math.cos(ang)*0.24+Math.cos(a)*r*0.06;
+      p.y=this.my+Math.sin(ang)*0.24+Math.sin(a)*r*0.06; }
+    else { var hx=16*Math.pow(Math.sin(a),3);
+      var hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+      p.x=this.mx+hx*0.011*r; p.y=this.my+hy*0.011*r; }
+    p.c=ABELHAS[this.corPincel].c; p.vida=1;
+    p.vx=(Math.random()-0.5)*0.001; p.vy=(Math.random()-0.5)*0.001;
+  }
+  this.info("🎨 Imagem gerada — cor predominante: "+ABELHAS[this.corPincel].n);
+};
+</script>
+<script>
+"use strict";
+/* ---------- interface do menu ---------- */
+var stage=document.getElementById("stage");
+var overlay=document.getElementById("overlay");
+var palco=new Enxame(stage,1300);          /* previa: amostragem leve */
+var pagina=new Enxame(overlay,520);        /* overlay da pagina: ainda mais leve */
+var pausado=false, paginaLigada=true;
+var infoEl=document.getElementById("infoPalco");
+palco.onInfo=function(txt){ infoEl.textContent=txt; };
+
+function cursorPorId(id){
+  for(var i=0;i<CURSORES.length;i++) if(CURSORES[i].id===id) return CURSORES[i];
+  return CURSORES[0];
+}
+var grade=document.getElementById("grade");
+CURSORES.forEach(function(cur){
+  var card=document.createElement("article");
+  card.className="cartao"; card.id="cartao-"+cur.id;
+  var html='<div class="time">TIME '+cur.time+' · GRUPO '+cur.time+'</div>'
+    +'<div class="nome">'+cur.nome+'</div>'
+    +'<p class="desc">'+cur.desc+'</p>';
+  if(cur.adaptacao) html+='<div class="adapt">adaptação fiel ao tema — o HTML original não tinha cursor de enxame</div>';
+  html+='<button type="button" data-escolher="'+cur.id+'" aria-pressed="false">Usar este cursor</button>';
+  card.innerHTML=html;
+  grade.appendChild(card);
+});
+
+function montarControles(cur){
+  var box=document.getElementById("controles");
+  box.innerHTML="";
+  cur.controles.forEach(function(ctl){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=ctl.label; b.dataset.acao=ctl.id;
+    b.addEventListener("click",function(){
+      var estado=palco.acao(ctl.id); pagina.acao(ctl.id);
+      if(ctl.id==="adapt") b.textContent="ADAPTAÇÃO: "+(estado?"LIGADA":"DESLIGADA");
+      if(ctl.id==="harm") b.textContent="🌬️ HARMONIA: "+(estado?"LIGADA":"DESLIGADA");
+      if(ctl.id==="agrupar") b.textContent=estado?"DESAGRUPAR — VOLTAR AS 13":"AGRUPAR O ENXAME";
+      if(ctl.id==="explodir") b.textContent=estado?"CONCENTRAR DE NOVO":"EXPLODIR";
+      if(ctl.id==="gerar") palco.estouro(), pagina.estouro();
+    });
+    box.appendChild(b);
+  });
+}
+
+function escolher(id,salvar){
+  var cur=cursorPorId(id);
+  palco.modo=cur.id; pagina.modo=cur.id;
+  palco.released=false; pagina.released=false;
+  document.getElementById("atualNome").textContent="TIME "+cur.time+" — "+cur.nome;
+  document.getElementById("atualDesc").textContent=cur.desc;
+  CURSORES.forEach(function(c){
+    var card=document.getElementById("cartao-"+c.id);
+    var btn=card.querySelector("button");
+    var ativo=c.id===cur.id;
+    card.classList.toggle("ativo",ativo);
+    btn.classList.toggle("ativo",ativo);
+    btn.setAttribute("aria-pressed",ativo?"true":"false");
+    btn.textContent=ativo?"✓ Cursor em uso":"Usar este cursor";
+  });
+  montarControles(cur);
+  infoEl.textContent="Cursor do TIME "+cur.time+" ativo na prévia e na página. 🔋 Qualidade mínima travada.";
+  if(salvar!==false){
+    try{ localStorage.setItem("crypy-cursor-escolhido",cur.id); }catch(e){}
+  }
+}
+grade.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-escolher]");
+  if(btn) escolher(btn.dataset.escolher,true);
+});
+
+/* ponteiro na previa */
+function posPalco(e){
+  var r=stage.getBoundingClientRect();
+  palco.mover((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+}
+stage.addEventListener("pointermove",posPalco);
+stage.addEventListener("touchmove",function(e){
+  var tt=e.touches[0]; posPalco(tt); e.preventDefault();
+},{passive:false});
+stage.addEventListener("pointerdown",function(e){
+  posPalco(e);
+  if(palco.modo==="fichas"){ palco.acao("ficha"); }
+  if(palco.modo==="pincel"){ palco.estouro(); }
+});
+/* ponteiro na pagina inteira (overlay) */
+addEventListener("pointermove",function(e){
+  pagina.mover(e.clientX/innerWidth,e.clientY/innerHeight);
+},{passive:true});
+addEventListener("touchmove",function(e){
+  var tt=e.touches[0];
+  pagina.mover(tt.clientX/innerWidth,tt.clientY/innerHeight);
+},{passive:true});
+
+function ajustar(){
+  overlay.width=innerWidth; overlay.height=innerHeight;
+  pagina.W=overlay.width; pagina.H=overlay.height;
+  palco.resize();
+}
+addEventListener("resize",ajustar); ajustar();
+
+var btnPausa=document.getElementById("btnPausa");
+function definirPausa(v){
+  pausado=v;
+  btnPausa.textContent=pausado?"▶ CONTINUAR":"⏸ PAUSAR";
+  btnPausa.setAttribute("aria-pressed",pausado?"true":"false");
+}
+btnPausa.addEventListener("click",function(){ definirPausa(!pausado); });
+var btnPagina=document.getElementById("btnPagina");
+btnPagina.addEventListener("click",function(){
+  paginaLigada=!paginaLigada;
+  overlay.style.display=paginaLigada?"block":"none";
+  btnPagina.textContent="🐝 ENXAME NA PÁGINA: "+(paginaLigada?"LIGADO":"DESLIGADO");
+  btnPagina.setAttribute("aria-pressed",paginaLigada?"true":"false");
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) definirPausa(true);
+});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches) definirPausa(true);
+
+/* escolha salva */
+var salvo=null;
+try{ salvo=localStorage.getItem("crypy-cursor-escolhido"); }catch(e){}
+escolher(salvo||"legion",false);
+
+function loop(){
+  requestAnimationFrame(loop);
+  if(pausado) return;
+  palco.frame();
+  if(paginaLigada) pagina.frame();
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
