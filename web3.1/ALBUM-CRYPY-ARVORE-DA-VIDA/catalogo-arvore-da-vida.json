@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "title": "CRYPY — Árvore da Vida",
   "sourceDirectory": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/",
-  "generatedAt": "2026-12-10",
-  "totalImages": 538,
-  "uniqueBinaryFiles": 513,
+  "generatedAt": "2026-12-12",
+  "totalImages": 540,
+  "uniqueBinaryFiles": 515,
   "duplicateEntries": 25,
   "policy": {
     "preserveOriginalFiles": true,
@@ -5931,6 +5931,39 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "249f557330f1cf0eeee9950017947efb1c3540e6"
+    },
+    {
+      "id": "arvore-vida-0539",
+      "file": "trashed-1798893292-Meta_AI_AQNzWMRKy45it6TCcvaxzuMm6mXsjpkBIsKghDMVqWFzGkz1IhpuFSYX4gwQDpybu9pFojWh3jiKOoJM41R-vHuq_20261203_09.jpg",
+      "src": "trashed-1798893292-Meta_AI_AQNzWMRKy45it6TCcvaxzuMm6mXsjpkBIsKghDMVqWFzGkz1IhpuFSYX4gwQDpybu9pFojWh3jiKOoJM41R-vHuq_20261203_09.jpg",
+      "format": "jpg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "875b7c7a9d6b3a668ffafba503e9d8cfdb9a5fc2"
+    },
+    {
+      "id": "arvore-vida-0540",
+      "file": "trashed-1799344854-Meta_AI_AQPAb_0Ztv0RabiMtsaCiNhgxYCHO6BZu2LO084Kfsfr2YvLgae5toqnt6L3GlXuBrsx-y4IZAmgwz4yf-HByR9R_20261207_06.jpg",
+      "src": "trashed-1799344854-Meta_AI_AQPAb_0Ztv0RabiMtsaCiNhgxYCHO6BZu2LO084Kfsfr2YvLgae5toqnt6L3GlXuBrsx-y4IZAmgwz4yf-HByR9R_20261207_06.jpg",
+      "format": "jpg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "2794c1f5549a5d834e5bbf6f6220e59bc2b34bf2"
+    }
+  ],
+  "inventarioVivo": "web3.1/INVENTARIO-VIVO/inventario-vivo.json",
+  "historico": [
+    {
+      "data": "2026-12-10",
+      "evento": "Catálogo criado com 538 itens (PR #264); 2 fotos trashed- fora do catálogo."
+    },
+    {
+      "data": "2026-12-12",
+      "evento": "Bloco 01 do Inventário Vivo CRYPY: reconhecimento 100% (540/540), incluindo as 2 trashed- por decisão do Sensei; absorção automática de fotos futuras pela leitura viva da pasta."
     }
   ]
 }
