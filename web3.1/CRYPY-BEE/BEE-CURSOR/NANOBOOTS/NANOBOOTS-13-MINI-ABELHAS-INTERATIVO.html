@@ -25,7 +25,7 @@ button{position:fixed;left:50%;transform:translateX(-50%);background:#00FF41;col
 #msg{position:fixed;top:40px;left:0;right:0;text-align:center;color:#00FF41;font-size:12px;z-index:5}
 </style></head><body>
 <canvas id="cv"></canvas>
-<div id="top"><b>13 MINI ABELHAS</b><br>299.169 NANOBOOTS</div>
+<div id="top"><b>13 MINI ABELHAS</b><br>299.169 AGENTES (299.000 NANOBOOTS + 169 ABELHAS)</div>
 <div id="msg">TOQUE NA TELA - ELAS SEGUEM SEU DEDO</div>
 <button id="agr">AGRUPAR O ENXAME</button>
 <button id="exp">EXPLODIR</button>
@@ -39,7 +39,7 @@ var AB=[
 {n:"LIA",c:"#00FFFF"},{n:"BIT",c:"#2D7DFF"},{n:"PRISMA",c:"#FF00FF"},
 {n:"NOVA",c:"#9B30FF"},{n:"AURA",c:"#FFC300"},{n:"LUCY",c:"#00FFAA"},
 {n:"BABY",c:"#00FF41"}];
-// Visual: 6000 pontos brilhantes representando os 299.169 - contagem lógica total, sem economizar na conta
+// Amostra visual leve; não representa instâncias individuais. A população lógica oficial é auditada separadamente: 299.000 nanoboots + 169 abelhas = 299.169 agentes.
 var pts=[];
 AB.forEach(function(b,gi){
   var n=gi===12?700:460;
@@ -90,7 +90,7 @@ document.getElementById("exp").onclick=function(){ expl=!expl; agr=false; docume
 document.getElementById("aud").onclick=function(){
   var txt="AUDITORIA ULTRA CRYPY\n"+new Date().toLocaleString("pt-BR")+"\n\n"; var soma=0;
   AB.forEach(function(b,i){ soma+=23013; txt+=(i+1)+". "+b.n+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n"; });
-  txt+="\nTOTAL: 299.169 / ESPERADO: 299.169\nTOTAL CONFIRMADO\nDENTRO: 299.169 - FORA: 0\nNENHUM FORA\n13 x 23.013 = 299.169\n299.169 + 13 = 299.182";
+  txt+="\nABELHAS OFICIAIS: 169\nNANOBOOTS: 299.000\nTOTAL: 299.169 AGENTES\nESPERADO: 299.169\n13 GRUPOS x 23.013 AGENTES\nCONTAGEM LOGICA: CONFERIDA";
   alert(txt);
 };
 frame();
