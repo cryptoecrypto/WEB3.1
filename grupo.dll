@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CRYPY</title>
+
+<!-- TRAVADO - CONTA OFICIAL - LUGAR 1 -->
+<script>
+window.CRPY_TOTAL_OFICIAL = 3889197;
+window.CRPY_GRUPOS = 13;
+window.CRPY_POR_GRUPO = 299169;
+window.CRPY_ABEHAS_OFICIAIS = 13;
+window.CRPY_IMUTAVEL = Object.freeze({
+  total: 3889197,
+  grupos: 13,
+  porGrupo: 299169,
+  abelhas: 13
+});
+
+window.CRPY_ID = function(grupo, n){
+  if(grupo < 1 || grupo > 13) return "GRUPO INVALIDO";
+  if(n < 1 || n > 299169) return "FORA DA FAIXA 1-299169";
+  var global = (grupo - 1) * 299169 + n;
+  return "CRYPY-G" + grupo + "-N" + n + " | GLOBAL #" + global + " / 3889197";
+};
+
+window.CRPY_FAIXA = function(grupo){
+  var ini = (grupo - 1) * 299169 + 1;
+  var fim = grupo * 299169;
+  return ini + " ate " + fim;
+};
+</script>
+
+<style>
+body{background:#000;color:#fff;font-family:Arial}
+#menu{background:#0a0a0a;border:2px solid #39ff14;padding:12px;border-radius:12px}
+button{padding:10px;margin:4px;border:1px solid #39ff14;background:#111;color:#fff;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- MENU MINIMIZADO - LUGAR 2 -->
+<div id="menu">
+<button>AGRUPAR</button>
+<button>EXPLODIR</button>
+<button>LIBERAR</button>
+<button>ABSORVER</button>
+<button>PAUSAR</button>
+<button>RESETAR</button>
+
+<!-- BOTAO BUSCAR - JA NO LUGAR CERTO -->
+<button onclick="alert(window.CRPY_ID(7, 150000))">BUSCAR NANOBOOT</button>
+</div>
+
+<p>13 x 299169 = 3889197 - NENHUM EXCLUIDO</p>
+
+</body>
+</html>
