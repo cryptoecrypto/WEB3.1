@@ -474,10 +474,10 @@ export default function App(){
               <p className="mt-4 text-[11px] tracking-widest text-neutral-400">CONTADOR EM TEMPO REAL</p>
               <p className="mt-1 text-[clamp(1.8rem,8vw,2.8rem)] leading-none font-black tabular-nums text-[#2eff7a] [overflow-wrap:anywhere]" aria-live="polite">{fmt(auditTotal)}</p>
               <p className="mt-1 text-[11px] text-neutral-400">
-                {auditDone ? "Contagem encerrada." : auditGroup===13 ? `Contando líderes: ${auditLeaders} de 13` : auditGroup>=0 ? `Contando grupo ${auditGroup+1} de 13 — ${GROUPS[auditGroup]?.name}` : "Preparando contagem…"}
+                {auditDone ? "Contagem encerrada." : auditGroup>=GROUP_COUNT ? "Todos os 13 grupos conferidos." : auditGroup>=0 ? `Contando grupo ${auditGroup+1} de 13 — ${GROUPS[auditGroup]?.name}` : "Preparando contagem…"}
               </p>
 
-              <div className="mt-4 space-y-1.5" aria-label="13 líderes, um por um">
+              <div className="mt-4 space-y-1.5" aria-label="13 grupos da Colmeia">
                 {GROUPS.map((g,gi)=>{
                   const counted = gi < auditGroup ? PER_GROUP : gi===auditGroup ? auditInGroup : 0;
                   const isCounting = gi===auditGroup && !auditDone;
