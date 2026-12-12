@@ -17,7 +17,25 @@ aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;
 .box-body{display:none;padding:0 8px 8px}.box.open .box-body{display:block}
 .box-body button{width:100%;display:block;text-align:left;border:1px solid #333;background:#111;color:#fff;padding:8px;border-radius:8px;cursor:pointer;text-transform:lowercase;font-size:12px;margin-bottom:5px}
 .box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
-main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px}
+main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px;margin-right:248px}
+aside.mirror-right{left:auto;right:0;border-right:0;border-left:1px solid #2aff00}
+
+/* IDENTIDADE VISUAL DOS DOIS MENUS LATERAIS — menu superior preservado */
+.layout > aside:not(.mirror-right){background:#06152b;border-right:2px solid #168bff}
+.layout > aside:not(.mirror-right) .box{border-color:#168bff;background:#071b35}
+.layout > aside:not(.mirror-right) .box-head h3,
+.layout > aside:not(.mirror-right) .box-head span{color:#4da3ff}
+.layout > aside:not(.mirror-right) .box-body button:hover,
+.layout > aside:not(.mirror-right) .box-body button.on{background:#168bff!important;border-color:#168bff!important;color:#001126!important}
+aside.mirror-right{background:#2a080b;border-left:2px solid #ff3030}
+aside.mirror-right .box{border-color:#ff3030;background:#35090d}
+aside.mirror-right .box-head h3,
+aside.mirror-right .box-head span{color:#ff6262}
+aside.mirror-right .box-body button:hover,
+aside.mirror-right .box-body button.on{background:#ff3030!important;border-color:#ff3030!important;color:#210000!important}
+
+@media(max-width:1000px){aside{width:190px;flex-basis:190px}main{margin-left:190px;margin-right:190px}}
+@media(max-width:640px){aside{width:44vw;flex-basis:44vw;padding:6px 4px}aside .box-head{padding:7px 6px}aside .box-head h3{font-size:10px}aside .box-body{padding:0 4px 5px}aside .box-body button{font-size:10px;padding:6px 5px}main{margin-left:44vw;margin-right:44vw}header h1{font-size:15px}.topboxes button{font-size:10px;padding:6px 8px}}
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
@@ -48,7 +66,7 @@ function openInside(src){view.src=src; document.querySelectorAll('button[data-sr
 // CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
 const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
 const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} openInside(src);}); tb.appendChild(b);});
+topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} if(label==='home'){document.querySelectorAll('.layout > aside .box').forEach(box=>box.classList.add('open'));} openInside(src);}); tb.appendChild(b);});
 const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
 const nav=document.getElementById('menuSite');
 menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); nav.appendChild(b);});
@@ -59,5 +77,21 @@ pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button
 const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
 const se=document.getElementById('social');
 social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+
+// ESPELHAMENTO INTENCIONAL: dois menus laterais iguais, sincronizados.
+const leftMenu=document.querySelector('.layout > aside');
+const rightMenu=leftMenu.cloneNode(true);
+rightMenu.classList.add('mirror-right');
+rightMenu.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+rightMenu.querySelectorAll('button[data-src]').forEach(button=>{
+  button.addEventListener('click',function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    openInside(button.dataset.src);
+  });
+});
+rightMenu.querySelectorAll('.box').forEach(box=>box.classList.add('open'));
+leftMenu.parentNode.insertBefore(rightMenu,document.querySelector('main'));
+// HOME reabre os dois painéis simultaneamente sem apagar a seleção atual.
+
 </script>
 </body></html>
