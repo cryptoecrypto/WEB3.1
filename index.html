@@ -9,7 +9,7 @@ header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-
 .topboxes button{border:1px solid #2aff00;background:#111;color:#fff;padding:7px 11px;border-radius:999px;cursor:pointer;text-transform:lowercase;font-size:12px}
 .topboxes button:hover,.topboxes button.on{background:#2aff00;color:#000;font-weight:700}
 .layout{display:flex;padding-top:88px;min-height:100vh}
-aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;padding:10px 8px;height:calc(100vh - 88px);position:fixed;left:0;top:88px;overflow:auto;z-index:20}
+aside{width:290px;flex:0 0 290px;background:#000;border-right:1px solid #2aff00;padding:10px 8px;height:calc(100vh - 88px);position:fixed;left:0;top:88px;overflow:auto;z-index:20}
 .box{border:1px solid #2aff00;border-radius:10px;margin-bottom:8px;background:#070707;overflow:hidden}
 .box-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;cursor:pointer}
 .box-head h3{margin:0;color:#2aff00;font-size:13px;text-transform:lowercase}
@@ -17,8 +17,17 @@ aside{width:248px;flex:0 0 248px;background:#000;border-right:1px solid #2aff00;
 .box-body{display:none;padding:0 8px 8px}.box.open .box-body{display:block}
 .box-body button{width:100%;display:block;text-align:left;border:1px solid #333;background:#111;color:#fff;padding:8px;border-radius:8px;cursor:pointer;text-transform:lowercase;font-size:12px;margin-bottom:5px}
 .box-body button:hover,.box-body button.on{background:#2aff00!important;color:#000!important;font-weight:700}
-main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:248px}
-iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
+.tree-folder{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid #244b19;background:#101010;color:#2aff00;padding:8px 9px;border-radius:7px;cursor:pointer;font-size:12px;margin:4px 0}
+.tree-folder:after{content:"＋";font-weight:700}
+.tree-folder[aria-expanded="true"]:after{content:"－"}
+.tree-children{display:none;margin:0 0 6px 9px;padding-left:9px;border-left:1px solid #2aff00}
+.tree-children.open{display:block}
+.tree-file{width:100%;display:block;text-align:left;border:0!important;border-left:2px solid #28551e!important;background:#090909!important;color:#ddd!important;padding:7px 8px!important;border-radius:0 6px 6px 0!important;cursor:pointer;font-size:11px!important;margin:3px 0!important;text-transform:none!important}
+.tree-file:hover,.tree-file.on{background:#183012!important;color:#2aff00!important}
+.tree-note{color:#aaa;font-size:11px;line-height:1.4;padding:7px 9px}
+main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:290px}
+iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
+@media(max-width:720px){.layout{display:block;padding-top:88px}aside{position:relative;top:auto;left:auto;width:100%;height:auto;max-height:44vh;overflow:auto;border-right:0;border-bottom:1px solid #2aff00}main{margin-left:0;width:100%}iframe{min-height:70vh}}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
 </style></head>
@@ -26,7 +35,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
 <div class="layout">
 <aside>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>árvore de portais</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
@@ -35,7 +44,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
 </aside>
 <main>
-<iframe id="view" name="view" src="about:blank" title="portal comeia web3.1"></iframe>
+<iframe id="view" name="view" src="web3.1/CRYPY-INFINYT/CRYPY%20INFINIT%20O%20INÍCIO.html" title="portal comeia web3.1"></iframe>
 <div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
 </main>
 </div>
@@ -45,7 +54,22 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
 const view=document.getElementById('view');
 function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
 // Os dois menus usam a mesma lista e o mesmo estado de navegação.
-const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
+const menu=[
+ ["♾️ HOME","web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html"],
+ ["CRYPY INFINYT","web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html"],
+ ["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],
+ ["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"],
+ ["CRYPY ACADEMY-WEB3.1","web3.1/CRYPY-ACADEMY/academia.html"],
+ ["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],
+ ["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],
+ ["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],
+ ["CRYPY GAMES-DESAFIO","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],
+ ["SOCIAL-CRYPYKUT","web3.1/SOCIAL/README.md"],
+ ["BABY I.A.","web3.1/BABY-IA/BABY LIVE.html"],
+ ["CRYPY COIN","web3.1/CRYPY-COIN/Crypy-Coin.html"],
+ ["WHITE PAPER","web3.1/WHITEPAPER/WHITEPAPER.html"],
+ ["CONTATO","web3.1/CONTATO/CONTATO.html"]
+];
 let activeNavKey="HOME";
 function openInside(src,key){
   if(src!=='index.html'){view.src=src;}
@@ -65,13 +89,115 @@ function buildMainMenu(container){
   });
 }
 buildMainMenu(document.getElementById('topboxes'));
-buildMainMenu(document.getElementById('menuSite'));
+const tree=[
+ {label:"CRYPY INFINYT",files:[
+  ["CRYPY INFINIT O INÍCIO.html","web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html"],
+  ["INFINIT.html","web3.1/CRYPY-INFINYT/INFINIT.html"],
+  ["HISTORY.html","web3.1/CRYPY-INFINYT/HISTORY.html"]
+ ]},
+ {label:"NFT-COLLECTION",files:[
+  ["nft-hub.html","web3.1/NFT-COLLECTION/nft-hub.html"],
+  ["relogio-mundial.html","web3.1/NFT-COLLECTION/relogio-mundial.html"],
+  ["nft-colors-collection.html","web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html"],
+  ["nft-colors-deluxe.html","web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html"],
+  ["nft-crypy-colors.html","web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html"],
+  ["NFT-CRYPY-GAME.html","web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html"]
+ ]},
+ {label:"ESQUADRÃO DAS CORES",files:[
+  ["13 SENTINELAS.html","web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"],
+  ["ESQUADRÃO ESPECIAL HQ.html","web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"],
+  ["TEAM SENTILENA.html","web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html"]
+ ]},
+ {label:"CRYPY ACADEMY-WEB3.1",files:[
+  ["academia.html","web3.1/CRYPY-ACADEMY/academia.html"],
+  ["cursos.html","web3.1/CRYPY-ACADEMY/cursos.html"],
+  ["mapa-cursos.html","web3.1/CRYPY-ACADEMY/mapa-cursos.html"],
+  ["trilhas-completas.html","web3.1/CRYPY-ACADEMY/trilhas-completas.html"],
+  ["colmeia-conhecimento.html","web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html"],
+  ["chatboot-baby-ia.html","web3.1/CRYPY-ACADEMY/chatboot-baby-ia.html"]
+ ]},
+ {label:"BIOGRAFIA",files:[["BIOGRAFIA.html","web3.1/BIOGRAFIA/BIOGRAFIA.html"]]},
+ {label:"MUSEU DIGITAL",files:[
+  ["museu-digital-live.html","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],
+  ["MUSEU DIGITAL-MV.html","web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"]
+ ]},
+ {label:"ART-FIGURE / MARKETPLACE",files:[
+  ["ART-FIGURE-INFINIT.html","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],
+  ["ART -FIGURE-ESQUADÃO SENTINELA.html","web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html"],
+  ["ESQUADRÃO.html","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"]
+ ]},
+ {label:"CRYPY GAMES-DESAFIO",files:[
+  ["crypy-games-desafios.html","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],
+  ["pluguin.html","web3.1/CRYPY-GAMES-ARCADE/pluguin.html"],
+  ["crypy-pac-crypyman.html","web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html"]
+ ]},
+ {label:"CRYPY BEE",files:[
+  ["COMEIA-BEE-WEB3.1.html","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],
+  ["GRUPO1-R.html","web3.1/CRYPY-BEE/GRUPO1-R.html"],
+  ["GRUPO2-G.html","web3.1/CRYPY-BEE/GRUPO2-G.html"],
+  ["GRUPO3-B.html","web3.1/CRYPY-BEE/GRUPO3-B.html"],
+  ["GRUPO4-config.html","web3.1/CRYPY-BEE/GRUPO4-config.html"],
+  ["GRUPO5-quantum.html","web3.1/CRYPY-BEE/GRUPO5-quantum.html"],
+  ["NANO-CLOCK.html","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"],
+  ["legion-infinit.html","web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.html"],
+  ["GRUPO2 G.html","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO2 G.html"],
+  ["GRUPO4 N.html","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO4 N.html"]
+ ]},
+ {label:"BABY I.A.",files:[
+  ["BABY LIVE.html","web3.1/BABY-IA/BABY LIVE.html"],
+  ["baby-home.html","web3.1/BABY-IA/baby-home.html"],
+  ["centro.html","web3.1/BABY-IA/centro.html"],
+  ["SSD-QUANTUM.html","web3.1/BABY-IA/SSD-QUANTUM.html"],
+  ["auto-config.html","web3.1/BABY-IA/auto-config.html"],
+  ["comeia-quantum-ia.html","web3.1/BABY-IA/comeia-quantum-ia.html"]
+ ]},
+ {label:"CRYPY COIN",files:[
+  ["Crypy-Coin.html","web3.1/CRYPY-COIN/Crypy-Coin.html"],
+  ["white-paper.html","web3.1/CRYPY-COIN/white-paper.html"]
+ ]},
+ {label:"WHITE PAPER",files:[["WHITEPAPER.html","web3.1/WHITEPAPER/WHITEPAPER.html"]]},
+ {label:"CONTATO",files:[["CONTATO.html","web3.1/CONTATO/CONTATO.html"]]},
+ {label:"SOCIAL-CRYPYKUT",files:[],note:"A pasta SOCIAL deste repositório contém apenas README. Os portais sociais estão no repositório LUCY-DEFENDER e não serão apontados para páginas fictícias."}
+];
+function renderTree(){
+ const host=document.getElementById('menuSite');
+ tree.forEach(group=>{
+  const wrap=document.createElement('div');
+  const folder=document.createElement('button');
+  folder.type='button';folder.className='tree-folder';folder.textContent=group.label;
+  folder.setAttribute('aria-expanded','false');
+  const children=document.createElement('div');children.className='tree-children';
+  folder.addEventListener('click',()=>{
+   const open=children.classList.toggle('open');
+   folder.setAttribute('aria-expanded',String(open));
+  });
+  group.files.forEach(([label,src])=>{
+   const file=document.createElement('button');file.type='button';file.className='tree-file';
+   file.textContent='↳ '+label;file.dataset.src=src;
+   file.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();openInside(src,group.label);});
+   children.appendChild(file);
+  });
+  if(group.note){const note=document.createElement('div');note.className='tree-note';note.textContent=group.note;children.appendChild(note);}
+  wrap.append(folder,children);host.appendChild(wrap);
+ });
+}
+renderTree();
 // 9 INDEX — CADA UM DENTRO DA SUA CAIXA
-const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
+const pages=["index1.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
 const pe=document.getElementById('pages');
-pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?'home — ':'página '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
-const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
+pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent='index '+(i+1)+' — '+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
+const social=[
+ ["CRYPY-CONECT",null],["CRYPY-LAND",null],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],
+ ["CRYPYKUT",null],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT",null],
+ ["CRYPY QUEEN",null],["BLOCKLAND",null],["CRYPY-SHOTS",null]
+];
 const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+social.forEach(([n,src],i)=>{
+ const b=document.createElement('button'); b.type='button';
+ b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9';
+ if(src){b.dataset.src=src;b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openInside(src);});}
+ else{b.disabled=true;b.title='Destino no repositório LUCY-DEFENDER; publicação/rota ainda não confirmada.';}
+ se.appendChild(b);
+});
 </script>
 </body></html>
