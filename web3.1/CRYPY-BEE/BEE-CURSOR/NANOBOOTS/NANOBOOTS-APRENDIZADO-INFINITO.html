@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY — 13 Mini Abelhas • Aprendizado Infinito</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow:hidden;font-family:Arial,sans-serif}
+canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;letter-spacing:2px;z-index:5}
+#top b{color:#00FF41}
+#leg{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#888;font-size:10px;z-index:5}
+#aud{position:fixed;top:52px;right:10px;width:280px;max-height:70vh;overflow:auto;background:rgba(0,0,0,.88);border:1px solid #00FF41;border-radius:10px;padding:12px;font-size:11px;color:#fff;z-index:10;display:none;white-space:pre-line}
+button{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#111;color:#00FF41;border:1px solid #00FF41;border-radius:20px;padding:10px 16px;z-index:10;cursor:pointer}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><b>13 MINI ABELHAS</b> • 299.169 NANOBOOTS • APRENDIZADO INFINITO</div>
+<div id="leg">TODOS JUNTOS • TODOS DENTRO • SEGUE MOUSE / TOQUE • VOO DE ABELHA</div>
+<button id="audBtn">🔍 AUDITORIA ULTRA</button><div id="aud"></div>
+<script>
+const cv=document.getElementById("cv"), gl=cv.getContext("webgl");
+function rs(){cv.width=innerWidth; cv.height=innerHeight; gl.viewport(0,0,cv.width,cv.height);} addEventListener("resize",rs); rs();
+// ===== 1) TODOS OS NOMES + CORES OFICIAIS =====
+const ABELHAS=[
+{n:"MEL",c:[1,0.84,0]},{n:"VIVA",c:[1,0.18,0.18]},{n:"LUA",c:[0.91,0.91,0.91]},
+{n:"FLOR",c:[1,0.41,0.71]},{n:"FAÍSCA",c:[1,0.55,0]},{n:"ECO",c:[0,1,0.5]},
+{n:"LIA",c:[0,1,1]},{n:"BIT",c:[0.18,0.49,1]},{n:"PRISMA",c:[1,0,1]},
+{n:"NOVA",c:[0.61,0.19,1]},{n:"AURA",c:[1,0.76,0]},{n:"LUCY",c:[0,1,0.67]},
+{n:"BABY",c:[0,1,0.25]}];
+const POR=23013, TOTAL=299169;
+// ===== 2) APRENDIZADO INFINITO / CORES INFINITAS / PADRÕES NOVOS =====
+const memoria=[]; // cada padrão novo aprendido fica aqui, nunca repete igual
+let padrao=0, hueBase=0;
+function novoPadrao(){
+  padrao++;
+  const p={id:padrao, forma:Math.random(), onda:0.5+Math.random()*2, giro:Math.random()*6.28, cor:Math.random()*360, tempo:Date.now()};
+  memoria.push(p); if(memoria.length>500) memoria.shift();
+  return p;
+}
+let padraoAtual=novoPadrao();
+setInterval(()=>{ padraoAtual=novoPadrao(); }, 2500); // a cada 2.5s aprende um padrão novo
+// ===== 3) TODOS OS NANOBOOTS — 299.169 REAIS, SEM ECONOMIZAR =====
+const off=new Float32Array(TOTAL*2), col=new Float32Array(TOTAL*3), beeOf=new Uint8Array(TOTAL), pos=new Float32Array(TOTAL*2);
+let idx=0;
+for(let gi=0;gi<13;gi++){
+  const R = gi===12?0.030:0.023;
+  for(let k=0;k<POR;k++){
+    const a=Math.random()*6.283, r=Math.sqrt(Math.random()), parte=Math.random();
+    let ox, oy;
+    if(parte<0.62){ ox=Math.cos(a)*R*0.8*r; oy=Math.sin(a)*R*0.55*r; }
+    else if(parte<0.86){ const lado=parte<0.74?-1:1; ox=lado*R*0.6+Math.cos(a)*R*0.4*r; oy=-R*0.7+Math.sin(a)*R*0.2*r; }
+    else { ox=R*0.85+Math.cos(a)*R*0.25*r; oy=Math.sin(a)*R*0.25*r; }
+    off[idx*2]=ox; off[idx*2+1]=oy; beeOf[idx]=gi;
+    col[idx*3]=ABELHAS[gi].c[0]; col[idx*3+1]=ABELHAS[gi].c[1]; col[idx*3+2]=ABELHAS[gi].c[2];
+    idx++;
+  }
+}
+const vs=`attribute vec2 p; attribute vec3 c; varying vec3 v; void main(){ v=c; gl_Position=vec4(p,0.,1.); gl_PointSize=1.6; }`;
+const fs=`precision mediump float; varying vec3 v; void main(){ vec2 d=gl_PointCoord-0.5; if(dot(d,d)>0.25) discard; gl_FragColor=vec4(v,1.); }`;
+function sh(t,s){const x=gl.createShader(t); gl.shaderSource(x,s); gl.compileShader(x); return x;}
+const prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); gl.useProgram(prog);
+const pb=gl.createBuffer(), cb=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferData(gl.ARRAY_BUFFER,col,gl.STATIC_DRAW);
+let al=gl.getAttribLocation(prog,"c"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferData(gl.ARRAY_BUFFER,pos,gl.DYNAMIC_DRAW);
+al=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+// ===== 4) SEGUE MOUSE / TOQUE — COMPORTAMENTO DE ABELHA =====
+let mx=0,my=0,sx=0,sy=-0.1;
+function move(x,y){ mx=x/innerWidth*2-1; my=-(y/innerHeight*2-1); }
+addEventListener("pointermove",e=>move(e.clientX,e.clientY));
+addEventListener("touchmove",e=>{const t=e.touches[0]; move(t.clientX,t.clientY);},{passive:true});
+let modo=0, ciclo=0, t=0;
+function centros(){
+  const out=[];
+  for(let i=0;i<13;i++){
+    // voo sincronizado: todas balançam juntas no mesmo padrão aprendido, mas cada uma no seu lugar
+    const bal=Math.sin(t*padraoAtual.onda + i*0.5)*0.02;
+    const gir=Math.sin(t*0.7 + padraoAtual.giro)*0.01;
+    out.push([sx-0.44+(i%5)*0.22 + gir, sy-0.30+Math.floor(i/5)*0.30 + bal]);
+  }
+  return out;
+}
+function frame(){
+  requestAnimationFrame(frame); t+=0.016; ciclo+=0.016;
+  if(ciclo>2.5){ciclo=0; modo=(modo+1)%3;}
+  sx+=(mx-sx)*0.05; sy+=(my-sy)*0.05; // atraso de abelha — vai atrás, não teleporta
+  hueBase+=0.15; // cores infinitas — combinação nova a cada quadro
+  const scale = modo===1?0.18 : modo===2?1.18 : 1.0;
+  const C=centros();
+  for(let i=0;i<TOTAL;i++){
+    const c=C[beeOf[i]];
+    // combinação infinita de cor: cor oficial + giro infinito de matiz, sem perder a identidade
+    const h=(hueBase*0.01 + beeOf[i]*0.3)%1;
+    const mix=0.12*Math.sin(t*2 + i*0.0001 + h*6.28);
+    // atualiza cor de leve — aprendizado infinito de cor
+    if(i%500===0){ col[i*3]=Math.min(1,Math.max(0,ABELHAS[beeOf[i]].c[0]+mix)); col[i*3+1]=Math.min(1,Math.max(0,ABELHAS[beeOf[i]].c[1]+mix)); col[i*3+2]=Math.min(1,Math.max(0,ABELHAS[beeOf[i]].c[2]+mix)); }
+    const tx=c[0]+off[i*2]*scale, ty=c[1]+off[i*2+1]*scale;
+    pos[i*2]+=(tx-pos[i*2])*0.18; pos[i*2+1]+=(ty-pos[i*2+1])*0.18;
+  }
+  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER,cb); gl.bufferSubData(gl.ARRAY_BUFFER,0,col);
+  gl.bindBuffer(gl.ARRAY_BUFFER,pb); gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);
+  gl.drawArrays(gl.POINTS,0,TOTAL);
+}
+// ===== 5) AUDITORIA ULTRA =====
+document.getElementById("audBtn").onclick=()=>{
+  const cont=new Array(13).fill(0); let fora=0, dentro=0; const C=centros();
+  for(let i=0;i<TOTAL;i++){ cont[beeOf[i]]++;
+    const c=C[beeOf[i]]; const d=Math.hypot(pos[i*2]-c[0], pos[i*2+1]-c[1]);
+    const R=beeOf[i]===12?0.030:0.023; if(d>R*1.3) fora++; else dentro++;
+  }
+  let soma=0, txt="🔍 AUDITORIA ULTRA CRYPY\n"+new Date().toLocaleString("pt-BR")+"\nModo: "+["CONCENTRADO","ABSORVER","INJETAR"][modo]+"\nPadrão aprendido #"+padraoAtual.id+" • Memória: "+memoria.length+" padrões\n\n";
+  ABELHAS.forEach((b,i)=>{ soma+=cont[i]; txt+=(i+1)+". "+b.n+" = "+cont[i].toLocaleString("pt-BR")+" | acumulado: "+soma.toLocaleString("pt-BR")+"\n"; });
+  txt+="\nTOTAL: "+soma.toLocaleString("pt-BR")+" / ESPERADO: 299.169\n"+(soma===299169?"✅ TOTAL CONFIRMADO\n":"❌ ERRO\n");
+  txt+="DENTRO: "+dentro.toLocaleString("pt-BR")+" • FORA: "+fora.toLocaleString("pt-BR")+"\n"+(fora===0?"✅ NENHUM FORA\n":"⚠️ TEM FORA\n");
+  txt+="13 x 23.013 = 299.169 ✓\n299.169 + 13 = 299.182";
+  const el=document.getElementById("aud"); el.style.display="block"; el.textContent=txt;
+};
+frame();
+</script></body></html>
