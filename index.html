@@ -3,9 +3,9 @@
 <title>COMEIA WEB3.1</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
-header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center}
+header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center;min-height:48px}.menu-toggle{position:absolute;left:10px;top:8px;border:1px solid #2aff00;background:#101010;color:#2aff00;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}.menu-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-spacing:2px}
-.topboxes{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;margin-top:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding-bottom:4px;scrollbar-width:thin}.topboxes button{flex:0 0 auto}
+.topboxes{display:none!important;display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;margin-top:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding-bottom:4px;scrollbar-width:thin}.topboxes button{flex:0 0 auto}
 .topboxes button{border:1px solid #2aff00;background:#111;color:#fff;padding:7px 11px;border-radius:999px;cursor:pointer;text-transform:lowercase;font-size:12px}
 .topboxes button:hover,.topboxes button.on{background:#2aff00;color:#000;font-weight:700}
 .layout{display:flex;padding-top:88px;min-height:100vh}
@@ -25,14 +25,14 @@ aside{width:290px;flex:0 0 290px;background:#000;border-right:1px solid #2aff00;
 .tree-file{width:100%;display:block;text-align:left;border:0!important;border-left:2px solid #28551e!important;background:#090909!important;color:#ddd!important;padding:7px 8px!important;border-radius:0 6px 6px 0!important;cursor:pointer;font-size:11px!important;margin:3px 0!important;text-transform:none!important}
 .tree-file:hover,.tree-file.on{background:#183012!important;color:#2aff00!important}
 .tree-note{color:#aaa;font-size:11px;line-height:1.4;padding:7px 9px}
-main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:290px}
+main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:290px}body.menu-collapsed aside{display:none}body.menu-collapsed main{margin-left:0}body:not(.menu-collapsed) aside{display:block}
 iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 @media(max-width:720px){.layout{display:block;padding-top:88px}aside{position:relative;top:auto;left:auto;width:100%;height:auto;max-height:44vh;overflow:auto;border-right:0;border-bottom:1px solid #2aff00}main{margin-left:0;width:100%}iframe{min-height:70vh}}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
 </style></head>
 <body>
-<header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<header><button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteMenu" aria-expanded="false">☰ MENU</button><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
 <div class="layout">
 <aside>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>árvore de portais</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
@@ -51,7 +51,7 @@ iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
 <script>
 window.open=function(){return null;};
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
-const view=document.getElementById('view');
+const view=document.getElementById('view');\n// Menu global minimizado por padrão em desktop e mobile.\ndocument.body.classList.add('menu-collapsed');\nconst menuToggle=document.getElementById('menuToggle');\nmenuToggle.addEventListener('click',()=>{const collapsed=document.body.classList.toggle('menu-collapsed');menuToggle.setAttribute('aria-expanded',String(!collapsed));menuToggle.textContent=collapsed?'☰ MENU':'✕ FECHAR';});
 function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
 // Os dois menus usam a mesma lista e o mesmo estado de navegação.
 const menu=[
