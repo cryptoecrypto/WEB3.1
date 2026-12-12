@@ -26,7 +26,8 @@ aside{width:290px;flex:0 0 290px;background:#000;border-right:1px solid #2aff00;
 .tree-file:hover,.tree-file.on{background:#183012!important;color:#2aff00!important}
 .tree-note{color:#aaa;font-size:11px;line-height:1.4;padding:7px 9px}
 main{flex:1;min-width:0;display:flex;flex-direction:column;margin-left:290px}
-iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
+iframe{flex:1;width:100%;border:0;background:#000;min-height:78vh}
+@media(max-width:720px){.layout{display:block;padding-top:88px}aside{position:relative;top:auto;left:auto;width:100%;height:auto;max-height:44vh;overflow:auto;border-right:0;border-bottom:1px solid #2aff00}main{margin-left:0;width:100%}iframe{min-height:70vh}}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
 </style></head>
@@ -185,8 +186,18 @@ renderTree();
 const pages=["index1.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
 const pe=document.getElementById('pages');
 pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent='index '+(i+1)+' — '+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
-const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
+const social=[
+ ["CRYPY-CONECT",null],["CRYPY-LAND",null],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],
+ ["CRYPYKUT",null],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT",null],
+ ["CRYPY QUEEN",null],["BLOCKLAND",null],["CRYPY-SHOTS",null]
+];
 const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+social.forEach(([n,src],i)=>{
+ const b=document.createElement('button'); b.type='button';
+ b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9';
+ if(src){b.dataset.src=src;b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openInside(src);});}
+ else{b.disabled=true;b.title='Destino no repositório LUCY-DEFENDER; publicação/rota ainda não confirmada.';}
+ se.appendChild(b);
+});
 </script>
 </body></html>
