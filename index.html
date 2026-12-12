@@ -55,7 +55,7 @@ function openInside(src,key){
 }
 function buildMainMenu(container){
   menu.forEach(([label,src])=>{
-    const key=label.replace(/^♾️\\s*/,'').trim();
+    const key=label.replace("♾️ ",'').trim();
     const b=document.createElement('button');
     b.type='button'; b.dataset.src=src; b.dataset.navKey=key;
     b.textContent=label.toLowerCase();
