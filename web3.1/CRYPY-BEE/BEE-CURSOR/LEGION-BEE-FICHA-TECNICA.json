@@ -1,27 +1,22 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "title": "LEGION-BEE — Ficha Técnica Oficial",
-  "status": "SPECIFICATION_RECORDED_NOT_RUNTIME_VERIFIED",
-  "scope": "Registro técnico compartilhado para as 13 abelhas oficiais, 176 abelhas secundárias e 8.788 nanobots da LEGION-BEE.",
+  "status": "COUNT_STANDARD_UPDATED_RUNTIME_NOT_VERIFIED",
+  "scope": "Padrão populacional da Colmeia: 13 grupos independentes, cada um com 13 abelhas oficiais e 23.000 nanoboots. Esta ficha registra a regra global; não comprova materialização ou execução de todas as instâncias.",
   "totals": {
-    "official_bees": 13,
-    "secondary_bees": 176,
-    "total_bees": 189,
-    "nanobots": 8788,
-    "total_units": 8977,
-    "links_to_13_motors": 116701,
-    "visible_initially": 13,
-    "hidden_initially": 8964,
-    "groups": [
-      2992,
-      2992,
-      2992
-    ],
-    "leader_units": 1,
+    "official_bees_per_group": 13,
+    "nanobots_per_group": 23000,
+    "agents_per_group": 23013,
+    "groups": 13,
+    "total_official_bees": 169,
+    "nanobots": 299000,
+    "total_units": 299169,
     "arithmetic": {
-      "bees_plus_nanobots": "189 + 8788 = 8977",
-      "links": "8977 x 13 = 116701",
-      "group_division": "2992 x 3 = 8976; + 1 leader = 8977"
+      "agents_per_group": "13 + 23000 = 23013",
+      "total_bees": "13 groups x 13 official bees = 169",
+      "total_nanobots": "13 groups x 23000 nanobots = 299000",
+      "total_agents": "169 + 299000 = 299169",
+      "global": "13 x 23013 = 299169"
     }
   },
   "official_bees": [
@@ -30,7 +25,7 @@
       "name": "MEL",
       "color": "#FFC400",
       "size_px": 1.5,
-      "group": 1,
+      "group": "each of the 13 groups",
       "speed": "100% lenta"
     },
     {
@@ -38,7 +33,7 @@
       "name": "VIVA",
       "color": "#FF6A00",
       "size_px": 1.5,
-      "group": 1,
+      "group": "each of the 13 groups",
       "speed": "100% lenta"
     },
     {
@@ -46,7 +41,7 @@
       "name": "LUA",
       "color": "#1E3A8A",
       "size_px": 1.5,
-      "group": 1,
+      "group": "each of the 13 groups",
       "speed": "100% lenta"
     },
     {
@@ -54,7 +49,7 @@
       "name": "FLOR",
       "color": "#FF69B4",
       "size_px": 1.5,
-      "group": 2,
+      "group": "each of the 13 groups",
       "speed": "Normal"
     },
     {
@@ -62,7 +57,7 @@
       "name": "FAÍSCA",
       "color": "#FF0000",
       "size_px": 1.5,
-      "group": 2,
+      "group": "each of the 13 groups",
       "speed": "Normal"
     },
     {
@@ -70,7 +65,7 @@
       "name": "ECO",
       "color": "#00C853",
       "size_px": 1.5,
-      "group": 2,
+      "group": "each of the 13 groups",
       "speed": "Normal"
     },
     {
@@ -78,7 +73,7 @@
       "name": "LIA",
       "color": "#B388FF",
       "size_px": 1.5,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz"
     },
     {
@@ -86,7 +81,7 @@
       "name": "BIT",
       "color": "#C0C0C0",
       "size_px": 1.5,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz"
     },
     {
@@ -94,7 +89,7 @@
       "name": "PRISMA",
       "color": "#FF00FF",
       "size_px": 1.5,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz",
       "color_behavior": "Pode mudar de cor"
     },
@@ -103,7 +98,7 @@
       "name": "NOVA",
       "color": "#FFFFFF",
       "size_px": 1.5,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz"
     },
     {
@@ -111,7 +106,7 @@
       "name": "AURA",
       "color": "#FFD700",
       "size_px": 1.5,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz"
     },
     {
@@ -119,7 +114,7 @@
       "name": "LUCY",
       "color": "#7DF9FF",
       "size_px": 3,
-      "group": 3,
+      "group": "each of the 13 groups",
       "speed": "Luz",
       "color_behavior": "Iridescente; manter identidade visual"
     },
@@ -129,7 +124,7 @@
       "color": "#00FF41",
       "color_base": "#000000",
       "size_px": 3,
-      "group": "Líder",
+      "group": "each of the 13 groups",
       "speed": "Luz",
       "color_behavior": "Fixa; não alterar cor, forma ou identidade"
     }
@@ -148,7 +143,7 @@
   "bee_shape": "Abelha real reconhecível: corpo, asas, cabeça e ferrão; nunca substituir por bolinha.",
   "nanobots": {
     "model_count": 1,
-    "quantity": 8788,
+    "quantity": 23000,
     "size_px": 0.3,
     "shape": "Ponto 3D com aparência de nanobot; não desenhar como bolinha",
     "colors": [
@@ -168,30 +163,85 @@
   "groups": [
     {
       "group": 1,
-      "total": 2992,
-      "speed": "100% slow motion",
-      "function": "Escolta e exploração lenta, próxima ao mouse"
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
     },
     {
       "group": 2,
-      "total": 2992,
-      "speed": "Normal",
-      "function": "Acompanhar o Grupo 3 e equilibrar os Grupos 1 e 3"
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
     },
     {
       "group": 3,
-      "total": 2992,
-      "speed": "Efeito visual de velocidade da luz (299.792.458 m/s)",
-      "function": "Hologramas 3D, desenhos e RGB iridescente; somente este grupo tem brilho"
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
     },
     {
-      "group": "Líder",
-      "total": 1,
-      "function": "Unidade líder; BABY"
+      "group": 4,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 5,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 6,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 7,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 8,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 9,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 10,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 11,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 12,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
+    },
+    {
+      "group": 13,
+      "official_bees": 13,
+      "nanobots": 23000,
+      "total_agents": 23013
     }
   ],
   "behavior": {
-    "initial_visibility": "Somente as 13 oficiais visíveis; 8.964 unidades ocultas sem exclusão",
+    "initial_visibility": "13 official bees per active group visible; 23,000 nanobots per group remain hidden until released; global logical population is 299,169 agents.",
     "mouse_idle_ms": 3000,
     "after_idle": "Liberar as unidades com ejeção, explosão quântica e dispersão",
     "mouse_move": "Recolher as unidades para as 13 oficiais",
@@ -214,22 +264,11 @@
     "registry_does_not_prove_persistent_learning": true
   },
   "record_coverage": {
-    "official_bee_profiles": 13,
-    "secondary_bee_units": 176,
-    "total_bees": 189,
-    "nanobot_target_records": 8788,
-    "existing_nanobot_directories_verified": 4394,
-    "existing_nanobot_directories_range": "NANOBOT-0001 through NANOBOT-4394",
-    "nanobot_directories_not_yet_present": 4394,
-    "note": "4.394 diretórios existentes foram atualizados pelo modelo compartilhado. As outras 4.394 unidades do total-alvo ainda não possuem pastas individuais nesta árvore do Git."
-  },
-  "secondary_bee_record_model": {
-    "count": 176,
-    "id_pattern": "BEE-SECONDARY-001..176",
-    "initial_visibility": "hidden",
-    "individual_names": "not specified",
-    "individual_colors": "not specified",
-    "individual_permissions": "not granted by this record",
-    "runtime_status": "not individually verified"
+    "official_bee_profiles_per_group": 13,
+    "total_official_bees": 169,
+    "nanobot_target_records": 299000,
+    "existing_nanobot_directories_verified": null,
+    "existing_nanobot_directories_range": null,
+    "note": "Repository tree is very large and the recursive Git tree response was truncated. Exact per-directory materialization counts require a complete paginated inventory; do not infer runtime instances from directory names."
   }
 }
