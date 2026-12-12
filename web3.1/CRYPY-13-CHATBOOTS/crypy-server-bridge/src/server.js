@@ -221,7 +221,7 @@ export async function createServer({ baby = null, knowledge = null, ...overrides
           throw err;
         }
       }
-      return json(res, 404, { ok: false, reason: \`rota inexistente: \${req.method} \${p}\` });
+      return json(res, 404, { ok: false, reason: `rota inexistente: ${req.method} ${p}` });
     } catch (err) {
       const statusByCode = {
         INVALID_URL: 400, INVALID_SOURCE_DOCUMENT: 422, EMPTY_SOURCE: 422,
@@ -238,12 +238,12 @@ export async function createServer({ baby = null, knowledge = null, ...overrides
   return { server, baby: b, knowledge: knowledgeEngine };
 }
 
-const isMain = process.argv[1] && import.meta.url === \`file://\${path.resolve(process.argv[1])}\`;
+const isMain = process.argv[1] && import.meta.url === `file://${path.resolve(process.argv[1])}`;
 if (isMain) {
   const { server, baby } = await createServer();
   const { host, port } = baby.config;
   server.listen(port, host, () => {
-    console.log(\`[BABY] núcleo operacional em http://\${host}:\${port}  (projeto: \${baby.config.projectRoot})\`);
+    console.log(`[BABY] núcleo operacional em http://${host}:${port}  (projeto: ${baby.config.projectRoot})`);
     console.log('[BABY] MODO REAL ativo — nenhuma capacidade é declarada sem evidência.');
   });
   const shutdown = () => server.close(() => process.exit(0));
