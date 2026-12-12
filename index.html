@@ -189,7 +189,19 @@ window.open=function(){return null;};
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
 function showBees(){document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
-function openInside(src){if(src==='index.html') src='about:blank'; view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src));}
+function closeSideMenusAfterSelection(){
+  document.querySelectorAll('.layout > aside').forEach(panel=>{
+    panel.classList.add('mobile-collapsed');
+    panel.classList.remove('mobile-expanded');
+    const toggle=panel.querySelector(':scope > .mobile-menu-toggle');
+    if(toggle){
+      toggle.textContent=panel.classList.contains('mirror-right')?'B':'R';
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label',panel.classList.contains('mirror-right')?'Abrir menu azul':'Abrir menu vermelho');
+    }
+  });
+}
+function openInside(src){if(src==='index.html') src='about:blank'; view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src)); closeSideMenusAfterSelection();}
 // CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
 const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
 const tb=document.getElementById('topboxes');
