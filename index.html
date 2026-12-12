@@ -64,6 +64,47 @@ aside.mirror-right .box-body button.on{background:#168bff!important;border-color
 iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 .bees{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
 .bees span{border:1px solid #2aff00;border-radius:999px;padding:6px 10px;font-size:12px;text-transform:lowercase}
+/* MOBILE/TABLET: laterais realmente recolhidas por padrão */
+@media (max-width: 900px), (pointer: coarse) and (max-width: 1100px) {
+  .layout > aside {
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    flex: 0 0 42px !important;
+    padding: 46px 5px 8px !important;
+    overflow: hidden !important;
+  }
+  .layout > aside .box { display: none !important; }
+  .layout > aside .mobile-menu-toggle {
+    display: block !important;
+    position: absolute !important;
+    top: 7px !important;
+    left: 5px !important;
+    right: 5px !important;
+    width: 30px !important;
+    height: 34px !important;
+    padding: 4px 0 !important;
+    z-index: 100 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .layout > aside.mobile-expanded {
+    width: min(84vw, 340px) !important;
+    min-width: min(84vw, 340px) !important;
+    max-width: min(84vw, 340px) !important;
+    flex: 0 0 min(84vw, 340px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 1000 !important;
+  }
+  .layout > aside.mobile-expanded .box { display: block !important; }
+  .layout > aside.mobile-expanded .mobile-menu-toggle { width: calc(100% - 10px) !important; }
+  .layout > main {
+    margin-left: 42px !important;
+    margin-right: 42px !important;
+    width: calc(100% - 84px) !important;
+  }
+}
 </style></head>
 <body>
 <header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
