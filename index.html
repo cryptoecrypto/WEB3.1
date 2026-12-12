@@ -46,7 +46,6 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <aside>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>todas as páginas — 9 index</h3><span>+</span></div><div class="box-body" id="pages"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
@@ -70,10 +69,6 @@ topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type
 const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
 const nav=document.getElementById('menuSite');
 menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0){b.classList.add('on'); b.disabled=true; b.setAttribute('aria-disabled','true'); b.title='Ação desativada para impedir espelhamento recursivo';} else {b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);});} nav.appendChild(b);});
-// 9 INDEX — CADA UM DENTRO DA SUA CAIXA
-const pages=["index.html","index2.html","index3.html","index4.html","index5.html","index6.html","index7.html","index8.html","index9.html"];
-const pe=document.getElementById('pages');
-pages.forEach((src,i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=(i===0?'home — ':'página '+(i+1)+' — ')+src; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); pe.appendChild(b);});
 const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
 const se=document.getElementById('social');
 social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
@@ -105,6 +100,22 @@ function addRightSection(title, items){
   section.append(head,body);
   rightMenu.appendChild(section);
 }
+// INDEX — 13 PORTAIS no menu azul; destinos usam os index existentes no repositório.
+addRightSection('INDEX — 13 PORTAIS',[
+  ['INÍCIO','index.html'],
+  ['CRYPY NEWS LIVE','index.html'],
+  ['CRYPY-CONECT','index2.html'],
+  ['CRYPY-LAND','index3.html'],
+  ['CRYPY-BEE','index4.html'],
+  ['CRYPYKUT','index5.html'],
+  ['BABY LIVE','index6.html'],
+  ['CRYPY QUEEN','index8.html'],
+  ['BLOCKLAND','index9.html'],
+  ['CRYPY-SHOTS','index.html'],
+  ['CRYPY ACADEMY','index5.html'],
+  ['CRYPY INFINIT','index2.html'],
+  ['CONFIGURAÇÃO','index.html']
+]);
 const q='web3.1/CRYPY-QUANTUN/';
 addRightSection('QUANTUM & BEE',[]);
 addRightSection('QUANTUM — PAINÉIS',[
