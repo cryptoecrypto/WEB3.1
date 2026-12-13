@@ -1,0 +1,2849 @@
+{
+ "titulo": "Manifesto local de ligaveis estruturais — classificacao 2026-12-13 (coordenador publica se aprovar)",
+ "nivel": "estrutural/catalogo apenas; operacional validado = 0 nesta frente",
+ "itens": [
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "CRYPY-13-CHATBOOTS/SSD-BABY/modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 4 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "CRYPY-13-CHATBOOTS/SSD-BABY/modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "CRYPY-13-CHATBOOTS/modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 4 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "CRYPY-13-CHATBOOTS/modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "QUANTUM-COLIDER.bin",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".bin",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 6 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "QUANTUM-COLIDER.bin",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "QUANTUM-COLIDER.dll",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 6 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "QUANTUM-COLIDER.dll",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "QUANTUM-COLIDER.exe",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 6 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "QUANTUM-COLIDER.exe",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "SSD-BABY/modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 4 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "SSD-BABY/modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "conteudo lido nesta auditoria"
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "cf-web-system",
+   "gitBlobSha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+   "tamanhoBytes": 1,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 3 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:baby-ia/baby-ia-agente.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:baby-ia/baby-ia-agente.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/BABY-IA/baby-ia-agente.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-8b137891791f"
+   },
+   "classeProvavel": "registro-vazio (1 byte, so newline)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, 1 byte '\\n'; gemeo .txt registro.",
+   "proximoPasso": "Ponteiro de registro; nada a executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "cf-web-system",
+    "gitBlobSha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/.nvmrc",
+   "gitBlobSha": "b8ffd70759fb304a7912d4c1898dda365006d37a",
+   "tamanhoBytes": 8,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "configuracao-ou-dado"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 1,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": null
+   },
+   "classeProvavel": "configuracao (.nvmrc, versao Node)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain '22.15.0'.",
+   "proximoPasso": "Consumo pelo registro como config.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/.nvmrc",
+    "gitBlobSha": "b8ffd70759fb304a7912d4c1898dda365006d37a"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/legacy/crypy-server-bridge",
+   "gitBlobSha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+   "tamanhoBytes": 1,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 3 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:baby-ia/baby-ia-agente.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:baby-ia/baby-ia-agente.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/BABY-IA/baby-ia-agente.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-8b137891791f"
+   },
+   "classeProvavel": "registro-vazio (1 byte, so newline)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, 1 byte '\\n'; gemeo .txt registro.",
+   "proximoPasso": "Ponteiro de registro; nada a executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/legacy/crypy-server-bridge",
+    "gitBlobSha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "legion.dll",
+   "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+   "tamanhoBytes": 6142,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "conteudo lido nesta auditoria"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2db487b6604d"
+   },
+   "classeProvavel": "payload-html-fragmento enxame (style/canvas/script)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda HD-MATRIZ legion.dll: mime text/html, SHA confere, comentario 'colmeia - cursor perfeito', <style>/<canvas>/<script> BEES. Nao e DLL nativa.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validar assets relativos (mel.png etc.) na validacao operacional.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "legion.dll",
+    "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "legionbee.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "binario-ou-disfarce-verificar"
+    ],
+    "evidenciasRegistro": [
+     "conteudo lido nesta auditoria"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "legionbee.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em 4 paths",
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/01-CRYPYKUT/bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/01-CRYPYKUT/bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/02-CRYPY-SHOTS/bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/02-CRYPY-SHOTS/bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.dll",
+   "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471",
+   "tamanhoBytes": 284435,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-06333f68599d"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.dll",
+    "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.exe",
+   "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471",
+   "tamanhoBytes": 284435,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-06333f68599d"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.exe",
+    "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.dll",
+   "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa",
+   "tamanhoBytes": 219962,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-1eb31f523794"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.dll",
+    "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.exe",
+   "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa",
+   "tamanhoBytes": 219962,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-1eb31f523794"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.exe",
+    "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.dll",
+   "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed",
+   "tamanhoBytes": 387104,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 10,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-9bfce3d0d782"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.dll",
+    "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.exe",
+   "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed",
+   "tamanhoBytes": 387104,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 10,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-9bfce3d0d782"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.exe",
+    "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/03-CRYPY-LAND/bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/04-SOCIAL-CRYPYKUT/bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/04-SOCIAL-CRYPYKUT/bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BABY LIVE/BABY LIVE MODERADOR.dll",
+   "gitBlobSha": "1219f9eee09a626a45ff5daab938f21029442792",
+   "tamanhoBytes": 20653422,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BABY LIVE/BABY LIVE MODERADOR.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BABY LIVE/BABY LIVE MODERADOR.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-1219f9eee09a"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BABY LIVE/BABY LIVE MODERADOR.dll",
+    "gitBlobSha": "1219f9eee09a626a45ff5daab938f21029442792"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.dll",
+   "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471",
+   "tamanhoBytes": 284435,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-06333f68599d"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.dll",
+    "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.exe",
+   "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471",
+   "tamanhoBytes": 284435,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-06333f68599d"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BANK-CRYPY-WHITE-ROCK.exe",
+    "gitBlobSha": "06333f68599d9443f291e96f41d9336071db7471"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.dll",
+   "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa",
+   "tamanhoBytes": 219962,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-1eb31f523794"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.dll",
+    "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.exe",
+   "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa",
+   "tamanhoBytes": 219962,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-1eb31f523794"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.exe",
+    "gitBlobSha": "1eb31f52379454a115a4efa0b466d6bd49a61afa"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.dll",
+   "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed",
+   "tamanhoBytes": 387104,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 10,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-9bfce3d0d782"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.dll",
+    "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.exe",
+   "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed",
+   "tamanhoBytes": 387104,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 10,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/03-CRYPY-LAND/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-9bfce3d0d782"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/BLOCKLAND-BANK/MINERADOR-BLOCKLAND.exe",
+    "gitBlobSha": "9bfce3d0d782f72a058aea4c71e0029f9c4d0eed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.dll",
+   "gitBlobSha": "d2bea653eba22bf9cb814463687a848ea06ab303",
+   "tamanhoBytes": 9423292,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/CRYPY-BEE/crypy-bee-adventure.json [dado/json]"
+    ],
+    "grupoDuplicata": "blob-d2bea653eba2"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.dll",
+    "gitBlobSha": "d2bea653eba22bf9cb814463687a848ea06ab303"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.exe",
+   "gitBlobSha": "d2bea653eba22bf9cb814463687a848ea06ab303",
+   "tamanhoBytes": 9423292,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/CRYPY-BEE/crypy-bee-adventure.json [dado/json]"
+    ],
+    "grupoDuplicata": "blob-d2bea653eba2"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/CRYPY-BEE-ADVENTURE/crypy-bee-adventure.exe",
+    "gitBlobSha": "d2bea653eba22bf9cb814463687a848ea06ab303"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/LOGUIN-ATAVAR.dll",
+   "gitBlobSha": "2308d9ea267c5651731ef0bb3d67d2b845a23a72",
+   "tamanhoBytes": 1393216,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN-ATAVAR.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN-ATAVAR.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN-ATAVAR.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN-ATAVAR.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-2308d9ea267c"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/LOGUIN-ATAVAR.dll",
+    "gitBlobSha": "2308d9ea267c5651731ef0bb3d67d2b845a23a72"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/LOGUIN.dll",
+   "gitBlobSha": "e84488d88f0753e98dcc9044e63cefc49aa873bd",
+   "tamanhoBytes": 1240621,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN.css [estilo/css]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN.js [script/codigo]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN.json [dado/json]",
+     "LUCY-DEFENDER:CRYPY-SOCIAL/LOGUIN.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-e84488d88f07"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/LOGUIN.dll",
+    "gitBlobSha": "e84488d88f0753e98dcc9044e63cefc49aa873bd"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "CRYPY-SOCIAL/legionbee.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['CRYPY-SOCIAL/legionbee.dll', 'legionbee.dll']"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "CRYPY-SOCIAL/legionbee.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "PAINEL-DE-CONTROLE/NUCLEO GAMER.dll",
+   "gitBlobSha": "38b96b88b1e4720146534afae13aafcce2392577",
+   "tamanhoBytes": 240659,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:PAINEL-DE-CONTROLE/NUCLEO GAMER.css [estilo/css]",
+     "LUCY-DEFENDER:PAINEL-DE-CONTROLE/NUCLEO GAMER.js [script/codigo]",
+     "LUCY-DEFENDER:PAINEL-DE-CONTROLE/NUCLEO GAMER.json [dado/json]",
+     "LUCY-DEFENDER:PAINEL-DE-CONTROLE/NUCLEO GAMER.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-38b96b88b1e4"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "PAINEL-DE-CONTROLE/NUCLEO GAMER.dll",
+    "gitBlobSha": "38b96b88b1e4720146534afae13aafcce2392577"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "QUANTUM-COLIDER.bin",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".bin",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['QUANTUM-COLIDER.bin', 'QUANTUM-COLIDER.css', 'QUANTUM-COLIDER.dll', 'QUANTUM-COLIDER.exe', 'QUANTUM-COLIDER.js', 'QUANTUM-COLIDER.txt']"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "QUANTUM-COLIDER.bin",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "QUANTUM-COLIDER.dll",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['QUANTUM-COLIDER.bin', 'QUANTUM-COLIDER.css', 'QUANTUM-COLIDER.dll', 'QUANTUM-COLIDER.exe', 'QUANTUM-COLIDER.js', 'QUANTUM-COLIDER.txt']"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "QUANTUM-COLIDER.dll",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "QUANTUM-COLIDER.exe",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['QUANTUM-COLIDER.bin', 'QUANTUM-COLIDER.css', 'QUANTUM-COLIDER.dll', 'QUANTUM-COLIDER.exe', 'QUANTUM-COLIDER.js', 'QUANTUM-COLIDER.txt']"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "QUANTUM-COLIDER.exe",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "bee.dll",
+   "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9",
+   "tamanhoBytes": 4448,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "metadados de listagem apenas"
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2acd96eb06c2"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: bee.dll lido, <style>/<canvas> enxame; nao e biblioteca nativa. Gemeos byte-identicos herdam a prova do blob.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "bee.dll",
+    "gitBlobSha": "2acd96eb06c2d9c08b5b294e764470d573f67fc9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "control-bee (1).dll",
+   "gitBlobSha": "59753ce0df7a13ce8d0b2cd3cbf6a840635d2c23",
+   "tamanhoBytes": 10675393,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['control-bee (1).dll', 'control-bee (1).js', 'control-bee (1).json']"
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:control-bee (1).js [script/codigo]",
+     "LUCY-DEFENDER:control-bee (1).json [dado/json]",
+     "WEB3.1:control-bee (1).js [script/codigo]",
+     "WEB3.1:control-bee (1).json [dado/json]",
+     "WEB3.1:control-bee (1).txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-59753ce0df7a"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "control-bee (1).dll",
+    "gitBlobSha": "59753ce0df7a13ce8d0b2cd3cbf6a840635d2c23"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "legion.dll",
+   "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+   "tamanhoBytes": 6142,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "metadados de listagem apenas"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2db487b6604d"
+   },
+   "classeProvavel": "payload-html-fragmento enxame (style/canvas/script)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda HD-MATRIZ legion.dll: mime text/html, SHA confere, comentario 'colmeia - cursor perfeito', <style>/<canvas>/<script> BEES. Nao e DLL nativa.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validar assets relativos (mel.png etc.) na validacao operacional.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "legion.dll",
+    "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "legionbee.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "mesmo blob em ['CRYPY-SOCIAL/legionbee.dll', 'legionbee.dll']"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "legionbee.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "control-bee (1).dll",
+   "gitBlobSha": "59753ce0df7a13ce8d0b2cd3cbf6a840635d2c23",
+   "tamanhoBytes": 10675393,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "executavel-nomeado-conteudo-desconhecido",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-12: 4 paths, mesmo blob 59753ce0df7a…, extensões ['.dll', '.js', '.json', '.txt']; blob único no escopo; conteúdo não lido (429 antes de amostras) — pode ser texto/config renomeado ou binário; não afirmar; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 7,
+    "gemeosPapelConhecido": [
+     "LUCY-DEFENDER:control-bee (1).js [script/codigo]",
+     "LUCY-DEFENDER:control-bee (1).json [dado/json]",
+     "WEB3.1:control-bee (1).js [script/codigo]",
+     "WEB3.1:control-bee (1).json [dado/json]",
+     "WEB3.1:control-bee (1).txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-59753ce0df7a"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "control-bee (1).dll",
+    "gitBlobSha": "59753ce0df7a13ce8d0b2cd3cbf6a840635d2c23"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-13-CHATBOOTS/modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "referencia-nao-verificada",
+     "sem-extensao"
+    ],
+    "evidenciasRegistro": [
+     "DUP-50: 2 paths, mesmo blob 18c675c6e7b4…, extensões ['(sem-ext)']; nome sem extensão; papel desconhecido sem leitura; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-13-CHATBOOTS/modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.dll",
+   "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8",
+   "tamanhoBytes": 232730,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-62e73d12fbd6"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.dll",
+    "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.dll",
+   "gitBlobSha": "f57a6ba1320c1450712e747484e49e65692282dc",
+   "tamanhoBytes": 219479,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 5,
+    "gemeosPapelConhecido": [
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.txt [registro/texto-ou-dado]"
+    ],
+    "grupoDuplicata": "blob-f57a6ba1320c"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.dll",
+    "gitBlobSha": "f57a6ba1320c1450712e747484e49e65692282dc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.dll",
+   "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8",
+   "tamanhoBytes": 232730,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-62e73d12fbd6"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.dll",
+    "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.dll",
+   "gitBlobSha": "ea417fa2eb0fc3ce494b9def761cf842f767b271",
+   "tamanhoBytes": 1779239,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 4,
+    "gemeosPapelConhecido": [
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.json [dado/json]"
+    ],
+    "grupoDuplicata": "blob-ea417fa2eb0f"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.dll",
+    "gitBlobSha": "ea417fa2eb0fc3ce494b9def761cf842f767b271"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.dll",
+   "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8",
+   "tamanhoBytes": 232730,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 12,
+    "gemeosPapelConhecido": [
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.js [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.json [dado/json]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.css [estilo/css]",
+     "WEB3.1:web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-62e73d12fbd6"
+   },
+   "classeProvavel": "payload-texto-renomeado (pagina/payload; papel fino html/js/css/json nao decidido)",
+   "confianca": "alta",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Mesmo blob byte-identico de gemeos ja classificados na familia texto (.js/.css/.json/.txt) e ja no lote estrutural anterior; padrao payload renomeado auditado. Ponteiro como payload, nunca executar como .dll/.exe/.bin.",
+   "proximoPasso": "Publicar ponteiro no manifesto; validacao operacional (magic bytes/render) na rodada de validacao, pos-429.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.dll",
+    "gitBlobSha": "62e73d12fbd605c08c2b2a93e1627991eee2eac8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-BEE/legion.dll",
+   "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+   "tamanhoBytes": 6142,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-2db487b6604d"
+   },
+   "classeProvavel": "payload-html-fragmento enxame (style/canvas/script)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda HD-MATRIZ legion.dll: mime text/html, SHA confere, comentario 'colmeia - cursor perfeito', <style>/<canvas>/<script> BEES. Nao e DLL nativa.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validar assets relativos (mel.png etc.) na validacao operacional.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-BEE/legion.dll",
+    "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/QUANTUM-COLIDER.bin",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".bin",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "executavel-nomeado-conteudo-desconhecido",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-05: 6 paths, mesmo blob 792dd64ee990…, extensões ['.bin', '.css', '.dll', '.exe', '.js', '.txt']; blob único no escopo; conteúdo não lido (429 antes de amostras) — pode ser texto/config renomeado ou binário; não afirmar; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/QUANTUM-COLIDER.bin",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/QUANTUM-COLIDER.dll",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "executavel-nomeado-conteudo-desconhecido",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-05: 6 paths, mesmo blob 792dd64ee990…, extensões ['.bin', '.css', '.dll', '.exe', '.js', '.txt']; blob único no escopo; conteúdo não lido (429 antes de amostras) — pode ser texto/config renomeado ou binário; não afirmar; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/QUANTUM-COLIDER.dll",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/QUANTUM-COLIDER.exe",
+   "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+   "tamanhoBytes": 21838,
+   "extensao": ".exe",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "executavel-nomeado-conteudo-desconhecido",
+     "extensao-divergente",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-05: 6 paths, mesmo blob 792dd64ee990…, extensões ['.bin', '.css', '.dll', '.exe', '.js', '.txt']; blob único no escopo; conteúdo não lido (429 antes de amostras) — pode ser texto/config renomeado ou binário; não afirmar; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 18,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:QUANTUM-COLIDER.css [estilo/css]",
+     "HD-MATRIZ:QUANTUM-COLIDER.js [script/codigo]",
+     "HD-MATRIZ:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.css [estilo/css]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.js [script/codigo]",
+     "LUCY-DEFENDER:QUANTUM-COLIDER.txt [registro/texto-ou-dado]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.css [estilo/css]",
+     "WEB3.1:web3.1/QUANTUM-COLIDER.js [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-792dd64ee990"
+   },
+   "classeProvavel": "payload-texto-renomeado QUANTUM-COLIDER",
+   "confianca": "alta (auditoria + gemeos)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5 + mesmo blob em .bin/.dll/.exe/.js/.css/.txt nos 3 repos.",
+   "proximoPasso": "Ponteiro como payload; nunca executar como .exe/.dll/.bin.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/QUANTUM-COLIDER.exe",
+    "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/crypy-server-bridge/legionbee.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "executavel-nomeado-conteudo-desconhecido",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "blob único no escopo; conteúdo não lido (429 antes de amostras) — pode ser texto/config renomeado ou binário; não afirmar; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/crypy-server-bridge/legionbee.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/crypy-sync/legionbee.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/crypy-sync/legionbee.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/modulo-security",
+   "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+   "tamanhoBytes": 362,
+   "extensao": "(sem extensao)",
+   "papelAnterior": "desconhecido/sem-extensao",
+   "evidencia": {
+    "tagsAuditoria": [
+     "copia-byte-identica",
+     "referencia-nao-verificada",
+     "sem-extensao"
+    ],
+    "evidenciasRegistro": [
+     "DUP-50: 2 paths, mesmo blob 18c675c6e7b4…, extensões ['(sem-ext)']; nome sem extensão; papel desconhecido sem leitura; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-18c675c6e7b4"
+   },
+   "classeProvavel": "texto-registro/config tipo .gitignore (seguranca)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Sonda: text/plain, cabecalho '# CRYPY WEB3.1 — SECURITY', lista .env etc. Sem segredo no trecho lido; nao reproduzir conteudo.",
+   "proximoPasso": "Ponteiro de registro; nao aplicar como .gitignore sem decisao.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/modulo-security",
+    "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "desconhecido",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/legion.dll",
+   "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed",
+   "tamanhoBytes": 3861,
+   "extensao": ".dll",
+   "papelAnterior": "desconhecido/nao-executar-ate-classificar",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 6,
+    "gemeosPapelConhecido": [],
+    "grupoDuplicata": "blob-4892a3974d22"
+   },
+   "classeProvavel": "payload-html/js enxame disfarcado de .dll",
+   "confianca": "alta (auditoria leu conteudo)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural",
+   "motivo": "Auditoria B5: legionbee.dll lido, <style>/<canvas> enxame. Gemeos byte-identicos (incl. sincronizacao/legion.dll) herdam a prova.",
+   "proximoPasso": "Ponteiro como fragmento de pagina; validacao operacional depois.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/legion.dll",
+    "gitBlobSha": "4892a3974d226773c6e93131318a4014357a6bed"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/tooling/node-shims/nodevars.bat",
+   "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc",
+   "tamanhoBytes": 702,
+   "extensao": ".bat",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-executavel-candidato"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/nodevars.bat [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-cbe2d9a514e6"
+   },
+   "classeProvavel": "script-windows-batch shim Node (nodevars)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: '@echo off', 'Ensure this Node.js and npm are first in the PATH'. Shim padrao Node.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/tooling/node-shims/nodevars.bat",
+    "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/tooling/node-shims/npm.cmd",
+   "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-executavel-candidato"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-1a02e83ac365"
+   },
+   "classeProvavel": "script-windows-cmd shim npm",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npm.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/tooling/node-shims/npm.cmd",
+    "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/tooling/node-shims/npm.ps1",
+   "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-executavel-candidato"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-2f994488c665"
+   },
+   "classeProvavel": "script-windows-powershell shim npm (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): nome/caminho node-shims/npm.ps1, 1700B, gemeos byte-identicos nos 3 repos, gemeos .cmd sondados como shim npm. Padrao shim PowerShell do npm.",
+   "proximoPasso": "Catalogo/ponteiro; sonda de confirmacao pos-429; harness Windows para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/tooling/node-shims/npm.ps1",
+    "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/tooling/node-shims/npx.cmd",
+   "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-executavel-candidato"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-0f02d2dc4985"
+   },
+   "classeProvavel": "script-windows-cmd shim npx",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npx.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/tooling/node-shims/npx.cmd",
+    "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/tooling/node-shims/npx.ps1",
+   "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-executavel-candidato"
+    ],
+    "evidenciasRegistro": [
+     "referencia nao verificada (so metadados)"
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-bf6752a3c1da"
+   },
+   "classeProvavel": "script-windows-powershell shim npx (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): node-shims/npx.ps1, 1700B, gemeos nos 3 repos, gemeo .cmd sondado shim npx.",
+   "proximoPasso": "Catalogo/ponteiro; sonda pos-429; harness Windows.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/tooling/node-shims/npx.ps1",
+    "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "crypy-server/tooling/node-shims/nodevars.bat",
+   "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc",
+   "tamanhoBytes": 702,
+   "extensao": ".bat",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/nodevars.bat [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-cbe2d9a514e6"
+   },
+   "classeProvavel": "script-windows-batch shim Node (nodevars)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: '@echo off', 'Ensure this Node.js and npm are first in the PATH'. Shim padrao Node.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server/tooling/node-shims/nodevars.bat",
+    "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "crypy-server/tooling/node-shims/npm.cmd",
+   "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-1a02e83ac365"
+   },
+   "classeProvavel": "script-windows-cmd shim npm",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npm.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server/tooling/node-shims/npm.cmd",
+    "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "crypy-server/tooling/node-shims/npm.ps1",
+   "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-2f994488c665"
+   },
+   "classeProvavel": "script-windows-powershell shim npm (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): nome/caminho node-shims/npm.ps1, 1700B, gemeos byte-identicos nos 3 repos, gemeos .cmd sondados como shim npm. Padrao shim PowerShell do npm.",
+   "proximoPasso": "Catalogo/ponteiro; sonda de confirmacao pos-429; harness Windows para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server/tooling/node-shims/npm.ps1",
+    "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "crypy-server/tooling/node-shims/npx.cmd",
+   "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-0f02d2dc4985"
+   },
+   "classeProvavel": "script-windows-cmd shim npx",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npx.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server/tooling/node-shims/npx.cmd",
+    "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": "crypy-server/tooling/node-shims/npx.ps1",
+   "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-bf6752a3c1da"
+   },
+   "classeProvavel": "script-windows-powershell shim npx (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): node-shims/npx.ps1, 1700B, gemeos nos 3 repos, gemeo .cmd sondado shim npx.",
+   "proximoPasso": "Catalogo/ponteiro; sonda pos-429; harness Windows.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server/tooling/node-shims/npx.ps1",
+    "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "iniciar.bat",
+   "gitBlobSha": "061d33c5a40939b70db860dc5e4a05fbb856eae2",
+   "tamanhoBytes": 188,
+   "extensao": ".bat",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-real-provavel",
+     "copia-byte-identica",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-35: 2 paths, mesmo blob 061d33c5a409…, extensões ['.bat']; arquivo pequeno e blob único/duplicado só entre scripts; conteúdo não lido (429) — confiança média; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 2,
+    "gemeosPapelConhecido": [
+     "WEB3.1:iniciar.bat [script/codigo]",
+     "WEB3.1:web3.1/iniciar.bat [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-061d33c5a409"
+   },
+   "classeProvavel": "script-windows-batch inicializacao/instalador de dependencias",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: '@echo off', chcp 65001, 'Instalando dependencias'. Texto batch, nao binario.",
+   "proximoPasso": "Catalogo/ponteiro com selo nao-executar; execucao so apos analise estatica completa + harness Windows.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "iniciar.bat",
+    "gitBlobSha": "061d33c5a40939b70db860dc5e4a05fbb856eae2"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/nodevars.bat",
+   "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc",
+   "tamanhoBytes": 702,
+   "extensao": ".bat",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/nodevars.bat [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/nodevars.bat [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-cbe2d9a514e6"
+   },
+   "classeProvavel": "script-windows-batch shim Node (nodevars)",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: '@echo off', 'Ensure this Node.js and npm are first in the PATH'. Shim padrao Node.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/nodevars.bat",
+    "gitBlobSha": "cbe2d9a514e68113e139e7248d86a5740fcd1fbc"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.cmd",
+   "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-1a02e83ac365"
+   },
+   "classeProvavel": "script-windows-cmd shim npm",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npm.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.cmd",
+    "gitBlobSha": "1a02e83ac365a91ee3e3d3c502ef39abef93f6d3"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.ps1",
+   "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npm.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-2f994488c665"
+   },
+   "classeProvavel": "script-windows-powershell shim npm (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): nome/caminho node-shims/npm.ps1, 1700B, gemeos byte-identicos nos 3 repos, gemeos .cmd sondados como shim npm. Padrao shim PowerShell do npm.",
+   "proximoPasso": "Catalogo/ponteiro; sonda de confirmacao pos-429; harness Windows para executar.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npm.ps1",
+    "gitBlobSha": "2f994488c66506657db808aaa4e09515354800c7"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.cmd",
+   "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab",
+   "tamanhoBytes": 538,
+   "extensao": ".cmd",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.cmd [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.cmd [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-0f02d2dc4985"
+   },
+   "classeProvavel": "script-windows-cmd shim npx",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: ':: Created by npm, please don't edit manually.' Shim padrao npx.",
+   "proximoPasso": "Catalogo/ponteiro; harness Windows futuro.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.cmd",
+    "gitBlobSha": "0f02d2dc4985440d3946534fb6d8d38828bb9bab"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.ps1",
+   "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c",
+   "tamanhoBytes": 1700,
+   "extensao": ".ps1",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "descoberto-na-travessia-atual"
+    ],
+    "evidenciasRegistro": [
+     "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+    ],
+    "copiasMesmoBlob": 3,
+    "gemeosPapelConhecido": [
+     "HD-MATRIZ:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "LUCY-DEFENDER:crypy-server/tooling/node-shims/npx.ps1 [script/codigo]",
+     "WEB3.1:web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.ps1 [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-bf6752a3c1da"
+   },
+   "classeProvavel": "script-windows-powershell shim npx (provavel)",
+   "confianca": "media-alta (metadados)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sem sonda (429): node-shims/npx.ps1, 1700B, gemeos nos 3 repos, gemeo .cmd sondado shim npx.",
+   "proximoPasso": "Catalogo/ponteiro; sonda pos-429; harness Windows.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-NEWS/hd-matriz/crypy-server/tooling/node-shims/npx.ps1",
+    "gitBlobSha": "bf6752a3c1daa43d194341481fbe45129371287c"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  },
+  {
+   "grupo": "script-windows",
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/iniciar.bat",
+   "gitBlobSha": "061d33c5a40939b70db860dc5e4a05fbb856eae2",
+   "tamanhoBytes": 188,
+   "extensao": ".bat",
+   "papelAnterior": "script/codigo",
+   "evidencia": {
+    "tagsAuditoria": [
+     "codigo-real-provavel",
+     "copia-byte-identica",
+     "referencia-nao-verificada"
+    ],
+    "evidenciasRegistro": [
+     "DUP-35: 2 paths, mesmo blob 061d33c5a409…, extensões ['.bat']; arquivo pequeno e blob único/duplicado só entre scripts; conteúdo não lido (429) — confiança média; referenciadores não lidos (429 interrompeu antes das amostras) — NÃO afirmar órfão absoluto"
+    ],
+    "copiasMesmoBlob": 2,
+    "gemeosPapelConhecido": [
+     "WEB3.1:iniciar.bat [script/codigo]",
+     "WEB3.1:web3.1/iniciar.bat [script/codigo]"
+    ],
+    "grupoDuplicata": "blob-061d33c5a409"
+   },
+   "classeProvavel": "script-windows-batch inicializacao/instalador de dependencias",
+   "confianca": "alta (sonda direta)",
+   "ligavelEstruturalAgora": true,
+   "destino": "ligavel-estrutural-catalogo",
+   "motivo": "Sonda: '@echo off', chcp 65001, 'Instalando dependencias'. Texto batch, nao binario.",
+   "proximoPasso": "Catalogo/ponteiro com selo nao-executar; execucao so apos analise estatica completa + harness Windows.",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/iniciar.bat",
+    "gitBlobSha": "061d33c5a40939b70db860dc5e4a05fbb856eae2"
+   },
+   "selo": "estrutural/catalogo; operacional nao validado; nunca executar como binario/script fora do harness proprio"
+  }
+ ],
+ "legionFamilia": {
+  "grupo": "familia-nanoboots",
+  "caminhoRelativo": "legion.dll",
+  "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+  "tamanhoBytes": 6142,
+  "copiasInferidasNaFamilia": 6591,
+  "classeProvavel": "payload-html-fragmento enxame (style/canvas/script) — NAO e DLL nativa nem binario",
+  "confianca": "alta no template (sonda direta do mesmo blob em HD-MATRIZ legion.dll, mime text/html); copias inferidas nao sondadas individualmente",
+  "ligavelEstruturalAgora": true,
+  "destino": "ligavel-estrutural-resolvelor-template",
+  "motivo": "Blob do template = blob sondado; fragmento referencia pngs relativos (mel.png, baby.png etc.). Ligacao por resolvedor de template com selo inferido, sem inflar: 6.591 sao inferidas, nao 6.591 sondas.",
+  "proximoPasso": "Resolvedor aponta legion.dll como fragmento de pagina; validacao operacional: assets relativos existem na instancia + render amostrado; sondas de fronteira pos-429.",
+  "selo": "inferido por template; estrutural; operacional nao validado"
+ },
+ "contagens": {
+  "desconhecidos": 83,
+  "scriptsWindows": 17,
+  "ligaveisDesconhecidos": 59,
+  "ligaveisWindows": 17,
+  "naoLigaveisDesconhecidos": 24,
+  "ponteFuturaSonda": 18,
+  "quarentenaProposta": 6,
+  "legionFamiliaInferida": 6591,
+  "ligaveisTotalComLegion": 6667,
+  "faltandoAntes": 13451,
+  "faltandoDepoisSePublicarManifesto": 6784,
+  "faltandoDetalhe": {
+   "decisaoSensei": 6671,
+   "ponteFuturaSonda": 18,
+   "quarentenaTotalComProposta": 95
+  }
+ }
+}
