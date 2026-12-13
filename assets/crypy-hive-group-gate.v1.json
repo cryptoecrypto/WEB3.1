@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "standard": {
+    "groups": 13,
+    "agentsPerGroup": 23013,
+    "totalAgents": 299169,
+    "mainBees": 13,
+    "motorsPerBee": 13,
+    "plannedMotorInstances": 169,
+    "totalIncludesExtraLeaders": false
+  },
+  "rule": "FAIL_CLOSED: a group may respond only when its own audit is APPROVED_TO_RESPOND and its declared counts exactly match the canonical standard.",
+  "groups": [
+    {
+      "id": 1,
+      "file": "GRUPO1-cursor-config-minimo.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "legacyModes": [
+          {
+            "bees": 189,
+            "nanobots": 8788,
+            "total": 8977
+          },
+          {
+            "bees": 546,
+            "nanobots": 13182,
+            "total": 13728
+          }
+        ]
+      },
+      "reason": "Dois totais de modos legados; nenhum corresponde à cota canônica de 23.013 agentes por grupo."
+    },
+    {
+      "id": 2,
+      "file": "GRUPO2.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "bees": 546,
+        "nanobots": 13182,
+        "total": 13728,
+        "legacyBeeCount": 189,
+        "legacyNanoCount": 8788,
+        "legacyTotal": 8977
+      },
+      "reason": "Contém dois modelos legados de contagem (13.728 e 8.977), divergentes do padrão."
+    },
+    {
+      "id": 3,
+      "file": "GRUPO3.html",
+      "status": "PENDING_AUDIT",
+      "observed": {
+        "agentsPerGroup": null,
+        "totalAgents": null
+      },
+      "reason": "Não foi localizada declaração legível suficiente para validar a contagem lógica."
+    },
+    {
+      "id": 4,
+      "file": "GRUPO4.html",
+      "status": "PENDING_AUDIT",
+      "observed": {
+        "agentsPerGroup": null,
+        "totalAgents": null
+      },
+      "reason": "Não foi localizada declaração legível suficiente para validar a contagem lógica."
+    },
+    {
+      "id": 5,
+      "file": "GRUPO5.html",
+      "status": "PENDING_AUDIT",
+      "observed": {
+        "agentsPerGroup": null,
+        "totalAgents": null
+      },
+      "reason": "Não foi localizada declaração legível suficiente para validar a contagem lógica."
+    },
+    {
+      "id": 6,
+      "file": "GRUPO6.html",
+      "status": "PENDING_AUDIT",
+      "observed": {
+        "agentsPerGroup": 23013,
+        "totalAgents": null
+      },
+      "reason": "Declara 23.013 no núcleo, mas ainda não comprova o total global e o cadastro de motores."
+    },
+    {
+      "id": 7,
+      "file": "GRUPO7.html",
+      "status": "APPROVED_TO_RESPOND",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169
+      },
+      "reason": "A rotina de auditoria soma 23.013 para cada uma das 13 identidades e fecha em 299.169."
+    },
+    {
+      "id": 8,
+      "file": "GRUPO8.html",
+      "status": "APPROVED_TO_RESPOND",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169
+      },
+      "reason": "A rotina de auditoria soma 23.013 para cada uma das 13 identidades e fecha em 299.169."
+    },
+    {
+      "id": 9,
+      "file": "GRUPO9.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169,
+        "displayedTotal": 299182
+      },
+      "reason": "Apresenta 299.182 como total geral ao somar 13 líderes; conflita com o total oficial 299.169."
+    },
+    {
+      "id": 10,
+      "file": "GRUPO10.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169,
+        "displayedTotal": 299182
+      },
+      "reason": "Auditoria exibe 299.182 como total, embora a cota oficial seja 299.169."
+    },
+    {
+      "id": 11,
+      "file": "GRUPO11.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169,
+        "displayedTotal": 299182
+      },
+      "reason": "Cabeçalho e auditoria exibem 299.182 como total geral."
+    },
+    {
+      "id": 12,
+      "file": "GRUPO12.html",
+      "status": "APPROVED_TO_RESPOND",
+      "observed": {
+        "totalAgents": 299169
+      },
+      "reason": "A contagem lógica declarada para a colmeia é 299.169; sem total extra somado."
+    },
+    {
+      "id": 13,
+      "file": "GRUPO13.html",
+      "status": "BLOCKED_MISMATCH",
+      "observed": {
+        "groups": 13,
+        "agentsPerGroup": 23013,
+        "totalAgents": 299169,
+        "displayedTotal": 299182,
+        "motorsPlanned": 169
+      },
+      "reason": "Declara 299.182 como total geral ao adicionar 13; requer separar líderes do total oficial."
+    }
+  ],
+  "integration": {
+    "canonicalDirectory": "BEE-GRUPOS/",
+    "guardedGroups": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "notGuardedDueLargeFileUpdateFailure": [
+      2,
+      5,
+      6
+    ],
+    "mirroredDirectoriesNotYetUpdated": [
+      "web3.1/BEE-GRUPOS/",
+      "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/",
+      "web3.1/CRYPY-BEE/BEE-GRUPOS/"
+    ],
+    "verification": "SOURCE_SCAN_ONLY_RUNTIME_TESTS_PENDING"
+  }
+}
