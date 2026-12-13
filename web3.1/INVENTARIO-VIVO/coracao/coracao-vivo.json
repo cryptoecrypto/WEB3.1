@@ -1,0 +1,123 @@
+{
+  "schema": "crypy.coracao-vivo.v1",
+  "data": "2026-12-13",
+  "nome": "Coração vivo de nanoboots (nano-coração)",
+  "repo": "cryptoecrypto/WEB3.1",
+  "local": "raiz do repositório",
+  "ref": "main",
+  "commitNaLeitura": "80b2a680a6b253cd032bc6304a903be760247f46",
+  "papelReal": "página HTML/React com canvas (payload único); as extensões .css/.dll/.js/.json/.txt são cópias do mesmo payload, não DLL nativa nem CSS/JS/JSON executável isolado",
+  "grupoDuplicata": {
+    "id": "nano-coracao-e082e319",
+    "arquivos": 6,
+    "blobsDistintos": 1,
+    "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+    "bytesCada": 203492,
+    "preservarTodas": true,
+    "regra": "nada apagado sem consentimento explícito do Sensei"
+  },
+  "arquivos": [
+    {
+      "caminho": "nano-coração.css",
+      "extensao": "css",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "byte-idêntico conforme registro/contexto anterior; não rebaixado nesta tarefa (1 leitura só, sem risco de 429)"
+    },
+    {
+      "caminho": "nano-coração.dll",
+      "extensao": "dll",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "byte-idêntico conforme registro/contexto anterior; não rebaixado nesta tarefa (1 leitura só, sem risco de 429)"
+    },
+    {
+      "caminho": "nano-coração.html",
+      "extensao": "html",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "baixado da main via get_file_contents e conferido byte a byte (git blob confere)"
+    },
+    {
+      "caminho": "nano-coração.js",
+      "extensao": "js",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "byte-idêntico conforme registro/contexto anterior; não rebaixado nesta tarefa (1 leitura só, sem risco de 429)"
+    },
+    {
+      "caminho": "nano-coração.json",
+      "extensao": "json",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "byte-idêntico conforme registro/contexto anterior; não rebaixado nesta tarefa (1 leitura só, sem risco de 429)"
+    },
+    {
+      "caminho": "nano-coração.txt",
+      "extensao": "txt",
+      "bytes": 203492,
+      "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+      "verificacaoNestaTarefa": "byte-idêntico conforme registro/contexto anterior; não rebaixado nesta tarefa (1 leitura só, sem risco de 429)"
+    }
+  ],
+  "globais": {
+    "CRPY_CORACAO": {
+      "total": 50559561,
+      "porAbelha": 3889197,
+      "abelhas": 13,
+      "motores": 23
+    },
+    "CRPY_COLMEIA": {
+      "velocidade": "VELOCIDADE_DA_LUZ",
+      "velocidade_ms": 299792458,
+      "injecao": true,
+      "absorcao": true,
+      "liberacao": true,
+      "conexao": "TODOS_DA_COLMEIA",
+      "sincronizacao": true
+    }
+  },
+  "contaDeclarada": {
+    "total": 50559561,
+    "porAbelha": 3889197,
+    "abelhas": 13,
+    "soma": "13 × 3.889.197 = 50.559.561 (confere; R0 no código também confere)",
+    "natureza": "conta declarada no código/globais; partículas visuais no canvas: 2600 + 169 fininhas (qualidade mínima), não 50 milhões de objetos materializados"
+  },
+  "motores": {
+    "quantidade": 23,
+    "registro": "motores-coracao.json",
+    "ticksLocais": "23/23 OK (harness Node sem rede, mock window={})",
+    "operacionalVivo": 0,
+    "testeNavegador": "pendente"
+  },
+  "decisaoSensei": {
+    "data": "2026-12-13",
+    "registro": "Sensei enviou o coração vivo depois da varredura inicial dos motores e manteve a ordem 'motores primeiro'; a conta declarada vigente passa a ser a do coração (50.559.561), sem apagar o registro anterior."
+  },
+  "historico": [
+    {
+      "camada": "home index.html",
+      "total": 3889197,
+      "detalhe": "13 × 299.169 nanoboots declarados na home (registro anterior preservado)",
+      "estado": "substituída como conta vigente pela camada do coração em 2026-12-13; registro NÃO apagado"
+    },
+    {
+      "camada": "coração vivo nano-coração",
+      "total": 50559561,
+      "detalhe": "13 × 3.889.197 — o porAbelha do coração é igual ao total anterior da home",
+      "estado": "conta declarada vigente desde 2026-12-13; ticks validados localmente; navegador pendente"
+    }
+  ],
+  "seguranca": {
+    "risco": "baixo",
+    "nucleo": "sem eval/WebSocket/localStorage/fetch/XMLHttpRequest",
+    "nota": "postMessage existe nos scripts de casca MetaAI do arquivo inteiro, fora do núcleo dos motores"
+  },
+  "regras": [
+    "nada apagado",
+    "main intocada: branch + PR draft",
+    "qualidade mínima",
+    "cânone GRUPO4 × GRUPO5 não decidido aqui"
+  ]
+}
