@@ -1,0 +1,120 @@
+{
+  "data": "2026-12-13",
+  "fonte": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls.json",
+  "cenarios": {
+    "A_absorcao_registrada": {
+      "itensConhecidos": 4443,
+      "bytesTransportadosPrimeiraPassagem": 6174648,
+      "ciclosPrimeiraPassagem": 22,
+      "maiorLotePorCiclo": 250,
+      "maiorCicloMs": 18.99,
+      "tempoParedeMs": 95.52,
+      "bytesReverificacaoIndice": 55723,
+      "passagemForcada": {
+        "inalterados": 4443,
+        "novos": 0,
+        "alterados": 0,
+        "removidos": 0
+      }
+    },
+    "B_limites": {
+      "loteMax10": {
+        "ciclos": 61,
+        "maiorLote": 10
+      },
+      "orcamento0Lotes": [
+        1,
+        1,
+        1
+      ]
+    },
+    "C_mudanca": {
+      "novos": 1,
+      "alterados": 1,
+      "removidos": 1,
+      "inalterados": 601,
+      "conhecidos": 603,
+      "itemAlterado": "cryptoecrypto/WEB3.1::.github/codex/BABY-SITE-AUTONOMY.md",
+      "itemRemovido": "cryptoecrypto/WEB3.1::web3.1/CRYPY-ACADEMY/backend/src/server.js"
+    },
+    "D_erro": {
+      "erro": "ENOENT: no such file or directory, open '<tmp-descartavel>/nao-existe.json'"
+    },
+    "E_tick_motor16": {
+      "absorvidoMedido": 603,
+      "declaradoPreservado": 3889197,
+      "bytes": 667662
+    }
+  },
+  "checagens": [
+    {
+      "ok": true,
+      "msg": "A: itens conhecidos medidos = 4443 (esperado 4443)"
+    },
+    {
+      "ok": true,
+      "msg": "A: novos=4443 alterados=0 inalterados=0"
+    },
+    {
+      "ok": true,
+      "msg": "A: bytes transportados medidos = 6174648 (índice + 9 partes de itens = 6174648)"
+    },
+    {
+      "ok": true,
+      "msg": "A: maior lote num ciclo = 250 itens (limite 250)"
+    },
+    {
+      "ok": true,
+      "msg": "A: erros=0 passagens=1"
+    },
+    {
+      "ok": true,
+      "msg": "A: 2 partes gruposDuplicata ignoradas declaradas (não absorvidas como itens)"
+    },
+    {
+      "ok": true,
+      "msg": "A: re-verificação sem mudança (itensLidos=0, bytes do índice=55723)"
+    },
+    {
+      "ok": true,
+      "msg": "A: passagem forçada sem mudança: inalterados=4443 novos=0 alterados=0 removidos=0"
+    },
+    {
+      "ok": true,
+      "msg": "B: loteMax=10 respeitado (maior=10) em 61 ciclos até 603 itens"
+    },
+    {
+      "ok": true,
+      "msg": "B: orcamentoMs=0 processa 1 item/ciclo (medido: 1,1,1) — nunca trava, sempre progride"
+    },
+    {
+      "ok": true,
+      "msg": "C: sem mudança na cópia -> nada novo (conhecidos=603)"
+    },
+    {
+      "ok": true,
+      "msg": "C: mudança detectada medida: novos=1 alterados=1 removidos=1 inalterados=601"
+    },
+    {
+      "ok": true,
+      "msg": "C: conhecidos após mudança = 603 (603 - 1 removido + 1 novo)"
+    },
+    {
+      "ok": true,
+      "msg": "C: evento do item alterado registrado (cryptoecrypto/WEB3.1::.github/codex/BABY-SITE-AUTONOMY.md)"
+    },
+    {
+      "ok": true,
+      "msg": "D: índice ausente -> erro medido, sem exceção (\"ENOENT: no such file or directory, open '/tmp/absorcao-real-...\")"
+    },
+    {
+      "ok": true,
+      "msg": "E: estado.absorvido=603 (medido) e declarado original preservado=3889197"
+    },
+    {
+      "ok": true,
+      "msg": "E: absorcaoMedida com bytes medidos=667662"
+    }
+  ],
+  "falhas": 0
+}

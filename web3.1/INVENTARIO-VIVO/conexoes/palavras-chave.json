@@ -1,0 +1,4754 @@
+{
+ "titulo": "Registro de conexões por palavra-chave da Colmeia CRYPY",
+ "geradoEm": "2026-12-13",
+ "modo": "MODO REAL — auditoria somente leitura; consertos só com destino interno evidente; destino nunca inventado; nada apagado",
+ "regraSaidasSensei": {
+  "permitidas": [
+   "redes sociais",
+   "pesquisa Google",
+   "Wikipedia"
+  ],
+  "naoPermitidas": "todo o resto que sai da colmeia, nomeado por domínio em cada repositório; manter/remover/internalizar é decisão do Sensei"
+ },
+ "fontes": [
+  "AUDITORIA.md + conexoes.json de cada frente em 2026-12-13 (WEB3.1, HD-MATRIZ, LUCY-DEFENDER)"
+ ],
+ "totaisAuditoria": {
+  "conexoesAuditadas": 14052,
+  "porRepositorio": {
+   "cryptoecrypto/WEB3.1": 12147,
+   "cryptoecrypto/HD-MATRIZ": 638,
+   "cryptoecrypto/LUCY-DEFENDER": 1267
+  },
+  "nota": "Classes têm nomes próprios por frente; não somar classes entre repos sem ler o escopo de cada um."
+ },
+ "repositorios": {
+  "cryptoecrypto/WEB3.1": {
+   "escopo": {
+    "registroBase": "registro vivo local 2026-12-13, headConfirmacao 285805c3, 1634 caminhos WEB3.1",
+    "mainAoVivoObservada": "80b2a680 (uri do index.html); blobs de index.html + 3 arquivos lidos ao vivo == registro",
+    "conectorGithub": "429 na 7a chamada de leitura -> PAROU sem retry (regra da missao); conteudo auditado via copias locais com git-blob SHA identico ao registro",
+    "arquivosCodigoRegistrados": 1098,
+    "arquivosCodigoAuditados": 964,
+    "arquivosCodigoNaoPercorridos": 134,
+    "blobsUnicosAuditados": 282,
+    "extensoes": [
+     ".css",
+     ".htm",
+     ".html",
+     ".js",
+     ".json",
+     ".mjs"
+    ],
+    "naoPercorridoDeclarado": "141 caminhos de codigo sem copia local exata (lista em pendentes); demais extensoes (txt/md/tsx/dll/etc) fora do escopo de conexoes desta frente; arquivos >16MiB ilegíveis pelo conector"
+   },
+   "totalConexoes": 12147,
+   "classes": {
+    "interna-ok": 643,
+    "nao-verificada": 2009,
+    "quebrada": 7830,
+    "externa-nao-permitida": 1661,
+    "externa-permitida": 4
+   },
+   "porTipo": {
+    "a[href]": {
+     "interna-ok": 86,
+     "quebrada": 778,
+     "nao-verificada": 35,
+     "externa-nao-permitida": 7
+    },
+    "css-import": {
+     "externa-nao-permitida": 2
+    },
+    "css-url": {
+     "quebrada": 808,
+     "nao-verificada": 699,
+     "externa-nao-permitida": 151
+    },
+    "fetch": {
+     "nao-verificada": 137,
+     "externa-nao-permitida": 26,
+     "externa-permitida": 4,
+     "quebrada": 4,
+     "interna-ok": 4
+    },
+    "iframe": {
+     "interna-ok": 1,
+     "quebrada": 2
+    },
+    "img[src]": {
+     "nao-verificada": 444,
+     "quebrada": 3
+    },
+    "import": {
+     "nao-verificada": 691,
+     "interna-ok": 340,
+     "quebrada": 8,
+     "externa-nao-permitida": 2
+    },
+    "json-valor": {
+     "quebrada": 6201,
+     "interna-ok": 33,
+     "externa-nao-permitida": 1473
+    },
+    "link[href]": {
+     "interna-ok": 5,
+     "nao-verificada": 3,
+     "quebrada": 4
+    },
+    "script[src]": {
+     "interna-ok": 174,
+     "quebrada": 18
+    },
+    "window.open/location": {
+     "quebrada": 4
+    }
+   },
+   "dominiosExternosPermitidos": {
+    "pt.wikipedia.org": 4
+   },
+   "dominiosExternosNaoPermitidosPendentes": {
+    "github.com": 1474,
+    "fonts.googleapis.com": 155,
+    "api.dropboxapi.com": 12,
+    "api.binance.com": 7,
+    "bscscan.com": 4,
+    "worldtimeapi.org": 2,
+    "api.github.com": 2,
+    "api.dropbox.com": 2,
+    "content.dropboxapi.com": 1,
+    "raw.githubusercontent.com": 1,
+    "repo.sourcify.dev": 1
+   },
+   "quebradasComCandidatoEvidente": 1454,
+   "quebradasSemDestinoEvidentePendentes": 6376,
+   "palavrasChavePorModulo": {
+    "BEE-GRUPOS": [
+     "React Artifact",
+     "LEGION-BEE",
+     "CRYPY-NANO-RENDER — Código Único",
+     "CRYPY · Biografia — Do embrião ao ciclo infinito",
+     "← Voltar ao menu",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores",
+     "CRYPY News",
+     "Museu Digital",
+     "White Paper",
+     "Contato",
+     "NFT Genesis",
+     "Módulo NFT Oficial",
+     "Coleção NFT CRYPY Completa",
+     "CRYPYPASTA — Exhibition",
+     "CRYPYPASTA Darkness",
+     "BABY — Consulta",
+     "BABY",
+     "BABY V13 Oculto",
+     "Biografia",
+     "Explorar"
+    ],
+    "NANO-CLOCK.js": [],
+    "NANO-CLOCK.json": [],
+    "assets": [],
+    "control-bee (1).css": [],
+    "control-bee (1).js": [],
+    "control-bee (1).json": [],
+    "index.html": [
+     "COMEIA WEB3.1",
+     "Portal COLMEIA WEB3.1 - CRYPY | BABY I.A.",
+     "React Artifact"
+    ],
+    "index2.html": [
+     "♾️ HOME",
+     "CRYPY INFINYT",
+     "NFT-COLLECTION",
+     "ESQUADRÃO DAS CORES",
+     "CRYPY ACADEMY-WEB3.1",
+     "BIOGRAFIA",
+     "MUSEU DIGITAL",
+     "ART-FIGURE / MARKETPLACE",
+     "CRYPY GAMES-DESAFIO",
+     "SOCIAL-CRYPYKUT",
+     "BABY I.A.",
+     "CRYPY COIN",
+     "WHITE PAPER",
+     "CONTATO",
+     "CRYPY — ESQUADRÃO DAS CORES",
+     "➜ ENTRAR NO ESQUADRÃO DAS CORES",
+     "Abrir página ART-FIGURE →",
+     "Ver espaço da ONIUM na ART-FIGURE →"
+    ],
+    "index3.html": [
+     "CRYPY-WEB3.1 - System by CryptoëCrypto",
+     "Entrar na Colmeia",
+     "Ver Todos os Arquivos Completos"
+    ],
+    "index4.html": [
+     "ENTRAR NO METAVERSE ↗",
+     "⬅ VOLTAR",
+     "CRYPY NFT HUB - METAVERSE 3D"
+    ],
+    "index5.html": [
+     "CRYPY INFINYT — HOME MATRIX",
+     "C CRYPTOEËCRYPTO · CRYPY UNIVERSO · COLMEIA · WEB3.1",
+     "EXPLORAR AS 13 ÁREAS",
+     "CONHECER O ESQUADRÃO",
+     "LER WHITE PAPER",
+     "CANAIS OFICIAIS"
+    ],
+    "index6.html": [
+     "CRYPY — Home"
+    ],
+    "index7.html": [
+     "React Artifact"
+    ],
+    "index8.html": [
+     "COMEIA + WEB3.1 — Ecossistema CRYPY"
+    ],
+    "index9.html": [
+     "CRYPY · INDEX 9",
+     "Abrir PDF em nova aba",
+     "Abrir documento"
+    ],
+    "quantum-bee-control.css": [],
+    "quantum-bee-control.html": [
+     "React Artifact"
+    ],
+    "quantum-bee-control.js": [],
+    "quantum-bee-control.json": [],
+    "web3.1": [
+     "React Artifact",
+     "BABY",
+     "LEGION-BEE",
+     "BABY I.A - Tecnologia que cresce com voce",
+     "Ver tecnologia",
+     "Ver atualizacoes",
+     "Quero o meu BABY",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores",
+     "CRYPY News",
+     "Museu Digital",
+     "White Paper",
+     "Contato",
+     "NFT Genesis",
+     "Módulo NFT Oficial",
+     "Coleção NFT CRYPY Completa",
+     "CRYPYPASTA — Exhibition",
+     "CRYPYPASTA Darkness",
+     "BABY — Consulta",
+     "Biografia",
+     "Explorar"
+    ],
+    "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA": [
+     "React Artifact"
+    ],
+    "web3.1/ART-FIGURE-MARKETPLACE": [
+     "CRYPY • ART-FIGURE • Mini Collection + ONIUM",
+     "♾️ HOME — onde a Alice te recebe",
+     "♾️ CRYPY INFINYT",
+     "♾️ NFT-COLLECTION",
+     "♾️ ESQUADRÃO / QUARTETO",
+     "♾️ ACADEMY",
+     "♾️ BIOGRAFIA",
+     "♾️ MUSEU",
+     "♾️ ART-FIGURE — você está aqui",
+     "♾️ GAMES",
+     "♾️ CRYPYKUT",
+     "♾️ BABY I.A.",
+     "♾️ COIN",
+     "♾️ CRYPY NEWS",
+     "♾️ PORTAL CRYPY",
+     "React Artifact",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/BABY-IA": [
+     "React Artifact",
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "🟢 BABY AUTO-CONFIG SYSTEM v1.0 — CRYPY",
+     "BABY I.A. — CRYPY Agent",
+     "BABY I.A. — O Guardião do Futuro | COLMEIA WEB3.1",
+     "ENTRAR NO CENTRO DO BABY",
+     "VOLTAR PARA A HOME",
+     "BABY — Coração do CRYPY",
+     "Título da página",
+     "CRYPY — Auto Configuração do Esquadrão",
+     "← Voltar à Home",
+     "Abrir CRYPYKUT REELS",
+     "SSD-QUANTUM — COMEIA — MÁXIMO SELADO",
+     "BABY - MÓDULO DE LEITURA E APRENDIZADO",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores"
+    ],
+    "web3.1/BEE-GRUPOS": [
+     "React Artifact",
+     "LEGION-BEE",
+     "CRYPY-NANO-RENDER — Código Único",
+     "CRYPY · Biografia — Do embrião ao ciclo infinito",
+     "← Voltar ao menu",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores",
+     "CRYPY News",
+     "Museu Digital",
+     "White Paper",
+     "Contato",
+     "NFT Genesis",
+     "Módulo NFT Oficial",
+     "Coleção NFT CRYPY Completa",
+     "CRYPYPASTA — Exhibition",
+     "CRYPYPASTA Darkness",
+     "BABY — Consulta",
+     "BABY",
+     "BABY V13 Oculto",
+     "Biografia",
+     "Explorar"
+    ],
+    "web3.1/BIOGRAFIA": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "React Artifact",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/CONTATO": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "React Artifact",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/CRYPY-13-CHATBOOTS": [
+     "chat global baby chat-global.html",
+     "React Artifact",
+     "data:btc-eth-usdt-phd",
+     "LEGION-BEE",
+     "BABY I.A - ChatBoot - Copia Total",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores",
+     "CRYPY News",
+     "Museu Digital",
+     "White Paper",
+     "Contato",
+     "NFT Genesis",
+     "Módulo NFT Oficial",
+     "Coleção NFT CRYPY Completa",
+     "CRYPYPASTA — Exhibition",
+     "CRYPYPASTA Darkness",
+     "BABY — Consulta",
+     "BABY",
+     "Biografia",
+     "Explorar",
+     "Qualidade"
+    ],
+    "web3.1/CRYPY-ACADEMY": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "React Artifact",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY"
+    ],
+    "web3.1/CRYPY-BEE": [
+     "React Artifact",
+     "LEGION-BEE",
+     "CRYPY · Biografia — Do embrião ao ciclo infinito",
+     "← Voltar ao menu",
+     "← Início do portal",
+     "CRYPY-INFINIT",
+     "CRYPY Academy",
+     "NFT Exhibition — Overview",
+     "Universo / HQ",
+     "Esquadrão das Cores",
+     "CRYPY News",
+     "Museu Digital",
+     "White Paper",
+     "Contato",
+     "NFT Genesis",
+     "Módulo NFT Oficial",
+     "Coleção NFT CRYPY Completa",
+     "CRYPYPASTA — Exhibition",
+     "CRYPYPASTA Darkness",
+     "BABY — Consulta",
+     "BABY",
+     "BABY V13 Oculto",
+     "Biografia",
+     "Explorar",
+     "Qualidade"
+    ],
+    "web3.1/CRYPY-COIN": [
+     "React Artifact",
+     "data:btc-eth-usdt-phd",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "CRYPY COIN - Oficial v1.4",
+     "⌂ VOLTAR PARA HOME",
+     "VER CONTRATO NO BSCSCAN ↗",
+     "VER TRANSAÇÃO DE CRIAÇÃO ↗",
+     "https://www.cryptoecrypto.com.br/",
+     "https://github.com/cryptoecrypto/crypy-logo",
+     "Exact Match • Rede 56 • Solidity 0.8.34",
+     "BABY I.A - ChatBoot - Copia Total",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "WHITE PAPER · CRYPY COIN + CCG | CRYPY",
+     "⌂ HOME OFICIAL",
+     "Consultar página CRYPY COIN",
+     "Voltar à HOME oficial",
+     "Portal COMEIA WEB3.1"
+    ],
+    "web3.1/CRYPY-GAMES-ARCADE": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "CRYPY — Labirinto Infinito",
+     "React Artifact",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/CRYPY-INFINYT": [
+     "React Artifact",
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/CRYPY-LEGENDS": [],
+    "web3.1/CRYPY-NEWS": [
+     "React Artifact",
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "CRYPY · BABY — Núcleo Operacional",
+     "${f.name}",
+     "BABY RELÓGIO MUNDIAL",
+     "CRYPY NEWS — Central de Gráficos Reais"
+    ],
+    "web3.1/CRYPY-QUANTUN": [
+     "React Artifact",
+     "CRYPY WEB3.1 COLISOR QUANTUM",
+     "| CRYPY",
+     "Abrir fonte real ↗",
+     "Abrir estudo original ↗"
+    ],
+    "web3.1/ESQUADRÃO-DAS-CORES": [
+     "React Artifact",
+     "ESQUADRÃO DAS CORES",
+     "data:btc-eth-usdt-phd",
+     "CRYPY · BABY — Núcleo Operacional",
+     "${f.name}",
+     "BABY I.A - ChatBoot - Copia Total"
+    ],
+    "web3.1/MUSEU-DIGITAL": [
+     "React Artifact"
+    ],
+    "web3.1/NFT-COLLECTION": [
+     "React Artifact",
+     "NFT-CRYY-COLORS • Coleção Completa",
+     "data:btc-eth-usdt-phd",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "BABY I.A - ChatBoot - Copia Total",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "CRYPYPASTA — DARKNESS COLLECTION",
+     "🏠 HOME",
+     "📰 CRYPY-NEWS",
+     "NFT — 5 PÁGINAS",
+     "NFT — ESQUADRÃO",
+     "NFT — DARKNESS",
+     "NFT — EXHIBITION",
+     "NFT — GENESIS",
+     "ESQUADRÃO DAS CORES",
+     "MUSEU DIGITAL",
+     "BABY I.A.",
+     "CONTATO",
+     "← Voltar ao menu CRYPY",
+     "Abrir complemento NFT ↓",
+     "↑ Voltar ao início da CRYPYPASTA",
+     "← Início do portal",
+     "CRYPY-INFINIT"
+    ],
+    "web3.1/assets": [],
+    "web3.1/backup-geral": [],
+    "web3.1/crypy-game-engine": [
+     "React Artifact"
+    ],
+    "web3.1/crypy-server-bridge": [
+     "React Artifact",
+     "CRYPY · BABY — Núcleo Operacional",
+     "${f.name}"
+    ],
+    "web3.1/crypy-sync": [
+     "React Artifact",
+     "CRYPY · BABY — Núcleo Operacional",
+     "${f.name}"
+    ],
+    "web3.1/hd-knowledge": [],
+    "web3.1/memory-boost": [
+     "data:btc-eth-usdt-phd",
+     "React Artifact",
+     "BABY I.A - ChatBoot - Copia Total",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY"
+    ],
+    "web3.1/momory-boost": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "React Artifact",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/padrao": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "React Artifact",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/pluguin": [
+     "data:btc-eth-usdt-phd",
+     "BABY I.A - ChatBoot - Copia Total",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "React Artifact",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná"
+    ],
+    "web3.1/scripts": [],
+    "web3.1/sincronizacao": [
+     "data:btc-eth-usdt-phd",
+     "React Artifact",
+     "BABY I.A - ChatBoot - Copia Total",
+     "Relógio Mundial CRYPY — Centralizado",
+     "Abrir relógio oficial de Brasília / Paraná",
+     "CRYPY · BABY — Núcleo Operacional",
+     "${f.name}",
+     "🟢 BABY PLUGINS SYSTEM v1.0 — CRYPY",
+     "INSTRUÇÃO OFICIAL PARA BABY — Plugins Reais | CRYPY"
+    ]
+   },
+   "ligacoesExistentesEntreModulos": [
+    [
+     "BEE-GRUPOS",
+     "index.html"
+    ],
+    [
+     "index2.html",
+     "index.html"
+    ],
+    [
+     "index5.html",
+     "index.html"
+    ],
+    [
+     "index9.html",
+     "web3.1"
+    ],
+    [
+     "web3.1",
+     "index.html"
+    ],
+    [
+     "web3.1",
+     "index2.html"
+    ],
+    [
+     "web3.1",
+     "index3.html"
+    ],
+    [
+     "web3.1",
+     "index4.html"
+    ],
+    [
+     "web3.1",
+     "index5.html"
+    ],
+    [
+     "web3.1",
+     "index6.html"
+    ],
+    [
+     "web3.1",
+     "index7.html"
+    ],
+    [
+     "web3.1",
+     "index8.html"
+    ],
+    [
+     "web3.1",
+     "index9.html"
+    ],
+    [
+     "web3.1",
+     "web3.1/BABY-IA"
+    ],
+    [
+     "web3.1",
+     "web3.1/BIOGRAFIA"
+    ],
+    [
+     "web3.1",
+     "web3.1/CONTATO"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-ACADEMY"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-BEE"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-COIN"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-GAMES-ARCADE"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-INFINYT"
+    ],
+    [
+     "web3.1",
+     "web3.1/CRYPY-NEWS"
+    ],
+    [
+     "web3.1",
+     "web3.1/ESQUADRÃO-DAS-CORES"
+    ],
+    [
+     "web3.1",
+     "web3.1/MUSEU-DIGITAL"
+    ],
+    [
+     "web3.1",
+     "web3.1/NFT-COLLECTION"
+    ],
+    [
+     "web3.1",
+     "web3.1/WHITEPAPER"
+    ],
+    [
+     "web3.1/BABY-IA",
+     "web3.1"
+    ],
+    [
+     "web3.1/BABY-IA",
+     "web3.1/BABY-IA"
+    ],
+    [
+     "web3.1/CRYPY-13-CHATBOOTS",
+     "web3.1/CONTATO"
+    ],
+    [
+     "web3.1/CRYPY-13-CHATBOOTS",
+     "web3.1/CRYPY-13-CHATBOOTS"
+    ],
+    [
+     "web3.1/CRYPY-COIN",
+     "index.html"
+    ],
+    [
+     "web3.1/CRYPY-COIN",
+     "web3.1/CRYPY-COIN"
+    ],
+    [
+     "web3.1/ESQUADRÃO-DAS-CORES",
+     "web3.1/ESQUADRÃO-DAS-CORES"
+    ],
+    [
+     "web3.1/NFT-COLLECTION",
+     "web3.1/NFT-COLLECTION"
+    ]
+   ],
+   "ligacoesPropostasPorPalavraChave": [
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY V13 Oculto",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY — Consulta",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby-consulta.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "Contato",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "contato.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Esquadrão das Cores",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "quarteto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "BEE-GRUPOS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Museu Digital",
+     "evidenciaOrigem": "BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "museu-digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "ART-FIGURE / MARKETPLACE",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/07-marketplace/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "Abrir página ART-FIGURE →",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./CRYPY-ART-FIGURE-ONIUM-COLECAO.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "Ver espaço da ONIUM na ART-FIGURE →",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./CRYPY-ART-FIGURE-ONIUM-COLECAO.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY I.A.",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/10-baby-ia/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/centro.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "BIOGRAFIA",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/05-biografia/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "CONTATO",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/13-contato/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-13-CHATBOOTS/health.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/Crypy-Coin.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "CRYPY COIN",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/11-coin/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/Crypy-Coin.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/pluguin.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "CRYPY GAMES-DESAFIO",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/08-games/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/HISTORY.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "CRYPY INFINYT",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/01-infinyt/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/HISTORY.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/GRUPO7.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "ESQUADRÃO DAS CORES",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/03-esquadrao/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "➜ ENTRAR NO ESQUADRÃO DAS CORES",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/03-esquadrao/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "MUSEU DIGITAL",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/06-museu/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/nft-hub.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "NFT-COLLECTION",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/02-nft-collection/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/relogio-mundial.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/health.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "index2.html",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "CRYPY ACADEMY-WEB3.1",
+     "evidenciaOrigem": "index2.html",
+     "evidenciaHrefAtual": "./dev/04-academy/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/relogio-mundial.html"
+    },
+    {
+     "deModulo": "index5.html",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "CONHECER O ESQUADRÃO",
+     "evidenciaOrigem": "index5.html",
+     "evidenciaHrefAtual": "./esquadrao-das-cores/esquadrao.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"
+    },
+    {
+     "deModulo": "web3.1",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "◇ ART FIGURE / MARKETPLACE Arte e colecionáveis",
+     "evidenciaOrigem": "web3.1/PORTAL-MENU.html",
+     "evidenciaHrefAtual": "/web3.1/ART-FIGURE-MARKETPLACE/art-figure.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "♾️ BABY I.A.",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/10-baby/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "♾️ BIOGRAFIA",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/05-biografia/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "♾️ ACADEMY",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/04-academy/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "♾️ COIN",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/11-coin/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/Crypy-Coin.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "♾️ GAMES",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/08-games/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "♾️ CRYPY INFINYT",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/01-infynyt/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/HISTORY.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "♾️ CRYPY NEWS",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/12-news/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "♾️ ESQUADRÃO / QUARTETO",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/03-esquadrao/principal/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "♾️ MUSEU",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/06-museu/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "♾️ NFT-COLLECTION",
+     "evidenciaOrigem": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+     "evidenciaHrefAtual": "./dev/02-nft/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "Contato",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "contato.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Esquadrão das Cores",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "quarteto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "web3.1/BABY-IA",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Museu Digital",
+     "evidenciaOrigem": "web3.1/BABY-IA/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "museu-digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY V13 Oculto",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY — Consulta",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby-consulta.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "Contato",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "contato.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Esquadrão das Cores",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "quarteto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "web3.1/BEE-GRUPOS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Museu Digital",
+     "evidenciaOrigem": "web3.1/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "museu-digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "health art-figure-marketplace/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "pluguin art-figure-marketplace/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "Abrir BABY em nova aba",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "PROTOCOLO-DE-SEGURANCA-GOVERNANCA/BABY-IA-Fortaleza-Digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY I.A Oculto",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY V13 Oculto",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY — Consulta",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "baby-consulta.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby agente cons baby-ia/baby-agente-cons.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/baby-agente-cons.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/baby-agente-cons.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby ia agente baby-ia/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby ia agente crypy-coin/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby ia agente marketing/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/momory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "baby.ia.chatboot biografia/baby.ia.chatboot.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/baby.ia.chatboot.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "health baby-ia/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "health baby-ia/sincronizacao/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "pluguin baby-ia/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "pluguin baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "pluguin tuto baby-ia/momory-boost/pluguin-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/sincronizacao/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "baby.ia.chatboot biografia/baby.ia.chatboot.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/baby.ia.chatboot.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "biografia biografia/biografia.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "health biografia/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "pluguin biografia/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "pluguins tuto biografia/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "health crypy-academy/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "pluguin crypy-academy/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "pluguins tuto crypy-academy/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "baby ia agente crypy-coin/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "health crypy-coin/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "pluguin crypy-coin/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "pluguins tuto crypy-coin/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-COIN",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-COIN/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "pluguin crypy-games-desafios/pluguin/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-games-desafios/pluguin/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "health crypy-infinyt/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "pluguin crypy-infinyt/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "pluguins tuto crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/hd-matriz/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/hd-matriz/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/hd-matriz/pluguin/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Esquadrão das Cores",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "quarteto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Museu Digital",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",
+     "evidenciaHrefAtual": "museu-digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "crypy genesis nft-collection/crypy-genesis.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/crypy-genesis.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "crypy nft edition nft-collection/crypy-nft-edition.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/crypy-nft-edition.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "health nft-collection/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "nft darkness nft-collection/nft-darkness.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/nft-darkness.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "nft genesis nft-collection/nft-genesis.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/nft-genesis.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "pluguin nft-collection/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "pluguins tuto nft-collection/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/13-ia-sentinela.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "baby ia agente baby-ia/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "baby ia agente crypy-coin/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "baby ia agente marketing/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health art-figure-marketplace/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health baby-ia/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health baby-ia/sincronizacao/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health biografia/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health crypy-academy/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health crypy-coin/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health crypy-infinyt/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health marketing/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health nft-collection/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health social-crypykut/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "social-crypykut/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin art-figure-marketplace/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin baby-ia/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin biografia/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin crypy-academy/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin crypy-coin/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin crypy-infinyt/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin marketing/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin nft-collection/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin social-crypykut/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "social-crypykut/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin tuto baby-ia/momory-boost/pluguin-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto biografia/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto crypy-academy/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto crypy-coin/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto marketing/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto nft-collection/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "baby ia agente baby-ia/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "baby ia agente crypy-coin/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "baby ia agente marketing/memory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health art-figure-marketplace/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health baby-ia/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health baby-ia/sincronizacao/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health biografia/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health crypy-academy/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health crypy-coin/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health crypy-infinyt/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health marketing/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health nft-collection/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health social-crypykut/memory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "social-crypykut/memory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin art-figure-marketplace/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin baby-ia/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin biografia/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin crypy-academy/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin crypy-coin/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin crypy-infinyt/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin marketing/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin nft-collection/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin social-crypykut/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "social-crypykut/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin tuto baby-ia/momory-boost/pluguin-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto biografia/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto crypy-academy/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto crypy-coin/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto marketing/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto nft-collection/memory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/memory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin art-figure-marketplace/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "art-figure-marketplace/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin baby-ia/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin biografia/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "biografia/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin crypy-academy/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-academy/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin crypy-coin/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-coin/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin crypy-games-desafios/pluguin/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-games-desafios/pluguin/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin crypy-infinyt/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "crypy-infinyt/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin marketing/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "marketing/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin nft-collection/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "nft-collection/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin social-crypykut/memory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "social-crypykut/memory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin tuto baby-ia/momory-boost/pluguin-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/momory-boost/pluguin-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "baby ia agente web3.1/momory-boost/baby-ia-agente.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-agente.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/memory-boost/baby-ia-agente.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "baby ia conectado web3.1/momory-boost/baby-ia-conectado.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/baby-ia-conectado.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/memory-boost/baby-ia-conectado.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "health baby-ia/sincronizacao/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "health web3.1/momory-boost/health.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/health.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "pluguin baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "baby-ia/sincronizacao/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/chatboot-baby-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "pluguin web3.1/momory-boost/pluguin.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguin.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/memory-boost-baby.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "pluguins tuto web3.1/momory-boost/pluguins-tuto.html",
+     "evidenciaOrigem": "web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html",
+     "evidenciaHrefAtual": "web3.1/momory-boost/pluguins-tuto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/memory-boost/pluguins-tuto.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "baby.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY V13 Oculto",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY — Consulta",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "baby-consulta.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "Contato",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "contato.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Esquadrão das Cores",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "quarteto.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-BEE",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Museu Digital",
+     "evidenciaOrigem": "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html",
+     "evidenciaHrefAtual": "museu-digital.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/ART-FIGURE-MARKETPLACE",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/BEE-GRUPOS",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BEE-GRUPOS/GRUPO2.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-13-CHATBOOTS",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-13-CHATBOOTS/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-BEE",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-GAMES-ARCADE",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-GAMES-ARCADE/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-INFINYT",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-INFINYT/HISTORY.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-LEGENDS",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/CRYPY-QUANTUN",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO I.A/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/NFT-COLLECTION",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/NFT-COLLECTION/nft-hub.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/assets",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/crypy-game-engine",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-game-engine/crypy-game-engine.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/crypy-server-bridge",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/crypy-sync",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/crypy-sync/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/hd-knowledge",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/memory-boost",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/memory-boost/relogio-mundial.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/momory-boost",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/padrao",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/padrao/momory-boost/health.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/pluguin",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/pluguin/pluguin.html"
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/scripts",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": null
+    },
+    {
+     "deModulo": "web3.1/CRYPY-COIN",
+     "paraModulo": "web3.1/sincronizacao",
+     "palavraChave": "Portal COMEIA WEB3.1",
+     "evidenciaOrigem": "web3.1/CRYPY-COIN/white-paper.html",
+     "evidenciaHrefAtual": "../COMEIA%20WEB3.1/index.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/sincronizacao/crypy-server-bridge/comeia-quantum-ia.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "baby.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY I.A.",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "CRYPY-INDEX-FINAL.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY V13 Oculto",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "hd_oculto_baby_v13.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/BABY-IA",
+     "palavraChave": "BABY — Consulta",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "baby-consulta.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BABY-IA/BABY LIVE.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/BIOGRAFIA",
+     "palavraChave": "Biografia",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "biografia.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/BIOGRAFIA/BIOGRAFIA.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/CONTATO",
+     "palavraChave": "CONTATO",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "CRYPY-INDEX-FINAL.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CONTATO/CONTATO.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/CRYPY-ACADEMY",
+     "palavraChave": "CRYPY Academy",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "web3.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-ACADEMY/cursos.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "CRYPY News",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "crypy-news.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/CRYPY-NEWS",
+     "palavraChave": "📰 CRYPY-NEWS",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "CRYPY-INDEX-FINAL.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/CRYPY-NEWS/portal-crypy-news.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "ESQUADRÃO DAS CORES",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "CRYPY-INDEX-FINAL.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/ESQUADRÃO-DAS-CORES",
+     "palavraChave": "NFT — ESQUADRÃO",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "nft-esquadrao.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html"
+    },
+    {
+     "deModulo": "web3.1/NFT-COLLECTION",
+     "paraModulo": "web3.1/MUSEU-DIGITAL",
+     "palavraChave": "MUSEU DIGITAL",
+     "evidenciaOrigem": "web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html",
+     "evidenciaHrefAtual": "CRYPY-INDEX-FINAL.html",
+     "classeAtual": "quebrada",
+     "destinoProposto": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html"
+    }
+   ],
+   "loteConsertosPublicadoNestaRodada": {
+    "arquivos": 44,
+    "correcoes": 57,
+    "validacao": "validador exit 0: 0 quebradas no lote, 0 saídas não permitidas introduzidas",
+    "residuoForaDoLote": "7.773 quebradas e 1.661 saídas não permitidas pré-existentes não tocadas"
+   },
+   "limites": [
+    "964/1.098 arquivos de código auditados; 134 não percorridos (429/sem cópia exata), nomeados no conexoes.json da frente",
+    "6.201 quebradas são json-valor de catálogos fora do registro — dado de catálogo, não navegação",
+    "registro com só 6 .jpg: foto fora do registro conta quebrada contra o registro, não prova ausência no repo"
+   ]
+  },
+  "cryptoecrypto/HD-MATRIZ": {
+   "escopo": {
+    "ativos_registro": 786,
+    "caminhos_legiveis_html_js_css_json_yaml_tsx": 511,
+    "blobs_unicos_legiveis": 267,
+    "caminhos_com_conteudo_coberto_blob_exato": 278,
+    "blobs_unicos_cobertos": 122,
+    "caminhos_sem_conteudo": 233,
+    "arquivos_baixados_nesta_frente_antes_do_429": 25,
+    "nota": "429 do GitHub: parada sem retry; cobertura completada com copias locais de blob SHA exato de frentes anteriores. Uploads apos o registro (main 1b42d6cb) nao estao no registro = nao verificados."
+   },
+   "totalReferencias": 638,
+   "classes": {
+    "e_rota_api_mesma_origem_nao_verificada_ao_vivo": 43,
+    "e_builtin_node": 197,
+    "e_modulo_externo_ou_builtin_nao_verificado": 76,
+    "a_interna_ancora_ou_embutida": 4,
+    "a_interna_encontra": 145,
+    "b_quebrada": 12,
+    "e_fixture_de_teste_criada_em_tmp": 3,
+    "d_fora_nao_permitida": 130,
+    "c_fora_permitida_google_pesquisa": 1,
+    "c_fora_permitida_wikipedia": 1,
+    "c_fora_permitida_social": 1,
+    "e_namespace_xml_nao_e_busca": 25
+   },
+   "porTipo": {
+    "api_route_ref": 43,
+    "import_require": 323,
+    "href_src": 41,
+    "fetch": 7,
+    "css_url": 73,
+    "url_literal": 151
+   },
+   "dominiosExternos": {
+    "github.com": 40,
+    "baby-site-auth-production.up.railway.app": 6,
+    "fonts.googleapis.com": 5,
+    "tailwindcss.com": 5,
+    "bugzilla.mozilla.org": 5,
+    "bugs.chromium.org": 5,
+    "bugs.webkit.org": 5,
+    "reactjs.org": 5,
+    "cryptoecrypto.github.io": 5,
+    "seu-servico.onrender.com": 4,
+    "127.0.0.1": 3,
+    "api.dropboxapi.com": 2,
+    "openrouter.ai": 2,
+    "integrate.api.nvidia.com": 2,
+    "${host}": 2,
+    "www.dropbox.com": 1,
+    "www.google.com": 1,
+    "www.wikipedia.org": 1,
+    "www.binance.com": 1,
+    "content.dropboxapi.com": 1,
+    "ai.google.dev": 1,
+    "console.groq.com": 1,
+    "developers.cloudflare.com": 1,
+    "cohere.com": 1,
+    "cloud.sambanova.ai": 1,
+    "build.nvidia.com": 1,
+    "docs.z.ai": 1,
+    "www.ovhcloud.com": 1,
+    "kilocode.ai": 1,
+    "opentyphoon.ai": 1,
+    "www.alibabacloud.com": 1,
+    "inference-docs.cerebras.ai": 1,
+    "api.openai.com": 1,
+    "api.deepseek.com": 1,
+    "api.groq.com": 1,
+    "api.together.ai": 1,
+    "api.fireworks.ai": 1,
+    "api.mistral.ai": 1,
+    "api.x.ai": 1,
+    "api.perplexity.ai": 1,
+    "api.cerebras.ai": 1,
+    "api.deepinfra.com": 1,
+    "api.z.ai": 1,
+    "dashscope.aliyuncs.com": 1,
+    "api.sambanova.ai": 1,
+    "api.opentyphoon.ai": 1,
+    "api.cohere.com": 1,
+    "api.anthropic.com": 1,
+    "generativelanguage.googleapis.com": 1,
+    "api.cloudflare.com": 1,
+    "nucleo.local": 1,
+    "fb.me": 1
+   },
+   "saidasPermitidasEncontradas": {
+    "pesquisaGoogle": 1,
+    "wikipedia": 1,
+    "socialBinanceSquare": 1
+   },
+   "saidasNaoPermitidasPendentes": 130,
+   "palavrasChaveParaDestino": [
+    {
+     "palavra_chave": "mapa / colmeia",
+     "destino_interno": "mapa-colmeia.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo no registro; conteudo nao coberto (429)"
+    },
+    {
+     "palavra_chave": "agentes / 13 / conselho",
+     "destino_interno": "crypy-server-bridge/config/agents.json",
+     "existe_no_registro": true,
+     "evidencia": "config das 13 lida localmente (blob exato)"
+    },
+    {
+     "palavra_chave": "agentes / perfis",
+     "destino_interno": "CRYPY-13-CHATBOOTS/chatboots/nexus/profile.json",
+     "existe_no_registro": true,
+     "evidencia": "perfis por agente em chatboots/*/profile.json"
+    },
+    {
+     "palavra_chave": "bridge / ponte / painel",
+     "destino_interno": "crypy-server-bridge/public/index.html",
+     "existe_no_registro": true,
+     "evidencia": "painel do backend bridge (caminho no registro)"
+    },
+    {
+     "palavra_chave": "terminal / servidor",
+     "destino_interno": "crypy-server/public/index.html",
+     "existe_no_registro": true,
+     "evidencia": "terminal central (caminho no registro)"
+    },
+    {
+     "palavra_chave": "bridge cliente",
+     "destino_interno": "baby-server-bridge.js",
+     "existe_no_registro": true,
+     "evidencia": "fetch /health e /api/status (auditoria 2026-12-13)"
+    },
+    {
+     "palavra_chave": "conexao (inativa)",
+     "destino_interno": "connection.js",
+     "existe_no_registro": true,
+     "evidencia": "scaffold INACTIVE_PENDING_SERVER_CONTRACT lido integral"
+    },
+    {
+     "palavra_chave": "relogio",
+     "destino_interno": "SSD-BABY/relogio-mundial.html",
+     "existe_no_registro": true,
+     "evidencia": "copia local 8501B; raiz e stub p/ WEB3.1 (pendente)"
+    },
+    {
+     "palavra_chave": "quantum / grupo5",
+     "destino_interno": "BEE-GRUPOS/GRUPO5.html",
+     "existe_no_registro": true,
+     "evidencia": "gigante 14,9MB, so metadados"
+    },
+    {
+     "palavra_chave": "defesa / lucy",
+     "destino_interno": "BEE-GRUPOS/GRUPO8.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo: Modo Defesa - Lucy Antivirus"
+    },
+    {
+     "palavra_chave": "calculadora",
+     "destino_interno": "BEE-GRUPOS/GRUPO13.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo: Calculadora Infinita"
+    },
+    {
+     "palavra_chave": "render / nano-render",
+     "destino_interno": "BEE-GRUPOS/GRUPO11.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo: CRYPY-NANO-RENDER"
+    },
+    {
+     "palavra_chave": "camaleao / especialistas",
+     "destino_interno": "BEE-GRUPOS/GRUPO7.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo: Todos Especialistas Camaleao Polvo"
+    },
+    {
+     "palavra_chave": "mini abelhas",
+     "destino_interno": "BEE-GRUPOS/GRUPO10.html",
+     "existe_no_registro": true,
+     "evidencia": "titulo: 13 Mini Abelhas"
+    },
+    {
+     "palavra_chave": "memoria / memory-boost",
+     "destino_interno": "memory-boost/relogio-mundial.html",
+     "existe_no_registro": true,
+     "evidencia": "modulo memory-boost no registro"
+    },
+    {
+     "palavra_chave": "nvidia",
+     "destino_interno": "CRYPY-NVIDIA/REPOSITORY-MATRIX.json",
+     "existe_no_registro": true,
+     "evidencia": "matriz de repos lida localmente"
+    },
+    {
+     "palavra_chave": "deploy render",
+     "destino_interno": "render.yaml",
+     "existe_no_registro": true,
+     "evidencia": "rootDir quebrado, conserto preparado no lote"
+    }
+   ],
+   "quebradas": [
+    {
+     "origem": "BEE-GRUPOS/GRUPO9.html",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticAI_VF_Optimized.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticAI_VF_Optimized.woff2",
+     "modulo": "BEE-GRUPOS"
+    },
+    {
+     "origem": "BEE-GRUPOS/GRUPO9.html",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticMono_W_TextRegular.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticMono_W_TextRegular.woff2",
+     "modulo": "BEE-GRUPOS"
+    },
+    {
+     "origem": "crypy-game-engine.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticAI_VF_Optimized.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticAI_VF_Optimized.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "crypy-game-engine.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticMono_W_TextRegular.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticMono_W_TextRegular.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "memory-boost-active.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticAI_VF_Optimized.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticAI_VF_Optimized.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "memory-boost-active.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticMono_W_TextRegular.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticMono_W_TextRegular.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "PROCESSOR-QUANTUM.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticAI_VF_Optimized.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticAI_VF_Optimized.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "PROCESSOR-QUANTUM.css",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticMono_W_TextRegular.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticMono_W_TextRegular.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "PROCESSOR-QUANTUM.js",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticAI_VF_Optimized.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticAI_VF_Optimized.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "PROCESSOR-QUANTUM.js",
+     "tipo": "css_url",
+     "referencia": "/fonts/OptimisticMono_W_TextRegular.woff2",
+     "classe": "b_quebrada",
+     "destino": "fonts/OptimisticMono_W_TextRegular.woff2",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "relogio-mundial.css",
+     "tipo": "href_src",
+     "referencia": "/WEB3.1/relogio-mundial.html",
+     "classe": "b_quebrada",
+     "destino": "WEB3.1/relogio-mundial.html",
+     "modulo": "(raiz)"
+    },
+    {
+     "origem": "relogio-mundial.js",
+     "tipo": "href_src",
+     "referencia": "/WEB3.1/relogio-mundial.html",
+     "classe": "b_quebrada",
+     "destino": "WEB3.1/relogio-mundial.html",
+     "modulo": "(raiz)"
+    }
+   ],
+   "pendentes": [
+    {
+     "id": "P-HD1",
+     "item": "render.yaml copias SSD-BABY/, CRYPY-13-CHATBOOTS/, CRYPY-13-CHATBOOTS/SSD-BABY/",
+     "motivo": "rootDir relativo a copia ou a raiz do repo depende de como o Sensei publica; so a copia da raiz foi preparada. Backend canonico (bridge x crypy-server) e decisao do Sensei."
+    },
+    {
+     "id": "P-HD2",
+     "item": "/fonts/OptimisticAI_VF_Optimized.woff2 e OptimisticMono_W_TextRegular.woff2 (10 referencias em 5 arquivos)",
+     "motivo": "nenhuma fonte .woff2 no registro HD-MATRIZ; trazer fonte ou remover @font-face muda visual = decisao do Sensei, destino nao inventado"
+    },
+    {
+     "id": "P-HD3",
+     "item": "relogio-mundial.css/.js/.html raiz -> /WEB3.1/relogio-mundial.html",
+     "motivo": "destino e outro repo da colmeia (WEB3.1), stub diz centralizado na oficial; apontar p/ copia local SSD-BABY/ desfaz a centralizacao = decisao do Sensei"
+    },
+    {
+     "id": "P-HD4",
+     "item": "APIs de IA externas (model-runtime.js/free-ai-providers.js: openai, anthropic, groq, deepseek, together, fireworks, mistral, x.ai, perplexity, cerebras, deepinfra, nvidia, z.ai, dashscope, sambanova, opentyphoon, cohere, google generativelanguage, cloudflare, openrouter)",
+     "motivo": "funcao depende de chave/orcamento do Sensei (423 ja bloqueia run); nao remover nem trocar destino sem decisao"
+    },
+    {
+     "id": "P-HD5",
+     "item": "Dropbox api.dropboxapi.com/content.dropboxapi.com/www.dropbox.com (dropbox-memory-sync.js)",
+     "motivo": "memoria Lembranca do Sensei; saida funcional, decisao dele manter"
+    },
+    {
+     "id": "P-HD6",
+     "item": "baby-site-auth-production.up.railway.app (6 refs) e seu-servico.onrender.com placeholder (4 refs)",
+     "motivo": "backend proprio da colmeia fora do repo; hospedagem canonica Railway x Render pendente do Sensei; placeholder onrender nao e destino real"
+    },
+    {
+     "id": "P-HD7",
+     "item": "fonts.googleapis.com/css2 (5 refs CSS)",
+     "motivo": "CDN de fonte; substituir por fonte local exige arquivo de fonte no repo (ver P-HD2)"
+    },
+    {
+     "id": "P-HD8",
+     "item": "github.com (40 refs: workflows, REPOSITORY-MATRIX, comentarios de bundle)",
+     "motivo": "infraestrutura dos repos da colmeia + comentarios; nao e saida de navegacao do menu"
+    },
+    {
+     "id": "P-HD9",
+     "item": "connection.js INACTIVE_PENDING_SERVER_CONTRACT (4 copias)",
+     "motivo": "ligar exige contrato/token do servidor = decisao Sensei (PR #123 records.* nao tocada)"
+    },
+    {
+     "id": "P-HD10",
+     "item": "233 caminhos legiveis sem conteudo coberto (145 blobs unicos, incl. 38 gigantes >200KB)",
+     "motivo": "429 do GitHub nesta frente apos 25 arquivos; parar sem retry. Retomar em nova frente autorizada"
+    }
+   ],
+   "lotePublicadoNestaRodada": [
+    "render.yaml (rootDir corrigido só na raiz; backend canônico/hospedagem seguem decisão do Sensei)",
+    "CONEXOES-PALAVRA-CHAVE.html",
+    "validar-conexoes.py"
+   ],
+   "validacao": "18 destinos OK, 0 quebradas no lote",
+   "limites": [
+    "278/511 caminhos legíveis lidos; 233 sem conteúdo (429), incl. 38 gigantes >200 KB só metadados",
+    "uploads posteriores ao registro vivo = não verificados"
+   ]
+  },
+  "cryptoecrypto/LUCY-DEFENDER": {
+   "registroTotal": 2023,
+   "arquivosLidos": 72,
+   "escopoNaoPercorrido": "1951 arquivos nao lidos: PAINEL-DE-CONTROLE/ (134, PR #61 nao tocar), gigantes >70k/duplicados por blob, binarios quarentena, snapshots/branch-variants fora da amostra, .json/.txt/.md em massa. Selecao: raiz<=70k + menus/index/mapa/portal/central + modulos pequenos + amostra CRYPY-SOCIAL por submodulo + menu-12-keywords/hub/portal/painel LUCY.",
+   "totalConexoes": 1267,
+   "classes": {
+    "d-fora-nao-permitida": 152,
+    "b-quebrada-multiplo": 647,
+    "b-quebrada-unico": 18,
+    "e-nao-verificada": 28,
+    "b-quebrada-sem-destino": 121,
+    "a-interno-ok": 301
+   },
+   "porTipo": {
+    "href": 1065,
+    "src": 161,
+    "url-css": 34,
+    "fetch": 5,
+    "import": 2
+   },
+   "saidasPermitidasEncontradas": 0,
+   "hostsForaNaoPermitidaPendentes": {
+    "cdn.jsdelivr.net": 141,
+    "build.nvidia.com": 1,
+    "developer.nvidia.com": 1,
+    "abya.com": 1,
+    "github.com": 1,
+    "unpkg.com": 2,
+    "cdn.tailwindcss.com": 1,
+    "fonts.googleapis.com": 3,
+    "cryptoecrypto.github.io": 1
+   },
+   "palavrasChave": [
+    {
+     "palavra": "HOME",
+     "evidencia": "menu white-paper/comunidade/central: HOME -> ../index.html (quebrada, sem raiz)",
+     "proposta": "pendente canonico"
+    },
+    {
+     "palavra": "ACADEMY / ACADEMIA",
+     "evidencia": "../crypy-academy/academia.html; unico CRYPY-SOCIAL/CRYPY-ACADEMY/academia.html",
+     "proposta": "CONsertado no lote (2)"
+    },
+    {
+     "palavra": "CYBERPUNK / MATRIX",
+     "evidencia": "ARVORE-GLOBAL-CYBERPUNK assets unicos em PAINEL-DE-CONTROLE/assets/",
+     "proposta": "CONsertado no lote (2), sem tocar no painel"
+    },
+    {
+     "palavra": "WHITE PAPER",
+     "evidencia": "../crypy-coin/white-paper.html encontra destino (a)",
+     "proposta": "ja ligada"
+    },
+    {
+     "palavra": "SOCIAL / CRYPYKUT",
+     "evidencia": "../social-crypykut/comunidade.html (a); menu CRYPYKUT Inicio/Perfil/Amigos/Comunidades/Recados/Depoimentos/Fotos/Mensagens/Jogos/Shots majoritariamente (a)",
+     "proposta": "ja ligada; ../index.html e assets orkut pendentes"
+    },
+    {
+     "palavra": "SHOTS",
+     "evidencia": "menu Para Voce/Seguindo/Ao Vivo/Descobrir/Publicar/Perfil/NFT/Config",
+     "proposta": "links internos (a) na amostra; imagens ../assets/crypy-shots.jpg quebradas sem destino"
+    },
+    {
+     "palavra": "MAPA DA COLMEIA",
+     "evidencia": "mapa-colmeia.html + map-control.html + copias CRYPY-LEGENDS/03-CRYPY-LAND: 173+142 conexoes na raiz",
+     "proposta": "palavra-chave = nome da pagina; copias multiplas = pendente canonico"
+    },
+    {
+     "palavra": "CENTRO DE CONHECIMENTO",
+     "evidencia": "../baby-ia/centro.html -> unico PAINEL-DE-CONTROLE/centro.html",
+     "proposta": "pendente PR #61"
+    },
+    {
+     "palavra": "INFINYT/NFT/ESQUADRAO/BIOGRAFIA/MUSEU/MARKETPLACE/GAMES/CONTATO",
+     "evidencia": "menu global white-paper/central",
+     "proposta": "sem destino ou multiplo na LUCY - pendente nomeado"
+    },
+    {
+     "palavra": "LUCY DEFENDER",
+     "evidencia": "LUCY-DEFENDER/LUCY-DEFENDER-PAINEL/lucy-defender-painel.html fetch actions (API)",
+     "proposta": "backend decisao Sensei"
+    },
+    {
+     "palavra": "NVIDIA",
+     "evidencia": "CRYPY-NVIDIA/RECURSOS-ONLINE.html",
+     "proposta": "saidas fora nao permitidas - pendente excecao/remocao"
+    }
+   ],
+   "consertosLotePublicadoNestaRodada": [
+    {
+     "arquivo": "ARVORE-GLOBAL-CYBERPUNK.html",
+     "de": "assets/crypy-cyberpunk.css",
+     "para": "PAINEL-DE-CONTROLE/assets/crypy-cyberpunk.css",
+     "evidencia": "unico no registro; palavra CYBERPUNK"
+    },
+    {
+     "arquivo": "ARVORE-GLOBAL-CYBERPUNK.html",
+     "de": "assets/crypy-matrix-bg.js",
+     "para": "PAINEL-DE-CONTROLE/assets/crypy-matrix-bg.js",
+     "evidencia": "unico no registro; palavra MATRIX"
+    },
+    {
+     "arquivo": "crypy-coin/white-paper.html",
+     "de": "../crypy-academy/academia.html",
+     "para": "../CRYPY-SOCIAL/CRYPY-ACADEMY/academia.html",
+     "evidencia": "unico; palavra ACADEMY/ACADEMIA"
+    },
+    {
+     "arquivo": "social-crypykut/comunidade-editorial-preservada-2026-11-20.html",
+     "de": "../crypy-academy/academia.html",
+     "para": "../CRYPY-SOCIAL/CRYPY-ACADEMY/academia.html",
+     "evidencia": "unico; palavra ACADEMY/ACADEMIA"
+    }
+   ],
+   "pendentes": [
+    {
+     "nome": "CDN jsDelivr WEB3.1 (nanobots.css/js, swarm-runtime)",
+     "ocorrencias": 141,
+     "motivo": "assets nao existem na LUCY-DEFENDER (so assets/crypy-nanobee-cognition.v1.js); internalizar exige copiar asset do WEB3.1 ou decisao do Sensei - nao inventado"
+    },
+    {
+     "nome": "HOME/index.html",
+     "motivo": "sem index.html na raiz da LUCY; 10 index.html em modulos - canonico nao evidente, Sensei/NEXUS decide"
+    },
+    {
+     "nome": "CENTRO (../baby-ia/centro.html)",
+     "motivo": "unico centro.html esta em PAINEL-DE-CONTROLE/ (PR #61, nao tocar nesta frente)"
+    },
+    {
+     "nome": "CONTATO (contato-oficial.html)",
+     "ocorrencias": 13,
+     "motivo": "sem destino no registro LUCY"
+    },
+    {
+     "nome": "assets compartilhados WEB3.1 (crypy-global-nav.js, crypy-page-assistant.js, crypy-world.css/js, FUNDO OFICIAL.jpg, crypy-orkut.css/js)",
+     "motivo": "sem destino unico na LUCY; provavel origem WEB3.1"
+    },
+    {
+     "nome": "hubs central.html (INFINYT/ACADEMY/ESQUADRAO/NFT/BIOGRAFIA/NEWS/MARKETPLACE/GAMES/BABY/COIN/CONTATO)",
+     "motivo": "so existe o proprio central.html do CRYPYKUT; hubs nao existem na LUCY"
+    },
+    {
+     "nome": "NVIDIA/ABYA/GitHub HD-MATRIZ (RECURSOS-ONLINE)",
+     "motivo": "fora nao permitida pela regra; remover ou excecao do Sensei"
+    },
+    {
+     "nome": "unpkg React + Tailwind CDN + Google Fonts",
+     "motivo": "fora nao permitida; internalizar lib/fonte exige copia local"
+    },
+    {
+     "nome": "cryptoecrypto.github.io/WEB3.1 baby-chat-widget",
+     "motivo": "colmeia mas via GitHub Pages externo; internalizar pendente"
+    },
+    {
+     "nome": "BABY LIVE backend/OAuth, actions/API bridge",
+     "motivo": "decisao do Sensei (fora desta frente)"
+    },
+    {
+     "nome": "mapa-colmeia/map-control links relativos tipo WEB3.1",
+     "motivo": "647 quebradas-multiplo no total: destino existe em outro modulo/copia, canonico ambiguo entre copias - ligar pela palavra-chave exige escolher copia canonica (Sensei/NEXUS)"
+    }
+   ],
+   "validacao": "validador 4/4 consertos",
+   "limites": [
+    "72 arquivos lidos; 1.951 não percorridos — ausência só vale no escopo lido",
+    "647 quebradas são cópia ambígua: destino existe em outro módulo/cópia, canônico exige escolha Sensei/NEXUS",
+    "141 saídas jsDelivr servem assets do próprio WEB3.1 — colmeia via CDN externo, internalizar é decisão do Sensei"
+   ]
+  }
+ },
+ "decisoesEsperandoSensei": [
+  "WEB3.1: 6.376 quebradas sem destino evidente (página nova × item de menu; nada apagado sem consentimento) e 11 domínios de saída não permitida (fontes Google, Dropbox Lembrança, Binance, manifesto HD-MATRIZ etc.)",
+  "WEB3.1: 388 ligações propostas por palavra-chave registradas aqui — aplicar em menu é território do NEXUS, com aprovação do Sensei",
+  "HD-MATRIZ: backend canônico (bridge × crypy-server), hospedagem Railway × Render, cópias restantes do render.yaml, fontes .woff2 ausentes, APIs de IA/Dropbox, connection.js inativa",
+  "LUCY-DEFENDER: cópia canônica das 647 ambíguas, HOME/index.html canônico, internalizar jsDelivr/assets WEB3.1, exceções NVIDIA/ABYA/CDNs",
+  "Reauditar trechos não percorridos quando o limite 429 liberar"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "carga": {
+    "segundos": 0.2807,
+    "bytesLidos": 7442338,
+    "arquivosLidos": 15,
+    "itensIndexados": 4449,
+    "palavrasChaveOcorrencias": 386,
+    "fontes": {
+      "inventario": "web3.1/INVENTARIO-VIVO",
+      "palavrasChave": "web3.1/INVENTARIO-VIVO/conexoes/palavras-chave.json",
+      "coracao": "web3.1/INVENTARIO-VIVO/coracao"
+    },
+    "fontesAusentes": []
+  },
+  "buscar bee.dll": {
+    "milissegundos": 1.321,
+    "total": 21
+  },
+  "negativa xyzzy-inexistente-999": {
+    "milissegundos": 0.711,
+    "total": 0
+  },
+  "modulo web3.1/BABY-IA": {
+    "milissegundos": 0.07,
+    "total": 84
+  },
+  "palavra-chave BABY": {
+    "milissegundos": 2.769,
+    "total": 746
+  },
+  "tema quarentena": {
+    "milissegundos": 0.722,
+    "total": 89
+  },
+  "item nano-coracao.dll": {
+    "milissegundos": 0.599,
+    "total": null
+  },
+  "ligacoes web3.1/BABY-IA": {
+    "milissegundos": 2.218,
+    "total": 46
+  },
+  "palavra-chave mapa": {
+    "milissegundos": 3.027,
+    "total": 11
+  },
+  "http GET /tema?nome=quarentena": {
+    "milissegundos": 32.346,
+    "total": 89
+  },
+  "tema motor": {
+    "milissegundos": 0.831,
+    "total": 1
+  },
+  "tema nanoboots": {
+    "milissegundos": 0.769,
+    "total": 30
+  }
+}
