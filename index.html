@@ -4060,7 +4060,7 @@ Error generating stack: `+u.message+`
   view.srcdoc = part + part + '</html></html>';
 })();
 </script>
-<div id="beesBox" style="display:none"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
+<div id="beesBox" style="display:none;scroll-margin-top:120px"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
 </main>
 </div>
 <script>
@@ -6389,11 +6389,11 @@ function createBeeAtlas(){
  // A projeção só lê os modelos. Não recebe coordenadas do enxame.
  function map(model,engine){
    paths.length=0;models[model][1]();
-   const result=new Path2D();
+   const result=[];let length=0;
    let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
    for(const path of paths){
      for(const side of engine%13===0?[1]:[-1,1]){
-       let first=true;
+       const track=[];let first=true,dist=0;
        for(let i=1;i<path.length;i++){
          const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y;
          const count=Math.max(1,Math.ceil(Math.hypot(dx,dy)*55));
@@ -6401,13 +6401,31 @@ function createBeeAtlas(){
            const [a,b]=engines[engine](x+dx*j/count,y+dy*j/count,side);
            left=Math.min(left,a);right=Math.max(right,a);
            top=Math.min(top,b);bottom=Math.max(bottom,b);
-           if(first)result.moveTo(a,b);else result.lineTo(a,b);
+           if(!first){
+             const prior=track[track.length-1];
+             const gap=Math.hypot(a-prior.x,b-prior.y);
+             if(gap<1e-9)continue;
+             dist+=gap
+           }
+           track.push({x:a,y:b,d:dist});
            first=false;
          }
        }
+       if(dist>0){
+         const closed=Math.hypot(track[0].x-track.at(-1).x,track[0].y-track.at(-1).y)<.001;
+         const steps=Math.max(16,Math.ceil(dist*200)),samples=new Float32Array((steps+1)*2);
+         let edge=1;
+         for(let k=0;k<=steps;k++){
+           const pos=dist*k/steps;
+           while(edge<track.length-1&&track[edge].d<pos)edge++;
+           const a=track[edge-1],b=track[edge],mix=(pos-a.d)/(b.d-a.d);
+           samples[k*2]=a.x+(b.x-a.x)*mix;samples[k*2+1]=a.y+(b.y-a.y)*mix
+         }
+         result.push({samples,steps,dist,closed});length+=dist
+       }
      }
    }
-   return {path:result,cx:(left+right)/2,cy:(top+bottom)/2,size:Math.max(right-left,bottom-top)}
+   return {tracks:result,length,cx:(left+right)/2,cy:(top+bottom)/2,size:Math.max(right-left,bottom-top)}
  }
  let activeModel=-1,activeEngine=0,brightness=0;const cache=new Map();
  function get(slot){
@@ -6432,7 +6450,7 @@ function createBeeAtlas(){
    ratio=t*t*(3-2*t);
    from=slot===offset||ratio===1?to:get(slot-1);
  }
- function project(ctx,state,time,phaseTime,x,y,unit){
+ function project(ctx,state,time,phaseTime,x,y,unit,agents){
    update(state,time);brightness=0;
    if(!state||(!from&&!to)||unit<=0)return;
    const light=state===3?Math.max(0,1-phaseTime/8):Math.min(1,(time-start)/4);
@@ -6440,28 +6458,42 @@ function createBeeAtlas(){
    ctx.save();
    ctx.translate(x,y);
    ctx.globalCompositeOperation='lighter';
-   ctx.lineJoin=ctx.lineCap='round';
+   // Cada ponto de luz referencia um nanoboot do enxame. As coordenadas de voo permanecem livres.
    const radius=22*unit;
+   const gap=Math.max(2.4,unit*.235)*(Kt.drawStep===3?1.65:Kt.drawStep===2?1.22:1);
+   const size=Math.max(1.12,unit*.112);
    const gradient=ctx.createLinearGradient(-radius,-radius,radius,radius);
-   for(let n=0;n<=6;n++)gradient.addColorStop(n/6,'hsl('+((time*12+175+43*n)%360)+' 100% 65%)');
-   ctx.strokeStyle=gradient;
+   for(let n=0;n<=6;n++)gradient.addColorStop(n/6,'hsl('+((time*14+beeSkills.state.hue+42*n)%360)+' 100% 68%)');
+   ctx.fillStyle=gradient;
    function beam(shape,weight){
      if(!shape||weight<=0)return;
      const scale=2*radius/shape.size;
-     ctx.save();
-     ctx.translate(-shape.cx*scale,-shape.cy*scale);
-     ctx.scale(scale,scale);
-     const width=Math.max(1.1,unit*.098)/scale;
-     ctx.globalAlpha=light*weight*.085;
-     ctx.lineWidth=width*6;
-     ctx.stroke(shape.path);
-     ctx.globalAlpha=light*weight*.23;
-     ctx.lineWidth=width*2.5;
-     ctx.stroke(shape.path);
-     ctx.globalAlpha=light*weight*.92;
-     ctx.lineWidth=width;
-     ctx.stroke(shape.path);
-     ctx.restore();
+     const budget=Math.min(cA-3*shape.tracks.length,shape.length*scale/gap);
+     let id=0;
+     ctx.globalAlpha=light*weight*.94;
+     for(const track of shape.tracks){
+       const count=Math.max(3,Math.floor(track.dist*budget/shape.length));
+       const speed=Math.min(.18,.22/track.dist);
+       const travel=(time-start)*speed;
+       const pts=track.samples;
+       for(let j=0;j<count;j++,id++){
+         const nano=agents[(id*1597)%agents.length];
+         const owner=nano.unifiedBee;
+         const phase=(j+.5)/count;
+         const u=track.closed?(phase+travel)%1:1-Math.abs((phase*2+travel)%2-1);
+         const idx=u*track.steps,k=Math.min(track.steps-1,Math.floor(idx)),f=idx-k;
+         const a=k*2;
+         const px=(pts[a]+(pts[a+2]-pts[a])*f-shape.cx)*scale;
+         const py=(pts[a+1]+(pts[a+3]-pts[a+1])*f-shape.cy)*scale;
+         const width=size*(1+.19*Math.sin(time*3+owner*1.3+nano.phase)+.18*beeSkills.state.beat);
+         ctx.fillRect(px-width*.5,py-width*.5,width,width);
+         if((j&3)===0&&Kt.drawStep===1){
+           ctx.globalAlpha=light*weight*.10;
+           ctx.fillRect(px-width*1.35,py-width*1.35,width*2.7,width*2.7);
+           ctx.globalAlpha=light*weight*.94
+         }
+       }
+     }
    }
    if(from===to)beam(to,1);
    else {beam(from,1-ratio);beam(to,ratio)}
@@ -6997,7 +7029,7 @@ function SS(){let A=HA.useRef(null),t=HA.useRef([]),j=HA.useRef(!1),u=HA.useRef(
    if(skill.command==="ABSORVER"&&(Vt===1||Vt===2)){Vt=3;su=PA;gj=false}
    skill.command="";c.current.absorbAt=null;c.current.lastMove=PA
  }
- Kt.update(Math.min(100,Math.max(0,PA-yS))),yS=PA;if(beeSkills.settings.profile)Kt.drawStep=[1,3,2,1][beeSkills.settings.profile];let vu=r/2,Yu=i/2,v=Math.min(r,i)*0.017;if(KS+=1,(KS&3)===0)ir(Z);let C2=Ia(Z),JS=PA-c.current.lastMove>=hr,kA=(PA-su)/1000;if(Vt===0||Vt===3)c.current.absorbAt=null;if((Vt===1||Vt===2)&&c.current.absorbAt!=null&&PA>=c.current.absorbAt)Vt=3,su=PA,gj=!1,kA=0;else if(Vt===1&&kA>=gn)Vt=2,su=PA,gj=!1,kA=0;else if(Vt===3&&kA>=gn)Vt=0,su=PA,gj=!1,kA=0;else if(Vt===0&&JS)Vt=1,su=PA,gj=!1,kA=0;let pA=Vt,$j=Math.min(1,Math.max(0,kA/gn)),w2=pA===1?WA($j):pA===3?1-WA($j):pA===2?1:0,D2=pA===1?Math.pow(Math.max(0,Math.sin($j*Math.PI*4)),2):0,B2=pA===1||pA===3?Math.sin($j*Math.PI):0;if(c.current.seen)p.current="cursor";let fS=p.current==="cursor"&&c.current.seen,g2=performance.now()-c.current.lastMove,$2=fS&&g2<650,_2=(c.current.x-vu)/v,Ai=(c.current.y-Yu)/v;if(v>0){swarmFlight(Z,f,H,kt,vu/v,Yu/v,fS,_2,Ai,g2,QE);K.set(f);J.set(H);}{let k=Math.max(38,v*3.1);for(let U=0;U<Ll.length;U++){let G=t.current[U];if(!G)continue;let N=Ll[U].bee,M=k*(Ll[U].scale??Yd),$=vu+(K[N]??0)*v,SA=Yu+(J[N]??0)*v,h=kt[N]??0;G.style.width=`${M}px`,G.style.height=`${M}px`,G.style.transform=`translate(-50%, -50%) translate(${$.toFixed(2)}px, ${SA.toFixed(2)}px) rotate(${h.toFixed(4)}rad)`,G.style.opacity="1",G.style.filter="none"}}if(!u7){for(let k=0;k<cA;k++){let U=R.current[k],G=U&&Number.isFinite(U.localAngle)?U.localAngle:0,N=U&&Number.isFinite(U.localRadius)?U.localRadius:0.3,M=U&&U.sourceGroup===0?-Tu:Tu,$=4+(U?.fuseU??0)*17+N*6;x[k]=Math.cos(G)*$+M,E[k]=Math.sin(G)*$*0.82}for(let k=0;k<RA;k++){let G=k%LA%V;Et[k]=K[G]??0,it[k]=J[G]??0}u7=!0}if(!gj){if(pA===1){for(let k=0;k<cA;k++){let U=R.current[k],G=U?U.beeIndex:k%LA,N=U?U.unifiedBee:G%V,M=U?U.fuseU??0:0;IS[k]=N*aS+M*zS}for(let k=0;k<RA;k++){let U=k%LA,G=U%V;xS[k]=G*aS+(k*37+U*11)%100/100*zS}}if(pA===3){for(let k=0;k<cA;k++){let U=R.current[k],G=U?U.beeIndex:k%LA,N=U?U.unifiedBee:G%V,M=U?U.fuseU??0:0;kS[k]=(V-1-N)*US+(1-M)*OS,Dn[k]=0}for(let k=0;k<RA;k++){let U=k%LA,G=U%V;eS[k]=(V-1-G)*US+(1-(k*37+U*11)%100/100)*OS,Bn[k]=0}}if(pA===0){for(let k=0;k<cA;k++)At[k]=rj,Tt[k]=0;for(let k=0;k<RA;k++)Zt[k]=rj,ot[k]=0}v2=pA,gj=!0}let Xu=Math.floor(Z/g),GS=3.4+Fl(Xu,1)*1.8,ti=(Fl(Xu,2)-0.5)*42,ji=(Fl(Xu,3)-0.5)*42,HS=Z*(0.012+Fl(Xu,4)*0.03)+Fl(Xu,5)*Math.PI*2,n7=Math.cos(HS),R7=Math.sin(HS),c7=1+D2*0.06,p7=X2,S7=Q2,bj=Array(V).fill(0),ui=wp(Z);motors.guard(x,E,e,O);field.prepare(Z,vu/(v||1),Yu/(v||1),x,E,e,O,At,aj,pA);motors.tick(Z,pA,kA,c.current,_2,Ai,v,field,K,J,atlas);if(pA!==0)for(let k=0;k<1024;k++){let U=pS(ui,k/1024,Z);yj[k]=U.x,Kj[k]=U.y}for(let k=0;k<cA;k++){let U=R.current[k];if(!U)continue;let G=Number.isFinite(U.unifiedBee)?U.unifiedBee:k%V,N=U.sourceGroup===0?-Tu:Tu,M=U.sourceGroup===1?sn:Nn,$=Number.isFinite(f[G])?f[G]:0,SA=Number.isFinite(H[G])?H[G]:0,h=Number.isFinite(K[G])?K[G]:$,W=Number.isFinite(J[G])?J[G]:SA,o=((U.fuseU??0)%1+1)%1*1024,P=Math.floor(o)%1024,m=(P+1)%1024,w=o-Math.floor(o),EA=yj[P]+(yj[m]-yj[P])*w,zA=Kj[P]+(Kj[m]-Kj[P])*w,mA=(EA*n7-zA*R7)*c7*M*GS+N+ti,iA=(EA*R7+zA*n7)*c7*M*GS+ji,Jj=(U.fuseU??0)*Math.PI*2+Z*0.07,_j=4.2+(U.fuseU??0)*13.5+Math.sin(Z*0.16+(U.fuseU??0)*9)*1.1,Au=wn(U.fuseU??0,Z),Lu=Math.cos(Jj)*_j*1.6+Au.x*4.2,Qu=Math.sin(Jj)*_j*1.6+Au.y*4.2,$n=(((k*7919)%100)/100-0.5)*44,_n=(((k*104729)%100)/100-0.5)*44,PS=field.horizontal(mA+Lu+$n),mS=field.vertical(iA+Qu+_n);if(pA===0){At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}if(pA===1){let qt=IS[k]??0;if(kA<qt){At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}if(kA<qt+p7){At[k]=Cl;let Fu=Math.min(1,Math.max(0,(kA-qt)/p7)),TA=WA(Fu);x[k]=h*(1-TA)+PS*TA,E[k]=W*(1-TA)+mS*TA,Tt[k]=TA,e[k]=0,O[k]=0;continue}At[k]=aj,Tt[k]=1}if(pA===3){let qt=kS[k]??0;if(kA<qt)At[k]=aj,Tt[k]=1;else if(kA<qt+S7){if(!Dn[k])Dn[k]=1,ES[k]=x[k],iS[k]=E[k];At[k]=Cl;let Fu=Math.min(1,Math.max(0,(kA-qt)/S7)),TA=WA(Fu);x[k]=ES[k]*(1-TA)+h*TA,E[k]=iS[k]*(1-TA)+W*TA,Tt[k]=1-TA,e[k]=0,O[k]=0;continue}else{At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}}{let qt=PS,Fu=mS,TA=qt-x[k],AR=Fu-E[k],tR=Math.sqrt(TA*TA+AR*AR)||0.001,pi=0.35+((k*7919+Math.floor(Z/g)*40503)%100+100)%100/100*0.45,TS=Math.min(8,tR*1.8)*pi,Si=TA/tR*TS*1.15,Ii=AR/tR*TS*1.15;field.move(k,x,E,e,O,Si,Ii,1.45+U.drift+.6*motors.rows[G][38]+.4*motors.rows[G][61]);At[k]=aj,Tt[k]=1}}for(let k=0;k<RA;k++){let G=k%LA%V,N=Number.isFinite(K[G])?K[G]:0,M=Number.isFinite(J[G])?J[G]:0,SA=(RA>0?k%RA/RA:0)*1024,h=Math.floor(SA)%1024,W=(h+1)%1024,o=SA-Math.floor(SA),P=yj[h]+(yj[W]-yj[h])*o,m=Kj[h]+(Kj[W]-Kj[h])*o,w=(P*n7-m*R7)*c7*2.1+(((h*7919)%100)/100-0.5)*18,EA=(P*R7+m*n7)*c7*2.1+(((h*104729)%100)/100-0.5)*18;w=field.horizontal(w);EA=field.vertical(EA);if(pA===0){Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}if(pA===1){let zA=xS[k]??0;if(kA<zA){Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}if(kA<zA+p7){Zt[k]=Cl;let mA=Math.min(1,Math.max(0,(kA-zA)/p7)),iA=WA(mA);Et[k]=N*(1-iA)+w*iA,it[k]=M*(1-iA)+EA*iA,ot[k]=iA;continue}Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}if(pA===2){Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}{let zA=eS[k]??0;if(kA<zA){Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}if(kA<zA+S7){if(!Bn[k])Bn[k]=1,dS[k]=Et[k],rS[k]=it[k];Zt[k]=Cl;let mA=Math.min(1,Math.max(0,(kA-zA)/S7)),iA=WA(mA);Et[k]=dS[k]*(1-iA)+N*iA,it[k]=rS[k]*(1-iA)+M*iA,ot[k]=1-iA;continue}Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}}l.current=bj,I.setTransform(d,0,0,d,0,0),I.clearRect(0,0,r,i);let li=Math.max(0.5,v/18),ni=_E,Ri=1+0.1*Math.pow(Math.max(0,Math.sin(Z*Math.PI*2*1.2)),3),CA=Math.max(0.08,ni*v*0.58*(1+B2*0.35))*Ri,bt=CA*2,ci=(k,U)=>{},hS=(k,U)=>{I.save(),I.translate(vu,Yu),I.globalAlpha=U;for(let h=0;h<V;h++){let W=Nu[h];if(F2.has(h))for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(!vE(P))continue;I.fillStyle=beeHue(m.phase*57.3+Z*40),I.fillRect(x[P]*v-CA,E[P]*v-CA,bt,bt)}else for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(!vE(P))continue;I.fillStyle=beeHue((m.fuseU??0)*360+Z*40),I.fillRect(x[P]*v-CA,E[P]*v-CA,bt,bt)}}for(let h=0;h<V;h++){let W=Nu[h];for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(At[P]!==aj&&At[P]!==Cl)continue;let w=beeHue(m.phase*57.3+Z*40),trail=U*(.72+.14*motors.rows[h][6]+.14*motors.rows[h][35]);I.fillStyle=w,I.globalAlpha=trail*0.35,I.fillRect(x[P]*v-e[P]*v*0.045-CA*0.7,E[P]*v-O[P]*v*0.045-CA*0.7,bt*0.7,bt*0.7),I.globalAlpha=trail*0.18,I.fillRect(x[P]*v-e[P]*v*0.09-CA*0.45,E[P]*v-O[P]*v*0.09-CA*0.45,bt*0.45,bt*0.45),I.globalAlpha=U}}for(let h=0;h<RA;h++){let W=h%LA;if((W>=V?1:0)!==k)continue;let P=W%V;I.fillStyle=beeHue(h*37+Z*40),I.fillRect(Et[h]*v-CA,it[h]*v-CA,bt,bt)}I.restore()};hS(1,.45+.22*skill.beat),hS(0,1);beeSkills.radar(I,vu,Yu,v);atlas.project(I,pA,Z,kA,vu,Yu,v);{let k=pA===0?1:pA===1?1-WA($j):pA===3?WA($j):0;if(k>0.001){I.save(),I.translate(vu,Yu);let U=1+0.08*Math.pow(Math.max(0,Math.sin(Z*Math.PI*2*1.2)),3);for(let G=0;G<V;G++){let N=n2(G,K,J),M=N.x*v,$=N.y*v,SA=Yn(G,Z,0),W=3.1*(Ll[G]?.scale??$A)*0.06,o=[1];for(let m=0;m<o.length;m++){let w=v*W*(o[m]??0.5)*U/2;I.globalAlpha=(0.035+0.012*(o.length-m))*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,w,0,Math.PI*2),I.fill()}for(let m=0;m<1;m++){let w=v*W*0.34*(1+m%5*0.16)/2;I.globalAlpha=0.08*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,w,0,Math.PI*2),I.fill()}let P=v*W*0.34*U/2;I.globalAlpha=0.22*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,P,0,Math.PI*2),I.fill()}I.restore()}}if(pA===0){I.save(),I.translate(vu,Yu);for(let k of Cd){let U=Nu[k];I.fillStyle=Yn(k,Z,0);for(let G=0;G<U.length;G++){let N=U[G];if(!R.current[N])continue;let $=K[k]*v,SA=J[k]*v;I.beginPath(),I.arc($,SA,Math.max(0.1,CA),0,Math.PI*2),I.fill()}}I.restore()}a=requestAnimationFrame(bS)};return a=requestAnimationFrame(bS),()=>{cancelAnimationFrame(a),window.removeEventListener("resize",z)}},[]),bp("div",{"data-safe-area-inset-root":!0,onPointerDown:()=>{n()},style:{boxSizing:"border-box",paddingTop:"var(--safe-area-inset-top)",width:"100%",height:"100dvh",minHeight:"100dvh",display:"flex",alignItems:"center",justifyContent:"center",background:"transparent",backgroundColor:"transparent",overflow:"visible",overflowX:"clip",position:"relative"},children:[dj("canvas",{ref:A,"aria-hidden":"true",style:{display:"block",position:"relative",zIndex:1,background:"transparent",backgroundColor:"transparent"}}),Ll.map((S,I)=>dj("div",{ref:(a)=>{t.current[I]=a},className:"bee-holo-wrap",style:{position:"absolute",left:0,top:0,width:44,height:44,pointerEvents:"none",willChange:"transform",zIndex:2,opacity:0,background:"transparent",backgroundColor:"transparent"},children:dj("img",{src:S.src,alt:S.alt,draggable:!1,style:{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"contain",objectPosition:"center",background:"transparent",backgroundColor:"transparent",border:"none",outline:"none",boxShadow:"none",filter:"none",pointerEvents:"none",mixBlendMode:"screen"}})},S.alt))]})}N2.createRoot(document.getElementById("root-beev13")).render(dj(s2.default.StrictMode,{children:dj(SS,{})}));
+ Kt.update(Math.min(100,Math.max(0,PA-yS))),yS=PA;if(beeSkills.settings.profile)Kt.drawStep=[1,3,2,1][beeSkills.settings.profile];let vu=r/2,Yu=i/2,v=Math.min(r,i)*0.017;if(KS+=1,(KS&3)===0)ir(Z);let C2=Ia(Z),JS=PA-c.current.lastMove>=hr,kA=(PA-su)/1000;if(Vt===0||Vt===3)c.current.absorbAt=null;if((Vt===1||Vt===2)&&c.current.absorbAt!=null&&PA>=c.current.absorbAt)Vt=3,su=PA,gj=!1,kA=0;else if(Vt===1&&kA>=gn)Vt=2,su=PA,gj=!1,kA=0;else if(Vt===3&&kA>=gn)Vt=0,su=PA,gj=!1,kA=0;else if(Vt===0&&JS)Vt=1,su=PA,gj=!1,kA=0;let pA=Vt,$j=Math.min(1,Math.max(0,kA/gn)),w2=pA===1?WA($j):pA===3?1-WA($j):pA===2?1:0,D2=pA===1?Math.pow(Math.max(0,Math.sin($j*Math.PI*4)),2):0,B2=pA===1||pA===3?Math.sin($j*Math.PI):0;if(c.current.seen)p.current="cursor";let fS=p.current==="cursor"&&c.current.seen,g2=performance.now()-c.current.lastMove,$2=fS&&g2<650,_2=(c.current.x-vu)/v,Ai=(c.current.y-Yu)/v;if(v>0){swarmFlight(Z,f,H,kt,vu/v,Yu/v,fS,_2,Ai,g2,QE);K.set(f);J.set(H);}{let k=Math.max(38,v*3.1);for(let U=0;U<Ll.length;U++){let G=t.current[U];if(!G)continue;let N=Ll[U].bee,M=k*(Ll[U].scale??Yd),$=vu+(K[N]??0)*v,SA=Yu+(J[N]??0)*v,h=kt[N]??0;G.style.width=`${M}px`,G.style.height=`${M}px`,G.style.transform=`translate(-50%, -50%) translate(${$.toFixed(2)}px, ${SA.toFixed(2)}px) rotate(${h.toFixed(4)}rad)`,G.style.opacity="1",G.style.filter="none"}}if(!u7){for(let k=0;k<cA;k++){let U=R.current[k],G=U&&Number.isFinite(U.localAngle)?U.localAngle:0,N=U&&Number.isFinite(U.localRadius)?U.localRadius:0.3,M=U&&U.sourceGroup===0?-Tu:Tu,$=4+(U?.fuseU??0)*17+N*6;x[k]=Math.cos(G)*$+M,E[k]=Math.sin(G)*$*0.82}for(let k=0;k<RA;k++){let G=k%LA%V;Et[k]=K[G]??0,it[k]=J[G]??0}u7=!0}if(!gj){if(pA===1){for(let k=0;k<cA;k++){let U=R.current[k],G=U?U.beeIndex:k%LA,N=U?U.unifiedBee:G%V,M=U?U.fuseU??0:0;IS[k]=N*aS+M*zS}for(let k=0;k<RA;k++){let U=k%LA,G=U%V;xS[k]=G*aS+(k*37+U*11)%100/100*zS}}if(pA===3){for(let k=0;k<cA;k++){let U=R.current[k],G=U?U.beeIndex:k%LA,N=U?U.unifiedBee:G%V,M=U?U.fuseU??0:0;kS[k]=(V-1-N)*US+(1-M)*OS,Dn[k]=0}for(let k=0;k<RA;k++){let U=k%LA,G=U%V;eS[k]=(V-1-G)*US+(1-(k*37+U*11)%100/100)*OS,Bn[k]=0}}if(pA===0){for(let k=0;k<cA;k++)At[k]=rj,Tt[k]=0;for(let k=0;k<RA;k++)Zt[k]=rj,ot[k]=0}v2=pA,gj=!0}let Xu=Math.floor(Z/g),GS=3.4+Fl(Xu,1)*1.8,ti=(Fl(Xu,2)-0.5)*42,ji=(Fl(Xu,3)-0.5)*42,HS=Z*(0.012+Fl(Xu,4)*0.03)+Fl(Xu,5)*Math.PI*2,n7=Math.cos(HS),R7=Math.sin(HS),c7=1+D2*0.06,p7=X2,S7=Q2,bj=Array(V).fill(0),ui=wp(Z);motors.guard(x,E,e,O);field.prepare(Z,vu/(v||1),Yu/(v||1),x,E,e,O,At,aj,pA);motors.tick(Z,pA,kA,c.current,_2,Ai,v,field,K,J,atlas);if(pA!==0)for(let k=0;k<1024;k++){let U=pS(ui,k/1024,Z);yj[k]=U.x,Kj[k]=U.y}for(let k=0;k<cA;k++){let U=R.current[k];if(!U)continue;let G=Number.isFinite(U.unifiedBee)?U.unifiedBee:k%V,N=U.sourceGroup===0?-Tu:Tu,M=U.sourceGroup===1?sn:Nn,$=Number.isFinite(f[G])?f[G]:0,SA=Number.isFinite(H[G])?H[G]:0,h=Number.isFinite(K[G])?K[G]:$,W=Number.isFinite(J[G])?J[G]:SA,o=((U.fuseU??0)%1+1)%1*1024,P=Math.floor(o)%1024,m=(P+1)%1024,w=o-Math.floor(o),EA=yj[P]+(yj[m]-yj[P])*w,zA=Kj[P]+(Kj[m]-Kj[P])*w,mA=(EA*n7-zA*R7)*c7*M*GS+N+ti,iA=(EA*R7+zA*n7)*c7*M*GS+ji,Jj=(U.fuseU??0)*Math.PI*2+Z*0.07,_j=4.2+(U.fuseU??0)*13.5+Math.sin(Z*0.16+(U.fuseU??0)*9)*1.1,Au=wn(U.fuseU??0,Z),Lu=Math.cos(Jj)*_j*1.6+Au.x*4.2,Qu=Math.sin(Jj)*_j*1.6+Au.y*4.2,$n=(((k*7919)%100)/100-0.5)*44,_n=(((k*104729)%100)/100-0.5)*44,PS=field.horizontal(mA+Lu+$n),mS=field.vertical(iA+Qu+_n);if(pA===0){At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}if(pA===1){let qt=IS[k]??0;if(kA<qt){At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}if(kA<qt+p7){At[k]=Cl;let Fu=Math.min(1,Math.max(0,(kA-qt)/p7)),TA=WA(Fu);x[k]=h*(1-TA)+PS*TA,E[k]=W*(1-TA)+mS*TA,Tt[k]=TA,e[k]=0,O[k]=0;continue}At[k]=aj,Tt[k]=1}if(pA===3){let qt=kS[k]??0;if(kA<qt)At[k]=aj,Tt[k]=1;else if(kA<qt+S7){if(!Dn[k])Dn[k]=1,ES[k]=x[k],iS[k]=E[k];At[k]=Cl;let Fu=Math.min(1,Math.max(0,(kA-qt)/S7)),TA=WA(Fu);x[k]=ES[k]*(1-TA)+h*TA,E[k]=iS[k]*(1-TA)+W*TA,Tt[k]=1-TA,e[k]=0,O[k]=0;continue}else{At[k]=rj,Tt[k]=0,x[k]=h,E[k]=W,e[k]=0,O[k]=0,bj[U.unifiedBee]=(bj[U.unifiedBee]??0)+(hp[k]??0);continue}}{let qt=PS,Fu=mS,TA=qt-x[k],AR=Fu-E[k],tR=Math.sqrt(TA*TA+AR*AR)||0.001,pi=0.35+((k*7919+Math.floor(Z/g)*40503)%100+100)%100/100*0.45,TS=Math.min(8,tR*1.8)*pi,Si=TA/tR*TS*1.15,Ii=AR/tR*TS*1.15;field.move(k,x,E,e,O,Si,Ii,1.45+U.drift+.6*motors.rows[G][38]+.4*motors.rows[G][61]);At[k]=aj,Tt[k]=1}}for(let k=0;k<RA;k++){let G=k%LA%V,N=Number.isFinite(K[G])?K[G]:0,M=Number.isFinite(J[G])?J[G]:0,SA=(RA>0?k%RA/RA:0)*1024,h=Math.floor(SA)%1024,W=(h+1)%1024,o=SA-Math.floor(SA),P=yj[h]+(yj[W]-yj[h])*o,m=Kj[h]+(Kj[W]-Kj[h])*o,w=(P*n7-m*R7)*c7*2.1+(((h*7919)%100)/100-0.5)*18,EA=(P*R7+m*n7)*c7*2.1+(((h*104729)%100)/100-0.5)*18;w=field.horizontal(w);EA=field.vertical(EA);if(pA===0){Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}if(pA===1){let zA=xS[k]??0;if(kA<zA){Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}if(kA<zA+p7){Zt[k]=Cl;let mA=Math.min(1,Math.max(0,(kA-zA)/p7)),iA=WA(mA);Et[k]=N*(1-iA)+w*iA,it[k]=M*(1-iA)+EA*iA,ot[k]=iA;continue}Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}if(pA===2){Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}{let zA=eS[k]??0;if(kA<zA){Zt[k]=aj,ot[k]=1,Et[k]=w,it[k]=EA;continue}if(kA<zA+S7){if(!Bn[k])Bn[k]=1,dS[k]=Et[k],rS[k]=it[k];Zt[k]=Cl;let mA=Math.min(1,Math.max(0,(kA-zA)/S7)),iA=WA(mA);Et[k]=dS[k]*(1-iA)+N*iA,it[k]=rS[k]*(1-iA)+M*iA,ot[k]=1-iA;continue}Zt[k]=rj,ot[k]=0,Et[k]=N,it[k]=M;continue}}l.current=bj,I.setTransform(d,0,0,d,0,0),I.clearRect(0,0,r,i);let li=Math.max(0.5,v/18),ni=_E,Ri=1+0.1*Math.pow(Math.max(0,Math.sin(Z*Math.PI*2*1.2)),3),CA=Math.max(0.08,ni*v*0.58*(1+B2*0.35))*Ri,bt=CA*2,ci=(k,U)=>{},hS=(k,U)=>{I.save(),I.translate(vu,Yu),I.globalAlpha=U;for(let h=0;h<V;h++){let W=Nu[h];if(F2.has(h))for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(!vE(P))continue;I.fillStyle=beeHue(m.phase*57.3+Z*40),I.fillRect(x[P]*v-CA,E[P]*v-CA,bt,bt)}else for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(!vE(P))continue;I.fillStyle=beeHue((m.fuseU??0)*360+Z*40),I.fillRect(x[P]*v-CA,E[P]*v-CA,bt,bt)}}for(let h=0;h<V;h++){let W=Nu[h];for(let o=0;o<W.length;o+=Kt.drawStep){let P=W[o],m=R.current[P];if(!m||m.sourceGroup!==k)continue;if(At[P]!==aj&&At[P]!==Cl)continue;let w=beeHue(m.phase*57.3+Z*40),trail=U*(.72+.14*motors.rows[h][6]+.14*motors.rows[h][35]);I.fillStyle=w,I.globalAlpha=trail*0.35,I.fillRect(x[P]*v-e[P]*v*0.045-CA*0.7,E[P]*v-O[P]*v*0.045-CA*0.7,bt*0.7,bt*0.7),I.globalAlpha=trail*0.18,I.fillRect(x[P]*v-e[P]*v*0.09-CA*0.45,E[P]*v-O[P]*v*0.09-CA*0.45,bt*0.45,bt*0.45),I.globalAlpha=U}}for(let h=0;h<RA;h++){let W=h%LA;if((W>=V?1:0)!==k)continue;let P=W%V;I.fillStyle=beeHue(h*37+Z*40),I.fillRect(Et[h]*v-CA,it[h]*v-CA,bt,bt)}I.restore()};hS(1,.45+.22*skill.beat),hS(0,1);beeSkills.radar(I,vu,Yu,v);atlas.project(I,pA,Z,kA,vu,Yu,v,R.current);{let k=pA===0?1:pA===1?1-WA($j):pA===3?WA($j):0;if(k>0.001){I.save(),I.translate(vu,Yu);let U=1+0.08*Math.pow(Math.max(0,Math.sin(Z*Math.PI*2*1.2)),3);for(let G=0;G<V;G++){let N=n2(G,K,J),M=N.x*v,$=N.y*v,SA=Yn(G,Z,0),W=3.1*(Ll[G]?.scale??$A)*0.06,o=[1];for(let m=0;m<o.length;m++){let w=v*W*(o[m]??0.5)*U/2;I.globalAlpha=(0.035+0.012*(o.length-m))*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,w,0,Math.PI*2),I.fill()}for(let m=0;m<1;m++){let w=v*W*0.34*(1+m%5*0.16)/2;I.globalAlpha=0.08*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,w,0,Math.PI*2),I.fill()}let P=v*W*0.34*U/2;I.globalAlpha=0.22*k,I.fillStyle=SA,I.beginPath(),I.arc(M,$,P,0,Math.PI*2),I.fill()}I.restore()}}if(pA===0){I.save(),I.translate(vu,Yu);for(let k of Cd){let U=Nu[k];I.fillStyle=Yn(k,Z,0);for(let G=0;G<U.length;G++){let N=U[G];if(!R.current[N])continue;let $=K[k]*v,SA=J[k]*v;I.beginPath(),I.arc($,SA,Math.max(0.1,CA),0,Math.PI*2),I.fill()}}I.restore()}a=requestAnimationFrame(bS)};return a=requestAnimationFrame(bS),()=>{cancelAnimationFrame(a),window.removeEventListener("resize",z)}},[]),bp("div",{"data-safe-area-inset-root":!0,onPointerDown:()=>{n()},style:{boxSizing:"border-box",paddingTop:"var(--safe-area-inset-top)",width:"100%",height:"100dvh",minHeight:"100dvh",display:"flex",alignItems:"center",justifyContent:"center",background:"transparent",backgroundColor:"transparent",overflow:"visible",overflowX:"clip",position:"relative"},children:[dj("canvas",{ref:A,"aria-hidden":"true",style:{display:"block",position:"relative",zIndex:1,background:"transparent",backgroundColor:"transparent"}}),Ll.map((S,I)=>dj("div",{ref:(a)=>{t.current[I]=a},className:"bee-holo-wrap",style:{position:"absolute",left:0,top:0,width:44,height:44,pointerEvents:"none",willChange:"transform",zIndex:2,opacity:0,background:"transparent",backgroundColor:"transparent"},children:dj("img",{src:S.src,alt:S.alt,draggable:!1,style:{position:"absolute",inset:0,width:"100%",height:"100%",objectFit:"contain",objectPosition:"center",background:"transparent",backgroundColor:"transparent",border:"none",outline:"none",boxShadow:"none",filter:"none",pointerEvents:"none",mixBlendMode:"screen"}})},S.alt))]})}N2.createRoot(document.getElementById("root-beev13")).render(dj(s2.default.StrictMode,{children:dj(SS,{})}));
 </script>
 <!-- FIM NOVO ENXAME BEEV13 -->
 <!-- CURSOR REMOVIDO POR ALICE A PEDIDO DO SENSEI - RELOGIO DE NANOBOOT MANTIDO -->
