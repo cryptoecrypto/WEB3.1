@@ -83,6 +83,7 @@ function start(o){
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
  root.CRYPY_PROJETOR_NANO.status=stats;
+ root.CRYPY_PROJETOR_NANO.isActive=()=>active;
  function enabled(){
   return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
  }
@@ -218,6 +219,7 @@ function start(o){
    let x,y,z,hex;
    if(kind==="tree"){[x,y,z,hex]=q;out[j+6]=q[4];out[j+7]=q[5];}
    else if(kind==="mesh"){[x,y,z]=q;y=-y;hex=null}
+   else if(kind==="atlas"){[x,y,z,hex]=q;}
    else if(kind==="photo"){x=q[0]*.99;y=q[1]*.99;hex=q[2];z=(roll-.5)*(.09+.2*cap(1-Math.hypot(x,y),0,1));}
    else if(kind==="token"){x=q[0]*.91;y=-q[1]*.91;hex=q[2];z=(roll-.5)*(.12+.21*Math.sqrt(Math.max(0,1-x*x-y*y)))}
    else{x=(q[0]-450)/420;y=(300-q[1])/390;hex=q[2];z=(roll-.5)*(.13+.24*cap(1-Math.hypot(x,y),0,1))}
@@ -247,7 +249,7 @@ function start(o){
     const mode=source.mode||null;
     growth=mode===4?cap((source.age+140)/3100,0,1):1;
     projectionMode=mode;
-    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):"";
+    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):(source.label||"");
     if(badge.textContent!==label)badge.textContent=label;
    }
    if(source&&source.key!==key){
@@ -273,7 +275,7 @@ function start(o){
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   panel.hidden=false;badge.hidden=!projectionMode;active=true;
+   panel.hidden=false;badge.hidden=!badge.textContent;active=true;
    const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/720,.085,1));
   }
