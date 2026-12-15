@@ -246,20 +246,75 @@
  };
  // Original sources for the separate GPU projection; the legacy bridge is left intact.
  let proMesh=null,proModel=-1,proSavedId=null,proSavedUntil=0;
+ // Árvore da Vida: uma geometria autoral, sem incorporar imagens externas.
+ // Cada amostra traz XYZ, cor, ordem de ramificação e camada da copa/raízes.
+ let treePoints=null;
+ function lifeTree(){
+  if(treePoints)return treePoints;
+  const rng=random(0x51da103c),points=[],gold=["#fdbd4b","#ffe7a0","#ffc86a","#e08532","#fff1bf"];
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const xyz=(p,q,t)=>p.map((x,i)=>mix(x,q[i],t));
+  const rays=13,angle=2*Math.PI/rays;
+  function tube(a,b,width,tip,n,wAxis,vAxis){
+   const v=b.map((q,i)=>q-a[i]),vLen=Math.hypot(...v)||1;
+   const n0=v.map(x=>x/vLen),ref=Math.abs(n0[1])>.85?[1,0,0]:[0,1,0];
+   const cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
+   const n1=cross(n0,ref),l=Math.hypot(...n1);
+   for(let i=0;i<3;i++)n1[i]/=l;
+   const n2=cross(n0,n1);
+   for(let i=0;i<n;i++){
+    const t=(i+rng())/n,az=rng()*Math.PI*2,co=Math.cos(az),si=Math.sin(az);
+    const r=mix(width,tip,t)*Math.sqrt(rng());
+    const p=xyz(a,b,t).map((k,j)=>k+r*(n1[j]*co+n2[j]*si));
+    points.push([...p,gold[i%gold.length],wAxis*(.52+.48*t)+.19*co,vAxis+.22*si]);
+   }
+  }
+  const joints=[[0,-.63,0],[-.038,-.24,.025],[.025,.06,-.015],[0,.36,.015],[.018,.76,.035]];
+  for(let j=0;j<4;j++)tube(joints[j],joints[j+1],.109-j*.019,.082-j*.018,260,0,.1*j);
+  for(let i=0;i<rays;i++){
+   const az=i*angle+.08*rng(),x=Math.cos(az),z=.71*Math.sin(az),wAxis=Math.sin(az),vAxis=Math.cos(az);
+   const rootTip=[x*(.52+.41*rng()),-.94+.08*rng(),z*(.63+.22*rng())];
+   const knuckle=[rootTip[0]*.48,-.76,rootTip[2]*.47];
+   tube(joints[0],knuckle,.045,.028,32,wAxis,-.6+vAxis*.25);
+   tube(knuckle,rootTip,.024,.004,52,wAxis,-.72+vAxis*.18);
+   const stem=joints[1+i%3],elbow=[x*(.30+.13*rng()),.38+.18*rng(),z*.39];
+   const end=[x*(.66+.20*rng()),.60+.25*rng(),z*(.70+.22*rng())];
+   tube(stem,elbow,.046,.031,50,wAxis,vAxis*.4);
+   tube(elbow,end,.031,.009,70,wAxis,vAxis*.52);
+   for(let j=0;j<3;j++){
+    const leafAngle=az+(j-1)*.48,side=.75+.19*rng();
+    const leaf=[side*Math.cos(leafAngle),.70+.22*rng(),side*.65*Math.sin(leafAngle)];
+    tube(xyz(elbow,end,.56+j*.14),leaf,.015,.002,34,wAxis,vAxis*.62);
+    for(let k=0;k<57;k++){
+     const u=2*rng()-1,b=rng()*Math.PI*2,r=.18*Math.cbrt(rng()),d=Math.sqrt(1-u*u);
+     points.push([leaf[0]+r*d*Math.cos(b),leaf[1]+r*u,leaf[2]+r*d*Math.sin(b),gold[(j+k+1)%gold.length],
+                  .73*wAxis+.36*u,.74*vAxis+.39*Math.sin(b)]);
+    }
+   }
+  }
+  return treePoints=points;
+ }
+ function treeMode(cycle){
+  const phase=cycle-8000,step=Math.min(2,Math.floor(phase/4000));
+  const fade=Math.max(0,Math.min(1,(phase%4000)/780));
+  return {key:"arvore-modelo",kind:"tree",points:lifeTree(),name:"Árvore da Vida",
+          mode:3+step,four:step===0?0:step===1?fade:1,five:step===2?fade:0,age:step===1?phase%4000:4000};
+ }
  function proSource(elapsed){
-  const block=Math.floor(elapsed/8000),slot=block%5;
+  const cycle=elapsed%52000,modelStep=Math.floor(elapsed/8000);
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
-  if(slot===0){
+  if(cycle<8000){
    void loadAlbum();
    if(albumPro)return albumPro;
-  }else if(slot<=3){
-   const key=["BTC","ETH","USDT"][slot-1];
+  }else if(cycle<20000){return treeMode(cycle);
+  }else if(cycle<44000){
+   const key=["BTC","ETH","USDT"][Math.floor((cycle-20000)/8000)];
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
    void loadToken(key);
   }
-  const model=block%13;
+  const model=modelStep%13;
   if(proModel!==model){proModel=model;proMesh=mesh(model)}
   return {key:"geometria:"+model,kind:"mesh",points:proMesh};
  }
