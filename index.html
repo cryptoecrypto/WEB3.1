@@ -233,7 +233,102 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 
 </style><style id='perf-max'>canvas{filter:none!important;box-shadow:none!important;text-shadow:none!important}</style><script>window.__PERF_MAX=true;try{var _gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){var c=_gc.apply(this,arguments);if(c&&'shadowBlur' in c){try{c.shadowBlur=0;c.shadowColor='transparent';}catch(e){}}return c;};}catch(e){}</script></head>
 <body>
-<header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<header><h1>COMEIA WEB3.1</h1><button type="button" id="member-open">Entrar</button><div class="topboxes" id="topboxes"></div></header>
+<style>
+#member-open{position:absolute;right:6px;top:5px;padding:3px 7px;border:1px solid #2aff00;background:#000;color:white;border-radius:12px;font:12px system-ui;cursor:pointer;max-width:23vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#member-box{background:#090f0a;color:#eee;border:1px solid #39e766;border-radius:16px;width:min(360px,92vw);padding:22px;font:15px system-ui}
+#member-box::backdrop{background:#000b}
+#member-box button{cursor:pointer;background:#101b13;color:white;border:1px solid #526456;border-radius:10px;padding:8px 12px}
+#member-box h2{font-size:19px;margin:0 0 16px}
+#member-box form{float:right}
+</style>
+<dialog id="member-box" aria-labelledby="member-title">
+<form method="dialog"><button aria-label="Fechar">×</button></form>
+<h2 id="member-title">Conta da Colmeia</h2>
+<p id="member-msg" role="status"></p>
+<div id="member-google"></div>
+<button id="member-retry" hidden>Tentar novamente</button>
+<button id="member-out" hidden>Sair</button>
+</dialog>
+<script>
+(() => {
+  const byId = id => document.getElementById('member-'+id);
+  const box=byId('box'), open=byId('open'), msg=byId('msg'), target=byId('google');
+  const retry=byId('retry'), logout=byId('out');
+  let sid='', account=null, expiry, sdk, pending=false;
+  async function api(path, data={}) {
+    const headers={'Content-Type':'application/json'};
+    if(sid) headers['X-Portal-Session']=sid;
+    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{
+      method:'POST',credentials:'include',cache:'no-store',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(15000)
+    });
+    const result=await res.json();
+    if(!res.ok) throw new Error(result.error || 'A entrada está indisponível.');
+    return result;
+  }
+  function display(data) {
+    clearTimeout(expiry);
+    account=data?.member || null;
+    sid=account ? (data.session || sid) : '';
+    open.textContent=account ? account.name : 'Entrar';
+    logout.hidden=!account;
+    retry.hidden=true;
+    target.replaceChildren();
+    msg.textContent=account ? 'Olá, '+account.name+'! Você entrou com o Google.' : 'Use sua conta Google para entrar.';
+    if(account) expiry=setTimeout(()=>{display(null);if(box.open) begin();},Math.max(0,data.until-Date.now()));
+  }
+  function failure(error) {
+    pending=false;
+    target.replaceChildren();
+    msg.textContent=error instanceof TypeError ? 'Não foi possível conectar ao serviço de login.' : error.message;
+    retry.hidden=false;
+  }
+  function loadGoogle() {
+    if(window.google?.accounts?.id) return Promise.resolve();
+    if(!sdk) sdk=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://accounts.google.com/gsi/client';
+      script.onload=resolve;
+      script.onerror=()=>{sdk=null;script.remove();reject(new Error('Não foi possível carregar o Google.'));};
+      document.head.appendChild(script);
+    });
+    return sdk;
+  }
+  async function begin() {
+    if(pending) return;
+    pending=true; retry.hidden=true; target.replaceChildren();
+    msg.textContent='Conectando…';
+    try {
+      const info=await api('session');
+      display(info);
+      if(!account && box.open) {
+        await loadGoogle();
+        const id=window.google.accounts.id;
+        id.initialize({client_id:info.clientId,nonce:info.nonce,auto_select:false,callback:async response=>{
+          if(pending || !box.open) return;
+          pending=true;msg.textContent='Confirmando sua conta…';
+          try {
+            display(await api('google',{credential:response.credential,nonce:info.nonce}));
+            box.close();
+          } catch(error) {failure(error);}
+          finally {pending=false;}
+        }});
+        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR'});
+      }
+    } catch(error){failure(error);}
+    finally {pending=false;}
+  }
+  open.onclick=()=>{box.showModal();begin();};
+  retry.onclick=begin;
+  logout.onclick=async()=>{
+    logout.disabled=true;
+    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}
+    catch(error){failure(error);}
+    finally {logout.disabled=false;}
+  };
+  begin();
+})();
+</script>
 <div class="layout">
 <aside>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
@@ -4064,7 +4159,7 @@ Error generating stack: `+u.message+`
 </main>
 </div>
 <script>
-window.open=function(){return null;};
+
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
 function showBees(){window.dispatchEvent(new Event('crypy:open-bee-skills'));document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
@@ -4085,6 +4180,9 @@ function findMenuBox(id){
   const el=document.getElementById(id);
   if(!el)return;
   const box=el.closest('.box');
+  const side=el.closest('aside');
+  const toggle=side?.querySelector('.mobile-menu-toggle');
+  if(toggle && !side.classList.contains('mobile-expanded') && getComputedStyle(toggle).display!=='none') toggle.click();
   if(box){box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 function showDestinationNotice(label){
@@ -4124,13 +4222,13 @@ topList.forEach(([label,src])=>{
     openInside(src);
   });tb.appendChild(button);
 });
-const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],["CRYPY NEWS","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],["CRYPY GAMES-ARCADE","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],["CRYPY-[["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"]]","panel:social"],["BABY I.A.","web3.1/BABY-IA/baby-home.html"],["WHITE PAPER / CRYPY COIN","web3.1/WHITEPAPER/WHITEPAPER.html"],["CONTATO","web3.1/CONTATO/CONTATO.html"]];
+const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],["CRYPY NEWS","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],["CRYPY GAMES-ARCADE","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],["CRYPY-SOCIAL","panel:social"],["BABY I.A.","web3.1/BABY-IA/baby-home.html"],["WHITE PAPER / CRYPY COIN","web3.1/WHITEPAPER/WHITEPAPER.html"],["CONTATO","web3.1/CONTATO/CONTATO.html"]];
 const nav=document.getElementById('menuSite');
 [['HOME','index.html'],...menu].forEach(([label,src])=>{
   const button=document.createElement('button');button.type='button';button.dataset.src=src;
   button.textContent=label;button.addEventListener('click',()=>openInside(src));nav.appendChild(button);
 });
-const social=SOCIAL;
+const social=[["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"]];
 const se=document.getElementById('social');
 social.forEach(([label,src],i)=>{
   const button=document.createElement('button');button.type='button';button.dataset.src=src;
