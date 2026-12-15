@@ -49,6 +49,7 @@ precision mediump float;
 varying vec3 rgb;
 varying float light,scan,opacity;
 uniform float gain;
+uniform float t;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
  if(d>=1.)discard;
@@ -59,7 +60,12 @@ void main(){
  float edge=smoothstep(.55,.92,d)*(1.-smoothstep(.92,1.,d));
  float halo=(1.-d)*(1.-d);
  vec3 tone=rgb*.86+vec3(.04,.105,.14);
- vec3 luminous=tone*(1.35+light+volume*.85)+core*.42+edge*(tone*1.9+vec3(.35,.5,.55));
+ // Fresnel neon: borda mais brilhante que o centro, com iridescencia
+ // RGB que gira com o tempo; bloom aproximado pelo halo luminoso.
+ vec3 irid=.5+.5*cos(6.2831*(light+t*.05+vec3(0.,.33,.67)));
+ float fresnel=pow(d,2.6);
+ vec3 luminous=tone*(1.35+light+volume*.85)+core*.42+edge*(tone*1.9+vec3(.35,.5,.55))
+  +fresnel*(irid*.85+tone*1.2)+halo*irid*.35;
  float alpha=clamp((volume*.92+core*.75+edge*1.15+halo*.35)*scan*opacity*gain,0.,1.);
  gl_FragColor=vec4(luminous,alpha);
 }`;
