@@ -95,7 +95,7 @@
     async function initGoogle(){
       try{
         const config=await memberRequest('session');
-        if(config.member){status.textContent='Conta Google autenticada.';return;}
+        if(config.member){if(config.session) sessionStorage.setItem('crypy_member_session',config.session); location.replace('/index.html');return;}
         if(config.clientId!==expected) throw new Error('Client ID do servidor não corresponde ao portal.');
         google.accounts.id.initialize({client_id:expected,nonce:config.nonce,callback:async response=>{
           try{
@@ -103,7 +103,7 @@
             if(!result.member||!result.session) throw new Error('Sessão não confirmada.');
             sessionStorage.setItem('crypy_member_session',result.session);
             status.textContent='Conta Google autenticada.';
-            const link=document.createElement('a');link.href='/';link.textContent='Entrar na Colmeia';link.style.color='#00ff78';googleBox.replaceChildren(link);
+            location.replace('/index.html');
           }catch(e){status.textContent=e.message;googleBox.replaceChildren();await initGoogle();}
         }});
         google.accounts.id.renderButton(googleBox,{theme:'outline',size:'large',text:'continue_with',locale:'pt-BR'});
