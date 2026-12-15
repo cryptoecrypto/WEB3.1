@@ -1,0 +1,309 @@
+{
+  "schema": "crypy.motores-colmeia.v1",
+  "data": "2026-12-13",
+  "pedidoSensei": "23 motores exclusivos da colmeia",
+  "resolucao2026_12_13": "RESOLVIDO: os 23 motores exclusivos estavam no coracao vivo (nano-coração.*) enviado pelo Sensei depois da primeira varredura. Familia coracao-vivo-23 registrada acima; familias anteriores preservadas (3 NANO, 13 cognitivos, 13 de provedor, declarados-nao-motores).",
+  "familias": [
+    {
+      "id": "coracao-vivo-23",
+      "nome": "23 motores do coracao vivo (nano-coração) — os 23 exclusivos do Sensei",
+      "motores": [
+        {
+          "n": 1,
+          "id": "motor-01-central-pulso",
+          "nome": "Motor Central do Pulso",
+          "papel": "Controla a batida 72 BPM LUB-DUB para todo o coração",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 2,
+          "id": "motor-02-abelha-01",
+          "nome": "Motor Abelha 1",
+          "papel": "Controla órbita, pulso e sincronização da abelha 1",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 3,
+          "id": "motor-03-abelha-02",
+          "nome": "Motor Abelha 2",
+          "papel": "Controla órbita, pulso e sincronização da abelha 2",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 4,
+          "id": "motor-04-abelha-03",
+          "nome": "Motor Abelha 3",
+          "papel": "Controla órbita, pulso e sincronização da abelha 3",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 5,
+          "id": "motor-05-abelha-04",
+          "nome": "Motor Abelha 4",
+          "papel": "Controla órbita, pulso e sincronização da abelha 4",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 6,
+          "id": "motor-06-abelha-05",
+          "nome": "Motor Abelha 5",
+          "papel": "Controla órbita, pulso e sincronização da abelha 5",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 7,
+          "id": "motor-07-abelha-06",
+          "nome": "Motor Abelha 6",
+          "papel": "Controla órbita, pulso e sincronização da abelha 6",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 8,
+          "id": "motor-08-abelha-07",
+          "nome": "Motor Abelha 7",
+          "papel": "Controla órbita, pulso e sincronização da abelha 7",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 9,
+          "id": "motor-09-abelha-08",
+          "nome": "Motor Abelha 8",
+          "papel": "Controla órbita, pulso e sincronização da abelha 8",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 10,
+          "id": "motor-10-abelha-09",
+          "nome": "Motor Abelha 9",
+          "papel": "Controla órbita, pulso e sincronização da abelha 9",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 11,
+          "id": "motor-11-abelha-10",
+          "nome": "Motor Abelha 10",
+          "papel": "Controla órbita, pulso e sincronização da abelha 10",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 12,
+          "id": "motor-12-abelha-11",
+          "nome": "Motor Abelha 11",
+          "papel": "Controla órbita, pulso e sincronização da abelha 11",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 13,
+          "id": "motor-13-abelha-12",
+          "nome": "Motor Abelha 12",
+          "papel": "Controla órbita, pulso e sincronização da abelha 12",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 14,
+          "id": "motor-14-abelha-13",
+          "nome": "Motor Abelha 13",
+          "papel": "Controla órbita, pulso e sincronização da abelha 13",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 15,
+          "id": "motor-15-rgb",
+          "nome": "Motor RGB",
+          "papel": "Troca cores no ritmo da batida",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 16,
+          "id": "motor-16-absorcao",
+          "nome": "Motor Absorção",
+          "papel": "Puxa dados da colmeia a cada batida",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 17,
+          "id": "motor-17-injecao",
+          "nome": "Motor Injeção",
+          "papel": "Injeta na velocidade da luz nas 13 abelhas e nos 50559561 nanoboots",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 18,
+          "id": "motor-18-liberacao",
+          "nome": "Motor Liberação",
+          "papel": "Solta dados para colmeia toda",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 19,
+          "id": "motor-19-conhecimento",
+          "nome": "Motor Conhecimento",
+          "papel": "Guarda e distribui aprendizado",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 20,
+          "id": "motor-20-velocidade",
+          "nome": "Motor Velocidade",
+          "papel": "Controla lento e brilhante sem lag",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 21,
+          "id": "motor-21-sincronizacao",
+          "nome": "Motor Sincronização",
+          "papel": "Deixa tudo no mesmo tempo",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 22,
+          "id": "motor-22-particulas",
+          "nome": "Motor Partículas 0.3",
+          "papel": "Controla as 2600 + 169 fininhas",
+          "status": "ativo",
+          "tickLocal": "OK"
+        },
+        {
+          "n": 23,
+          "id": "motor-23-protecao",
+          "nome": "Motor Proteção",
+          "papel": "Não deixa travar nem cortar bordas",
+          "status": "ativo",
+          "tickLocal": "OK"
+        }
+      ],
+      "onde": [
+        "cryptoecrypto/WEB3.1 nano-coração.html/.css/.dll/.js/.json/.txt (raiz, 6 copias byte-identicas, blob e082e3192db34be69c4e722fbbf2353a1c949e2d, 203492 bytes; papel real: pagina HTML/React)"
+      ],
+      "estado": "implementados no codigo (E0/C0/z0), status ativo; ticks validados localmente 23/23 sem rede (mock window={}); operacional vivo 0, teste no navegador pendente; absorcao/injecao/liberacao sao contadores/flags locais, sem rede",
+      "contaDeclarada": {
+        "total": 50559561,
+        "porAbelha": 3889197,
+        "abelhas": 13,
+        "soma": "13 x 3889197 = 50559561"
+      },
+      "validacao": "2026-12-13: harness Node local executou cada tick isolado (23/23 OK) + coletivo z0 batidas 0..7; registro detalhado em web3.1/INVENTARIO-VIVO/coracao/"
+    },
+    {
+      "id": "nano-home",
+      "nome": "Motores NANO da home/harmony",
+      "motores": [
+        {
+          "nome": "NANO-MOTION",
+          "papel": "movimento-inteligente-desvio-morph"
+        },
+        {
+          "nome": "NANO-CHROMATIC",
+          "papel": "cor-pulso-brilho-aquoso"
+        },
+        {
+          "nome": "NANO-INTELLIGENCE",
+          "papel": "memoria-score-aprendizagem"
+        }
+      ],
+      "onde": [
+        "cryptoecrypto/WEB3.1 index.html (motores:[...cR], COLMEIA_FINAL_25MB)",
+        "cryptoecrypto/WEB3.1 harmony.dll (payload HTML, motores:[...])",
+        "cryptoecrypto/LUCY-DEFENDER harmony-bee.js / harmony.dll (mesma lista)"
+      ],
+      "estado": "declarados-e-presentes-no-codigo-da-home-publicada; comportamento visual da home (canvas, 1200 particulas, qualidade minima); nao sao processos independentes",
+      "validacao": "2026-12-13: os 3 nomes conferidos no index.html local (HEAD d899dc1f) e em harmony.dll lido via GitHub"
+    },
+    {
+      "id": "nanobee-cognitivos",
+      "nome": "13 motores cognitivos Nanobee",
+      "motores": [
+        "creativity/Criatividade",
+        "resilience/Resiliencia",
+        "memory/Memoria",
+        "learning/Aprendizagem",
+        "reasoning/Raciocinio",
+        "planning/Planejamento",
+        "perception/Percepcao",
+        "communication/Comunicacao",
+        "collaboration/Colaboracao",
+        "adaptation/Adaptacao",
+        "verification/Verificacao",
+        "security/Defesa e Seguranca",
+        "evolution/Evolucao"
+      ],
+      "onde": [
+        "cryptoecrypto/WEB3.1 assets/crypy-nanobee-cognition.v1.js (motorDefinitions, runMotor, motorStatus)",
+        "cryptoecrypto/WEB3.1 docs/MOTOR-COGNITIVO-LOCAL-NANOBEES.md",
+        "cryptoecrypto/WEB3.1 web3.1/assets/js/crypy-global-nav.js (carrega registry+cognition+swarm)",
+        "copias em HD-MATRIZ e LUCY-DEFENDER assets/crypy-nanobee-cognition.v1.js"
+      ],
+      "estado": "implementados deterministicos locais, sem rede; 13 tipos x 13 abelhas = 169 instancias base; topologia 2379 unidades x 13 = 30927 atribuicoes logicas lazy (materializedMotorObjects:0); aprendizagem/memoria exigem authorized:true",
+      "validacao": "2026-12-13: harness Node local executou runMotor(abe-13) nos 13 motores, 13/13 OK (learning com authorized:true; sem autorizacao bloqueia, como desenhado)"
+    },
+    {
+      "id": "agentes-provedor",
+      "nome": "13 motores de provedor dos agentes oficiais",
+      "motores": [
+        "alice->gemini",
+        "dola->groq",
+        "chat->openrouter",
+        "mini->cloudflare",
+        "nexus->cohere",
+        "svt->sambanova",
+        "union->nvidia-nim",
+        "hera->zai",
+        "cosmos->ovhcloud",
+        "bnb->kilocode",
+        "crypycoin->typhoon",
+        "icp->qwen",
+        "shiba-inu->cerebras"
+      ],
+      "onde": [
+        "cryptoecrypto/HD-MATRIZ crypy-server-bridge/src/model-runtime.js",
+        "cryptoecrypto/HD-MATRIZ crypy-server-bridge/src/free-ai-providers.js (DEFAULT_AGENT_PROVIDER_ASSIGNMENTS)",
+        "cryptoecrypto/HD-MATRIZ crypy-server-bridge/src/colmeia-training.js (preflight ALL_13, 10 exercicios)"
+      ],
+      "estado": "implementados em codigo, nenhum verificado por chamada real; status awaiting-provider-credentials sem modelo+credencial; execucao de agentes atras de flag/orcamento",
+      "decisaoSensei": "registrar credenciais de cada provedor no ambiente da hospedagem (nunca no repo/chat), definir modelo por agente, orcamento maximo e autorizar sair do bloqueio de execucao; backend canonico e hospedagem (Railway x Render) tambem pendentes"
+    },
+    {
+      "id": "declarados-nao-motores",
+      "nome": "Declarados na home que NAO sao motores (nao contar)",
+      "itens": [
+        "funcoes (12): MOVIMENTO_INTELIGENTE, TRANSFORMACAO_VISUAL, INTELIGENCIA_CROMATICA, COMUNICACAO, MEMORIA, APRENDIZAGEM, COOPERACAO, PERCEPCAO_VISUAL, AUTORGANIZACAO, EXPRESSAO, ADAPTACAO, EVOLUCAO",
+        "especiais (6): NANO-CLONE, NANO-MORPH, NANO-SHIELD, NANO-TELEPORT, NANO-SYMPHONY, NANO-CREATOR",
+        "kz=23: orbitais visuais por abelha (13x23), nao motores",
+        "crypy-game-engine.* / baby-graphics-engine.js: arquivos engine nomeados, papel de pagina/script a ligar pelo registro de ativos, nao motor cognitivo"
+      ],
+      "estado": "registrados para nao inflar a conta; habilidade declarada no HTML nao e agente executando"
+    }
+  ],
+  "divergenciaHistoricaResolvida": {
+    "textoOriginal": "Nenhuma fonte no codigo declara 23 motores. Encontrados: 3 motores NANO (home/harmony) + 13 motores cognitivos Nanobee (169 instancias base, 30927 atribuicoes logicas) + 13 motores de provedor dos agentes (model-runtime, aguardando credencial/orcamento). kz=23 na home = 23 orbitais visuais por abelha, nao motores. Nenhum motor inventado para fechar 23.",
+    "estado": "historico resolvido em 2026-12-13 pelo coracao vivo; mantido para nao apagar o registro da varredura inicial"
+  },
+  "regras": [
+    "nada apagado",
+    "main intocada: branch + PR draft",
+    "qualidade minima",
+    "canone GRUPO4 x GRUPO5 nao decidido aqui",
+    "ativacao so conta com teste/validacao"
+  ]
+}
