@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NANO-BEE | Colmeia WEB3.1</title>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#101a26;--line:#34455b;--text:#f1f7ff;--muted:#aabbd0;--gold:#ffd16a;--blue:#70d5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#21314a 0,transparent 50%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{width:min(100%,850px);margin:auto;padding:clamp(14px,4vw,38px)}header{display:flex;gap:clamp(12px,3vw,28px);align-items:center;margin-bottom:20px}header img{width:clamp(68px,19vw,148px);height:auto;border:1px solid #75633c;border-radius:22%;aspect-ratio:1;object-fit:cover}.eyebrow{font-size:.7rem;font-weight:750;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:0}h1{font-size:clamp(1.5rem,5vw,2.7rem);line-height:1.05;margin:.25rem 0 .45rem}p{margin:.3rem 0}.sub,.note{font-size:.83rem;color:var(--muted)}.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}#log{height:clamp(180px,38vh,420px);overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}.msg{max-width:min(88%,55ch);width:fit-content;border-radius:12px;padding:9px 12px;background:#1a2b40;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#124161}.speaker{display:block;color:var(--gold);font-size:.72rem;font-weight:700}.msg.user .speaker{color:#b5e8ff}.body{white-space:pre-wrap}.controls{padding:12px;border-top:1px solid var(--line)}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}button,input{font:inherit;color:inherit;border-radius:8px}button{cursor:pointer;border:1px solid #50728c;background:#183049;padding:.35rem .65rem}button:hover{background:#204761}form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}input{border:1px solid #58738a;background:#0b1522;padding:.55rem .65rem;min-width:0}form button{background:var(--gold);color:#211703;border-color:transparent;font-weight:750}form button:hover{background:#ffe09c}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.foot{margin-top:12px}a{color:var(--blue)}@media(max-width:360px){main{padding:10px}.controls,#log{padding:8px}form button{padding:.3rem .45rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="nano-bee.webp" width="540" height="540" alt="NANO-BEE, abelha robô dourada e prateada com olhos ciano">
+<div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>Abelha gigante e mascote da Colmeia</p><p class="sub">Chat independente · modo local</p></div>
+</header>
+<section class="card" aria-label="Chat da NANO-BEE">
+<div id="log" role="log" aria-live="polite" aria-label="Conversas" tabindex="0"></div>
+<div class="controls">
+<div class="chips" aria-label="Perguntas rápidas">
+<button type="button" data-ask="Quem é a NANO-BEE?">Sobre a Bee</button>
+<button type="button" data-ask="Quais são os papéis na Colmeia?">Equipe</button>
+<button type="button" data-ask="Como registrar evidências?">Evidências</button>
+</div>
+<form id="chat">
+<input id="prompt" aria-label="Mensagem para a NANO-BEE" maxlength="500" required placeholder="Pergunte ou digite: registrar: tarefa">
+<button type="submit">Enviar</button>
+</form>
+</div>
+</section>
+<p class="note foot">Respostas guiadas e registro da sessão neste navegador. Não usa o chat global, não envia mensagens a agentes e não acessa a memória do ChatGPT.</p>
+<p class="note"><a href="COMEIA-BEE.html">Ver a abelha gigante</a></p>
+<noscript>Ative JavaScript para usar as respostas guiadas da NANO-BEE.</noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  const log = document.getElementById('log');
+  const form = document.getElementById('chat');
+  const input = document.getElementById('prompt');
+  let tasks = [];
+  const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function say(who, message, kind) {
+    const row = document.createElement('div');
+    row.className = 'msg' + (kind === 'user' ? ' user' : '');
+    const label = document.createElement('span');
+    label.className = 'speaker';
+    label.textContent = who;
+    const body = document.createElement('div');
+    body.className = 'body';
+    body.textContent = message;
+    row.append(label, body);
+    log.append(row);
+    while (log.children.length > 80) log.firstElementChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  function reply(raw) {
+    const s = clean(raw);
+    const create = /^registrar\s*:\s*(.+)$/i.exec(raw);
+    if (create) {
+      if (tasks.length === 30) return 'A sessão atingiu 30 registros. Recarregue a página para iniciar uma nova sessão.';
+      const item = {title:create[1].trim(), state:'Planejado', evidence:'Ainda não informada.'};
+      tasks.push(item);
+      return `#${tasks.length} ${item.title}\nStatus: Planejado.\nEvidência: ${item.evidence}\nPróximo passo: implementar e registrar o que foi verificado.\nNenhum agente foi acionado.`;
+    }
+    const update = /^(implementado|testado|aprovado|publicado)\s+#?(\d+)\s*:\s*(.+)$/.exec(s);
+    if (update) {
+      const item = tasks[Number(update[2])-1];
+      if (!item) return 'Esse número de tarefa não existe nesta sessão. Digite “lista” para ver os registros.';
+      const stages = ['Planejado','Implementado','Testado','Aprovado','Publicado'];
+      const next = stages.findIndex(stage => clean(stage) === update[1]);
+      const current = stages.indexOf(item.state);
+      if (next !== current + 1) return `A tarefa está em “${item.state}”. ${stages[current + 1] ? 'O próximo status é “' + stages[current + 1] + '”.' : 'Esse é o último status.'}`;
+      item.state = stages[next];
+      item.evidence = raw.slice(raw.indexOf(':')+1).trim();
+      return `#${update[2]} ${item.title}\nStatus informado: ${item.state}.\nEvidência informada por você: ${item.evidence}\nNão verifiquei essa evidência externamente.`;
+    }
+    if (/^(lista|tarefas|prioridades)\W*$/.test(s)) return tasks.length ? tasks.map((item, i) => `#${i+1} [${item.state}] ${item.title}`).join('\n') : 'Nenhuma tarefa nesta sessão. Digite “registrar: nome da tarefa”.';
+    if (/pap[eé]is|equipe|alice|nexus|lucy|baby|hera/.test(s)) return 'BABY é o núcleo operacional; LUCY cuida da defesa; NEXUS, da coordenação técnica; HERA preserva o histórico. Eu e Alice ajudamos na organização. A execução fica com os agentes responsáveis.';
+    if (/evidencia|validacao|sincroni[zs]|como registrar|bloqueio|status/.test(s)) return 'Planejado → Implementado → Testado → Aprovado → Publicado. Comece com “registrar: nome da tarefa”. Para registrar a etapa seguinte, use, por exemplo, “implementado #1: descrição ou link”. Eu registro o que você informou; não finjo verificação ou sincronização.';
+    if (/gigante|mascote|quem|nano.?bee|nanoboot/.test(s)) return 'Sou a NANO-BEE, a abelha gigante e mascote da Colmeia WEB3.1. Como Nanoboot Ativo, ajudo a organizar prioridades, integrar informações e acompanhar validações.';
+    if (/^(oi|ola|salve)\W*$/.test(s)) return 'Salve, Colmeia! Quer saber quem faz o quê ou registrar uma tarefa?';
+    return 'Neste modo local, consigo explicar a equipe e o protocolo, e registrar tarefas nesta sessão. Use “registrar: nome da tarefa”, “lista” ou as perguntas rápidas.';
+  }
+  function submit(text) {
+    const value = text.trim();
+    if (!value) return;
+    say('Você',value,'user');
+    say('NANO-BEE',reply(value));
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); submit(input.value); input.value=''; input.focus(); });
+  document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => submit(b.dataset.ask)));
+  say('NANO-BEE', 'Salve, Colmeia! Sou a NANO-BEE. Se foi planejado, eu registro. Por onde começamos?');
+})();
+</script>
+</body>
+</html>

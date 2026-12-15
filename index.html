@@ -4080,17 +4080,36 @@ function closeSideMenusAfterSelection(){
     }
   });
 }
-function openInside(src){if(src==='index.html') src='about:blank'; view.src=src; document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on', b.dataset.src===src)); closeSideMenusAfterSelection();}
+const originalHomeContents = view.getAttribute('srcdoc');
+const homeMenuRoutes = {"notícias": "web3.1/CRYPY-NEWS/portal-crypy-news.html", "news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "crypy news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "home — index.html": "index.html", "início": "index.html", "♾️ home": "index.html", "home": "index.html", "crypy infinyt": "web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html", "crypy infinit": "web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html", "nft-collection": "web3.1/NFT-COLLECTION/nft-hub.html", "esquadrão das cores": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html", "crypy academy-web3.1": "web3.1/CRYPY-ACADEMY/academia.html", "crypy academy": "web3.1/CRYPY-ACADEMY/academia.html", "biografia": "web3.1/BIOGRAFIA/BIOGRAFIA.html", "museu digital": "web3.1/MUSEU-DIGITAL/museu-digital-live.html", "art-figure / marketplace": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html", "crypy games-desafio": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html", "baby i.a.": "web3.1/BABY-IA/baby-home.html", "baby live": "web3.1/BABY-IA/BABY LIVE.html", "crypy coin": "web3.1/CRYPY-COIN/Crypy-Coin.html", "white paper": "web3.1/WHITEPAPER/WHITEPAPER.html", "contato": "web3.1/CONTATO/CONTATO.html", "crypy-bee": "web3.1/CRYPY-BEE/BEEV13.html", "nano-bee — chat": "web3.1/CRYPY-BEE/NANO-BEE.html", "bee vfs manifest": "web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json", "configuração": "GRUPO-CONFIG.html", "abrir configuração": "GRUPO-CONFIG.html", "sentilenas": "web3.1/13-ia-sentinela.html"};
+const homeMenuPending = new Set(["social", "social-crypykut", "crypy-conect", "crypy-land", "crypykut", "crypy queen", "blockland", "crypy-shots", "temas", "tema atual", "+ tema 1", "+ tema 2", "+ tema 3"]);
+function menuLabel(label){return label.trim().replace(/\s+—\s+\d+\s*\/\s*9$/, '').toLowerCase();}
+function openInside(src, label=''){
+  const key=menuLabel(label);
+  const route=Object.hasOwn(homeMenuRoutes,key) ? homeMenuRoutes[key] : src;
+  if(homeMenuPending.has(key) || !route){
+    view.setAttribute('srcdoc', '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{font:16px system-ui;background:#080d14;color:#f1f7ff;padding:24px}</style><h1>Destino não verificado</h1><p>Esta caixa ainda não tem uma página pública confirmada.</p>');
+  }else if(route==='index.html'){
+    view.removeAttribute('src');
+    if(originalHomeContents!==null) view.setAttribute('srcdoc',originalHomeContents);
+    else view.setAttribute('src','about:blank');
+  }else{
+    view.removeAttribute('srcdoc');
+    view.setAttribute('src',route);
+  }
+  document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',menuLabel(b.textContent)===key));
+  closeSideMenusAfterSelection();
+}
 // CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
 const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
 const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} if(label==='home'){document.querySelectorAll('.layout > aside .box').forEach(box=>box.classList.add('open'));} openInside(src);}); tb.appendChild(b);});
+topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} if(label==='home'){document.querySelectorAll('.layout > aside .box').forEach(box=>box.classList.add('open'));} openInside(src,label);}); tb.appendChild(b);});
 const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
 const nav=document.getElementById('menuSite');
-menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0){b.classList.add('on'); b.disabled=true; b.setAttribute('aria-disabled','true'); b.title='Ação desativada para impedir espelhamento recursivo';} else {b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);});} nav.appendChild(b);});
+menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src,label);}); nav.appendChild(b);});
 const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
 const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src);}); se.appendChild(b);});
+social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src,n);}); se.appendChild(b);});
 
 // MENU AZUL: QUANTUM & BEE — atalhos para os ativos originais, sem mover/copiar arquivos.
 const rightMenu=document.createElement('aside');
@@ -4112,7 +4131,7 @@ function addRightSection(title, items){
     button.dataset.src=src;
     button.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
-      openInside(src);
+      openInside(src,label);
     });
     body.appendChild(button);
   });
@@ -4136,7 +4155,7 @@ addRightSection('INDEX — 13 PORTAIS',[
   ['CONFIGURAÇÃO','index.html']
 ]);
 const q='web3.1/CRYPY-QUANTUN/';
-addRightSection('QUANTUM & BEE',[]);
+addRightSection('QUANTUM & BEE',[['CRYPY QUANTUM',q+'CRYPY-QUANTUM.html'],['CRYPY-BEE','web3.1/CRYPY-BEE/BEEV13.html']]);
 addRightSection('QUANTUM — PAINÉIS',[
   ['CRYPY QUANTUM',''+q+'CRYPY-QUANTUM.html'],
   ['COLISOR SELADO',''+q+'CRYPY-COLISOR-SELADO.html'],
@@ -4153,8 +4172,13 @@ addRightSection('QUANTUM — CONFIGURAÇÕES',[
   ['QUANTUM SCIENCE DOSSIERS — JSON',''+q+'QUANTUM-SCIENCE-DOSSIERS.json'],
   ['SENTILENAS',''+q+'SENTILENAS']
 ]);
+for(const button of document.querySelectorAll('.layout > aside .box-body > button:not([data-src]):not([onclick]), .layout > aside .box-body:not([id]) > button[data-src="index.html"]')){
+  const label=button.textContent.trim();
+  button.addEventListener('click',()=>openInside(button.dataset.src,label));
+}
 const b='web3.1/CRYPY-BEE/BEE-CURSOR/';
 addRightSection('BEE — ENXAME PRINCIPAL',[
+  ['NANO-BEE — CHAT','web3.1/CRYPY-BEE/NANO-BEE.html'],
   ['LEGIONBEE — MOTOR JS',''+b+'LEGIONBEE.js'],
   ['LEGIONBEE — FICHA TÉCNICA',''+b+'LEGION-BEE-FICHA-TECNICA.json'],
   ['GRUPO 9 — HTML',''+b+'GRUPO9.html'],

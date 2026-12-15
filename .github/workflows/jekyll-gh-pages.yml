@@ -78,6 +78,51 @@ jobs:
             /web3.1/BEE-WEB3.1.html
             /web3.1/COMEIA-BEE-WEB3.1.html
             /web3.1/FUNDO OFICIAL/
+            /GRUPO-CONFIG.html
+            /vfs-manifest.json
+            /web3.1/13-ia-sentinela.html
+            /web3.1/CRYPY-BEE/NANO-BEE.html
+            /web3.1/CRYPY-BEE/nano-bee.webp
+            /web3.1/CRYPY-BEE/COMEIA-BEE.html
+            /web3.1/CRYPY-BEE/BEEV13.html
+            /web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html
+            /web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html
+            /web3.1/NFT-COLLECTION/nft-hub.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html
+            /web3.1/MUSEU-DIGITAL/museu-digital-live.html
+            /web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html
+            /web3.1/CRYPY-COIN/Crypy-Coin.html
+            /web3.1/WHITEPAPER/WHITEPAPER.html
+            /web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html
+            /web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html
+            /web3.1/CRYPY-QUANTUN/colisor-quantum.html
+            /web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html
+            /web3.1/CRYPY-QUANTUN/binarie-colisor.html
+            /web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html
+            /web3.1/CRYPY-QUANTUN/rgb-quantum.htm
+            /web3.1/CRYPY-QUANTUN/sinergia-quantum.html
+            /web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json
+            /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json
+            /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json
+            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANO-CLOCK.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-R.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
@@ -85,6 +130,61 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Verify NANO-BEE and menu routes in site artifact
+        shell: bash
+        run: |
+          while IFS= read -r route; do
+            if [[ ! -s "_site/$route" ]]; then
+              printf 'Missing menu destination: %s\n' "$route" >&2
+              exit 1
+            fi
+          done <<'ROUTES'
+          GRUPO-CONFIG.html
+          vfs-manifest.json
+          web3.1/13-ia-sentinela.html
+          web3.1/CRYPY-BEE/NANO-BEE.html
+          web3.1/CRYPY-BEE/nano-bee.webp
+          web3.1/CRYPY-BEE/COMEIA-BEE.html
+          web3.1/CRYPY-BEE/BEEV13.html
+          web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html
+          web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html
+          web3.1/NFT-COLLECTION/nft-hub.html
+          web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html
+          web3.1/MUSEU-DIGITAL/museu-digital-live.html
+          web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html
+          web3.1/CRYPY-COIN/Crypy-Coin.html
+          web3.1/WHITEPAPER/WHITEPAPER.html
+          web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html
+          web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html
+          web3.1/CRYPY-QUANTUN/colisor-quantum.html
+          web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html
+          web3.1/CRYPY-QUANTUN/binarie-colisor.html
+          web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html
+          web3.1/CRYPY-QUANTUN/rgb-quantum.htm
+          web3.1/CRYPY-QUANTUN/sinergia-quantum.html
+          web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json
+          web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json
+          web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json
+          web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANO-CLOCK.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-R.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
+          web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html
+          ROUTES
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
