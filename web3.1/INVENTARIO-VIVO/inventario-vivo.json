@@ -13,7 +13,7 @@
     "Proibido resumir ou pular algum módulo: cada módulo recebe tratamento completo."
   ],
   "escopo": "Colmeia inteira e todos os repositórios (WEB3.1, HD-MATRIZ, LUCY-DEFENDER), bloco a bloco.",
-  "versao": "INVENTARIO-VIVO/1.1",
+  "versao": "INVENTARIO-VIVO/1.2",
   "criadoEm": "2026-12-12",
   "atualizadoEm": "2026-12-13",
   "repositorio": "cryptoecrypto/WEB3.1",
@@ -322,6 +322,11 @@
       "data": "2026-12-13",
       "versao": "INVENTARIO-VIVO/1.1",
       "evento": "Ponte 1: formato fisico do registro de ativos/DLLs dividido em indice + partes por repositorio (escolha do Sensei apos HTTP 413 no arquivo unico). Mesmo conteudo e principio; nada apagado."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "INVENTARIO-VIVO/1.2",
+      "evento": "Ponte da Absorção Real registrada: conhecimento consultável (4.449 itens, 12/12 testes), motor 16 do coração com transporte local medido (4.443 itens, 6.174.648 bytes, 17/17) e memória por abelha no HD-MATRIZ atrás de flag (9/9). Operacional vivo continua 0 até navegador. Nada apagado."
     }
   ],
   "registroAtivosDlls": {
@@ -426,5 +431,29 @@
     },
     "proximaPonteSugerida": "records.* do GRUPO5 (adaptador POST /actions), apos decisao de backend canonico/hospedagem/autenticacao/persistencia.",
     "nota": "Registro detalhado item a item no indice apontado e nas partes listadas (itens por repositorio + grupos de duplicata, cada parte abaixo de ~850 KB; o arquivo unico de 7,2 MB foi recusado no push, HTTP 413); este inventario central guarda o resumo e o ponteiro, sem copia desnecessaria."
+  },
+  "ponteAbsorcaoReal": {
+    "arquivo": "web3.1/INVENTARIO-VIVO/absorcao/absorcao-real.json",
+    "pasta": "web3.1/INVENTARIO-VIVO/absorcao/",
+    "autorizacaoSensei": "Começa a ponte da absorção real (2026-12-13)",
+    "consulta": {
+      "itensIndexados": 4449,
+      "palavrasChaveOcorrencias": 386,
+      "testes": "12/12 locais verdes"
+    },
+    "absorcaoCoracao": {
+      "itensMedidos": 4443,
+      "bytesTransportados": 6174648,
+      "testes": "17/17 harness local",
+      "navegador": "pendente"
+    },
+    "memoriaPorAbelha": {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "abelhas": 13,
+      "testes": "9/9 contrato local",
+      "flag": "desligada por padrão"
+    },
+    "operacionalVivoComprovado": 0,
+    "nota": "Transporte local medido e consulta provada; contagem declarada do coração não vira execução comprovada."
   }
 }

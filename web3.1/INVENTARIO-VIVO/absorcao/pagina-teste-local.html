@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absorção Real do Coração — teste local medido</title>
+<style>
+  body{background:#000;color:#d8ffe4;font-family:system-ui,sans-serif;margin:16px;line-height:1.45}
+  h1{font-size:18px;color:#55d98b} code{color:#9dffc4} button{background:#062b16;color:#d8ffe4;border:1px solid #55d98b;border-radius:8px;padding:8px 14px;margin-right:8px}
+  table{border-collapse:collapse;margin-top:12px} td{border:1px solid #1d4d30;padding:4px 10px} td:first-child{color:#9dffc4}
+  .nota{max-width:640px;color:#b7d9c2;font-size:14px}
+</style>
+</head>
+<body>
+<h1>💚 Absorção Real do Coração — transporte medido (teste local)</h1>
+<p class="nota">Esta página NÃO é a página do coração. Ela só prova, no navegador, o módulo
+<code>absorcao-real.js</code> lendo de verdade o índice do inventário por fetch relativo,
+em lotes pequenos a cada batida (72 BPM). O número exibido é <b>medido</b>:
+itens do inventário lidos e conferidos — não é a conta declarada de 50.559.561 nanoboots.</p>
+<p>
+  <button id="btn">▶ iniciar absorção</button>
+  <button id="btnForcar">forçar passagem completa</button>
+</p>
+<table>
+  <tr><td>itens conhecidos (medido)</td><td id="conhecidos">0</td></tr>
+  <tr><td>novos / alterados / inalterados / removidos</td><td id="classificacao">–</td></tr>
+  <tr><td>bytes transportados</td><td id="bytes">0</td></tr>
+  <tr><td>ciclos (batidas) / erros</td><td id="ciclos">0 / 0</td></tr>
+  <tr><td>último ciclo</td><td id="ultimo">–</td></tr>
+  <tr><td>progresso da passagem</td><td id="progresso">–</td></tr>
+</table>
+<p class="nota">Como rodar: sirva a raiz do repositório WEB3.1 por HTTP local
+(<code>python3 -m http.server</code> dentro dela) e abra
+<code>/web3.1/INVENTARIO-VIVO/absorcao/pagina-teste-local.html</code>.
+Abrir por <code>file://</code> não funciona: o navegador bloqueia fetch de arquivo local.</p>
+
+<script src="absorcao-real.js"></script>
+<script>
+  // Índice real registrado localmente (caminho relativo a esta página).
+  var absorvedor = window.CRPY_ABSORCAO_REAL.criarAbsorvedor({
+    urlIndice: '../registro-ativos-dlls.json',
+    loteMax: 64,            // qualidade mínima
+    orcamentoMs: 4,
+    intervaloIndiceMs: 60000,
+    aoCiclo: function (r, e) {
+      document.getElementById('conhecidos').textContent = e.itensConhecidos;
+      document.getElementById('classificacao').textContent =
+        e.totalNovos + ' / ' + e.totalAlterados + ' / ' + e.totalInalterados + ' / ' + e.totalRemovidos;
+      document.getElementById('bytes').textContent = e.bytesTransportados;
+      document.getElementById('ciclos').textContent = e.ciclos + ' / ' + e.erros;
+      document.getElementById('ultimo').textContent =
+        r.itensLidos + ' itens, ' + r.bytesTransportados + ' bytes, ' + r.ms + ' ms' +
+        (r.erro ? ' — ERRO: ' + r.erro : '') + (r.semMudancaIndice ? ' — índice sem mudança' : '');
+      document.getElementById('progresso').textContent = e.progressoPassagem
+        ? e.progressoPassagem.vistos + ' / ' + e.progressoPassagem.esperado
+        : 'passagem concluída (' + e.passagensConcluidas + ')';
+    }
+  });
+  var ligado = false;
+  document.getElementById('btn').onclick = function () {
+    ligado = !ligado;
+    this.textContent = ligado ? '⏸ parar' : '▶ iniciar absorção';
+    if (ligado) absorvedor.iniciar(833); else absorvedor.parar();
+  };
+  document.getElementById('btnForcar').onclick = function () { absorvedor.forcarPassagem(); };
+</script>
+</body>
+</html>
