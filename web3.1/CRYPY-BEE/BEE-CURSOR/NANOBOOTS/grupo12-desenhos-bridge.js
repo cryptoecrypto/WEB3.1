@@ -4,6 +4,17 @@
 (function(root){
  "use strict";
  const PALETTES=["#FFD700","#FF2D2D","#E8E8E8","#FF69B4","#FF8C00","#00FF7F","#00FFFF","#2D7DFF","#FF00FF","#9B30FF","#FFC300","#00FFAA","#00FF41"];
+ let lastExternal=null,externalAt=0;
+ if(typeof BroadcastChannel!=="undefined"){
+  try{const channel=new BroadcastChannel("crypy-grupo12-desenhos");
+   channel.onmessage=function(event){const d=event.data;
+    if(d&&d.type==="CRYPY_GRUPO12_DESENHO"&&d.version===1&&Array.isArray(d.points)&&d.points.length<=6000){
+      lastExternal=d;externalAt=Date.now();
+    }
+   };
+  }catch(e){}
+ }
+ const getExternal=()=>Date.now()-externalAt<15000?lastExternal:null;
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
  function shape(type,t,params){
@@ -60,5 +71,5 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice()};
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal};
 })(typeof window!=="undefined"?window:globalThis);
