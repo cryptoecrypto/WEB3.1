@@ -30,7 +30,14 @@
 </form>
 </div>
 </section>
-<p class="note foot">Memória pública com fontes verificadas no GitHub e registros locais desta sessão. Não é busca ao vivo, não usa o chat global e não confirma recebimento pelos núcleos.</p>
+<section class="card controls" aria-labelledby="g12-memory-title">
+<h2 id="g12-memory-title">Memória do Grupo 12</h2>
+<p>Registre um desenho de 6.000 pontos, com fonte, versão e confirmação do Grupo 12. O último desenho confirmado é exibido uma vez pelo enxame da HOME ao ficar em repouso, sem substituir os outros desenhos.</p>
+<p class="note">Piloto neste navegador. Não sincroniza outros dispositivos.</p>
+<button id="g12-memory-save" type="button">Registrar e enviar um desenho</button>
+<p id="g12-memory-status" class="note" role="status">Consultando memória local…</p>
+</section>
+<p class="note foot">Memória pública com fontes verificadas no GitHub e registros locais desta sessão. Não é busca ao vivo nem usa o chat global. A confirmação de desenhos vale só para o piloto local do Grupo 12.</p>
 <p class="note"><a href="COMEIA-BEE.html">Ver a abelha gigante</a></p>
 <noscript>Ative JavaScript para usar as respostas guiadas da NANO-BEE.</noscript>
 </main>
@@ -110,6 +117,57 @@
   form.addEventListener('submit', e => { e.preventDefault(); submit(input.value); input.value=''; input.focus(); });
   document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => submit(b.dataset.ask)));
   say('NANO-BEE', 'Salve, Colmeia! Sou a NANO-BEE. Se foi planejado, eu registro. Por onde começamos?');
+})();
+</script>
+<script src="BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js"></script>
+<script>
+(() => {
+ "use strict";
+ const btn=document.getElementById("g12-memory-save");
+ const output=document.getElementById("g12-memory-status");
+ const mem=window.CRYPY_GRUPO12_DESENHOS?.memory;
+ const url=new URL("BEE-CURSOR/NANOBOOTS/GRUPO12.html?memoria=1",location.href);
+ const empty="Nenhum desenho confirmado neste navegador.";
+ function show(saved){
+  if(!saved){output.textContent=empty;return}
+  const {record,receipt}=saved;
+  output.textContent="Confirmado pelo Grupo 12 · imagem #"+record.frame.image+
+    " · protocolo v"+record.schema+" · registro "+record.id+
+    " · SHA-256 "+record.digest+" · "+new Date(receipt.receivedAt).toLocaleString("pt-BR")+".";
+ }
+ if(!mem){output.textContent="A memória local não está disponível.";btn.disabled=true;return}
+ btn.disabled=true;
+ mem.restored().then(show,()=>{output.textContent="Não consegui consultar a memória local."})
+   .finally(()=>{btn.disabled=false});
+ btn.addEventListener("click",async()=>{
+  btn.disabled=true;output.textContent="Carregando o Grupo 12…";
+  const worker=document.createElement("iframe");
+  worker.hidden=true;worker.title="Grupo 12: piloto de memória";
+  // Same-origin only. The worker does not navigate the HOME or open another tab.
+  try{
+   const group=await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(new Error("Tempo de espera do Grupo 12 esgotado.")),15000);
+    worker.addEventListener("load",()=>{
+     clearTimeout(timeout);
+     try{
+      const runtime=worker.contentWindow;
+      const api=runtime?.CRYPY_GRUPO12_PILOTO;
+      if(runtime?.location.href!==url.href||!api)throw new Error("Grupo 12 não iniciou o piloto.");
+      resolve(api);
+     }catch(e){reject(e)}
+    },{once:true});
+    worker.src=url.href;document.body.append(worker);
+   });
+   const id=await mem.register(group.capturar());
+   output.textContent="Registrado pela NANO-BEE. Aguardando confirmação do Grupo 12…";
+   const receipt=await group.confirmar(id);
+   const saved=await mem.restored();
+   if(!saved||receipt.id!==id||saved.receipt.id!==id||saved.receipt.digest!==receipt.digest)
+    throw new Error("O Grupo 12 não confirmou esta versão.");
+   show(saved);
+  }catch(e){output.textContent="Não confirmado: "+(e?.message||"falha na memória local.");}
+  finally{worker.remove();btn.disabled=false;}
+ });
 })();
 </script>
 </body>

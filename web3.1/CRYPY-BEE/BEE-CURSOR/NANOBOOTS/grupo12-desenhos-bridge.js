@@ -162,10 +162,80 @@
   projectedFrame=readFrame({...frame,points});
   return projectedFrame;
  }
+ // Piloto NANO-BEE → Grupo 12. Um padrão confirmado por navegador; sem servidor.
+ const pendingKey="crypy:bee:g12:pending:v1", savedKey="crypy:bee:g12:confirmed:v1";
+ const maxMemoryBytes=260000;
+ const g12Path=(url)=>url.pathname.endsWith("/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html");
+ const isPilotGroup=()=>{try{const url=new URL(root.location.href);return g12Path(url)&&url.searchParams.get("memoria")==="1"}catch{return false}};
+ const isBee=()=>root.location?.pathname?.endsWith("/CRYPY-BEE/NANO-BEE.html");
+ const isHome=()=>typeof scriptUrl==="string"&&!!root.document?.getElementById("view")&&/\/(?:index\.html)?$/.test(root.location.pathname);
+ function getStorage(key){const v=root.localStorage.getItem(key);return v&&v.length<=maxMemoryBytes?v:null}
+ function validOffer(offer){
+  if(!offer||offer.schema!==1||offer.publisher!=="NANO-BEE"||offer.recipient!=="GRUPO12"||
+     !/^[0-9a-f-]{36}$/.test(offer.id||"")||!Number.isSafeInteger(offer.createdAt)||offer.createdAt<1||
+     !/^[0-9a-f]{64}$/.test(offer.digest||""))return null;
+  const frame=readFrame(offer.frame);if(!frame)return null;
+  return {schema:1,publisher:"NANO-BEE",recipient:"GRUPO12",id:offer.id,createdAt:offer.createdAt,digest:offer.digest,frame};
+ }
+ async function hashOffer(offer){
+  const wire=JSON.stringify([offer.id,offer.createdAt,offer.frame]);
+  const result=await root.crypto.subtle.digest("SHA-256",new TextEncoder().encode(wire));
+  return Array.from(new Uint8Array(result),x=>x.toString(16).padStart(2,"0")).join("");
+ }
+ const parse=value=>{try{return JSON.parse(value)}catch{return null}};
+ async function verified(offer){
+  const record=validOffer(offer);
+  return record&&await hashOffer(record)===record.digest?record:null;
+ }
+ function setExact(key,text){
+  if(text.length>maxMemoryBytes)throw new Error("Padrão maior que o limite local.");
+  root.localStorage.setItem(key,text);
+  if(getStorage(key)!==text)throw new Error("O navegador não confirmou a gravação.");
+ }
+ async function register(frame){
+  if(!isBee())throw new Error("Este registro precisa vir da NANO-BEE.");
+  frame=readFrame(frame);if(!frame)throw new Error("Grupo 12 não forneceu os 6.000 pontos válidos.");
+  const offer={schema:1,publisher:"NANO-BEE",recipient:"GRUPO12",id:root.crypto.randomUUID(),createdAt:Date.now(),frame};
+  offer.digest=await hashOffer(offer);
+  setExact(pendingKey,JSON.stringify(offer));
+  return offer.id;
+ }
+ async function receive(id){
+  if(!isPilotGroup())throw new Error("Recebimento restrito ao Grupo 12 do piloto.");
+  const wire=getStorage(pendingKey), offered=await verified(parse(wire));
+  if(!offered||offered.id!==id||getStorage(pendingKey)!==wire)throw new Error("Versão inválida ou substituída antes do recebimento.");
+  const receipt={recipient:"GRUPO12",receivedAt:Math.max(Date.now(),offered.createdAt),digest:offered.digest,id:offered.id,points:offered.frame.points.length};
+  setExact(savedKey,JSON.stringify({offer:offered,receipt}));
+  if(getStorage(pendingKey)===wire)root.localStorage.removeItem(pendingKey);
+  return receipt;
+ }
+ async function restored(){
+  const saved=parse(getStorage(savedKey));
+  if(!saved)return null;
+  const r=saved.receipt, record=await verified(saved.offer);
+  if(!record||!r||r.id!==record.id||r.digest!==record.digest||r.recipient!=="GRUPO12"||r.points!==6000||
+     !Number.isSafeInteger(r.receivedAt)||r.receivedAt<record.createdAt)return null;
+  return {record,receipt:r};
+ }
+ let remembered=null,replayedId=null,check=0;
+ async function hydrate(){
+  const current=++check;
+  try{const saved=await restored();if(current===check)remembered=saved?.record??null}
+  catch{if(current===check)remembered=null}
+ }
+ if(isHome()){
+  void hydrate();
+  root.addEventListener("storage",e=>{if(e.key===savedKey||e.key===null)void hydrate()});
+ }
+ const memory=Object.freeze({register,receive,restored,lastReplay:()=>replayedId});
  const getExternal=()=>{
   const idle=now()-lastMove;
   if(scriptUrl&&idle>=3000){
    const elapsed=idle-3000;
+   if(remembered&&remembered.id!==replayedId){
+    const restoredFrame=projectFrame(remembered.frame,elapsed);
+    if(restoredFrame){replayedId=remembered.id;return restoredFrame}
+   }
    // Alterna hologramas e fotografias originais, sem perder o álbum.
    if(Math.floor(elapsed/8000)%4===3){void loadAlbum();if(albumFrame)return projectFrame(albumFrame,elapsed)}
    return tokenHologram(elapsed)||hologram(elapsed);
@@ -230,6 +300,6 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal};
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory};
 })(typeof window!=="undefined"?window:globalThis);
 

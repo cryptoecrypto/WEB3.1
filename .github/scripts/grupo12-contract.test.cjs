@@ -23,6 +23,7 @@ assert.equal(channel.name,"crypy-grupo12-desenhos");
 assert.equal(api.getExternal(),null);
 const envelope={type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:1,
                 logicalPopulation:299169,points:Array.from({length:6000},()=>[450,300,"#ffc400"])};
+advance(3000); // Live external drawings are exposed only once the cursor rests.
 channel.onmessage({origin,data:envelope});
 const received=api.getExternal();
 assert.equal(received.points.length,6000);
@@ -31,6 +32,7 @@ assert(Object.isFrozen(received.points[0]));
 envelope.points[0][0]=0;
 assert.equal(received.points[0][0],450);
 advance(10000);
+const sameTick=api.getExternal(); // Projection changes with time even without a new frame.
 for(const data of [
   {...envelope,version:2}, {...envelope,image:0}, {...envelope,source:"OTHER"},
   {...envelope,points:envelope.points.slice(1)},
@@ -38,10 +40,10 @@ for(const data of [
   {...envelope,points:[[451,300,"yellow"],...envelope.points.slice(1)]},
 ]){
   channel.onmessage({origin,data});
-  assert.strictEqual(api.getExternal(),received);
+  assert.strictEqual(api.getExternal(),sameTick);
 }
 channel.onmessage({origin:"https://example.invalid",data:envelope});
-assert.strictEqual(api.getExternal(),received);
+assert.strictEqual(api.getExternal(),sameTick);
 advance(5000);
 assert.equal(api.getExternal(),null);
 assert.equal(receiver("null").channel,undefined);
