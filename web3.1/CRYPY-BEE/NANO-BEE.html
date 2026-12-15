@@ -13,12 +13,13 @@
 <main>
 <header>
 <img src="nano-bee.webp" width="540" height="540" alt="NANO-BEE, abelha robô dourada e prateada com olhos ciano">
-<div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>Abelha gigante e mascote da Colmeia</p><p class="sub">Chat independente · modo local</p></div>
+<div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>A abelha gigante que dá vida à Colmeia</p><p class="sub">Chat independente · memória pública</p></div>
 </header>
 <section class="card" aria-label="Chat da NANO-BEE">
 <div id="log" role="log" aria-live="polite" aria-label="Conversas" tabindex="0"></div>
 <div class="controls">
 <div class="chips" aria-label="Perguntas rápidas">
+<button type="button" data-ask="memória: qual o BPM do relógio?">Consultar memória</button>
 <button type="button" data-ask="Quem é a NANO-BEE?">Sobre a Bee</button>
 <button type="button" data-ask="Quais são os papéis na Colmeia?">Equipe</button>
 <button type="button" data-ask="Como registrar evidências?">Evidências</button>
@@ -29,10 +30,11 @@
 </form>
 </div>
 </section>
-<p class="note foot">Respostas guiadas e registro da sessão neste navegador. Não usa o chat global, não envia mensagens a agentes e não acessa a memória do ChatGPT.</p>
+<p class="note foot">Memória pública com fontes verificadas no GitHub e registros locais desta sessão. Não é busca ao vivo, não usa o chat global e não confirma recebimento pelos núcleos.</p>
 <p class="note"><a href="COMEIA-BEE.html">Ver a abelha gigante</a></p>
 <noscript>Ative JavaScript para usar as respostas guiadas da NANO-BEE.</noscript>
 </main>
+<script type="application/json" id="bee-knowledge">{"schema":1,"records":[{"id":"clock","title":"Relógio e sincronização","text":"O NANO-CLOCK define 72 BPM. A ponte usa BroadcastChannel dentro da mesma origem; o código registra cloudConnected: false. Isso não comprova sincronização em nuvem.","repo":"LOGO-OFICIAL","path":"CLOCK.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"e339e066321ab09e969dbb5d469d0b90bcbd85d9","keywords":["pulso","relógio","clock","bpm","frequência","sincronização","batimento"]},{"id":"beev13","title":"BEEV13, enxame do WEB3.1","text":"O arquivo público BEEV13.html está na pasta CRYPY-BEE do WEB3.1.","repo":"WEB3.1","path":"web3.1/CRYPY-BEE/BEEV13.html","commit":"f018cd465feb928d06c9dcb0437acf833f5c7d32","blob":"62d1922423441151602031073507d90e7efcdce4","keywords":["beev13","enxame","web3.1","cursor"]},{"id":"comeia-bee","title":"COMEIA-BEE, abelha gigante","text":"COMEIA-BEE.html é a página pública da abelha gigante no LOGO-OFICIAL. A existência do HTML não confirma um processo de memória em execução.","repo":"LOGO-OFICIAL","path":"COMEIA-BEE.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"8b0430fa2fdc66b33b3093de2db5799eafef11d8","keywords":["colmeia","comeia-bee","abelha gigante","mascote","logo-oficial"]}]}</script>
 <script>
 (() => {
   'use strict';
@@ -41,6 +43,19 @@
   const input = document.getElementById('prompt');
   let tasks = [];
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const knowledge = JSON.parse(document.getElementById('bee-knowledge').textContent);
+
+  function memory(query) {
+    const words = s => clean(s).match(/[a-z0-9]+/g) || [];
+    const q = new Set(words(query).filter(w => w.length > 2 && !['qual','que','tem','sobre','como','busca','procura','uma','dos','das','nos','nas','pode','onde'].includes(w)));
+    const ranked = knowledge.records.map(item => {
+      const terms = new Set(words(item.keywords.join(' ')+' '+item.title));
+      return {item, rank:[...q].filter(w=>terms.has(w)).length};
+    }).filter(x=>x.rank).sort((a,b)=>b.rank-a.rank || a.item.id.localeCompare(b.item.id)).slice(0,2);
+    if (!ranked.length) return 'Não encontrei essa informação na memória pública. Posso responder sobre relógio, BEEV13 ou abelha gigante. Não consultei fontes privadas nem fiz uma busca ao vivo.';
+    return ranked.map(({item}) => item.title+'\n'+item.text+'\nFonte: cryptoecrypto/'+item.repo+'/'+item.path+'\nCommit: '+item.commit).join('\n\n');
+  }
+
   function say(who, message, kind) {
     const row = document.createElement('div');
     row.className = 'msg' + (kind === 'user' ? ' user' : '');
@@ -57,6 +72,8 @@
   }
   function reply(raw) {
     const s = clean(raw);
+    const query = /^memoria\s*:\s*/.exec(s);
+    if (query) return memory(raw.slice(raw.indexOf(':')+1));
     const create = /^registrar\s*:\s*(.+)$/i.exec(raw);
     if (create) {
       if (tasks.length === 30) return 'A sessão atingiu 30 registros. Recarregue a página para iniciar uma nova sessão.';
@@ -77,11 +94,12 @@
       return `#${update[2]} ${item.title}\nStatus informado: ${item.state}.\nEvidência informada por você: ${item.evidence}\nNão verifiquei essa evidência externamente.`;
     }
     if (/^(lista|tarefas|prioridades)\W*$/.test(s)) return tasks.length ? tasks.map((item, i) => `#${i+1} [${item.state}] ${item.title}`).join('\n') : 'Nenhuma tarefa nesta sessão. Digite “registrar: nome da tarefa”.';
+    if (/\b(bpm|beev13|nano-clock|clock|relogio)\b/.test(s)) return memory(raw);
     if (/pap[eé]is|equipe|alice|nexus|lucy|baby|hera/.test(s)) return 'BABY é o núcleo operacional; LUCY cuida da defesa; NEXUS, da coordenação técnica; HERA preserva o histórico. Eu e Alice ajudamos na organização. A execução fica com os agentes responsáveis.';
     if (/evidencia|validacao|sincroni[zs]|como registrar|bloqueio|status/.test(s)) return 'Planejado → Implementado → Testado → Aprovado → Publicado. Comece com “registrar: nome da tarefa”. Para registrar a etapa seguinte, use, por exemplo, “implementado #1: descrição ou link”. Eu registro o que você informou; não finjo verificação ou sincronização.';
     if (/gigante|mascote|quem|nano.?bee|nanoboot/.test(s)) return 'Sou a NANO-BEE, a abelha gigante e mascote da Colmeia WEB3.1. Como Nanoboot Ativo, ajudo a organizar prioridades, integrar informações e acompanhar validações.';
     if (/^(oi|ola|salve)\W*$/.test(s)) return 'Salve, Colmeia! Quer saber quem faz o quê ou registrar uma tarefa?';
-    return 'Neste modo local, consigo explicar a equipe e o protocolo, e registrar tarefas nesta sessão. Use “registrar: nome da tarefa”, “lista” ou as perguntas rápidas.';
+    return 'Consigo consultar a memória pública, explicar a equipe ou registrar tarefas nesta sessão. Use “memória: assunto” ou “registrar: nome da tarefa”.';
   }
   function submit(text) {
     const value = text.trim();
