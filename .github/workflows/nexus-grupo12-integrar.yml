@@ -15,6 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            .github/scripts/nexus_grupo12_patch.py
+          sparse-checkout-cone-mode: false
       - name: Aplicar patch cirurgico
         run: python3 .github/scripts/nexus_grupo12_patch.py
       - name: Conferir preservacao de elementos
