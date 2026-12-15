@@ -8,7 +8,8 @@ attribute float seed;
 attribute vec2 extra0,extra1;
 uniform vec2 dimensions;
 uniform float growth,beat,adaptiveState;
-uniform float t,mixShape,aspect,px,haloPass;
+uniform float t,mixShape,aspect,px;
+uniform mediump float haloPass;
 varying vec3 rgb;
 varying float light,scan,opacity,edge,sweep;
 void main(){
@@ -52,7 +53,8 @@ const fragment=`
 precision mediump float;
 varying vec3 rgb;
 varying float light,scan,opacity,edge,sweep;
-uniform float gain,haloPass;
+uniform float gain;
+uniform mediump float haloPass;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
  if(d>=1.)discard;
