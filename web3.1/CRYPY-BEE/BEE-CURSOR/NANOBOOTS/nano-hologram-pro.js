@@ -10,7 +10,7 @@ varying vec3 rgb;
 varying float light,scan,opacity;
 void main(){
  vec3 p=mix(p0,p1,mixShape);
- vec3 a=vec3(.29+t*.23,t*.68,.16+t*.14);
+ vec3 a=vec3(.19+t*.11,t*.39,.08+t*.09);
  float cx=cos(a.x),sx=sin(a.x),cy=cos(a.y),sy=sin(a.y),cz=cos(a.z),sz=sin(a.z);
  p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
@@ -18,7 +18,7 @@ void main(){
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
  gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
- gl_PointSize=clamp(px*(.9+1.6*seed)*perspective,1.,7.);
+ gl_PointSize=clamp(px*(1.1+1.9*seed)*perspective,1.,7.);
  rgb=mix(c0,c1,mixShape);
  light=clamp(.53+.38*p.z,.27,.88);
  scan=.83+.17*sin(39.*p.y-t*3.8);
@@ -51,7 +51,7 @@ function start(o){
  panel.id="nano-hologram-pro";
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
- panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:transparent";
+ panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
  doc.body.append(panel);
  let gl=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
