@@ -35,8 +35,8 @@ void main(){
  float core=1.-smoothstep(.05,.52,d);
  float halo=(1.-d)*(1.-d);
  vec3 tone=rgb*.86+vec3(.04,.105,.14);
- vec3 luminous=tone*(.63+light)+core*.13;
- float alpha=(core*.54+halo*.23)*scan*opacity*gain;
+ vec3 luminous=tone*(1.0+light)+core*.09;
+ float alpha=(core*.72+halo*.28)*scan*opacity*gain;
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -51,7 +51,7 @@ function start(o){
  panel.id="nano-hologram-pro";
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
- panel.style.cssText="position:fixed;z-index:23;pointer-events:none;background:transparent";
+ panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:transparent";
  doc.body.append(panel);
  let gl=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
@@ -60,13 +60,13 @@ function start(o){
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,fps:Math.round(fps)}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  function enabled(){
-  return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
+  return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
  }
  function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT)}
  function stop(){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
-  frame=0;active=false;panel.hidden=true;clear();last=0;
+  frame=0;if(active)clear();active=false;panel.hidden=true;last=0;
  }
  function arm(){
   stop();
@@ -106,7 +106,7 @@ function start(o){
     });
     gl.uniform1f(u.t,elapsed/1000);gl.uniform1f(u.mixShape,dt);gl.uniform1f(u.aspect,panel.width/panel.height);
     gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/420,1,2.1));
-    gl.uniform1f(u.gain,fade*cap(26000/level,.34,.82));
+    gl.uniform1f(u.gain,fade*cap(39000/level,.50,.98));
     clear();gl.drawArrays(gl.POINTS,0,level);
    };
    return true;
@@ -201,6 +201,8 @@ function start(o){
  doc.addEventListener("visibilitychange",touch);
  view.addEventListener("load",relayout);
  new MutationObserver(touch).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
+ const menus=new MutationObserver(touch);
+ doc.querySelectorAll(".layout > aside").forEach(menu=>menus.observe(menu,{attributes:true,attributeFilter:["class"]}));
  reduced?.addEventListener?.("change",touch);
  root.addEventListener("pagehide",e=>{disposed=!e.persisted;stop()});
  root.addEventListener("pageshow",touch);
