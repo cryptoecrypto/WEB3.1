@@ -1,0 +1,56 @@
+{
+ "titulo": "Rodada reconhecer, classificar e validar operacional — 2026-12-13",
+ "regraSensei": "Só vale ligando todas: todas as DLLs/ativos e todos os nanoboots.",
+ "totalGeral": 4163871,
+ "ligadasAntes": 4150420,
+ "ligadasNestaRodada": 6667,
+ "ligadasDepois": 4157087,
+ "faltamDepois": 6784,
+ "percentualEstruturalDeclarado": 99.8371,
+ "camadas": {
+  "itens": {
+   "total": 4443,
+   "ligadas": 4250,
+   "faltam": 193
+  },
+  "familiaNanobootsInferida": {
+   "total": 270231,
+   "ligadas": 263640,
+   "faltam": 6591
+  },
+  "homeDeclarada": {
+   "total": 3889197,
+   "ligadas": 3889197,
+   "faltam": 0
+  }
+ },
+ "faltamPorMotivo": {
+  "decisaoSensei": 6671,
+  "ponteFuturaSonda": 18,
+  "quarentena": 95,
+  "detalhe": "decisão: 73 .tsx itens + 6.591 App.tsx família + 7 compactados; sonda: 18 desconhecidos aguardando leitura segura pós-429; quarentena: 89 confirmados/prováveis anteriores + 6 propostos aguardando magic MZ"
+ },
+ "operacional": {
+  "vivoComprovado": 0,
+  "localParseDentroDoUniverso": 9,
+  "falhasAmostra": 2,
+  "naoTestadosAmostraBloqueio429": 54,
+  "nota": "9 é subconjunto já ligado estruturalmente; não soma ao total e não extrapola"
+ },
+ "ligacaoNova": {
+  "itens": 76,
+  "legionFamiliaInferida": 6591,
+  "nivel": "estrutural/catálogo; legion.dll é payload HTML fragmento, não DLL nativa; scripts Windows catalogados sem executar"
+ },
+ "decisoesSensei": [
+  "cânone/build .tsx/App.tsx (6.664)",
+  "inspeção somente leitura dos 7 compactados",
+  "backend canônico+hospedagem+persistência/auth records.*",
+  "cânone GRUPO4×GRUPO5 e cópias canônicas",
+  "token NEXUS/worker/provedor/orçamento",
+  "BABY LIVE backend/OAuth/moderação",
+  "PWA/menu com NEXUS",
+  "workflows que escrevem/deployam",
+  "destino/procedência/licença dos 89 + confirmar/destino dos 6 quarentena propostos"
+ ]
+}

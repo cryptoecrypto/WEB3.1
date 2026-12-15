@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "titulo": "Faltantes da familia NANOBOOTS por template — 2026-12-13",
+ "geradoEm": "2026-12-13",
+ "selo": "INFERIDO por template+intervalos+sondas; NAO e listagem integral das 8.788 instancias. Por isso 2 entradas de template, nao 13.182 linhas materializadas.",
+ "repositorio": "cryptoecrypto/WEB3.1",
+ "modulo": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS",
+ "padraoCaminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOT-{NNNN}/<arquivo>",
+ "headFonte": "285805c396605de06fa31b38c0658136f8f8844b",
+ "nivelEvidencia": "fronteiras + grade de sondas + tree SHA identico nos 976 listados; NAO e listagem integral dos 8788 diretorios (listagem do pai truncada em 1000). Intervalos assumem monotonicidade entre sondas; total 8788 = 4 x 2197.",
+ "evidencias": [
+  "NANOBOT-0001..0976: mesmo tree SHA na listagem do pai (976 diretorios byte-identicos por construcao do Git).",
+  "Sondas diretas com 15 entradas (template completo): 977, 1000, 1001, 2000, 2125, 2187, 2194, 2196, 2197, 4395, 4396, 4398, 4406, 4437, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 8781, 8788.",
+  "Sondas diretas com 3 entradas (template so-md: bio.md, memoryboost.md, soul.md): 2198, 2202, 2218, 2250, 2500, 3000, 3500, 3999, 4000, 4001, 4250, 4375, 4390, 4394.",
+  "Grade a cada 500 de 500 a 8500 confirmou os dois templates e as transicoes.",
+  "Fronteira superior por busca binaria de existencia: NANOBOT-8788 existe; NANOBOT-8789, 8790, 8792, 8796, 8812, 8875, 9000, 10000 nao existem."
+ ],
+ "intervalos": [
+  {
+   "de": 1,
+   "ate": 2197,
+   "template": "completo-15-entradas",
+   "instancias": 2197,
+   "arquivosPorInstancia": 40,
+   "arquivosInferidos": 87880
+  },
+  {
+   "de": 2198,
+   "ate": 4394,
+   "template": "so-md-3-entradas",
+   "instancias": 2197,
+   "arquivosPorInstancia": 3,
+   "arquivosInferidos": 6591
+  },
+  {
+   "de": 4395,
+   "ate": 8788,
+   "template": "completo-15-entradas",
+   "instancias": 4394,
+   "arquivosPorInstancia": 40,
+   "arquivosInferidos": 175760
+  }
+ ],
+ "reconciliacaoFamilia": {
+  "totalArquivosInferido": 270231,
+  "formulaTotal": "template completo 6591 instancias x 40 arquivos = 263640; template so-md 2197 instancias x 3 arquivos = 6591; 263640 + 6591 = 270231",
+  "ligadosEstruturalInferido": 257049,
+  "faltantesInferidos": 13182,
+  "conferencia": "257049 + 13182 = 270231",
+  "notaTemplateSoMd": "bio.md/memoryboost.md/soul.md aparecem nos dois templates com copiasInferidasNaFamilia=8788 (total da familia: 6591 completo + 2197 so-md). Somar templateCompleto + templateSoMd direto duplicaria esses 3 arquivos; a contagem correta usa so o templateCompleto (como build_ativacao.py) ou intervalos. Nenhum faltante vem do template so-md."
+ },
+ "contagens": {
+  "totalFaltantesInferidos": 13182,
+  "porCategoria": {
+   "decisao-sensei": 6591,
+   "ponte-futura": 6591,
+   "quarentena": 0
+  },
+  "entradasTemplate": 2
+ },
+ "faltantesPorTemplate": [
+  {
+   "categoria": 2,
+   "categoriaNome": "decisao-sensei",
+   "subcategoria": "tsx-canone-build-react",
+   "caminhoRelativo": "App.tsx",
+   "padraoCaminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOT-{NNNN}/App.tsx",
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "extensao": ".tsx",
+   "gitBlobShaTemplate": "bdd36aaf8914b76181b6c7730c32e71427d51fee",
+   "tamanhoBytesTemplate": 53373,
+   "estadoConexaoTemplate": "referencia-nao-verificada",
+   "copiasInferidas": 6591,
+   "formula": "instancias de template completo = (2197-1+1) + (8788-4395+1) = 2197 + 4394 = 6591; 1 arquivo deste nome por instancia",
+   "intervalosInstancias": [
+    {
+     "de": 1,
+     "ate": 2197,
+     "instancias": 2197
+    },
+    {
+     "de": 4395,
+     "ate": 8788,
+     "instancias": 4394
+    }
+   ],
+   "motivoExato": "Script App.tsx do template completo sem canone nem build React decididos; nao compilar nem escolher copia canonica por conta propria.",
+   "proximoPasso": "Sensei decide canone/build dos .tsx (junto com os 73 itens .tsx); so depois, ponte de build React minimo isolado."
+  },
+  {
+   "categoria": 3,
+   "categoriaNome": "ponte-futura",
+   "subcategoria": "desconhecido-classificar",
+   "caminhoRelativo": "legion.dll",
+   "padraoCaminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOT-{NNNN}/legion.dll",
+   "papelReal": "desconhecido",
+   "subtipo": "nao-executar-ate-classificar",
+   "extensao": ".dll",
+   "gitBlobShaTemplate": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+   "tamanhoBytesTemplate": 6142,
+   "estadoConexaoTemplate": "referencia-nao-verificada",
+   "copiasInferidas": 6591,
+   "formula": "instancias de template completo = (2197-1+1) + (8788-4395+1) = 2197 + 4394 = 6591; 1 arquivo deste nome por instancia",
+   "intervalosInstancias": [
+    {
+     "de": 1,
+     "ate": 2197,
+     "instancias": 2197
+    },
+    {
+     "de": 4395,
+     "ate": 8788,
+     "instancias": 4394
+    }
+   ],
+   "motivoExato": "Papel desconhecido (legion.dll, nao-executar-ate-classificar); nao e payload provado nem binario nativo provado nesta evidencia.",
+   "proximoPasso": "Ponte futura de classificacao do template (magic bytes/amostra textual segura de uma copia/sonda), sem executar; so entao reclassificar as 6.591 copias inferidas."
+  }
+ ]
+}
