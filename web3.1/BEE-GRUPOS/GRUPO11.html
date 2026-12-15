@@ -85,7 +85,7 @@ let audioCtx,analyser,dados; document.getElementById("micBtn").onclick=async()=>
 document.getElementById("musBtn").onclick=()=>document.getElementById("mus").click();
 document.getElementById("mus").onchange=e=>{const f=e.target.files[0]; if(!f)return; const a=new Audio(URL.createObjectURL(f)); a.loop=true; a.play(); if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)(); const src=audioCtx.createMediaElementSource(a); analyser=audioCtx.createAnalyser(); analyser.fftSize=256; src.connect(analyser); analyser.connect(audioCtx.destination); dados=new Uint8Array(analyser.frequencyBinCount); setInterval(()=>{if(!analyser)return; analyser.getByteFrequencyData(dados); audioAtual.graves=dados[2]/255; audioAtual.medios=dados[40]/255; audioAtual.agudos=dados[90]/255;},100);};
 document.getElementById("pauseBtn").onclick=e=>{pausado=!pausado; e.target.textContent=pausado?"▶ CONTINUAR":"⏸ PAUSAR";};
-document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-nivel]").forEach(x=>x.classList.remove("ativo")); b.classList.add("ativo"); nivel=b.dataset.nivel; QUANT=nivel==="ext"?12000:nivel==="adv"?6500:2600;});
+document.querySelectorAll("[data-nivel]").forEach(b=>b.onclick=()=>{nivel="eco"; QUANT=2600; document.querySelectorAll("[data-nivel]").forEach(x=>x.classList.remove("ativo")); document.querySelector('[data-nivel="eco"]').classList.add("ativo"); /* QUALIDADE MINIMA TRAVADA — Sensei 2026-12-12 */});
 document.getElementById("concBtn").onclick=()=>{concentrado=true; BABY.piscar();};
 document.getElementById("solBtn").onclick=()=>{concentrado=false;};
 // 8) AUDITORIA — conta grupo por grupo
