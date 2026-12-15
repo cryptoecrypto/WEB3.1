@@ -114,7 +114,7 @@
   tokenBusy=true;
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
-   const img=new root.Image();img.src=new URL(key+".webp",base).href;await img.decode();
+   const img=new root.Image();img.src=new URL(key==="USDT"?"avatarusdt.jpeg":key+".webp",base).href;await img.decode();
    const canvas=root.document.createElement("canvas");canvas.width=100;canvas.height=100;
    const ctx=canvas.getContext("2d",{willReadFrequently:true});
    const scale=Math.min(100/img.naturalWidth,100/img.naturalHeight);
@@ -133,7 +133,7 @@
  }
  function tokenHologram(elapsed){
   const key=["BTC","ETH","USDT"][Math.floor(elapsed/8000)%4%3];
-  if(tokenKey!==key){void loadToken(key);return hologram(elapsed)}
+  if(tokenKey!==key){void loadToken(key);return tokenFrame}
   const tick=Math.floor(elapsed/50);
   if(tokenFrame&&tokenTick===tick)return tokenFrame;
   tokenTick=tick;
