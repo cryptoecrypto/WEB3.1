@@ -231,19 +231,29 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
   border-color: #168bff !important;
 }
 
-/* Menu vermelho: mesma estrutura visual da árvore azul, com acentos vermelhos. */
-.layout > aside:not(.mirror-right) .red-tree{margin:0;width:100%;border:0;background:transparent;overflow:visible}
-.layout > aside .red-tree details{min-width:0}
-.layout > aside .red-tree>details{margin:0 0 8px;border:1px solid #ff3030;border-radius:9px;background:#260609}
-.layout > aside .red-tree summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 7px;color:#ffe4e4;font-size:12px;font-weight:650;overflow-wrap:anywhere}
-.layout > aside .red-tree summary::after{content:"+";color:#ff8585}
-.layout > aside .red-tree details[open]>summary::after{content:"−"}
-.layout > aside .red-tree details details>summary{margin:4px 0;background:#35090d;border:1px solid #94444a;border-radius:6px;font-size:11px}
-.layout > aside .red-tree summary h3{font-size:inherit;font-weight:inherit;text-transform:none}
-.layout > aside .red-tree details .box{border:0;margin:0;overflow:visible}
-.layout > aside .red-tree .red-branch{margin:0 5px 6px;padding:0 0 0 7px;border-left:1px solid #94444a}
-.layout > aside .red-tree .red-branch button{padding:6px;font-size:11px;text-transform:none;white-space:normal;overflow-wrap:anywhere}
-.layout > aside .red-tree :is(summary,button):focus-visible{outline:2px solid #ff9b9b;outline-offset:-1px}
+/* Apenas as cores das caixas originais do menu vermelho. */
+.layout > aside:not(.mirror-right) > .box {
+  background-color:#260b12 !important;
+}
+.layout > aside:not(.mirror-right) > .box > .box-head {
+  background-color:#39121b;
+}
+.layout > aside:not(.mirror-right) > .box > .box-head h3,
+.layout > aside:not(.mirror-right) > .box > .box-head span {
+  color:#ffe4e8 !important;
+}
+.layout > aside:not(.mirror-right) > .box > .box-body {
+  background-color:#260b12 !important;
+}
+.layout > aside:not(.mirror-right) > .box > .box-body > button {
+  background-color:#14060a !important;
+  color:#ffe4e8 !important;
+}
+.layout > aside:not(.mirror-right) > .box > .box-body > button:hover,
+.layout > aside:not(.mirror-right) > .box > .box-body > button.on {
+  background-color:#39121b !important;
+  color:#fff0f2 !important;
+}
 </style><style id='perf-max'>canvas{filter:none!important;box-shadow:none!important;text-shadow:none!important}</style><script>window.__PERF_MAX=true;try{var _gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){var c=_gc.apply(this,arguments);if(c&&'shadowBlur' in c){try{c.shadowBlur=0;c.shadowColor='transparent';}catch(e){}}return c;};}catch(e){}</script></head>
 <body>
 <header><h1>COMEIA WEB3.1</h1><button type="button" id="member-open">Entrar</button><div class="topboxes" id="topboxes"></div></header>
@@ -344,18 +354,12 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 </script>
 <div class="layout">
 <aside>
-<nav class="box open red-tree" aria-label="Pastas do menu vermelho">
-<details open><summary>Colmeia</summary><div class="red-branch">
-<details class="box open" open><summary class="box-head"><h3>menu igual site</h3></summary><div class="box-body red-branch" id="menuSite"></div></details>
-<details class="box open"><summary class="box-head"><h3>crypy news live</h3></summary><div class="box-body red-branch"><button type="button" data-src="index.html">home — index.html</button></div></details>
-<details class="box open"><summary class="box-head"><h3>social — 9</h3></summary><div class="box-body red-branch" id="social"></div></details>
-</div></details>
-<details open><summary>Preferências</summary><div class="red-branch">
-<details class="box open"><summary class="box-head"><h3>temas</h3></summary><div class="box-body red-branch"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></details>
-<details class="box open"><summary class="box-head"><h3>abelhas — no final</h3></summary><div class="box-body red-branch"><button type="button" onclick="showBees()">ver abelhas no final</button></div></details>
-<details class="box open"><summary class="box-head"><h3>configuração</h3></summary><div class="box-body red-branch"><button type="button">abrir configuração</button></div></details>
-</div></details>
-</nav>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
+<section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
 </aside>
 <main>
 <iframe id="view" name="view" data-view-part="&lt;!DOCTYPE html&gt;
@@ -4202,11 +4206,7 @@ function findMenuBox(id){
   const side=el.closest('aside');
   const toggle=side?.querySelector('.mobile-menu-toggle');
   if(toggle && !side.classList.contains('mobile-expanded') && getComputedStyle(toggle).display!=='none') toggle.click();
-  if(box){
-    box.classList.add('open');
-    for(let folder=el.closest('details');folder&&side?.contains(folder);folder=folder.parentElement.closest('details')) folder.open=true;
-    box.scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
+  if(box){box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
 function showDestinationNotice(label,description){
   const doc=document.implementation.createHTMLDocument(label);
