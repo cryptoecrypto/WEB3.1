@@ -4185,17 +4185,22 @@ function findMenuBox(id){
   if(toggle && !side.classList.contains('mobile-expanded') && getComputedStyle(toggle).display!=='none') toggle.click();
   if(box){box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
 }
-function showDestinationNotice(label){
+function showDestinationNotice(label,description){
   const doc=document.implementation.createHTMLDocument(label);
   doc.body.style.cssText='background:#080808;color:#eee;font:16px system-ui;padding:24px';
   const title=doc.createElement('h1');title.textContent=label;doc.body.appendChild(title);
-  const note=doc.createElement('p');note.textContent='Nenhuma página correspondente foi localizada neste repositório. O destino precisa ser cadastrado para abrir esta área.';doc.body.appendChild(note);
+  const note=doc.createElement('p');note.textContent=description || 'Nenhuma página correspondente foi localizada neste repositório. O destino precisa ser cadastrado para abrir esta área.';doc.body.appendChild(note);
   view.removeAttribute('src');view.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
 }
 function openInside(src){
   if(src==='panel:social'){findMenuBox('social');return;}
   if(src==='panel:themes'){findMenuBox('themeMenu');return;}
   if(src.startsWith('missing:')){showDestinationNotice(src.slice(8));return;}
+  if(src.startsWith('https://github.com/cryptoecrypto/LUCY-DEFENDER/')){
+    const name=decodeURIComponent(src.split('/').pop()).replace(/\.html?$/i,'');
+    showDestinationNotice(name,'Este HTML está em um repositório privado e ainda precisa ser publicado para abrir dentro da Colmeia.');
+    return;
+  }
   if(src.startsWith('https://')){location.assign(src);return;}
   document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===src));
   if(src==='index.html'){
