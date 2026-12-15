@@ -126,6 +126,7 @@
         if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw) || anchor.hasAttribute("download")) return;
         var target;
         try { target = new URL(raw, win.location.href); } catch (e) { return; }
+        if (target.origin !== window.location.origin) return;
         event.preventDefault();
         event.stopImmediatePropagation();
         openRoute(target.href, anchor.textContent.trim(), true);
@@ -140,14 +141,37 @@
         } catch (e) {}
       }, true);
       try {
-        win.open = function (url) {
-          if (url) { try { openRoute(new URL(String(url), win.location.href).href, "MÓDULO INTERNO", true); } catch (e) { openRoute(String(url), "MÓDULO INTERNO", true); } }
-          return win;
+        var nativeOpen = win.open.bind(win);
+        win.open = function (url, targetName, features) {
+          if (!url) return nativeOpen(url, targetName, features);
+          try {
+            var target = new URL(String(url), win.location.href);
+            if (target.origin !== window.location.origin) return nativeOpen(url, targetName, features);
+            openRoute(target.href, "MÓDULO INTERNO", true);
+            return win;
+          } catch (e) {
+            return nativeOpen(url, targetName, features);
+          }
         };
       } catch (e) {}
     } catch (e) {}
   }
   frame.addEventListener("load", mountFrameGuards);
+  // Roteia links internos da HOME e dos menus para o mesmo portal, sem abrir novas guias.
+  document.addEventListener("click", function (event) {
+    var anchor = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (anchor.hasAttribute("download")) return;
+    var raw = anchor.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^javascript:/i.test(raw)) return;
+    var target;
+    try { target = new URL(raw, window.location.href); } catch (e) { return; }
+    if (target.origin !== window.location.origin) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    shell.classList.add("open");
+    openRoute(target.href, anchor.textContent.trim() || "MÓDULO INTERNO", true);
+  }, true);
   launch.addEventListener("click", function () { shell.classList.add("open"); });
   document.getElementById("crypy-portal-close").addEventListener("click", function () { shell.classList.remove("open"); });
   document.getElementById("crypy-portal-home").addEventListener("click", function () {

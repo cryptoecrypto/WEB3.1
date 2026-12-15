@@ -62,14 +62,14 @@
     const first=Array.from(value||"")[0]||"";
     return first!==first.toLocaleLowerCase("pt-BR")&&first===first.toLocaleUpperCase("pt-BR");
   };
-  const normalizeName=value=>(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g," ").trim();
+  const normalizeName=value=>(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").replace(/[^a-z0-9]+/g," ").trim();
   function buildTree(entries,menuData){
     const root={name:"",path:"",children:new Map(),files:[]};
     const menuWords=new Set((menuData.groups||[]).flatMap(group=>[
-      group.name,group.folder,...(group.pages||[]).map(page=>page.label||page.path.split("/").pop().replace(/\\.html?$/i,""))
+      group.name,group.folder,...(group.pages||[]).map(page=>page.label||page.path.split("/").pop().replace(/\.html?$/i,""))
     ]).filter(Boolean).map(normalizeName));
-    const hidden=/(^|\\/)[^/]*(?:memory-boost|momory-boost|hd-baby|hd-memory|relogio-mundial|hd-matriz|ssd-baby|crypy-server-bridge|crypy-server|node_modules|\\.git)[^/]*(?:\\/|$)/i;
-    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\\.html?$/i.test(e.path)&&!hidden.test(e.path));
+    const hidden=/(^|\/)[^/]*(?:memory-boost|momory-boost|hd-baby|hd-memory|relogio-mundial|hd-matriz|ssd-baby|crypy-server-bridge|crypy-server|node_modules|\.git)[^/]*(?:\/|$)/i;
+    const htmlEntries=entries.filter(e=>(e.type==="blob"||e.type==="file")&&typeof e.path==="string"&&/\.html?$/i.test(e.path)&&!hidden.test(e.path));
     const ensureFolder=(parent,name,path)=>{
       if(!parent.children.has(name))parent.children.set(name,{name,path,children:new Map(),files:[]});
       return parent.children.get(name);
@@ -80,7 +80,7 @@
       parts.forEach((part,index)=>{
         full=full?full+"/"+part:part;
         if(index===parts.length-1){
-          const label=part.replace(/\\.html?$/i,"");
+          const label=part.replace(/\.html?$/i,"");
           if(visibleParent!==root&&!menuWords.has(normalizeName(label)))visibleParent.files.push({name:part,path:entry.path});
           return;
         }
@@ -125,14 +125,18 @@
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
   }
   Promise.all([
-    fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}),
+    fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}).catch(error=>({__error:String(error),entries:[]})),
     fetch(MENU_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu HTTP "+r.status);return r.json();})
   ]).then(([treeData,menuData])=>{
-    renderNodes(buildTree(treeData.entries||[],menuData),document.getElementById("crypy-tree-content-v2"));
     renderMenu(menuData);
-    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:"loaded",menu:"loaded",folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
+    if(treeData.__error){
+      document.getElementById("crypy-tree-content-v2").textContent="Árvore indisponível; menu carregado normalmente.";
+    }else{
+      renderNodes(buildTree(treeData.entries||[],menuData),document.getElementById("crypy-tree-content-v2"));
+    }
+    window.__CRYPY_REGEDIT_MENU_STATUS__={tree:treeData.__error?"unavailable":"loaded",menu:"loaded",treeError:treeData.__error||null,folders:(treeData.entries||[]).filter(e=>e.type==="tree").length,htmlFiles:(treeData.entries||[]).filter(e=>(e.type==="blob"||e.type==="file")&&/\.html?$/i.test(e.path||"")).length,areas:(menuData.groups||[]).length};
   }).catch(error=>{
-    document.getElementById("crypy-tree-content-v2").textContent="Falha ao carregar árvore: "+error.message;
+    document.getElementById("crypy-tree-content-v2").textContent="Árvore indisponível.";
     document.getElementById("crypy-menu-links-v2").textContent="Falha ao carregar menu: "+error.message;
     window.__CRYPY_REGEDIT_MENU_ERROR__=String(error);
   });
