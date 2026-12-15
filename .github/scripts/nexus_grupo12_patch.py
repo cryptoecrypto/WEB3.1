@@ -2,7 +2,7 @@
 """Patch cirúrgico na HOME: GRUPO12 reutiliza pontos nanoField, sem criar abelhas."""
 from pathlib import Path
 p=Path("index.html")
-s=p.read_text(encoding="utf-8")
+s=p.read_bytes().decode("utf-8")
 if "crypy-grupo12-home-bridge-v1" in s:
     print("Integração já presente; sem alterações.")
     raise SystemExit(0)
@@ -61,5 +61,5 @@ once('return {prepare,move,load:()=>pressure,crowding:()=>crowding,horizontal:z=
    horizontal:z=>bound(z,w),vertical:z=>bound(z,h)}''',"nanoField output")
 once('const pigment=swarmTone(h,Z,P);if(vE(P)){',
 '''const pigment=(h!==8&&h!==11&&P%13===11&&field.patternColor(P))||swarmTone(h,Z,P);if(vE(P)){''',"nanoField color")
-p.write_text(s,encoding="utf-8",newline="")
+p.write_bytes(s.encode("utf-8"))
 print("HOME atualizada:",len(s),"caracteres; 1 ponte, nanoboots existentes.")
