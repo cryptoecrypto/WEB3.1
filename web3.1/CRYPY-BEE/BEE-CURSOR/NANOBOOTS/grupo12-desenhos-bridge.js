@@ -107,13 +107,52 @@
   holoFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:model+1,logicalPopulation:299169,points});
   return holoFrame;
  }
+ // Token holograms: use the project's original token artwork, not generic shapes.
+ let tokenMesh=null,tokenKey="",tokenBusy=false,tokenRetry=0,tokenFrame=null,tokenTick=-1;
+ async function loadToken(key){
+  if(tokenBusy||now()<tokenRetry)return;
+  tokenBusy=true;
+  try{
+   const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
+   const img=new root.Image();img.src=new URL(key+".webp",base).href;await img.decode();
+   const canvas=root.document.createElement("canvas");canvas.width=100;canvas.height=100;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const scale=Math.min(100/img.naturalWidth,100/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   ctx.drawImage(img,(100-w)/2,(100-h)/2,w,h);
+   const data=ctx.getImageData(0,0,100,100).data,mesh=[];
+   for(let i=0;i<10000;i++){
+    const k=i*4,x=(i%100-49.5)/50,y=(Math.floor(i/100)-49.5)/50;
+    if(data[k+3]<128||x*x+y*y>1)continue;
+    mesh.push([x,y,"#"+[data[k],data[k+1],data[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("")]);
+   }
+   if(!mesh.length)throw Error("token vazio");
+   tokenMesh=mesh;tokenKey=key;tokenTick=-1;
+  }catch(e){tokenRetry=now()+3000}
+  finally{tokenBusy=false}
+ }
+ function tokenHologram(elapsed){
+  const key=["BTC","ETH","USDT"][Math.floor(elapsed/8000)%4%3];
+  if(tokenKey!==key){void loadToken(key);return hologram(elapsed)}
+  const tick=Math.floor(elapsed/50);
+  if(tokenFrame&&tokenTick===tick)return tokenFrame;
+  tokenTick=tick;
+  const a=elapsed*.0008,c=Math.cos(a),s=Math.sin(a);
+  const points=Array.from({length:6000},(_,i)=>{
+   const [x,y,color]=tokenMesh[Math.floor(i*tokenMesh.length/6000)];
+   const z=i%2?.045:-.045,D=z*c-x*s,p=4/(4-D);
+   return [450+(x*c+z*s)*220*p,300+y*220*p,color];
+  });
+  tokenFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:1+["BTC","ETH","USDT"].indexOf(key),logicalPopulation:299169,points});
+  return tokenFrame;
+ }
  const getExternal=()=>{
   const idle=now()-lastMove;
   if(scriptUrl&&idle>=3000){
    const elapsed=idle-3000;
    // Alterna hologramas e fotografias originais, sem perder o álbum.
-   if(Math.floor(elapsed/8000)%2===1){void loadAlbum();if(albumFrame)return albumFrame}
-   return hologram(elapsed);
+   if(Math.floor(elapsed/8000)%4===3){void loadAlbum();if(albumFrame)return albumFrame}
+   return tokenHologram(elapsed);
   }
   return lastExternal&&now()-externalAt<15000?lastExternal:null;
  };
