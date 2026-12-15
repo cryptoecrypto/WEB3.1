@@ -116,9 +116,10 @@
     });
     const grupoTemas=document.createElement("details");grupoTemas.className="crypy-menu-group-v2";
     const sumTemas=document.createElement("summary");sumTemas.textContent="TEMAS";grupoTemas.append(sumTemas,conteudoTemas());
-    const grupoAbelhas=document.createElement("details");grupoAbelhas.className="crypy-menu-group-v2";
-    const sumAbelhas=document.createElement("summary");sumAbelhas.textContent="ABELHAS — AS 13 OFICIAIS";grupoAbelhas.append(sumAbelhas,conteudoAbelhas());
-    links.append(grupoTemas,grupoAbelhas);
+    /* Abelhas NÃO ficam neste painel: Sensei 2026-12-15 "abelhas fica no
+       menu azul" — seção das abelhas e configuração azul vão no painel
+       direito (mirror-right), via montarMenuAzul(). Temas ficam aqui. */
+    links.append(grupoTemas);
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
   }
   /* TEMAS + ABELHAS (Sensei 2026-12-15: "aqui vc troca coloca mais conteudo").
@@ -183,14 +184,86 @@
     frag.append(todas);
     return frag;
   }
+  /* MENU AZUL (painel direito, mirror-right): abelhas + configuração azul.
+     Sensei 2026-12-15: "abelhas fica no menu azul" e "existe 2
+     configurações uma vermelha e outra azul" — vermelha é a da colmeia
+     (sem abelhas, frente própria); azul é a das abelhas/bee/grupos.
+     Só páginas HTML existentes na árvore; nenhum segredo exposto. */
+  const CONFIG_AZUL=[
+    ["Configuração dos grupos","/GRUPO-CONFIG.html"],
+    ["Grupo 1: Cursor Config Mínimo","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"],
+    ["Grupo 2 G","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html"],
+    ["Grupo 3 B","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html"],
+    ["Grupo 4: Config","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"],
+    ["Grupo 5: Quantum","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html"],
+    ["Grupo 6","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html"],
+    ["Grupo 7","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html"],
+    ["Grupo 8","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html"],
+    ["Grupo 9","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html"],
+    ["Grupo 10","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html"],
+    ["Grupo 11","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html"],
+    ["Grupo 12","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html"],
+    ["Grupo 13","/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html"]
+  ];
+  function conteudoConfigAzul(){
+    const frag=document.createDocumentFragment();
+    CONFIG_AZUL.forEach(([nome,pagina])=>{
+      const a=document.createElement("a");a.className="crypy-menu-link-v2";
+      a.href=pagina;a.textContent="⚙ "+nome;a.title=pagina;
+      frag.append(a);
+    });
+    return frag;
+  }
+  function secaoAzul(titulo,conteudo){
+    const section=document.createElement("section");section.className="box open";
+    const head=document.createElement("div");head.className="box-head";
+    const h3=document.createElement("h3");h3.textContent=titulo;
+    const sinal=document.createElement("span");sinal.textContent="−";
+    head.append(h3,sinal);
+    head.addEventListener("click",()=>section.classList.toggle("open"));
+    const body=document.createElement("div");body.className="box-body";
+    body.append(conteudo);
+    section.append(head,body);
+    return section;
+  }
+  function montarMenuAzul(){
+    const azul=document.querySelector("aside.mirror-right");
+    if(!azul||azul.dataset.crypyAbelhasAzul)return !!azul;
+    azul.dataset.crypyAbelhasAzul="1";
+    /* Caixa "abelhas — no final" da home mora no lateral vermelho:
+       move o elemento (sem apagar) para o azul e enriquece. Sem caixa
+       na página, cria a seção das abelhas direto no azul. */
+    let caixaAbelhas=null;
+    document.querySelectorAll(".box").forEach(box=>{
+      const titulo=(box.querySelector("h3")||{}).textContent||"";
+      if(!caixaAbelhas&&titulo.trim().startsWith("abelhas")&&!azul.contains(box))caixaAbelhas=box;
+    });
+    if(caixaAbelhas){
+      const corpo=caixaAbelhas.querySelector(".box-body");
+      if(corpo&&!corpo.dataset.crypyEnriquecido){corpo.replaceChildren(conteudoAbelhas());corpo.dataset.crypyEnriquecido="abelhas-azul";}
+      azul.append(caixaAbelhas);
+    }else{
+      azul.append(secaoAzul("abelhas — as 13 oficiais",conteudoAbelhas()));
+    }
+    azul.append(secaoAzul("configuração azul — abelhas",conteudoConfigAzul()));
+    return true;
+  }
+  function aguardarMenuAzul(){
+    if(montarMenuAzul())return;
+    /* O painel azul da home é criado por script da própria página e pode
+       nascer depois deste runtime: observa até aparecer (limite ~10s). */
+    const obs=new MutationObserver(()=>{if(montarMenuAzul())obs.disconnect();});
+    obs.observe(document.documentElement,{childList:true,subtree:true});
+    setTimeout(()=>obs.disconnect(),10000);
+  }
   function enriquecerSecoesHome(){
     document.querySelectorAll(".box").forEach(box=>{
       const titulo=(box.querySelector("h3")||{}).textContent||"";
       const corpo=box.querySelector(".box-body");
       if(!corpo||corpo.dataset.crypyEnriquecido)return;
       if(titulo.trim()==="temas"){corpo.replaceChildren(conteudoTemas());corpo.dataset.crypyEnriquecido="temas";}
-      if(titulo.trim().startsWith("abelhas")){corpo.replaceChildren(conteudoAbelhas());corpo.dataset.crypyEnriquecido="abelhas";}
     });
+    aguardarMenuAzul();
     try{
       const salvo=localStorage.getItem("crypy-tema");
       const tema=TEMAS.find(t=>t.nome===salvo);
