@@ -9,6 +9,7 @@ import { Ledger } from './ledger.js';
 import { Memory } from './memory.js';
 import { Policy } from './policy.js';
 import { Registry } from './registry.js';
+import { buildMeshStatus } from './mesh.js';
 import { TASKS, taskList } from './tasks.js';
 import { ensureDir, hashObject, nowIso } from './util.js';
 import { Vault } from './vault.js';
@@ -66,11 +67,12 @@ export async function createBaby(overrides = {}) {
   }
 
   async function status() {
-    const [ledgerStatus, auditV, idx, roots, squadron, busV] = await Promise.all([
-      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(),
+    const [ledgerStatus, auditV, idx, roots, squadron, busV, busMessages] = await Promise.all([
+      ledger.status(), audit.verify(), memory.latest(), policy.describe(), registry.list(), bus.verify(), bus.messages(),
     ]);
     const latestManifest = await vault.latest();
     const vaultV = latestManifest ? await vault.verify(latestManifest.id, { quiet: true }) : { ok: false, reason: 'cofre vazio' };
+    const mesh = buildMeshStatus(squadron, busMessages);
     return {
       version: VERSION, startedAt, now: nowIso(), principle: PRINCIPLE,
       capabilities: ledgerStatus,
@@ -80,7 +82,8 @@ export async function createBaby(overrides = {}) {
         vault: vaultV,
         memory: idx ? { indexId: idx.indexId, ts: idx.ts, root: idx.root, fileCount: idx.fileCount, rootHash: idx.rootHash, totalBytes: idx.totalBytes } : null,
       },
-      squadron, bus: busV, goldenRule: 'Uma inteligência pode colaborar com outra, mas nenhuma assume a identidade ou as permissões da outra.',
+      squadron, bus: busV, mesh,
+      goldenRule: 'Uma inteligência pode colaborar com outra, mas nenhuma assume a identidade ou as permissões da outra.',
       roots, adapters: config.adapters, tasks: taskList(),
       paths: { projectRoot: config.projectRoot, dataDir: config.dataDir, targetRoot: config.targetRoot, sandboxDir: config.sandboxDir, evidenceDir: config.evidenceDir },
     };
