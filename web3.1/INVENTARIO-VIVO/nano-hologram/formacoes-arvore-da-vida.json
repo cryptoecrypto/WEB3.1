@@ -1,1 +1,150 @@
-{"configuracao":{"ativacao":"cursor parado por 3 segundos","coordenadas":"X, Y, Z + RGB por partícula","desempenho":"densidade adaptativa por FPS, qualidade mínima: começa em 5.200, sobe só com FPS >= 55, cai com FPS < 30","memoria":"matrizes persistentes neste catálogo + geradores paramétricos no motor","populacaoLogica":"fechada e intacta; partículas de projeção são exclusivamente visuais e ficam fora da conta oficial","renderizador":"WebGL / GPU","reservaExclusivaParticulasVisuais":100000,"reservaIndependenteDoEnxame":true,"rotacao":"360° nos três eixos","saturacaoRGB":"100%","sincronizacaoBPM":72},"desenhosExistentesPreservados":["hexagono","terra","infinito","coracao","abelha"],"fluxoDocumentado":{"arvoreDaVida":"imagens originais da colmeia (540 fotos mapeadas)","grupo12NanoVision":"reconhecimento de formas e cores — DOCUMENTADO, ainda não implementado; hoje as matrizes são geometria paramétrica e amostragem de pixels das fotos","nanoHologram3dPro":"reserva independente de partículas projeta na HOME WEB3.1 com cursor parado","nanoMemoryNanoLearning":"armazenamento das matrizes XYZ e RGB neste catálogo; aprendizagem sobre as matrizes é etapa futura, não fingida"},"fonteFotos":"web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ (540/540 fotos mapeadas em arvore-da-vida-projecoes.json, tema ACERVO)","formacoes":[{"gerador":"formArvoreDaVida","id":"arvore-da-vida","matriz":"tronco, raízes, galhos e copa em partículas douradas, profundidade e rotação 3D","nome":"Árvore da Vida","ordem":1},{"gerador":"formSephiroth","id":"sephiroth","matriz":"10 esferas energéticas interligadas por 22 caminhos luminosos","nome":"Árvore das Sephiroth","ordem":2},{"gerador":"formFlorDaVida","id":"flor-da-vida","matriz":"19 círculos entrelaçados (centro + 6 + 12), pulsação sincronizada a 72 BPM","nome":"Flor da Vida","ordem":3},{"gerador":"formMetatron","id":"metatron","matriz":"13 centros volumétricos ligados, rotação independente nos três eixos","nome":"Cubo de Metatron","ordem":4},{"gerador":"formDnaDaVida","id":"dna-da-vida","matriz":"dupla hélice tridimensional com partículas RGB e degraus","nome":"DNA da Vida","ordem":5}],"mapeamentoDimensoes":{"3D":"posição XYZ com profundidade e rotação 360° nos três eixos","4D":"tempo: pulsação sincronizada a 72 BPM (batida do coração vivo) e transições entre formações ao longo do tempo","5D":"cor/energia RGB por partícula e as 5 formações como estados","notaHonesta":"camadas de projeção computacional (posição, tempo, cor/energia); não é afirmação de dimensão física real"},"origem":"Proposta do Sensei, 2026-12-15: integrar a Árvore da Vida ao holograma como matrizes de coordenadas tridimensionais; mapear em 3D, 4D e 5D.","preservacao":"nenhuma alteração nas 13 abelhas, nos menus RGB, no relógio planetário ou na identidade visual da HOME; nada apagado","sistema":"CRYPY NANO-HOLOGRAM 3D PRO"}
+{
+ "configuracao": {
+  "ativacao": "cursor parado por 3 segundos",
+  "coordenadas": "X, Y, Z + RGB por partícula",
+  "desempenho": "densidade adaptativa por FPS, qualidade mínima: começa em 5.200, sobe só com FPS >= 55, cai com FPS < 30",
+  "memoria": "matrizes persistentes neste catálogo + geradores paramétricos no motor",
+  "populacaoLogica": "fechada e intacta; partículas de projeção são exclusivamente visuais e ficam fora da conta oficial",
+  "renderizador": "WebGL / GPU",
+  "reservaExclusivaParticulasVisuais": 100000,
+  "reservaIndependenteDoEnxame": true,
+  "rotacao": "360° nos três eixos",
+  "saturacaoRGB": "100%",
+  "sincronizacaoBPM": 72
+ },
+ "desenhosExistentesPreservados": [
+  "hexagono",
+  "terra",
+  "infinito",
+  "coracao",
+  "abelha"
+ ],
+ "fluxoDocumentado": {
+  "arvoreDaVida": "imagens originais da colmeia (540 fotos mapeadas)",
+  "grupo12NanoVision": "reconhecimento de formas e cores — DOCUMENTADO, ainda não implementado; hoje as matrizes são geometria paramétrica e amostragem de pixels das fotos",
+  "nanoHologram3dPro": "reserva independente de partículas projeta na HOME WEB3.1 com cursor parado",
+  "nanoMemoryNanoLearning": "armazenamento das matrizes XYZ e RGB neste catálogo; aprendizagem sobre as matrizes é etapa futura, não fingida"
+ },
+ "fonteFotos": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/ (540/540 fotos mapeadas em arvore-da-vida-projecoes.json, tema ACERVO)",
+ "formacoes": [
+  {
+   "gerador": "formArvoreDaVida",
+   "id": "arvore-da-vida",
+   "matriz": "tronco, raízes, galhos e copa em partículas douradas, profundidade e rotação 3D",
+   "nome": "Árvore da Vida",
+   "ordem": 1
+  },
+  {
+   "gerador": "formSephiroth",
+   "id": "sephiroth",
+   "matriz": "10 esferas energéticas interligadas por 22 caminhos luminosos",
+   "nome": "Árvore das Sephiroth",
+   "ordem": 2
+  },
+  {
+   "gerador": "formFlorDaVida",
+   "id": "flor-da-vida",
+   "matriz": "19 círculos entrelaçados (centro + 6 + 12), pulsação sincronizada a 72 BPM",
+   "nome": "Flor da Vida",
+   "ordem": 3
+  },
+  {
+   "gerador": "formMetatron",
+   "id": "metatron",
+   "matriz": "13 centros volumétricos ligados, rotação independente nos três eixos",
+   "nome": "Cubo de Metatron",
+   "ordem": 4
+  },
+  {
+   "gerador": "formDnaDaVida",
+   "id": "dna-da-vida",
+   "matriz": "dupla hélice tridimensional com partículas RGB e degraus",
+   "nome": "DNA da Vida",
+   "ordem": 5
+  }
+ ],
+ "mapeamentoDimensoes": {
+  "3D": "posição XYZ com profundidade e rotação 360° nos três eixos",
+  "4D": "tempo: pulsação sincronizada a 72 BPM (batida do coração vivo) e transições entre formações ao longo do tempo",
+  "5D": "cor/energia RGB por partícula e as 5 formações como estados",
+  "notaHonesta": "camadas de projeção computacional (posição, tempo, cor/energia); não é afirmação de dimensão física real"
+ },
+ "origem": "Proposta do Sensei, 2026-12-15: integrar a Árvore da Vida ao holograma como matrizes de coordenadas tridimensionais; mapear em 3D, 4D e 5D.",
+ "preservacao": "nenhuma alteração nas 13 abelhas, nos menus RGB, no relógio planetário ou na identidade visual da HOME; nada apagado",
+ "sistema": "CRYPY NANO-HOLOGRAM 5D PRO",
+ "niveis": {
+  "3D": "estrutura espacial XYZ, rotação 360°, profundidade",
+  "4D": "temporal XYZ+tempo: crescimento dos galhos, circulação de energia, pulsação 72 BPM, transformações contínuas",
+  "5D": "adaptativa XYZ+tempo+estado: metamorfoses entre geometrias, múltiplas camadas, interação entre partículas via matrizes, evolução adaptativa da densidade",
+  "notaHonesta": "tempo e estado computacional representados visualmente em 3D; não é dimensão física"
+ },
+ "motores13": [
+  {
+   "nome": "NANO-MAPPING",
+   "nivel": "3D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-DEPTH",
+   "nivel": "3D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-VOLUME",
+   "nivel": "3D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-ROTATION",
+   "nivel": "3D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-TIME",
+   "nivel": "4D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-MORPH",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-FRACTAL",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-RGB",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-ENERGY",
+   "nivel": "4D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-QUANTUM",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor",
+   "nota": "simulação de estados: superposição visual de duas formações; não é computação quântica"
+  },
+  {
+   "nome": "NANO-MEMORY",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  },
+  {
+   "nome": "NANO-LEARNING",
+   "nivel": "5D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor",
+   "nota": "aprende a capacidade do aparelho pelo histórico de FPS; não treina pesos"
+  },
+  {
+   "nome": "NANO-RENDER",
+   "nivel": "3D",
+   "implementacao": "módulo/função nomeada dentro do motor existente, sem duplicar motor"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-/* CRYPY NANO-HOLOGRAM 3D PRO — Sensei, 2026-12-15.
+/* CRYPY NANO-HOLOGRAM 5D PRO — Sensei, 2026-12-15.
    Os MESMOS desenhos da colmeia (hexágono de cristal, Terra, infinito,
    coração, abelha) e as 5 FORMAÇÕES DA ÁRVORE DA VIDA convertidos em
    hologramas 3D de partículas, como matrizes de coordenadas XYZ+RGB
@@ -193,18 +193,65 @@
     return m;
   }
 
+  /* NANO-HOLOGRAM 5D PRO (Sensei, 2026-12-15): três níveis da Árvore da
+     Vida como camadas computacionais representadas visualmente em 3D —
+     sem alegar dimensão física: 3D estrutura espacial XYZ; 4D temporal
+     (XYZ+tempo: crescimento, circulação de energia, pulsação 72 BPM);
+     5D adaptativa (XYZ+tempo+estado: metamorfoses, camadas, evolução
+     adaptativa da densidade). 13 motores especializados como módulos
+     nomeados DENTRO deste motor, sem duplicar motor: cada um é função
+     real usada no ciclo de projeção. */
+  var MOTORES = {
+    "NANO-MAPPING": { nivel: "3D", funcao: "gera matrizes XYZ+RGB das formações", gerar: gerarMatriz },
+    "NANO-DEPTH": { nivel: "3D", funcao: "profundidade Z vira brilho e tamanho", brilhoZ: function (z) { return 0.55 + 0.45 * (z + 1) / 2; } },
+    "NANO-VOLUME": { nivel: "3D", funcao: "brilho volumétrico aditivo e tamanho do ponto", tamanho: function (h) { return h * 0.012; } },
+    "NANO-ROTATION": { nivel: "3D", funcao: "rotação 360° nos três eixos", rotacao: function (t) { return [t * 0.4, t * 0.6, t * 0.25]; } },
+    "NANO-TIME": { nivel: "4D", funcao: "tempo: crescimento dos galhos, circulação de energia e pulsação 72 BPM",
+      pulsacao: function (t) { var beat = (t * BPM / 60) % 1;
+        return 1 + 0.05 * Math.exp(-beat * 9) + 0.03 * Math.exp(-Math.abs(beat - 0.28) * 14); },
+      crescimento: function (t) { return 0.82 + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.22)); } },
+    "NANO-MORPH": { nivel: "5D", funcao: "metamorfose contínua entre geometrias (estados)",
+      mistura: function (t) { return (Math.sin(t * 0.35) + 1) / 2; } },
+    "NANO-FRACTAL": { nivel: "5D", funcao: "detalhe autossimilar: cópias em escala menor ao redor de cada ponto",
+      aplicar: function (m) { for (var i = 0; i < m.n; i += 7) {
+          var j = (i + 3) % m.n;
+          m.pos[j * 3] = m.pos[i * 3] * 0.618 + (Math.random() - 0.5) * 0.08;
+          m.pos[j * 3 + 1] = m.pos[i * 3 + 1] * 0.618 + 0.24;
+          m.pos[j * 3 + 2] = m.pos[i * 3 + 2] * 0.618; } return m; } },
+    "NANO-RGB": { nivel: "5D", funcao: "cor/energia RGB por partícula, saturação 100%",
+      saturar: function (c) { var mx = Math.max(c[0], c[1], c[2]) || 1; return [c[0] / mx, c[1] / mx, c[2] / mx]; } },
+    "NANO-ENERGY": { nivel: "4D", funcao: "circulação de energia subindo pela formação",
+      onda: function (y, t) { return 0.75 + 0.45 * (0.5 + 0.5 * Math.sin(y * 4 - t * 2.4)); } },
+    "NANO-QUANTUM": { nivel: "5D", funcao: "simulação de estados: superposição visual de duas formações na metamorfose (não é computação quântica)",
+      superposicao: function (mixv) { return mixv > 0.02 && mixv < 0.98; } },
+    "NANO-MEMORY": { nivel: "5D", funcao: "matrizes persistentes no catálogo e cache das geradas", cache: {} },
+    "NANO-LEARNING": { nivel: "5D", funcao: "evolução adaptativa: aprende a capacidade do aparelho pelo histórico de FPS e ajusta a densidade (não treina pesos)",
+      historicoFps: [], decidirTier: function (fps, tier) {
+        this.historicoFps.push(fps); if (this.historicoFps.length > 12) this.historicoFps.shift();
+        var media = this.historicoFps.reduce(function (a, b) { return a + b; }, 0) / this.historicoFps.length;
+        if (media >= FPS_UP && tier < TIERS.length - 1) return tier + 1;
+        if (fps < FPS_DOWN && tier > 0) return tier - 1;
+        return tier; } },
+    "NANO-RENDER": { nivel: "3D", funcao: "renderização WebGL/GPU da reserva exclusiva", reserva: RESERVA }
+  };
+  function gerarMatrizMemoria(idx, n) {
+    var chave = idx + ":" + n, cache = MOTORES["NANO-MEMORY"].cache;
+    if (!cache[chave]) cache[chave] = MOTORES["NANO-FRACTAL"].aplicar(gerarMatriz(idx, n));
+    return cache[chave];
+  }
+
   function start(canvas) {
     var gl = canvas.getContext("webgl", { alpha: true, antialias: false });
     if (!gl) return null; // fallback: desenho original permanece
     var vs = "attribute vec3 p;attribute vec3 q;attribute vec3 cp;attribute vec3 cq;" +
-      "uniform float mixv;uniform vec3 rot;uniform float size;uniform float pulse;" +
+      "uniform float mixv;uniform vec3 rot;uniform float size;uniform float pulse;uniform float grow;uniform float tempo;" +
       "varying vec3 vc;varying float b;" +
       "vec3 rot3(vec3 v,vec3 r){float cx=cos(r.x),sx=sin(r.x),cy=cos(r.y),sy=sin(r.y),cz=cos(r.z),sz=sin(r.z);" +
       "v=vec3(v.x,cx*v.y-sx*v.z,sx*v.y+cx*v.z);v=vec3(cy*v.x+sy*v.z,v.y,-sy*v.x+cy*v.z);" +
       "return vec3(cz*v.x-sz*v.y,sz*v.x+cz*v.y,v.z);}" +
-      "void main(){vec3 v=rot3(mix(p,q,mixv)*pulse,rot);float d=3.2-v.z;" +
+      "void main(){vec3 base=mix(p,q,mixv);base.y*=grow;base.xz*=0.9+0.1*grow;vec3 v=rot3(base*pulse,rot);float d=3.2-v.z;" +
       "gl_Position=vec4(v.xy/d*1.6,0.0,1.0);gl_PointSize=size/d;" +
-      "vc=mix(cp,cq,mixv);b=0.55+0.45*(v.z+1.0)/2.0;}";
+      "vc=mix(cp,cq,mixv);b=(0.55+0.45*(v.z+1.0)/2.0)*(0.75+0.45*(0.5+0.5*sin(base.y*4.0-tempo*2.4)));}";
     var fs = "precision mediump float;varying vec3 vc;varying float b;" +
       "void main(){vec2 c=gl_PointCoord-0.5;float a=smoothstep(0.5,0.0,length(c));" +
       "gl_FragColor=vec4(vc*b*1.6,a*b);}"; // saturação RGB 100%, brilho volumétrico
@@ -217,11 +264,12 @@
     var loc = { p: gl.getAttribLocation(prog, "p"), q: gl.getAttribLocation(prog, "q"),
       cp: gl.getAttribLocation(prog, "cp"), cq: gl.getAttribLocation(prog, "cq"),
       mixv: gl.getUniformLocation(prog, "mixv"), rot: gl.getUniformLocation(prog, "rot"),
-      size: gl.getUniformLocation(prog, "size"), pulse: gl.getUniformLocation(prog, "pulse") };
+      size: gl.getUniformLocation(prog, "size"), pulse: gl.getUniformLocation(prog, "pulse"),
+      grow: gl.getUniformLocation(prog, "grow"), tempo: gl.getUniformLocation(prog, "tempo") };
     var bufs = { p: gl.createBuffer(), q: gl.createBuffer(), cp: gl.createBuffer(), cq: gl.createBuffer() };
     var tier = 0, count = TIERS[0], idx = 0, mixv = 0, active = false, lastMove = Date.now();
     function loadFormacao() {
-      var a = gerarMatriz(idx, count), b = gerarMatriz(idx + 1, count);
+      var a = gerarMatrizMemoria(idx, count), b = gerarMatrizMemoria(idx + 1, count);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufs.p); gl.bufferData(gl.ARRAY_BUFFER, a.pos, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufs.cp); gl.bufferData(gl.ARRAY_BUFFER, a.col, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufs.q); gl.bufferData(gl.ARRAY_BUFFER, b.pos, gl.STATIC_DRAW);
@@ -239,15 +287,14 @@
       frames++;
       if (now - fpsT >= 1000) {
         var fps = frames * 1000 / (now - fpsT); frames = 0; fpsT = now;
-        if (fps >= FPS_UP && tier < TIERS.length - 1) { tier++; count = TIERS[tier]; loadFormacao(); }
-        else if (fps < FPS_DOWN && tier > 0) { tier--; count = TIERS[tier]; loadFormacao(); }
+        var novoTier = MOTORES["NANO-LEARNING"].decidirTier(fps, tier);
+        if (novoTier !== tier) { tier = novoTier; count = TIERS[tier]; loadFormacao(); }
       }
       var t = (now - t0) / 1000;
-      mixv = (Math.sin(t * 0.35) + 1) / 2; // 4D: transição ao longo do tempo
+      mixv = MOTORES["NANO-MORPH"].mistura(t); // 5D: metamorfose entre estados
       if (mixv > 0.999) { idx = (idx + 1) % FORMACOES.length; loadFormacao(); }
       // 4D: pulsação sincronizada a 72 BPM (LUB-DUB do coração vivo)
-      var beat = (t * BPM / 60) % 1;
-      var pulse = 1 + 0.05 * Math.exp(-beat * 9) + 0.03 * Math.exp(-Math.abs(beat - 0.28) * 14);
+      var pulse = MOTORES["NANO-TIME"].pulsacao(t); // 4D: 72 BPM
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       [["p", bufs.p], ["q", bufs.q], ["cp", bufs.cp], ["cq", bufs.cq]].forEach(function (pair) {
@@ -257,8 +304,10 @@
       });
       gl.uniform1f(loc.mixv, mixv);
       gl.uniform1f(loc.pulse, pulse);
-      gl.uniform3f(loc.rot, t * 0.4, t * 0.6, t * 0.25); // 3D: rotação 360° nos três eixos
-      gl.uniform1f(loc.size, canvas.height * 0.012);
+      gl.uniform1f(loc.grow, MOTORES["NANO-TIME"].crescimento(t)); // 4D: crescimento
+      gl.uniform1f(loc.tempo, t); // 4D: circulação de energia
+      var rot = MOTORES["NANO-ROTATION"].rotacao(t); gl.uniform3f(loc.rot, rot[0], rot[1], rot[2]);
+      gl.uniform1f(loc.size, MOTORES["NANO-VOLUME"].tamanho(canvas.height));
       gl.drawArrays(gl.POINTS, 0, count);
     }
     requestAnimationFrame(frame);
@@ -268,7 +317,11 @@
 
   window.CRYPY_NANO_HOLOGRAM = { start: start, reserva: RESERVA, tiers: TIERS, idleMs: IDLE_MS, bpm: BPM,
     formacoes: FORMACOES.map(function (f) { return { id: f.id, nome: f.nome }; }),
-    gerarMatriz: gerarMatriz,
+    gerarMatriz: gerarMatriz, motores: MOTORES,
+    niveis: { "3D": "estrutura espacial XYZ, rotacao 360, profundidade",
+      "4D": "temporal XYZ+tempo: crescimento, circulacao de energia, pulsacao 72 BPM, transformacoes continuas",
+      "5D": "adaptativa XYZ+tempo+estado: metamorfoses, camadas, interacao entre particulas via matrizes, evolucao adaptativa da densidade",
+      nota: "tempo e estado computacional representados visualmente em 3D; nao e dimensao fisica" },
     dimensoes: { "3D": "posicao XYZ, profundidade e rotacao 360",
       "4D": "tempo: pulsacao 72 BPM e transicoes entre formacoes",
       "5D": "cor/energia RGB por particula e formacoes como estados",

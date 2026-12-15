@@ -1,4 +1,4 @@
-# CRYPY NANO-HOLOGRAM 3D PRO
+# CRYPY NANO-HOLOGRAM 5D PRO
 
 Pedido do Sensei (2026-12-15): transformar os mesmos desenhos em hologramas,
 liberando mais nanoboots na tela exclusivamente para as projeções; integrar
@@ -14,11 +14,17 @@ a Árvore da Vida como matrizes de coordenadas e mapear em 3D, 4D e 5D.
   04 Cubo de Metatron (13 centros volumétricos, rotação independente);
   05 DNA da Vida (dupla hélice 3D RGB com degraus).
   Catálogo persistente: `formacoes-arvore-da-vida.json`.
-- **Mapeamento 3D/4D/5D** (camadas de projeção computacional, sem afirmar
-  dimensão física real): 3D = posição XYZ, profundidade e rotação 360°;
-  4D = tempo, pulsação sincronizada a **72 BPM** (batida do coração vivo)
-  e transições entre formações; 5D = cor/energia RGB por partícula e as
-  formações como estados.
+- **Três níveis 3D/4D/5D** (tempo e estado computacional representados
+  visualmente em 3D, sem alegar dimensão física): 3D = estrutura espacial
+  XYZ, rotação 360°, profundidade; 4D = temporal XYZ+tempo, crescimento
+  dos galhos, circulação de energia, pulsação **72 BPM** e transformações
+  contínuas; 5D = adaptativa XYZ+tempo+estado, metamorfoses entre
+  geometrias, múltiplas camadas e evolução adaptativa da densidade.
+- **13 motores especializados** como módulos nomeados dentro do motor
+  existente, sem duplicar motor: NANO-MAPPING, DEPTH, VOLUME, ROTATION,
+  TIME, MORPH, FRACTAL, RGB, ENERGY, QUANTUM (simulação de estados,
+  superposição visual; não é computação quântica), MEMORY, LEARNING
+  (aprende a capacidade do aparelho pelo FPS; não treina pesos), RENDER.
 - Árvore da Vida (fotos): 540/540 fotos de
   `web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/` mapeadas em
   `arvore-da-vida-projecoes.json`, tema ACERVO, carregamento leve uma
