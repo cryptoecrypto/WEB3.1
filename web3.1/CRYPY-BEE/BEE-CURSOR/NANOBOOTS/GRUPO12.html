@@ -37,6 +37,7 @@ var CORES=[
 var num=0,auto=true,timer=null,corAtual=null;
 var desenhoMotor=window.CRYPY_GRUPO12_DESENHOS&&window.CRYPY_GRUPO12_DESENHOS.create({duration:3,memoryLimit:100});
 var ultimasParticulas=[];
+var canalDesenhos=null;try{if(typeof BroadcastChannel!=="undefined")canalDesenhos=new BroadcastChannel("crypy-grupo12-desenhos")}catch(e){}
 function hexToRgb(h){ var v=parseInt(h.slice(1),16); return [v>>16&255,v>>8&255,v&255]; }
 function rgbToHex(r,g,b){ return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 // CAMALEAO + POLVO: pega cor predominante e varia em tons - camuflagem
@@ -84,12 +85,15 @@ function gerar(){
   ctx.font="12px Arial"; ctx.fillStyle="#fff";
   ctx.fillText("299.169 NANOBOOTS - EFEITO CAMALEAO + POLVO - NUNCA REPETE",450,580);
   ctx.fillText(usarEvolutivo?"EVOLUTIVO #"+receita.id+" — MEMORIA: "+desenhoMotor.state().learned:["GALAXIA","ONDA","13 GRUPOS","EXPLOSAO LIVRE","CORACAO","COLMEIA"][forma],450,565);
-  try{window.parent!==window&&window.parent.postMessage({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:num,points:ultimasParticulas.slice(),logicalPopulation:299169},location.origin)}catch(e){}
+  var pacote={type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:num,points:ultimasParticulas.slice(),logicalPopulation:299169};
+  try{if(canalDesenhos)canalDesenhos.postMessage(pacote)}catch(e){}
+  try{if(window.parent!==window)window.parent.postMessage(pacote,location.origin)}catch(e){}
   document.getElementById("cont").textContent="IMAGEM #"+num+" - COR PREDOMINANTE: "+corAtual.n+" - 299.169 NANOBOOTS";
   document.getElementById("corBox").style.background=corAtual.c;
   var wrap=document.createElement("div"); var img=new Image(); img.src=cv.toDataURL("image/png"); img.onclick=function(){ window.open(this.src); };
   var sp=document.createElement("span"); sp.textContent="#"+num+" - "+corAtual.n; sp.style.color=corAtual.c;
   wrap.appendChild(img); wrap.appendChild(sp); document.getElementById("gal").prepend(wrap);
+  while(document.getElementById("gal").children.length>24)document.getElementById("gal").lastElementChild.remove();
 }
 document.getElementById("gerar").onclick=gerar;
 document.getElementById("auto").onclick=function(){ auto=!auto; this.textContent=auto?"AUTO: LIGADO":"AUTO: DESLIGADO"; if(auto) timer=setInterval(gerar,3000); else clearInterval(timer); };
