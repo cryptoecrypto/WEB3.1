@@ -1,0 +1,20 @@
+name: CRYPY Colmeia Batch Generator Tests
+on:
+  pull_request:
+    paths:
+      - "web3.1/CRYPY-BEE/BEE-CURSOR/tools/**"
+      - "web3.1/CRYPY-BEE/BEE-CURSOR/test/**"
+      - ".github/workflows/colmeia-generator.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generator-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testar gerador em lote e limite entre grupos
+        run: node web3.1/CRYPY-BEE/BEE-CURSOR/test/generator.test.mjs
