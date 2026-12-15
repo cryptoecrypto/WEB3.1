@@ -50,7 +50,8 @@ var CORES=[
 var num=0,auto=true,timer=null,corAtual=null;
 var desenhoMotor=window.CRYPY_GRUPO12_DESENHOS&&window.CRYPY_GRUPO12_DESENHOS.create({duration:3,memoryLimit:100});
 var ultimasParticulas=[];
-var canalDesenhos=null;try{if(location.origin!=="null"&&typeof BroadcastChannel!=="undefined")canalDesenhos=new BroadcastChannel("crypy-grupo12-desenhos")}catch(e){}
+var pilotoMemoria=new URLSearchParams(location.search).get("memoria")==="1";
+var canalDesenhos=null;try{if(!pilotoMemoria&&location.origin!=="null"&&typeof BroadcastChannel!=="undefined")canalDesenhos=new BroadcastChannel("crypy-grupo12-desenhos")}catch(e){}
 function hexToRgb(h){ var v=parseInt(h.slice(1),16); return [v>>16&255,v>>8&255,v&255]; }
 function rgbToHex(r,g,b){ return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 // CAMALEAO + POLVO: pega cor predominante e varia em tons - camuflagem
@@ -119,5 +120,13 @@ document.getElementById("verCod").onclick=function(){
   el.textContent=document.documentElement.outerHTML.slice(0,12000)+"\n\n... CODIGO COMPLETO NESTE ARQUIVO - COPIA TUDO E COLA COMO index.html ...";
   window.scrollTo(0,document.body.scrollHeight);
 };
-gerar(); timer=setInterval(gerar,3000);
+gerar();
+if(pilotoMemoria){
+  auto=false;document.getElementById("auto").textContent="AUTO: DESLIGADO";
+  const mem=window.CRYPY_GRUPO12_DESENHOS?.memory;
+  if(mem) window.CRYPY_GRUPO12_PILOTO=Object.freeze({
+    capturar:()=>({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:num,points:ultimasParticulas.slice(),logicalPopulation:299169}),
+    confirmar:(id)=>mem.receive(id)
+  });
+}else timer=setInterval(gerar,3000);
 </script></body></html>
