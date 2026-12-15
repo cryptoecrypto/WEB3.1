@@ -40,6 +40,7 @@
     if(!known.has(key)||n===19){candidate={id:++id,seed,type:a,secondary:b,mix,params:p,palette:Math.floor(r()*PALETTES.length),key};break}
    }
    known.add(candidate.key);memory.push(candidate);
+   current=candidate;started=typeof performance!=="undefined"?performance.now()/1000:0;
    while(memory.length>limit){const old=memory.shift();known.delete(old.key)}
    return candidate
   }
