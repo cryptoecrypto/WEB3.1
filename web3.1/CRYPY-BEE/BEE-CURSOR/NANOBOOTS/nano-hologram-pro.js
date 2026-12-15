@@ -52,11 +52,15 @@ uniform float gain;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
  if(d>=1.)discard;
+ // Volume holografico (Sensei): preenchimento interno, nucleo luminoso
+ // e brilho forte nas bordas (edge glow), sem trocar os desenhos.
  float core=1.-smoothstep(.02,.78,d);
+ float volume=pow(max(0.,1.-d*d),.65);
+ float edge=smoothstep(.55,.92,d)*(1.-smoothstep(.92,1.,d));
  float halo=(1.-d)*(1.-d);
  vec3 tone=rgb*.86+vec3(.04,.105,.14);
- vec3 luminous=tone*(1.55+light)+core*.38;
- float alpha=clamp((core*1.05+halo*.65)*scan*opacity*gain,0.,1.);
+ vec3 luminous=tone*(1.35+light+volume*.85)+core*.42+edge*(tone*1.9+vec3(.35,.5,.55));
+ float alpha=clamp((volume*.92+core*.75+edge*1.15+halo*.35)*scan*opacity*gain,0.,1.);
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
