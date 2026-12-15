@@ -8,15 +8,18 @@ canvas{width:100%;display:block;background:#000;border-bottom:2px solid #00FF41}
 button{background:#00FF41;color:#000;border:none;border-radius:20px;padding:10px 14px;font-weight:bold}
 button.o{background:#111;color:#00FF41;border:1px solid #00FF41}
 #gal{display:flex;flex-wrap:wrap;gap:6px;padding:8px;padding-bottom:80px}
-#gal div{width:31%;position:relative}
+#gal div{width:31%;position:relative}#gal .thumb{display:block;width:100%;padding:0;background:none;border-radius:8px}
+#preview{width:min(92vw,920px);max-height:90vh;margin:auto;padding:12px;background:#111;color:#fff;border:1px solid #00FF41;border-radius:8px}
+#preview::backdrop{background:#000b}#preview img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;margin:8px 0}
 #gal img{width:100%;border:1px solid #333;border-radius:8px;display:block}
-#gal span{position:absolute;bottom:4px;left:4px;font-size:10px;background:#000;padding:2px 6px;border-radius:10px}
+#gal span{pointer-events:none;position:absolute;bottom:4px;left:4px;font-size:10px;background:#000;padding:2px 6px;border-radius:10px}
 #codigo{display:none;background:#000;color:#00FF41;padding:12px;font-size:11px;white-space:pre-wrap;word-break:break-all;border:1px solid #00FF41;margin:8px;padding-bottom:80px}
 </style></head><body>
 <div id="top"><b>CRYPY - CAMALEAO + POLVO</b><br><span id="cont">IMAGEM #1 - COR PREDOMINANTE: -</span></div>
 <div id="corBox"></div>
 <canvas id="cv" width="900" height="600"></canvas>
 <div id="gal"></div>
+<dialog id="preview" aria-labelledby="preview-title"><h2 id="preview-title">Prévia da imagem</h2><img id="preview-img" alt=""><button type="button" id="preview-close">FECHAR PRÉVIA</button></dialog>
 <div id="codigo"></div>
 <div id="barra">
 <button id="gerar">GERAR NOVA IMAGEM</button>
@@ -26,6 +29,16 @@ button.o{background:#111;color:#00FF41;border:1px solid #00FF41}
 <script src="./grupo12-desenhos-bridge.js"></script>
 <script>
 var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+var preview=document.getElementById("preview"),previewImg=document.getElementById("preview-img"),previewTitle=document.getElementById("preview-title"),previewClose=document.getElementById("preview-close"),previewTrigger=null;
+function clearPreview(){ previewImg.removeAttribute("src"); if(previewTrigger&&previewTrigger.isConnected)previewTrigger.focus(); previewTrigger=null; }
+function showPreview(src,label,trigger){
+  previewTrigger=trigger; previewImg.src=src; previewImg.alt=label; previewTitle.textContent=label;
+  if(typeof preview.showModal==="function"){ if(!preview.open)preview.showModal(); }
+  else{ preview.setAttribute("open",""); }
+  previewClose.focus();
+}
+preview.addEventListener("close",clearPreview);
+previewClose.onclick=function(){ if(typeof preview.close==="function")preview.close(); else{ preview.removeAttribute("open"); clearPreview(); } };
 var CORES=[
 {n:"OURO MEL",c:"#FFD700",f:"#FFF3A0"},{n:"VERMELHO VIVA",c:"#FF2D2D",f:"#FF7A7A"},
 {n:"PRATA LUA",c:"#E8E8E8",f:"#FFFFFF"},{n:"ROSA FLOR",c:"#FF69B4",f:"#FFB3D9"},
@@ -37,7 +50,7 @@ var CORES=[
 var num=0,auto=true,timer=null,corAtual=null;
 var desenhoMotor=window.CRYPY_GRUPO12_DESENHOS&&window.CRYPY_GRUPO12_DESENHOS.create({duration:3,memoryLimit:100});
 var ultimasParticulas=[];
-var canalDesenhos=null;try{if(typeof BroadcastChannel!=="undefined")canalDesenhos=new BroadcastChannel("crypy-grupo12-desenhos")}catch(e){}
+var canalDesenhos=null;try{if(location.origin!=="null"&&typeof BroadcastChannel!=="undefined")canalDesenhos=new BroadcastChannel("crypy-grupo12-desenhos")}catch(e){}
 function hexToRgb(h){ var v=parseInt(h.slice(1),16); return [v>>16&255,v>>8&255,v&255]; }
 function rgbToHex(r,g,b){ return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 // CAMALEAO + POLVO: pega cor predominante e varia em tons - camuflagem
@@ -87,12 +100,14 @@ function gerar(){
   ctx.fillText(usarEvolutivo?"EVOLUTIVO #"+receita.id+" — MEMORIA: "+desenhoMotor.state().learned:["GALAXIA","ONDA","13 GRUPOS","EXPLOSAO LIVRE","CORACAO","COLMEIA"][forma],450,565);
   var pacote={type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:num,points:ultimasParticulas.slice(),logicalPopulation:299169};
   try{if(canalDesenhos)canalDesenhos.postMessage(pacote)}catch(e){}
-  try{if(window.parent!==window)window.parent.postMessage(pacote,location.origin)}catch(e){}
   document.getElementById("cont").textContent="IMAGEM #"+num+" - COR PREDOMINANTE: "+corAtual.n+" - 299.169 NANOBOOTS";
   document.getElementById("corBox").style.background=corAtual.c;
-  var wrap=document.createElement("div"); var img=new Image(); img.src=cv.toDataURL("image/png"); img.onclick=function(){ window.open(this.src); };
+  var wrap=document.createElement("div"),thumb=document.createElement("button"),img=new Image(),label="Imagem #"+num+" - "+corAtual.n;
+  img.src=cv.toDataURL("image/png"); img.alt="";
+  thumb.type="button"; thumb.className="thumb"; thumb.setAttribute("aria-label","Abrir prévia: "+label);
+  thumb.onclick=function(){ showPreview(img.src,label,thumb); };
   var sp=document.createElement("span"); sp.textContent="#"+num+" - "+corAtual.n; sp.style.color=corAtual.c;
-  wrap.appendChild(img); wrap.appendChild(sp); document.getElementById("gal").prepend(wrap);
+  thumb.appendChild(img); wrap.appendChild(thumb); wrap.appendChild(sp); document.getElementById("gal").prepend(wrap);
   while(document.getElementById("gal").children.length>24)document.getElementById("gal").lastElementChild.remove();
 }
 document.getElementById("gerar").onclick=gerar;

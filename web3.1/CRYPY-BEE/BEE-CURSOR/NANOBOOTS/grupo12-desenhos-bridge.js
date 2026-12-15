@@ -5,16 +5,32 @@
  "use strict";
  const PALETTES=["#FFD700","#FF2D2D","#E8E8E8","#FF69B4","#FF8C00","#00FF7F","#00FFFF","#2D7DFF","#FF00FF","#9B30FF","#FFC300","#00FFAA","#00FF41"];
  let lastExternal=null,externalAt=0;
- if(typeof BroadcastChannel!=="undefined"){
+ const expectedOrigin=root.location&&root.location.origin;
+ const now=()=>root.performance&&typeof root.performance.now==="function"?root.performance.now():Date.now();
+ function readFrame(d){
+  if(!d||d.type!=="CRYPY_GRUPO12_DESENHO"||d.version!==1||d.source!=="GRUPO12"||
+     !Number.isSafeInteger(d.image)||d.image<1||d.logicalPopulation!==299169||
+     !Array.isArray(d.points)||d.points.length!==6000)return null;
+  const points=new Array(d.points.length);
+  for(let i=0;i<d.points.length;i++){
+   const p=d.points[i];
+   // The current 900×600 generators can extend up to 45px beyond the crop.
+   if(!Array.isArray(p)||p.length!==3||!Number.isFinite(p[0])||!Number.isFinite(p[1])||
+      p[0]<-64||p[0]>964||p[1]<-64||p[1]>664||typeof p[2]!=="string"||!/^#[0-9a-f]{6}$/i.test(p[2]))return null;
+   points[i]=Object.freeze([p[0],p[1],p[2]]);
+  }
+  return Object.freeze({type:d.type,version:d.version,source:d.source,image:d.image,logicalPopulation:d.logicalPopulation,points:Object.freeze(points)});
+ }
+ if(expectedOrigin&&expectedOrigin!=="null"&&typeof BroadcastChannel!=="undefined"){
   try{const channel=new BroadcastChannel("crypy-grupo12-desenhos");
-   channel.onmessage=function(event){const d=event.data;
-    if(d&&d.type==="CRYPY_GRUPO12_DESENHO"&&d.version===1&&Array.isArray(d.points)&&d.points.length<=6000){
-      lastExternal=d;externalAt=Date.now();
-    }
+   channel.onmessage=function(event){
+    if(event.origin!==expectedOrigin)return;
+    const frame=readFrame(event.data);
+    if(frame){lastExternal=frame;externalAt=now()}
    };
   }catch(e){}
  }
- const getExternal=()=>Date.now()-externalAt<15000?lastExternal:null;
+ const getExternal=()=>lastExternal&&now()-externalAt<15000?lastExternal:null;
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
  function shape(type,t,params){
@@ -73,3 +89,4 @@
  }
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal};
 })(typeof window!=="undefined"?window:globalThis);
+

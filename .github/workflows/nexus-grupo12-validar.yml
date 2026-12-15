@@ -7,6 +7,7 @@ on:
       - 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html'
       - 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js'
       - '.github/workflows/nexus-grupo12-validar.yml'
+      - '.github/scripts/grupo12-contract.test.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +22,7 @@ jobs:
             index.html
             web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
             web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js
+            .github/scripts/grupo12-contract.test.cjs
           sparse-checkout-cone-mode: false
       - name: Extrair JavaScript e conferir preservação
         run: |
@@ -62,3 +64,6 @@ jobs:
           for(let t=0;t<12;t++){const p=api.shape(t,0.318,{arms:5,twist:0.3,phase:1,rotation:0.7,scale:0.8});assert(Number.isFinite(p.x)&&Number.isFinite(p.y))}
           console.log('OK: 12 fórmulas, 13 paletas, 200 desenhos e memória limitada');
           JS
+
+      - name: Testar o contrato do canal GRUPO12
+        run: node .github/scripts/grupo12-contract.test.cjs
