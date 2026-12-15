@@ -79,7 +79,6 @@ jobs:
             /web3.1/COMEIA-BEE-WEB3.1.html
             /web3.1/FUNDO OFICIAL/
             /GRUPO-CONFIG.html
-            /vfs-manifest.json
             /web3.1/13-ia-sentinela.html
             /web3.1/CRYPY-BEE/NANO-BEE.html
             /web3.1/CRYPY-BEE/nano-bee.webp
@@ -101,11 +100,6 @@ jobs:
             /web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html
             /web3.1/CRYPY-QUANTUN/rgb-quantum.htm
             /web3.1/CRYPY-QUANTUN/sinergia-quantum.html
-            /web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json
-            /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json
-            /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json
-            /web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest
-            /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html
@@ -123,6 +117,43 @@ jobs:
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html
+            /web3.1/MENU-HTML.html
+            /web3.1/CRYPY-INFINYT/HISTORY.html
+            /web3.1/CRYPY-INFINYT/INFINIT.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html
+            /web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
+            /web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html
+            /web3.1/CRYPY-ACADEMY/academia.html
+            /web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html
+            /web3.1/CRYPY-ACADEMY/cursos.html
+            /web3.1/CRYPY-ACADEMY/mapa-cursos.html
+            /web3.1/CRYPY-ACADEMY/trilhas-completas.html
+            /web3.1/BIOGRAFIA/BIOGRAFIA.html
+            /web3.1/CRYPY-NEWS/portal-crypy-news.html
+            /web3.1/CRYPY-NEWS/crypy-news-market-painel.html
+            /web3.1/CRYPY-NEWS/grafico-7-ativos.html
+            /web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html
+            /web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html
+            /web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html
+            /web3.1/BABY-IA/BABY LIVE.html
+            /web3.1/BABY-IA/baby-agente-cons.html
+            /web3.1/BABY-IA/baby-home.html
+            /web3.1/BABY-IA/baby-readme/baby-readme.html
+            /web3.1/BABY-IA/centro.html
+            /web3.1/BABY-IA/comeia-quantum-ia.html
+            /web3.1/BABY-IA/SSD-QUANTUM.html
+            /web3.1/BABY-IA/chatboot-baby-ia.html
+            /web3.1/CRYPY-COIN/white-paper.html
+            /web3.1/CONTATO/CONTATO.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
@@ -140,7 +171,6 @@ jobs:
             fi
           done <<'ROUTES'
           GRUPO-CONFIG.html
-          vfs-manifest.json
           web3.1/13-ia-sentinela.html
           web3.1/CRYPY-BEE/NANO-BEE.html
           web3.1/CRYPY-BEE/nano-bee.webp
@@ -162,11 +192,6 @@ jobs:
           web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html
           web3.1/CRYPY-QUANTUN/rgb-quantum.htm
           web3.1/CRYPY-QUANTUN/sinergia-quantum.html
-          web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json
-          web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json
-          web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json
-          web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest
-          web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json
           web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html
           web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html
           web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html
@@ -184,6 +209,43 @@ jobs:
           web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html
           web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
           web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html
+          web3.1/MENU-HTML.html
+          web3.1/CRYPY-INFINYT/HISTORY.html
+          web3.1/CRYPY-INFINYT/INFINIT.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/collection-crypy-nft.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/crypypasta-darkness.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-collection2.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html
+          web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
+          web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html
+          web3.1/CRYPY-ACADEMY/academia.html
+          web3.1/CRYPY-ACADEMY/colmeia-conhecimento.html
+          web3.1/CRYPY-ACADEMY/cursos.html
+          web3.1/CRYPY-ACADEMY/mapa-cursos.html
+          web3.1/CRYPY-ACADEMY/trilhas-completas.html
+          web3.1/BIOGRAFIA/BIOGRAFIA.html
+          web3.1/CRYPY-NEWS/portal-crypy-news.html
+          web3.1/CRYPY-NEWS/crypy-news-market-painel.html
+          web3.1/CRYPY-NEWS/grafico-7-ativos.html
+          web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html
+          web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html
+          web3.1/CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html
+          web3.1/BABY-IA/BABY LIVE.html
+          web3.1/BABY-IA/baby-agente-cons.html
+          web3.1/BABY-IA/baby-home.html
+          web3.1/BABY-IA/baby-readme/baby-readme.html
+          web3.1/BABY-IA/centro.html
+          web3.1/BABY-IA/comeia-quantum-ia.html
+          web3.1/BABY-IA/SSD-QUANTUM.html
+          web3.1/BABY-IA/chatboot-baby-ia.html
+          web3.1/CRYPY-COIN/white-paper.html
+          web3.1/CONTATO/CONTATO.html
           ROUTES
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

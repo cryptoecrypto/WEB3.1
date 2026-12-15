@@ -4081,13 +4081,17 @@ function closeSideMenusAfterSelection(){
   });
 }
 const originalHomeContents = view.getAttribute('srcdoc');
-const homeMenuRoutes = {"notícias": "web3.1/CRYPY-NEWS/portal-crypy-news.html", "news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "crypy news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "home — index.html": "index.html", "início": "index.html", "♾️ home": "index.html", "home": "index.html", "crypy infinyt": "web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html", "crypy infinit": "web3.1/CRYPY-INFINYT/CRYPY INFINIT O INÍCIO.html", "nft-collection": "web3.1/NFT-COLLECTION/nft-hub.html", "esquadrão das cores": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html", "crypy academy-web3.1": "web3.1/CRYPY-ACADEMY/academia.html", "crypy academy": "web3.1/CRYPY-ACADEMY/academia.html", "biografia": "web3.1/BIOGRAFIA/BIOGRAFIA.html", "museu digital": "web3.1/MUSEU-DIGITAL/museu-digital-live.html", "art-figure / marketplace": "web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html", "crypy games-desafio": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html", "baby i.a.": "web3.1/BABY-IA/baby-home.html", "baby live": "web3.1/BABY-IA/BABY LIVE.html", "crypy coin": "web3.1/CRYPY-COIN/Crypy-Coin.html", "white paper": "web3.1/WHITEPAPER/WHITEPAPER.html", "contato": "web3.1/CONTATO/CONTATO.html", "crypy-bee": "web3.1/CRYPY-BEE/BEEV13.html", "nano-bee — chat": "web3.1/CRYPY-BEE/NANO-BEE.html", "bee vfs manifest": "web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json", "configuração": "GRUPO-CONFIG.html", "abrir configuração": "GRUPO-CONFIG.html", "sentilenas": "web3.1/13-ia-sentinela.html"};
+const homeMenuRoutes = {"notícias": "web3.1/CRYPY-NEWS/portal-crypy-news.html", "news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "crypy news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "home — index.html": "index.html", "início": "index.html", "♾️ home": "index.html", "home": "index.html", "crypy infinyt": "web3.1/MENU-HTML.html#infinyt", "crypy infinit": "web3.1/MENU-HTML.html#infinyt", "nft-collection": "web3.1/MENU-HTML.html#nft", "esquadrão das cores": "web3.1/MENU-HTML.html#cores", "crypy academy-web3.1": "web3.1/MENU-HTML.html#academy", "crypy academy": "web3.1/MENU-HTML.html#academy", "biografia": "web3.1/MENU-HTML.html#biografia", "museu digital": "web3.1/MENU-HTML.html#museu", "art-figure / marketplace": "web3.1/MENU-HTML.html#market", "crypy games-desafio": "web3.1/MENU-HTML.html#games", "baby i.a.": "web3.1/MENU-HTML.html#baby", "baby live": "web3.1/BABY-IA/BABY LIVE.html", "crypy coin": "web3.1/CRYPY-COIN/Crypy-Coin.html", "white paper": "web3.1/MENU-HTML.html#whitepaper", "contato": "web3.1/MENU-HTML.html#contato", "crypy-bee": "web3.1/CRYPY-BEE/BEEV13.html", "nano-bee — chat": "web3.1/CRYPY-BEE/NANO-BEE.html", "configuração": "GRUPO-CONFIG.html", "abrir configuração": "GRUPO-CONFIG.html", "sentilenas": "web3.1/13-ia-sentinela.html", "crypy news": "web3.1/MENU-HTML.html#news"};
 const homeMenuPending = new Set(["social", "social-crypykut", "crypy-conect", "crypy-land", "crypykut", "crypy queen", "blockland", "crypy-shots", "temas", "tema atual", "+ tema 1", "+ tema 2", "+ tema 3"]);
 function menuLabel(label){return label.trim().replace(/\s+—\s+\d+\s*\/\s*9$/, '').toLowerCase();}
 function openInside(src, label=''){
   const key=menuLabel(label);
   const route=Object.hasOwn(homeMenuRoutes,key) ? homeMenuRoutes[key] : src;
-  if(homeMenuPending.has(key) || !route){
+  if(route && !/\.html?(?:[?#].*)?$/i.test(route)){
+    view.removeAttribute('src');
+    view.setAttribute('srcdoc','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{font:16px system-ui;background:#080d14;color:#f1f7ff;padding:24px}</style><h1>Apenas páginas HTML</h1><p>Este item não aponta para uma página HTML ou HTM.</p>');
+  }else if(homeMenuPending.has(key) || !route){
+    view.removeAttribute('src');
     view.setAttribute('srcdoc', '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{font:16px system-ui;background:#080d14;color:#f1f7ff;padding:24px}</style><h1>Destino não verificado</h1><p>Esta caixa ainda não tem uma página pública confirmada.</p>');
   }else if(route==='index.html'){
     view.removeAttribute('src');
@@ -4100,6 +4104,19 @@ function openInside(src, label=''){
   document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',menuLabel(b.textContent)===key));
   closeSideMenusAfterSelection();
 }
+// Menu HTML da Colmeia: preserva os cartões de pasta, muda somente seus destinos.
+const homeFolderIds = ["infinyt", "nft", "cores", "academy", "biografia", "news", "museu", "market", "games", "social", "baby", "whitepaper", "contato"];
+document.addEventListener('click', function(e){
+  const b=e.target.closest?.('button[aria-label^="Abrir pasta "]');
+  if(!b || !b.closest('[aria-label="13 pastas do menu"]')) return;
+  const match=/^Abrir pasta (\d{1,2}) /.exec(b.getAttribute('aria-label')||'');
+  const folder=match && homeFolderIds[Number(match[1])-1];
+  if(!folder) return;
+  e.preventDefault();
+  e.stopPropagation();
+  openInside('web3.1/MENU-HTML.html#'+folder, b.getAttribute('aria-label'));
+  view.scrollIntoView({block:'start',behavior:'instant'});
+},true);
 // CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
 const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
 const tb=document.getElementById('topboxes');
