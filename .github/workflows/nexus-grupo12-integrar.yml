@@ -1,0 +1,39 @@
+name: NEXUS GRUPO12 integrar desenhos na HOME
+on:
+  push:
+    branches: [nexus-grupo12-aprendizado-desenhos]
+    paths:
+      - '.github/workflows/nexus-grupo12-integrar.yml'
+      - '.github/scripts/nexus_grupo12_patch.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Aplicar patch cirurgico
+        run: python3 .github/scripts/nexus_grupo12_patch.py
+      - name: Conferir preservacao de elementos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text(encoding='utf-8')
+          assert s.count('crypy-grupo12-home-bridge-v1')==1
+          assert s.count('function nanoField(count)')==1
+          assert s.count('id="root-beev13"')==1
+          assert 'GRUPO 12' in s
+          print('OK: bridge, nanofield e BEEV13 presentes')
+          PY
+      - name: Commit na branch isolada
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(home): conectar GRUPO12 ao nanoField com desenho e RGB"
+            git push origin HEAD:nexus-grupo12-aprendizado-desenhos
+          fi
