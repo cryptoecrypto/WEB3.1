@@ -37,7 +37,7 @@ void main(){
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
  gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
- gl_PointSize=clamp(px*(1.1+1.9*seed)*perspective,1.,7.);
+ gl_PointSize=clamp(px*(2.2+3.4*seed)*perspective,2.,13.);
  rgb=mix(c0,c1,mixShape);
  rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
  light=clamp(.53+.38*p.z,.27,.88);
@@ -52,11 +52,11 @@ uniform float gain;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
  if(d>=1.)discard;
- float core=1.-smoothstep(.05,.52,d);
+ float core=1.-smoothstep(.02,.78,d);
  float halo=(1.-d)*(1.-d);
  vec3 tone=rgb*.86+vec3(.04,.105,.14);
- vec3 luminous=tone*(1.0+light)+core*.09;
- float alpha=(core*.72+halo*.28)*scan*opacity*gain;
+ vec3 luminous=tone*(1.55+light)+core*.38;
+ float alpha=clamp((core*1.05+halo*.65)*scan*opacity*gain,0.,1.);
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -187,8 +187,8 @@ function start(o){
     gl.uniform1f(u.beat,((Date.now()%2500)/2500)*Math.PI*6);
     gl.uniform1f(u.adaptiveState,state);
     gl.uniform1f(u.t,elapsed/1000);gl.uniform1f(u.mixShape,dt);gl.uniform1f(u.aspect,panel.width/panel.height);
-    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/420,1,2.1));
-    gl.uniform1f(u.gain,fade*cap(39000/level,.50,.98));
+    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/300,1.4,3.2));
+    gl.uniform1f(u.gain,fade*cap(62000/level,.78,1.45));
     clear();gl.drawArrays(gl.POINTS,0,level);
    };
    return true;
