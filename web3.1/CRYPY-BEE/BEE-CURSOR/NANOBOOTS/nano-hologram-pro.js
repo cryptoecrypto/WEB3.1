@@ -78,10 +78,10 @@ function start(o){
  badge.style.cssText="position:fixed;z-index:1003;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
  doc.body.append(panel,badge);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
- let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
+ let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null,bonus13k=false;
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),bonus13k}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  function enabled(){
   return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
@@ -272,6 +272,11 @@ function start(o){
    else if(fps>53)level=Math.min(max,level+(flat?350:6000));
    sampleAt=now;frames=0;
   }
+  // Sensei (2026-12-15): apos 1 minuto de projecao ativa, liberar mais
+  // 13.000 particulas visuais da reserva exclusiva, sem passar do teto
+  // de 100.000. A queda automatica por FPS acima continua mandando:
+  // se o aparelho pesar, o nivel cai na amostragem seguinte.
+  if(!bonus13k&&elapsed>=60000){bonus13k=true;level=Math.min(max,level+13000)}
   if(baseCount){
    panel.hidden=false;badge.hidden=!projectionMode;active=true;
    const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
@@ -284,7 +289,7 @@ function start(o){
   if(!enabled())return;
   if(performance.now()-usedAt<3000){arm();return}
   if(!draw&&!boot())return;
-  layout=true;startAt=performance.now();sampleAt=startAt;frames=0;last=0;lastFlatPaint=0;fps=60;next=0;
+  layout=true;bonus13k=false;startAt=performance.now();sampleAt=startAt;frames=0;last=0;lastFlatPaint=0;fps=60;next=0;
   frame=root.requestAnimationFrame(tick);
  }
  panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});

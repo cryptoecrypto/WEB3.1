@@ -47,3 +47,12 @@ HOME já tem o projetor oficial ligado e ativo no código:
 
 Conta oficial inalterada: 50.834.415. Nanoboots lógicos fechados.
 Teste real no site após merge, com o Sensei.
+
+## Bônus de 1 minuto (Sensei, 2026-12-15)
+
+Após 1 minuto de projeção ativa, o projetor libera mais 13.000
+partículas visuais da reserva exclusiva, somando ao nível atual sem
+passar do teto de 100.000, uma vez por ativação. A queda automática
+por FPS continua mandando. Regra validada localmente por simulação:
+59s sem bônus, 60s +13.000, sem repetir, teto respeitado e queda
+por FPS aplicada depois do bônus. População lógica fechada intocada.
