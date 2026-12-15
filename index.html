@@ -256,7 +256,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 }
 </style><style id='perf-max'>canvas{filter:none!important;box-shadow:none!important;text-shadow:none!important}</style><script>window.__PERF_MAX=true;try{var _gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){var c=_gc.apply(this,arguments);if(c&&'shadowBlur' in c){try{c.shadowBlur=0;c.shadowColor='transparent';}catch(e){}}return c;};}catch(e){}</script></head>
 <body>
-<header><h1>COMEIA WEB3.1</h1><button type="button" id="member-open">Entrar</button><div class="topboxes" id="topboxes"></div></header>
+<header id="green-menu-header"><h1>COMEIA WEB3.1</h1><button type="button" id="member-open">Entrar</button></header>
 <style>
 #member-open{position:absolute;right:6px;top:5px;padding:3px 7px;border:1px solid #2aff00;background:#000;color:white;border-radius:12px;font:12px system-ui;cursor:pointer;max-width:23vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #member-box{background:#090f0a;color:#eee;border:1px solid #39e766;border-radius:16px;width:min(360px,92vw);padding:22px;font:15px system-ui}
@@ -4249,22 +4249,7 @@ document.addEventListener('click',function(e){
   openInside('web3.1/MENU-HTML.html#'+folder);
   view.scrollIntoView({block:'start',behavior:'instant'});
 },true);
-const topList=[
-  ['home','index.html'],
-  ['news live','web3.1/CRYPY-NEWS/crypy-news-market-live.html'],
-  ['social','panel:social'],
-  ['temas','panel:themes'],
-  ['abelhas','panel:bees'],
-  ['configuração','GRUPO-CONFIG.html']
-];
-const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{
-  const button=document.createElement('button');button.type='button';button.textContent=label;
-  button.addEventListener('click',()=>{
-    if(src==='panel:bees'){showBees();return;}
-    openInside(src);
-  });tb.appendChild(button);
-});
+const greenHeader=document.getElementById('green-menu-header');
 const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],["CRYPY NEWS","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"],["CRYPY GAMES-ARCADE","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],["CRYPY-SOCIAL","panel:social"],["BABY I.A.","web3.1/BABY-IA/baby-home.html"],["WHITE PAPER / CRYPY COIN","web3.1/WHITEPAPER/WHITEPAPER.html"],["CONTATO","web3.1/CONTATO/CONTATO.html"]];
 /* Menu G: mesma entrada HTML para o topo e os 13 cartões do centro. */
 {
@@ -4295,8 +4280,7 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
   }
   `;
   document.head.append(style);
-  tb.after(tree);
-  const greenHeader=tb.parentElement;
+  greenHeader.append(tree);
   const syncGreenHeight=()=>document.documentElement.style.setProperty('--green-header-height',Math.ceil(greenHeader.getBoundingClientRect().height)+'px');
   syncGreenHeight();
   new ResizeObserver(syncGreenHeight).observe(greenHeader);
