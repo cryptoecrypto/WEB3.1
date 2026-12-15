@@ -13,9 +13,9 @@
     "Proibido resumir ou pular algum módulo: cada módulo recebe tratamento completo."
   ],
   "escopo": "Colmeia inteira e todos os repositórios (WEB3.1, HD-MATRIZ, LUCY-DEFENDER), bloco a bloco.",
-  "versao": "INVENTARIO-VIVO/1.0",
+  "versao": "INVENTARIO-VIVO/1.1",
   "criadoEm": "2026-12-12",
-  "atualizadoEm": "2026-12-12",
+  "atualizadoEm": "2026-12-13",
   "repositorio": "cryptoecrypto/WEB3.1",
   "baseMainVerificada": "4e96c52e7409930102f6fcac675058c7042bf842",
   "ordemBlocos": [
@@ -312,6 +312,119 @@
       "data": "2026-12-12",
       "versao": "INVENTARIO-VIVO/1.0",
       "evento": "Bloco 01 MUSEUS: inventário central criado; Museu Digital e Museu Digital MV conectados (reconhecimento 100% da Árvore da Vida, 540/540, absorção automática de fotos futuras, quadro principal do Museu Digital reparado, qualidade mínima). Nada apagado."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "INVENTARIO-VIVO/1.1",
+      "evento": "Ponte 1: registro vivo de ativos/DLLs dos tres repositorios conectado ao inventario central (papel real, estado de conexao, duplicatas por blob e quarentena de binarios nativos). Nada apagado; nenhuma pagina alterada."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "INVENTARIO-VIVO/1.1",
+      "evento": "Ponte 1: formato fisico do registro de ativos/DLLs dividido em indice + partes por repositorio (escolha do Sensei apos HTTP 413 no arquivo unico). Mesmo conteudo e principio; nada apagado."
     }
-  ]
+  ],
+  "registroAtivosDlls": {
+    "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls.json",
+    "formato": "partes",
+    "partes": [
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-03.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-04.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-03.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-02.json"
+    ],
+    "validador": "web3.1/INVENTARIO-VIVO/verificar-registro-ativos.py",
+    "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+    "geradoEm": "2026-12-13",
+    "principio": "Ativacao pelo papel real, sem renomear nem apagar originais; binarios nativos Windows provaveis em quarentena.",
+    "contagens": {
+      "totalItens": 4443,
+      "porRepositorio": {
+        "cryptoecrypto/HD-MATRIZ": 786,
+        "cryptoecrypto/LUCY-DEFENDER": 2023,
+        "cryptoecrypto/WEB3.1": 1634
+      },
+      "porPapelReal": {
+        "configuracao": 232,
+        "pagina": 1508,
+        "registro": 874,
+        "script": 895,
+        "midia": 40,
+        "dado": 573,
+        "desconhecido": 90,
+        "estilo": 142,
+        "quarentena": 89
+      },
+      "porEstadoConexao": {
+        "conectado": 32,
+        "referencia-nao-verificada": 4381,
+        "orfao-aparente": 30
+      },
+      "porPresenca": {
+        "confirmado-no-head-auditado-e-atual": 786,
+        "confirmado-no-head-atual": 3637,
+        "confirmado-no-head-atual-alterado": 20
+      },
+      "gruposDuplicata": 650,
+      "caminhosEmGruposDuplicata": 3751,
+      "quarentena": 89,
+      "dllExeBin": 166,
+      "familiaNanoboots": {
+        "instanciasInferidas": 8788,
+        "arquivosInferidos": 270231,
+        "arquivosTemplateCompleto": 40,
+        "arquivosTemplateSoMd": 3,
+        "itensAuditoriaAbsorvidosNaFamilia": 0
+      }
+    },
+    "escopo": {
+      "cryptoecrypto/WEB3.1": {
+        "headAuditoria": "d899dc1ffa120f6c873593315f1764d48ce8ac71",
+        "headAtualVerificado": "285805c396605de06fa31b38c0658136f8f8844b",
+        "travessia": "parcial",
+        "diretoriosVisitados": 2213,
+        "diretoriosNaFila": 0,
+        "arquivosDescobertosNaTravessiaAtual": 41735,
+        "diretoriosDescobertosNaTravessiaAtual": 2212,
+        "escopoNaoPercorrido": [],
+        "diretoriosPossivelmenteTruncados": [
+          "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS"
+        ],
+        "parada": null,
+        "nota": "Travessia parcial; ausencia fora dos diretorios visitados nao e provada. Parada sem retry se houve 429/erro. Diretorio com listagem no limite de 1000 entradas pode estar truncado; ver familias."
+      },
+      "cryptoecrypto/HD-MATRIZ": {
+        "headAuditoria": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+        "headAtualVerificado": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+        "travessia": "completa",
+        "diretoriosVisitados": 110,
+        "diretoriosNaFila": 0,
+        "arquivosListadosAuditoria": 786,
+        "escopoNaoPercorrido": [],
+        "nota": "Travessia completa da auditoria; HEAD atual igual ao auditado na verificacao de 2026-12-13."
+      },
+      "cryptoecrypto/LUCY-DEFENDER": {
+        "headAuditoria": "8c170da121f88919eccad531b4067b4f3b6e74f0",
+        "headAtualVerificado": "04d66c908da4969c840eeb1edf68a0e3b9b448a0",
+        "travessia": "completa",
+        "diretoriosVisitados": 321,
+        "diretoriosNaFila": 0,
+        "arquivosDescobertosNaTravessiaAtual": 2161,
+        "diretoriosDescobertosNaTravessiaAtual": 320,
+        "escopoNaoPercorrido": [],
+        "diretoriosPossivelmenteTruncados": [],
+        "parada": null,
+        "nota": "Travessia recursiva completa no HEAD atual."
+      }
+    },
+    "proximaPonteSugerida": "records.* do GRUPO5 (adaptador POST /actions), apos decisao de backend canonico/hospedagem/autenticacao/persistencia.",
+    "nota": "Registro detalhado item a item no indice apontado e nas partes listadas (itens por repositorio + grupos de duplicata, cada parte abaixo de ~850 KB; o arquivo unico de 7,2 MB foi recusado no push, HTTP 413); este inventario central guarda o resumo e o ponteiro, sem copia desnecessaria."
+  }
 }

@@ -1,0 +1,1236 @@
+{
+  "schemaVersion": 1,
+  "titulo": "CRYPY — Registro Vivo de Ativos e DLLs",
+  "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+  "geradoEm": "2026-12-13",
+  "principio": "UM INVENTARIO VIVO — UMA FONTE DE VERDADE — TODOS OS MODULOS CONECTADOS",
+  "regraPrincipal": "Inventariar primeiro, conectar depois, validar por ultimo. Nada e considerado integrado apenas porque aparece no painel.",
+  "regras": [
+    "Cada ativo conserva caminho e identidade original.",
+    "Ativacao pelo papel real, sem renomear nem apagar originais.",
+    "Binarios nativos Windows provaveis ficam em quarentena: catalogados por hash/procedencia, nunca carregados no navegador ou backend Linux.",
+    "Proibido resumir ou pular qualquer modulo.",
+    "Qualidade minima: registro estatico, zero runtime."
+  ],
+  "escopo": {
+    "cryptoecrypto/WEB3.1": {
+      "headAuditoria": "d899dc1ffa120f6c873593315f1764d48ce8ac71",
+      "headAtualVerificado": "285805c396605de06fa31b38c0658136f8f8844b",
+      "travessia": "parcial",
+      "diretoriosVisitados": 2213,
+      "diretoriosNaFila": 0,
+      "arquivosDescobertosNaTravessiaAtual": 41735,
+      "diretoriosDescobertosNaTravessiaAtual": 2212,
+      "escopoNaoPercorrido": [],
+      "diretoriosPossivelmenteTruncados": [
+        "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS"
+      ],
+      "parada": null,
+      "nota": "Travessia parcial; ausencia fora dos diretorios visitados nao e provada. Parada sem retry se houve 429/erro. Diretorio com listagem no limite de 1000 entradas pode estar truncado; ver familias."
+    },
+    "cryptoecrypto/HD-MATRIZ": {
+      "headAuditoria": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "headAtualVerificado": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "travessia": "completa",
+      "diretoriosVisitados": 110,
+      "diretoriosNaFila": 0,
+      "arquivosListadosAuditoria": 786,
+      "escopoNaoPercorrido": [],
+      "nota": "Travessia completa da auditoria; HEAD atual igual ao auditado na verificacao de 2026-12-13."
+    },
+    "cryptoecrypto/LUCY-DEFENDER": {
+      "headAuditoria": "8c170da121f88919eccad531b4067b4f3b6e74f0",
+      "headAtualVerificado": "04d66c908da4969c840eeb1edf68a0e3b9b448a0",
+      "travessia": "completa",
+      "diretoriosVisitados": 321,
+      "diretoriosNaFila": 0,
+      "arquivosDescobertosNaTravessiaAtual": 2161,
+      "diretoriosDescobertosNaTravessiaAtual": 320,
+      "escopoNaoPercorrido": [],
+      "diretoriosPossivelmenteTruncados": [],
+      "parada": null,
+      "nota": "Travessia recursiva completa no HEAD atual."
+    }
+  },
+  "contagens": {
+    "totalItens": 4443,
+    "porRepositorio": {
+      "cryptoecrypto/HD-MATRIZ": 786,
+      "cryptoecrypto/LUCY-DEFENDER": 2023,
+      "cryptoecrypto/WEB3.1": 1634
+    },
+    "porPapelReal": {
+      "configuracao": 232,
+      "pagina": 1508,
+      "registro": 874,
+      "script": 895,
+      "midia": 40,
+      "dado": 573,
+      "desconhecido": 90,
+      "estilo": 142,
+      "quarentena": 89
+    },
+    "porEstadoConexao": {
+      "conectado": 32,
+      "referencia-nao-verificada": 4381,
+      "orfao-aparente": 30
+    },
+    "porPresenca": {
+      "confirmado-no-head-auditado-e-atual": 786,
+      "confirmado-no-head-atual": 3637,
+      "confirmado-no-head-atual-alterado": 20
+    },
+    "gruposDuplicata": 650,
+    "caminhosEmGruposDuplicata": 3751,
+    "quarentena": 89,
+    "dllExeBin": 166,
+    "familiaNanoboots": {
+      "instanciasInferidas": 8788,
+      "arquivosInferidos": 270231,
+      "arquivosTemplateCompleto": 40,
+      "arquivosTemplateSoMd": 3,
+      "itensAuditoriaAbsorvidosNaFamilia": 0
+    }
+  },
+  "formato": "partes",
+  "partes": [
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-01.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "quantidade": 678,
+      "bytes": 849105
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-02.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "quantidade": 108,
+      "bytes": 135143
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-01.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+      "quantidade": 595,
+      "bytes": 849613
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-02.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+      "quantidade": 594,
+      "bytes": 848906
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-03.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+      "quantidade": 611,
+      "bytes": 849628
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-04.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+      "quantidade": 223,
+      "bytes": 305064
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-01.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "quantidade": 603,
+      "bytes": 849183
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-02.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "quantidade": 612,
+      "bytes": 848446
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-03.json",
+      "tipo": "itens",
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "quantidade": 419,
+      "bytes": 583837
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-01.json",
+      "tipo": "gruposDuplicata",
+      "quantidade": 516,
+      "bytes": 849376
+    },
+    {
+      "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-02.json",
+      "tipo": "gruposDuplicata",
+      "quantidade": 134,
+      "bytes": 202260
+    }
+  ],
+  "familias": [
+    {
+      "familia": "NANOBOOTS",
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "modulo": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS",
+      "padraoCaminho": "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOT-{NNNN}/<arquivo>",
+      "padraoCaminhoRegex": "^web3\\.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOT-\\d+/",
+      "headFonte": "285805c396605de06fa31b38c0658136f8f8844b",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "totalInstanciasInferido": 8788,
+      "totalArquivosInferido": 270231,
+      "intervalos": [
+        {
+          "de": 1,
+          "ate": 2197,
+          "template": "completo-15-entradas",
+          "instancias": 2197,
+          "arquivosPorInstancia": 40,
+          "arquivosInferidos": 87880
+        },
+        {
+          "de": 2198,
+          "ate": 4394,
+          "template": "so-md-3-entradas",
+          "instancias": 2197,
+          "arquivosPorInstancia": 3,
+          "arquivosInferidos": 6591
+        },
+        {
+          "de": 4395,
+          "ate": 8788,
+          "template": "completo-15-entradas",
+          "instancias": 4394,
+          "arquivosPorInstancia": 40,
+          "arquivosInferidos": 175760
+        }
+      ],
+      "templateCompleto": {
+        "treeShaDiretorio": "b3b0f78af06c4fc6f676b82d90ec4d11ec02006d",
+        "treeShaAssets": "125881c3780ad596c8ef9f1abc9ec44790ae23e4",
+        "arquivos": [
+          {
+            "caminhoRelativo": "App.tsx",
+            "tamanhoBytes": 53373,
+            "gitBlobSha": "bdd36aaf8914b76181b6c7730c32e71427d51fee",
+            "extensao": ".tsx",
+            "papelReal": "script",
+            "subtipo": "codigo",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.css",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".css",
+            "papelReal": "pagina",
+            "subtipo": "payload-html-renomeado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.dll",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".dll",
+            "papelReal": "pagina",
+            "subtipo": "payload-html-renomeado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.html",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".html",
+            "papelReal": "pagina",
+            "subtipo": "html",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.js",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".js",
+            "papelReal": "pagina",
+            "subtipo": "payload-html-renomeado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.json",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".json",
+            "papelReal": "pagina",
+            "subtipo": "payload-html-renomeado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "BEE-CURSOR.txt",
+            "tamanhoBytes": 2807198,
+            "gitBlobSha": "06ec506077dfab3671b16588fbe0b415c74abe82",
+            "extensao": ".txt",
+            "papelReal": "pagina",
+            "subtipo": "payload-html-renomeado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/07dd46525e70f728-img-u7536133876149838167-4.png",
+            "tamanhoBytes": 44628,
+            "gitBlobSha": "1f7aa5533e4478521c97a66b1776243df79ee0d3",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/12a3d4fccd072ae7-img-u7536133369068082817-2.png",
+            "tamanhoBytes": 163107,
+            "gitBlobSha": "688d240f6815ff659cfe8d14b76812edcaccea2d",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/12e94dcebd70b62d-img-u7536133876149838167-3.png",
+            "tamanhoBytes": 48195,
+            "gitBlobSha": "9dd60e3cc7cb08f438d73be7710b74b4c8bca025",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/1aa1afddee3509b9-img-u7536133369068082817-6.png",
+            "tamanhoBytes": 171142,
+            "gitBlobSha": "12ddcd2c5d67f6ea8018f4374e962517304483f3",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/2621a3e968efeca0-img-u7536133369068082817-3.png",
+            "tamanhoBytes": 172447,
+            "gitBlobSha": "c11549b1b60ff1faf5be0259a7089e3cec60d4bb",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/6f64b0b7c332dc39-img-u7536133369068082817-5.png",
+            "tamanhoBytes": 166494,
+            "gitBlobSha": "2daead953c6c17e078c922a7af80f492e319b3a8",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/71ea5438e9c1ed5e-img-u7536133369068082817-8.png",
+            "tamanhoBytes": 171418,
+            "gitBlobSha": "bc9a295660d62f5704606fb4c7aee2f267b70d6c",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/8d3e796274b13009-img-u7536133876149838167-2.png",
+            "tamanhoBytes": 152282,
+            "gitBlobSha": "658e5b61fa464ae865072b206aa0c5daa879f43e",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/8e535780500c18ef-img-u7536133876149838167-1.png",
+            "tamanhoBytes": 157402,
+            "gitBlobSha": "6022c46b143770453d58b5acb28bb47c4a66164d",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/aura.png",
+            "tamanhoBytes": 1511411,
+            "gitBlobSha": "d6719320b5e013dcfa713fac13a105ad35a22d2e",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/b8f36c06347f6497-img-u7536133369068082817-4.png",
+            "tamanhoBytes": 170948,
+            "gitBlobSha": "b165947336d99c7a88d5f038a8fe25db590484d7",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/baby.png",
+            "tamanhoBytes": 485856,
+            "gitBlobSha": "d4e68a8169f14dc43bd5116e1949ab95b9470a86",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/bit.png",
+            "tamanhoBytes": 1620585,
+            "gitBlobSha": "aed199223690af419539392fcb2b0568484ae408",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/c1733b8a246d10b2-img-u7536133369068082817-9.png",
+            "tamanhoBytes": 172858,
+            "gitBlobSha": "c2e477659b1d506507cce5c3bb2721cbc96dbf9d",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/c478e43303d498d2-img-u7536133369068082817-1.png",
+            "tamanhoBytes": 167840,
+            "gitBlobSha": "e7f7aaec24354c5ce47dd97761faeffddd7d7677",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/d3134cf9feb1acc5-img-u7536133369068082817-7.png",
+            "tamanhoBytes": 176938,
+            "gitBlobSha": "098ff6f469b36bf80a9bcd688c7e3a81822b0c5f",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/eco.png",
+            "tamanhoBytes": 1619131,
+            "gitBlobSha": "966ae41c0959d846e657a3cea62deb547a73ad7c",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/faísca.png",
+            "tamanhoBytes": 1583096,
+            "gitBlobSha": "2d7afe47901c9a0aa922e195559fcda24d7effce",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/flor.png",
+            "tamanhoBytes": 1616847,
+            "gitBlobSha": "4378b5c2c917bbe5425a7312ff91a344496415ae",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/lia.png",
+            "tamanhoBytes": 1584211,
+            "gitBlobSha": "f6e7b97b96915212df3dbdb0190a76c7d81a52f0",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/lua.png",
+            "tamanhoBytes": 1532152,
+            "gitBlobSha": "c56fd9dad59b1551c9cc289456e89a0a13ee024f",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/lucy.png",
+            "tamanhoBytes": 352734,
+            "gitBlobSha": "6a8895594c074d67ae040f65ddfec4bc7e558208",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/mel.png",
+            "tamanhoBytes": 1590337,
+            "gitBlobSha": "3ef497bf6e6d503750a48913b6cc22c604b2ad34",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/nova.png",
+            "tamanhoBytes": 1533074,
+            "gitBlobSha": "ee9eff4069b7c9057ca590730681c4ef60bb0ed0",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/prisma.png",
+            "tamanhoBytes": 1642408,
+            "gitBlobSha": "6ff4bc42fae0d241147bd48ec9dee51f34ff93ff",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "assets/viva.png",
+            "tamanhoBytes": 1577424,
+            "gitBlobSha": "51f546c4118e9482668bfed063ce3e504204d33c",
+            "extensao": ".png",
+            "papelReal": "midia",
+            "subtipo": "arquivo-de-midia",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "bee-cursor-runtime.js",
+            "tamanhoBytes": 4108,
+            "gitBlobSha": "ac715bf9d8149a19f4dbbafc3a066c0cfe1dbef1",
+            "extensao": ".js",
+            "papelReal": "script",
+            "subtipo": "codigo",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "bio.md",
+            "tamanhoBytes": 14942,
+            "gitBlobSha": "c0ad7f199ddaf76e9d46ee8859f9c54f2c791269",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          },
+          {
+            "caminhoRelativo": "legion.dll",
+            "tamanhoBytes": 6142,
+            "gitBlobSha": "2db487b6604db9e3ab944819e27ccee7224b8e40",
+            "extensao": ".dll",
+            "papelReal": "desconhecido",
+            "subtipo": "nao-executar-ate-classificar",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "memoryboost.md",
+            "tamanhoBytes": 13494,
+            "gitBlobSha": "c9eccecfd0ee681a905aae43ffad6d286a31835b",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          },
+          {
+            "caminhoRelativo": "memoryboot.md",
+            "tamanhoBytes": 1033,
+            "gitBlobSha": "46e35d5b4904706dbbf96718b6574873b86ea99f",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          },
+          {
+            "caminhoRelativo": "soul.md",
+            "tamanhoBytes": 13665,
+            "gitBlobSha": "46dce7ea77169fd61567a127998068a24459c067",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          },
+          {
+            "caminhoRelativo": "vfs-manifest.json",
+            "tamanhoBytes": 356811,
+            "gitBlobSha": "8133ddb501ea75d8ad36b7d5fddb99765f822a16",
+            "extensao": ".json",
+            "papelReal": "configuracao",
+            "subtipo": "json-config",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 6591
+          }
+        ]
+      },
+      "templateSoMd": {
+        "arquivos": [
+          {
+            "caminhoRelativo": "bio.md",
+            "tamanhoBytes": 14942,
+            "gitBlobSha": "c0ad7f199ddaf76e9d46ee8859f9c54f2c791269",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          },
+          {
+            "caminhoRelativo": "memoryboost.md",
+            "tamanhoBytes": 13494,
+            "gitBlobSha": "c9eccecfd0ee681a905aae43ffad6d286a31835b",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          },
+          {
+            "caminhoRelativo": "soul.md",
+            "tamanhoBytes": 13665,
+            "gitBlobSha": "46dce7ea77169fd61567a127998068a24459c067",
+            "extensao": ".md",
+            "papelReal": "registro",
+            "subtipo": "texto-ou-dado",
+            "estadoConexao": "referencia-nao-verificada",
+            "copiasInferidasNaFamilia": 8788
+          }
+        ]
+      },
+      "evidencias": [
+        "NANOBOT-0001..0976: mesmo tree SHA na listagem do pai (976 diretorios byte-identicos por construcao do Git).",
+        "Sondas diretas com 15 entradas (template completo): 977, 1000, 1001, 2000, 2125, 2187, 2194, 2196, 2197, 4395, 4396, 4398, 4406, 4437, 4500, 5000, 5500, 6000, 6500, 7000, 7500, 8000, 8500, 8781, 8788.",
+        "Sondas diretas com 3 entradas (template so-md: bio.md, memoryboost.md, soul.md): 2198, 2202, 2218, 2250, 2500, 3000, 3500, 3999, 4000, 4001, 4250, 4375, 4390, 4394.",
+        "Grade a cada 500 de 500 a 8500 confirmou os dois templates e as transicoes.",
+        "Fronteira superior por busca binaria de existencia: NANOBOT-8788 existe; NANOBOT-8789, 8790, 8792, 8796, 8812, 8875, 9000, 10000 nao existem."
+      ],
+      "nivelEvidencia": "fronteiras + grade de sondas + tree SHA identico nos 976 listados; NAO e listagem integral dos 8788 diretorios (listagem do pai truncada em 1000). Intervalos assumem monotonicidade entre sondas; total 8788 = 4 x 2197.",
+      "listagemPai": {
+        "arquivosRetornados": 24,
+        "entradasRetornadas": 1000,
+        "nanobotDirsRetornados": 976,
+        "observacao": "Limite de 1000 entradas da listagem; NANOBOT-0977 existe e nao veio na listagem, logo houve truncamento."
+      },
+      "nota": "Familia registrada por template+intervalos para nao inflar o registro com centenas de milhares de copias byte-identicas; nenhuma instancia foi resumida fora do modulo, apagada ou renomeada. Contagens da familia sao inferidas das fronteiras/sondas e marcadas como inferidas, nao como listagem integral.",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Familia NANOBOOTS registrada por template e intervalos apos descoberta do truncamento da listagem do pai em 1000 entradas."
+        }
+      ]
+    }
+  ],
+  "conexoesMapeadas": [
+    {
+      "from": "index.html",
+      "to": "(home publicada / GitHub Pages presumido)",
+      "kind": "pagina-principal",
+      "evidence": "HEAD d899dc1f; nota verificacao-3m-nanoboots-2026-12-13: 3.889.197 nanoboots declarados (13×299.169), 1.200 partículas visuais; fetch×5 destinos não auditados",
+      "confidence": "alta (nota local)",
+      "status": "conectado; destinos de fetch não verificados",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "BEE-GRUPOS/GRUPO5.html + quantum-bee-control.* (DUP-02, blob db1e224b…)",
+      "to": "POST actions (relativo) — records.list/create/replace/delete",
+      "kind": "front→API",
+      "evidence": "nota mapa-painel-quantum.md §4: fetch('actions',{action,args}), coleções bee_memories/bee_lessons/bee_levels/bee_activation/bee_collisions; zero localStorage/SW",
+      "confidence": "alta (código lido em cópia idêntica)",
+      "status": "QUEBRADO no site estático: nenhum backend 'actions' no escopo listado; operacional não comprovado",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": ".github/workflows/*.yml (15)",
+      "to": "GitHub Actions",
+      "kind": "workflow→CI",
+      "evidence": "pasta oficial .github/workflows listada na main; triggers/steps NÃO lidos (429)",
+      "confidence": "média",
+      "status": "reconhecidos pelo Actions; o que executam = não verificado",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": ".github/workflows/jekyll-gh-pages.yml",
+      "to": "GitHub Pages (deploy presumido pelo nome)",
+      "kind": "workflow→deploy",
+      "evidence": "nome padrão do template Jekyll/Pages; conteúdo não lido",
+      "confidence": "baixa-média",
+      "status": "não verificado",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/crypy-server-bridge/package.json + render.yaml (web3.1/)",
+      "to": "web3.1/crypy-server-bridge/src/server.js (12.506 B) + src/*.js (13 módulos) + bin/baby.js",
+      "kind": "config→backend",
+      "evidence": "estrutura completa listada: src/ 13 arquivos, test/ 9, public/index.html, .env.example, legionbee.dll; imports/scripts NÃO lidos (429)",
+      "confidence": "média (estrutural)",
+      "status": "backend real provável; rotas/endpoints não verificados; hospedagem não comprovada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/CRYPY-13-CHATBOOTS/crypy-server-bridge/ (2ª cópia)",
+      "to": "mesmo package.json (blob idêntico, 684 B) da 1ª cópia",
+      "kind": "duplicata-estrutural",
+      "evidence": "raiz da 2ª cópia listada (11 entradas); src/bin/public/test existem como dirs mas NÃO foram listados (429); package.json e MEMORY-BOOST-INTEGRATION.md byte-idênticos",
+      "confidence": "média",
+      "status": "cânone entre as 2 cópias indefinido — decisão do Sensei",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/baby-bridge.js, baby-core.js, baby-server-bridge.js, connection.js (+ cópias em CRYPY-13-CHATBOOTS/, blobs idênticos)",
+      "to": "crypy-server-bridge (presumido pelo nome)",
+      "kind": "front→API (presumido)",
+      "evidence": "nomes e duplicação sistemática web3.1/↔CRYPY-13-CHATBOOTS/; conteúdo/endpoints não lidos (429)",
+      "confidence": "baixa",
+      "status": "referência não verificada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/CRYPY-13-CHATBOOTS/collaboration-bus.js, world-clock.js; dev/baby-chat-widget.js, dev/micro-clock.js; CRYPY-COLMEIA-OFICIAL.js",
+      "to": "páginas que os incluam (desconhecidas)",
+      "kind": "script→pagina",
+      "evidence": "JS pequenos únicos (945–3.196 B); nenhum HTML referenciador lido",
+      "confidence": "baixa",
+      "status": "referência não verificada — não afirmar órfão",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "enxame_pet.py + executar.sh + iniciar.bat + requirements.txt (raiz e web3.1/, blobs idênticos)",
+      "to": "execução local (Python)",
+      "kind": "script-local",
+      "evidence": "trio .py/.sh/.bat duplicado byte a byte; conteúdo não lido",
+      "confidence": "média",
+      "status": "ativável localmente; nada prova uso atual",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/Manifest.json (+BABY-IA/, +CRYPY-13-CHATBOOTS/, Manifest.js mesmo blob 492 B)",
+      "to": "PWA (manifest)",
+      "kind": "manifest",
+      "evidence": "3 cópias + 1 renomeada .js; nenhum service worker (sw.js/service-worker.js) no escopo listado; link rel=manifest não verificado",
+      "confidence": "média",
+      "status": "manifest sem SW evidenciado no escopo; ausência fora do escopo não provada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/Fila-Sync.json/.js, Memorias.json/memory.json/Memorias.js (DUP-04/15)",
+      "to": "consumidor desconhecido (bridge memory.js presumido)",
+      "kind": "dado→backend (presumido)",
+      "evidence": "JSONs pequenos duplicados entre web3.1/, BABY-IA/, CRYPY-13-CHATBOOTS/; conteúdo não lido",
+      "confidence": "baixa",
+      "status": "referência não verificada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "web3.1/App.tsx (43.093 B, único) + App.tsx 40.828 B ×4 (DUP-14)",
+      "to": "build React (inexistente no escopo)",
+      "kind": "fonte→build",
+      "evidence": "5 .tsx; nenhum package.json/vite.config na raiz nem em web3.1/ no escopo listado (package.json só dentro das bridges)",
+      "confidence": "média",
+      "status": "sem pipeline de build evidenciado; provável fonte de artefato React colada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "control-bee (1).clippy/vfs-manifest.json (192.704 B)",
+      "to": "control-bee (1).{dll,js,json,txt} (DUP-12, 10.675.393 B)",
+      "kind": "manifest→pacote (presumido)",
+      "evidence": "pasta .clippy com vfs-manifest ao lado dos control-bee; conteúdo não lido",
+      "confidence": "baixa",
+      "status": "referência não verificada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "from": "crypy-server-bridge/src/server.js",
+      "to": "39 modulos src/*.js (baby, orchestrator via baby.js, agent-request-queue, global-hive-bridge, global-repository-adapter, nvidia-inference, dropbox, r2-storage, plugin-gateway...)",
+      "type": "imports ESM",
+      "evidence": "imports lidos no server.js (66.838 B); ~56 rotas /api/* + /health",
+      "confidence": "alta (codigo), operacional nao testado",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "baby-server-bridge.js (raiz + copias)",
+      "to": "GET /health e GET /api/status com Bearer",
+      "type": "front->API",
+      "evidence": "fetch lido; URL padrao https://baby-site-auth-production.up.railway.app; token em sessionStorage",
+      "confidence": "alta codigo; servidor vivo nao testado nesta frente",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "crypy-server-bridge/public/index.html",
+      "to": "/api/status,/api/memory/*,/api/dropbox/*,/api/nvidia/*,/api/tasks/,/api/ledger/ etc.",
+      "type": "front->API mesma origem",
+      "evidence": "refs /api/* extraidas do HTML lido",
+      "confidence": "alta codigo",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": ".github/workflows/crypy-hive-heartbeat.yml (cron 0 */6 * * *)",
+      "to": "POST /api/bridge/heartbeat,/api/bridge/events,/api/colmeia/repositories/{sync,report,process} no Railway",
+      "type": "workflow->API (OIDC GitHub)",
+      "evidence": "workflow lido",
+      "confidence": "alta codigo; execucao viva nao verificada",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": ".github/workflows/{baby-global-adapter-tests,crypy-global-bridge-tests,crypy-three-repo,baby-security-scan,crypy-nvidia,nvidia-backend-tests}.yml",
+      "to": "npm test em crypy-server-bridge/ e crypy-server/ + validacao crypy-sync/manifest.json",
+      "type": "workflow->testes",
+      "evidence": "workflows lidos; 60 arquivos .test. no repo",
+      "confidence": "alta codigo",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "crypy-server-bridge/src/config.js",
+      "to": "Memorias.json/Manifest.json/Fila-Sync.json da raiz (workspaceRoot) + hd-knowledge/manifest-html-2026-11-28.json",
+      "type": "config->dados legados",
+      "evidence": "config.js lido; arquivos existem na raiz e em crypy-server-bridge/hd-knowledge/",
+      "confidence": "alta",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "baby-bridge.js",
+      "to": "window.BabyIA de baby-core.js (localStorage)",
+      "type": "front->motor local",
+      "evidence": "ambos lidos; bridge aborta se core nao carregado antes",
+      "confidence": "alta codigo; quais paginas incluem os dois = nao verificado",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "crypy-server-bridge/src/server.js /api/nexus/*",
+      "to": "AgentRequestQueue (arquivo JSON, max 500)",
+      "type": "rota->fila",
+      "evidence": "server.js + agent-request-queue.js lidos; executionEnabled:false fixo",
+      "confidence": "alta",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": ".github/workflows/crypy-bee-html-rollout-v1.yml (manual)",
+      "to": "crypy-bee-rollout-v1.mjs --apply/--check injeta runtime nanobee nos HTML",
+      "type": "workflow->script",
+      "evidence": "workflow + script lidos",
+      "confidence": "alta codigo",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "assets/crypy-nanobee-cognition.v1.js",
+      "to": "BABY_API fetch (connectBaby/askBee/analyzeHive/runAgents)",
+      "type": "front->API",
+      "evidence": "grep no arquivo lido",
+      "confidence": "media; quem inclui o script nao verificado",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "from": "BEE-GRUPOS/GRUPO5.html / GRUPO5-quantum.html (blob db1e224b)",
+      "to": "POST actions (relativo) records.list/create/replace/delete",
+      "type": "front->API",
+      "evidence": "mapa-painel-quantum.md §4 (checkout local, mesmo blob)",
+      "status": "quebrada fora do hospedeiro de artefato: backend actions nao evidenciado neste repo",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "GRUPO5 painel",
+      "to": "colecoes bee_memories/bee_lessons/bee_levels/bee_activation/bee_collisions",
+      "type": "records.*",
+      "evidence": "mapa §4 payloads exatos",
+      "status": "desenhado no codigo; operacional nao comprovado",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "quantum-bee-control.{css,dll,js,json}",
+      "to": "mesmo HTML do GRUPO5",
+      "type": "copia byte-identica",
+      "evidence": "blob db1e224b957a, 14.987.651 B, 7 paths (auditoria 12-12)",
+      "status": "nao sao CSS/JS/JSON/DLL reais; nao carregar como script/style",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "crypy-server-bridge/src/server.js + operational-memory.js (3 copias em CRYPY-SOCIAL)",
+      "to": "records/memoria operacional (provavel backend)",
+      "type": "backend candidato",
+      "evidence": "search_code 12-12 hits records; conteudo nao lido (429)",
+      "status": "referencia nao verificada",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "assets/crypy-nanobee-cognition.v1.js",
+      "to": "records.* / cognicao nanobee",
+      "type": "script",
+      "evidence": "hit records 12-12",
+      "status": "referencia nao verificada",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "CRYPY-SOCIAL/BABY LIVE/ (PR draft #46 antiga, nao mergeada)",
+      "to": "backend/OAuth pendentes",
+      "type": "social",
+      "evidence": "contexto da tarefa; estado atual NAO verificado (429 antes de listar CRYPY-SOCIAL/PR)",
+      "status": "nao verificado nesta frente",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "render.yaml (raiz, 467 B)",
+      "to": "deploy Render (provavel crypy-server-bridge)",
+      "type": "config deploy",
+      "evidence": "listagem atual; conteudo nao lido",
+      "status": "referencia nao verificada",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "App.tsx (raiz 31.777 B, blob 7d3692bc) + 5 App.tsx painel quantico (12-12)",
+      "to": "build React/TS (sem package.json/vite na raiz listada)",
+      "type": "front sem build evidenciado",
+      "evidence": "raiz atual sem package.json",
+      "status": "quebrada aparente: sem pipeline na raiz",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "PAINEL-DE-CONTROLE/scripts/validate-global-panel.mjs",
+      "to": "validacao PAINEL-GLOBAL.html",
+      "type": "script->validacao",
+      "evidence": "auditoria 12-12",
+      "status": "workflow CI nao verificado (.github nao percorrido)",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "from": "baby-core.js/baby-bridge.js/baby-server-bridge.js/connection.js/crypy-bee-rollout-v1.mjs (raiz)",
+      "to": "ponte BABY (provavel)",
+      "type": "scripts pequenos reais provaveis",
+      "evidence": "tamanhos 798-10.229 B, blobs unicos",
+      "status": "referenciadores nao lidos = referencia nao verificada",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    }
+  ],
+  "quebrasMapeadas": [
+    {
+      "id": "BRK-01",
+      "what": "Endpoint 'actions' (records.*) do painel GRUPO5/quantum-bee-control sem backend no site",
+      "evidence": "mapa-painel-quantum §4/§10; nenhum arquivo/rota 'actions' no escopo listado (317 arquivos); bridge existente é outro backend, compatibilidade não verificada",
+      "severity": "alta",
+      "fix": "Ponte P1 (adapter actions na bridge) ou modo local com fallback honesto",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-02",
+      "what": "6 .dll/.exe são HTML renomeado (quantum-bee-control.dll, BABY LIVE.dll, BEE-WEB3.1.dll, COMEIA-BEE-WEB3.1.dll+exe, CPU-BABY-QUANTUM.exe); QUANTUM-COLIDER.dll+exe+bin têm blob próprio sem gêmeo .html (conteúdo desconhecido)",
+      "evidence": "mesmo blob do .html do grupo (DUP-01/02/10/11/13) — prova por blob",
+      "severity": "alta (conceitual)",
+      "fix": "Ponte P2 (dll-registry + canônico .html); nunca carregar como binário",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-03",
+      "what": "control-bee (1).{dll,js,json,txt} mesmo blob de 10,6 MB sem gêmeo .html no escopo",
+      "evidence": "DUP-12; conteúdo desconhecido — se for HTML, .json/.js quebram ao parsear/executar; se for dado, .dll é nome falso",
+      "severity": "média",
+      "fix": "Ler amostra quando a cota voltar; registrar papel real (P2)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-04",
+      "what": "grupo.dll (1.478 B), bee.dll (3.874 B), legionbee.dll (3.861 B, dentro da bridge) — DLLs pequenas únicas, conteúdo desconhecido",
+      "evidence": "blobs únicos no escopo; legionbee citado em commit ancestral 'point to existing LEGIONBEE motor' (nota auditoria-web31, branch)",
+      "severity": "média",
+      "fix": "Amostra/magic bytes + registro (P2); legionbee é a candidata nº1 a 'DLL de verdade' (texto/config?)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-05",
+      "what": ".json/.js/.css que são HTML: quantum-bee-control.json/.js/.css, NANO-CLOCK.js/.json (=GRUPO6), BEE-WEB3.1.json/.js/.css, BABY LIVE.css, CPU-BABY-QUANTUM.css, PROCESSOR-QUANTUM.js/.css (blob ≠ html, sem gêmeo .html do mesmo blob)",
+      "evidence": "DUP-02/03/10/11/13/30; JSON.parse/script src quebrariam",
+      "severity": "média",
+      "fix": "Registro de papel real + canônico (P2/P0); não renomear/apagar sem Sensei",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-06",
+      "what": "Duas cópias de crypy-server-bridge + render.yaml duplicado (web3.1/ e CRYPY-13-CHATBOOTS/)",
+      "evidence": "package.json/render.yaml byte-idênticos; src da 2ª cópia não listado (429)",
+      "severity": "média",
+      "fix": "Ponte P4: cânone decidido pelo Sensei + sincronização registrada",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-07",
+      "what": "App.tsx ×5 sem build (sem package.json na raiz/web3.1 no escopo)",
+      "evidence": "listagens da raiz (41) e web3.1/ (166)",
+      "severity": "média",
+      "fix": "Ponte P6 (build mínimo isolado ou registro como fonte)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-08",
+      "what": "Manifest.json ×3 (+Manifest.js) sem service worker no escopo e sem link verificado",
+      "evidence": "nenhum sw.js/service-worker.js entre 317 arquivos listados; subpastas não visitadas podem ter",
+      "severity": "baixa",
+      "fix": "Ponte P8 (SW mínimo qualidade mínima; território página→NEXUS/Sensei)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-09",
+      "what": "CNAME duplicado dentro de web3.1/CRYPY-13-CHATBOOTS/ (sem efeito no Pages, que lê o da raiz)",
+      "evidence": "DUP-31, mesmo blob 24 B",
+      "severity": "baixa",
+      "fix": "Só registro no inventário; não apagar sem Sensei",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-10",
+      "what": "JS pequenos prováveis reais sem referenciador verificado (CRYPY-COLMEIA-OFICIAL.js, dev/*, connection.js, collaboration-bus.js, world-clock.js, baby-bridge/core/server-bridge, esquadrao-auto-config.js, relogio-mundial.js=css)",
+      "evidence": "conteúdo e HTMLs referenciadores não lidos (429)",
+      "severity": "média",
+      "fix": "Ponte P3 (registro + página de teste isolada em dev/, fora do menu do NEXUS)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-11",
+      "what": "15 workflows com conteúdo/triggers não lidos — não dá para afirmar o que roda, nem se validate.yml está verde",
+      "evidence": "429 antes das amostras; memória registra validate falhando sistemicamente (2026-12-08) — revalidar",
+      "severity": "média",
+      "fix": "Ponte P5 (leitura auditada quando a cota voltar, antes de mexer)",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "BRK-12",
+      "what": "GRUPO ESPECIAL.html só em BEE-GRUPOS/ da raiz (14 entradas) e ausente em web3.1/BEE-GRUPOS/ (13) e web3.1/ — assimetria entre cópias dos 13 grupos",
+      "evidence": "listagens diretas das 3 pastas",
+      "severity": "baixa",
+      "fix": "Registro no inventário; cânone dos grupos é decisão do Sensei/Bloco 02",
+      "repositorio": "cryptoecrypto/WEB3.1"
+    },
+    {
+      "id": "B1",
+      "item": "render.yaml (4 copias identicas: raiz, SSD-BABY/, CRYPY-13-CHATBOOTS/, CRYPY-13-CHATBOOTS/SSD-BABY/)",
+      "problem": "rootDir: crypy-news/hd-matriz/crypy-server nao existe neste repo (migracao achatou a arvore; MIGRATION-MANIFEST confirma origem). Deploy Render a partir daqui quebra. Env nomeadas: NODE_VERSION, CRYPY_ALLOWED_ORIGINS, CRYPY_API_TOKEN, CRYPY_SENSEI_TOKEN (sync:false).",
+      "evidence": "render.yaml + travessia completa: sem pasta crypy-news/",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B2",
+      "item": "/api/nexus/status|consult|requests",
+      "problem": "Exige Bearer = CRYPY_NEXUS_API_TOKEN com >=32 chars no servidor; sem env, isNexusBearer sempre false (401). Token nao comprovado. Fila aceita e lista, mas executionEnabled:false fixo e nenhum worker consome.",
+      "evidence": "server.js linhas 38-49 + agent-request-queue.js lidos",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B3",
+      "item": "/api/agents/run",
+      "problem": "423 AGENT_EXECUTION_DISABLED salvo CRYPY_AGENT_EXECUTION_ENABLED=true; provedores exigem chaves (CRYPY_DEFAULT_*, CRYPY_AGENT_*_API_KEY etc. no provider-env.template) e orcamento.",
+      "evidence": "server.js:953-954 + template (so nomes)",
+      "severity": "alta (decisao Sensei)",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B4",
+      "item": "connection.js (raiz + copias)",
+      "problem": "Scaffold propositalmente inativo: STATUS=INACTIVE_PENDING_SERVER_CONTRACT, connect() rejeita, zero rede. Contrato agora existe (server.js), mas ninguem ligou.",
+      "evidence": "arquivo lido integral",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B5",
+      "item": "bee.dll, legion.dll, legionbee.dll, QUANTUM-COLIDER.dll/.exe/.bin/.js/.css/.txt",
+      "problem": "Texto HTML/JS disfarcado de DLL (bee/legionbee lidos: <style>/<canvas> enxame). Nao sao bibliotecas nativas; navegador nao carrega .dll como pagina sem ponte. QUANTUM-COLIDER.* 7 extensoes = mesmo blob 792dd64e.",
+      "evidence": "conteudo lido (bee, legionbee) + blobs",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B6",
+      "item": "CRYPY-NVIDIA/*.dll/.exe/.cab/.lng (DSETUP, DXSETUP, dsetup32, MLProxy, QTSource, StereoPlayer/Processor, StreamControl, WMSource)",
+      "problem": "Binarios Windows reais (DirectX/NVIDIA 3D Vision) por tamanho/nome; nao executam em navegador nem Railway Linux. Sem ponte possivel de execucao; so catalogo/download. Conteudo nao lido (binario).",
+      "evidence": "metadados travessia",
+      "severity": "baixa (arquivo historico)",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B7",
+      "item": "App.tsx x4 (raiz 38.002 B, crypy-server-bridge/ 40.253 B, CRYPY-13-CHATBOOTS/ 11.729 B, baby-readme/ 28.657 B)",
+      "problem": "Sem tsconfig/vite/webpack/package.json na raiz: nada compila TSX neste repo. Orfao aparente de build.",
+      "evidence": "travessia completa: zero configs de build front",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B8",
+      "item": "Fila-Sync/Manifest/Memorias em .js+.json (grupos de 21/21/32 paths; 11 grupos extensao-divergente, 101 paths)",
+      "problem": "JSON puro com extensao .js (lido: nao e JS valido como modulo). Duplicacao massiva memory-boost espelhada em 6+ arvores. Risco de divergencia silenciosa.",
+      "evidence": "conteudo lido + blobs",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B9",
+      "item": "Adaptadores Dropbox/R2/GitHub/MCP remotos",
+      "problem": "config.js: dropbox aguardando_credenciais (DROPBOX_APP_KEY, DROPBOX_REDIRECT_URI, CRYPY_SECRET_ENCRYPTION_KEY), global-repository-adapter aguardando CRYPY_GITHUB_READ_TOKEN; plugin-registry.json: remotos github/dropbox/railway/browser/database awaiting-endpoint-and-tool-allowlist, remotePluginsEnabled:false.",
+      "evidence": "config.js + plugin-registry.json lidos (so nomes de env)",
+      "severity": "media (decisao Sensei)",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B10",
+      "item": "GRUPO5/quantum records.* -> POST actions",
+      "problem": "Nenhuma rota /actions no server.js do bridge (lista de rotas lida). Painel publicado sem backend de artefato fica sem persistencia (mapa Bloco 02).",
+      "evidence": "rotas extraidas server.js",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B11",
+      "item": "scripts/*.mjs (validar/sincronizar/aplicar-assistentes) + crypy-server/scripts/*",
+      "problem": "Nenhum workflow lido os chama (referencia nao verificada fora dos workflows); sincronizar-crypy-global escreve HTML/indice local. Podem ser manuais.",
+      "evidence": "workflows lidos; scripts amostrados",
+      "severity": "baixa",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B12",
+      "item": "Dois backends: crypy-server/ (terminal, start=src/terminal.js) vs crypy-server-bridge/ (start=src/server.js, dep @aws-sdk/client-s3)",
+      "problem": "Modulos compartilhados byte-identicos (audit, capabilities, ledger, policy, util, vault) e outros divergentes (baby, config, memory, server, tasks). Canonico nao declarado; render.yaml aponta crypy-server, heartbeat/baby-server-bridge apontam Railway do bridge.",
+      "evidence": "package.json x2 + blobs",
+      "severity": "alta (canone Sensei)",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "id": "B13",
+      "item": "SSD-BABY/collaboration-bus.js, CRYPY-13-CHATBOOTS/baby-core/{orchestrator,browser-adapter}.js",
+      "problem": "Codigo real (barramento 13 perfis, sem LLM) sem pagina referenciadora verificada.",
+      "evidence": "conteudo amostrado; referenciadores nao verificados",
+      "severity": "baixa",
+      "repositorio": "cryptoecrypto/HD-MATRIZ"
+    },
+    {
+      "item": "quantum-bee-control.dll/.js/.css/.json",
+      "problem": "DLL/JS/CSS/JSON que sao HTML de 14,9 MB (blob db1e224b); carregar como script/style quebra ou executa lixo",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "control-bee (1).{dll,js,json} blob 59753ce0 (10.675.393 B) vs .html b5390cad (+4.473 B)",
+      "problem": "payload renomeado; .css real pequeno (1.954 B) e o unico ativo distinto do conjunto",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "PROCESSOR-QUANTUM.{css,js,txt} / QUANTUM-COLIDER.{bin,css,dll,exe,js,txt} / NANO-CLOCK.{js,json,txt,html} / Fila-Sync/Manifest/Memorias .js=.json",
+      "problem": "mesmo blob em extensoes divergentes; .html gemeo costuma ter +554 B (wrapper); exe/dll nao sao binarios evidenciados",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "d3dx9_25..31.dll (7 arquivos, ~2,3 MB cada)",
+      "problem": "DLLs nativas provaveis reais (DirectX) orfas num repo web; browser nao as carrega; risco se distribuidas sem origem/licenca verificada",
+      "severity": "media-seguranca",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "bee.dll / legion.dll / legionbee.dll (3,8-6,1 KB)",
+      "problem": "conteudo desconhecido (texto ou binario); sem referenciador lido",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "POST actions do GRUPO5",
+      "problem": "endpoint relativo sem backend evidenciado no repo publicado; escritas falham fora do hospedeiro",
+      "severity": "alta",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "fragmento enxame do GRUPO5",
+      "problem": "13 fotos relativas baby.jpg..aura.jpg ausentes ao lado das copias; imagens quebradas (mapa §1/§6)",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "PAINEL-DE-CONTROLE/Comeia+Quantum+Painel+Real.tar.gz (12.235 B)",
+      "problem": "compactado nao descompactado/inventariado por dentro",
+      "severity": "baixa",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "App.tsx x6 sem build na raiz",
+      "problem": "sem package.json/vite evidenciado na raiz; copias divergentes (29e62aeb x3, f66eed11, 4b3c2193, a67e01a4, raiz 7d3692bc)",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    },
+    {
+      "item": "BABY LIVE",
+      "problem": "backend/OAuth pendentes; PR #46 draft antiga; estado atual nao verificado (429)",
+      "severity": "media",
+      "repositorio": "cryptoecrypto/LUCY-DEFENDER"
+    }
+  ],
+  "decisoesPendentes": [
+    "Backend canonico e hospedagem oficial para a ponte records.* do GRUPO5.",
+    "Persistencia e autenticacao do records.*.",
+    "Canone GRUPO5 x GRUPO4 e copias canonicas propostas neste registro.",
+    "Destino dos binarios nativos em quarentena e confirmacao de procedencia/licenca.",
+    "Token NEXUS, provedor/modelo e orcamento para worker/agentes."
+  ],
+  "proximaPonteSugerida": "records.* do GRUPO5 (adaptador POST /actions), apos decisao de backend canonico/hospedagem/autenticacao/persistencia.",
+  "historico": [
+    {
+      "data": "2026-12-13",
+      "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+      "evento": "Ponte 1: registro vivo de ativos/DLLs criado a partir da auditoria dos tres repositorios e da travessia atual quando a cota permitiu. Nada apagado; nenhuma pagina alterada."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+      "evento": "Formato fisico dividido em indice + partes por repositorio (itens) e grupos de duplicata, cada parte abaixo de ~850 KB, porque o arquivo unico de 7,2 MB foi recusado no push (HTTP 413). Mesmo conteudo e principio; nada apagado."
+    }
+  ]
+}
