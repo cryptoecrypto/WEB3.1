@@ -4368,66 +4368,239 @@ social.forEach(([label,src],i)=>{
   const newsButton=document.getElementById('menuSite').closest('.box').nextElementSibling?.querySelector('button');
   if(newsButton){newsButton.textContent='CRYPY NEWS MARKET LIVE';newsButton.dataset.src='web3.1/CRYPY-NEWS/crypy-news-market-live.html';newsButton.addEventListener('click',()=>openInside(newsButton.dataset.src));}
 }
-// MENU AZUL: QUANTUM & BEE — atalhos para os ativos originais, sem mover/copiar arquivos.
+// MENU AZUL: árvore de páginas HTML de Quantum e Bee.
 const rightMenu=document.createElement('aside');
 rightMenu.className='mirror-right';
-function addRightSection(title, items){
-  const section=document.createElement('section');
-  section.className='box open';
-  const head=document.createElement('div');
-  head.className='box-head';
-  head.innerHTML='<h3></h3><span>−</span>';
-  head.querySelector('h3').textContent=title;
-  head.addEventListener('click',()=>section.classList.toggle('open'));
-  const body=document.createElement('div');
-  body.className='box-body';
-  items.forEach(([label,src])=>{
-    const button=document.createElement('button');
-    button.type='button';
-    button.textContent=label;
-    button.dataset.src=src;
-    button.addEventListener('click',ev=>{
-      ev.preventDefault(); ev.stopPropagation();
-      openInside(src);
-    });
-    body.appendChild(button);
-  });
-  section.append(head,body);
-  rightMenu.appendChild(section);
+const blueTree=document.createElement('nav');
+blueTree.className='box open blue-tree';
+blueTree.setAttribute('aria-label','Pastas do menu azul');
+const blueStyle=document.createElement('style');
+blueStyle.textContent=`
+.layout > .mirror-right .blue-tree{margin:0;width:100%;border:0;background:transparent;overflow:visible}
+.mirror-right .blue-tree details{min-width:0}
+.mirror-right .blue-tree>details{margin:0 0 8px;border:1px solid #168bff;border-radius:9px;background:#07152b}
+.mirror-right .blue-tree summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 7px;color:#dceeff;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.mirror-right .blue-tree summary::after{content:"+";color:#7bc5ff}
+.mirror-right .blue-tree details[open]>summary::after{content:"−"}
+.mirror-right .blue-tree details details>summary{margin:4px 0;background:#0d2340;border:1px solid #27557e;border-radius:6px;font-size:11px}
+.mirror-right .blue-tree .blue-branch{margin:0 5px 6px;padding:0 0 0 7px;border-left:1px solid #325e89}
+.mirror-right .blue-tree .blue-branch button{border-color:#2e6294;background:#071729;padding:6px;font-size:11px;text-transform:none;white-space:normal;overflow-wrap:anywhere}
+.mirror-right .blue-tree :is(summary,button):focus-visible{outline:2px solid #8ed4ff;outline-offset:-1px}
+`;
+document.head.append(blueStyle);
+rightMenu.append(blueTree);
+const blueFolders = [
+  [
+    "Quantum",
+    [
+      [
+        "Portais e painéis",
+        [
+          [
+            "CRYPY Quantum",
+            "web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"
+          ],
+          [
+            "Painel RGB Quantum",
+            "web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"
+          ],
+          [
+            "RGB Quantum",
+            "web3.1/CRYPY-QUANTUN/rgb-quantum.htm"
+          ]
+        ]
+      ],
+      [
+        "Colisores",
+        [
+          [
+            "CRYPY Colisor Selado",
+            "web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"
+          ],
+          [
+            "Binarie Colisor",
+            "web3.1/CRYPY-QUANTUN/binarie-colisor.html"
+          ],
+          [
+            "Colisor Quantum",
+            "web3.1/CRYPY-QUANTUN/colisor-quantum.html"
+          ],
+          [
+            "CRYPY WEB3.1 Colisor Quantum",
+            "web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"
+          ]
+        ]
+      ],
+      [
+        "Sinergia e memória",
+        [
+          [
+            "Sinergia Quantum",
+            "web3.1/CRYPY-QUANTUN/sinergia-quantum.html"
+          ],
+          [
+            "SSD Quantum",
+            "web3.1/CRYPY-BEE/assets/de059533826037aa-SSD-QUANTUM.html"
+          ]
+        ]
+      ]
+    ]
+  ],
+  [
+    "Bee",
+    [
+      [
+        "Colmeia e enxame",
+        [
+          [
+            "NANO-BEE",
+            "web3.1/CRYPY-BEE/NANO-BEE.html"
+          ],
+          [
+            "Comeia Bee",
+            "web3.1/CRYPY-BEE/COMEIA-BEE.html"
+          ],
+          [
+            "BEEV13",
+            "web3.1/CRYPY-BEE/BEEV13.html"
+          ],
+          [
+            "Bee WEB3.1",
+            "web3.1/BEE-WEB3.1.html"
+          ],
+          [
+            "Colmeia Bee WEB3.1",
+            "web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"
+          ]
+        ]
+      ],
+      [
+        "Nanoboots",
+        [
+          [
+            "Nanoboots: 13 Mini Abelhas Interativo",
+            "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html"
+          ],
+          [
+            "Nanoboots: Aprendizado Infinito",
+            "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html"
+          ]
+        ]
+      ],
+      [
+        "Configurações",
+        [
+          [
+            "Painéis e ajustes",
+            [
+              [
+                "Configuração geral dos grupos",
+                "GRUPO-CONFIG.html"
+              ],
+              [
+                "Grupo 1: Cursor Config Mínimo",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"
+              ],
+              [
+                "Grupo 4: Config",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"
+              ]
+            ]
+          ],
+          [
+            "Sincronização",
+            [
+              [
+                "Nano-Clock",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"
+              ]
+            ]
+          ],
+          [
+            "Grupos (13)",
+            [
+              [
+                "Grupo 1: Cursor Config Mínimo",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"
+              ],
+              [
+                "Grupo 2 G",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html"
+              ],
+              [
+                "Grupo 3 B",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html"
+              ],
+              [
+                "Grupo 4: Config",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"
+              ],
+              [
+                "Grupo 5: Quantum",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html"
+              ],
+              [
+                "Grupo 6: Nano-Clock",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html"
+              ],
+              [
+                "Grupo 7",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html"
+              ],
+              [
+                "Grupo 8",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html"
+              ],
+              [
+                "Grupo 9",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html"
+              ],
+              [
+                "Grupo 10",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html"
+              ],
+              [
+                "Grupo 11",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html"
+              ],
+              [
+                "Grupo 12",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html"
+              ],
+              [
+                "Grupo 13",
+                "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html"
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+];
+function addBlueBranches(items,parent,depth){
+  for(const [label,target] of items){
+    if(Array.isArray(target)){
+      const folder=document.createElement('details');
+      folder.open=depth===0 || (depth===1 && label==='Colmeia e enxame');
+      const title=document.createElement('summary');
+      title.textContent=label;
+      const body=document.createElement('div');
+      body.className='box-body blue-branch';
+      folder.append(title,body);
+      parent.append(folder);
+      addBlueBranches(target,body,depth+1);
+    }else{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=label;
+      button.dataset.src=target;
+      button.addEventListener('click',()=>openInside(target));
+      parent.append(button);
+    }
+  }
 }
-addRightSection("Quantum",[
-  ["CRYPY Quantum","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],
-  ["CRYPY Colisor Selado","web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"],
-  ["Binarie Colisor","web3.1/CRYPY-QUANTUN/binarie-colisor.html"],
-  ["Colisor Quantum","web3.1/CRYPY-QUANTUN/colisor-quantum.html"],
-  ["CRYPY WEB3.1 Colisor Quantum","web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"],
-  ["Painel RGB Quantum","web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],
-  ["RGB Quantum","web3.1/CRYPY-QUANTUN/rgb-quantum.htm"],
-  ["Sinergia Quantum","web3.1/CRYPY-QUANTUN/sinergia-quantum.html"]
-]);
-addRightSection("Bee",[
-  ["NANO-BEE","web3.1/CRYPY-BEE/NANO-BEE.html"],
-  ["Comeia Bee","web3.1/CRYPY-BEE/COMEIA-BEE.html"],
-  ["BEEV13","web3.1/CRYPY-BEE/BEEV13.html"],
-  ["Nanoboots: 13 Mini Abelhas Interativo","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html"],
-  ["Nanoboots: Aprendizado Infinito","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html"],
-  ["SSD Quantum","web3.1/CRYPY-BEE/assets/de059533826037aa-SSD-QUANTUM.html"]
-]);
-addRightSection("Bee: 13 grupos",[
-  ["Grupo 1: Cursor Config Mínimo","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"],
-  ["Grupo 2 G","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html"],
-  ["Grupo 3 B","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html"],
-  ["Grupo 4: Config","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"],
-  ["Grupo 5: Quantum","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html"],
-  ["Grupo 6: Nano-Clock","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html"],
-  ["Grupo 7","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html"],
-  ["Grupo 8","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html"],
-  ["Grupo 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html"],
-  ["Grupo 10","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html"],
-  ["Grupo 11","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html"],
-  ["Grupo 12","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html"],
-  ["Grupo 13","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html"]
-]);
+addBlueBranches(blueFolders,blueTree,0);
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
 // Controles das laterais: criados sempre; CSS decide quando aparecem.
 {
