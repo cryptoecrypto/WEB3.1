@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "titulo": "Ativacao da colmeia — pontes A-G (lote ativavel)",
+ "autorizacao": "Sensei 2026-12-13 18:14 \"autorizado pode aplicar\"",
+ "regraSensei": "so vale ligando TODAS que existem na colmeia",
+ "niveis": {
+  "conectado-estrutural-validado": "ponteiro repo/caminho/blob/papel conferido item a item no registro vivo",
+  "conectado-estrutural-inferido": "familia NANOBOOTS por template/intervalos (selo inferido mantido)",
+  "contagem-declarada-validada": "nanoboots da home 13x299.169 (nao execucoes individuais)",
+  "validado-operacional": "prova viva (execucao/resposta/navegador) — 0 comprovados nesta rodada"
+ },
+ "universo": 4163871,
+ "ligadosNestaRodada": {
+  "itensItemAItemNovos": 4142,
+  "familiaInferido": 257049,
+  "homeDeclarado": 3889197,
+  "totalNovos": 4150388
+ },
+ "ligadosTotal": {
+  "itensItemAItem": 4174,
+  "familiaInferido": 257049,
+  "homeDeclarado": 3889197,
+  "total": 4150420,
+  "validadoOperacionalComprovado": 0
+ },
+ "faltam": {
+  "total": 13451,
+  "decisaoSensei": 6671,
+  "ponteFutura": 6691,
+  "quarentenaCatalogo": 89,
+  "detalhe": "decisao: App.tsx 73 itens + 6.591 familia + 7 compactados; ponte futura: 83 desconhecidos + 17 scripts Windows + 6.591 legion.dll; quarentena: 89 binarios nativos (so catalogo)"
+ },
+ "pontes": {
+  "A": "consumidor/validador do registro + ponteiros: 4.142 itens",
+  "B": "dados/config/registro/estilo/midia: 1.830 itens (+210.912 familia via E)",
+  "C": "catalogo de paginas/payloads por ponteiro fora do menu NEXUS: 1.507 itens (+39.546 familia via E)",
+  "D": "harness scripts/testes (manifest + bancada): 805 itens (+6.591 runtime familia via E)",
+  "E": "resolvedor NANOBOOTS por template: 257.049 inferidos",
+  "F": "validacao fechada da home: 3.889.197 declarados",
+  "G": "refresh de evidencia dos 32 + 22 HD-MATRIZ"
+ },
+ "partes": {
+  "ativacaoItens": [
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/ativacao-itens-01.json",
+    "quantidade": 1107,
+    "bytes": 746145,
+    "sha256": "717dc5d8b15279a8c7907d813c7144c0e6c5225f54df87dfd07de3411337655c"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/ativacao-itens-02.json",
+    "quantidade": 920,
+    "bytes": 739538,
+    "sha256": "76fee884f3aca9ea134f1a0f204eeb12b857ebd5b7b7e941a244ddb458b30600"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/ativacao-itens-03.json",
+    "quantidade": 1055,
+    "bytes": 746925,
+    "sha256": "f68cd762a121d6ea5c8f00ffce40dcf9eab5430cd0aa08a80a24946ac22ba2c8"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/ativacao-itens-04.json",
+    "quantidade": 1012,
+    "bytes": 746404,
+    "sha256": "b57b4ffb03833995e13f748f7f9148d200b2daa78cd0937f2277710c0a5f1c3b"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/ativacao-itens-05.json",
+    "quantidade": 48,
+    "bytes": 35212,
+    "sha256": "d9dfb07a1bbf649feaaf2633004513772a8a1247ab35dd1d264f061e26dc05fe"
+   }
+  ],
+  "paginas": [
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/paginas-01.json",
+    "quantidade": 994,
+    "bytes": 742128,
+    "sha256": "75d5d50532f19dcc409c90fa775236f0fe2961cd65a456310ef00d6a88ce74fa"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/paginas-02.json",
+    "quantidade": 513,
+    "bytes": 364224,
+    "sha256": "b71867ea7af62f57a480c732b9c7f48a26802d768e91b603097fdde5c618398f"
+   }
+  ],
+  "dadosConfigRegistroEstiloMidia": [
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/dados-config-registro-estilo-midia-01.json",
+    "quantidade": 1029,
+    "bytes": 745426,
+    "sha256": "7df1fd830348dba74032bbf45f8d7605041b27f51ef6d99597abda47252a1ebc"
+   },
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/dados-config-registro-estilo-midia-02.json",
+    "quantidade": 801,
+    "bytes": 586236,
+    "sha256": "342638a02b6b9808c9955a019b5d4478696038c6e2505733ef999a5365cc25ee"
+   }
+  ],
+  "harness": [
+   {
+    "arquivo": "web3.1/INVENTARIO-VIVO/ativacao/harness-scripts-testes-01.json",
+    "quantidade": 805,
+    "bytes": 576137,
+    "sha256": "2bdf8b60adc4d00a8b4a8e76c6d76355924123d183735fdcedbed23faed0d4c0"
+   }
+  ]
+ },
+ "arquivos": [
+  "nanoboots-resolver.json",
+  "home-nanoboots.json",
+  "evidencias-32-e-22.json",
+  "ativacao.schema.json",
+  "verificar-ativacao.py",
+  "relatorio-validacao.json",
+  "README.md"
+ ],
+ "reversao": "remover a pasta ativacao/; originais intactos, nada apagado, main intocada"
+}

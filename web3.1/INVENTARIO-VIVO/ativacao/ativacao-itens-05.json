@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "tipo": "itens-ativaveis-ligados-estrutural",
+ "parte": 5,
+ "quantidade": 48,
+ "itens": [
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/tasks.js",
+   "gitBlobSha": "ef1d9a0486421e2130e1f6703ec9e40a4d1046a8",
+   "tamanhoBytes": 10265,
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/tasks.js",
+    "gitBlobSha": "ef1d9a0486421e2130e1f6703ec9e40a4d1046a8"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/src/tasks.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/util.js",
+   "gitBlobSha": "f78c0f0395f3f2948b8e5982cbb3f1278bc8059c",
+   "tamanhoBytes": 3987,
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/util.js",
+    "gitBlobSha": "f78c0f0395f3f2948b8e5982cbb3f1278bc8059c"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/src/util.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/vault.js",
+   "gitBlobSha": "d7b8f9ef25fce6dc6f7c811f2cacf1896f3ae456",
+   "tamanhoBytes": 5906,
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/src/vault.js",
+    "gitBlobSha": "d7b8f9ef25fce6dc6f7c811f2cacf1896f3ae456"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/src/vault.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/audit.test.js",
+   "gitBlobSha": "cbd6f0038e2390a7981501b4e6affbc814024358",
+   "tamanhoBytes": 2778,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/audit.test.js",
+    "gitBlobSha": "cbd6f0038e2390a7981501b4e6affbc814024358"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/test/audit.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/baby.test.js",
+   "gitBlobSha": "548c7be3422b47f89caaf56e9c58b61dd3636968",
+   "tamanhoBytes": 6175,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/baby.test.js",
+    "gitBlobSha": "548c7be3422b47f89caaf56e9c58b61dd3636968"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/test/baby.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/helpers.js",
+   "gitBlobSha": "b39f9a7be8ae84cacbf40cada883cd8bdf62040a",
+   "tamanhoBytes": 2211,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/helpers.js",
+    "gitBlobSha": "b39f9a7be8ae84cacbf40cada883cd8bdf62040a"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/test/helpers.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/ledger.test.js",
+   "gitBlobSha": "e8eb8d03fa131f94aec7ca48674577782c56bef9",
+   "tamanhoBytes": 6927,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/ledger.test.js",
+    "gitBlobSha": "e8eb8d03fa131f94aec7ca48674577782c56bef9"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/test/ledger.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/memory.test.js",
+   "gitBlobSha": "8b86b757d97c5ab07f8c77bf8ca06904e2ed7918",
+   "tamanhoBytes": 3367,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/memory.test.js",
+    "gitBlobSha": "8b86b757d97c5ab07f8c77bf8ca06904e2ed7918"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/test/memory.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/operational-memory.test.js",
+   "gitBlobSha": "0b12c45e9d1a68a31aeaf129315946d88d51985b",
+   "tamanhoBytes": 4436,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/operational-memory.test.js",
+    "gitBlobSha": "0b12c45e9d1a68a31aeaf129315946d88d51985b"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/test/operational-memory.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/policy.test.js",
+   "gitBlobSha": "fc48f8d9579c2f0a94989e786d81665cd37519ab",
+   "tamanhoBytes": 4251,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/policy.test.js",
+    "gitBlobSha": "fc48f8d9579c2f0a94989e786d81665cd37519ab"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server-bridge/test/policy.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/server.test.js",
+   "gitBlobSha": "3350cea60e0b79d3ffe43792bb00cbc34043f47d",
+   "tamanhoBytes": 5979,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/server.test.js",
+    "gitBlobSha": "3350cea60e0b79d3ffe43792bb00cbc34043f47d"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "crypy-server-bridge/test/server.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/vault.test.js",
+   "gitBlobSha": "154f58de868de5bfc60be83bba975ef3dbcf3daf",
+   "tamanhoBytes": 4846,
+   "papelReal": "script",
+   "subtipo": "teste",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/crypy-server-bridge/test/vault.test.js",
+    "gitBlobSha": "154f58de868de5bfc60be83bba975ef3dbcf3daf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "crypy-server/test/vault.test.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/Fila-Sync.json",
+   "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+   "tamanhoBytes": 457,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/Fila-Sync.json",
+    "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Fila-Sync.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/index.css",
+   "gitBlobSha": "49883e23cd11cfce41833c7e7c97dc90f8be4542",
+   "tamanhoBytes": 1495,
+   "papelReal": "estilo",
+   "subtipo": "css",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/index.css",
+    "gitBlobSha": "49883e23cd11cfce41833c7e7c97dc90f8be4542"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-COIN/index.css"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/Manifest.json",
+   "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+   "tamanhoBytes": 492,
+   "papelReal": "configuracao",
+   "subtipo": "json-config",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/Manifest.json",
+    "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Manifest.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/Memorias.json",
+   "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+   "tamanhoBytes": 1529,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/Memorias.json",
+    "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Memorias.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost-baby.html",
+   "gitBlobSha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf",
+   "tamanhoBytes": 246161,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost-baby.html",
+    "gitBlobSha": "a29abda5bff16ad491b464dbc2bc604a9ed85ddf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/memory-boost-baby.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost-baby.txt",
+   "gitBlobSha": "938b363481a90b14cb8b990508f7c4aa59d6a44f",
+   "tamanhoBytes": 247587,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost-baby.txt",
+    "gitBlobSha": "938b363481a90b14cb8b990508f7c4aa59d6a44f"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "memory-boost-baby.txt"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/autoconfig.txt",
+   "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6",
+   "tamanhoBytes": 48644,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/autoconfig.txt",
+    "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "autoconfig.txt"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/baby-bridge.js",
+   "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc",
+   "tamanhoBytes": 5140,
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/baby-bridge.js",
+    "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "baby-bridge.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/baby-core.js",
+   "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71",
+   "tamanhoBytes": 10229,
+   "papelReal": "script",
+   "subtipo": "codigo",
+   "ponte": "D",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/baby-core.js",
+    "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "baby-core.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/baby-ia-agente.html",
+   "gitBlobSha": "6bb2d8f621cca733dfff92cf6028606313bee61d",
+   "tamanhoBytes": 273800,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/baby-ia-agente.html",
+    "gitBlobSha": "6bb2d8f621cca733dfff92cf6028606313bee61d"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/momory-boost/baby-ia-agente.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/baby-ia-conectado.html",
+   "gitBlobSha": "9823e5b6cc5643b049af03c856346349ca8037a8",
+   "tamanhoBytes": 273876,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/baby-ia-conectado.html",
+    "gitBlobSha": "9823e5b6cc5643b049af03c856346349ca8037a8"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/momory-boost/baby-ia-conectado.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/chatboot-baby-ia.html",
+   "gitBlobSha": "270b526141477fb21cd0a912e4130fc1924baa43",
+   "tamanhoBytes": 63184,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/chatboot-baby-ia.html",
+    "gitBlobSha": "270b526141477fb21cd0a912e4130fc1924baa43"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/Fila-Sync.json",
+   "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+   "tamanhoBytes": 457,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/Fila-Sync.json",
+    "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Fila-Sync.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/health.html",
+   "gitBlobSha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6",
+   "tamanhoBytes": 197174,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/health.html",
+    "gitBlobSha": "caec41fea3bfb3db99aa2af08efccfbbbe7640b6"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/momory-boost/health.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/leiame.txt",
+   "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf",
+   "tamanhoBytes": 1541,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/leiame.txt",
+    "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "leiame.txt"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/Manifest.json",
+   "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+   "tamanhoBytes": 492,
+   "papelReal": "configuracao",
+   "subtipo": "json-config",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/Manifest.json",
+    "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Manifest.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/Memorias.json",
+   "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+   "tamanhoBytes": 1529,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/Memorias.json",
+    "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Memorias.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/memory.json",
+   "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+   "tamanhoBytes": 1529,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/memory.json",
+    "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Memorias.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/pluguin-tuto.txt",
+   "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd",
+   "tamanhoBytes": 1464,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/pluguin-tuto.txt",
+    "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "pluguin-tuto.txt"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/pluguin.html",
+   "gitBlobSha": "8345556d8761845c89c35d9030d121e4a32f15ba",
+   "tamanhoBytes": 21443,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/pluguin.html",
+    "gitBlobSha": "8345556d8761845c89c35d9030d121e4a32f15ba"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/momory-boost/pluguin.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/Pluguin.txt",
+   "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8",
+   "tamanhoBytes": 29105,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/Pluguin.txt",
+    "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+    "caminho": "Pluguin.txt"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/pluguins-tuto.html",
+   "gitBlobSha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d",
+   "tamanhoBytes": 7346,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/pluguins-tuto.html",
+    "gitBlobSha": "378dec62d8b3b5a6f2f25b776d0cc0e73185017d"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/momory-boost/pluguins-tuto.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/readme.md",
+   "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+   "tamanhoBytes": 465,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/readme.md",
+    "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "readme.md"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/memory-boost/relogio-mundial.html",
+   "gitBlobSha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+   "tamanhoBytes": 1110,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/memory-boost/relogio-mundial.html",
+    "gitBlobSha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/relogio-mundial.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/relogio-mundial.html",
+   "gitBlobSha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5",
+   "tamanhoBytes": 1110,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/relogio-mundial.html",
+    "gitBlobSha": "dacba06fc677be61ecedcc48f88ff4aebe1cb0d5"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/relogio-mundial.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/sinc/Fila-Sync.json",
+   "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+   "tamanhoBytes": 457,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/sinc/Fila-Sync.json",
+    "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Fila-Sync.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/sinc/Manifest.json",
+   "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+   "tamanhoBytes": 492,
+   "papelReal": "configuracao",
+   "subtipo": "json-config",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/sinc/Manifest.json",
+    "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Manifest.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sincronizacao/sinc/Memorias.json",
+   "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+   "tamanhoBytes": 1529,
+   "papelReal": "dado",
+   "subtipo": "json",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sincronizacao/sinc/Memorias.json",
+    "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/HD-MATRIZ",
+    "caminho": "Memorias.js"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/sinergia-quantum.txt",
+   "gitBlobSha": "927c4caa5e065c754fb28065b64d53e7bc477f7e",
+   "tamanhoBytes": 12764854,
+   "papelReal": "pagina",
+   "subtipo": "payload-html-renomeado",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/sinergia-quantum.txt",
+    "gitBlobSha": "927c4caa5e065c754fb28065b64d53e7bc477f7e"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada",
+   "canonicoPropostoNaoDecidido": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/CRYPY-QUANTUN/sinergia-quantum.html"
+   }
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/SOCIAL/README.md",
+   "gitBlobSha": "c168e576e0ed832551cb4dd004cd7596133406b7",
+   "tamanhoBytes": 202,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/SOCIAL/README.md",
+    "gitBlobSha": "c168e576e0ed832551cb4dd004cd7596133406b7"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/SSD-QUANTUM.html",
+   "gitBlobSha": "73cfbd1f6e586805a13ada744041408ff75763c2",
+   "tamanhoBytes": 24443014,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/SSD-QUANTUM.html",
+    "gitBlobSha": "73cfbd1f6e586805a13ada744041408ff75763c2"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/txt.css",
+   "gitBlobSha": "ea83f41ddf11d29d8eb7966d5156369a40394f85",
+   "tamanhoBytes": 1225,
+   "papelReal": "estilo",
+   "subtipo": "css",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/txt.css",
+    "gitBlobSha": "ea83f41ddf11d29d8eb7966d5156369a40394f85"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/txt2.css",
+   "gitBlobSha": "c18b72330a3123bc677a96365d29ec8a98f5719d",
+   "tamanhoBytes": 1566,
+   "papelReal": "estilo",
+   "subtipo": "css",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/txt2.css",
+    "gitBlobSha": "c18b72330a3123bc677a96365d29ec8a98f5719d"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/txt3.css",
+   "gitBlobSha": "e30d57155f865c65d747d66f9b8533c738a2b367",
+   "tamanhoBytes": 4099,
+   "papelReal": "estilo",
+   "subtipo": "css",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/txt3.css",
+    "gitBlobSha": "e30d57155f865c65d747d66f9b8533c738a2b367"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/web3.1.txt",
+   "gitBlobSha": "c0e5085d32cc1bd28f18df2c5cfe66546dfaf77e",
+   "tamanhoBytes": 3149,
+   "papelReal": "registro",
+   "subtipo": "texto-ou-dado",
+   "ponte": "B",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/web3.1.txt",
+    "gitBlobSha": "c0e5085d32cc1bd28f18df2c5cfe66546dfaf77e"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "web3.1/WHITEPAPER/WHITEPAPER.html",
+   "gitBlobSha": "1456dafbed5a95cd9a0f5d2732a453adf2abe8c3",
+   "tamanhoBytes": 2633942,
+   "papelReal": "pagina",
+   "subtipo": "html",
+   "ponte": "C",
+   "ponteiro": {
+    "repositorio": "cryptoecrypto/WEB3.1",
+    "caminho": "web3.1/WHITEPAPER/WHITEPAPER.html",
+    "gitBlobSha": "1456dafbed5a95cd9a0f5d2732a453adf2abe8c3"
+   },
+   "nivel": "conectado-estrutural-validado",
+   "validacao": "registro+ponteiro+blob+papel conferidos item a item; conteudo/operacional nao provado nesta rodada"
+  }
+ ]
+}
