@@ -397,7 +397,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-atlas-1",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-vidro-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
