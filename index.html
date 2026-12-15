@@ -4246,30 +4246,37 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
 /* Menu G: mesma entrada HTML para o topo e os 13 cartões do centro. */
 {
   const labels=['CRYPY INFINYT','NFT-COLLECTION','ESQUADRÃO DAS CORES','CRYPY ACADEMY','BIOGRAFIA','CRYPY NEWS','MUSEU DIGITAL','ART-FIGURE / MARKETPLACE','CRYPY GAMES-ARCADE','CRYPY-SOCIAL','BABY I.A.','WHITE PAPER / CRYPY COIN','CONTATO'];
-  const tree=document.createElement('details');
+  const tree=document.createElement('nav');
   tree.id='green-folder-tree';
-  const summary=document.createElement('summary');
-  summary.textContent='Pastas (13)';
-  summary.setAttribute('aria-label','Pastas da Colmeia: 13 pastas');
-  const panel=document.createElement('nav');
-  panel.setAttribute('aria-label','Árvore das pastas da Colmeia');
-  tree.append(summary,panel);
+  tree.setAttribute('aria-label','Pastas da Colmeia');
   const style=document.createElement('style');
   style.textContent=`
-  #green-folder-tree{position:absolute;top:6px;left:8px;text-align:left;max-width:100%;color:#c6ffc0}
-  #green-folder-tree>summary{cursor:pointer;border:1px solid #2aff00;border-radius:999px;background:#111;padding:3px 8px;font:600 11px/1.25 system-ui,sans-serif;white-space:nowrap}
-  #green-folder-tree>nav{position:absolute;top:calc(100% + 6px);left:0;width:min(420px,calc(100vw - 20px));max-height:min(63vh,520px);overflow:auto;overscroll-behavior:contain;background:#061009;border:1px solid #2aff00;border-radius:12px;padding:7px;box-shadow:0 12px 30px #000a}
-  #green-folder-tree nav>details{margin:2px 0}
-  #green-folder-tree nav summary{cursor:pointer;padding:7px 6px;border-radius:6px;font:650 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
-  #green-folder-tree .green-folder-branch{display:grid;gap:3px;margin:0 6px 5px 12px;padding-left:9px;border-left:1px solid #3f8642}
+  #green-folder-tree{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;margin:7px auto 0;max-width:100%;min-width:0;color:#e7ffe4}
+  #green-folder-tree>details{min-width:0;max-width:100%}
+  #green-folder-tree>details>summary{display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;border:1px solid #2aff00;border-radius:8px;background:#111;color:#e7ffe4;padding:6px 9px;min-height:29px;font:650 11px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+  #green-folder-tree>details>summary::after{content:"▾";color:#82fa71}
+  #green-folder-tree>details[open]>summary::after{content:"▴"}
+  #green-folder-tree>details[open]>summary,#green-folder-tree>details>summary:hover{background:#244d20;border-color:#a3ff97}
+  #green-folder-tree .green-folder-branch{position:absolute;z-index:1;top:100%;left:50%;transform:translateX(-50%);width:min(440px,calc(100vw - 16px));max-height:min(52dvh,480px);overflow:auto;overscroll-behavior:contain;display:grid;gap:4px;padding:9px;text-align:left;border:1px solid #2aff00;border-radius:10px;background:#061009;box-shadow:0 12px 30px #000a}
   #green-folder-tree .green-folder-branch button{position:static;text-align:left;color:#e7ffe4;background:#12230f;border:1px solid #386235;border-radius:6px;padding:7px 8px;cursor:pointer;font:500 12px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
   #green-folder-tree .green-folder-branch button:hover,#green-folder-tree .green-folder-branch button.on{border-color:#2aff00;background:#244d20}
   #green-folder-tree summary:focus-visible,#green-folder-tree button:focus-visible{outline:2px solid #93ff7b;outline-offset:1px}
   #green-folder-tree .green-folder-branch p{margin:2px 0 4px;font:500 12px/1.4 system-ui,sans-serif}
-  @media (max-width:380px){#green-folder-tree{left:4px}#green-folder-tree>summary{font-size:10px;padding:3px 5px}}
+  :root{--green-menu-offset:max(88px,var(--green-header-height,0px));scroll-padding-top:var(--green-menu-offset)}
+  html .layout{padding-top:var(--green-menu-offset)}
+  html .layout>aside{top:var(--green-menu-offset);height:calc(100dvh - var(--green-menu-offset))}
+  @media(max-width:640px){
+    :root{--green-menu-offset:max(82px,var(--green-header-height,0px))}
+    #green-folder-tree{gap:3px;margin-top:5px}
+    #green-folder-tree>details>summary{padding:4px 5px;min-height:27px;font-size:10px}
+  }
   `;
   document.head.append(style);
-  tb.before(tree);
+  tb.after(tree);
+  const greenHeader=tb.parentElement;
+  const syncGreenHeight=()=>document.documentElement.style.setProperty('--green-header-height',Math.ceil(greenHeader.getBoundingClientRect().height)+'px');
+  syncGreenHeight();
+  new ResizeObserver(syncGreenHeight).observe(greenHeader);
   const catalogueURL=new URL('web3.1/MENU-HTML.html',location.href);
   const catalogueDirectory=new URL('.',catalogueURL).pathname;
   let cataloguePromise;
@@ -4278,8 +4285,8 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
     .then(html=>new DOMParser().parseFromString(html,'text/html'))
     .catch(error=>{cataloguePromise=null;throw error;}));
   function followGreen(route){
-    tree.open=false;
-    summary.focus({preventScroll:true});
+    const branch=tree.querySelector('details[open]');
+    if(branch){branch.open=false;branch.querySelector('summary').focus({preventScroll:true});}
     openInside(route);
     view.scrollIntoView({block:'start',behavior:'instant'});
   }
@@ -4291,7 +4298,11 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
     return b;
   }
   tree.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&tree.open){e.preventDefault();tree.open=false;summary.focus();}
+    const branch=tree.querySelector('details[open]');
+    if(e.key==='Escape'&&branch){e.preventDefault();branch.open=false;branch.querySelector('summary').focus();}
+  });
+  document.addEventListener('pointerdown',e=>{
+    if(!tree.contains(e.target)){const branch=tree.querySelector('details[open]');if(branch)branch.open=false;}
   });
   homeFolderIds.forEach((folder,i)=>{
     const branch=document.createElement('details');
@@ -4303,7 +4314,7 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
     const status=document.createElement('p');
     status.setAttribute('aria-live','polite');
     links.append(action('Abrir pasta','web3.1/MENU-HTML.html#'+folder,'Abrir pasta no painel: '+labels[i]),status);
-    branch.append(title,links);panel.append(branch);
+    branch.append(title,links);tree.append(branch);
     let loaded=false,loading=false;
     branch.addEventListener('toggle',async()=>{
       if(!branch.open||loaded||loading)return;
