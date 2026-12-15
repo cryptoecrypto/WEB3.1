@@ -8,9 +8,9 @@ attribute float seed;
 attribute vec2 extra0,extra1;
 uniform vec2 dimensions;
 uniform float growth,beat,adaptiveState;
-uniform float t,mixShape,aspect,px;
+uniform float t,mixShape,aspect,px,haloPass;
 varying vec3 rgb;
-varying float light,scan,opacity;
+varying float light,scan,opacity,edge,sweep;
 void main(){
  vec3 p=mix(p0,p1,mixShape);
  vec2 e=mix(extra0,extra1,mixShape);
@@ -37,26 +37,35 @@ void main(){
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
  gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
- gl_PointSize=clamp(px*(2.2+3.4*seed)*perspective,2.,13.);
+ // Overlapping translucent splats give every shape a continuous luminous body.
+ gl_PointSize=clamp(px*(2.8+2.8*seed)*perspective*mix(1.,2.55,haloPass),2.,25.);
  rgb=mix(c0,c1,mixShape);
  rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
  light=clamp(.53+.38*p.z,.27,.88);
- scan=.83+.17*sin(39.*p.y-t*3.8);
+ edge=smoothstep(-.48,.68,p.z);
+ scan=.78+.22*cos(66.*p.y);
+ float beam=abs(p.y-(fract(t*.48)*1.85-.92));
+ sweep=exp(-15.*beam);
  opacity=(.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimensions.x);
 }`;
 const fragment=`
 precision mediump float;
 varying vec3 rgb;
-varying float light,scan,opacity;
-uniform float gain;
+varying float light,scan,opacity,edge,sweep;
+uniform float gain,haloPass;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
  if(d>=1.)discard;
- float core=1.-smoothstep(.02,.78,d);
- float halo=(1.-d)*(1.-d);
- vec3 tone=rgb*.86+vec3(.04,.105,.14);
- vec3 luminous=tone*(1.55+light)+core*.38;
- float alpha=clamp((core*1.05+halo*.65)*scan*opacity*gain,0.,1.);
+ float body=(1.-smoothstep(.02,.95,d));
+ float aura=pow(max(0.,1.-d),2.);
+ // Sphere impostor normal: Fresnel response appears at grazing angles.
+ float facing=sqrt(max(0.,1.-d*d));
+ float fresnel=pow(1.-facing,2.);
+ vec3 shift=.60+.40*cos(vec3(0.,2.094,4.188)+edge*3.+sweep*1.8);
+ vec3 glass=mix(rgb*.86,vec3(.16,.84,1.)*shift,.28);
+ vec3 rim=mix(rgb*.76,vec3(.55,.96,1.)*(.78+.22*shift),.54);
+ vec3 luminous=mix(glass,rim,clamp(fresnel*.7+edge*.30+sweep*.24,0.,1.))*(light+.46);
+ float alpha=mix((body*.16+aura*.13+fresnel*.17*body)*scan,aura*.19,haloPass)*opacity*gain*(.68+edge*.45+sweep*.68);
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -70,6 +79,7 @@ function start(o){
  const view=o.view,doc=root.document,reduced=root.matchMedia?.("(prefers-reduced-motion: reduce)");
  let panel=doc.createElement("canvas");
  panel.id="nano-hologram-pro";
+ panel.dataset.style="vidro-holografico";
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
  panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
@@ -109,7 +119,7 @@ function start(o){
  function useFlat(){
   gl=null;buffers=null;
   const replacement=doc.createElement("canvas");
-  replacement.id=panel.id;replacement.hidden=true;
+  replacement.id=panel.id;replacement.dataset.style=panel.dataset.style;replacement.hidden=true;
   replacement.setAttribute("aria-hidden","true");
   replacement.style.cssText=panel.style.cssText;
   panel.replaceWith(replacement);panel=replacement;
@@ -117,6 +127,18 @@ function start(o){
   if(!flat){dead=true;capability="indisponível";return false}
   dead=false;capability="Canvas 2D";panel.dataset.renderer="canvas2d";
   layout=true;level=0;
+  // Cache the glow stamp by quantized RGB; avoid building a gradient per point per frame.
+  const stamps=new Map();
+  function stamp(r,g,b){
+   r=r>>5;g=g>>5;b=b>>5;
+   const k=r*64+g*8+b;
+   if(stamps.has(k))return stamps.get(k);
+   const tile=doc.createElement("canvas");tile.width=tile.height=20;
+   const ctx=tile.getContext("2d"),glo=ctx.createRadialGradient(10,10,0,10,10,10);
+   const color=(light,alpha)=>"rgba("+[r,g,b].map((v,i)=>Math.round(Math.min(255,v*28+[16,55,67][i]+light))).join(",")+","+alpha+")";
+   glo.addColorStop(0,color(36,.84));glo.addColorStop(.40,color(14,.57));glo.addColorStop(.72,color(0,.22));glo.addColorStop(1,color(0,0));
+   ctx.fillStyle=glo;ctx.fillRect(0,0,20,20);stamps.set(k,tile);return tile;
+  }
   draw=(elapsed,morph,fade)=>{
    if(!geometry||elapsed-lastFlatPaint<29&&elapsed>=lastFlatPaint)return;
    lastFlatPaint=elapsed;
@@ -145,21 +167,27 @@ function start(o){
     if(sx<0||sy<0||sx>=width||sy>=height)continue;
     const light=cap(.80+.30*depth,.48,1.12);
     const rgb=k=>cap(Math.round(255*(.04+light*(previous[j+k]+(target[j+k]-previous[j+k])*morph))),0,255);
-    flat.fillStyle="rgb("+rgb(3)+","+rgb(4)+","+rgb(5)+")";
     const alpha=fade*(1-d0+d0*(.16+.84*open)*(.64+.36*flow));
-    const r=cap(scale/240*camera,1,2.55);
-    flat.globalAlpha=alpha*.12;flat.fillRect(sx-r*2,sy-r*2,r*4,r*4);
-    flat.globalAlpha=alpha*.56;flat.fillRect(sx-r*.65,sy-r*.65,r*1.30,r*1.30);
+    const beam=Math.exp(-15*Math.abs((yy*cc+xx*sc)-((time*.48)%1*1.85-.92)));
+    const scan=.78+.22*Math.cos(66*(yy*cc+xx*sc));
+    const r=cap(scale/108*camera,2.1,5.8);
+    flat.globalAlpha=cap(alpha*scan*(.57+beam*.71),0,1);
+    flat.drawImage(stamp(rgb(3),rgb(4),rgb(5)),sx-r,sy-r,r*2,r*2);
    }
    flat.globalAlpha=1;
   };
   return true;
  }
  function boot(){
-  try{gl=panel.getContext("webgl",{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:"low-power"});}catch{}
+  const options={alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:"low-power"};
+  let webgl2=false;
+  try{gl=panel.getContext("webgl2",options);webgl2=!!gl;}catch{}
+  if(!gl)try{gl=panel.getContext("webgl",options);}catch{}
   if(!gl)return useFlat();
   try{
-   const gpu=gl.createProgram(),v=compile(gl.VERTEX_SHADER,vertex),f=compile(gl.FRAGMENT_SHADER,fragment);
+   const shaderV=webgl2?"#version 300 es\n"+vertex.replace(/\battribute\b/g,"in").replace(/\bvarying\b/g,"out"):vertex;
+   const shaderF=webgl2?"#version 300 es\n"+fragment.replace(/\bvarying\b/g,"in").replace("precision mediump float;","precision mediump float;\nout vec4 fragColor;").replace("gl_FragColor","fragColor"):fragment;
+   const gpu=gl.createProgram(),v=compile(gl.VERTEX_SHADER,shaderV),f=compile(gl.FRAGMENT_SHADER,shaderF);
    gl.attachShader(gpu,v);gl.attachShader(gpu,f);gl.linkProgram(gpu);gl.deleteShader(v);gl.deleteShader(f);
    if(!gl.getProgramParameter(gpu,gl.LINK_STATUS))throw Error("program");
    gl.useProgram(gpu);
@@ -170,11 +198,11 @@ function start(o){
    gl.bindBuffer(gl.ARRAY_BUFFER,seedBuffer);gl.bufferData(gl.ARRAY_BUFFER,seeds,gl.STATIC_DRAW);
    gl.enableVertexAttribArray(sd);gl.vertexAttribPointer(sd,1,gl.FLOAT,false,0,0);
    const attrs=["p0","c0","extra0","p1","c1","extra1"].map(s=>gl.getAttribLocation(gpu,s));
-   const u=Object.fromEntries(["t","mixShape","aspect","px","gain","dimensions","growth","beat","adaptiveState"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
+   const u=Object.fromEntries(["t","mixShape","aspect","px","gain","dimensions","growth","beat","adaptiveState","haloPass"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
    gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);
    // Additive light on the transparent layer; core and halo use different intensity.
    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-   capability="WebGL";panel.dataset.renderer="webgl";
+   capability="WebGL";panel.dataset.renderer="webgl";panel.dataset.webglVersion=webgl2?"2":"1";
    draw=(elapsed,dt,fade)=>{
     buffers.forEach((b,i)=>{
      gl.bindBuffer(gl.ARRAY_BUFFER,b);
@@ -187,9 +215,15 @@ function start(o){
     gl.uniform1f(u.beat,((Date.now()%2500)/2500)*Math.PI*6);
     gl.uniform1f(u.adaptiveState,state);
     gl.uniform1f(u.t,elapsed/1000);gl.uniform1f(u.mixShape,dt);gl.uniform1f(u.aspect,panel.width/panel.height);
-    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/300,1.4,3.2));
-    gl.uniform1f(u.gain,fade*cap(62000/level,.78,1.45));
-    clear();gl.drawArrays(gl.POINTS,0,level);
+    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/420,1,2.1));
+    gl.uniform1f(u.gain,fade*cap(46000/level,.38,.90));
+    clear();
+    // Sparse broad glow pass only while there is frame budget.
+    if(fps>=48){
+     gl.uniform1f(u.haloPass,1);
+     gl.drawArrays(gl.POINTS,0,Math.floor(level*.22));
+    }
+    gl.uniform1f(u.haloPass,0);gl.drawArrays(gl.POINTS,0,level);
    };
    return true;
   }catch{return useFlat()}
