@@ -1,0 +1,69 @@
+name: NEXUS GRUPO12 testes de desenho
+on:
+  push:
+    branches: [nexus-grupo12-aprendizado-desenhos]
+    paths:
+      - 'index.html'
+      - 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html'
+      - 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js'
+      - '.github/workflows/nexus-grupo12-validar.yml'
+      - '.github/scripts/grupo12-contract.test.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            index.html
+            web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html
+            web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js
+            .github/scripts/grupo12-contract.test.cjs
+          sparse-checkout-cone-mode: false
+      - name: Extrair JavaScript e conferir preservação
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          home=Path('index.html').read_text('utf-8')
+          g12=Path('web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html').read_text('utf-8')
+          assert home.count('crypy-grupo12-home-bridge-v1')==1
+          assert home.count('function nanoField(count)')==1
+          assert home.count('patternColor:j=>g12active')==1
+          assert home.count('id="root-beev13"')==1
+          assert 'grupo12-desenhos-bridge.js' in g12
+          match=re.search(r'<script type="module">(var ki=Object.create;.*?)</script>',home,re.S)
+          assert match is not None, 'Bundle BEEV13 não localizado'
+          Path('/tmp/beev13.mjs').write_text(match.group(1),'utf-8')
+          all_scripts=re.findall(r'<script>(.*?)</script>',g12,re.S)
+          assert len(all_scripts)==1, f'Scripts inline GRUPO12: {len(all_scripts)}'
+          Path('/tmp/grupo12.js').write_text(all_scripts[0],'utf-8')
+          print('Preservação do BEEV13, bridge e scripts OK')
+          PY
+      - name: Validar sintaxe JavaScript
+        run: |
+          node --check /tmp/beev13.mjs
+          node --check /tmp/grupo12.js
+          node --check web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js
+      - name: Testar 12 fórmulas e memória procedural
+        run: |
+          node <<'JS'
+          const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+          const context={performance:{now:()=>10000},Date,Math,Float32Array,Set,Array};
+          vm.runInNewContext(fs.readFileSync('web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js','utf8'),context);
+          const api=context.CRYPY_GRUPO12_DESENHOS;
+          assert.equal(api.palette.length,13);
+          const m=api.create({memoryLimit:16,duration:8});
+          const out={};
+          for(let i=0;i<200;i++){m.generate(i+123);const p=m.target(i,200,10,out);assert(Number.isFinite(p.x)&&Number.isFinite(p.y));assert(/^#[0-9a-f]{6}$/i.test(p.color))}
+          assert(m.history().length<=16);
+          for(let t=0;t<12;t++){const p=api.shape(t,0.318,{arms:5,twist:0.3,phase:1,rotation:0.7,scale:0.8});assert(Number.isFinite(p.x)&&Number.isFinite(p.y))}
+          console.log('OK: 12 fórmulas, 13 paletas, 200 desenhos e memória limitada');
+          JS
+
+      - name: Testar o contrato do canal GRUPO12
+        run: node .github/scripts/grupo12-contract.test.cjs

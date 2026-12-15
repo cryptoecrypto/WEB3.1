@@ -1,0 +1,217 @@
+/* CRYPY GRUPO 12 — ponte de desenho procedural para nanoField/BEEV13.
+   Usa pontos existentes; não cria novas abelhas nem altera o relógio.
+   Requer somente o navegador, sem rede ou novas dependências. */
+(function(root){
+ "use strict";
+ const PALETTES=["#FFD700","#FF2D2D","#E8E8E8","#FF69B4","#FF8C00","#00FF7F","#00FFFF","#2D7DFF","#FF00FF","#9B30FF","#FFC300","#00FFAA","#00FF41"];
+ let lastExternal=null,externalAt=0;
+ const expectedOrigin=root.location&&root.location.origin;
+ const now=()=>root.performance&&typeof root.performance.now==="function"?root.performance.now():Date.now();
+ function readFrame(d){
+  if(!d||d.type!=="CRYPY_GRUPO12_DESENHO"||d.version!==1||d.source!=="GRUPO12"||
+     !Number.isSafeInteger(d.image)||d.image<1||d.logicalPopulation!==299169||
+     !Array.isArray(d.points)||d.points.length!==6000)return null;
+  const points=new Array(d.points.length);
+  for(let i=0;i<d.points.length;i++){
+   const p=d.points[i];
+   // The current 900×600 generators can extend up to 45px beyond the crop.
+   if(!Array.isArray(p)||p.length!==3||!Number.isFinite(p[0])||!Number.isFinite(p[1])||
+      p[0]<-64||p[0]>964||p[1]<-64||p[1]>664||typeof p[2]!=="string"||!/^#[0-9a-f]{6}$/i.test(p[2]))return null;
+   points[i]=Object.freeze([p[0],p[1],p[2]]);
+  }
+  return Object.freeze({type:d.type,version:d.version,source:d.source,image:d.image,logicalPopulation:d.logicalPopulation,points:Object.freeze(points)});
+ }
+ if(expectedOrigin&&expectedOrigin!=="null"&&typeof BroadcastChannel!=="undefined"){
+  try{const channel=new BroadcastChannel("crypy-grupo12-desenhos");
+   channel.onmessage=function(event){
+    if(event.origin!==expectedOrigin)return;
+    const frame=readFrame(event.data);
+    if(frame){lastExternal=frame;externalAt=now()}
+   };
+  }catch(e){}
+ }
+ // Álbum original: leitura local, uma fotografia por vez, sem criar partículas.
+ let albumFrame=null, albumBusy=false, albumNext=0, albumFiles=[], albumIndex=0, albumId=0;
+ let lastMove=now();
+ const scriptUrl=root.document&&root.document.currentScript&&root.document.currentScript.src;
+ if(scriptUrl&&root.addEventListener)root.addEventListener("pointermove",()=>{lastMove=now()},{passive:true});
+ async function loadAlbum(){
+  if(!scriptUrl||albumBusy||now()<albumNext)return;
+  albumBusy=true;
+  try{
+   const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
+   if(!albumFiles.length){
+    const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base));
+    if(!response.ok)throw Error("catalogo");
+    const catalog=await response.json();
+    albumFiles=catalog.items.filter(v=>!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file);
+    if(!albumFiles.length)throw Error("album vazio");
+   }
+   const file=albumFiles[albumIndex++%albumFiles.length];
+   const img=new root.Image();
+   img.src=new URL(encodeURIComponent(file),base).href;
+   await img.decode();
+   const canvas=root.document.createElement("canvas");
+   canvas.width=100;canvas.height=60;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const scale=Math.min(100/img.naturalWidth,60/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   ctx.drawImage(img,(100-w)/2,(60-h)/2,w,h);
+   const pixels=ctx.getImageData(0,0,100,60).data,points=[];
+   for(let i=0;i<6000;i++){
+    const k=i*4;
+    const color="#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+    points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,color]);
+   }
+   albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
+   albumNext=now()+8000;
+  }catch(e){albumNext=now()+8000}
+  finally{albumBusy=false}
+ }
+ // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
+ let holoFrame=null,holoTick=-1,holoModel=-1,holoMesh=[];
+ function mesh(model){
+  return Array.from({length:6000},(_,i)=>{
+   const u=(i+.5)/6000,a=i*2.399963229728653,b=2*Math.PI*((i*0.61803398875)%1);
+   const z=2*u-1,r=Math.sqrt(1-z*z),c=Math.cos(a),s=Math.sin(a);
+   switch(model){
+    case 0:return [r*c,z,r*s];
+    case 1:return [(.72+.28*Math.cos(b))*c,.28*Math.sin(b),(.72+.28*Math.cos(b))*s];
+    case 2:return [.75*Math.cos(a),z,.75*Math.sin(a)];
+    case 3:return [(1-u)*c,2*u-1,(1-u)*s];
+    case 4:return [u*c,.18*Math.sin(a*3),u*s];
+    case 5:return [.7*c,z,.7*s*Math.cos(b)];
+    case 6:return [r*c*(.8+.2*Math.cos(5*a)),z,r*s*(.8+.2*Math.cos(5*a))];
+    case 7:return [Math.sin(a)*(1+.25*Math.cos(b))*.7,.25*Math.sin(b),Math.cos(2*a)*.7];
+    case 8:return [Math.cos(a)*(.65+.25*Math.cos(b)),Math.sin(a)*(.65+.25*Math.cos(b)),.25*Math.sin(b)];
+    case 9:return [r*c,z,r*s*.35];
+    case 10:return [Math.cos(a)*u,Math.sin(a)*u,z*.3];
+    case 11:return [Math.sin(a)*.8,Math.sin(2*a)*.7,Math.cos(b)*.4];
+    default:return [r*c,z,r*s*(.65+.35*Math.sin(7*a))];
+   }
+  });
+ }
+ function hologram(elapsed){
+  const tick=Math.floor(elapsed/50),model=Math.floor(elapsed/8000)%13;
+  if(holoFrame&&tick===holoTick)return holoFrame;
+  if(model!==holoModel){holoMesh=mesh(model);holoModel=model}
+  holoTick=tick;
+  const a=elapsed*.00055,c=Math.cos(a),s=Math.sin(a),ct=Math.cos(.32),st=Math.sin(.32);
+  const points=holoMesh.map(([x,y,z],i)=>{
+   const X=x*c+z*s,Z=z*c-x*s,Y=y*ct-Z*st,D=y*st+Z*ct;
+   const p=3.8/(3.8-D),h=(i/6000+elapsed*.00008+D*.13+2)%1;
+   const light=.55+.45*Math.max(0,Math.min(1,(D+1.4)/2.8));
+   const rgb=[0,4,2].map(k=>Math.round(255*light*(.18+.82*Math.max(0,Math.min(1,Math.abs((h*6+k)%6-3)-1)))).toString(16).padStart(2,"0")).join("");
+   return [450+X*205*p,300+Y*205*p,"#"+rgb];
+  });
+  holoFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:model+1,logicalPopulation:299169,points});
+  return holoFrame;
+ }
+ // Token holograms: use the project's original token artwork, not generic shapes.
+ let tokenMesh=null,tokenKey="",tokenBusy=false,tokenRetry=0,tokenFrame=null,tokenTick=-1;
+ async function loadToken(key){
+  if(tokenBusy||now()<tokenRetry)return;
+  tokenBusy=true;
+  try{
+   const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
+   const img=new root.Image();img.src=new URL(key==="USDT"?"avatarusdt.jpeg":key+".webp",base).href;await img.decode();
+   const canvas=root.document.createElement("canvas");canvas.width=100;canvas.height=100;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const scale=Math.min(100/img.naturalWidth,100/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   ctx.drawImage(img,(100-w)/2,(100-h)/2,w,h);
+   const data=ctx.getImageData(0,0,100,100).data,mesh=[];
+   for(let i=0;i<10000;i++){
+    const k=i*4,x=(i%100-49.5)/50,y=(Math.floor(i/100)-49.5)/50;
+    if(data[k+3]<128||x*x+y*y>1)continue;
+    mesh.push([x,y,"#"+[data[k],data[k+1],data[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("")]);
+   }
+   if(!mesh.length)throw Error("token vazio");
+   tokenMesh=mesh;tokenKey=key;tokenTick=-1;
+  }catch(e){tokenRetry=now()+3000}
+  finally{tokenBusy=false}
+ }
+ function tokenHologram(elapsed){
+  const key=["BTC","ETH","USDT"][Math.floor(elapsed/8000)%4%3];
+  if(tokenKey!==key){void loadToken(key);return tokenFrame}
+  const tick=Math.floor(elapsed/50);
+  if(tokenFrame&&tokenTick===tick)return tokenFrame;
+  tokenTick=tick;
+  const a=elapsed*.0008,c=Math.cos(a),s=Math.sin(a);
+  const points=Array.from({length:6000},(_,i)=>{
+   const [x,y,color]=tokenMesh[Math.floor(i*tokenMesh.length/6000)];
+   const z=i%2?.045:-.045,D=z*c-x*s,p=4/(4-D);
+   return [450+(x*c+z*s)*220*p,300+y*220*p,color];
+  });
+  tokenFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:1+["BTC","ETH","USDT"].indexOf(key),logicalPopulation:299169,points});
+  return tokenFrame;
+ }
+ const getExternal=()=>{
+  const idle=now()-lastMove;
+  if(scriptUrl&&idle>=3000){
+   const elapsed=idle-3000;
+   // Alterna hologramas e fotografias originais, sem perder o álbum.
+   if(Math.floor(elapsed/8000)%4===3){void loadAlbum();if(albumFrame)return albumFrame}
+   return tokenHologram(elapsed);
+  }
+  return lastExternal&&now()-externalAt<15000?lastExternal:null;
+ };
+ const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+ function shape(type,t,params){
+  const theta=t*TAU,arms=params.arms,twist=params.twist,phase=params.phase;
+  let x=0,y=0;
+  switch(type%12){
+   case 0:x=Math.cos(theta);y=Math.sin(theta);break; // órbita
+   case 1:x=Math.sin(theta*arms+phase)*Math.cos(theta);y=Math.sin(theta*arms+phase)*Math.sin(theta);break; // flor
+   case 2:{let r=.15+.85*t;x=r*Math.cos(theta*arms+phase);y=r*Math.sin(theta*arms+phase);break} // espiral
+   case 3:x=Math.sin(theta*arms+phase);y=Math.sin(theta*(arms-1)+twist);break; // Lissajous
+   case 4:{let r=1+.26*Math.cos(theta*arms+phase);x=r*Math.cos(theta);y=r*Math.sin(theta);break} // estrela
+   case 5:{let a=theta*arms;x=Math.cos(a)*(.5+.5*Math.cos(theta));y=Math.sin(a)*(.5+.5*Math.cos(theta));break}
+   case 6:{let a=theta; x=16*Math.sin(a)**3/18;y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/18;break} // coração
+   case 7:x=Math.cos(theta)+.28*Math.cos(theta*(arms+1)+phase);y=Math.sin(theta)-.28*Math.sin(theta*(arms+1)+phase);break;
+   case 8:x=Math.cos(theta*arms)*Math.cos(theta);y=Math.cos(theta*arms)*Math.sin(theta);break;
+   case 9:{let a=(t*arms)%1*TAU;let ring=Math.floor(t*arms)%arms; x=(ring%4-1.5)*.35+Math.cos(a)*.2;y=(Math.floor(ring/4)-1)*.4+Math.sin(a)*.2;break}
+   case 10:x=Math.sin(theta*2+phase)*Math.cos(theta*arms);y=Math.sin(theta*2+phase)*Math.sin(theta*arms);break;
+   default:x=Math.cos(theta)+.24*Math.cos(theta*arms+phase);y=Math.sin(theta)+.24*Math.sin(theta*arms+phase);
+  }
+  const c=Math.cos(params.rotation),s=Math.sin(params.rotation);return {x:clamp((x*c-y*s)*params.scale,-1.5,1.5),y:clamp((x*s+y*c)*params.scale,-1.5,1.5)}
+ }
+ function create(options={}){
+  const limit=clamp(options.memoryLimit||64,8,256);
+  const duration=Math.max(3,Number(options.duration)||8);
+  const memory=[],known=new Set();
+  let current=null,started=0,id=0;
+  function generate(seed=(Date.now()^((id+1)*2654435761))>>>0){
+   const r=random(seed);let candidate;
+   for(let n=0;n<20;n++){
+    const p={arms:2+Math.floor(r()*12),twist:r()*TAU,phase:r()*TAU,rotation:r()*TAU,scale:.6+r()*.32};
+    const a=Math.floor(r()*12),b=Math.floor(r()*12);
+    const mix=r()*.75;
+    const key=[a,b,p.arms,Math.round(p.twist*10),Math.round(p.phase*10),Math.round(mix*100)].join("-");
+    if(!known.has(key)||n===19){candidate={id:++id,seed,type:a,secondary:b,mix,params:p,palette:Math.floor(r()*PALETTES.length),key};break}
+   }
+   known.add(candidate.key);memory.push(candidate);
+   current=candidate;started=typeof performance!=="undefined"?performance.now()/1000:0;
+   while(memory.length>limit){const old=memory.shift();known.delete(old.key)}
+   return candidate
+  }
+  function select(time){
+   if(!current){current=generate();started=time}
+   if(time-started>=duration){current=generate();started=time}
+   return current
+  }
+  function target(index,total,time,out){
+   const p=select(time),t=(index+.5)/Math.max(1,total),m=shape(p.type,t,p.params),n=shape(p.secondary,t,p.params);
+   // Transformação suave entre as fórmulas e movimento discreto de ondas.
+   const mix=p.mix,drift=Math.sin(time*.55+t*TAU*p.params.arms)*.025;
+   const x=(m.x*(1-mix)+n.x*mix)*(1+drift),y=(m.y*(1-mix)+n.y*mix)*(1+drift);
+   if(out){out.x=x;out.y=y;out.color=PALETTES[p.palette];return out}
+   return {x,y,color:PALETTES[p.palette]}
+  }
+  function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
+  return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
+ }
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal};
+})(typeof window!=="undefined"?window:globalThis);
+
