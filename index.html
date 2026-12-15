@@ -4201,7 +4201,11 @@ function openInside(src){
     showDestinationNotice(name,'Este HTML está em um repositório privado e ainda precisa ser publicado para abrir dentro da Colmeia.');
     return;
   }
-  if(src.startsWith('https://')){location.assign(src);return;}
+  const allowed=new URL(encodeURI(src),new URL('.',location.href));
+  if(allowed.origin!==location.origin || !/\.html?$/i.test(allowed.pathname)){
+    showDestinationNotice('Destino fora do catálogo HTML','Somente páginas HTML públicas da Colmeia abrem neste painel.');
+    return;
+  }
   document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===src));
   if(src==='index.html'){
     view.removeAttribute('src');view.srcdoc=homeDocument;
@@ -4211,6 +4215,17 @@ function openInside(src){
   }
   closeSideMenusAfterSelection();
 }
+const homeFolderIds=["infinyt","nft","cores","academy","biografia","news","museu","market","games","social","baby","whitepaper","contato"];
+document.addEventListener('click',function(e){
+  const b=e.target.closest?.('button[aria-label^="Abrir pasta "]');
+  if(!b || !b.closest('[aria-label="13 pastas do menu"]')) return;
+  const match=/^Abrir pasta (\d{1,2}) /.exec(b.getAttribute('aria-label')||'');
+  const folder=match && homeFolderIds[Number(match[1])-1];
+  if(!folder) return;
+  e.preventDefault();e.stopPropagation();
+  openInside('web3.1/MENU-HTML.html#'+folder);
+  view.scrollIntoView({block:'start',behavior:'instant'});
+},true);
 const topList=[
   ['home','index.html'],
   ['news live','web3.1/CRYPY-NEWS/crypy-news-market-live.html'],
@@ -4290,7 +4305,7 @@ addRightSection("INDEX — 13 PORTAIS",[["INÍCIO","index.html"],["CRYPY NEWS LI
 addRightSection("QUANTUM & BEE",[["CRYPY QUANTUM","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],["COMEIA BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"]]);
 addRightSection("QUANTUM — PAINÉIS",[["CRYPY QUANTUM","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],["COLISOR SELADO","web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"],["COLISOR QUANTUM","web3.1/CRYPY-QUANTUN/colisor-quantum.html"],["CRYPY WEB3.1 COLISOR","web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"],["BINARIE COLISOR","web3.1/CRYPY-QUANTUN/binarie-colisor.html"],["PAINEL RGB QUANTUM","web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],["RGB QUANTUM","web3.1/CRYPY-QUANTUN/rgb-quantum.htm"],["SINERGIA QUANTUM","web3.1/CRYPY-QUANTUN/sinergia-quantum.html"]]);
 addRightSection("QUANTUM — CONFIGURAÇÕES",[["QUANTUM COLISOR SEAL — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json"],["QUANTUM SCIENCE ACADEMY — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json"],["QUANTUM SCIENCE DOSSIERS — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json"],["SENTILENAS","web3.1/CRYPY-QUANTUN/SENTILENAS"]]);
-addRightSection("BEE — ENXAME PRINCIPAL",[["LEGIONBEE — MOTOR JS","web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.js"],["LEGIONBEE — FICHA TÉCNICA","web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json"],["GRUPO 9 — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html"],["NANO-CLOCK — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"],["NANO-SOND — GRUPO 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html"],["NANOBOOTS — 13 MINI ABELHAS","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html"],["NANOBOOTS — APRENDIZADO INFINITO","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html"]]);
+addRightSection("BEE — ENXAME PRINCIPAL",[["NANO-BEE — CHAT","web3.1/CRYPY-BEE/NANO-BEE.html"],["LEGIONBEE — MOTOR JS","web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.js"],["LEGIONBEE — FICHA TÉCNICA","web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json"],["GRUPO 9 — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html"],["NANO-CLOCK — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"],["NANO-SOND — GRUPO 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html"],["NANOBOOTS — 13 MINI ABELHAS","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html"],["NANOBOOTS — APRENDIZADO INFINITO","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html"]]);
 addRightSection("BEE — 13 GRUPOS",[["GRUPO 1","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"],["GRUPO 2","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html"],["GRUPO 3","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html"],["GRUPO 4","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"],["GRUPO 5","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html"],["GRUPO 6","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html"],["GRUPO 7","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html"],["GRUPO 8","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html"],["GRUPO 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html"],["GRUPO 10","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html"],["GRUPO 11","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html"],["GRUPO 12","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html"],["GRUPO 13","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html"]]);
 addRightSection("BEE — ARQUIVOS DE CONTROLE",[["BEE CURSOR RUNTIME","web3.1/CRYPY-BEE/BEE-CURSOR/bee-cursor-runtime.js"],["BEE VFS MANIFEST","web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json"],["LEGIONBEE MANIFEST","web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest"],["NANO-CLOCK CONFIG","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json"],["NANOBOOTS NANO-CLOCK","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANO-CLOCK.html"]]);
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
