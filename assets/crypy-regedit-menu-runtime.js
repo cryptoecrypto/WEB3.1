@@ -114,8 +114,90 @@
       const meta=document.createElement("div");meta.className="crypy-menu-meta-v2";meta.textContent=pages.length+" páginas HTML";details.append(meta);
       links.append(details);
     });
+    const grupoTemas=document.createElement("details");grupoTemas.className="crypy-menu-group-v2";
+    const sumTemas=document.createElement("summary");sumTemas.textContent="TEMAS";grupoTemas.append(sumTemas,conteudoTemas());
+    const grupoAbelhas=document.createElement("details");grupoAbelhas.className="crypy-menu-group-v2";
+    const sumAbelhas=document.createElement("summary");sumAbelhas.textContent="ABELHAS — AS 13 OFICIAIS";grupoAbelhas.append(sumAbelhas,conteudoAbelhas());
+    links.append(grupoTemas,grupoAbelhas);
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
   }
+  /* TEMAS + ABELHAS (Sensei 2026-12-15: "aqui vc troca coloca mais conteudo").
+     Temas: 12 no sistema RGB; só os nomeados pelo Sensei têm cor.
+     Abelhas: as 13 oficiais com papel; página individual só onde existe. */
+  const TEMAS=[
+    {nome:"Padrão CRYPY",desc:"verde #55d98b + preto absoluto #000000",cor:"#55d98b",fundo:"#000000"},
+    {nome:"Women",desc:"rosa e branco",cor:"pink",fundo:"#ffffff"},
+    {nome:"Purple and Black",desc:"roxo e preto",cor:"purple",fundo:"#000000"},
+    {nome:"Yellow Cat",desc:"amarelo",cor:"yellow",fundo:"#000000"}
+  ];
+  const TEMAS_PENDENTES=8; /* 12 temas no total; 8 aguardando nome/cor do Sensei */
+  const ABELHAS=[
+    ["ALICE","pesquisa e documentação"],["DOLA","criatividade e comunicação visual"],
+    ["CHAT","diálogo e interação"],["MINI","análise e organização"],
+    ["NEXUS","integração e mediação técnica","/web3.1/CRYPY-13-CHATBOOTS/chat-baby-nexus.html"],
+    ["SVT","arquitetura e padrões"],["UNION","coerência e revisão"],
+    ["HERA","governança e mediação"],["COSMOS","síntese coletiva"],
+    ["BNB","eficiência operacional"],["CRYPYCOIN","identidade e continuidade"],
+    ["ICP","redes distribuídas e armazenamento"],["SHIBA INU","comunidade e conexão humana"]
+  ];
+  const PAGINA_13="/web3.1/CRYPY-13-CHATBOOTS/13-ia-sentinela.html";
+  function aplicarTema(tema){
+    const raiz=document.documentElement;
+    raiz.style.setProperty("--green",tema.cor);
+    raiz.style.setProperty("--gold",tema.cor);
+    raiz.dataset.crypyTema=tema.nome;
+    try{localStorage.setItem("crypy-tema",tema.nome);}catch(e){}
+  }
+  function conteudoTemas(){
+    const frag=document.createDocumentFragment();
+    TEMAS.forEach(tema=>{
+      const b=document.createElement("button");b.type="button";
+      b.textContent="● "+tema.nome+" — "+tema.desc;
+      b.style.color=tema.cor;
+      b.addEventListener("click",()=>aplicarTema(tema));
+      frag.append(b);
+    });
+    const p=document.createElement("div");p.className="crypy-menu-meta-v2";
+    p.textContent="+"+TEMAS_PENDENTES+" temas aguardando nome e cor do Sensei (12 no total)";
+    frag.append(p);
+    return frag;
+  }
+  function conteudoAbelhas(){
+    const frag=document.createDocumentFragment();
+    const ver=document.createElement("button");ver.type="button";
+    ver.textContent="ver abelhas no final";
+    ver.addEventListener("click",()=>{if(typeof window.showBees==="function")window.showBees();});
+    frag.append(ver);
+    ABELHAS.forEach(([nome,papel,pagina])=>{
+      const linha=document.createElement("div");linha.className="crypy-menu-meta-v2";
+      if(pagina){
+        const a=document.createElement("a");a.href=pagina;a.textContent="🐝 "+nome;
+        linha.append(a,document.createTextNode(" — "+papel));
+      }else{
+        linha.textContent="🐝 "+nome+" — "+papel;
+      }
+      frag.append(linha);
+    });
+    const todas=document.createElement("a");todas.className="crypy-menu-link-v2";
+    todas.href=PAGINA_13;todas.textContent="As 13 juntas — 13 IA Sentinela";
+    frag.append(todas);
+    return frag;
+  }
+  function enriquecerSecoesHome(){
+    document.querySelectorAll(".box").forEach(box=>{
+      const titulo=(box.querySelector("h3")||{}).textContent||"";
+      const corpo=box.querySelector(".box-body");
+      if(!corpo||corpo.dataset.crypyEnriquecido)return;
+      if(titulo.trim()==="temas"){corpo.replaceChildren(conteudoTemas());corpo.dataset.crypyEnriquecido="temas";}
+      if(titulo.trim().startsWith("abelhas")){corpo.replaceChildren(conteudoAbelhas());corpo.dataset.crypyEnriquecido="abelhas";}
+    });
+    try{
+      const salvo=localStorage.getItem("crypy-tema");
+      const tema=TEMAS.find(t=>t.nome===salvo);
+      if(tema)aplicarTema(tema);
+    }catch(e){}
+  }
+  enriquecerSecoesHome();
   Promise.all([
     fetch(TREE_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Árvore HTTP "+r.status);return r.json();}),
     fetch(MENU_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Menu HTTP "+r.status);return r.json();})
