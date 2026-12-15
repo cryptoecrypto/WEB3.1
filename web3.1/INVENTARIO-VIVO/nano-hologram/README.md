@@ -8,9 +8,15 @@ liberando mais nanoboots na tela exclusivamente para as projeções.
 - Até 100.000 partículas exclusivas de projeção, WebGL na GPU, rotação 360°
   nos três eixos, profundidade X/Y/Z, cor original de cada desenho em RGB
   intenso, brilho volumétrico aditivo e transição fluida entre desenhos.
-- Qualidade mínima manda: começa em 5.200 partículas (tier do NANO-RENDER
-  existente) e a densidade só sobe (13.000 → 24.700 → 50.000 → 100.000)
-  se o FPS ficar ≥ 55; cai na hora se o FPS ficar < 30.
+- **Reserva própria, independente do enxame** (Sensei, 2026-12-15): pool,
+  orçamento, tiers, buffers e canvas próprios da projeção. Não empresta nem
+  devolve partícula dos nanoboots lógicos e não compartilha tier com o
+  NANO-RENDER do enxame.
+- Qualidade mínima manda na reserva: começa em 5.200 partículas e a
+  densidade só sobe (13.000 → 24.700 → 50.000 → 100.000) se o FPS ficar
+  ≥ 55; cai na hora se o FPS ficar < 30.
+- Preservação: nenhuma alteração nas 13 abelhas, nos menus RGB, no relógio
+  planetário ou na identidade visual da HOME.
 - Ativação: cursor parado por 3 segundos; mexer o cursor esconde a projeção.
 - Partículas exclusivamente visuais: população lógica dos nanoboots segue
   FECHADA, nada somado na conta oficial (50.834.415).

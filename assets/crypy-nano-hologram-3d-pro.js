@@ -1,14 +1,29 @@
 /* CRYPY NANO-HOLOGRAM 3D PRO — Sensei, 2026-12-15.
    Os MESMOS desenhos da colmeia (hexágono de cristal, Terra, infinito,
    coração, abelha) convertidos em hologramas 3D de partículas.
-   Partículas EXCLUSIVAMENTE visuais de projeção: não alteram a população
-   lógica dos nanoboots (fechada) nem entram na conta oficial.
-   Qualidade mínima é o padrão: começa leve (5.200, tier do NANO-RENDER
-   existente) e a densidade só sobe, até 100.000, se o FPS aguentar;
-   cai na hora se pesar. Ativação: cursor parado por 3 segundos. */
+   RESERVA PRÓPRIA DE PARTÍCULAS (Sensei, 2026-12-15): as projeções têm
+   pool e orçamento próprios, INDEPENDENTES do enxame. Não emprestam nem
+   devolvem partícula dos nanoboots lógicos, não compartilham tier, buffer
+   nem canvas com o enxame/NANO-RENDER, e não alteram a população lógica
+   (fechada) nem entram na conta oficial.
+   Qualidade mínima é o padrão da reserva: começa leve (5.200) e a
+   densidade só sobe, até 100.000, se o FPS aguentar; cai na hora se
+   pesar. Ativação: cursor parado por 3 segundos.
+   Preservação: 13 abelhas, menus RGB, relógio planetário e identidade
+   visual da HOME intocados — este motor só desenha no canvas próprio. */
 (function () {
   "use strict";
-  var TIERS = [5200, 13000, 24700, 50000, 100000]; // teto 100k exclusivas de projeção
+  // Orçamento exclusivo da reserva de projeção. Nenhum valor é lido do
+  // enxame e nenhum contador do enxame é escrito daqui.
+  var RESERVA = {
+    nome: "reserva-projecao-hologram",
+    independenteDoEnxame: true,
+    emprestaDoEnxame: false,
+    devolveAoEnxame: false,
+    orcamentoMaximo: 100000,
+    tiers: [5200, 13000, 24700, 50000, 100000]
+  };
+  var TIERS = RESERVA.tiers;
   var IDLE_MS = 3000;
   var FPS_UP = 55, FPS_DOWN = 30;
 
@@ -69,6 +84,7 @@
     var loc = { p: gl.getAttribLocation(prog, "p"), q: gl.getAttribLocation(prog, "q"),
       mixv: gl.getUniformLocation(prog, "mixv"), rot: gl.getUniformLocation(prog, "rot"),
       size: gl.getUniformLocation(prog, "size"), col: gl.getUniformLocation(prog, "col") };
+    // Buffers próprios da reserva: criados aqui, usados só pela projeção.
     var bufP = gl.createBuffer(), bufQ = gl.createBuffer();
     var tier = 0, count = TIERS[0], shapeIdx = 0, mixv = 0, active = false, lastMove = Date.now();
     function loadShape() {
@@ -107,11 +123,11 @@
       gl.drawArrays(gl.POINTS, 0, count);
     }
     requestAnimationFrame(frame);
-    return { tiers: TIERS, idleMs: IDLE_MS, shapes: SHAPES.slice() };
+    return { reserva: RESERVA, tiers: TIERS, idleMs: IDLE_MS, shapes: SHAPES.slice() };
   }
 
-  window.CRYPY_NANO_HOLOGRAM = { start: start, tiers: TIERS, idleMs: IDLE_MS, shapes: SHAPES.slice(),
-    note: "particulas exclusivamente visuais de projecao; populacao logica fechada, fora da conta" };
+  window.CRYPY_NANO_HOLOGRAM = { start: start, reserva: RESERVA, tiers: TIERS, idleMs: IDLE_MS, shapes: SHAPES.slice(),
+    note: "reserva propria de particulas de projecao, independente do enxame; nao empresta nem devolve; populacao logica fechada, fora da conta" };
   if (typeof document !== "undefined") {
     var c = document.createElement("canvas");
     c.id = "crypy-nano-hologram"; c.width = innerWidth; c.height = innerHeight;
