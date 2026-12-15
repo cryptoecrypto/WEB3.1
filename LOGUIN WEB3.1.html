@@ -59,7 +59,7 @@
       var erro=document.getElementById('erro-login');
       if(!emailValido(em)){ erro.textContent='E-mail inválido. Ex: nome@email.com'; return false; }
       if(se.length<1){ erro.textContent='Digite sua senha.'; return false; }
-      erro.textContent=''; alert('Login validado! O Nexus conecta o resto.');
+      erro.textContent=''; erro.textContent='Login por senha ainda não conectado. Utilize o Google.';
       return false;
     }
     function cadastrar(ev){
@@ -76,12 +76,39 @@
       if(s1.length<8){ erro.textContent='Senha precisa ter no mínimo 8 caracteres.'; return false; }
       if(s1!==s2){ erro.textContent='As senhas não conferem.'; return false; }
       erro.textContent='';
-      ok.textContent='Conta criada! E-mail de validação enviado para '+em;
+      erro.textContent='Cadastro por senha ainda não conectado. Utilize o Google.';
       return false;
     }
-    function googleAuth(){
-      // Conecta com Google Authentication - abre o login oficial do Google
-      window.open('https://accounts.google.com/o/oauth2/v2/auth?client_id=SEU_CLIENT_ID&redirect_uri='+encodeURIComponent(location.href)+'&response_type=token&scope=email%20profile','_blank');
+    function googleAuth(){ document.getElementById('google-login').scrollIntoView({block:'nearest'}); }
+    const api='https://baby-site-auth-production.up.railway.app/api/member/';
+    const expected='589335133274-lmkcv3to94o25knjlu5kmn4b8khcq0bc.apps.googleusercontent.com';
+    const status=document.createElement('div'); status.className='ok'; status.setAttribute('role','status');
+    const googleBox=document.createElement('div'); googleBox.id='google-login';
+    const form=document.getElementById('form-login');
+    form.after(googleBox,status);
+    document.querySelectorAll('button.google').forEach(b=>b.hidden=true);
+    async function memberRequest(route,data){
+      const sid=sessionStorage.getItem('crypy_member_session');
+      const res=await fetch(api+route,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',...(sid?{'X-Portal-Session':sid}:{})},body:JSON.stringify(data||{})});
+      const result=await res.json(); if(!res.ok) throw new Error(result.error||'Falha na autenticação'); return result;
     }
+    async function initGoogle(){
+      try{
+        const config=await memberRequest('session');
+        if(config.member){status.textContent='Conta Google autenticada.';return;}
+        if(config.clientId!==expected) throw new Error('Client ID do servidor não corresponde ao portal.');
+        google.accounts.id.initialize({client_id:expected,nonce:config.nonce,callback:async response=>{
+          try{
+            const result=await memberRequest('google',{credential:response.credential,nonce:config.nonce});
+            if(!result.member||!result.session) throw new Error('Sessão não confirmada.');
+            sessionStorage.setItem('crypy_member_session',result.session);
+            status.textContent='Conta Google autenticada.';
+            const link=document.createElement('a');link.href='/';link.textContent='Entrar na Colmeia';link.style.color='#00ff78';googleBox.replaceChildren(link);
+          }catch(e){status.textContent=e.message;googleBox.replaceChildren();await initGoogle();}
+        }});
+        google.accounts.id.renderButton(googleBox,{theme:'outline',size:'large',text:'continue_with',locale:'pt-BR'});
+      }catch(e){status.textContent=e.message;}
+    }
+    const gis=document.createElement('script');gis.src='https://accounts.google.com/gsi/client';gis.async=true;gis.onload=initGoogle;gis.onerror=()=>{status.textContent='Não foi possível carregar o Google.';};document.head.append(gis);
   </script>
 </body></html>
