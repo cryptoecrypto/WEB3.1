@@ -295,7 +295,7 @@
   return treePoints=points;
  }
  function treeMode(cycle){
-  const phase=cycle-8000,step=Math.min(2,Math.floor(phase/4000));
+  const phase=cycle,step=Math.min(2,Math.floor(phase/4000));
   const fade=Math.max(0,Math.min(1,(phase%4000)/780));
   return {key:"arvore-modelo",kind:"tree",points:lifeTree(),name:"Árvore da Vida",
           mode:3+step,four:step===0?0:step===1?fade:1,five:step===2?fade:0,age:step===1?phase%4000:4000};
@@ -305,10 +305,10 @@
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
-  if(cycle<8000){
+  if(cycle<12000){return treeMode(cycle);
+  }else if(cycle<20000){
    void loadAlbum();
    if(albumPro)return albumPro;
-  }else if(cycle<20000){return treeMode(cycle);
   }else if(cycle<44000){
    const key=["BTC","ETH","USDT"][Math.floor((cycle-20000)/8000)];
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
@@ -379,7 +379,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-tree-compat-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
