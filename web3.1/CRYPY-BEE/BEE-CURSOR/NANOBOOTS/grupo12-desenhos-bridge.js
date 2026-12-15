@@ -1,0 +1,63 @@
+/* CRYPY GRUPO 12 — ponte de desenho procedural para nanoField/BEEV13.
+   Usa pontos existentes; não cria novas abelhas nem altera o relógio.
+   Requer somente o navegador, sem rede ou novas dependências. */
+(function(root){
+ "use strict";
+ const PALETTES=["#FFD700","#FF2D2D","#E8E8E8","#FF69B4","#FF8C00","#00FF7F","#00FFFF","#2D7DFF","#FF00FF","#9B30FF","#FFC300","#00FFAA","#00FF41"];
+ const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
+ function shape(type,t,params){
+  const theta=t*TAU,arms=params.arms,twist=params.twist,phase=params.phase;
+  let x=0,y=0;
+  switch(type%12){
+   case 0:x=Math.cos(theta);y=Math.sin(theta);break; // órbita
+   case 1:x=Math.sin(theta*arms+phase)*Math.cos(theta);y=Math.sin(theta*arms+phase)*Math.sin(theta);break; // flor
+   case 2:{let r=.15+.85*t;x=r*Math.cos(theta*arms+phase);y=r*Math.sin(theta*arms+phase);break} // espiral
+   case 3:x=Math.sin(theta*arms+phase);y=Math.sin(theta*(arms-1)+twist);break; // Lissajous
+   case 4:{let r=1+.26*Math.cos(theta*arms+phase);x=r*Math.cos(theta);y=r*Math.sin(theta);break} // estrela
+   case 5:{let a=theta*arms;x=Math.cos(a)*(.5+.5*Math.cos(theta));y=Math.sin(a)*(.5+.5*Math.cos(theta));break}
+   case 6:{let a=theta; x=16*Math.sin(a)**3/18;y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/18;break} // coração
+   case 7:x=Math.cos(theta)+.28*Math.cos(theta*(arms+1)+phase);y=Math.sin(theta)-.28*Math.sin(theta*(arms+1)+phase);break;
+   case 8:x=Math.cos(theta*arms)*Math.cos(theta);y=Math.cos(theta*arms)*Math.sin(theta);break;
+   case 9:{let a=(t*arms)%1*TAU;let ring=Math.floor(t*arms)%arms; x=(ring%4-1.5)*.35+Math.cos(a)*.2;y=(Math.floor(ring/4)-1)*.4+Math.sin(a)*.2;break}
+   case 10:x=Math.sin(theta*2+phase)*Math.cos(theta*arms);y=Math.sin(theta*2+phase)*Math.sin(theta*arms);break;
+   default:x=Math.cos(theta)+.24*Math.cos(theta*arms+phase);y=Math.sin(theta)+.24*Math.sin(theta*arms+phase);
+  }
+  const c=Math.cos(params.rotation),s=Math.sin(params.rotation);return {x:clamp((x*c-y*s)*params.scale,-1.5,1.5),y:clamp((x*s+y*c)*params.scale,-1.5,1.5)}
+ }
+ function create(options={}){
+  const limit=clamp(options.memoryLimit||64,8,256);
+  const duration=Math.max(3,Number(options.duration)||8);
+  const memory=[],known=new Set();
+  let current=null,started=0,id=0;
+  function generate(seed=(Date.now()^((id+1)*2654435761))>>>0){
+   const r=random(seed);let candidate;
+   for(let n=0;n<20;n++){
+    const p={arms:2+Math.floor(r()*12),twist:r()*TAU,phase:r()*TAU,rotation:r()*TAU,scale:.6+r()*.32};
+    const a=Math.floor(r()*12),b=Math.floor(r()*12);
+    const mix=r()*.75;
+    const key=[a,b,p.arms,Math.round(p.twist*10),Math.round(p.phase*10),Math.round(mix*100)].join("-");
+    if(!known.has(key)||n===19){candidate={id:++id,seed,type:a,secondary:b,mix,params:p,palette:Math.floor(r()*PALETTES.length),key};break}
+   }
+   known.add(candidate.key);memory.push(candidate);
+   while(memory.length>limit){const old=memory.shift();known.delete(old.key)}
+   return candidate
+  }
+  function select(time){
+   if(!current){current=generate();started=time}
+   if(time-started>=duration){current=generate();started=time}
+   return current
+  }
+  function target(index,total,time,out){
+   const p=select(time),t=(index+.5)/Math.max(1,total),m=shape(p.type,t,p.params),n=shape(p.secondary,t,p.params);
+   // Transformação suave entre as fórmulas e movimento discreto de ondas.
+   const mix=p.mix,drift=Math.sin(time*.55+t*TAU*p.params.arms)*.025;
+   const x=(m.x*(1-mix)+n.x*mix)*(1+drift),y=(m.y*(1-mix)+n.y*mix)*(1+drift);
+   if(out){out.x=x;out.y=y;out.color=PALETTES[p.palette];return out}
+   return {x,y,color:PALETTES[p.palette]}
+  }
+  function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
+  return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
+ }
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice()};
+})(typeof window!=="undefined"?window:globalThis);
