@@ -5,11 +5,30 @@ const vertex=`
 precision highp float;
 attribute vec3 p0,p1,c0,c1;
 attribute float seed;
+attribute vec2 extra0,extra1;
+uniform vec2 dimensions;
+uniform float growth,beat,adaptiveState;
 uniform float t,mixShape,aspect,px;
 varying vec3 rgb;
 varying float light,scan,opacity;
 void main(){
  vec3 p=mix(p0,p1,mixShape);
+ vec2 e=mix(extra0,extra1,mixShape);
+ // 4D: tempo controla o crescimento e a fase do fluxo (72 BPM).
+ // 5D: um estado computacional modifica a geometria e a energia da copa.
+ float height=clamp((p.y+.68)/1.62,0.,1.);
+ float order=clamp(height*.72+abs(e.x)*.21,0.,.95);
+ float appear=smoothstep(order-.16,order+.05,growth);
+ float treeFlow=.5+.5*sin(beat-p.y*8.+e.x*2.3);
+ float branchHeight=clamp((p.y+.52)*.70,0.,1.);
+ p.xz*=mix(1.,.28+.72*appear,dimensions.x);
+ p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),dimensions.x);
+ float bloom=dimensions.y*adaptiveState;
+ float balanced=dimensions.y*(1.-adaptiveState);
+ p.xz*=1.+branchHeight*(bloom*.30-balanced*.15);
+ p.x+=branchHeight*dimensions.y*(.050*sin(t*1.25+p.y*3.+e.y*5.));
+ p.z+=branchHeight*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+t*1.32);
+ p.y+=branchHeight*bloom*.065*sin(p.z*8.+beat);
  vec3 a=vec3(.19+t*.11,t*.39,.08+t*.09);
  float cx=cos(a.x),sx=sin(a.x),cy=cos(a.y),sy=sin(a.y),cz=cos(a.z),sz=sin(a.z);
  p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
@@ -20,9 +39,10 @@ void main(){
  gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
  gl_PointSize=clamp(px*(1.1+1.9*seed)*perspective,1.,7.);
  rgb=mix(c0,c1,mixShape);
+ rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
  light=clamp(.53+.38*p.z,.27,.88);
  scan=.83+.17*sin(39.*p.y-t*3.8);
- opacity=.78+.22*sin(t*3.+seed*19.);
+ opacity=(.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimensions.x);
 }`;
 const fragment=`
 precision mediump float;
@@ -52,12 +72,16 @@ function start(o){
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
  panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
- doc.body.append(panel);
+ const badge=doc.createElement("div");
+ badge.id="nano-tree-projection-mode";
+ badge.hidden=true;
+ badge.style.cssText="position:fixed;z-index:1003;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
+ doc.body.append(panel,badge);
  let gl=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
- let disposed=false;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,fps:Math.round(fps)}}
+ let disposed=false,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  function enabled(){
   return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
@@ -66,7 +90,7 @@ function start(o){
  function stop(){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
-  frame=0;if(active)clear();active=false;panel.hidden=true;last=0;
+  frame=0;if(active)clear();active=false;panel.hidden=true;badge.hidden=true;last=0;
  }
  function arm(){
   stop();
@@ -92,8 +116,8 @@ function start(o){
    const seedBuffer=gl.createBuffer(),sd=gl.getAttribLocation(gpu,"seed");
    gl.bindBuffer(gl.ARRAY_BUFFER,seedBuffer);gl.bufferData(gl.ARRAY_BUFFER,seeds,gl.STATIC_DRAW);
    gl.enableVertexAttribArray(sd);gl.vertexAttribPointer(sd,1,gl.FLOAT,false,0,0);
-   const attrs=["p0","c0","p1","c1"].map(s=>gl.getAttribLocation(gpu,s));
-   const u=Object.fromEntries(["t","mixShape","aspect","px","gain"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
+   const attrs=["p0","c0","extra0","p1","c1","extra1"].map(s=>gl.getAttribLocation(gpu,s));
+   const u=Object.fromEntries(["t","mixShape","aspect","px","gain","dimensions","growth","beat","adaptiveState"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
    gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);
    // Additive light on the transparent layer; core and halo use different intensity.
    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -101,9 +125,14 @@ function start(o){
    draw=(elapsed,dt,fade)=>{
     buffers.forEach((b,i)=>{
      gl.bindBuffer(gl.ARRAY_BUFFER,b);
-     gl.enableVertexAttribArray(attrs[i*2]);gl.vertexAttribPointer(attrs[i*2],3,gl.FLOAT,false,24,0);
-     gl.enableVertexAttribArray(attrs[i*2+1]);gl.vertexAttribPointer(attrs[i*2+1],3,gl.FLOAT,false,24,12);
+     gl.enableVertexAttribArray(attrs[i*3]);gl.vertexAttribPointer(attrs[i*3],3,gl.FLOAT,false,32,0);
+     gl.enableVertexAttribArray(attrs[i*3+1]);gl.vertexAttribPointer(attrs[i*3+1],3,gl.FLOAT,false,32,12);
+     gl.enableVertexAttribArray(attrs[i*3+2]);gl.vertexAttribPointer(attrs[i*3+2],2,gl.FLOAT,false,32,24);
     });
+    gl.uniform2f(u.dimensions,dimensions[0],dimensions[1]);
+    gl.uniform1f(u.growth,growth);
+    gl.uniform1f(u.beat,((Date.now()%2500)/2500)*Math.PI*6);
+    gl.uniform1f(u.adaptiveState,state);
     gl.uniform1f(u.t,elapsed/1000);gl.uniform1f(u.mixShape,dt);gl.uniform1f(u.aspect,panel.width/panel.height);
     gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/420,1,2.1));
     gl.uniform1f(u.gain,fade*cap(39000/level,.50,.98));
@@ -119,6 +148,7 @@ function start(o){
   if(w<130||h<115)return false;
   const side=Math.min(920,w,h*1.5),high=Math.min(780,h);
   const left=x+(w-side)/2,top=y+(h-high)/2;
+  badge.style.left=(left+side/2)+"px";badge.style.top=(top+high-34)+"px";
   const dpr=Math.min(root.devicePixelRatio||1,w<700?1.0:1.35);
   panel.style.left=left+"px";panel.style.top=top+"px";panel.style.width=side+"px";panel.style.height=high+"px";
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
@@ -131,12 +161,13 @@ function start(o){
  function densify(src){
   const {kind,points}=src;
   if(!Array.isArray(points)||!points.length)return null;
-  const out=new Float32Array(100000*6), palette=new Map();
-  for(let i=0,j=0;i<100000;i++,j+=6){
+  const out=new Float32Array(100000*8), palette=new Map();
+  for(let i=0,j=0;i<100000;i++,j+=8){
    const q=points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
    const fuzz=i<points.length?.008:.019;
    let x,y,z,hex;
-   if(kind==="mesh"){[x,y,z]=q;y=-y;hex=null}
+   if(kind==="tree"){[x,y,z,hex]=q;out[j+6]=q[4];out[j+7]=q[5];}
+   else if(kind==="mesh"){[x,y,z]=q;y=-y;hex=null}
    else if(kind==="photo"){x=q[0]*.99;y=q[1]*.99;hex=q[2];z=(roll-.5)*(.09+.2*cap(1-Math.hypot(x,y),0,1));}
    else if(kind==="token"){x=q[0]*.91;y=-q[1]*.91;hex=q[2];z=(roll-.5)*(.12+.21*Math.sqrt(Math.max(0,1-x*x-y*y)))}
    else{x=(q[0]-450)/420;y=(300-q[1])/390;hex=q[2];z=(roll-.5)*(.13+.24*cap(1-Math.hypot(x,y),0,1))}
@@ -161,6 +192,14 @@ function start(o){
   if(now>=next){
    next=now+330;
    const source=o.source(elapsed);
+   if(source){
+    dimensions=[source.four||0,source.five||0];
+    const mode=source.mode||null;
+    growth=mode===4?cap((source.age+140)/3100,0,1):1;
+    projectionMode=mode;
+    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):"";
+    if(badge.textContent!==label)badge.textContent=label;
+   }
    if(source&&source.key!==key){
     const target=densify(source);
     if(target){
@@ -170,15 +209,20 @@ function start(o){
     }
    }
   }
-  if(last){const ms=now-last;fps=fps*.94+(1000/Math.max(1,ms))*.06}
+  if(last){
+   const ms=now-last;fps=fps*.94+(1000/Math.max(1,ms))*.06;
+   state+=(stateTarget-state)*Math.min(.12,Math.max(0,ms)/650);
+  }
   last=now;frames++;
   if(now-sampleAt>1250&&frames>=8){
+   if(fps<42)stateTarget=0;
+   else if(fps>53)stateTarget=1;
    if(fps<42)level=Math.max(12000,Math.floor(level*.78));
    else if(fps>53)level=Math.min(max,level+6000);
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   panel.hidden=false;active=true;
+   panel.hidden=false;badge.hidden=!projectionMode;active=true;
    const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/720,.085,1));
   }
