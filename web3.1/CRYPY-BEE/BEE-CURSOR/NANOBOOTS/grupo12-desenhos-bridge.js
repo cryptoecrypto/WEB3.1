@@ -31,7 +31,7 @@
   }catch(e){}
  }
  // Álbum original: leitura local, uma fotografia por vez, sem criar partículas.
- let albumFrame=null, albumBusy=false, albumNext=0, albumFiles=[], albumIndex=0, albumId=0;
+ let albumFrame=null, albumPro=null, albumBusy=false, albumNext=0, albumFiles=[], albumIndex=0, albumId=0;
  let lastMove=now();
  const scriptUrl=root.document&&root.document.currentScript&&root.document.currentScript.src;
  if(scriptUrl&&root.addEventListener)root.addEventListener("pointermove",()=>{lastMove=now()},{passive:true});
@@ -44,7 +44,7 @@
     const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base));
     if(!response.ok)throw Error("catalogo");
     const catalog=await response.json();
-    albumFiles=catalog.items.filter(v=>!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file);
+    albumFiles=Array.from(new Set(catalog.items.filter(v=>v&&!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file)));
     if(!albumFiles.length)throw Error("album vazio");
    }
    const file=albumFiles[albumIndex++%albumFiles.length];
@@ -57,13 +57,15 @@
    const scale=Math.min(100/img.naturalWidth,60/img.naturalHeight);
    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
    ctx.drawImage(img,(100-w)/2,(60-h)/2,w,h);
-   const pixels=ctx.getImageData(0,0,100,60).data,points=[];
+   const pixels=ctx.getImageData(0,0,100,60).data,points=[],photo=[];
    for(let i=0;i<6000;i++){
     const k=i*4;
     const color="#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
     points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,color]);
+    if(pixels[k+3]>=128)photo.push([(i%100-49.5)/50,(29.5-Math.floor(i/100))/50,color]);
    }
    albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
+   if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",points:photo,file};
    albumNext=now()+8000;
   }catch(e){albumNext=now()+8000}
   finally{albumBusy=false}
@@ -242,6 +244,25 @@
   }
   return idle>=3000&&lastExternal&&now()-externalAt<15000?projectFrame(lastExternal,idle-3000):null;
  };
+ // Original sources for the separate GPU projection; the legacy bridge is left intact.
+ let proMesh=null,proModel=-1,proSavedId=null,proSavedUntil=0;
+ function proSource(elapsed){
+  const block=Math.floor(elapsed/8000),slot=block%5;
+  if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
+  if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
+  if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
+  if(slot===0){
+   void loadAlbum();
+   if(albumPro)return albumPro;
+  }else if(slot<=3){
+   const key=["BTC","ETH","USDT"][slot-1];
+   if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
+   void loadToken(key);
+  }
+  const model=block%13;
+  if(proModel!==model){proModel=model;proMesh=mesh(model)}
+  return {key:"geometria:"+model,kind:"mesh",points:proMesh};
+ }
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
  function shape(type,t,params){
@@ -301,5 +322,11 @@
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory};
+ if(isHome()){
+  const script=root.document.createElement("script");
+  script.src=new URL("nano-hologram-pro.js",scriptUrl).href;
+  script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
+  root.document.head.append(script);
+ }
 })(typeof window!=="undefined"?window:globalThis);
 
