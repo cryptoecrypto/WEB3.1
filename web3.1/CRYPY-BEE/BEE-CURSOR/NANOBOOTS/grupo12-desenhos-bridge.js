@@ -68,8 +68,53 @@
   }catch(e){albumNext=now()+8000}
   finally{albumBusy=false}
  }
+ // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
+ let holoFrame=null,holoTick=-1,holoModel=-1,holoMesh=[];
+ function mesh(model){
+  return Array.from({length:6000},(_,i)=>{
+   const u=(i+.5)/6000,a=i*2.399963229728653,b=2*Math.PI*((i*0.61803398875)%1);
+   const z=2*u-1,r=Math.sqrt(1-z*z),c=Math.cos(a),s=Math.sin(a);
+   switch(model){
+    case 0:return [r*c,z,r*s];
+    case 1:return [(.72+.28*Math.cos(b))*c,.28*Math.sin(b),(.72+.28*Math.cos(b))*s];
+    case 2:return [.75*Math.cos(a),z,.75*Math.sin(a)];
+    case 3:return [(1-u)*c,2*u-1,(1-u)*s];
+    case 4:return [u*c,.18*Math.sin(a*3),u*s];
+    case 5:return [.7*c,z,.7*s*Math.cos(b)];
+    case 6:return [r*c*(.8+.2*Math.cos(5*a)),z,r*s*(.8+.2*Math.cos(5*a))];
+    case 7:return [Math.sin(a)*(1+.25*Math.cos(b))*.7,.25*Math.sin(b),Math.cos(2*a)*.7];
+    case 8:return [Math.cos(a)*(.65+.25*Math.cos(b)),Math.sin(a)*(.65+.25*Math.cos(b)),.25*Math.sin(b)];
+    case 9:return [r*c,z,r*s*.35];
+    case 10:return [Math.cos(a)*u,Math.sin(a)*u,z*.3];
+    case 11:return [Math.sin(a)*.8,Math.sin(2*a)*.7,Math.cos(b)*.4];
+    default:return [r*c,z,r*s*(.65+.35*Math.sin(7*a))];
+   }
+  });
+ }
+ function hologram(elapsed){
+  const tick=Math.floor(elapsed/50),model=Math.floor(elapsed/8000)%13;
+  if(holoFrame&&tick===holoTick)return holoFrame;
+  if(model!==holoModel){holoMesh=mesh(model);holoModel=model}
+  holoTick=tick;
+  const a=elapsed*.00055,c=Math.cos(a),s=Math.sin(a),ct=Math.cos(.32),st=Math.sin(.32);
+  const points=holoMesh.map(([x,y,z],i)=>{
+   const X=x*c+z*s,Z=z*c-x*s,Y=y*ct-Z*st,D=y*st+Z*ct;
+   const p=3.8/(3.8-D),h=(i/6000+elapsed*.00008+D*.13+2)%1;
+   const light=.55+.45*Math.max(0,Math.min(1,(D+1.4)/2.8));
+   const rgb=[0,4,2].map(k=>Math.round(255*light*(.18+.82*Math.max(0,Math.min(1,Math.abs((h*6+k)%6-3)-1)))).toString(16).padStart(2,"0")).join("");
+   return [450+X*205*p,300+Y*205*p,"#"+rgb];
+  });
+  holoFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:model+1,logicalPopulation:299169,points});
+  return holoFrame;
+ }
  const getExternal=()=>{
-  if(scriptUrl&&now()-lastMove>=3000){void loadAlbum();if(albumFrame)return albumFrame}
+  const idle=now()-lastMove;
+  if(scriptUrl&&idle>=3000){
+   const elapsed=idle-3000;
+   // Alterna hologramas e fotografias originais, sem perder o álbum.
+   if(Math.floor(elapsed/8000)%2===1){void loadAlbum();if(albumFrame)return albumFrame}
+   return hologram(elapsed);
+  }
   return lastExternal&&now()-externalAt<15000?lastExternal:null;
  };
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
