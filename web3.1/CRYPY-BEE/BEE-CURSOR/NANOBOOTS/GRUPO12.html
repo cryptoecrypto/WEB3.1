@@ -23,6 +23,7 @@ button.o{background:#111;color:#00FF41;border:1px solid #00FF41}
 <button id="auto" class="o">AUTO: LIGADO</button>
 <button id="verCod" class="o">VER CODIGO</button>
 </div>
+<script src="./grupo12-desenhos-bridge.js"></script>
 <script>
 var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 var CORES=[
@@ -34,6 +35,8 @@ var CORES=[
 {n:"DOIRADO AURA",c:"#FFC300",f:"#FFE27A"},{n:"AQUA LUCY",c:"#00FFAA",f:"#A0FFD9"},
 {n:"NEON BABY",c:"#00FF41",f:"#A0FFB3"}];
 var num=0,auto=true,timer=null,corAtual=null;
+var desenhoMotor=window.CRYPY_GRUPO12_DESENHOS&&window.CRYPY_GRUPO12_DESENHOS.create({duration:3,memoryLimit:100});
+var ultimasParticulas=[];
 function hexToRgb(h){ var v=parseInt(h.slice(1),16); return [v>>16&255,v>>8&255,v&255]; }
 function rgbToHex(r,g,b){ return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
 // CAMALEAO + POLVO: pega cor predominante e varia em tons - camuflagem
@@ -49,6 +52,9 @@ function gerar(){
   num++;
   corAtual=CORES[Math.floor(Math.random()*CORES.length)];
   var forma=Math.floor(Math.random()*6);
+  var usarEvolutivo=!!desenhoMotor && num%2===0;
+  var receita=usarEvolutivo?desenhoMotor.generate():null;
+  ultimasParticulas.length=0;
   // fundo = cor predominante escurecida - polvo se camufla no fundo
   var fundo=tomCamaleao(corAtual.c, 20);
   ctx.fillStyle="#000"; ctx.fillRect(0,0,900,600);
@@ -58,7 +64,8 @@ function gerar(){
   // TODOS OS 299.169 geram a imagem - cada particula assume tom da cor predominante
   for(var i=0;i<6000;i++){
     var a=Math.random()*6.28, r=Math.sqrt(Math.random()), x,y;
-    if(forma===0){ x=450+Math.cos(a)*r*380; y=300+Math.sin(a)*r*260; }
+    if(usarEvolutivo){ var desenho=desenhoMotor.target(i,6000,performance.now()/1000);x=450+desenho.x*250;y=300+desenho.y*230; }
+    else if(forma===0){ x=450+Math.cos(a)*r*380; y=300+Math.sin(a)*r*260; }
     else if(forma===1){ x=450+Math.cos(a+num)*r*380; y=300+Math.sin(a*2)*r*200; }
     else if(forma===2){ var gi=i%13, ang=gi/13*6.28; x=450+Math.cos(ang)*280+Math.cos(a)*r*60; y=300+Math.sin(ang)*280+Math.sin(a)*r*60; }
     else if(forma===3){ x=450+(Math.random()-0.5)*800; y=300+(Math.random()-0.5)*500; }
@@ -67,6 +74,7 @@ function gerar(){
     // 85% na cor predominante (camaleao) + 15% brilho claro da mesma cor (polvo)
     var cor = Math.random()<0.85 ? tomCamaleao(corAtual.c, 70) : tomCamaleao(corAtual.f, 40);
     ctx.fillStyle=cor;
+    ultimasParticulas.push([Math.round(x*100)/100,Math.round(y*100)/100,cor]);
     ctx.beginPath(); ctx.arc(x,y,1.8+Math.random()*1.8,0,7); ctx.fill();
   }
   ctx.fillStyle="#fff"; ctx.font="bold 22px Arial"; ctx.textAlign="center";
@@ -75,7 +83,8 @@ function gerar(){
   ctx.fillText("COR PREDOMINANTE: "+corAtual.n,450,62);
   ctx.font="12px Arial"; ctx.fillStyle="#fff";
   ctx.fillText("299.169 NANOBOOTS - EFEITO CAMALEAO + POLVO - NUNCA REPETE",450,580);
-  ctx.fillText(["GALAXIA","ONDA","13 GRUPOS","EXPLOSAO LIVRE","CORACAO","COLMEIA"][forma],450,565);
+  ctx.fillText(usarEvolutivo?"EVOLUTIVO #"+receita.id+" — MEMORIA: "+desenhoMotor.state().learned:["GALAXIA","ONDA","13 GRUPOS","EXPLOSAO LIVRE","CORACAO","COLMEIA"][forma],450,565);
+  try{window.parent!==window&&window.parent.postMessage({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:num,points:ultimasParticulas.slice(),logicalPopulation:299169},location.origin)}catch(e){}
   document.getElementById("cont").textContent="IMAGEM #"+num+" - COR PREDOMINANTE: "+corAtual.n+" - 299.169 NANOBOOTS";
   document.getElementById("corBox").style.background=corAtual.c;
   var wrap=document.createElement("div"); var img=new Image(); img.src=cv.toDataURL("image/png"); img.onclick=function(){ window.open(this.src); };
