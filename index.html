@@ -4313,7 +4313,7 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
     links.className='green-folder-branch';
     const status=document.createElement('p');
     status.setAttribute('aria-live','polite');
-    links.append(action('Abrir pasta','web3.1/MENU-HTML.html#'+folder,'Abrir pasta no painel: '+labels[i]),status);
+    links.append(status);
     branch.append(title,links);tree.append(branch);
     let loaded=false,loading=false;
     branch.addEventListener('toggle',async()=>{
