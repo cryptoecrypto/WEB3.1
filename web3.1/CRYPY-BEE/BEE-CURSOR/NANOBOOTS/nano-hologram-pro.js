@@ -67,7 +67,7 @@ function start(o){
  if(started||!o?.view||typeof o.source!=="function")return;
  started=true;
  const view=o.view,doc=root.document,reduced=root.matchMedia?.("(prefers-reduced-motion: reduce)");
- const panel=doc.createElement("canvas");
+ let panel=doc.createElement("canvas");
  panel.id="nano-hologram-pro";
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
@@ -77,16 +77,16 @@ function start(o){
  badge.hidden=true;
  badge.style.cssText="position:fixed;z-index:1003;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
  doc.body.append(panel,badge);
- let gl=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
+ let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
- let disposed=false,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
+ let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  function enabled(){
   return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
  }
- function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT)}
+ function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT);if(flat)flat.clearRect(0,0,panel.width,panel.height)}
  function stop(){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
@@ -102,9 +102,59 @@ function start(o){
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);throw Error("shader");}
   return sh;
  }
+ // Canvas 2D is a compatibility renderer, not a new source or swarm.
+ function useFlat(){
+  gl=null;buffers=null;
+  const replacement=doc.createElement("canvas");
+  replacement.id=panel.id;replacement.hidden=true;
+  replacement.setAttribute("aria-hidden","true");
+  replacement.style.cssText=panel.style.cssText;
+  panel.replaceWith(replacement);panel=replacement;
+  flat=panel.getContext("2d",{alpha:true});
+  if(!flat){dead=true;capability="indisponível";return false}
+  dead=false;capability="Canvas 2D";panel.dataset.renderer="canvas2d";
+  layout=true;level=0;
+  draw=(elapsed,morph,fade)=>{
+   if(!geometry||elapsed-lastFlatPaint<29&&elapsed>=lastFlatPaint)return;
+   lastFlatPaint=elapsed;
+   const target=geometry,previous=fromShape||geometry,time=elapsed*.001;
+   const width=panel.width,height=panel.height,scale=Math.min(width,height)*.40;
+   const a=.19+time*.11,b=time*.39,c=.08+time*.09;
+   const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
+   const d0=dimensions[0],d1=dimensions[1],bloom=state*d1,stability=d1*(1-state);
+   const phase=(Date.now()%2500)/2500*Math.PI*6;
+   clear();flat.globalCompositeOperation="lighter";
+   for(let n=0;n<level;n++){
+    // Stride across the same geometry used by WebGL.
+    const j=n*8;
+    let x=previous[j]+(target[j]-previous[j])*morph;
+    let y=previous[j+1]+(target[j+1]-previous[j+1])*morph;
+    let z=previous[j+2]+(target[j+2]-previous[j+2])*morph;
+    const ex=target[j+6],ey=target[j+7],ratio=cap((y+.68)/1.62,0,1),order=cap(ratio*.72+Math.abs(ex)*.21,0,.95);
+    const f=cap((growth-order+.16)/.21,0,1),open=f*f*(3-2*f);
+    const flow=.5+.5*Math.sin(phase-y*8+ex*2.3);
+    const branch=cap((y+.52)*.70,0,1),push=(1+d0*(.28+.72*open-1))*(1+branch*(bloom*.30-stability*.15));
+    x=x*push+branch*d1*.05*Math.sin(time*1.25+y*3+ey*5);
+    z=z*push+branch*(bloom*.21-stability*.09)*Math.sin(ex*4+ey*6+time*1.32);
+    y+=(-.62-y)*(1-open)*.59*d0+branch*bloom*.065*Math.sin(z*8+phase);
+    const yy=y*ca-z*sa,zz=y*sa+z*ca,xx=x*cb+zz*sb,depth=-x*sb+zz*cb;
+    const camera=3.4/(3.4-depth),sx=width/2+(xx*cc-yy*sc)*scale*camera,sy=height/2-(xx*sc+yy*cc)*scale*camera;
+    if(sx<0||sy<0||sx>=width||sy>=height)continue;
+    const light=cap(.80+.30*depth,.48,1.12);
+    const rgb=k=>cap(Math.round(255*(.04+light*(previous[j+k]+(target[j+k]-previous[j+k])*morph))),0,255);
+    flat.fillStyle="rgb("+rgb(3)+","+rgb(4)+","+rgb(5)+")";
+    const alpha=fade*(1-d0+d0*(.16+.84*open)*(.64+.36*flow));
+    const r=cap(scale/240*camera,1,2.55);
+    flat.globalAlpha=alpha*.12;flat.fillRect(sx-r*2,sy-r*2,r*4,r*4);
+    flat.globalAlpha=alpha*.56;flat.fillRect(sx-r*.65,sy-r*.65,r*1.30,r*1.30);
+   }
+   flat.globalAlpha=1;
+  };
+  return true;
+ }
  function boot(){
-  gl=panel.getContext("webgl",{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:"low-power"});
-  if(!gl){dead=true;capability="legado";return false}
+  try{gl=panel.getContext("webgl",{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:"low-power"});}catch{}
+  if(!gl)return useFlat();
   try{
    const gpu=gl.createProgram(),v=compile(gl.VERTEX_SHADER,vertex),f=compile(gl.FRAGMENT_SHADER,fragment);
    gl.attachShader(gpu,v);gl.attachShader(gpu,f);gl.linkProgram(gpu);gl.deleteShader(v);gl.deleteShader(f);
@@ -121,7 +171,7 @@ function start(o){
    gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);
    // Additive light on the transparent layer; core and halo use different intensity.
    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-   capability="WebGL";
+   capability="WebGL";panel.dataset.renderer="webgl";
    draw=(elapsed,dt,fade)=>{
     buffers.forEach((b,i)=>{
      gl.bindBuffer(gl.ARRAY_BUFFER,b);
@@ -139,7 +189,7 @@ function start(o){
     clear();gl.drawArrays(gl.POINTS,0,level);
    };
    return true;
-  }catch{dead=true;capability="legado";return false}
+  }catch{return useFlat()}
  }
  function fit(){
   layout=false;
@@ -149,12 +199,12 @@ function start(o){
   const side=Math.min(920,w,h*1.5),high=Math.min(780,h);
   const left=x+(w-side)/2,top=y+(h-high)/2;
   badge.style.left=(left+side/2)+"px";badge.style.top=(top+high-34)+"px";
-  const dpr=Math.min(root.devicePixelRatio||1,w<700?1.0:1.35);
+  const dpr=Math.min(root.devicePixelRatio||1,flat||w<700?1.0:1.35);
   panel.style.left=left+"px";panel.style.top=top+"px";panel.style.width=side+"px";panel.style.height=high+"px";
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
-  if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;gl.viewport(0,0,bw,bh)}
-  const ceiling=w<650?48000:100000;
-  if(!level)level=w<650?24000:52000;
+  if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;if(gl)gl.viewport(0,0,bw,bh)}
+  const ceiling=flat?(w<650?4000:6400):w<650?48000:100000;
+  if(!level)level=flat?(w<650?2400:4500):w<650?24000:52000;
   max=ceiling;level=Math.min(level,max);
   return true;
  }
@@ -204,7 +254,8 @@ function start(o){
     const target=densify(source);
     if(target){
      const old=geometry||target;
-     buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
+     if(buffers)buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
+     fromShape=old;
      geometry=target;key=source.key;sourceFile=source.file||null;mixAt=now;baseCount=source.points.length;
     }
    }
@@ -217,8 +268,8 @@ function start(o){
   if(now-sampleAt>1250&&frames>=8){
    if(fps<42)stateTarget=0;
    else if(fps>53)stateTarget=1;
-   if(fps<42)level=Math.max(12000,Math.floor(level*.78));
-   else if(fps>53)level=Math.min(max,level+6000);
+   if(fps<42)level=Math.max(flat?1500:12000,Math.floor(level*.78));
+   else if(fps>53)level=Math.min(max,level+(flat?350:6000));
    sampleAt=now;frames=0;
   }
   if(baseCount){
@@ -233,16 +284,16 @@ function start(o){
   if(!enabled())return;
   if(performance.now()-usedAt<3000){arm();return}
   if(!draw&&!boot())return;
-  layout=true;startAt=performance.now();sampleAt=startAt;frames=0;last=0;fps=60;next=0;
+  layout=true;startAt=performance.now();sampleAt=startAt;frames=0;last=0;lastFlatPaint=0;fps=60;next=0;
   frame=root.requestAnimationFrame(tick);
  }
- panel.addEventListener("webglcontextlost",e=>{e.preventDefault();dead=true;capability="legado";stop()});
- panel.addEventListener("webglcontextrestored",()=>{dead=false;draw=null;geometry=null;key="";baseCount=0;touch()});
+ panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});
  for(const type of ["pointermove","pointerdown","wheel","keydown"])root.addEventListener(type,touch,{passive:true});
  function relayout(){layout=true;touch()}
  root.addEventListener("resize",relayout,{passive:true});
  root.addEventListener("scroll",relayout,{passive:true});
  doc.addEventListener("visibilitychange",touch);
+ root.addEventListener("focus",arm);
  view.addEventListener("load",relayout);
  new MutationObserver(touch).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
  const menus=new MutationObserver(touch);
