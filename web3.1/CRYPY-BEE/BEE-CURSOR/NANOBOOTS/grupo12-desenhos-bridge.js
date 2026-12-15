@@ -146,15 +146,31 @@
   tokenFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:1+["BTC","ETH","USDT"].indexOf(key),logicalPopulation:299169,points});
   return tokenFrame;
  }
+ // Universal projection for original album and incoming generator frames.
+ let projectedSource=null,projectedTick=-1,projectedFrame=null;
+ function projectFrame(frame,time){
+  if(!frame)return null;
+  const tick=Math.floor(time/50);
+  if(frame===projectedSource&&tick===projectedTick)return projectedFrame;
+  const a=time*.00055,co=Math.cos(a),si=Math.sin(a);
+  const points=frame.points.map(([px,py,color],i)=>{
+   const x=(px-450)*.72,y=(py-300)*.72,z=(i%2?1:-1)*9;
+   const depth=z*co-x*si,p=1500/(1500-depth);
+   return [450+(x*co+z*si)*p,300+y*p,color];
+  });
+  projectedSource=frame;projectedTick=tick;
+  projectedFrame=readFrame({...frame,points});
+  return projectedFrame;
+ }
  const getExternal=()=>{
   const idle=now()-lastMove;
   if(scriptUrl&&idle>=3000){
    const elapsed=idle-3000;
    // Alterna hologramas e fotografias originais, sem perder o álbum.
-   if(Math.floor(elapsed/8000)%4===3){void loadAlbum();if(albumFrame)return albumFrame}
-   return tokenHologram(elapsed);
+   if(Math.floor(elapsed/8000)%4===3){void loadAlbum();if(albumFrame)return projectFrame(albumFrame,elapsed)}
+   return tokenHologram(elapsed)||hologram(elapsed);
   }
-  return lastExternal&&now()-externalAt<15000?lastExternal:null;
+  return idle>=3000&&lastExternal&&now()-externalAt<15000?projectFrame(lastExternal,idle-3000):null;
  };
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
@@ -205,7 +221,9 @@
    const p=select(time),t=(index+.5)/Math.max(1,total),m=shape(p.type,t,p.params),n=shape(p.secondary,t,p.params);
    // Transformação suave entre as fórmulas e movimento discreto de ondas.
    const mix=p.mix,drift=Math.sin(time*.55+t*TAU*p.params.arms)*.025;
-   const x=(m.x*(1-mix)+n.x*mix)*(1+drift),y=(m.y*(1-mix)+n.y*mix)*(1+drift);
+   const X=(m.x*(1-mix)+n.x*mix)*(1+drift),Y=(m.y*(1-mix)+n.y*mix)*(1+drift);
+   const a=time*.55,z=(index%2?1:-1)*.06,D=z*Math.cos(a)-X*Math.sin(a),perspective=4/(4-D);
+   const x=(X*Math.cos(a)+z*Math.sin(a))*perspective,y=Y*perspective;
    if(out){out.x=x;out.y=y;out.color=PALETTES[p.palette];return out}
    return {x,y,color:PALETTES[p.palette]}
   }
