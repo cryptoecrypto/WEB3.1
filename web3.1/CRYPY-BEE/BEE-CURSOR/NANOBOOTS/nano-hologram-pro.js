@@ -60,6 +60,7 @@ void main(){
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
+const extraPool=13000,fullPool=100000+extraPool;
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
 const unit=n=>((n>>>0)%65536)/65536;
 const hash=i=>Math.imul((i+17)^0x9e3779b9,0x85ebca6b)^Math.imul(i+3,0xc2b2ae35);
@@ -78,11 +79,12 @@ function start(o){
  badge.style.cssText="position:fixed;z-index:1003;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
  doc.body.append(panel,badge);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
- let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,max=100000,capability=null;
+ let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=100000,max=100000,boosted=false,capability=null;
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
  root.CRYPY_PROJETOR_NANO.status=stats;
+ root.CRYPY_PROJETOR_NANO.isActive=()=>active;
  function enabled(){
   return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
  }
@@ -90,6 +92,7 @@ function start(o){
  function stop(){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
+  if(boosted){level=Math.min(baseMax,Math.max(12000,level-extraPool));max=baseMax;boosted=false;}
   frame=0;if(active)clear();active=false;panel.hidden=true;badge.hidden=true;last=0;
  }
  function arm(){
@@ -161,7 +164,7 @@ function start(o){
    if(!gl.getProgramParameter(gpu,gl.LINK_STATUS))throw Error("program");
    gl.useProgram(gpu);
    buffers=[gl.createBuffer(),gl.createBuffer()];
-   const seeds=new Float32Array(100000);
+   const seeds=new Float32Array(fullPool);
    for(let i=0;i<seeds.length;i++)seeds[i]=unit(hash(i+131));
    const seedBuffer=gl.createBuffer(),sd=gl.getAttribLocation(gpu,"seed");
    gl.bindBuffer(gl.ARRAY_BUFFER,seedBuffer);gl.bufferData(gl.ARRAY_BUFFER,seeds,gl.STATIC_DRAW);
@@ -205,19 +208,20 @@ function start(o){
   if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;if(gl)gl.viewport(0,0,bw,bh)}
   const ceiling=flat?(w<650?4000:6400):w<650?48000:100000;
   if(!level)level=flat?(w<650?2400:4500):w<650?24000:52000;
-  max=ceiling;level=Math.min(level,max);
+  baseMax=ceiling;max=baseMax+(boosted?extraPool:0);level=Math.min(level,max);
   return true;
  }
  function densify(src){
   const {kind,points}=src;
   if(!Array.isArray(points)||!points.length)return null;
-  const out=new Float32Array(100000*8), palette=new Map();
-  for(let i=0,j=0;i<100000;i++,j+=8){
+  const out=new Float32Array(fullPool*8), palette=new Map();
+  for(let i=0,j=0;i<fullPool;i++,j+=8){
    const q=points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
    const fuzz=i<points.length?.008:.019;
    let x,y,z,hex;
    if(kind==="tree"){[x,y,z,hex]=q;out[j+6]=q[4];out[j+7]=q[5];}
    else if(kind==="mesh"){[x,y,z]=q;y=-y;hex=null}
+   else if(kind==="atlas"){[x,y,z,hex]=q;}
    else if(kind==="photo"){x=q[0]*.99;y=q[1]*.99;hex=q[2];z=(roll-.5)*(.09+.2*cap(1-Math.hypot(x,y),0,1));}
    else if(kind==="token"){x=q[0]*.91;y=-q[1]*.91;hex=q[2];z=(roll-.5)*(.12+.21*Math.sqrt(Math.max(0,1-x*x-y*y)))}
    else{x=(q[0]-450)/420;y=(300-q[1])/390;hex=q[2];z=(roll-.5)*(.13+.24*cap(1-Math.hypot(x,y),0,1))}
@@ -247,7 +251,7 @@ function start(o){
     const mode=source.mode||null;
     growth=mode===4?cap((source.age+140)/3100,0,1):1;
     projectionMode=mode;
-    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):"";
+    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):(source.label||"");
     if(badge.textContent!==label)badge.textContent=label;
    }
    if(source&&source.key!==key){
@@ -265,6 +269,10 @@ function start(o){
    state+=(stateTarget-state)*Math.min(.12,Math.max(0,ms)/650);
   }
   last=now;frames++;
+  if(gl&&capability==="WebGL"&&!boosted&&now-usedAt>=60000){
+   boosted=true;max=baseMax+extraPool;
+   if(fps>=42)level=Math.min(max,level+extraPool);
+  }
   if(now-sampleAt>1250&&frames>=8){
    if(fps<42)stateTarget=0;
    else if(fps>53)stateTarget=1;
@@ -273,7 +281,7 @@ function start(o){
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   panel.hidden=false;badge.hidden=!projectionMode;active=true;
+   panel.hidden=false;badge.hidden=!badge.textContent;active=true;
    const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/720,.085,1));
   }

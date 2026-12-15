@@ -300,6 +300,23 @@
   return {key:"arvore-modelo",kind:"tree",points:lifeTree(),name:"Árvore da Vida",
           mode:3+step,four:step===0?0:step===1?fade:1,five:step===2?fade:0,age:step===1?phase%4000:4000};
  }
+ const atlasKey="crypy:nano:atlas-step:v1";
+ let atlas=null,atlasBlock=-1,atlasOutput=null,atlasStep=0;
+ function registerProjectionAtlas(provider){
+  if(typeof provider!=="function"||!isHome()||atlas)return;
+  atlas=provider;
+  try{const v=Number(root.localStorage.getItem(atlasKey));if(Number.isInteger(v)&&v>=0&&v<3887)atlasStep=v}catch{}
+ }
+ function atlasDrawing(block){
+  if(!atlas)return null;
+  if(block!==atlasBlock){
+   const model=atlasStep%23,variant=(Math.floor(atlasStep/23)+model*7)%169,points=atlas(model,variant);
+   atlasBlock=block;
+   atlasOutput=Array.isArray(points)&&points.length>0?{key:"atlas:"+model+":"+variant,kind:"atlas",points,label:"Desenho "+(model+1)+"/23 · Variação "+(variant+1)+"/169"}:null;
+   if(atlasOutput){atlasStep=(atlasStep+1)%3887;try{root.localStorage.setItem(atlasKey,String(atlasStep))}catch{}}
+  }
+  return atlasOutput;
+ }
  function proSource(elapsed){
   const cycle=elapsed%52000,modelStep=Math.floor(elapsed/8000);
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
@@ -314,6 +331,7 @@
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
    void loadToken(key);
   }
+  if(cycle>=44000){const a=atlasDrawing(Math.floor(elapsed/52000));if(a)return a}
   const model=modelStep%13;
   if(proModel!==model){proModel=model;proMesh=mesh(model)}
   return {key:"geometria:"+model,kind:"mesh",points:proMesh};
@@ -376,10 +394,10 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory};
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-tree-compat-1",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-atlas-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
