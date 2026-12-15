@@ -385,3 +385,38 @@
  }
 })(typeof window!=="undefined"?window:globalThis);
 
+
+/* CRYPY ÁREA CENTRAL (Sensei, 2026-12-15): o hero é só da home.
+   A HOME carrega esta ponte; quando uma página abre no iframe#view
+   (atributo src), o conteúdo aberto ocupa o centro e o hero colado
+   fora do iframe (#root/#root-beev13/#beesBox) some. Ao voltar para
+   a home (srcdoc, sem src), o hero volta. Menus RGB, 13 abelhas,
+   nanoboots e relógio planetário preservados: só CSS + observação
+   de atributos, nenhum elemento removido. */
+(function(root){
+ "use strict";
+ var doc=root.document;
+ if(!doc)return;
+ function init(){
+  var view=doc.getElementById("view");
+  if(!view||doc.getElementById("crypy-area-central"))return;
+  var style=doc.createElement("style");
+  style.id="crypy-area-central";
+  style.textContent=
+   "body.crypy-conteudo-aberto #root,"+
+   "body.crypy-conteudo-aberto #root-beev13,"+
+   "body.crypy-conteudo-aberto #beesBox{display:none!important}"+
+   "body.crypy-conteudo-aberto main>iframe#view{height:calc(100vh - 8px)!important;min-height:calc(100vh - 8px)}";
+  doc.head.appendChild(style);
+  function sync(){
+   var open=view.hasAttribute("src")&&!!view.getAttribute("src");
+   doc.body.classList.toggle("crypy-conteudo-aberto",open);
+   if(open&&view.scrollIntoView)view.scrollIntoView({block:"start",behavior:"instant"});
+  }
+  new MutationObserver(sync).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
+  sync();
+  root.CRYPY_AREA_CENTRAL={sync:sync,aberto:function(){return doc.body.classList.contains("crypy-conteudo-aberto")}};
+ }
+ if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init);
+ else init();
+})(typeof window!=="undefined"?window:globalThis);
