@@ -233,7 +233,102 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 
 </style><style id='perf-max'>canvas{filter:none!important;box-shadow:none!important;text-shadow:none!important}</style><script>window.__PERF_MAX=true;try{var _gc=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(){var c=_gc.apply(this,arguments);if(c&&'shadowBlur' in c){try{c.shadowBlur=0;c.shadowColor='transparent';}catch(e){}}return c;};}catch(e){}</script></head>
 <body>
-<header><h1>COMEIA WEB3.1</h1><div class="topboxes" id="topboxes"></div></header>
+<header><h1>COMEIA WEB3.1</h1><button type="button" id="member-open">Entrar</button><div class="topboxes" id="topboxes"></div></header>
+<style>
+#member-open{position:absolute;right:6px;top:5px;padding:3px 7px;border:1px solid #2aff00;background:#000;color:white;border-radius:12px;font:12px system-ui;cursor:pointer;max-width:23vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#member-box{background:#090f0a;color:#eee;border:1px solid #39e766;border-radius:16px;width:min(360px,92vw);padding:22px;font:15px system-ui}
+#member-box::backdrop{background:#000b}
+#member-box button{cursor:pointer;background:#101b13;color:white;border:1px solid #526456;border-radius:10px;padding:8px 12px}
+#member-box h2{font-size:19px;margin:0 0 16px}
+#member-box form{float:right}
+</style>
+<dialog id="member-box" aria-labelledby="member-title">
+<form method="dialog"><button aria-label="Fechar">×</button></form>
+<h2 id="member-title">Conta da Colmeia</h2>
+<p id="member-msg" role="status"></p>
+<div id="member-google"></div>
+<button id="member-retry" hidden>Tentar novamente</button>
+<button id="member-out" hidden>Sair</button>
+</dialog>
+<script>
+(() => {
+  const byId = id => document.getElementById('member-'+id);
+  const box=byId('box'), open=byId('open'), msg=byId('msg'), target=byId('google');
+  const retry=byId('retry'), logout=byId('out');
+  let sid='', account=null, expiry, sdk, pending=false;
+  async function api(path, data={}) {
+    const headers={'Content-Type':'application/json'};
+    if(sid) headers['X-Portal-Session']=sid;
+    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{
+      method:'POST',credentials:'include',cache:'no-store',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(15000)
+    });
+    const result=await res.json();
+    if(!res.ok) throw new Error(result.error || 'A entrada está indisponível.');
+    return result;
+  }
+  function display(data) {
+    clearTimeout(expiry);
+    account=data?.member || null;
+    sid=account ? (data.session || sid) : '';
+    open.textContent=account ? account.name : 'Entrar';
+    logout.hidden=!account;
+    retry.hidden=true;
+    target.replaceChildren();
+    msg.textContent=account ? 'Olá, '+account.name+'! Você entrou com o Google.' : 'Use sua conta Google para entrar.';
+    if(account) expiry=setTimeout(()=>{display(null);if(box.open) begin();},Math.max(0,data.until-Date.now()));
+  }
+  function failure(error) {
+    pending=false;
+    target.replaceChildren();
+    msg.textContent=error instanceof TypeError ? 'Não foi possível conectar ao serviço de login.' : error.message;
+    retry.hidden=false;
+  }
+  function loadGoogle() {
+    if(window.google?.accounts?.id) return Promise.resolve();
+    if(!sdk) sdk=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://accounts.google.com/gsi/client';
+      script.onload=resolve;
+      script.onerror=()=>{sdk=null;script.remove();reject(new Error('Não foi possível carregar o Google.'));};
+      document.head.appendChild(script);
+    });
+    return sdk;
+  }
+  async function begin() {
+    if(pending) return;
+    pending=true; retry.hidden=true; target.replaceChildren();
+    msg.textContent='Conectando…';
+    try {
+      const info=await api('session');
+      display(info);
+      if(!account && box.open) {
+        await loadGoogle();
+        const id=window.google.accounts.id;
+        id.initialize({client_id:info.clientId,nonce:info.nonce,auto_select:false,callback:async response=>{
+          if(pending || !box.open) return;
+          pending=true;msg.textContent='Confirmando sua conta…';
+          try {
+            display(await api('google',{credential:response.credential,nonce:info.nonce}));
+            box.close();
+          } catch(error) {failure(error);}
+          finally {pending=false;}
+        }});
+        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR'});
+      }
+    } catch(error){failure(error);}
+    finally {pending=false;}
+  }
+  open.onclick=()=>{box.showModal();begin();};
+  retry.onclick=begin;
+  logout.onclick=async()=>{
+    logout.disabled=true;
+    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}
+    catch(error){failure(error);}
+    finally {logout.disabled=false;}
+  };
+  begin();
+})();
+</script>
 <div class="layout">
 <aside>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
@@ -4064,7 +4159,7 @@ Error generating stack: `+u.message+`
 </main>
 </div>
 <script>
-window.open=function(){return null;};
+
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
 function showBees(){window.dispatchEvent(new Event('crypy:open-bee-skills'));document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
@@ -4080,54 +4175,105 @@ function closeSideMenusAfterSelection(){
     }
   });
 }
-const originalHomeContents = view.getAttribute('srcdoc');
-const homeMenuRoutes = {"notícias": "web3.1/CRYPY-NEWS/portal-crypy-news.html", "news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "crypy news live": "web3.1/CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html", "home — index.html": "index.html", "início": "index.html", "♾️ home": "index.html", "home": "index.html", "crypy infinyt": "web3.1/MENU-HTML.html#infinyt", "crypy infinit": "web3.1/MENU-HTML.html#infinyt", "nft-collection": "web3.1/MENU-HTML.html#nft", "esquadrão das cores": "web3.1/MENU-HTML.html#cores", "crypy academy-web3.1": "web3.1/MENU-HTML.html#academy", "crypy academy": "web3.1/MENU-HTML.html#academy", "biografia": "web3.1/MENU-HTML.html#biografia", "museu digital": "web3.1/MENU-HTML.html#museu", "art-figure / marketplace": "web3.1/MENU-HTML.html#market", "crypy games-desafio": "web3.1/MENU-HTML.html#games", "baby i.a.": "web3.1/MENU-HTML.html#baby", "baby live": "web3.1/BABY-IA/BABY LIVE.html", "crypy coin": "web3.1/CRYPY-COIN/Crypy-Coin.html", "white paper": "web3.1/MENU-HTML.html#whitepaper", "contato": "web3.1/MENU-HTML.html#contato", "crypy-bee": "web3.1/CRYPY-BEE/BEEV13.html", "nano-bee — chat": "web3.1/CRYPY-BEE/NANO-BEE.html", "configuração": "GRUPO-CONFIG.html", "abrir configuração": "GRUPO-CONFIG.html", "sentilenas": "web3.1/13-ia-sentinela.html", "crypy news": "web3.1/MENU-HTML.html#news"};
-const homeMenuPending = new Set(["social", "social-crypykut", "crypy-conect", "crypy-land", "crypykut", "crypy queen", "blockland", "crypy-shots", "temas", "tema atual", "+ tema 1", "+ tema 2", "+ tema 3"]);
-function menuLabel(label){return label.trim().replace(/\s+—\s+\d+\s*\/\s*9$/, '').toLowerCase();}
-function openInside(src, label=''){
-  const key=menuLabel(label);
-  const route=Object.hasOwn(homeMenuRoutes,key) ? homeMenuRoutes[key] : src;
-  if(route && !/\.html?(?:[?#].*)?$/i.test(route)){
-    view.removeAttribute('src');
-    view.setAttribute('srcdoc','<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{font:16px system-ui;background:#080d14;color:#f1f7ff;padding:24px}</style><h1>Apenas páginas HTML</h1><p>Este item não aponta para uma página HTML ou HTM.</p>');
-  }else if(homeMenuPending.has(key) || !route){
-    view.removeAttribute('src');
-    view.setAttribute('srcdoc', '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><style>body{font:16px system-ui;background:#080d14;color:#f1f7ff;padding:24px}</style><h1>Destino não verificado</h1><p>Esta caixa ainda não tem uma página pública confirmada.</p>');
-  }else if(route==='index.html'){
-    view.removeAttribute('src');
-    if(originalHomeContents!==null) view.setAttribute('srcdoc',originalHomeContents);
-    else view.setAttribute('src','about:blank');
-  }else{
-    view.removeAttribute('srcdoc');
-    view.setAttribute('src',route);
+const homeDocument=view.getAttribute('srcdoc');
+function findMenuBox(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const box=el.closest('.box');
+  const side=el.closest('aside');
+  const toggle=side?.querySelector('.mobile-menu-toggle');
+  if(toggle && !side.classList.contains('mobile-expanded') && getComputedStyle(toggle).display!=='none') toggle.click();
+  if(box){box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
+function showDestinationNotice(label,description){
+  const doc=document.implementation.createHTMLDocument(label);
+  doc.body.style.cssText='background:#080808;color:#eee;font:16px system-ui;padding:24px';
+  const title=doc.createElement('h1');title.textContent=label;doc.body.appendChild(title);
+  const note=doc.createElement('p');note.textContent=description || 'Nenhuma página correspondente foi localizada neste repositório. O destino precisa ser cadastrado para abrir esta área.';doc.body.appendChild(note);
+  view.removeAttribute('src');view.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
+}
+function openInside(src){
+  if(src==='panel:social'){findMenuBox('social');return;}
+  if(src==='panel:themes'){findMenuBox('themeMenu');return;}
+  if(src.startsWith('missing:')){showDestinationNotice(src.slice(8));return;}
+  if(src.startsWith('https://github.com/cryptoecrypto/LUCY-DEFENDER/')){
+    const name=decodeURIComponent(src.split('/').pop()).replace(/\.html?$/i,'');
+    showDestinationNotice(name,'Este HTML está em um repositório privado e ainda precisa ser publicado para abrir dentro da Colmeia.');
+    return;
   }
-  document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',menuLabel(b.textContent)===key));
+  const allowed=new URL(encodeURI(src),new URL('.',location.href));
+  if(allowed.origin!==location.origin || !/\.html?$/i.test(allowed.pathname)){
+    showDestinationNotice('Destino fora do catálogo HTML','Somente páginas HTML públicas da Colmeia abrem neste painel.');
+    return;
+  }
+  document.querySelectorAll('button[data-src]').forEach(b=>b.classList.toggle('on',b.dataset.src===src));
+  if(src==='index.html'){
+    view.removeAttribute('src');view.srcdoc=homeDocument;
+  }else{
+    const url=new URL(encodeURI(src),new URL('.',location.href));
+    view.removeAttribute('srcdoc');view.src=url.href;
+  }
   closeSideMenusAfterSelection();
 }
-// Menu HTML da Colmeia: preserva os cartões de pasta, muda somente seus destinos.
-const homeFolderIds = ["infinyt", "nft", "cores", "academy", "biografia", "news", "museu", "market", "games", "social", "baby", "whitepaper", "contato"];
-document.addEventListener('click', function(e){
+const homeFolderIds=["infinyt","nft","cores","academy","biografia","news","museu","market","games","social","baby","whitepaper","contato"];
+document.addEventListener('click',function(e){
   const b=e.target.closest?.('button[aria-label^="Abrir pasta "]');
   if(!b || !b.closest('[aria-label="13 pastas do menu"]')) return;
   const match=/^Abrir pasta (\d{1,2}) /.exec(b.getAttribute('aria-label')||'');
   const folder=match && homeFolderIds[Number(match[1])-1];
   if(!folder) return;
-  e.preventDefault();
-  e.stopPropagation();
-  openInside('web3.1/MENU-HTML.html#'+folder, b.getAttribute('aria-label'));
+  e.preventDefault();e.stopPropagation();
+  openInside('web3.1/MENU-HTML.html#'+folder);
   view.scrollIntoView({block:'start',behavior:'instant'});
 },true);
-// CADA LINK DENTRO DA CAIXA — CLICA E ABRE NA TELA BRANCA (IFRAME) — PORTAL
-const topList=[["home","index.html"],["news live","index.html"],["social","index5.html"],["temas","index.html"],["abelhas","index.html"],["configuração","index.html"]];
+const topList=[
+  ['home','index.html'],
+  ['news live','web3.1/CRYPY-NEWS/crypy-news-market-live.html'],
+  ['social','panel:social'],
+  ['temas','panel:themes'],
+  ['abelhas','panel:bees'],
+  ['configuração','GRUPO-CONFIG.html']
+];
 const tb=document.getElementById('topboxes');
-topList.forEach(([label,src])=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); if(label==='abelhas'){showBees(); return;} if(label==='home'){document.querySelectorAll('.layout > aside .box').forEach(box=>box.classList.add('open'));} openInside(src,label);}); tb.appendChild(b);});
-const menu=[["♾️ HOME","index.html"],["CRYPY INFINYT","index2.html"],["NFT-COLLECTION","index3.html"],["ESQUADRÃO DAS CORES","index4.html"],["CRYPY ACADEMY-WEB3.1","index5.html"],["BIOGRAFIA","index6.html"],["MUSEU DIGITAL","index7.html"],["ART-FIGURE / MARKETPLACE","index8.html"],["CRYPY GAMES-DESAFIO","index9.html"],["SOCIAL-CRYPYKUT","index5.html"],["BABY I.A.","index6.html"],["CRYPY COIN","index9.html"],["WHITE PAPER","index2.html"],["CONTATO","index.html"]];
+topList.forEach(([label,src])=>{
+  const button=document.createElement('button');button.type='button';button.textContent=label;
+  button.addEventListener('click',()=>{
+    if(src==='panel:bees'){showBees();return;}
+    openInside(src);
+  });tb.appendChild(button);
+});
+const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/13 SENTINELAS.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],["CRYPY NEWS","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ART-FIGURE-INFINIT.html"],["CRYPY GAMES-ARCADE","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],["CRYPY-SOCIAL","panel:social"],["BABY I.A.","web3.1/BABY-IA/baby-home.html"],["WHITE PAPER / CRYPY COIN","web3.1/WHITEPAPER/WHITEPAPER.html"],["CONTATO","web3.1/CONTATO/CONTATO.html"]];
 const nav=document.getElementById('menuSite');
-menu.forEach(([label,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=label.toLowerCase(); if(i===0) b.classList.add('on'); b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src,label);}); nav.appendChild(b);});
-const social=[["CRYPY-CONECT","index2.html"],["CRYPY-LAND","index3.html"],["CRYPY-BEE","index4.html"],["CRYPYKUT","index5.html"],["BABY LIVE","index6.html"],["CRYPYKUT","index7.html"],["CRYPY QUEEN","index8.html"],["BLOCKLAND","index9.html"],["CRYPY-SHOTS","index.html"]];
+[['HOME','index.html'],...menu].forEach(([label,src])=>{
+  const button=document.createElement('button');button.type='button';button.dataset.src=src;
+  button.textContent=label;button.addEventListener('click',()=>openInside(src));nav.appendChild(button);
+});
+const social=[["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"]];
 const se=document.getElementById('social');
-social.forEach(([n,src],i)=>{const b=document.createElement('button'); b.type='button'; b.dataset.src=src; b.textContent=n.toLowerCase()+' — '+(i+1)+' / 9'; b.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); openInside(src,n);}); se.appendChild(b);});
-
+social.forEach(([label,src],i)=>{
+  const button=document.createElement('button');button.type='button';button.dataset.src=src;
+  button.textContent=label+' — '+(i+1)+' / '+social.length;
+  if(src.startsWith('https://'))button.title='Arquivo no GitHub · requer acesso ao repositório';
+  button.addEventListener('click',()=>openInside(src));se.appendChild(button);
+});
+{
+  const themeBox=Array.from(document.querySelectorAll('.layout > aside .box')).find(b=>b.querySelector('h3')?.textContent.trim()==='temas');
+  if(themeBox){
+    themeBox.querySelector('.box-body').id='themeMenu';
+    const palette=['#2aff00','#00c8ff','#ffb000','#c178ff'];
+    const buttons=Array.from(themeBox.querySelectorAll('button'));
+    let style=document.createElement('style');document.head.appendChild(style);
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      const color=palette[i]||palette[0];
+      style.textContent='header h1{color:'+color+'} header,.topboxes button{border-color:'+color+'} .topboxes button:hover,.topboxes button.on{background:'+color+';color:#000}';
+      buttons.forEach(b=>b.classList.toggle('on',b===button));
+    }));
+  }
+  const configBox=Array.from(document.querySelectorAll('.layout > aside .box')).find(b=>b.querySelector('h3')?.textContent.trim()==='configuração');
+  configBox?.querySelector('.box-body button')?.addEventListener('click',()=>openInside('GRUPO-CONFIG.html'));
+  const newsButton=document.getElementById('menuSite').closest('.box').nextElementSibling?.querySelector('button');
+  if(newsButton){newsButton.textContent='CRYPY NEWS MARKET LIVE';newsButton.dataset.src='web3.1/CRYPY-NEWS/crypy-news-market-live.html';newsButton.addEventListener('click',()=>openInside(newsButton.dataset.src));}
+}
 // MENU AZUL: QUANTUM & BEE — atalhos para os ativos originais, sem mover/copiar arquivos.
 const rightMenu=document.createElement('aside');
 rightMenu.className='mirror-right';
@@ -4148,85 +4294,20 @@ function addRightSection(title, items){
     button.dataset.src=src;
     button.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
-      openInside(src,label);
+      openInside(src);
     });
     body.appendChild(button);
   });
   section.append(head,body);
   rightMenu.appendChild(section);
 }
-// INDEX — 13 PORTAIS no menu azul; destinos usam os index existentes no repositório.
-addRightSection('INDEX — 13 PORTAIS',[
-  ['INÍCIO','index.html'],
-  ['CRYPY NEWS LIVE','index.html'],
-  ['CRYPY-CONECT','index2.html'],
-  ['CRYPY-LAND','index3.html'],
-  ['CRYPY-BEE','index4.html'],
-  ['CRYPYKUT','index5.html'],
-  ['BABY LIVE','index6.html'],
-  ['CRYPY QUEEN','index8.html'],
-  ['BLOCKLAND','index9.html'],
-  ['CRYPY-SHOTS','index.html'],
-  ['CRYPY ACADEMY','index5.html'],
-  ['CRYPY INFINIT','index2.html'],
-  ['CONFIGURAÇÃO','index.html']
-]);
-const q='web3.1/CRYPY-QUANTUN/';
-addRightSection('QUANTUM & BEE',[['CRYPY QUANTUM',q+'CRYPY-QUANTUM.html'],['CRYPY-BEE','web3.1/CRYPY-BEE/BEEV13.html']]);
-addRightSection('QUANTUM — PAINÉIS',[
-  ['CRYPY QUANTUM',''+q+'CRYPY-QUANTUM.html'],
-  ['COLISOR SELADO',''+q+'CRYPY-COLISOR-SELADO.html'],
-  ['COLISOR QUANTUM',''+q+'colisor-quantum.html'],
-  ['CRYPY WEB3.1 COLISOR',''+q+'crypy-web3.1-colisor-quantum.html'],
-  ['BINARIE COLISOR',''+q+'binarie-colisor.html'],
-  ['PAINEL RGB QUANTUM',''+q+'painel-rgb-quantum.html'],
-  ['RGB QUANTUM',''+q+'rgb-quantum.htm'],
-  ['SINERGIA QUANTUM',''+q+'sinergia-quantum.html']
-]);
-addRightSection('QUANTUM — CONFIGURAÇÕES',[
-  ['QUANTUM COLISOR SEAL — JSON',''+q+'QUANTUM-COLISOR-SEAL.json'],
-  ['QUANTUM SCIENCE ACADEMY — JSON',''+q+'QUANTUM-SCIENCE-ACADEMY.json'],
-  ['QUANTUM SCIENCE DOSSIERS — JSON',''+q+'QUANTUM-SCIENCE-DOSSIERS.json'],
-  ['SENTILENAS',''+q+'SENTILENAS']
-]);
-for(const button of document.querySelectorAll('.layout > aside .box-body > button:not([data-src]):not([onclick]), .layout > aside .box-body:not([id]) > button[data-src="index.html"]')){
-  const label=button.textContent.trim();
-  button.addEventListener('click',()=>openInside(button.dataset.src,label));
-}
-const b='web3.1/CRYPY-BEE/BEE-CURSOR/';
-addRightSection('BEE — ENXAME PRINCIPAL',[
-  ['NANO-BEE — CHAT','web3.1/CRYPY-BEE/NANO-BEE.html'],
-  ['LEGIONBEE — MOTOR JS',''+b+'LEGIONBEE.js'],
-  ['LEGIONBEE — FICHA TÉCNICA',''+b+'LEGION-BEE-FICHA-TECNICA.json'],
-  ['GRUPO 9 — HTML',''+b+'GRUPO9.html'],
-  ['NANO-CLOCK — HTML',''+b+'NANO-CLOCK.html'],
-  ['NANO-SOND — GRUPO 9',''+b+'NANO-SOND/GRUPO9.html'],
-  ['NANOBOOTS — 13 MINI ABELHAS',''+b+'NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html'],
-  ['NANOBOOTS — APRENDIZADO INFINITO',''+b+'NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html']
-]);
-addRightSection('BEE — 13 GRUPOS',[
-  ['GRUPO 1 — RED',''+b+'NANOBOOTS/GRUPO1-R.html'],
-  ['GRUPO 2 — GREEN',''+b+'NANOBOOTS/GRUPO2-G.html'],
-  ['GRUPO 3 — BLUE',''+b+'NANOBOOTS/GRUPO3-B.html'],
-  ['GRUPO 4 — CONFIGURAÇÃO',''+b+'NANOBOOTS/GRUPO4-config.html'],
-  ['GRUPO 5 — QUANTUM',''+b+'NANOBOOTS/GRUPO5-quantum.html'],
-  ['GRUPO 6',''+b+'NANOBOOTS/GRUPO6.html'],
-  ['GRUPO 7',''+b+'NANOBOOTS/GRUPO7.html'],
-  ['GRUPO 8',''+b+'NANOBOOTS/GRUPO8.html'],
-  ['GRUPO 9',''+b+'NANOBOOTS/GRUPO9.html'],
-  ['GRUPO 10',''+b+'NANOBOOTS/GRUPO10.html'],
-  ['GRUPO 11',''+b+'NANOBOOTS/GRUPO11.html'],
-  ['GRUPO 12',''+b+'NANOBOOTS/GRUPO12.html'],
-  ['GRUPO 13',''+b+'NANOBOOTS/GRUPO13.html']
-]);
-addRightSection('BEE — ARQUIVOS DE CONTROLE',[
-  ['BEE CURSOR RUNTIME',''+b+'bee-cursor-runtime.js'],
-  ['BEE VFS MANIFEST',''+b+'vfs-manifest.json'],
-  ['LEGIONBEE MANIFEST',''+b+'LEGIONBEE.manifest'],
-  ['NANO-CLOCK CONFIG',''+b+'NANO-CLOCK.json'],
-  ['NANOBOOTS NANO-CLOCK',''+b+'NANOBOOTS/NANO-CLOCK.html']
-]);
-
+addRightSection("INDEX — 13 PORTAIS",[["INÍCIO","index.html"],["CRYPY NEWS LIVE","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["CRYPY INFINIT","web3.1/CRYPY-INFINYT/INFINIT.html"],["CONFIGURAÇÃO","GRUPO-CONFIG.html"]]);
+addRightSection("QUANTUM & BEE",[["CRYPY QUANTUM","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],["COMEIA BEE","web3.1/CRYPY-BEE/COMEIA-BEE-WEB3.1.html"]]);
+addRightSection("QUANTUM — PAINÉIS",[["CRYPY QUANTUM","web3.1/CRYPY-QUANTUN/CRYPY-QUANTUM.html"],["COLISOR SELADO","web3.1/CRYPY-QUANTUN/CRYPY-COLISOR-SELADO.html"],["COLISOR QUANTUM","web3.1/CRYPY-QUANTUN/colisor-quantum.html"],["CRYPY WEB3.1 COLISOR","web3.1/CRYPY-QUANTUN/crypy-web3.1-colisor-quantum.html"],["BINARIE COLISOR","web3.1/CRYPY-QUANTUN/binarie-colisor.html"],["PAINEL RGB QUANTUM","web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],["RGB QUANTUM","web3.1/CRYPY-QUANTUN/rgb-quantum.htm"],["SINERGIA QUANTUM","web3.1/CRYPY-QUANTUN/sinergia-quantum.html"]]);
+addRightSection("QUANTUM — CONFIGURAÇÕES",[["QUANTUM COLISOR SEAL — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json"],["QUANTUM SCIENCE ACADEMY — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json"],["QUANTUM SCIENCE DOSSIERS — JSON","web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json"],["SENTILENAS","web3.1/CRYPY-QUANTUN/SENTILENAS"]]);
+addRightSection("BEE — ENXAME PRINCIPAL",[["NANO-BEE — CHAT","web3.1/CRYPY-BEE/NANO-BEE.html"],["LEGIONBEE — MOTOR JS","web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.js"],["LEGIONBEE — FICHA TÉCNICA","web3.1/CRYPY-BEE/BEE-CURSOR/LEGION-BEE-FICHA-TECNICA.json"],["GRUPO 9 — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO9.html"],["NANO-CLOCK — HTML","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html"],["NANO-SOND — GRUPO 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html"],["NANOBOOTS — 13 MINI ABELHAS","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html"],["NANOBOOTS — APRENDIZADO INFINITO","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html"]]);
+addRightSection("BEE — 13 GRUPOS",[["GRUPO 1","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"],["GRUPO 2","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html"],["GRUPO 3","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3-B.html"],["GRUPO 4","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4-config.html"],["GRUPO 5","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5-quantum.html"],["GRUPO 6","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html"],["GRUPO 7","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO7.html"],["GRUPO 8","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO8.html"],["GRUPO 9","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO9.html"],["GRUPO 10","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO10.html"],["GRUPO 11","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO11.html"],["GRUPO 12","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html"],["GRUPO 13","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO13.html"]]);
+addRightSection("BEE — ARQUIVOS DE CONTROLE",[["BEE CURSOR RUNTIME","web3.1/CRYPY-BEE/BEE-CURSOR/bee-cursor-runtime.js"],["BEE VFS MANIFEST","web3.1/CRYPY-BEE/BEE-CURSOR/vfs-manifest.json"],["LEGIONBEE MANIFEST","web3.1/CRYPY-BEE/BEE-CURSOR/LEGIONBEE.manifest"],["NANO-CLOCK CONFIG","web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.json"],["NANOBOOTS NANO-CLOCK","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANO-CLOCK.html"]]);
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
 // Controles das laterais: criados sempre; CSS decide quando aparecem.
 {

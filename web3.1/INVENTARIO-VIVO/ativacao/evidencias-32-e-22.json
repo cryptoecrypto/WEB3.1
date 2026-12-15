@@ -1,0 +1,474 @@
+{
+ "schemaVersion": 1,
+ "pontes": "G + passo 1 (22 HD-MATRIZ)",
+ "honestidade": "0 com validacao operacional viva comprovada nesta rodada; estrutural = pasta oficial do Actions/home/codigo lido/ponteiro conferido",
+ "jaLigados32": [
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/baby-global-adapter-tests.yml",
+   "gitBlobSha": "542cebae699ffb96974d34ebb9c227ce4ecdce9d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/baby-security-scan.yml",
+   "gitBlobSha": "787648e8b4e800fe4ff6ae1eab4ed22ce2e83e8d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-bee-html-rollout-v1.yml",
+   "gitBlobSha": "fe9313f9edfe4c72b0d904a4be9bcae7a0a8d52d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-cross-repo-sync.yml",
+   "gitBlobSha": "374e32db96b7a386b12e9433545b441fc36edc36",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-global-bridge-tests.yml",
+   "gitBlobSha": "c746948524d7f9ef4e573d40a8cc24bf7d50d2a2",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-hive-heartbeat.yml",
+   "gitBlobSha": "2f6fd58ebe6680daf75d8cc6ec458ec3f556d12c",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-nvidia.yml",
+   "gitBlobSha": "c6b761bf1efdc951572f7ccf21fa0a9e325904f6",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/crypy-three-repo.yml",
+   "gitBlobSha": "436b2794d91d7878aa4dbdeeb9cad44f2bf0af67",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/migrate-web3-baby-private.yml",
+   "gitBlobSha": "6aae7ec9329de773057bd2cec114203b1b940b8a",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": ".github/workflows/nvidia-backend-tests.yml",
+   "gitBlobSha": "59b654d273a85ef4ef49df847642539da1ff0fe7",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "referencia nao verificada (so metadados)"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/baby-nvidia-loader-check.yml",
+   "gitBlobSha": "17453cdf9a1556ed6345b67e5a584d6b27ee4807",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/crypy-bee-html-rollout-v1.yml",
+   "gitBlobSha": "fe9313f9edfe4c72b0d904a4be9bcae7a0a8d52d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/crypy-hive-heartbeat.yml",
+   "gitBlobSha": "be13d817e577fbdc409ed3a50a4c450b1a145857",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/crypy-nvidia-bridge-check.yml",
+   "gitBlobSha": "58b266669bfffa688971e70be2fccc4a041c2292",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/global-panel-check.yml",
+   "gitBlobSha": "a1c9810629b81dbdbb4849eb3515ea894a654bd1",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+   "caminho": ".github/workflows/lucy-social-watch.yml",
+   "gitBlobSha": "c77f9d696cb8ab4eb1b1030380b44a3b3ce10fe9",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "Listagem recursiva somente leitura no HEAD atual; conteudo nao lido nesta ponte."
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/activate-global-navigation.yml",
+   "gitBlobSha": "e60afcae2da51122c1356b90421b9c7ba0bb8b5f",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/baby-agent-propose.yml",
+   "gitBlobSha": "5619c98fe3dd075ce011ea29c3d0545102a2ff7f",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-13-chatboots-tests.yml",
+   "gitBlobSha": "e7cac193031dc34c3ea749edd7ba95072a3f6675",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-baby-server-test.yml",
+   "gitBlobSha": "55b5f433526b302d3fff97521464b53cd62e7064",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-hive-evolution-panel.yml",
+   "gitBlobSha": "a6f88e535c9c1a7da4558705e0fc578f05cfe4cb",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-hive-heartbeat.yml",
+   "gitBlobSha": "ad690784296ebf28d4a27f4cd429bbb6cf84e27c",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-home-full-sync-safe.yml",
+   "gitBlobSha": "2f23aee83282eac35fd78cd6202b378fe95a99fc",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-home-tree-validation.yml",
+   "gitBlobSha": "3986c5737461e76f6c12eddaaea86875a7caa31f",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-memory-boost-tests.yml",
+   "gitBlobSha": "6544294d2f95d4dc730d7b92c3217ec0157ccc59",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-page-assistants-sync.yml",
+   "gitBlobSha": "afcfdaa285d34f46e7d794b6353e80d0d32bcb21",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/crypy-three-repo.yml",
+   "gitBlobSha": "3b8a480bc2a5dbbc769862f8b60e6fc6d3c131a7",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/jekyll-gh-pages.yml",
+   "gitBlobSha": "50002f08022f15be09551798cd83cfce2c46703c",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/update-web31-tree.yml",
+   "gitBlobSha": "8dff056a96d423fe5e53941c6c8e6056b46bbfc3",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/validar-menu-superior-13-html.yml",
+   "gitBlobSha": "c4205674ff080f5a5e35dc0d3e2fdaf1ebfe086f",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": ".github/workflows/validate.yml",
+   "gitBlobSha": "74b78c4a444ff496a95b2e866c275e5a02a9860d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "workflow na pasta oficial ⇒ GitHub Actions o reconhece; triggers/conteúdo não lidos (429) — confiança média"
+   ]
+  },
+  {
+   "repositorio": "cryptoecrypto/WEB3.1",
+   "caminho": "index.html",
+   "gitBlobSha": "c72e08e2ed48b0b184f55c32fedac8af676fa42b",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": [
+    "home da main (HEAD d899dc1f) verificada na nota verificacao-3m-nanoboots: 3.889.197 nanoboots declarados, 1.200 partículas visuais"
+   ]
+  }
+ ],
+ "novos22HdMatriz": [
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/server.js",
+   "gitBlobSha": "54836caee8286fa93b604e342a903757f95dcb48",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/baby.js",
+   "gitBlobSha": "73773d50e34bd1818de243f8ac5175cdeac90545",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/orchestrator.js",
+   "gitBlobSha": "ec6f815c37be46d6bf152f0280baf5e015621af1",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/agent-request-queue.js",
+   "gitBlobSha": "378f4180691599e736194781c9a5baf109e81019",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/global-hive-bridge.js",
+   "gitBlobSha": "4e62e83122cb3d1ceb4f259a1ba0b295dffce904",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/global-repository-adapter.js",
+   "gitBlobSha": "3839f1dd29009b3d98e1b79ddccc5f5c1fced383",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/nvidia-inference.js",
+   "gitBlobSha": "e16a41933ded3ab39800f993898bad8e4957364c",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/dropbox.js",
+   "gitBlobSha": "ae35854f669dadf5dc4dbab04e28563d2787220f",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/r2-storage.js",
+   "gitBlobSha": "92abe859c6c69e71d598e436df1a2b0c7071b487",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 14,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/plugin-gateway.js",
+   "gitBlobSha": "efd6b8fe03b5872ed8e99cf3e0e9c89d861d91ec",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 19,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/src/config.js",
+   "gitBlobSha": "925f68952da2859225948999c67e4065006513ea",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 19,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "Memorias.json",
+   "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 19,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "Manifest.json",
+   "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 19,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "Fila-Sync.json",
+   "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 19,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/hd-knowledge/manifest-html-2026-11-28.json",
+   "gitBlobSha": "a74e2fd2024ac0d2ec9032d075ecbff1d66b386d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 16,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/public/index.html",
+   "gitBlobSha": "c24018f9cf6cc3bfbf30dc5deab6ea42d821dc87",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 18,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server-bridge/package.json",
+   "gitBlobSha": "aac4efb3bbe8c02722247097645519382b283c08",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 18,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-server/package.json",
+   "gitBlobSha": "927460fcb0c7769e612e9cff3b799f786e035a43",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 18,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-sync/manifest.json",
+   "gitBlobSha": "3a460aa50426959139cedc7ad6fbc9335536da3a",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 20,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "baby-bridge.js",
+   "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 20,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "baby-core.js",
+   "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  },
+  {
+   "conexaoMapeada": 22,
+   "repositorio": "cryptoecrypto/HD-MATRIZ",
+   "caminho": "crypy-bee-rollout-v1.mjs",
+   "gitBlobSha": "43a3aa65c4e3ee0310c56f658aae62e4cc808f8d",
+   "nivel": "conectado-estrutural-validado",
+   "evidencia": "codigo lido na auditoria (CONEXOES.md 2026-12-13 secao 3.1); subconjunto dos 4.142 da Ponte A, sem dupla contagem"
+  }
+ ],
+ "subtotalPasso1": "32 -> 54 pelo criterio estrutural (antes de somar o restante da Ponte A)"
+}

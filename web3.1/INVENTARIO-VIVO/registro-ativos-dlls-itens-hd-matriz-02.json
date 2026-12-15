@@ -1,0 +1,3766 @@
+{
+  "schemaVersion": 1,
+  "titulo": "CRYPY — Registro Vivo de Ativos e DLLs",
+  "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+  "tipo": "itens",
+  "repositorio": "cryptoecrypto/HD-MATRIZ",
+  "quantidade": 108,
+  "itens": [
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "quantum-binarie.txt",
+      "tamanhoBytes": 11511,
+      "gitBlobSha": "ea7bd503534d47d5766b4415e5b5ff4edea26c88",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-ea7bd503534d",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "quantum-binarie.css"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.bin",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".bin",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "binario-ou-disfarce-verificar"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "desconhecido",
+      "subtipo": "nao-executar-ate-classificar",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "seguranca": {
+        "carregamento": "nao-executar-ate-classificar-conteudo"
+      },
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.css",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".css",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "estilo"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "estilo",
+      "subtipo": "css",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.dll",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".dll",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "binario-ou-disfarce-verificar"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "desconhecido",
+      "subtipo": "nao-executar-ate-classificar",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "seguranca": {
+        "carregamento": "nao-executar-ate-classificar-conteudo"
+      },
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.exe",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".exe",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "binario-ou-disfarce-verificar"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "desconhecido",
+      "subtipo": "nao-executar-ate-classificar",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "seguranca": {
+        "carregamento": "nao-executar-ate-classificar-conteudo"
+      },
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.html",
+      "tamanhoBytes": 22392,
+      "gitBlobSha": "014c548274cf1bbdd63aee3d6d6cb3292d955dc2",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "pagina-html"
+      ],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-014c548274cf",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.js",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "QUANTUM-COLIDER.txt",
+      "tamanhoBytes": 21838,
+      "gitBlobSha": "792dd64ee990212d003bdd1ea5e509e007d149f8",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-792dd64ee990",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "QUANTUM-COLIDER.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "README-BABY-AGENT.md",
+      "tamanhoBytes": 465,
+      "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-30d791bd96c8",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "readme.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "README-TERMINAL-CENTRAL.md",
+      "tamanhoBytes": 2944,
+      "gitBlobSha": "60d96eecb1d87621eef88ad17024fdd242611a3b",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-60d96eecb1d8",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "crypy-server/README.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "readme.md",
+      "tamanhoBytes": 465,
+      "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-30d791bd96c8",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "readme.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "relogio-mundial.css",
+      "tamanhoBytes": 875,
+      "gitBlobSha": "dec4d91421749ccfb0c8a68af565731bce2f3071",
+      "extensao": ".css",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "estilo"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "estilo",
+      "subtipo": "css",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-dec4d9142174",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "relogio-mundial.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "relogio-mundial.html",
+      "tamanhoBytes": 1429,
+      "gitBlobSha": "3255d3164af2cdccc582374612b6171bfc7f23a9",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-3255d3164af2",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "relogio-mundial.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "relogio-mundial.js",
+      "tamanhoBytes": 875,
+      "gitBlobSha": "dec4d91421749ccfb0c8a68af565731bce2f3071",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-dec4d9142174",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "relogio-mundial.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "relogio-mundial.txt",
+      "tamanhoBytes": 7883,
+      "gitBlobSha": "b3985950646d5e883ee0ee1c69cc69fd40172de7",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-b3985950646d",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "relogio-mundial.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "render.yaml",
+      "tamanhoBytes": 467,
+      "gitBlobSha": "979e808b1fb6c5b04cee4751f72b2a084690ff66",
+      "extensao": ".yaml",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "conteudo lido nesta auditoria"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-979e808b1fb6",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "render.yaml"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "rgb-quantum.htm",
+      "tamanhoBytes": 14587671,
+      "gitBlobSha": "f4b9b0332bbf2af6afa049f526750b24a7a49eff",
+      "extensao": ".htm",
+      "tagsAuditoria": [
+        "pagina-html"
+      ],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-f4b9b0332bbf",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "rgb-quantum.htm"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "rgb-quantum.txt",
+      "tamanhoBytes": 14587117,
+      "gitBlobSha": "d7efd3da38fdca816dcd673afc2a6a9a182d9e00",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-d7efd3da38fd",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/WEB3.1",
+        "caminho": "web3.1/rgb-quantum.htm"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "scripts/aplicar-assistentes-crypy.mjs",
+      "tamanhoBytes": 2143,
+      "gitBlobSha": "47a38a126883ba222be5da64ca64725fecb923aa",
+      "extensao": ".mjs",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-47a38a126883",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "scripts/aplicar-assistentes-crypy.mjs"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "scripts/sincronizar-crypy-global.mjs",
+      "tamanhoBytes": 3552,
+      "gitBlobSha": "6e638d6865538df07586257caa8dfe50de8d4c4d",
+      "extensao": ".mjs",
+      "tagsAuditoria": [
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "conteudo lido nesta auditoria"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "scripts/sincronizar-crypy-global.mjs"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "scripts/validar-baby-agent-patch.mjs",
+      "tamanhoBytes": 2211,
+      "gitBlobSha": "0a48f798b654e8e0c7044969087f053d379017ea",
+      "extensao": ".mjs",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-0a48f798b654",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "scripts/validar-baby-agent-patch.mjs"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "scripts/validar-crypy-global.mjs",
+      "tamanhoBytes": 2416,
+      "gitBlobSha": "ad3b3bbb46e73e07d8fe2e6e57e3ac4ee83c8970",
+      "extensao": ".mjs",
+      "tagsAuditoria": [
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "conteudo lido nesta auditoria"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "scripts/validar-crypy-global.mjs"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/chatboot-baby-ia.html",
+      "tamanhoBytes": 63500,
+      "gitBlobSha": "c7b792b2d2ee5ef980d2183fd5b8a649aa39c77a",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 7 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c7b792b2d2ee",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/chatboot-baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/autoconfig.txt",
+      "tamanhoBytes": 48644,
+      "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 9 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-710b26584179",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "autoconfig.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/baby-bridge.js",
+      "tamanhoBytes": 5140,
+      "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c8bbe2005c19",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-bridge.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/baby-core.js",
+      "tamanhoBytes": 10229,
+      "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-2619cd110c90",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-core.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/baby-ia-agente.html",
+      "tamanhoBytes": 274245,
+      "gitBlobSha": "43d6dc8cb941fe3d5e1baf170bbb7ee8fe8ae342",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-43d6dc8cb941",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/baby-ia-agente.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/baby-ia-conectado.html",
+      "tamanhoBytes": 274321,
+      "gitBlobSha": "260160da6c7006b9eb93aefefeb1a3bc94a79d64",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-260160da6c70",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/baby-ia-conectado.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/chatboot-baby-ia.html",
+      "tamanhoBytes": 63503,
+      "gitBlobSha": "4e004ac8e12689c6d13068d557e102349dd501ef",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 5 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-4e004ac8e126",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/chatboot-baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/health.html",
+      "tamanhoBytes": 197493,
+      "gitBlobSha": "53b8137a1732f022b3e55745edbfbc6c5b82ffa4",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-53b8137a1732",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/health.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/leiame.txt",
+      "tamanhoBytes": 1541,
+      "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-5ecc98bdaa5f",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "leiame.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/memory.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/pluguin-tuto.txt",
+      "tamanhoBytes": 1464,
+      "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-8f1c3600efb4",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguin-tuto.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/pluguin.html",
+      "tamanhoBytes": 21762,
+      "gitBlobSha": "f89cae96c68b7991cb53b164c06264e50435dbc6",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-f89cae96c68b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguin.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/Pluguin.txt",
+      "tamanhoBytes": 29105,
+      "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-b8a67ab5405b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "Pluguin.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/pluguins-tuto.html",
+      "tamanhoBytes": 7665,
+      "gitBlobSha": "031ee543309f58e52859ee7b724a2ff297d2d652",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-031ee543309f",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguins-tuto.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/readme.md",
+      "tamanhoBytes": 465,
+      "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-30d791bd96c8",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "readme.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/memory-boost/relogio-mundial.html",
+      "tamanhoBytes": 8507,
+      "gitBlobSha": "dc212916fc16fa90961b400ac9277c4316f92d83",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 5 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-dc212916fc16",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/relogio-mundial.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/relogio-mundial.html",
+      "tamanhoBytes": 8504,
+      "gitBlobSha": "7bf48c2d373e7a27fadc2aa05473f1c81639bd0d",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-7bf48c2d373e",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "CRYPY-SOCIAL/08-BRANCH-VARIANTS/WEB3.1-feat/crypy-three-repo-sync-v1/social-crypykut/relogio-mundial.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/sinc/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/sinc/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sincronizacao/sinc/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "sinergia-quantum.html",
+      "tamanhoBytes": 12765408,
+      "gitBlobSha": "ea2fc228db855d4cd0eb0a48ec6414398f69d87d",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "pagina-html"
+      ],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-ea2fc228db85",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "sinergia-quantum.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-bridge.js",
+      "tamanhoBytes": 5140,
+      "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c8bbe2005c19",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-bridge.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-core.js",
+      "tamanhoBytes": 10229,
+      "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-2619cd110c90",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-core.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-ia-agente.html",
+      "tamanhoBytes": 274365,
+      "gitBlobSha": "22f4ccf8e3647e5c7d8b6741ed74d720ceb3467a",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 8 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-22f4ccf8e364",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-ia-conectado.html",
+      "tamanhoBytes": 274487,
+      "gitBlobSha": "25290daba430053c7597497b7649e375ce2575bb",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-25290daba430",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "baby-ia-conectado.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-ia.html",
+      "tamanhoBytes": 274365,
+      "gitBlobSha": "22f4ccf8e3647e5c7d8b6741ed74d720ceb3467a",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 8 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-22f4ccf8e364",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/baby-server-bridge.js",
+      "tamanhoBytes": 4728,
+      "gitBlobSha": "03fddd3270a42d1f7835f671f3e5a83256c5d753",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-03fddd3270a4",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-server-bridge.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/CNAME",
+      "tamanhoBytes": 24,
+      "gitBlobSha": "1309078c3b5ef3d1bd01b53b8f7e9ee8013c0f52",
+      "extensao": "",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "dominio",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-1309078c3b5e",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/WEB3.1",
+        "caminho": "CNAME"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/collaboration-bus.js",
+      "tamanhoBytes": 2197,
+      "gitBlobSha": "d6f29b2662c50dd2eb26641334da669625ffbf3b",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "conteudo lido nesta auditoria"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-d6f29b2662c5",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "CRYPY-SOCIAL/CRYPY-LEGENDS/collaboration-bus.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/connection.js",
+      "tamanhoBytes": 1041,
+      "gitBlobSha": "e61e9028c2d90996d42f215a91943d30c6a2121e",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-e61e9028c2d9",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "connection.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/CPU-BABY-QUANTUM.txt",
+      "tamanhoBytes": 1366972,
+      "gitBlobSha": "df93c85965273eec536bca697863d8eb0d4af70c",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-df93c8596527",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "SSD-BABY/CPU-BABY-QUANTUM.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/health.html",
+      "tamanhoBytes": 197487,
+      "gitBlobSha": "dcf23abbda978cf7eb79b7664658239077f7e245",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-dcf23abbda97",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "health.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/leiame.txt",
+      "tamanhoBytes": 1541,
+      "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-5ecc98bdaa5f",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "leiame.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/memory.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/modulo-security",
+      "tamanhoBytes": 362,
+      "gitBlobSha": "18c675c6e7b498673bc67da85010183c77cd9fa9",
+      "extensao": "",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "desconhecido",
+      "subtipo": "sem-extensao",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "seguranca": {
+        "carregamento": "nao-executar-ate-classificar-conteudo"
+      },
+      "grupoDuplicata": "blob-18c675c6e7b4",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "modulo-security"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/quantum-binarie.css",
+      "tamanhoBytes": 11511,
+      "gitBlobSha": "ea7bd503534d47d5766b4415e5b5ff4edea26c88",
+      "extensao": ".css",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "estilo"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "estilo",
+      "subtipo": "css",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-ea7bd503534d",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "quantum-binarie.css"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/quantum-binarie.txt",
+      "tamanhoBytes": 11511,
+      "gitBlobSha": "ea7bd503534d47d5766b4415e5b5ff4edea26c88",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-ea7bd503534d",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "quantum-binarie.css"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/README.md",
+      "tamanhoBytes": 2916,
+      "gitBlobSha": "220cbddbb529e259646bf2cd226ecb5bf880f1b6",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-220cbddbb529",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "SSD-BABY/README.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/relogio-mundial.html",
+      "tamanhoBytes": 8501,
+      "gitBlobSha": "2aee87830bb4b3520a25b09e028006a9018fb61a",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-2aee87830bb4",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "LUCY-DEFENDER/relogio-mundial.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/render.yaml",
+      "tamanhoBytes": 467,
+      "gitBlobSha": "979e808b1fb6c5b04cee4751f72b2a084690ff66",
+      "extensao": ".yaml",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-979e808b1fb6",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "render.yaml"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/SSD-QUANTUM.html",
+      "tamanhoBytes": 24443568,
+      "gitBlobSha": "9c720557ac38173563e9d42ace5f1cf0ae25c341",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 2 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9c720557ac38",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "SSD-BABY/SSD-QUANTUM.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "SSD-BABY/world-clock.js",
+      "tamanhoBytes": 3196,
+      "gitBlobSha": "c27abfcc1c290232216d6219c331c2c0e36f02d4",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c27abfcc1c29",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "CRYPY-SOCIAL/CRYPY-LEGENDS/world-clock.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/auto-config-baby.txt",
+      "tamanhoBytes": 2279,
+      "gitBlobSha": "924466c6524460fe216eb1535a4b12f1a8986c8f",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-924466c65244",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/auto-config-baby.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/auto-config.txt",
+      "tamanhoBytes": 48644,
+      "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 9 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-710b26584179",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "autoconfig.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/backup-geral/crypy-knowledge-1795227080524.json",
+      "tamanhoBytes": 1008,
+      "gitBlobSha": "e459e1e38caee911573d4f7500af73ef059aa70f",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-e459e1e38cae",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "backup/crypy-knowledge-1795227080524.json"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/backup-geral/crypy-learning-1795227079060.json",
+      "tamanhoBytes": 273,
+      "gitBlobSha": "4fe5268f1b38c8e92893228611648a48cbd8ef0b",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-4fe5268f1b38",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "backup/crypy-learning-1795227079060.json"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/backup-geral/crypy-memory-backup-1795227093007.json",
+      "tamanhoBytes": 1172,
+      "gitBlobSha": "0ab2a0368675013a6c9562e20d0e5c12fc06d1ee",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 4 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-0ab2a0368675",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "backup/crypy-memory-backup-1795227093007.json"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/chatboot-baby-ia.html",
+      "tamanhoBytes": 63500,
+      "gitBlobSha": "c7b792b2d2ee5ef980d2183fd5b8a649aa39c77a",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 7 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c7b792b2d2ee",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/chatboot-baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/crypy-3d-4d.txt",
+      "tamanhoBytes": 222676,
+      "gitBlobSha": "5c9d9cccfe9edc1612bdc6bdf9fe15ac1392a6ba",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-5c9d9cccfe9e",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/crypy-3d-4d.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/hd-game-engine.txt",
+      "tamanhoBytes": 225640,
+      "gitBlobSha": "f3e79829cac187774339d1fe4c9d952153b45790",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-f3e79829cac1",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/hd-game-engine.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/instruncao.txt",
+      "tamanhoBytes": 6870,
+      "gitBlobSha": "452284b585f60e36d5f0faaa231d548121807197",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-452284b585f6",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/instruncao.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/leame.txt",
+      "tamanhoBytes": 7627,
+      "gitBlobSha": "4a013db293e388dd52db7a9c387c9285564d1f61",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-4a013db293e3",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/leame.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/manual.txt",
+      "tamanhoBytes": 9852,
+      "gitBlobSha": "336839c22dc5902d9d5e07ff7272c4ec4f8ed339",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 3 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-336839c22dc5",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "manual.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/autoconfig.txt",
+      "tamanhoBytes": 48644,
+      "gitBlobSha": "710b265841790d8ed2a53542be9026abdc3dc2d6",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 9 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-710b26584179",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "autoconfig.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/baby-bridge.js",
+      "tamanhoBytes": 5140,
+      "gitBlobSha": "c8bbe2005c19a87cf252ddb3a80b1aca6b1fa2cc",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c8bbe2005c19",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-bridge.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/baby-core.js",
+      "tamanhoBytes": 10229,
+      "gitBlobSha": "2619cd110c908d8967aa91437b28a343a5dcee71",
+      "extensao": ".js",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "codigo-executavel-candidato"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "script",
+      "subtipo": "codigo",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-2619cd110c90",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "baby-core.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/baby-ia-agente.html",
+      "tamanhoBytes": 274245,
+      "gitBlobSha": "43d6dc8cb941fe3d5e1baf170bbb7ee8fe8ae342",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-43d6dc8cb941",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/baby-ia-agente.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/baby-ia-conectado.html",
+      "tamanhoBytes": 274321,
+      "gitBlobSha": "260160da6c7006b9eb93aefefeb1a3bc94a79d64",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-260160da6c70",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/baby-ia-conectado.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/chatboot-baby-ia.html",
+      "tamanhoBytes": 63503,
+      "gitBlobSha": "4e004ac8e12689c6d13068d557e102349dd501ef",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 5 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-4e004ac8e126",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/chatboot-baby-ia.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/Fila-Sync.json",
+      "tamanhoBytes": 457,
+      "gitBlobSha": "bc097ba6d74b80991b9b8c589f67ca1da543cb22",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-bc097ba6d74b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Fila-Sync.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/health.html",
+      "tamanhoBytes": 197493,
+      "gitBlobSha": "53b8137a1732f022b3e55745edbfbc6c5b82ffa4",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-53b8137a1732",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/health.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/leiame.txt",
+      "tamanhoBytes": 1541,
+      "gitBlobSha": "5ecc98bdaa5f5fcf5f319e7f98c7185e624ecfdf",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-5ecc98bdaa5f",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "leiame.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/Manifest.json",
+      "tamanhoBytes": 492,
+      "gitBlobSha": "61330be690dba00ff2c35cc62a9e2d475f55bfcd",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 21 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "configuracao",
+      "subtipo": "json-config",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-61330be690db",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Manifest.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/Memorias.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/memory.json",
+      "tamanhoBytes": 1529,
+      "gitBlobSha": "9f91abd7137a6adc396840a62a5090b875c40baf",
+      "extensao": ".json",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "extensao-divergente",
+        "configuracao-ou-dado"
+      ],
+      "evidencias": [
+        "mesmo blob em 32 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "dado",
+      "subtipo": "json",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-9f91abd7137a",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "Memorias.js"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/pluguin-tuto.txt",
+      "tamanhoBytes": 1464,
+      "gitBlobSha": "8f1c3600efb4c794db8642fd5942ee61286e9acd",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-8f1c3600efb4",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguin-tuto.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/pluguin.html",
+      "tamanhoBytes": 21762,
+      "gitBlobSha": "f89cae96c68b7991cb53b164c06264e50435dbc6",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-f89cae96c68b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguin.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/Pluguin.txt",
+      "tamanhoBytes": 29105,
+      "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-b8a67ab5405b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "Pluguin.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/pluguins-tuto.html",
+      "tamanhoBytes": 7665,
+      "gitBlobSha": "031ee543309f58e52859ee7b724a2ff297d2d652",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 6 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-031ee543309f",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "pluguins-tuto.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/readme.md",
+      "tamanhoBytes": 465,
+      "gitBlobSha": "30d791bd96c8754d9a1732eaecb66140a29def05",
+      "extensao": ".md",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 10 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-30d791bd96c8",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "readme.md"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/momory-boost/relogio-mundial.html",
+      "tamanhoBytes": 8507,
+      "gitBlobSha": "dc212916fc16fa90961b400ac9277c4316f92d83",
+      "extensao": ".html",
+      "tagsAuditoria": [
+        "copia-byte-identica",
+        "pagina-html"
+      ],
+      "evidencias": [
+        "mesmo blob em 5 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "pagina",
+      "subtipo": "html",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-dc212916fc16",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "padrao/momory-boost/relogio-mundial.html"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/nft-collecion.txt",
+      "tamanhoBytes": 217916,
+      "gitBlobSha": "ff06c369b46be4fdfe35d7382e23a6e059bd4df8",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-ff06c369b46b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/nft-collecion.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/pluguin.txt",
+      "tamanhoBytes": 29105,
+      "gitBlobSha": "b8a67ab5405bfb701c0586a9d73576c1d796cfe8",
+      "extensao": ".txt",
+      "tagsAuditoria": [
+        "copia-byte-identica"
+      ],
+      "evidencias": [
+        "mesmo blob em 11 paths",
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-b8a67ab5405b",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/LUCY-DEFENDER",
+        "caminho": "Pluguin.txt"
+      }
+    },
+    {
+      "repositorio": "cryptoecrypto/HD-MATRIZ",
+      "caminho": "web3.1/web3.1.txt",
+      "tamanhoBytes": 3149,
+      "gitBlobSha": "c0e5085d32cc1bd28f18df2c5cfe66546dfaf77e",
+      "extensao": ".txt",
+      "tagsAuditoria": [],
+      "evidencias": [
+        "referencia nao verificada (so metadados)"
+      ],
+      "fonte": "auditoria-2026-12-13:hd-matriz.json",
+      "headFonte": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+      "presenca": "confirmado-no-head-auditado-e-atual",
+      "historico": [
+        {
+          "data": "2026-12-13",
+          "versao": "REGISTRO-ATIVOS-DLLS/1.0",
+          "evento": "Registrado a partir da auditoria somente leitura (hd-matriz.json), sem renomear, mover ou apagar o original."
+        }
+      ],
+      "papelReal": "registro",
+      "subtipo": "texto-ou-dado",
+      "estadoConexao": "referencia-nao-verificada",
+      "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+      "identidadeOriginalPreservada": true,
+      "grupoDuplicata": "blob-c0e5085d32cc",
+      "canonicoProposto": {
+        "repositorio": "cryptoecrypto/HD-MATRIZ",
+        "caminho": "web3.1/web3.1.txt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "titulo": "CRYPY — Inventário Vivo",
+  "principio": "UM INVENTÁRIO VIVO — UMA FONTE DE VERDADE — TODOS OS MÓDULOS CONECTADOS",
+  "regraPrincipal": "Inventariar primeiro, conectar depois, validar por último. Nada é considerado integrado apenas porque aparece no painel.",
+  "regras": [
+    "Cada ativo conserva seu caminho e identidade original.",
+    "O inventário registra onde está cada ativo.",
+    "Os módulos consultam o inventário, sem criar cópias desnecessárias.",
+    "Alterações ficam registradas com versão e histórico.",
+    "Configurações continuam pertencendo aos seus respectivos módulos.",
+    "Novos blocos entram gradualmente, sem interromper os anteriores.",
+    "Proibido resumir ou pular algum módulo: cada módulo recebe tratamento completo."
+  ],
+  "escopo": "Colmeia inteira e todos os repositórios (WEB3.1, HD-MATRIZ, LUCY-DEFENDER), bloco a bloco.",
+  "versao": "INVENTARIO-VIVO/1.1",
+  "criadoEm": "2026-12-12",
+  "atualizadoEm": "2026-12-13",
+  "repositorio": "cryptoecrypto/WEB3.1",
+  "baseMainVerificada": "4e96c52e7409930102f6fcac675058c7042bf842",
+  "ordemBlocos": [
+    {
+      "ordem": 1,
+      "bloco": "museus",
+      "nome": "MUSEUS",
+      "situacao": "conectado neste bloco"
+    },
+    {
+      "ordem": 2,
+      "bloco": "quantum",
+      "nome": "QUANTUM",
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 3,
+      "bloco": "bee",
+      "nome": "BEE",
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 4,
+      "bloco": "baby",
+      "nome": "BABY",
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 5,
+      "bloco": "lucy",
+      "nome": "LUCY",
+      "situacao": "pendente"
+    },
+    {
+      "ordem": 6,
+      "bloco": "demais-modulos",
+      "nome": "Demais módulos",
+      "situacao": "pendente"
+    }
+  ],
+  "blocos": {
+    "museus": {
+      "ordem": 1,
+      "nome": "MUSEUS",
+      "situacao": "conectado",
+      "servico": "BABY (museus são o serviço do BABY; menu e páginas em geral são do NEXUS — não cruzar dados)",
+      "qualidadeMinima": {
+        "padrao": "minimo",
+        "fotosPorPagina": 12,
+        "lazyLoad": true,
+        "rotacaoSegundos": 15,
+        "rotacaoPausavel": true,
+        "nota": "Qualidade mínima como padrão em toda a colmeia: performance, não qualidade gráfica."
+      },
+      "museus": [
+        {
+          "id": "museu-digital",
+          "nome": "Museu Digital",
+          "pagina": "web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+          "tamanhoBytes": 238904,
+          "gitBlobShaAntesDoBloco01": "b9ab149311cf746c9ca4c671da9351085a67b287",
+          "tipo": "bundle React (página ao vivo)",
+          "quadroPrincipal": {
+            "descricao": "Quadro/loop principal reproduz as fotos de web3.1/MUSEU-DIGITAL/assets (13 peças base + acervo de 160) via listagem da pasta.",
+            "fonte": "GitHub Contents API contents/web3.1/MUSEU-DIGITAL/assets (caminho corrigido neste bloco; o caminho antigo contents/MUSEU-DIGITAL/assets não existe desde a mudança para web3.1/ em 2026-12-06 e deixava o quadro vazio)",
+            "fundoOficial": "../FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg (corrigido neste bloco; antes absoluto /FUNDO%20OFICIAL/... na raiz, inexistente)"
+          },
+          "galeriaArvoreDaVida": {
+            "conexao": "script compartilhado web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js",
+            "reconhecidas": 540,
+            "totalNaPasta": 540,
+            "percentual": 100,
+            "absorcaoAutomatica": true
+          }
+        },
+        {
+          "id": "museu-digital-mv",
+          "nome": "Museu Digital MV",
+          "pagina": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "tamanhoBytes": 302994,
+          "gitBlobShaAntesDoBloco01": "64483c3fbf2f107714ad6b011fd93e7d16f1be8b",
+          "tipo": "bundle React (hall do Sensei)",
+          "quadroPrincipal": {
+            "descricao": "Hall original é interno ao bundle React; a reprodução das fotos acontece na galeria Árvore da Vida conectada ao inventário (mesma fonte do Museu Digital).",
+            "catalogo338": {
+              "estado": "Fora da main. Catálogo de 338 peças com legendas (197 nomeadas, 141 ACERVO) vive nas PRs abertas #212 (draft) e #216 (ready), paradas desde 2026-12-06.",
+              "decisao": "Pendente do Sensei: reconciliar, fechar ou deixar paradas. Nada apagado."
+            }
+          },
+          "galeriaArvoreDaVida": {
+            "conexao": "script compartilhado web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js",
+            "reconhecidas": 540,
+            "totalNaPasta": 540,
+            "percentual": 100,
+            "absorcaoAutomatica": true
+          }
+        }
+      ],
+      "arvoreDaVida": {
+        "pasta": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
+        "baseRelativaMuseus": "../ALBUM-CRYPY-ARVORE-DA-VIDA/",
+        "catalogo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/catalogo-arvore-da-vida.json",
+        "catalogoArquivo": "catalogo-arvore-da-vida.json",
+        "totalFotos": 540,
+        "tamanhoTotalMB": 181.9,
+        "blobsUnicos": 515,
+        "duplicatasPreservadas": 25,
+        "formatos": {
+          "jpg": 444,
+          "webp": 43,
+          "jpeg": 40,
+          "png": 12,
+          "gif": 1
+        },
+        "reconhecimento": "540/540 (100%) nos dois museus, incluindo as 2 fotos trashed- por decisão do Sensei (2026-12-12)",
+        "absorcaoAutomatica": "Listagem viva da pasta via GitHub Contents API (cache de 10 min, fallback para o catálogo). Foto nova entra sozinha no próximo carregamento. Limites honestos: API sem token = 60 req/h por IP; listagem retorna até 1000 itens por pasta.",
+        "identificacaoVisual": "Pendente em todas; nenhum personagem inventado."
+      },
+      "ativos": [
+        {
+          "nome": "museu-digital-live.html",
+          "caminho": "web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+          "papel": "Página do Museu Digital",
+          "tamanhoBytes": 238904,
+          "gitBlobSha": "b9ab149311cf746c9ca4c671da9351085a67b287"
+        },
+        {
+          "nome": "MUSEU DIGITAL-MV.html",
+          "caminho": "web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html",
+          "papel": "Página do Museu Digital MV",
+          "tamanhoBytes": 302994,
+          "gitBlobSha": "64483c3fbf2f107714ad6b011fd93e7d16f1be8b"
+        },
+        {
+          "nome": "App.tsx",
+          "caminho": "web3.1/MUSEU-DIGITAL/App.tsx",
+          "papel": "Fonte React do Museu Digital (importa catalogo.json e as 13 imagens base de ./assets/). Não é página servida; rebuild necessário para refletir o inventário na fonte — registrado, não editado neste bloco para não divergir do bundle publicado.",
+          "tamanhoBytes": 27141,
+          "gitBlobSha": "1c31788f37352e251d26a6e22990cb73e6958d9d",
+          "configuracaoPertenceAoModulo": true
+        },
+        {
+          "nome": "catalogo.json",
+          "caminho": "web3.1/MUSEU-DIGITAL/catalogo.json",
+          "papel": "Catálogo do museu: 161 peças (13 base curadas + 147 acervo + 1 referência Esquadrão). Referências verificadas em 2026-12-12: 160/160 em assets/ e 1/1 no Esquadrão, 0 quebradas.",
+          "tamanhoBytes": 73737,
+          "gitBlobSha": "414872e5f27a38ea2fb868a5179a3412cfd16246",
+          "totalPecas": 161,
+          "baseCurada": 13,
+          "acervo": 147,
+          "esquadraoReferencia": 1,
+          "referenciasQuebradas": 0
+        },
+        {
+          "nome": "assets/",
+          "caminho": "web3.1/MUSEU-DIGITAL/assets",
+          "papel": "Fotos próprias do museu (fonte do quadro principal do Museu Digital)",
+          "totalFotos": 160,
+          "tamanhoTotalMB": 41.4,
+          "blobsUnicos": 159
+        },
+        {
+          "nome": "index.css",
+          "caminho": "web3.1/MUSEU-DIGITAL/index.css",
+          "papel": "Estilos da fonte do Museu Digital",
+          "tamanhoBytes": 7702,
+          "gitBlobSha": "1da179956a648ca364ef54b18c541f7057afcada"
+        },
+        {
+          "nome": "museu-digital-live.txt",
+          "caminho": "web3.1/MUSEU-DIGITAL/museu-digital-live.txt",
+          "papel": "Gêmeo em texto do export live (preservado)",
+          "tamanhoBytes": 5729092,
+          "gitBlobSha": "c8928b777e60c079b9407399bbed6dc141a17089"
+        },
+        {
+          "nome": "catalogo-arvore-da-vida.json",
+          "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/catalogo-arvore-da-vida.json",
+          "papel": "Registro detalhado foto a foto da Árvore da Vida (ids arvore-vida-0001…0540). Atualizado neste bloco de 538 para 540 itens.",
+          "tamanhoBytes": 176214,
+          "gitBlobSha": "be82c96e45d6a14665052b0e07c96a50cbf564df",
+          "totalItens": 540
+        },
+        {
+          "nome": "wallpaper.html",
+          "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/wallpaper.html",
+          "papel": "Galeria própria do álbum; referencia 47 das 540 fotos, 0 quebradas (auditoria 2026-12-12). Registrada; conexão ao inventário fica para bloco próprio, sem resumir nem pular.",
+          "tamanhoBytes": 52112,
+          "gitBlobSha": "65377887bdbde823762cfbcc3b798c8d40002abf"
+        },
+        {
+          "nome": "13-ia-sentinela.html",
+          "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/13-ia-sentinela.html",
+          "papel": "Página gigante na pasta do álbum; registrada pelo caminho/tamanho, não lida por dentro neste bloco.",
+          "tamanhoBytes": 14898925,
+          "gitBlobSha": "605f2aeeb47388f173188b589b9716f239757a0a"
+        },
+        {
+          "nome": "FUNDO OFICIAL.jpg",
+          "caminho": "web3.1/FUNDO OFICIAL/FUNDO OFICIAL.jpg",
+          "papel": "Fundo oficial usado pelo Museu Digital (caminho relativo corrigido neste bloco)",
+          "tamanhoBytes": 68364,
+          "gitBlobSha": "bf5b5872c2d4d3bc2d8e21dfc23d8813ac44f1bf"
+        },
+        {
+          "nome": "ESQUADRÃO-DAS-CORES/assets",
+          "caminho": "web3.1/ESQUADRÃO-DAS-CORES/assets",
+          "papel": "Acervo do Esquadrão; 1 peça referenciada pelo catalogo.json do museu (BABY PEQUENO). É a referência das 92 imagens citada pelo Sensei: pasta com exatamente 92 imagens.",
+          "totalFotos": 92,
+          "tamanhoTotalMB": 63.3
+        },
+        {
+          "nome": "inventario-vivo.json",
+          "caminho": "web3.1/INVENTARIO-VIVO/inventario-vivo.json",
+          "papel": "Este registro central (fonte de verdade do Inventário Vivo)"
+        },
+        {
+          "nome": "crypy-inventario-vivo-museus.js",
+          "caminho": "web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js",
+          "papel": "Conexão compartilhada dos 2 museus com o inventário (consulta, reconhecimento 100%, absorção automática, galeria em qualidade mínima)"
+        },
+        {
+          "nome": "verificar-inventario.py",
+          "caminho": "web3.1/INVENTARIO-VIVO/verificar-inventario.py",
+          "papel": "Verificador pasta × catálogo × inventário (somente leitura; nada apagado)"
+        }
+      ],
+      "referenciasCitadasPeloSensei": [
+        {
+          "referencia": "MUSEU-DIGITAL/museu-digital-live.html",
+          "estado": "Existe em web3.1/MUSEU-DIGITAL/museu-digital-live.html (movido da raiz para web3.1/ em 2026-12-06, commit 860276cf)."
+        },
+        {
+          "referencia": "MUSEU-DIGITAL/assets/",
+          "estado": "Existe em web3.1/MUSEU-DIGITAL/assets/ com 160 fotos (41,4 MB, 159 blobs únicos)."
+        },
+        {
+          "referencia": "museu-digital/acervo.json",
+          "estado": "Não existe: ausente na raiz, em web3.1/ e na busca de código do repositório (0 resultados). Os catálogos vigentes são catalogo.json (museu) e catalogo-arvore-da-vida.json (Árvore), ambos registrados neste inventário."
+        },
+        {
+          "referencia": "scripts/generate-museum-catalog.mjs",
+          "estado": "Não existe: não há scripts/ na raiz; web3.1/scripts/ tem 7 arquivos .mjs (aplicar-assistentes-crypy, sincronizar-crypy-global, sincronizar-enxame-global, validar-baby-agent-patch, validar-baby-chat-inline, validar-crypy-global, validar-menu-superior-13-html) e nenhum é o gerador do catálogo do museu; busca no repositório = 0. O verificador deste bloco (verificar-inventario.py) cobre a conferência pasta × catálogo × inventário."
+        },
+        {
+          "referencia": "catálogo histórico com 92 imagens",
+          "estado": "Localizado: web3.1/ESQUADRÃO-DAS-CORES/assets contém exatamente 92 imagens (63,3 MB). Registrado como ativo do bloco; 1 peça dele é referenciada pelo catalogo.json do museu."
+        }
+      ],
+      "conexoes": {
+        "comoConsulta": "Cada museu carrega o script compartilhado, que consulta este inventário (caminhos e contagens oficiais), lê o catálogo detalhado da Árvore e mescla a listagem viva da pasta. Sem cópias: um inventário, um catálogo detalhado, um script.",
+        "fallback": "Se a listagem viva falhar, usa o catálogo (540) — nunca tela vazia. Se o inventário falhar, usa os caminhos padrão registrados no script.",
+        "estadoExposto": "window.CRYPY_INVENTARIO_VIVO com reconhecidas, totalNaPasta, fotos novas absorvidas e fonte, para outros módulos consultarem."
+      },
+      "validacao": {
+        "verificador": "web3.1/INVENTARIO-VIVO/verificar-inventario.py",
+        "resultado2026_12_12": "540/540 reconhecidas, 0 referências quebradas, SHAs conferem com a listagem da pasta",
+        "navegador": "Não testado em navegador neste bloco; Sensei vê e aprova na PR (estilo ALICE) antes do merge."
+      }
+    },
+    "quantum": {
+      "ordem": 2,
+      "nome": "QUANTUM",
+      "situacao": "pendente",
+      "nota": "Entra em bloco próprio, completo, sem resumir nem pular."
+    },
+    "bee": {
+      "ordem": 3,
+      "nome": "BEE",
+      "situacao": "pendente",
+      "nota": "Entra em bloco próprio, completo, sem resumir nem pular."
+    },
+    "baby": {
+      "ordem": 4,
+      "nome": "BABY",
+      "situacao": "pendente",
+      "nota": "Entra em bloco próprio, completo, sem resumir nem pular."
+    },
+    "lucy": {
+      "ordem": 5,
+      "nome": "LUCY",
+      "situacao": "pendente",
+      "nota": "Entra em bloco próprio, completo, sem resumir nem pular."
+    },
+    "demais-modulos": {
+      "ordem": 6,
+      "nome": "Demais módulos",
+      "situacao": "pendente",
+      "nota": "Entram em blocos próprios, completos, sem resumir nem pular."
+    }
+  },
+  "historico": [
+    {
+      "data": "2026-12-12",
+      "versao": "INVENTARIO-VIVO/1.0",
+      "evento": "Bloco 01 MUSEUS: inventário central criado; Museu Digital e Museu Digital MV conectados (reconhecimento 100% da Árvore da Vida, 540/540, absorção automática de fotos futuras, quadro principal do Museu Digital reparado, qualidade mínima). Nada apagado."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "INVENTARIO-VIVO/1.1",
+      "evento": "Ponte 1: registro vivo de ativos/DLLs dos tres repositorios conectado ao inventario central (papel real, estado de conexao, duplicatas por blob e quarentena de binarios nativos). Nada apagado; nenhuma pagina alterada."
+    },
+    {
+      "data": "2026-12-13",
+      "versao": "INVENTARIO-VIVO/1.1",
+      "evento": "Ponte 1: formato fisico do registro de ativos/DLLs dividido em indice + partes por repositorio (escolha do Sensei apos HTTP 413 no arquivo unico). Mesmo conteudo e principio; nada apagado."
+    }
+  ],
+  "registroAtivosDlls": {
+    "arquivo": "web3.1/INVENTARIO-VIVO/registro-ativos-dlls.json",
+    "formato": "partes",
+    "partes": [
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-hd-matriz-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-03.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-lucy-defender-04.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-02.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-itens-web31-03.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-01.json",
+      "web3.1/INVENTARIO-VIVO/registro-ativos-dlls-grupos-duplicata-02.json"
+    ],
+    "validador": "web3.1/INVENTARIO-VIVO/verificar-registro-ativos.py",
+    "versaoRegistro": "REGISTRO-ATIVOS-DLLS/1.0",
+    "geradoEm": "2026-12-13",
+    "principio": "Ativacao pelo papel real, sem renomear nem apagar originais; binarios nativos Windows provaveis em quarentena.",
+    "contagens": {
+      "totalItens": 4443,
+      "porRepositorio": {
+        "cryptoecrypto/HD-MATRIZ": 786,
+        "cryptoecrypto/LUCY-DEFENDER": 2023,
+        "cryptoecrypto/WEB3.1": 1634
+      },
+      "porPapelReal": {
+        "configuracao": 232,
+        "pagina": 1508,
+        "registro": 874,
+        "script": 895,
+        "midia": 40,
+        "dado": 573,
+        "desconhecido": 90,
+        "estilo": 142,
+        "quarentena": 89
+      },
+      "porEstadoConexao": {
+        "conectado": 32,
+        "referencia-nao-verificada": 4381,
+        "orfao-aparente": 30
+      },
+      "porPresenca": {
+        "confirmado-no-head-auditado-e-atual": 786,
+        "confirmado-no-head-atual": 3637,
+        "confirmado-no-head-atual-alterado": 20
+      },
+      "gruposDuplicata": 650,
+      "caminhosEmGruposDuplicata": 3751,
+      "quarentena": 89,
+      "dllExeBin": 166,
+      "familiaNanoboots": {
+        "instanciasInferidas": 8788,
+        "arquivosInferidos": 270231,
+        "arquivosTemplateCompleto": 40,
+        "arquivosTemplateSoMd": 3,
+        "itensAuditoriaAbsorvidosNaFamilia": 0
+      }
+    },
+    "escopo": {
+      "cryptoecrypto/WEB3.1": {
+        "headAuditoria": "d899dc1ffa120f6c873593315f1764d48ce8ac71",
+        "headAtualVerificado": "285805c396605de06fa31b38c0658136f8f8844b",
+        "travessia": "parcial",
+        "diretoriosVisitados": 2213,
+        "diretoriosNaFila": 0,
+        "arquivosDescobertosNaTravessiaAtual": 41735,
+        "diretoriosDescobertosNaTravessiaAtual": 2212,
+        "escopoNaoPercorrido": [],
+        "diretoriosPossivelmenteTruncados": [
+          "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS"
+        ],
+        "parada": null,
+        "nota": "Travessia parcial; ausencia fora dos diretorios visitados nao e provada. Parada sem retry se houve 429/erro. Diretorio com listagem no limite de 1000 entradas pode estar truncado; ver familias."
+      },
+      "cryptoecrypto/HD-MATRIZ": {
+        "headAuditoria": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+        "headAtualVerificado": "425a1669cf546b4cfd3dffe6fe04f45135a41df2",
+        "travessia": "completa",
+        "diretoriosVisitados": 110,
+        "diretoriosNaFila": 0,
+        "arquivosListadosAuditoria": 786,
+        "escopoNaoPercorrido": [],
+        "nota": "Travessia completa da auditoria; HEAD atual igual ao auditado na verificacao de 2026-12-13."
+      },
+      "cryptoecrypto/LUCY-DEFENDER": {
+        "headAuditoria": "8c170da121f88919eccad531b4067b4f3b6e74f0",
+        "headAtualVerificado": "04d66c908da4969c840eeb1edf68a0e3b9b448a0",
+        "travessia": "completa",
+        "diretoriosVisitados": 321,
+        "diretoriosNaFila": 0,
+        "arquivosDescobertosNaTravessiaAtual": 2161,
+        "diretoriosDescobertosNaTravessiaAtual": 320,
+        "escopoNaoPercorrido": [],
+        "diretoriosPossivelmenteTruncados": [],
+        "parada": null,
+        "nota": "Travessia recursiva completa no HEAD atual."
+      }
+    },
+    "proximaPonteSugerida": "records.* do GRUPO5 (adaptador POST /actions), apos decisao de backend canonico/hospedagem/autenticacao/persistencia.",
+    "nota": "Registro detalhado item a item no indice apontado e nas partes listadas (itens por repositorio + grupos de duplicata, cada parte abaixo de ~850 KB; o arquivo unico de 7,2 MB foi recusado no push, HTTP 413); este inventario central guarda o resumo e o ponteiro, sem copia desnecessaria."
+  }
+}

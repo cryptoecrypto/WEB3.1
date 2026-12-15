@@ -1,0 +1,25 @@
+{
+ "resultado": "OK",
+ "falhas": [],
+ "itensRegistro": 4443,
+ "categorias": {
+  "0": 32,
+  "1": 4142,
+  "2": 80,
+  "3": 100,
+  "4": 89
+ },
+ "ligadosEstruturalItemAItem": 4174,
+ "novosPonteA": 4142,
+ "porPonte": {
+  "C": 1507,
+  "B": 1830,
+  "D": 805
+ },
+ "familiaInferido": 257049,
+ "homeDeclarado": 3889197,
+ "totalLigadoEstruturalDeclarado": 4150420,
+ "faltam": 13451,
+ "validadoOperacionalComprovado": 0,
+ "nota": "estrutural validado != operacional; conteudo/execucao/navegador = proxima validacao, item que falhar la e rebaixado com motivo"
+}

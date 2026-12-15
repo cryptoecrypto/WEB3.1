@@ -1,0 +1,1 @@
+{"description":"Adaptadores web (função recriada) para as DLLs/executáveis nativos em quarentena da colmeia. Não executa binário nativo.","exports":{".":"./index.js","./registry":"./registry.js"},"main":"index.js","name":"crypy-adaptadores-dlls","private":true,"type":"module","version":"0.1.0"}

@@ -1,0 +1,711 @@
+{
+  "schema": "crypy.motores-coracao.v1",
+  "data": "2026-12-13",
+  "fonte": {
+    "repo": "cryptoecrypto/WEB3.1",
+    "arquivo": "nano-coração.html",
+    "ref": "main",
+    "commitNaLeitura": "80b2a680a6b253cd032bc6304a903be760247f46",
+    "blob": "e082e3192db34be69c4e722fbbf2353a1c949e2d",
+    "bytes": 203492,
+    "identificadores": {
+      "estado": "C0()",
+      "fabricaMotores": "E0(estado)",
+      "disparador": "z0(motores,ctx)",
+      "componenteReact": "Mi() (não executado no harness)",
+      "envelope": "Mf(phase)"
+    }
+  },
+  "validacaoLocal": {
+    "metodo": "harness Node local sem rede; nucleo puro extraido entre var eo=50559561 e function Mi(); mock window={}; sem canvas/React/DOM; exportacao final adicionada pelo harness",
+    "resultado": "23/23",
+    "coletivo": "z0 disparou os 23 nas batidas 0..7 sem erro; estado final em ticks-resultado.json (local) e resumido no README",
+    "estadoFinalColetivo": {
+      "beatIndex": 7,
+      "rgbShift": 49,
+      "absorvido": 31113576,
+      "injetado": 27224379,
+      "liberado": 27224379,
+      "conhecimento": 7,
+      "velocidadeFator": 1.08,
+      "sincronizadoEm": 7,
+      "particulasTick": 7,
+      "protecaoChecagens": 8,
+      "pulsoAbelha": [
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32,
+        1.32
+      ],
+      "orbitaAbelha": [
+        0.1866666666666667,
+        0.26358974358974363,
+        0.34051282051282056,
+        0.4174358974358975,
+        0.4943589743589744,
+        0.5712820512820513,
+        0.6482051282051282,
+        0.7251282051282051,
+        0.8020512820512822,
+        0.878974358974359,
+        0.9558974358974359,
+        0.03282051282051279,
+        0.10974358974358989
+      ],
+      "sincroniaAbelha": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "velocidadeMs": 299792458,
+      "aceleracao": "MAXIMA",
+      "injecaoVelocidadeDaLuz": true,
+      "injecaoNoLub": 7,
+      "distribuidoAbelhas": 13,
+      "distribuidoNanoboots": 50559561
+    },
+    "operacionalVivo": 0,
+    "testeNavegador": "pendente — Sensei precisa abrir a página e aprovar (como a ALICE)"
+  },
+  "observacoesModoReal": [
+    "Ticks de absorção/injeção/liberação/conhecimento/proteção/partículas atualizam contadores/flags no estado local; não leem nem enviam dados (sem rede no núcleo: sem eval/WebSocket/localStorage/fetch/XMLHttpRequest).",
+    "'Velocidade da luz' é constante/flag declarada (299792458, VELOCIDADE_DA_LUZ), não transporte medido.",
+    "orbitaAbelha nasce em radianos (n/13*2π) e o tick grava fração 0..1: unidade muda entre estado inicial e tick (divergência registrada, código não alterado).",
+    "absorvido acumula por batida (+3.889.197); injetado/liberado valem beatIndex*3.889.197 (não acumulam além da batida)."
+  ],
+  "motores": [
+    {
+      "n": 1,
+      "id": "motor-01-central-pulso",
+      "nome": "Motor Central do Pulso",
+      "papel": "Controla a batida 72 BPM LUB-DUB para todo o coração",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "beatIndex": 7
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 2,
+      "id": "motor-02-abelha-01",
+      "nome": "Motor Abelha 1",
+      "papel": "Controla órbita, pulso e sincronização da abelha 1",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "0": 1.32
+          },
+          "orbitaAbelha": {
+            "0": 0.1866666666666667
+          },
+          "sincroniaAbelha": {
+            "0": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 3,
+      "id": "motor-03-abelha-02",
+      "nome": "Motor Abelha 2",
+      "papel": "Controla órbita, pulso e sincronização da abelha 2",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "1": 1.32
+          },
+          "orbitaAbelha": {
+            "1": 0.26358974358974363
+          },
+          "sincroniaAbelha": {
+            "1": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 4,
+      "id": "motor-04-abelha-03",
+      "nome": "Motor Abelha 3",
+      "papel": "Controla órbita, pulso e sincronização da abelha 3",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "2": 1.32
+          },
+          "orbitaAbelha": {
+            "2": 0.34051282051282056
+          },
+          "sincroniaAbelha": {
+            "2": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 5,
+      "id": "motor-05-abelha-04",
+      "nome": "Motor Abelha 4",
+      "papel": "Controla órbita, pulso e sincronização da abelha 4",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "3": 1.32
+          },
+          "orbitaAbelha": {
+            "3": 0.4174358974358975
+          },
+          "sincroniaAbelha": {
+            "3": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 6,
+      "id": "motor-06-abelha-05",
+      "nome": "Motor Abelha 5",
+      "papel": "Controla órbita, pulso e sincronização da abelha 5",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "4": 1.32
+          },
+          "orbitaAbelha": {
+            "4": 0.4943589743589744
+          },
+          "sincroniaAbelha": {
+            "4": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 7,
+      "id": "motor-07-abelha-06",
+      "nome": "Motor Abelha 6",
+      "papel": "Controla órbita, pulso e sincronização da abelha 6",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "5": 1.32
+          },
+          "orbitaAbelha": {
+            "5": 0.5712820512820513
+          },
+          "sincroniaAbelha": {
+            "5": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 8,
+      "id": "motor-08-abelha-07",
+      "nome": "Motor Abelha 7",
+      "papel": "Controla órbita, pulso e sincronização da abelha 7",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "6": 1.32
+          },
+          "orbitaAbelha": {
+            "6": 0.6482051282051282
+          },
+          "sincroniaAbelha": {
+            "6": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 9,
+      "id": "motor-09-abelha-08",
+      "nome": "Motor Abelha 8",
+      "papel": "Controla órbita, pulso e sincronização da abelha 8",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "7": 1.32
+          },
+          "orbitaAbelha": {
+            "7": 0.7251282051282051
+          },
+          "sincroniaAbelha": {
+            "7": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 10,
+      "id": "motor-10-abelha-09",
+      "nome": "Motor Abelha 9",
+      "papel": "Controla órbita, pulso e sincronização da abelha 9",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "8": 1.32
+          },
+          "orbitaAbelha": {
+            "8": 0.8020512820512822
+          },
+          "sincroniaAbelha": {
+            "8": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 11,
+      "id": "motor-11-abelha-10",
+      "nome": "Motor Abelha 10",
+      "papel": "Controla órbita, pulso e sincronização da abelha 10",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "9": 1.32
+          },
+          "orbitaAbelha": {
+            "9": 0.878974358974359
+          },
+          "sincroniaAbelha": {
+            "9": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 12,
+      "id": "motor-12-abelha-11",
+      "nome": "Motor Abelha 11",
+      "papel": "Controla órbita, pulso e sincronização da abelha 11",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "10": 1.32
+          },
+          "orbitaAbelha": {
+            "10": 0.9558974358974359
+          },
+          "sincroniaAbelha": {
+            "10": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 13,
+      "id": "motor-13-abelha-12",
+      "nome": "Motor Abelha 12",
+      "papel": "Controla órbita, pulso e sincronização da abelha 12",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "11": 1.32
+          },
+          "orbitaAbelha": {
+            "11": 0.03282051282051279
+          },
+          "sincroniaAbelha": {
+            "11": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 14,
+      "id": "motor-14-abelha-13",
+      "nome": "Motor Abelha 13",
+      "papel": "Controla órbita, pulso e sincronização da abelha 13",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "pulsoAbelha": {
+            "12": 1.32
+          },
+          "orbitaAbelha": {
+            "12": 0.10974358974358989
+          },
+          "sincroniaAbelha": {
+            "12": 7
+          }
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 15,
+      "id": "motor-15-rgb",
+      "nome": "Motor RGB",
+      "papel": "Troca cores no ritmo da batida",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "rgbShift": 49
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 16,
+      "id": "motor-16-absorcao",
+      "nome": "Motor Absorção",
+      "papel": "Puxa dados da colmeia a cada batida",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "absorvido": 3889197
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 17,
+      "id": "motor-17-injecao",
+      "nome": "Motor Injeção",
+      "papel": "Injeta na velocidade da luz nas 13 abelhas e nos 50559561 nanoboots",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "injetado": 27224379,
+          "liberado": 27224379,
+          "injecaoNoLub": 7,
+          "distribuidoAbelhas": 13,
+          "distribuidoNanoboots": 50559561
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 18,
+      "id": "motor-18-liberacao",
+      "nome": "Motor Liberação",
+      "papel": "Solta dados para colmeia toda",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "liberado": 27224379
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 19,
+      "id": "motor-19-conhecimento",
+      "nome": "Motor Conhecimento",
+      "papel": "Guarda e distribui aprendizado",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "conhecimento": 7
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 20,
+      "id": "motor-20-velocidade",
+      "nome": "Motor Velocidade",
+      "papel": "Controla lento e brilhante sem lag",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "velocidadeFator": 1.08
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 21,
+      "id": "motor-21-sincronizacao",
+      "nome": "Motor Sincronização",
+      "papel": "Deixa tudo no mesmo tempo",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "sincronizadoEm": 7
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 22,
+      "id": "motor-22-particulas",
+      "nome": "Motor Partículas 0.3",
+      "papel": "Controla as 2600 + 169 fininhas",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "particulasTick": 7
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    },
+    {
+      "n": 23,
+      "id": "motor-23-protecao",
+      "nome": "Motor Proteção",
+      "papel": "Não deixa travar nem cortar bordas",
+      "status": "ativo",
+      "tick": {
+        "tipo": "function",
+        "executadoLocal": true,
+        "erro": null,
+        "contexto": {
+          "beatIndex": 7,
+          "elapsed": 5.833333333333334,
+          "phase": 0,
+          "envelope": 1
+        },
+        "camposAlterados": {
+          "protecaoChecagens": 1
+        }
+      },
+      "evidencia": "E0(estado) em nano-coração.html (núcleo entre 'var eo=50559561' e 'function Mi()'); tick fecha sobre o estado C0()"
+    }
+  ]
+}
