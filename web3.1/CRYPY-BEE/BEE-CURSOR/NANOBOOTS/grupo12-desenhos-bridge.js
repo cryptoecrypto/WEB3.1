@@ -30,7 +30,48 @@
    };
   }catch(e){}
  }
- const getExternal=()=>lastExternal&&now()-externalAt<15000?lastExternal:null;
+ // Álbum original: leitura local, uma fotografia por vez, sem criar partículas.
+ let albumFrame=null, albumBusy=false, albumNext=0, albumFiles=[], albumIndex=0, albumId=0;
+ let lastMove=now();
+ const scriptUrl=root.document&&root.document.currentScript&&root.document.currentScript.src;
+ if(scriptUrl&&root.addEventListener)root.addEventListener("pointermove",()=>{lastMove=now()},{passive:true});
+ async function loadAlbum(){
+  if(!scriptUrl||albumBusy||now()<albumNext)return;
+  albumBusy=true;
+  try{
+   const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
+   if(!albumFiles.length){
+    const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base));
+    if(!response.ok)throw Error("catalogo");
+    const catalog=await response.json();
+    albumFiles=catalog.items.filter(v=>!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file);
+    if(!albumFiles.length)throw Error("album vazio");
+   }
+   const file=albumFiles[albumIndex++%albumFiles.length];
+   const img=new root.Image();
+   img.src=new URL(encodeURIComponent(file),base).href;
+   await img.decode();
+   const canvas=root.document.createElement("canvas");
+   canvas.width=100;canvas.height=60;
+   const ctx=canvas.getContext("2d",{willReadFrequently:true});
+   const scale=Math.min(100/img.naturalWidth,60/img.naturalHeight);
+   const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+   ctx.drawImage(img,(100-w)/2,(60-h)/2,w,h);
+   const pixels=ctx.getImageData(0,0,100,60).data,points=[];
+   for(let i=0;i<6000;i++){
+    const k=i*4;
+    const color="#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+    points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,color]);
+   }
+   albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
+   albumNext=now()+8000;
+  }catch(e){albumNext=now()+8000}
+  finally{albumBusy=false}
+ }
+ const getExternal=()=>{
+  if(scriptUrl&&now()-lastMove>=3000){void loadAlbum();if(albumFrame)return albumFrame}
+  return lastExternal&&now()-externalAt<15000?lastExternal:null;
+ };
  const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function random(seed){let a=seed>>>0;return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}}
  function shape(type,t,params){
