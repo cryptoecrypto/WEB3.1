@@ -119,7 +119,9 @@
     /* Abelhas NÃO ficam neste painel: Sensei 2026-12-15 "abelhas fica no
        menu azul" — seção das abelhas e configuração azul vão no painel
        direito (mirror-right), via montarMenuAzul(). Temas ficam aqui. */
-    links.append(grupoTemas);
+    const grupoConfig=document.createElement("details");grupoConfig.className="crypy-menu-group-v2";
+    const sumConfig=document.createElement("summary");sumConfig.textContent="CONFIGURAÇÃO";grupoConfig.append(sumConfig,conteudoConfiguracao());
+    links.append(grupoTemas,grupoConfig);
     if(!links.children.length)links.textContent="Nenhuma área disponível.";
   }
   /* TEMAS + ABELHAS (Sensei 2026-12-15: "aqui vc troca coloca mais conteudo").
@@ -182,6 +184,42 @@
     const todas=document.createElement("a");todas.className="crypy-menu-link-v2";
     todas.href=PAGINA_13;todas.textContent="As 13 juntas — 13 IA Sentinela";
     frag.append(todas);
+    return frag;
+  }
+  /* CONFIGURAÇÃO (Sensei 2026-12-15: todas as configurações da colmeia
+     nesta seção, EXCETO as sobre abelhas — "so nao sobre abelhas").
+     Só páginas HTML existentes na árvore; DLL não é HTML; nenhum
+     arquivo de credencial/token entra como link. */
+  const CONFIGURACOES=[
+    ["Geral",[
+      ["Configuração dos grupos","/GRUPO-CONFIG.html"],
+      ["Central de comando","/web3.1/central-comando.html"],
+      ["Portal do menu","/web3.1/PORTAL-MENU.html"]
+    ]],
+    ["BABY",[
+      ["Auto-config do BABY","/web3.1/BABY-IA/auto-config.html"],
+      ["Auto-config do esquadrão","/web3.1/BABY-IA/esquadrao-auto-config.html"]
+    ]],
+    ["Painéis",[
+      ["Painel RGB Quantum","/web3.1/painel-rgb-quantum.html"],
+      ["Painel RGB Quantum (QUANTUN)","/web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],
+      ["Painel de mercado CRYPY NEWS","/web3.1/CRYPY-NEWS/crypy-news-market-painel.html"]
+    ]]
+  ];
+  function conteudoConfiguracao(){
+    const frag=document.createDocumentFragment();
+    CONFIGURACOES.forEach(([area,itens])=>{
+      const titulo=document.createElement("div");titulo.className="crypy-menu-meta-v2";
+      titulo.textContent=area;frag.append(titulo);
+      itens.forEach(([nome,pagina])=>{
+        const a=document.createElement("a");a.className="crypy-menu-link-v2";
+        a.href=pagina;a.textContent="⚙ "+nome;a.title=pagina;
+        frag.append(a);
+      });
+    });
+    const nota=document.createElement("div");nota.className="crypy-menu-meta-v2";
+    nota.textContent="Configurações de abelhas ficam na seção das abelhas (ordem do Sensei).";
+    frag.append(nota);
     return frag;
   }
   /* MENU AZUL (painel direito, mirror-right): abelhas + configuração azul.
@@ -262,6 +300,7 @@
       const corpo=box.querySelector(".box-body");
       if(!corpo||corpo.dataset.crypyEnriquecido)return;
       if(titulo.trim()==="temas"){corpo.replaceChildren(conteudoTemas());corpo.dataset.crypyEnriquecido="temas";}
+      if(titulo.trim()==="configuração"){corpo.replaceChildren(conteudoConfiguracao());corpo.dataset.crypyEnriquecido="configuracao";}
     });
     aguardarMenuAzul();
     try{
