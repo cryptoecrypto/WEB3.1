@@ -92,11 +92,8 @@ function start(o){
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
  panel.style.cssText="position:fixed;z-index:2147483000;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
- const badge=doc.createElement("div");
- badge.id="nano-tree-projection-mode";
- badge.hidden=true;
- badge.style.cssText="position:fixed;z-index:2147483001;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
- doc.body.append(panel,badge);
+ // Legenda removida por ordem do Sensei (2026-12-16): sem caixa/pilula sobre a projecao.
+ doc.body.append(panel);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=146000,max=146000,boosted=false,capability=null; // +46 mil exclusivos: 23 mil hologramas + 23 mil sobreposicao RGB (Sensei)
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0,exactSource=false;
@@ -118,7 +115,7 @@ function start(o){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
   if(boosted){level=Math.min(baseMax,Math.max(12000,level-extraPool));max=baseMax;boosted=false;}
-  frame=0;if(active)clear();active=false;panel.hidden=true;panel.style.display="none";badge.hidden=true;badge.style.display="none";last=0;
+  frame=0;if(active)clear();active=false;panel.hidden=true;panel.style.display="none";last=0;
  }
  function arm(){
   stop();
@@ -439,7 +436,6 @@ function start(o){
   if(w<130||h<115)return false;
   const side=Math.min(920,w,h*1.5),high=Math.min(780,h);
   const left=x+(w-side)/2,top=y+(h-high)/2;
-  badge.style.left=(left+side/2)+"px";badge.style.top=(top+high-34)+"px";
   const dpr=Math.min(root.devicePixelRatio||1,flat||w<700?1.0:1.15); // qualidade zero: menos pixels, mesmo visual
   panel.style.left=left+"px";panel.style.top=top+"px";panel.style.width=side+"px";panel.style.height=high+"px";
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
@@ -497,8 +493,6 @@ function start(o){
     const mode=source.mode||null;
     growth=mode===4?cap((source.age+140)/3100,0,1):1;
     projectionMode=mode;
-    const label=mode?"✦ NANO-HOLOGRAM · "+source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):("✦ NANO-HOLOGRAM · "+(source.label||""));
-    if(badge.textContent!==label)badge.textContent=label;
    }
    if(source&&(source.key!==key||level>geometryCount)){
     const newKey=source.key!==key;
@@ -531,7 +525,7 @@ function start(o){
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   if(!active){panel.hidden=false;panel.style.display="block";badge.hidden=!badge.textContent;badge.style.display=badge.textContent?"block":"none";active=true;}
+   if(!active){panel.hidden=false;panel.style.display="block";active=true;}
    const f=cap((now-mixAt)/650,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/420,.12,1));
   }

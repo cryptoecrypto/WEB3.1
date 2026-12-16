@@ -4,6 +4,28 @@
 (function(root){
  "use strict";
  const PALETTES=["#FFD700","#FF2D2D","#E8E8E8","#FF69B4","#FF8C00","#00FF7F","#00FFFF","#2D7DFF","#FF00FF","#9B30FF","#FFC300","#00FFAA","#00FF41"];
+
+ // NANO-RANDOM (Sensei, 2026-12-16): motor exclusivo de aleatoriedade.
+ // Ordem dos desenhos aleatoria, sem padrao: saco embaralhado (shuffle-bag)
+ // nao repete item ate esgotar o conjunto; semente do relogio+cripto do navegador.
+ const nanoRandom=(()=>{
+  let seed=(Date.now()^0x9e3779b9)>>>0;
+  try{const a=new Uint32Array(1);root.crypto.getRandomValues(a);seed^=a[0]}catch{}
+  const bags=new Map();
+  function rng(){seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+  function pick(name,n){ // indice 0..n-1 sem repetir ate esgotar
+   let bag=bags.get(name);
+   if(!bag||bag.n!==n||!bag.items.length){
+    const items=Array.from({length:n},(_,i)=>i);
+    for(let i=n-1;i>0;i--){const j=Math.floor(rng()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+    bag={n,items};bags.set(name,bag);
+   }
+   return bag.items.pop();
+  }
+  function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  return {rng,pick,shuffle};
+ })();
+ root.CRYPY_NANO_RANDOM={motor:"NANO-RANDOM",aleatorio:true,semPadrao:true,pick:nanoRandom.pick,shuffle:nanoRandom.shuffle};
  let lastExternal=null,externalAt=0;
  const expectedOrigin=root.location&&root.location.origin;
  const now=()=>root.performance&&typeof root.performance.now==="function"?root.performance.now():Date.now();
@@ -63,7 +85,7 @@
     albumFiles=Array.from(new Set(catalog.items.filter(v=>v&&!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file)));
     if(!albumFiles.length)throw Error("album vazio");
    }
-   const file=albumFiles[albumIndex++%albumFiles.length];
+   const file=albumFiles[nanoRandom.pick("album",albumFiles.length)]; // ordem aleatoria, sem padrao
    const img=new root.Image();
    await decodeBounded(img,new URL(encodeURIComponent(file),base).href);
    // ESPELHO EXATO (Sensei, 2026-12-15): grade fina 160x100, uma foto por vez,
@@ -338,10 +360,10 @@
  function atlasDrawing(block){
   if(!atlas)return null;
   if(block!==atlasBlock){
-   const model=atlasStep%23,variant=(Math.floor(atlasStep/23)+model*7)%169,points=atlas(model,variant);
+   const model=nanoRandom.pick("atlas-modelo",23),variant=nanoRandom.pick("atlas-variante",169),points=atlas(model,variant);
    atlasBlock=block;
    atlasOutput=Array.isArray(points)&&points.length>0?{key:"atlas:"+model+":"+variant,kind:"atlas",points,label:"Desenho "+(model+1)+"/23 · Variação "+(variant+1)+"/169"}:null;
-   if(atlasOutput){atlasStep=(atlasStep+1)%3887;try{root.localStorage.setItem(atlasKey,String(atlasStep))}catch{}}
+   if(atlasOutput)atlasStep++; // sem padrao sequencial: NANO-RANDOM decide
   }
   return atlasOutput;
  }
@@ -387,9 +409,12 @@
    }catch(error){nanoError=String(error?.message||error);nanoImages=null;nanoRetry=now()+15000}
    finally{nanoLoading=false}
  }
+ let nanoSlot=-1;
  function nanoPhotoSource(elapsed){
    if(!nanoImages){void loadNanoImages();return null}
-   const id=Math.floor(elapsed/68000)%15;
+   const slot=Math.floor(elapsed/8000);
+   if(slot!==nanoSlot){nanoSlot=slot;nanoPhotoId=-2}
+   const id=nanoPhotoId>=0?nanoPhotoId:nanoRandom.pick("nanograma",15);
    if(id!==nanoPhotoId){
      nanoPhotoId=id;nanoPhoto=null;
      const img=new root.Image();
@@ -401,8 +426,11 @@
  }
  // Porta as 50 formas estáticas e 50 formas animadas do NANOGRAMA2
  // para um atlas tridimensional único, sem instanciar a app React original.
+ let nano2Slot=-1;
  function nano2Drawing(elapsed){
-   const sequence=Math.floor(elapsed/68000)%100;
+   const slot=Math.floor(elapsed/8000);
+   if(slot!==nano2Slot){nano2Slot=slot;nano2Sequence=nanoRandom.pick("nanograma2",100)}
+   const sequence=nano2Sequence;
    if(sequence===nano2Sequence&&nano2Cache)return nano2Cache;
    const engine=sequence+1,video=engine>50,m=(engine-1)%50;
    const pts=[],count=3600,TAU=Math.PI*2,petals=3+m%8,turns=1+m%6*.5;
@@ -449,26 +477,44 @@
      imagemAtual:nanoPhotoId+1,motorAtual:nano2Sequence+1,erro:nanoError})
  };
 
+ // Geracao procedural em nanoboots (NANO-RANDOM): imagem gerada e sequencia
+ // tipo video (quadros morphando) sem arquivo, qualidade zero.
+ let procSlot=-1,procSeed=0,procCache=null,procFrame=-1;
+ function proceduralSource(elapsed){
+  const slot=Math.floor(elapsed/8000),frame=Math.floor(elapsed/480);
+  if(slot!==procSlot){procSlot=slot;procSeed=Math.floor(nanoRandom.rng()*1e9);procFrame=-1}
+  if(frame===procFrame&&procCache)return procCache;
+  procFrame=frame;
+  const r=random(procSeed),type=Math.floor(r()*12),type2=Math.floor(r()*12);
+  const params={arms:2+Math.floor(r()*12),twist:r()*6.283,phase:r()*6.283+elapsed*.0006,rotation:r()*6.283,scale:.62+r()*.3};
+  const palette=PALETTES[nanoRandom.pick("paleta",PALETTES.length)],mix=.25+r()*.5,pts=[];
+  for(let i=0;i<3600;i++){
+   const u=(i+.5)/3600,a=shape(type,u,params),b=shape(type2,u,params);
+   pts.push([a.x+(b.x-a.x)*mix,(a.y+(b.y-a.y)*mix),.14*Math.sin(u*18.8+elapsed*.001),palette]);
+  }
+  return procCache={key:"procedural:"+procSeed+":"+frame,kind:"atlas",label:"",points:pts};
+ }
+ let orderCycle=-1,orderKinds=[];
  function proSource(elapsed){
-  // Primeiros dois turnos: desenhos NANOGRAMA, depois ciclo histórico sem perdas.
-  const cycle=elapsed%68000,legacy=cycle-16000,modelStep=Math.floor(elapsed/8000);
+  // Ordem ALEATORIA sem padrao (Sensei): cada ciclo embaralha as fontes.
+  const cycle=Math.floor(elapsed/64000),slot=Math.floor((elapsed%64000)/8000);
+  if(cycle!==orderCycle){orderCycle=cycle;orderKinds=nanoRandom.shuffle(["nano","nano2","tree","album","token","atlas","mesh","procedural"])}
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
-  if(cycle<8000){const n=nanoPhotoSource(elapsed);if(n)return n;
-  }else if(cycle<16000){return nano2Drawing(elapsed);
-  }
-  if(cycle>=16000&&legacy<12000){return treeMode(legacy);
-  }else if(cycle>=16000&&legacy<20000){
-   void loadAlbum();
-   if(albumPro)return albumPro;
-  }else if(cycle>=16000&&legacy<44000){
-   const key=["BTC","ETH","USDT"][Math.floor((legacy-20000)/8000)];
+  const kind=orderKinds[slot];
+  if(kind==="nano"){const n=nanoPhotoSource(elapsed);if(n)return n}
+  else if(kind==="nano2")return nano2Drawing(elapsed);
+  else if(kind==="tree")return treeMode((elapsed%64000)%12000);
+  else if(kind==="album"){void loadAlbum();if(albumPro)return albumPro}
+  else if(kind==="token"){
+   const key=["BTC","ETH","USDT"][nanoRandom.pick("token",3)];
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
    void loadToken(key);
   }
-  if(cycle>=60000){const a=atlasDrawing(Math.floor(elapsed/68000));if(a)return a}
-  const model=modelStep%13;
+  else if(kind==="atlas"){const a=atlasDrawing(cycle*8+slot);if(a)return a}
+  else if(kind==="procedural")return proceduralSource(elapsed);
+  const model=nanoRandom.pick("geometria",13);
   if(proModel!==model){proModel=model;proMesh=mesh(model)}
   return {key:"geometria:"+model,kind:"mesh",points:proMesh};
  }
@@ -533,7 +579,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-performance-1",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-aleatorio-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
