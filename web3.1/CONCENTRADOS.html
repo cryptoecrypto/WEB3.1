@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY — 13 Mini Abelhas Ultra Concentradas</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow:hidden;font-family:Arial,sans-serif}
+canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:13px;letter-spacing:2px;z-index:5}
+#top b{color:#00FF41}
+#leg{position:fixed;bottom:10px;left:0;right:0;text-align:center;color:#888;font-size:10px;z-index:5;letter-spacing:1px}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><b>13 MINI ABELHAS</b> • 299.169 NANOBOOTS ULTRA CONCENTRADOS • NENHUM FORA</div>
+<div id="leg">TODOS JUNTOS • TODOS DENTRO DAS 13 • PASSE O DEDO / MOUSE QUE ELAS SEGUEM</div>
+<script>
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+let W,H; function rs(){W=cv.width=innerWidth; H=cv.height=innerHeight;} addEventListener("resize",rs); rs();
+// 13 OFICIAIS - cores oficiais, ordem oficial, BABY por último fechando
+const ABELHAS=[
+{nome:"MEL",cor:"#FFD700"},{nome:"VIVA",cor:"#FF2D2D"},{nome:"LUA",cor:"#E8E8E8"},
+{nome:"FLOR",cor:"#FF69B4"},{nome:"FAÍSCA",cor:"#FF8C00"},{nome:"ECO",cor:"#00FF7F"},
+{nome:"LIA",cor:"#00FFFF"},{nome:"BIT",cor:"#2D7DFF"},{nome:"PRISMA",cor:"#FF00FF"},
+{nome:"NOVA",cor:"#9B30FF"},{nome:"AURA",cor:"#FFC300"},{nome:"LUCY",cor:"#00FFAA"},
+{nome:"BABY",cor:"#00FF41"}];
+const POR_GRUPO=23013, TOTAL=299169;
+// ULTRA CONCENTRADO: cada mini abelha é um ponto denso. Representação visual densa, lógica total = 299.169
+let pts=[];
+ABELHAS.forEach((b,gi)=>{
+  const n = gi===12 ? 1800 : 1200; // BABY maior
+  for(let i=0;i<n;i++){
+    // posição inicial já dentro da mini abelha - nenhum nasce fora
+    pts.push({gi, cor:b.cor, a:Math.random()*6.28, r:Math.sqrt(Math.random()), parte:Math.random(), vx:0, vy:0, vida:Math.random()});
+  }
+});
+let mx=.5, my=.45, sx=.5, sy=.45;
+addEventListener("pointermove",e=>{mx=e.clientX/W; my=e.clientY/H;});
+addEventListener("touchmove",e=>{const t=e.touches[0]; mx=t.clientX/W; my=t.clientY/H;},{passive:true});
+let t=0, modo=0, ciclo=0; // 0=concentrado, 1=absorver, 2=injetar
+function centros(){
+  // 13 mini abelhas juntas, em colmeia compacta, seguindo o dedo
+  const out=[];
+  const cols=5, dx=0.11, dy=0.16;
+  for(let i=0;i<13;i++){
+    const col=i%cols, row=Math.floor(i/cols);
+    out.push({x:sx-0.22+col*dx, y:sy-0.16+row*dy});
+  }
+  return out;
+}
+function frame(){
+  requestAnimationFrame(frame); t+=0.01; ciclo+=0.01;
+  if(ciclo>2.5){ciclo=0; modo=(modo+1)%3;} // concentra -> absorve -> injeta -> concentra...
+  sx+=(mx-sx)*0.05; sy+=(my-sy)*0.05;
+  ctx.fillStyle="rgba(0,0,0,0.35)"; ctx.fillRect(0,0,W,H);
+  const C=centros();
+  for(const p of pts){
+    const c=C[p.gi];
+    let tx, ty;
+    // ULTRA CONCENTRADO: raio muito pequeno. Mini abelha = ponto denso de nanoboots.
+    const R = p.gi===12 ? 0.028 : 0.022;
+    if(modo===1){ // ABSORVER - todos sugam pro centro
+      tx=c.x; ty=c.y;
+    } else if(modo===2){ // INJETAR - todos empurram pra borda, sem sair
+      tx=c.x+Math.cos(p.a)*R; ty=c.y+Math.sin(p.a)*R*0.7;
+    } else { // CONCENTRADO - corpo/asas/cabeça só de nanoboots
+      if(p.parte<0.62){ tx=c.x+Math.cos(p.a)*R*0.8*p.r; ty=c.y+Math.sin(p.a)*R*0.55*p.r; }
+      else if(p.parte<0.86){ const lado=p.parte<0.74?-1:1; tx=c.x+lado*R*0.6+Math.cos(p.a)*R*0.4*p.r; ty=c.y-R*0.7+Math.sin(p.a)*R*0.2*p.r; }
+      else { tx=c.x+R*0.85+Math.cos(p.a)*R*0.25*p.r; ty=c.y+Math.sin(p.a)*R*0.25*p.r; }
+    }
+    // puxa forte pra dentro - nenhum fica fora
+    p.vx+=(tx-(p.x??c.x))*0.25; p.vy+=(ty-(p.y??c.y))*0.25;
+    p.vx*=0.82; p.vy*=0.82;
+    p.x=(p.x??c.x)+p.vx*0.01; p.y=(p.y??c.y)+p.vy*0.01;
+    // trava final: se sair, volta pra dentro
+    const dx=p.x-c.x, dy=p.y-c.y, d=Math.hypot(dx,dy);
+    if(d>R*1.1){ p.x=c.x+dx/d*R*1.1; p.y=c.y+dy/d*R*1.1; }
+    p.vida+=0.005; if(p.vida>1)p.vida=0;
+    // partícula fina, brilho vem do conjunto
+    ctx.globalAlpha=0.55+0.35*p.vida;
+    ctx.fillStyle=p.cor;
+    ctx.beginPath(); ctx.arc(p.x*W, p.y*H, 1.4, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  // nomes - só texto, as abelhas são só nanoboots
+  ctx.font="10px Arial"; ctx.textAlign="center"; ctx.fillStyle="#fff";
+  C.forEach((c,i)=>{ ctx.fillText(ABELHAS[i].nome, c.x*W, c.y*H+38); });
+}
+frame();
+</script></body></html>
