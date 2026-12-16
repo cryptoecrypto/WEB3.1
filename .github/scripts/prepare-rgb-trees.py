@@ -90,6 +90,18 @@ def catalog(root, source):
             if (show_top and kind != "blue") or (kind == "blue" and top == "BEE-GRUPOS"):
                 folders.insert(0, top)
             routes[p.as_posix()].append((kind, group, folders))
+    # Arquivos HTML do nível web3.1 também pertencem a QUANTUM ou BEE.
+    for file in (root / "web3.1").iterdir():
+        if not file.is_file() or not safe(file.relative_to(root)) or not file.stat().st_size:
+            continue
+        title = file.name.upper()
+        if re.search(r"QUANTUM|COLISOR|BINARIE|PROCESSOR", title):
+            kind = "Quantum"
+        elif re.search(r"BEE|^GRUPO\d|HOLOGRAMA|^NANO|LEGIONS|CONCENTRADOS", title):
+            kind = "Bee"
+        else:
+            continue
+        routes[file.relative_to(root).as_posix()].append(("blue", kind, []))
     for route in old:
         p = Path(route)
         if safe(p) and (root / p).is_file() and (root / p).stat().st_size and route not in routes:
