@@ -1,5 +1,5 @@
 /* CRYPY WEB3.1 — ponto de entrada oficial da HOME.
- * index.html permanece intocado; este arquivo ativa os runtimes compartilhados.
+ * index.html permanece intocado; este arquivo ativa somente a navegação compartilhada.
  */
 (function () {
   "use strict";
@@ -20,7 +20,7 @@
 
   function start() {
     load("crypy-global-nav-entry-v1", "/web3.1/assets/js/crypy-global-nav.js?v=20261207-global-back-all-v3");
-    load("crypy-baby-global-chat-entry-v1", "/web3.1/assets/js/baby-global-chat.js?v=20261207-home-tree-v1");
+
   }
 
   if (document.readyState === "loading") {
