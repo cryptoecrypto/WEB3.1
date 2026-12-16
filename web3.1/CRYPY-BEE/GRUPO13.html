@@ -41,13 +41,13 @@ button.verde{background:#00FF41;color:#000}button.roxo{background:#7B2FFF;color:
 </div>
 <script>
 var bg=document.getElementById("bg"),bctx=bg.getContext("2d");
-function rs(){bg.width=innerWidth;bg.height=innerHeight;}addEventListener("resize",rs);rs();
+function rs(){if(bg.width!==innerWidth)bg.width=innerWidth;if(bg.height!==innerHeight)bg.height=innerHeight;}addEventListener("resize",rs);rs();
 // TODAS AS PARTICULAS NA TELA EM HARMONIA - DENTRO DA CALCULADORA
 var AB=[{c:"#FFD700"},{c:"#FF2D2D"},{c:"#FFFFFF"},{c:"#FF69B4"},{c:"#FF8C00"},{c:"#00FF7F"},{c:"#00FFFF"},{c:"#2D7DFF"},{c:"#FF00FF"},{c:"#9B30FF"},{c:"#FFC300"},{c:"#00FFAA"},{c:"#00FF41"}];
 var pts=[]; AB.forEach(function(b,gi){ var n=gi===12?700:460; for(var i=0;i<n;i++){ var a=Math.random()*6.28; pts.push({gi:gi,c:b.c,a:a,r:Math.sqrt(Math.random()),x:Math.random(),y:Math.random(),fase:Math.random()*6.28}); } });
 var t=0,harm=true;
 function animBg(){
-  requestAnimationFrame(animBg); t+=0.015;
+  requestAnimationFrame(animBg); if(document.hidden) return; t+=0.015;
   var respiro = harm ? 1+Math.sin(t*1.2)*0.08 : 1;
   var onda = harm ? Math.sin(t*0.8)*0.02 : 0;
   bctx.fillStyle="rgba(0,0,0,0.25)"; bctx.fillRect(0,0,bg.width,bg.height);
