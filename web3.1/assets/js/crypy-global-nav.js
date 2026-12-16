@@ -75,12 +75,12 @@
   addScript("crypy-nanobee-cognition-runtime-v1", "/assets/crypy-nanobee-cognition.v1.js?v=20261208-motors-per-unit-v2");
   addScript("crypy-nanobee-swarm-topology-runtime-v1", "/assets/crypy-nanobee-swarm-runtime.v1.js?v=20261208-topology-2379x13-v2");
   addStyle("crypy-nanobot-groups-style-v1", "/assets/crypy-nanobot-groups.v1.css?v=20261209-groups-v1");
-  addScript("crypy-nanobot-groups-runtime-v1", "/assets/crypy-nanobot-groups.v1.js?v=20261209-adaptive-performance-v3");
+  addScript("crypy-nanobot-groups-runtime-v1", "/assets/crypy-nanobot-groups.v1.js?v=menu-azul-v1");
   addScript("crypy-hive-life-runtime-v1", "/assets/crypy-hive-life.v1.js?v=20261209-queued-dedupe-v2");
   addStyle("crypy-hive-command-panel-style-v1", "/assets/crypy-hive-command-panel.css?v=20261207-motors169-v1");
   addScript("crypy-hive-command-panel-runtime-v1", "/assets/crypy-hive-command-panel.js?v=20261207-motors169-v1");
   addStyle("crypy-hive-evolution-control-style-v1", "/assets/crypy-hive-evolution-control.css?v=20261208-panel-v1");
-  addScript("crypy-hive-evolution-control-runtime-v1", "/assets/crypy-hive-evolution-control.js?v=20261208-panel-v1");
+  addScript("crypy-hive-evolution-control-runtime-v1", "/assets/crypy-hive-evolution-control.js?v=menu-azul-v1");
   addStyle("crypy-rgb-quantum-style-v1", "/assets/crypy-rgb-quantum.css?v=20261207-theme-sync-v2");
   addScript("crypy-rgb-quantum-runtime-v1", "/assets/crypy-rgb-quantum.js?v=20261207-theme-sync-v2");
   addStyle("crypy-global-themes-style-v1", "/web3.1/assets/css/crypy-temas.css?v=20261209-absolute-black-neon-lock-v1");
