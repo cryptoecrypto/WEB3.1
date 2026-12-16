@@ -2191,6 +2191,17 @@ const cards=cardSpec.map(([s,key,sub,currency,decimal])=>{
  const v=readQuote(key);return {s,key,sub:sub+" • "+key.slice(0,-currency.length)+"/"+currency+" • 24h",price:marketMoney(v?.price,decimal,currency),v:marketPercent(v?.change),down:v?.change<0,at:v?.at||0,fresh:!!v,raw:v?.price,change:v?.change};
 });
 const ticker=cards.map(c=>c.price==="—"?c.s+" —":c.s+" "+c.price+" "+c.v).join("  •  ");
+B.useEffect(()=>{
+ if(window.parent===window)return;
+ const now=Date.now(),quotes={};
+ for(const [,symbol] of cardSpec){
+  const row=market.ticks[symbol];
+  if(!market.tickError&&marketTimestamp(row?.at,now)){
+   quotes[symbol]={price:row.price,change:row.change,at:row.at};
+  }
+ }
+ window.parent.postMessage({type:"crypy-market-snapshot-v1",quotes},location.origin);
+},[market.ticks,market.tickError]);
 let R=activeChart?.value||[],Be=Math.max(18,Math.min(90,Math.round(52/E))),F=R.slice(-Be),
 Te=F.at(-1)||MARKET_EMPTY_BAR,Kr=F[0]||MARKET_EMPTY_BAR,Xr=quote?.change??null,
 ed=F.length?Math.max(...F.map(v=>v.high)):null,td=F.length?Math.min(...F.map(v=>v.low)):null,

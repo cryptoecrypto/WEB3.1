@@ -41,6 +41,7 @@ jobs:
             /LOGUIN WEB3.1.html
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
+            /.github/scripts/prepare-market-banner.py
             /.github/scripts/rgb-tree-runtime.js
             /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/CONCENTRADOS.html
@@ -230,6 +231,8 @@ jobs:
         run: |
           mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
           python3 .github/scripts/prepare-home-login.py index.html "$RUNNER_TEMP/crypy-entry-source.html"
+      - name: Prepare live market banner in Esquadrao
+        run: python3 .github/scripts/prepare-market-banner.py index2.html web3.1/CRYPY-NEWS/portal-crypy-news.html
       - name: Prepare RGB navigation trees
         run: python3 .github/scripts/prepare-rgb-trees.py prepare .
       - name: Build with Jekyll
@@ -301,6 +304,13 @@ jobs:
           web3.1/WHITEPAPER/WHITEPAPER.html
           SITE_PATHS
           test "$(head -c 5 _site/web3.1/index9.pdf)" = "%PDF-"
+      - name: Verify Esquadrao market binding
+        run: |
+          grep -Fq 'crypy-market-frame' _site/index2.html
+          grep -Fq 'crypy-market-snapshot-v1' _site/index2.html
+          grep -Fq 'crypy-market-snapshot-v1' _site/web3.1/CRYPY-NEWS/crypy-news-market-live.html
+          ! grep -Fq 'USDTUSDT' _site/index2.html
+          grep -Fq 'Imagem de arquivo. Os preços impressos não são cotações atuais.' _site/web3.1/CRYPY-NEWS/portal-crypy-news.html
       - name: Verify RGB menu destinations
         run: python3 .github/scripts/prepare-rgb-trees.py verify _site
       - name: Upload artifact
