@@ -1,0 +1,176 @@
+{
+  "data": "2026-12-16",
+  "regra": "nenhum JS/CSS/JSON isolado; conectar pelo papel real",
+  "contaOficialInalterada": 50834415,
+  "escopo": "registro vivo 3 repos originais + auditoria de conexoes; 5 repos novos e 65 pastas pendentes nomeados",
+  "porExtensao": {
+    ".js": {
+      "total": 769,
+      "papelReal": {
+        "script": 754,
+        "pagina": 15
+      },
+      "estadoRegistroOriginal": {
+        "referencia-nao-verificada": 762,
+        "orfao-aparente": 7
+      },
+      "repositorios": {
+        "cryptoecrypto/HD-MATRIZ": 180,
+        "cryptoecrypto/LUCY-DEFENDER": 272,
+        "cryptoecrypto/WEB3.1": 317
+      }
+    },
+    ".css": {
+      "total": 157,
+      "papelReal": {
+        "pagina": 13,
+        "estilo": 142,
+        "registro": 2
+      },
+      "estadoRegistroOriginal": {
+        "referencia-nao-verificada": 151,
+        "orfao-aparente": 6
+      },
+      "repositorios": {
+        "cryptoecrypto/HD-MATRIZ": 12,
+        "cryptoecrypto/LUCY-DEFENDER": 69,
+        "cryptoecrypto/WEB3.1": 76
+      }
+    },
+    ".json": {
+      "total": 667,
+      "papelReal": {
+        "configuracao": 170,
+        "dado": 486,
+        "pagina": 11
+      },
+      "estadoRegistroOriginal": {
+        "referencia-nao-verificada": 663,
+        "orfao-aparente": 4
+      },
+      "repositorios": {
+        "cryptoecrypto/HD-MATRIZ": 131,
+        "cryptoecrypto/LUCY-DEFENDER": 273,
+        "cryptoecrypto/WEB3.1": 263
+      }
+    }
+  },
+  "orfaosAparentesConectadosPeloPapel": [
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "control-bee (1).js",
+      "papelReal": "script",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "NANO-CLOCK.js",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "quantum-bee-control.js",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/BABY-IA/BABY LIVE.js",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/BEE-WEB3.1.js",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/COMEIA-BEE-WEB3.1.js",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/PROCESSOR-QUANTUM.js",
+      "papelReal": "script",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "quantum-bee-control.css",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/BABY LIVE.css",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/BEE-WEB3.1.css",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/CPU-BABY-QUANTUM.css",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/memory-boost-active.css",
+      "papelReal": "registro",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/PROCESSOR-QUANTUM.css",
+      "papelReal": "registro",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "control-bee (1).json",
+      "papelReal": "dado",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "NANO-CLOCK.json",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "quantum-bee-control.json",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    },
+    {
+      "repositorio": "cryptoecrypto/WEB3.1",
+      "caminho": "web3.1/BEE-WEB3.1.json",
+      "papelReal": "pagina",
+      "conexao": "registro/painel global pelo papel real; referencia de pagina nao provada"
+    }
+  ],
+  "referenciasQuebradasAuditoria": {
+    "web31": {
+      "scriptSrcQuebrada": 18,
+      "cssUrlQuebrada": 808,
+      "jsonValorQuebrada": 6201,
+      "importQuebrada": 8
+    },
+    "hdMatriz": {
+      "quebradaTotal": 12
+    },
+    "lucy": {
+      "quebradaTotal": 786
+    }
+  }
+}
