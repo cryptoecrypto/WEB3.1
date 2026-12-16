@@ -19,13 +19,13 @@ GREEN = {
     "whitepaper": ("WHITEPAPER", "CRYPY-COIN"), "contato": ("CONTATO",),
 }
 BLUE = {"Quantum": ("CRYPY-QUANTUN", "CRYPY-QUANTUM"), "Bee": ("CRYPY-BEE", "BEE-GRUPOS")}
-RED = ("BLOG", "CRYPY-5G", "INVENTARIO-VIVO")
+RED = ()  # Apenas redes, configurações e 9 INDEX no vermelho.
 # Do not promote server surfaces, fixtures, asset copies or the SSD into public navigation.
 IGNORED = re.compile(r"(?:^|/|[-_. ])(?:ssd|secret|segredo|private|privado|backup|archive|"
                      r"test|tests|teste|testes|dev|demo|rascunho|mock|fixture|"
                      r"server|bridge|sync|sincronizacao|matriz)(?:$|/|[-_. ])", re.I)
 INTERNAL = {"assets", "node_modules", "vendor", "database", "docs", "src", "dist", "build"}
-RED_SHORTCUTS = {"web3.1/CRYPY-NEWS/crypy-news-market-live.html", "web3.1/BABY-IA/BABY LIVE.html"}
+RED_SHORTCUTS = set()  # Notícias e BABY permanecem nas categorias oficiais.
 
 def safe(path):
     return (path.suffix.lower() in (".html", ".htm") and
@@ -143,8 +143,13 @@ def update_directory(root, sections):
             pages = ['<li><a href="' + quote(route, safe="/") + '">' + escape(title) + '</a></li>'
                      for title, route in node["links"]]
             return '<ul class="files">' + "".join(pages + branches) + '</ul>'
-        pattern = r'(<section id="' + re.escape(key) + r'"><h2>[^<]*</h2>).*?(</section>)'
-        source, count = re.subn(pattern, lambda m: m[1] + render(tree) + m[2], source, flags=re.S)
+        pattern = r'(<section id="' + re.escape(key) + r'"[^>]*><h2>.*?</h2>).*?(</section>)'
+        def replace_section(match):
+            count = len(rows)
+            header = re.sub(r'data-count="\d+"', 'data-count="' + str(count) + '"', match[1])
+            header = re.sub(r'<small>\(\d+\)</small>', '<small>(' + str(count) + ')</small>', header)
+            return header + render(tree) + match[2]
+        source, count = re.subn(pattern, replace_section, source, flags=re.S)
         if count != 1:
             raise SystemExit("Seção do catálogo mudou: " + key)
     html.write_text(source)
@@ -199,7 +204,23 @@ else se.textContent='Ainda não há páginas públicas nesta pasta.';
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
     home.write_bytes(src.encode("utf-8"))
-    update_directory(root, data["items"]["green"])
+    # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
+    sections = dict(data["items"]["green"])
+    for name, key in (("Quantum", "quantum"), ("Bee", "bee")):
+        rows = list(data["items"]["blue"].get(name, []))
+        recorded = {route for _, _, route in rows}
+        for route in data["existingBlue"]:
+            if not route.startswith("web3.1/") or route in recorded:
+                continue
+            path = Path(route)
+            parts = path.parts
+            quantum = parts[1] == "CRYPY-QUANTUN" or "QUANTUM" in path.name.upper() or "COLISOR" in path.name.upper()
+            bee = parts[1] in ("CRYPY-BEE", "BEE-GRUPOS") or "BEE" in path.name.upper()
+            if (name == "Quantum" and quantum) or (name == "Bee" and bee and not quantum):
+                rows.append((list(parts[1:-1]), path.stem.replace("-", " ").replace("_", " "), route))
+                recorded.add(route)
+        sections[key] = rows
+    update_directory(root, sections)
     print("Rotas RGB únicas:", len(data["routes"]))
 
 def verify(site):
