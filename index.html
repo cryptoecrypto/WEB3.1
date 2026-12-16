@@ -7488,7 +7488,7 @@ const roles=[["Memória", "Coordenação, decisão e memória central"], ["Coord
   <label>Ritmo <input id="speed" type="range" min="25" max="175" value="100"></label>
   <label>Renderização <select id="profile"></select></label>
   <div id="commands"></div><label><input type="checkbox" checked id="harmony">Harmonia</label>
-  <label><input type="checkbox" id="radar">Radar visual</label><button id="simulate">Simular alerta</button>
+  <label><input type="checkbox" id="radar">Radar visual</label><button id="simulate">Disparar alerta de teste</button>
   </details><details><summary>Especialidades e memória local</summary>
   <select id="who"></select><output id="card"></output><input id="note" maxlength="160" placeholder="Lição para esta abelha"><button id="save">Guardar lição</button><output id="notes"></output></details>
   <details><summary>Som e hora mundial</summary><select id="zone"></select><output id="time"></output>
@@ -7605,7 +7605,7 @@ function gerar(){
    if(document.hidden||panel.style.display==='none')return;
    const date=new Date();
    el('time').textContent=date.toLocaleString('pt-BR',{timeZone:el('zone').value});
-   el('status').textContent=(state.paused?'Pausado':acts[state.activity])+' · '+planets[Math.floor(state.clock/13)%8]+' · '+visited.size+'/20 padrões · Experiência '+levelText()+(state.sim>0?' · Simulação visual de alerta':'');
+   el('status').textContent=(state.paused?'Pausado':acts[state.activity])+' · '+planets[Math.floor(state.clock/13)%8]+' · '+visited.size+'/20 padrões · Experiência '+levelText()+(state.sim>0?' · Alerta visual de teste':'');
    el('history').textContent=history.slice(0,8).join(' • ');card();
    if(auto&&++ticks%3===0&&cv.closest('details').open)gerar()
   },1000)
