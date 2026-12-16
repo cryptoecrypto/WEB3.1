@@ -329,21 +329,132 @@
   }
   return atlasOutput;
  }
+
+ // NANOGRAMA / NANOGRAMA2 — fontes originais para o MESMO projetor do cursor.
+ // Não injeta outro canvas, iframe ou enxame; só fornece geometrias ao GPU projector.
+ const nanoPath=scriptUrl?new URL("../../NANORAMA/NANOGRAMA.html",scriptUrl):null;
+ let nanoImages=null,nanoLoading=false,nanoError="",nanoPhoto=null,nanoPhotoId=-1;
+ let nano2Sequence=-1,nano2Cache=null;
+ function photoSample(img,id){
+   const canvas=root.document.createElement("canvas");
+   canvas.width=160;canvas.height=100;
+   const cx=canvas.getContext("2d",{willReadFrequently:true});
+   if(!cx)return null;
+   const scale=Math.min(160/img.naturalWidth,100/img.naturalHeight);
+   const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+   cx.clearRect(0,0,160,100);
+   cx.drawImage(img,(160-dw)/2,(100-dh)/2,dw,dh);
+   const rgba=cx.getImageData(0,0,160,100).data,pts=[];
+   for(let y=0;y<100;y++)for(let x=0;x<160;x++){
+     const i=(y*160+x)*4,r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+     // Mesmo critério cromático de NANOGRAMA: preservar só os pixels visíveis.
+     if(rgba[i+3]<128||(r+g+b)/3<8)continue;
+     pts.push([(x-79.5)/80,(49.5-y)/80,
+       "#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("")]);
+   }
+   return pts.length?{key:"nanograma:imagem:"+id,kind:"photo",exact:true,
+      file:"NANOGRAMA.html",label:"NANOGRAMA · IMAGEM "+(id+1)+"/15",points:pts}:null;
+ }
+ async function loadNanoImages(){
+   if(nanoImages||nanoLoading||!nanoPath)return;
+   nanoLoading=true;
+   try{
+     const response=await root.fetch(nanoPath,{cache:"force-cache"});
+     if(!response.ok)throw Error("NANOGRAMA HTTP "+response.status);
+     const html=await response.text(),images=[];
+     const re=/<img\s+id="f(\d+)"\s+src="(data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+)"/g;
+     let match;
+     while((match=re.exec(html))!==null){
+       const id=Number(match[1]);
+       if(id>=0&&id<15)images[id]=match[2];
+     }
+     if(images.filter(Boolean).length!==15)throw Error("15 imagens originais não encontradas");
+     nanoImages=images;
+   }catch(error){nanoError=String(error?.message||error);nanoImages=null}
+   finally{nanoLoading=false}
+ }
+ function nanoPhotoSource(elapsed){
+   if(!nanoImages){void loadNanoImages();return null}
+   const id=Math.floor(elapsed/68000)%15;
+   if(id!==nanoPhotoId){
+     nanoPhotoId=id;nanoPhoto=null;
+     const img=new root.Image();
+     img.onload=()=>{if(nanoPhotoId===id)try{nanoPhoto=photoSample(img,id)}catch(e){nanoError=String(e)}};
+     img.onerror=()=>{nanoError="Imagem NANOGRAMA "+id+" indisponível"};
+     img.src=nanoImages[id];
+   }
+   return nanoPhoto;
+ }
+ // Porta as 50 formas estáticas e 50 formas animadas do NANOGRAMA2
+ // para um atlas tridimensional único, sem instanciar a app React original.
+ function nano2Drawing(elapsed){
+   const sequence=Math.floor(elapsed/8000)%100;
+   if(sequence===nano2Sequence&&nano2Cache)return nano2Cache;
+   const engine=sequence+1,video=engine>50,m=(engine-1)%50;
+   const pts=[],count=3600,TAU=Math.PI*2,petals=3+m%8,turns=1+m%6*.5;
+   for(let i=0;i<count;i++){
+     const u=(i+.5)/count,a=u*TAU,t=u*TAU*turns,mode=m%10;
+     let x=0,y=0,rad=1;
+     if(!video){
+       if(mode===1){x=Math.pow(Math.sin(a),3);
+         y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16}
+       else if(mode===2){rad=.45+.55*Math.abs(Math.cos(a*2.5));x=Math.cos(a)*rad;y=Math.sin(a)*rad}
+       else if(mode===3){rad=.15+.85*u;x=Math.cos(t)*rad;y=Math.sin(t)*rad}
+       else if(mode===4){rad=.55+.4*Math.cos(a*petals);x=Math.cos(a)*rad;y=Math.sin(a)*rad}
+       else if(mode===5){x=((i*37)%32)/16-1;y=((i*53)%32)/16-1}
+       else if(mode===6){x=Math.cos(a)/(1+Math.sin(a)**2);y=Math.sin(a)*Math.cos(a)/(1+Math.sin(a)**2)}
+       else if(mode===7){rad=.82+.18*Math.sin(a*6+m);x=Math.cos(a)*rad;y=Math.sin(a)*rad}
+       else if(mode===8){rad=u*(.7+.3*Math.sin(a*3));x=Math.cos(a*3)*rad;y=Math.sin(a*3)*rad}
+       else if(mode===9){rad=.88+.12*Math.sin(a*3);x=Math.cos(a)*rad+.18;y=Math.sin(a)*rad}
+       else{x=Math.cos(t);y=Math.sin(t)}
+     }else{
+       if(mode===0){rad=.3+.6*Math.abs(Math.sin(u*3+m));x=Math.cos(a)*rad;y=Math.sin(a)*rad}
+       else if(mode===1){x=Math.cos(a)*.9+.1*Math.sin(u*9);y=Math.sin(a*2)*.5}
+       else if(mode===2){rad=.2+.7*u;x=Math.cos(a*3)*rad;y=Math.sin(a*3)*rad}
+       else if(mode===3){x=(u-.5)*1.8;y=Math.sin(u*12)*.55}
+       else if(mode===4){rad=.55+.35*Math.sin(u*6);x=Math.cos(a*5)*rad;y=Math.sin(a*5)*rad}
+       else if(mode===5){x=Math.cos(a)*(.7+.3*Math.sin(u*2));y=Math.sin(a)*(.7+.3*Math.cos(u*2))}
+       else if(mode===6){rad=Math.abs(Math.sin(u*Math.PI));x=Math.cos(a)*rad;y=Math.sin(a)*rad}
+       else if(mode===7){x=Math.sin(a*2)*.8+Math.cos(a)*.3;y=Math.cos(a*3)*.8}
+       else if(mode===8){x=Math.cos(a*4)*.85;y=Math.sin(a*4)*.85}
+       else{x=(u-.5)*1.6+.1*Math.sin(u*8);y=Math.cos(u*7)*.7}
+     }
+     const z=.14*Math.sin(a*3+mode)+.08*Math.cos(a*5+engine);
+     const hue=(engine*31+i*.19)%360,cc=(hue/60),chroma=.85,v=.99,xx=chroma*(1-Math.abs(cc%2-1));
+     const rgb=cc<1?[chroma,xx,0]:cc<2?[xx,chroma,0]:cc<3?[0,chroma,xx]:cc<4?[0,xx,chroma]:cc<5?[xx,0,chroma]:[chroma,0,xx];
+     const color="#"+rgb.map(n=>Math.round(255*(n+v-chroma)).toString(16).padStart(2,"0")).join("");
+     pts.push([x*.83,y*.83,z,color]);
+   }
+   nano2Sequence=sequence;
+   return nano2Cache={key:"nanograma2:motor:"+engine,kind:"atlas",
+     label:"NANOGRAMA2 · MOTOR "+engine+"/100",points:pts};
+ }
+ root.CRYPY_NANOGRAMA_CURSOR={
+   status:()=>({integrado:true,fonte:"NANOGRAMA.html + NANOGRAMA2.html",
+     imagensCarregadas:nanoImages?.filter(Boolean).length||0,
+     imagemAtual:nanoPhotoId+1,motorAtual:nano2Sequence+1,erro:nanoError}),
+   selecionarImagem:i=>{if(Number.isInteger(i)&&i>=0&&i<15){nanoPhotoId=-1;return true}return false}
+ };
+
  function proSource(elapsed){
-  const cycle=elapsed%52000,modelStep=Math.floor(elapsed/8000);
+  // Primeiros dois turnos: desenhos NANOGRAMA, depois ciclo histórico sem perdas.
+  const cycle=elapsed%68000,legacy=cycle-16000,modelStep=Math.floor(elapsed/8000);
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
-  if(cycle<12000){return treeMode(cycle);
-  }else if(cycle<20000){
+  if(cycle<8000){const n=nanoPhotoSource(elapsed);if(n)return n;
+  }else if(cycle<16000){return nano2Drawing(elapsed);
+  }
+  if(cycle>=16000&&legacy<12000){return treeMode(legacy);
+  }else if(cycle>=16000&&legacy<20000){
    void loadAlbum();
    if(albumPro)return albumPro;
-  }else if(cycle<44000){
-   const key=["BTC","ETH","USDT"][Math.floor((cycle-20000)/8000)];
+  }else if(cycle>=16000&&legacy<44000){
+   const key=["BTC","ETH","USDT"][Math.floor((legacy-20000)/8000)];
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
    void loadToken(key);
   }
-  if(cycle>=44000){const a=atlasDrawing(Math.floor(elapsed/52000));if(a)return a}
+  if(cycle>=60000){const a=atlasDrawing(Math.floor(elapsed/68000));if(a)return a}
   const model=modelStep%13;
   if(proModel!==model){proModel=model;proMesh=mesh(model)}
   return {key:"geometria:"+model,kind:"mesh",points:proMesh};
