@@ -6,6 +6,9 @@ import re
 import sys
 
 ROOT, ART = map(Path, sys.argv[1:])
+totp_ui = Path(__file__).with_name("member-totp.js").read_text(encoding="utf-8")
+if "</script" in totp_ui.lower():
+    raise SystemExit("O módulo de autenticação não pode encerrar o script da HOME.")
 data = ROOT.read_bytes().decode("utf-8")
 source = ART.read_bytes()
 image = re.search(rb'<img\s+src="(data:image/jpeg;base64,[A-Za-z0-9+/=]+)"', source)
@@ -58,6 +61,11 @@ html:not([data-crypy-entry-ready]) #member-google:not(:empty){
   width:min(100%,340px);padding:14px 8px;box-sizing:border-box;
   border:1px solid #00ff78;border-radius:16px;background:#050505;display:grid;justify-items:center;
 }
+#member-box #crypy-totp-challenge{float:none;display:grid;gap:10px;width:min(100%,340px);padding:14px;border:1px solid #00ff78;border-radius:12px;background:#090f0a}
+#crypy-totp-challenge input,#crypy-totp-settings input{box-sizing:border-box;width:100%;padding:9px;color:#fff;background:#080c0b;border:1px solid #6a8381;border-radius:6px;font:inherit}
+#crypy-totp-settings :is(.crypy-totp-controls,form){display:grid;gap:7px}
+#crypy-totp-settings :is(p,label,button){margin:0;font-size:11px}
+#crypy-totp-settings .crypy-totp-secret,#crypy-totp-settings .crypy-totp-recovery{display:block;overflow-wrap:anywhere;color:#ffe4e6;background:#170a0c;padding:7px;border-radius:5px}
 #crypy-entry-no-js{position:fixed;inset:0;padding:24px;color:white;background:black;z-index:2147483647}
 </style>
 <script>if(window.top!==window.self)document.documentElement.setAttribute('data-crypy-entry-ready','');</script>
@@ -97,6 +105,27 @@ once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelec
      "    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);if(isEntry)begin();else box.close();}")
 once("  begin();\n})();\n</script>\n<div class=\"layout\">",
      "  refreshEntry();\n  begin();\n})();\n</script>\n<div class=\"layout\">")
+
+# Inject the small interface into the existing login closure so it reuses the
+# verified session and does not ship a second Google SDK or any shared key.
+once("  async function api(path, data={}) {",
+     totp_ui + """
+  const totp = createMemberTotp(api, byId, data=>{display(data);if(box.open)box.close();}, begin);
+  async function api(path, data={}) {""")
+once("    if(!res.ok) throw new Error(result.error || 'A entrada está indisponível.');",
+     """    if(!res.ok) {
+      const error=new Error(result.error || 'A entrada está indisponível.');
+      error.status=res.status;error.code=result.code;
+      throw error;
+    }""")
+once("    refreshEntry();\n    if(account) expiry=setTimeout",
+     "    refreshEntry();\n    void totp.syncSettings(account);\n    if(account) expiry=setTimeout")
+once("    const checkingAtEntry=isEntry && !account;",
+     "    totp.clearChallenge();\n    const checkingAtEntry=isEntry && !account;")
+once("            display(await api('google',{credential:response.credential,nonce:info.nonce}));",
+     """            const result=await api('google',{credential:response.credential,nonce:info.nonce});
+            if(result?.mfaRequired===true){totp.showChallenge(result.challenge);return;}
+            display(result);""")
 
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)
