@@ -425,6 +425,7 @@
    "body.crypy-conteudo-aberto #root,"+
    "body.crypy-conteudo-aberto #root-beev13,"+
    "body.crypy-conteudo-aberto #beesBox{display:none!important}"+
+   "body.crypy-conteudo-aberto canvas:not(#nano-hologram-pro){display:none!important}"+
    "body.crypy-conteudo-aberto main>iframe#view{height:calc(100vh - 8px)!important;min-height:calc(100vh - 8px)}";
   doc.head.appendChild(style);
   function sync(){
