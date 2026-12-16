@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRYPY NEWS | Binance Square</title><style>
+:root{color-scheme:dark;--gold:#f0b90b;--green:#34e7a1}*{box-sizing:border-box}body{margin:0;background:#080b10;color:#eef2f6;font:16px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px}header{border-bottom:1px solid #343b44;padding:16px 0 24px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:.04em;margin:10px 0;color:var(--green)}.brand{color:var(--gold);font-weight:700;letter-spacing:.13em}p{line-height:1.6}button,a{color:var(--gold)}button{background:#161b23;border:1px solid #46515e;border-radius:8px;padding:10px 15px;cursor:pointer}article{padding:20px;border:1px solid #303946;border-radius:12px;margin:14px 0;background:#10151d}article p{white-space:pre-wrap;overflow-wrap:anywhere}time,#status{color:#a8b4c2;font-size:14px}a{overflow-wrap:anywhere}h2{font-size:20px}
+</style></head><body><main><header><a href="../../index.html" id="back">Voltar à HOME</a><p class="brand">BINANCE SQUARE • WEB3.1</p><h1>CRYPY NEWS</h1><p>Espelho das publicações confirmadas pelo motor da Colmeia. O conteúdo original é preservado.</p><button id="refresh" type="button">Atualizar</button></header><p id="status" role="status" aria-live="polite">Consultando o feed…</p><section id="feed" aria-label="Publicações"></section></main><script>
+'use strict';
+const endpoint='https://baby-site-auth-production.up.railway.app/api/news/binance-square';
+const feed=document.getElementById('feed'),status=document.getElementById('status');
+let busy=false;
+function render(posts){
+ const fragment=document.createDocumentFragment();
+ for(const post of posts){
+  const article=document.createElement('article'), title=document.createElement('h2'), text=document.createElement('p'), time=document.createElement('time');
+  title.textContent=post.title||'Publicação Binance Square';text.textContent=post.text;time.textContent=new Date(post.mirroredAt).toLocaleString('pt-BR');article.append(title,time,text);
+  try{const u=new URL(post.link);if(u.protocol==='https:'&&(u.hostname==='binance.com'||u.hostname.endsWith('.binance.com'))){const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.textContent='Ver publicação original na Binance';article.append(a);}}catch{}
+  fragment.append(article);
+ }
+ feed.replaceChildren(fragment);
+}
+async function refresh(){
+ if(busy)return;busy=true;
+ try{const r=await fetch(endpoint,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!data.ok||!Array.isArray(data.posts))throw Error('Resposta inválida');render(data.posts);status.textContent=data.posts.length?data.posts.length+' publicação(ões) confirmada(s).':'Nenhuma publicação confirmada pelo motor ainda.';}
+ catch{status.textContent='Feed indisponível. Nenhuma notícia foi inventada.';}finally{busy=false;}
+}
+document.getElementById('refresh').addEventListener('click',refresh);
+refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
+</script></body></html>
