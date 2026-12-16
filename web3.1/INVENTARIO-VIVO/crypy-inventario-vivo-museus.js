@@ -22,8 +22,8 @@
   var section = document.createElement("section");
   section.id = "crypy-arvore-vida-gallery";
   section.innerHTML = '<div class="av-wrap"><h2>ÁRVORE DA VIDA — ACERVO VISUAL</h2>' +
-    '<p class="av-sub">Inventário Vivo CRYPY · Bloco 01 Museus. Arquivos originais preservados, nomes das duplicatas pesquisáveis sem repetir a imagem. Foto nova na Árvore é absorvida automaticamente. Identificação visual de personagens permanece pendente até confirmação.</p>' +
-    '<div class="av-controls"><input id="av-search" type="search" placeholder="Buscar por nome do arquivo ou identificador" aria-label="Buscar fotos">' +
+    '<p class="av-sub">Inventário Vivo CRYPY · Bloco 01 Museus. Arquivos originais preservados, nomes das duplicatas pesquisáveis sem repetir a imagem. Foto nova na Árvore é absorvida automaticamente. A leitura dos pixels mostra dimensões, orientação e cores. Nomes só aparecem quando há uma referência; fotos sem referência ficam sem identificação.</p>' +
+    '<div class="av-controls"><input id="av-search" type="search" placeholder="Buscar arquivo, personagem ou orientação" aria-label="Buscar fotos">' +
     '<button id="av-prev" type="button">← Anterior</button><button id="av-next" type="button">Próximas fotos →</button>' +
     '<button id="av-shuffle" type="button">Embaralhar</button><button id="av-pause" type="button">Pausar rotação</button>' +
     '<span class="av-count" id="av-count">Consultando inventário vivo…</span></div>' +
@@ -37,7 +37,7 @@
 
   var cfg = PADRAO, albumBase = new URL(PADRAO.albumBase, window.location.href);
   var all = [], fileCount = 0, filtered = [], order = [], cursor = 0, paused = false, timer = null, cycle = 1;
-  var totalNaPasta = null, fonte = "catálogo";
+  var totalNaPasta = null, fonte = "catálogo", leitura = null;
 
   function shuffled(items) {
     var a = items.slice();
@@ -50,7 +50,8 @@
   function reset() {
     var q = search.value.trim().toLowerCase();
     filtered = all.filter(function (x) {
-      return !q || ([x.file, x.id].concat(x.aliases || []).join(" ")).toLowerCase().indexOf(q) >= 0;
+      var p = x.visual || {};
+      return !q || [x.file,x.id,p.orientacao,p.correspondencia?.rotulo].concat(p.textoDetectado || [],x.aliases || []).join(" ").toLowerCase().indexOf(q) >= 0;
     });
     order = shuffled(filtered); cursor = 0; cycle = 1; render();
   }
@@ -71,11 +72,36 @@
       name.textContent = item.id + " · " + item.file;
       var label = document.createElement("p"); label.className = "av-state";
       label.textContent = item.origem === "pasta-viva"
-        ? "FOTO NOVA ABSORVIDA · ACERVO · identificação visual pendente"
+        ? "FOTO NOVA ABSORVIDA · ACERVO"
         : (item.duplicateOf
-          ? "DUPLICATA PRESERVADA · identificação visual pendente"
-          : "ARQUIVO CATALOGADO · identificação visual pendente");
-      meta.append(name, label); card.append(img, meta); grid.appendChild(card);
+          ? "DUPLICATA PRESERVADA"
+          : "ARQUIVO CATALOGADO");
+      var visual = document.createElement("p");
+      visual.className = "av-sub av-visual";
+      visual.style.margin = "7px 0 2px";
+      var v = item.visual;
+      if (v) {
+        var ref = v.correspondencia;
+        var dimension = v.largura + " × " + v.altura + " · " + v.orientacao;
+        visual.textContent = (ref ? ref.rotulo + " · " +
+          (ref.metodo === "referencia-nomeada" ? "referência do álbum" : "correspondência visual revisada") + " · " :
+          "Sem identidade confirmada · ") + dimension +
+          (v.textoDetectado?.length ? " · Texto visível: " + v.textoDetectado.join(", ") : "");
+        visual.title = ref ? "Referência: " + ref.referencia : "Análise de pixels sem atribuir personagem.";
+        var palette = document.createElement("span");
+        palette.setAttribute("aria-label", "Cores predominantes");
+        (v.paleta || []).filter(function (c) { return /^#[0-9a-f]{6}$/i.test(c); }).forEach(function (c) {
+          var chip = document.createElement("span");
+          chip.title = c;
+          chip.style.cssText = "display:inline-block;width:12px;height:12px;border-radius:3px;margin:4px 4px 0 0;border:1px solid #fff5;background:" + c;
+          palette.appendChild(chip);
+        });
+        meta.append(name,label,visual,palette);
+      } else {
+        visual.textContent = "Leitura visual pendente";
+        meta.append(name,label,visual);
+      }
+      card.append(img, meta); grid.appendChild(card);
     });
     count.textContent = all.length + " fotos únicas · " + fileCount + " arquivos catalogados" +
       (totalNaPasta !== null ? " / " + totalNaPasta + " na pasta" : "") +
@@ -146,7 +172,16 @@
     }).catch(function () { return null; }).then(function (inv) {
       // 2) Catálogo detalhado da Árvore (registro por foto, ids oficiais).
       var catalogoUrl = new URL(cfg.catalogo, albumBase);
-      return buscarJson(catalogoUrl.href).then(function (data) {
+      var resultUrl = new URL("reconhecimento-visual.json?v=arvore-pixels-1", albumBase);
+      var visualController = new AbortController();
+      var visualTimeout = setTimeout(function () { visualController.abort(); }, 6500);
+      var visualPromise = fetch(resultUrl.href, { cache: "no-cache", signal: visualController.signal })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (doc) { return doc?.versao === 1 && doc.porBlob ? doc : null; })
+        .catch(function () { return null; })
+        .finally(function () { clearTimeout(visualTimeout); });
+      return Promise.all([buscarJson(catalogoUrl.href),visualPromise]).then(function (loaded) {
+        var data = loaded[0]; leitura = loaded[1];
         var itens = Array.isArray(data.items) ? data.items : [];
         itens.forEach(function (it) { it.origem = "catalogo"; });
         return { inv: inv, itens: itens, duplicatas: data.duplicateEntries || 0 };
@@ -201,7 +236,8 @@
           }
           byContent.set(key, Object.assign({}, it, {
             url: new URL(encodeURIComponent(it.file), albumBase).href,
-            aliases: []
+            aliases: [],
+            visual: it.gitBlobSha ? leitura?.porBlob[it.gitBlobSha] || null : null
           }));
         });
         fileCount = originals.length;
@@ -211,20 +247,30 @@
             id: it.id, name: it.file.replace(/\.[^.]+$/, ""), gitBlobSha: it.gitBlobSha,
             aliases: [it.id, it.file].concat(it.aliases), src: it.url,
             group: "ÁRVORE DA VIDA", tags: ["ÁRVORE DA VIDA", "ACERVO"], era: "Árvore da Vida",
-            confidence: null, note: "Foto catalogada. Identidade visual não atribuída."
+            confidence: null, visual: it.visual,
+            note: it.visual?.correspondencia ?
+              it.visual.correspondencia.rotulo + " · " + (it.visual.correspondencia.metodo === "referencia-nomeada" ?
+                "Referência nomeada no álbum" : "Correspondência revisada com referência do álbum") :
+              it.visual ? "Imagem analisada por pixels · sem identidade confirmada" : "Leitura visual pendente"
           };
         });
         window.CRYPY_INVENTARIO_VIVO = {
           bloco: "01-museus", reconhecidas: fileCount, totalNaPasta: totalNaPasta,
           fotosUnicas: colecao.length, fotosNovasAbsorvidas: novas, fonte: fonte,
-          itens: originals, colecao: colecao
+          itens: originals, colecao: colecao,
+          leituraVisual: {
+            imagensAnalisadas: colecao.filter(function (x) { return !!x.visual; }).length,
+            referencias: colecao.filter(function (x) { return x.visual?.correspondencia?.metodo === "referencia-nomeada"; }).length,
+            correspondencias: colecao.filter(function (x) { return x.visual?.correspondencia?.metodo === "composicao-correspondente"; }).length
+          }
         };
         window.dispatchEvent(new CustomEvent("crypy:arvore-acervo"));
         reset();
         status.dataset.fixo = "1";
         status.textContent = fileCount + " arquivos catalogados · " + colecao.length +
           " fotos únicas · " + (fileCount - colecao.length) +
-          " cópias preservadas, sem repetição na exibição. Identificação visual pendente. Fonte: " + fonte + ".";
+          " cópias preservadas, sem repetição. " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.imagensAnalisadas +
+          " imagens analisadas por pixels. Fonte: " + fonte + ".";
         if (!paused) timer = setInterval(advance, (cfg.rotacaoSegundos || 15) * 1000);
       });
     }).catch(function (error) {
