@@ -40,6 +40,7 @@ jobs:
             /index.html
             /LOGUIN WEB3.1.html
             /.github/scripts/prepare-home-login.py
+            /.github/scripts/member-totp.js
             /CNAME
             /assets/
             /web3.1/assets/
