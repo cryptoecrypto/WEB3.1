@@ -198,7 +198,10 @@
    folder.append(title,body);
    return {folder:folder,body:body};
   }
+  var catalogApplied=false;
   function applyCatalog(doc){
+   if(catalogApplied)return;
+   catalogApplied=true;
    var ids=["infinyt","nft","cores","academy","biografia","news","museu","market","games","social","baby","whitepaper","contato"];
    var names=["CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY","BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE","CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.","WHITE PAPER / CRYPY COIN","CONTATO"];
    var newGreen=document.createElement("nav");newGreen.id="green-folder-tree";newGreen.setAttribute("aria-label","13 pastas do menu");
