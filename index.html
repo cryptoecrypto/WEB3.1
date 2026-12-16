@@ -9,7 +9,9 @@
 #red-configuration summary{cursor:pointer;border:1px solid #874046;border-radius:6px;padding:6px 7px;background:#351016;color:#ffe4e6;font:600 11px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
 #red-configuration select{display:block;width:100%;margin:5px 0;padding:6px;border:1px solid #874046;border-radius:6px;background:#170a0c;color:#fff;font:500 11px/1.3 system-ui,sans-serif}
 #red-configuration details>.box-body{padding:5px 0 0}
-#red-configuration [hidden]{display:none!important}
+#red-configuration [hidden],.mirror-right .blue-tree [hidden]{display:none!important}
+#red-configuration label{display:block;font-size:11px;margin:6px 0;text-transform:uppercase}
+#red-configuration summary:focus-visible,#red-configuration select:focus-visible{outline:2px solid #ff9d9d;outline-offset:2px}
 *{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
 header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center}
 header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-spacing:2px}
@@ -367,13 +369,19 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <aside>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>páginas da colmeia</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 8</h3><span>+</span></div><div class="box-body" id="social"></div></section>
 <section id="red-configuration" class="box">
 <div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div>
 <div class="box-body">
-<details open><summary>Tema da Colmeia</summary><div id="themeMenu" data-crypy-tema-seletor></div></details>
-<div id="red-bee-settings"></div>
+<details><summary>Aparência da Colmeia</summary>
+  <div id="themeMenu" data-crypy-tema-seletor></div>
+  <label>Fonte<select data-portal-setting="font"><option value="">Original</option><option value="system">Sistema</option><option value="serif">Serifada</option><option value="mono">Monoespaçada</option></select></label>
+  <label>Cor de destaque<select data-portal-setting="accent"><option value="">Do tema atual</option><option value="gold">Dourada</option><option value="cyan">Ciano</option><option value="violet">Violeta</option></select></label>
+  <label>Animações de navegação<select data-portal-setting="motion"><option value="">Padrão</option><option value="reduce">Reduzidas</option></select></label>
+  <label>Cursor da interface<select data-portal-setting="cursor"><option value="">Padrão</option><option value="crosshair">Mira</option><option value="large">Alta visibilidade</option></select></label>
+  <label>Layout do conteúdo<select data-portal-setting="layout"><option value="">Largura total</option><option value="center">Centralizado</option></select></label>
+</details>
+<div id="red-general-settings"></div>
 <details id="red-page-settings" hidden><summary>Ajustes da página aberta</summary><div class="box-body"></div></details>
 </div></section>
 </aside>
@@ -4201,7 +4209,7 @@ Error generating stack: `+u.message+`
 
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null; if(a){e.preventDefault(); e.stopPropagation(); return false;}},true);
 const view=document.getElementById('view');
-function showBees(){window.dispatchEvent(new Event('crypy:open-bee-skills'));document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:'smooth'});}
+function showBees(){closeSideMenusAfterSelection();window.dispatchEvent(new Event('crypy:open-bee-skills'));document.getElementById('beesBox').style.display='block'; document.getElementById('beesBox').scrollIntoView({behavior:window.CRYPY_CONFIG_PORTAL?.scrollBehavior()||'smooth'});}
 function closeSideMenusAfterSelection(){
   document.querySelectorAll('.layout > aside').forEach(panel=>{
     panel.classList.add('mobile-collapsed');
@@ -4222,7 +4230,7 @@ function findMenuBox(id){
   const side=el.closest('aside');
   const toggle=side?.querySelector('.mobile-menu-toggle');
   if(toggle && !side.classList.contains('mobile-expanded') && getComputedStyle(toggle).display!=='none') toggle.click();
-  if(box){box.classList.add('open');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+  if(box){box.classList.add('open');box.scrollIntoView({behavior:window.CRYPY_CONFIG_PORTAL?.scrollBehavior()||'smooth',block:'nearest'});}
 }
 function showDestinationNotice(label,description){
   const doc=document.implementation.createHTMLDocument(label);
@@ -4365,7 +4373,7 @@ indexPages.forEach(([label,src])=>{
   const button=document.createElement('button');button.type='button';button.dataset.src=src;
   button.textContent=label;button.addEventListener('click',()=>openInside(src));nav.appendChild(button);
 });
-const social=[["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPY-BEE","web3.1/CRYPY-BEE/COMEIA-BEE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"]];
+const social=[["CRYPY-CONECT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY-CONECT/CRYPY-CONECT.html"],["CRYPY-LAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/03-CRYPY-LAND/CRYPY-LAND-VIVO-COMPLETO.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["BABY LIVE","web3.1/BABY-IA/BABY LIVE.html"],["CRYPYKUT","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/01-CRYPYKUT/CRYPYKUT-HOME.html"],["CRYPY QUEEN","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/CRYPY%20QUEEN/CRYPY%20QUEEN.html"],["BLOCKLAND","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/BLOCKLAND-BANK/BLOCKLAND.html"],["CRYPY-SHOTS","https://github.com/cryptoecrypto/LUCY-DEFENDER/blob/main/CRYPY-SOCIAL/02-CRYPY-SHOTS/01-feed-para-voce.html"]];
 const se=document.getElementById('social');
 social.forEach(([label,src],i)=>{
   const button=document.createElement('button');button.type='button';button.dataset.src=src;
@@ -4601,7 +4609,9 @@ const blueFolders = [
 ];
 function addBlueBranches(items,parent,depth){
   for(const [label,target] of items){
-    if(Array.isArray(target)){
+    if(typeof target==='function' && label==='Ajustes da página aberta'){
+      target(parent);
+    }else if(Array.isArray(target)){
       const folder=document.createElement('details');
       folder.open=depth===0 || (depth===1 && label==='Colmeia e enxame');
       const title=document.createElement('summary');
@@ -4615,87 +4625,165 @@ function addBlueBranches(items,parent,depth){
       const button=document.createElement('button');
       button.type='button';
       button.textContent=label;
-      button.dataset.src=target;
-      button.addEventListener('click',()=>openInside(target));
+      if(typeof target==='function')button.addEventListener('click',target);
+      else{button.dataset.src=target;button.addEventListener('click',()=>openInside(target));}
       parent.append(button);
     }
   }
 }
-// Central de configuração única no portal. Controles de cada página continuam no próprio documento.
+// R: preferências gerais. B: páginas e ajustes de Bee/Quantum.
 {
   const config=document.getElementById('red-configuration');
   const themes=config.querySelector('#themeMenu');
   const pageFolder=config.querySelector('#red-page-settings');
   const pageMount=pageFolder.querySelector('.box-body');
-  const blueBee=blueFolders.find(([label])=>label==='Bee')[1];
-  const settingsIndex=blueBee.findIndex(([label])=>label==='Configurações');
-  const [[,branches]]=blueBee.splice(settingsIndex,1);
-  // Os dois grupos de ajuste já aparecem na lista dos 13 grupos.
-  branches[0][1]=branches[0][1].filter(([,route])=>route==='GRUPO-CONFIG.html');
-  branches.push(['BABY I.A.',[
+  const bee=blueFolders.find(([label])=>label==='Bee')[1];
+  const quantum=blueFolders.find(([label])=>label==='Quantum')[1];
+  const beeSettings=bee.find(([label])=>label==='Configurações')[1];
+  // Os grupos 1 e 4 já estão na lista de 13 grupos.
+  beeSettings[0][1]=beeSettings[0][1].filter(([,route])=>route==='GRUPO-CONFIG.html');
+  // O painel de grupos é Bee; a auto-configuração de BABY e do esquadrão é geral.
+  addBlueBranches([['BABY I.A.',[
     ['Auto-configuração', 'web3.1/BABY-IA/auto-config.html'],
     ['Auto-configuração do esquadrão', 'web3.1/BABY-IA/esquadrao-auto-config.html']
-  ]]);
-  addBlueBranches(branches,config.querySelector('#red-bee-settings'),1);
+  ]]],config.querySelector('#red-general-settings'),1);
+  bee[0][1].unshift(['Ver as 13 abelhas no final',showBees]);
+  beeSettings.push(['Ajustes da página aberta',(parent)=>contextFolder(parent,'blue-bee-page-settings')]);
+  quantum.push(['Ajustes da página aberta',(parent)=>contextFolder(parent,'blue-quantum-page-settings')]);
+  function contextFolder(parent,id){
+    const folder=document.createElement('details'), label=document.createElement('summary'), body=document.createElement('div');
+    folder.id=id;folder.hidden=true;label.textContent='Ajustes da página aberta';
+    body.className='box-body blue-branch';folder.append(label,body);parent.append(folder);
+  }
 
   window.CRYPY_CONFIG_PORTAL={owns(frame){return frame===view && !!themes.querySelector('select.crypy-tema-select')}};
-  const controls=[
-    ['crypy-settings-open','crypy-settings-panel','Central de ajustes da página'],
-    ['crypy-rgb-quantum-toggle','crypy-rgb-quantum-panel','RGB Quantum da página'],
-    ['crypy-nanobot-toggle','crypy-nanobot-panel','Abelhas e cursores da página']
-  ];
-  let observed,frameDoc,tick=0;
+  const key='crypy-portal-appearance-v1';
+  const values={
+    font:{system:'system-ui, sans-serif',serif:'Georgia, serif',mono:'ui-monospace, monospace'},
+    accent:{gold:'#ffd166',cyan:'#54e4ff',violet:'#c89cff'},
+    motion:{reduce:true},cursor:{crosshair:'crosshair',large:'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2732%27 height=%2732%27%3E%3Cpath d=%27M3 2v25l7-6 5 9 5-3-5-9 10-1Z%27 fill=%27white%27 stroke=%27black%27 stroke-width=%272%27/%3E%3C/svg%3E") 3 2, auto'},
+    layout:{center:true}
+  };
+  const selects=[...config.querySelectorAll('[data-portal-setting]')];
+  const options={};
+  function load(){
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+    for(const select of selects){
+      const name=select.dataset.portalSetting;
+      const value=saved?.[name];
+      select.value=options[name]=Object.hasOwn(values[name],value)?value:'';
+    }
+  }
+  function style(d,css){
+    if(!d?.head)return;
+    let node=d.getElementById('crypy-appearance-runtime');
+    if(!node){node=d.createElement('style');node.id='crypy-appearance-runtime';d.head.append(node);}
+    if(node.textContent!==css)node.textContent=css;
+  }
   function child(){
     try{return view.contentDocument?.body ? view.contentDocument : null}catch{return null}
   }
+  function applyAppearance(){
+    const font=values.font[options.font],accent=values.accent[options.accent],cursor=values.cursor[options.cursor];
+    const webStyle=[
+      font?'body, body :is(p,h1,h2,h3,h4,h5,h6,label,button,summary,input,select,textarea,a){font-family:'+font+' !important}':'',
+      accent?'::selection{background:'+accent+';color:#080808} :focus-visible{outline-color:'+accent+' !important}':'',
+      cursor?'html, body{cursor:'+cursor+'}':'',
+      options.motion?'html{scroll-behavior:auto !important} :is(nav,header,aside) :is(button,a,summary){transition:none !important;animation:none !important}':''
+    ].join('\n');
+    const portalStyle=[
+      accent?'#green-menu-header h1{color:'+accent+'}':'',
+      options.layout?'@media(min-width:901px){.layout>main>#view{max-width:1040px;align-self:center}}':'',
+      options.motion?'body>.layout>aside{transition:none !important}':''
+    ].join('\n');
+    style(document,webStyle+'\n'+portalStyle);style(child(),webStyle);
+  }
+  function scrollBehavior(){return options.motion?'instant':'smooth'}
+  window.CRYPY_CONFIG_PORTAL.scrollBehavior=scrollBehavior;
+  load();applyAppearance();
+  for(const select of selects)select.addEventListener('change',()=>{
+    options[select.dataset.portalSetting]=select.value;
+    try{localStorage.setItem(key,JSON.stringify(options))}catch{}
+    applyAppearance();
+  });
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null){load();applyAppearance();}});
+
+  let observed,tick=0;
   function syncTheme(){
     const w=child()?.defaultView;
     const id=window.CRYPY_TEMAS?.current();
     if(id && w?.CRYPY_TEMAS && w.document.documentElement.dataset.crypyTema!==id)w.CRYPY_TEMAS.apply(id);
   }
-  function hide(node){if(node && !node.hidden)node.hidden=true}
+  const sections=[
+    ['fonts','Fonte desta página','red'],
+    ['evolution','Comando da Colmeia','red'],
+    ['rgb','RGB Quantum da página','quantum'],
+    ['bees','Abelhas e cursor do enxame','bee']
+  ];
+  function mounts(){
+    const b=document.getElementById('blue-bee-page-settings'),q=document.getElementById('blue-quantum-page-settings');
+    return {red:[pageFolder,pageMount],bee:[b,b?.querySelector('.blue-branch')],quantum:[q,q?.querySelector('.blue-branch')]};
+  }
+  function addContext(side,id,label,open){
+    const [folder,mount]=mounts()[side];
+    if(!mount)return false;
+    if(![...mount.children].some(node=>node.dataset.adjustOrigin===id)){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;button.dataset.adjustOrigin=id;
+      button.addEventListener('click',()=>{open(child());closeSideMenusAfterSelection()});
+      mount.append(button);
+    }
+    folder.hidden=false;return true;
+  }
   function inspectFrame(){
     const d=child();
     if(!d)return;
-    const themeReady = !!themes.querySelector('select.crypy-tema-select');
-    if(themeReady && d.defaultView.CRYPY_TEMAS){
+    if(themes.querySelector('select.crypy-tema-select') && d.defaultView.CRYPY_TEMAS){
       d.getElementById('crypy-tema-flutuante')?.remove();
       d.querySelectorAll('[data-crypy-tema-seletor] select.crypy-tema-select').forEach(node=>node.remove());
       syncTheme();
     }
-    const hub=d.getElementById('crypy-settings-panel');
-    for(const [id,panel,label] of controls){
-      const trigger=d.getElementById(id), surface=d.getElementById(panel);
-      if(!trigger || !surface || (panel!=='crypy-settings-panel' && hub?.contains(surface)))continue;
-      if(!pageMount.querySelector('[data-adjust-origin="'+id+'"]')){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=label;button.dataset.adjustOrigin=id;
-        button.addEventListener('click',()=>{
-          const current=child()?.getElementById(id);
-          if(current){current.click();closeSideMenusAfterSelection()}
-        });
-        pageMount.append(button);
-      }
-      hide(trigger);
+    const hub=d.getElementById('crypy-settings-panel'), trigger=d.getElementById('crypy-settings-open');
+    if(hub && trigger){
+      const known=sections.filter(([id])=>hub.querySelector('[data-settings-item="'+id+'"]'));
+      const exposed=[...hub.querySelectorAll('[data-settings-item]')].every(node=>node.dataset.settingsItem==='themes'||known.some(([id])=>id===node.dataset.settingsItem));
+      if(known.length && exposed && known.map(([id,label,side])=>addContext(side,id,label,current=>{
+        const panel=current?.getElementById('crypy-settings-panel');
+        const leaf=panel?.querySelector('[data-settings-item="'+id+'"]');
+        const currentTrigger=current?.getElementById('crypy-settings-open');
+        if(!leaf||!currentTrigger)return;
+        if(currentTrigger.getAttribute('aria-expanded')!=='true')currentTrigger.click();
+        leaf.click();
+        panel.dataset.portalSection=id;
+      })).every(Boolean))trigger.hidden=true;
     }
-    pageFolder.hidden=!pageMount.childElementCount;
+    for(const [id,panel,label,side] of [
+      ['crypy-rgb-quantum-toggle','crypy-rgb-quantum-panel','RGB Quantum da página','quantum'],
+      ['crypy-nanobot-toggle','crypy-nanobot-panel','Abelhas e cursor do enxame','bee']
+    ]){
+      const button=d.getElementById(id), surface=d.getElementById(panel);
+      if(!button||!surface||hub?.contains(surface))continue;
+      if(addContext(side,id,label,current=>current?.getElementById(id)?.click()))button.hidden=true;
+    }
   }
   function connect(){
     observed?.disconnect();clearTimeout(tick);tick=0;
-    pageMount.replaceChildren();pageFolder.hidden=true;
-    frameDoc=child();
-    if(!frameDoc)return;
-    const css=frameDoc.createElement('style');
-    css.textContent='#crypy-settings-open[hidden],#crypy-rgb-quantum-toggle[hidden],#crypy-nanobot-toggle[hidden]{display:none!important}';
-    frameDoc.head.append(css);
+    for(const [folder,mount] of Object.values(mounts()))if(mount){mount.replaceChildren();folder.hidden=true;}
+    const d=child();
+    if(!d)return;
+    applyAppearance();
+    const css=d.createElement('style');
+    css.textContent='#crypy-settings-open[hidden],#crypy-rgb-quantum-toggle[hidden],#crypy-nanobot-toggle[hidden]{display:none!important} #crypy-settings-panel[data-portal-section] #crypy-settings-tree{display:none!important} #crypy-settings-panel[data-portal-section] #crypy-settings-layout{grid-template-columns:minmax(0,1fr)!important}';
+    d.head.append(css);
     inspectFrame();
-    const seek='#crypy-tema-flutuante,select.crypy-tema-select,#crypy-settings-open,#crypy-settings-panel,#crypy-rgb-quantum-toggle,#crypy-nanobot-toggle,#crypy-rgb-quantum-panel,#crypy-nanobot-panel';
+    const seek='#crypy-tema-flutuante,select.crypy-tema-select,#crypy-settings-open,#crypy-settings-panel,[data-settings-item],#crypy-rgb-quantum-toggle,#crypy-nanobot-toggle,#crypy-rgb-quantum-panel,#crypy-nanobot-panel';
     observed=new MutationObserver(records=>{
       if(!tick && records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(seek)||n.querySelector(seek))))){
         tick=setTimeout(()=>{tick=0;inspectFrame()},80);
       }
     });
-    observed.observe(frameDoc.body,{childList:true,subtree:true});
+    observed.observe(d.body,{childList:true,subtree:true});
   }
   view.addEventListener('load',connect);
   themes.addEventListener('change',syncTheme);
