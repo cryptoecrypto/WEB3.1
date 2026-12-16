@@ -41,7 +41,7 @@
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
    if(!albumFiles.length){
-    const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base));
+    const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base),{cache:"force-cache"});
     if(!response.ok)throw Error("catalogo");
     const catalog=await response.json();
     albumFiles=Array.from(new Set(catalog.items.filter(v=>v&&!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file)));
@@ -60,7 +60,7 @@
    const scale=Math.min(160/img.naturalWidth,100/img.naturalHeight);
    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
    ctx.drawImage(img,(160-w)/2,(100-h)/2,w,h);
-   const pixels=ctx.getImageData(0,0,160,100).data,points=[],photo=[];
+   const pixels=ctx.getImageData(0,0,160,100).data,photo=[];
    for(let i=0;i<16000;i++){
     const k=i*4;
     if(pixels[k+3]<128)continue;
@@ -68,11 +68,7 @@
     // Escala uniforme nos dois eixos: forma e proporcao fieis a foto original.
     photo.push([(i%160-79.5)/80,(49.5-Math.floor(i/160))/80,color]);
    }
-   for(let i=0;i<6000;i++){
-    const src=photo.length?photo[Math.floor(i*photo.length/6000)]:[0,0,"#000000"];
-    points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,src[2]]);
-   }
-   albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
+   ++albumId; // albumFrame do feed antigo nao e mais construido (performance)
    if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,
     label:"Árvore da Vida · espelho exato · "+file};
    albumNext=now()+8000;
@@ -519,7 +515,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-espelho-exato-1",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-performance-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }

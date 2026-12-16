@@ -100,6 +100,7 @@ function start(o){
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=146000,max=146000,boosted=false,capability=null; // +46 mil exclusivos: 23 mil hologramas + 23 mil sobreposicao RGB (Sensei)
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0,exactSource=false;
+ let geometryCount=0,enabledSrc=null,enabledCache=false,touchAt=0,relayoutQueued=false;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,exactColor:active&&exactSource,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
  root.CRYPY_PROJETOR_NANO.status=stats;
@@ -107,8 +108,10 @@ function start(o){
  function enabled(){
   if(dead||disposed||doc.hidden||!view.isConnected)return false;
   const src=view.getAttribute("src");
-  if(!src)return true; // HOME em srcdoc (estado inicial e volta para home)
-  try{const path=new URL(src,root.location.href).pathname;return /\/(?:index\.html?)?$/.test(path)}catch{return false}
+  if(src===enabledSrc)return enabledCache; // cache: sem new URL a cada frame
+  enabledSrc=src;
+  if(!src)return enabledCache=true; // HOME em srcdoc (estado inicial e volta para home)
+  try{const path=new URL(src,root.location.href).pathname;return enabledCache=/\/(?:index\.html?)?$/.test(path)}catch{return enabledCache=false}
  }
  function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT);if(flat)flat.clearRect(0,0,panel.width,panel.height)}
  function stop(){
@@ -121,7 +124,12 @@ function start(o){
   stop();
   if(enabled())timer=root.setTimeout(begin,Math.max(0,3000-(performance.now()-usedAt)));
  }
- function touch(){usedAt=performance.now();arm()}
+ function touch(){
+  usedAt=performance.now();
+  if(active){arm();return} // sumir na hora ao mexer (Sensei)
+  if(usedAt-touchAt<250)return; // pointermove dispara centenas/s: nao reiniciar timer/canvas
+  touchAt=usedAt;arm();
+ }
  function armOnly(){if(!timer&&!active)timer=root.setTimeout(begin,Math.max(0,3000-(performance.now()-usedAt)))}
  function attachInput(target){
   if(!target||target.__crypyHologramInput)return;
@@ -336,10 +344,11 @@ function start(o){
  function drawGPU(elapsed,morph,fade){
   if(!gpu||!geometry)return;
   const {device,ctx}=gpu;
-  if(gpuKey!==key){
+  const uploadKey=key+":"+geometryCount;
+  if(gpuKey!==uploadKey){
    device.queue.writeBuffer(gpu.inA,0,fromShape||geometry);
    device.queue.writeBuffer(gpu.inB,0,geometry);
-   gpuKey=key;
+   gpuKey=uploadKey;
   }
   if(gpu.texW!==panel.width||gpu.texH!==panel.height){
    gpu.texW=panel.width;gpu.texH=panel.height;
@@ -431,7 +440,7 @@ function start(o){
   const side=Math.min(920,w,h*1.5),high=Math.min(780,h);
   const left=x+(w-side)/2,top=y+(h-high)/2;
   badge.style.left=(left+side/2)+"px";badge.style.top=(top+high-34)+"px";
-  const dpr=Math.min(root.devicePixelRatio||1,flat||w<700?1.0:1.35);
+  const dpr=Math.min(root.devicePixelRatio||1,flat||w<700?1.0:1.15); // qualidade zero: menos pixels, mesmo visual
   panel.style.left=left+"px";panel.style.top=top+"px";panel.style.width=side+"px";panel.style.height=high+"px";
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
   if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;if(gl)gl.viewport(0,0,bw,bh)}
@@ -440,13 +449,16 @@ function start(o){
   baseMax=ceiling;max=baseMax+(boosted?extraPool:0);level=Math.min(level,max);
   return true;
  }
- function densify(src){
+ function densify(src,count){
   const {kind,points}=src;
   if(!Array.isArray(points)||!points.length)return null;
-  const out=new Float32Array(fullPool*8), palette=new Map();
+  // PERFORMANCE (Sensei): preencher so o necessario (qualidade zero comeca 5.200);
+  // teto liberado entra sob demanda quando o FPS sustenta nivel maior.
+  count=Math.min(fullPool,Math.max(5200,count||26000));
+  const out=new Float32Array(count*8), palette=new Map();
   let step=7919;const gcd=(a,b)=>b?gcd(b,a%b):a;
   while(gcd(step,points.length)>1)step+=2;
-  for(let i=0,j=0;i<fullPool;i++,j+=8){
+  for(let i=0,j=0;i<count;i++,j+=8){
    // Foto exata: espalhamento deterministico cobre a foto inteira ja no nivel leve.
    const q=kind==="photo"?points[(i*step)%points.length]:points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
    const fuzz=kind==="photo"?0:(i<points.length?.008:.019);
@@ -488,13 +500,17 @@ function start(o){
     const label=mode?"✦ NANO-HOLOGRAM · "+source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):("✦ NANO-HOLOGRAM · "+(source.label||""));
     if(badge.textContent!==label)badge.textContent=label;
    }
-   if(source&&source.key!==key){
-    const target=densify(source);
+   if(source&&(source.key!==key||level>geometryCount)){
+    const newKey=source.key!==key;
+    const need=Math.min(fullPool,Math.max(26000,level*2));
+    const target=densify(source,need);
     if(target){
-     const old=geometry||target;
+     const old=newKey?(geometry||target):target; // re-densificar nao faz morph nem le buffer menor
      if(buffers)buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
      fromShape=old;
-     geometry=target;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;mixAt=now;baseCount=source.points.length;
+     geometry=target;geometryCount=need;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;
+     if(newKey)mixAt=now;
+     baseCount=source.points.length;
     }
    }
   }
@@ -510,12 +526,12 @@ function start(o){
   if(now-sampleAt>1250&&frames>=8){
    if(fps<42)stateTarget=0;
    else if(fps>53)stateTarget=1;
-   if(fps<42)level=Math.max(flat?1500:12000,Math.floor(level*.78));
-   else if(fps>53)level=Math.min(max,level+(flat?350:6000));
+   if(fps<42)level=Math.max(flat?1500:12000,Math.floor(level*.70));
+   else if(fps>53)level=Math.min(max,level+(flat?350:3000));
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   panel.hidden=false;panel.style.display="block";badge.hidden=!badge.textContent;badge.style.display=badge.textContent?"block":"none";active=true;
+   if(!active){panel.hidden=false;panel.style.display="block";badge.hidden=!badge.textContent;badge.style.display=badge.textContent?"block":"none";active=true;}
    const f=cap((now-mixAt)/650,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/420,.12,1));
   }
@@ -544,7 +560,11 @@ function start(o){
  panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});
  for(const type of ["pointermove","mousemove","pointerover","pointerdown","wheel","keydown","touchstart","touchmove"])root.addEventListener(type,touch,{passive:true,capture:true});
  attachInput(doc);
- function relayout(){layout=true;if(active&&fit())layout=false;armOnly()}
+ function relayout(){
+  layout=true;
+  if(relayoutQueued)return;relayoutQueued=true;
+  root.requestAnimationFrame(()=>{relayoutQueued=false;if(active&&fit())layout=false;armOnly()});
+ }
  root.addEventListener("resize",relayout,{passive:true});
  root.addEventListener("scroll",relayout,{passive:true});
  doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else armOnly()});
