@@ -7387,10 +7387,11 @@ function createFlightLearning(storage){
      }
    }
  }catch{}
- let active=-1,cohort=0,started=-1,enabled=false,samples=0,frameSum=0,lagSum=0,choice='sequencial';
+ let active=-1,cohort=0,started=-1,enabled=false,samples=0,frameSum=0,lagSum=0,choice='sequencial',committed=false;
  const score=a=>.45*clamp((a.frame-16.7)/33.3)+.55*clamp(a.lag/25);
  function finish(){
-   if(!enabled||active<0||samples<16)return;
+   if(!enabled||active<0||samples<16||committed)return;
+   committed=true;
    const a=rows[cohort][active],weight=1/Math.min(a.n+1,10);
    a.n=Math.min(MAX,a.n+1);
    a.frame+=(frameSum/samples-a.frame)*weight;
@@ -7400,7 +7401,7 @@ function createFlightLearning(storage){
  function select(slot,nextCohort,on){
    if(started===slot&&cohort===nextCohort&&enabled===on)return active;
    if(enabled&&on&&cohort===nextCohort)finish();
-   active=slot%N;cohort=nextCohort;started=slot;enabled=on;samples=frameSum=lagSum=0;choice='sequencial';
+   active=slot%N;cohort=nextCohort;started=slot;enabled=on;committed=false;samples=frameSum=lagSum=0;choice='sequencial';
    if(!enabled)return active;
    const list=rows[cohort],measured=list.filter(a=>a.n>0);
    // Aprende novos padrões regularmente; nos outros ciclos usa o melhor medido.
@@ -7417,8 +7418,10 @@ function createFlightLearning(storage){
    return active
  }
  function observe(clock,frame,lag){
-   if(!enabled||active<0||clock<started*13+.8||samples>=160||!Number.isFinite(frame)||frame<=0||frame>100||!Number.isFinite(lag)||lag<0)return;
-   samples++;frameSum+=frame;lagSum+=Math.min(60,lag)
+   if(!enabled||active<0||clock<started*13+.8||committed||!Number.isFinite(frame)||frame<=0||frame>100||!Number.isFinite(lag)||lag<0)return;
+   samples++;frameSum+=frame;lagSum+=Math.min(60,lag);
+   // Salva assim que há uma janela útil, ainda que a página seja fechada antes da troca.
+   if(samples===24)finish()
  }
  function report(){
    const list=rows[cohort],a=list[active];
