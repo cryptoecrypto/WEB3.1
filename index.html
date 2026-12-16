@@ -4199,7 +4199,7 @@ Error generating stack: `+u.message+`
   const view = document.getElementById('view');
   const part = view.getAttribute('data-view-part');
   view.removeAttribute('data-view-part');
-  view.srcdoc = part + part + '</html></html>';
+  view.srcdoc = part + '</html>';
 })();
 </script>
 <div id="beesBox" style="display:none;scroll-margin-top:120px"><div class="bees"><span>mel</span><span>viva</span><span>lua</span><span>flor</span><span>faísca</span><span>eco</span><span>lia</span><span>bit</span><span>prisma</span><span>nova</span><span>aura</span><span>lucy</span><span>baby</span></div></div>
@@ -4311,10 +4311,19 @@ const indexPages=[["COMEIA WEB3.1","index.html"],["CRYPY — ESQUADRÃO DAS CORE
   const catalogueURL=new URL('web3.1/MENU-HTML.html',location.href);
   const catalogueDirectory=new URL('.',catalogueURL).pathname;
   let cataloguePromise;
-  const catalogue=()=>cataloguePromise||(cataloguePromise=fetch(catalogueURL,{credentials:'same-origin',redirect:'error'})
-    .then(r=>{if(!r.ok) throw new Error('catálogo indisponível');return r.text();})
-    .then(html=>new DOMParser().parseFromString(html,'text/html'))
-    .catch(error=>{cataloguePromise=null;throw error;}));
+  // Uma requisição compartilhada: começa no primeiro toque, foco ou passagem
+  // sobre o menu, sem competir com o carregamento inicial da HOME.
+  const catalogue=()=>cataloguePromise||(cataloguePromise=(async()=>{
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(catalogueURL,{credentials:'same-origin',redirect:'error',signal:controller.signal});
+      if(!response.ok)throw new Error('catálogo indisponível');
+      return new DOMParser().parseFromString(await response.text(),'text/html');
+    }finally{clearTimeout(timeout)}
+  })().catch(error=>{cataloguePromise=null;throw error;}));
+  const warmCatalogue=()=>{catalogue().catch(()=>{});};
+  for(const event of ['pointerenter','pointerdown','focusin'])tree.addEventListener(event,warmCatalogue,{passive:true});
   function followGreen(route){
     const branch=tree.querySelector('details[open]');
     if(branch){branch.open=false;branch.querySelector('summary').focus({preventScroll:true});}
