@@ -1,0 +1,220 @@
+"""Build nested navigation from Pages' public sparse checkout, never the full repo."""
+from collections import defaultdict
+from hashlib import file_digest
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+import re
+import sys
+from urllib.parse import quote, unquote, urlsplit
+
+GREEN = {
+    "infinyt": ("CRYPY-INFINYT",), "nft": ("NFT-COLLECTION",),
+    "cores": ("ESQUADRÃO-DAS-CORES",), "academy": ("CRYPY-ACADEMY",),
+    "biografia": ("BIOGRAFIA",), "news": ("CRYPY-NEWS",),
+    "museu": ("MUSEU-DIGITAL", "ALBUM-CRYPY-ARVORE-DA-VIDA"),
+    "market": ("ART-FIGURE-MARKETPLACE",), "games": ("CRYPY-GAMES-ARCADE",),
+    "social": ("CRYPY-SOCIAL",), "baby": ("BABY-IA", "CRYPY-13-CHATBOOTS"),
+    "whitepaper": ("WHITEPAPER", "CRYPY-COIN"), "contato": ("CONTATO",),
+}
+BLUE = {"Quantum": ("CRYPY-QUANTUN", "CRYPY-QUANTUM"), "Bee": ("CRYPY-BEE", "BEE-GRUPOS")}
+RED = ("BLOG", "CRYPY-5G", "INVENTARIO-VIVO")
+# Do not promote server surfaces, fixtures, asset copies or the SSD into public navigation.
+IGNORED = re.compile(r"(?:^|/|[-_. ])(?:ssd|secret|segredo|private|privado|backup|archive|"
+                     r"test|tests|teste|testes|dev|demo|rascunho|mock|fixture|"
+                     r"server|bridge|sync|sincronizacao|matriz)(?:$|/|[-_. ])", re.I)
+INTERNAL = {"assets", "node_modules", "vendor", "database", "docs", "src", "dist", "build"}
+RED_SHORTCUTS = {"web3.1/CRYPY-NEWS/crypy-news-market-live.html", "web3.1/BABY-IA/BABY LIVE.html"}
+
+def safe(path):
+    return (path.suffix.lower() in (".html", ".htm") and
+            all(part not in (".", "..") and not part.startswith((".", "_")) and
+                part.casefold() not in INTERNAL for part in path.parts) and
+            not IGNORED.search(path.as_posix()) and not re.search(r"[\x00-\x1f%?#\\]", str(path)))
+
+class Labels(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.section = None
+        self.href = None
+        self.name = []
+        self.labels = {}
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section":
+            self.section = attrs.get("id")
+        if tag == "a" and self.section in GREEN:
+            u = urlsplit(attrs.get("href", ""))
+            if u.path and not (u.netloc or u.scheme or u.query or u.fragment or u.path.startswith("/")):
+                self.href = "web3.1/" + unquote(u.path)
+                self.name = []
+
+    def handle_data(self, data):
+        if self.href:
+            self.name.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "section":
+            self.section = None
+        if tag == "a" and self.href:
+            self.labels[self.href] = "".join(self.name).strip()
+            self.href = None
+
+def catalog(root, source):
+    labels = Labels((root / "web3.1/MENU-HTML.html").read_text()).labels
+    # Match the existing blue destinations, including root-level compatibility links.
+    block = source.split("const blueFolders = [", 1)[1].split("function addBlueBranches", 1)[0]
+    old_blue = dict(re.findall(r'"([^"\n]+)",\s*"([^"\n]+\.html?)"', block, re.I))
+    priority = {route: i for i, route in enumerate([*sorted(RED_SHORTCUTS), *old_blue.values(), *labels])}
+    routes = defaultdict(list)
+    groups = {d: ("green", k, len(v) > 1) for k, v in GREEN.items() for d in v}
+    groups.update({d: ("blue", k, True) for k, v in BLUE.items() for d in v})
+    groups.update({d: ("red", "more", True) for d in RED})
+    old = set(old_blue.values())
+
+    for top, (kind, group, show_top) in groups.items():
+        base = root / "web3.1" / top
+        if not base.is_dir():
+            continue
+        for file in base.rglob("*"):
+            if file.is_symlink() or not file.is_file():
+                continue
+            p = file.relative_to(root)
+            if not safe(p) or not file.stat().st_size:
+                continue
+            rel = p.parts[2:]
+            folders = list(rel[:-1])
+            if (show_top and kind != "blue") or (kind == "blue" and top == "BEE-GRUPOS"):
+                folders.insert(0, top)
+            routes[p.as_posix()].append((kind, group, folders))
+    for route in old:
+        p = Path(route)
+        if safe(p) and (root / p).is_file() and (root / p).stat().st_size and route not in routes:
+            routes[route].append(("blue", "Bee", []))
+    for route in RED_SHORTCUTS:
+        if (root / route).is_file():
+            routes.setdefault(route, [])
+
+    seen = set()
+    kept = set()
+    items = {k: defaultdict(list) for k in ("green", "blue", "red")}
+    def order(route):
+        return (priority.get(route, 99999), route.casefold(), route)
+    for route in sorted(routes, key=order):
+        with (root / route).open("rb") as file:
+            digest = file_digest(file, "sha256").digest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        kept.add(route)
+        if route in RED_SHORTCUTS or route in old:
+            continue
+        for kind, group, folders in routes[route]:
+            title = labels.get(route) or Path(route).stem.replace("-", " ").replace("_", " ")
+            if title.casefold() == "página principal":
+                title = "Página principal · " + Path(route).stem.replace("-", " ")
+            items[kind][group].append([folders, title, route])
+    return {"items": items, "existingBlue": sorted(kept & old),
+            "routes": sorted(kept), "socialLive": "web3.1/BABY-IA/BABY LIVE.html" in kept}
+
+def once(source, old, new):
+    if source.count(old) != 1:
+        raise SystemExit("Ponto de integração RGB mudou: " + old[:90])
+    return source.replace(old, new, 1)
+
+def update_directory(root, sections):
+    html = root / "web3.1/MENU-HTML.html"
+    source = html.read_text()
+    for key, rows in sections.items():
+        tree = {"children": {}, "links": []}
+        for folders, title, route in rows:
+            level = tree
+            for name in folders:
+                level = level["children"].setdefault(name, {"children": {}, "links": []})
+            rel = route.removeprefix("web3.1/")
+            level["links"].append((title, rel))
+        def render(node):
+            branches = ['<li><details><summary>' + escape(name.replace("-", " ")) +
+                        '</summary>' + render(child) + '</details></li>'
+                        for name, child in node["children"].items()]
+            pages = ['<li><a href="' + quote(route, safe="/") + '">' + escape(title) + '</a></li>'
+                     for title, route in node["links"]]
+            return '<ul class="files">' + "".join(pages + branches) + '</ul>'
+        pattern = r'(<section id="' + re.escape(key) + r'"><h2>[^<]*</h2>).*?(</section>)'
+        source, count = re.subn(pattern, lambda m: m[1] + render(tree) + m[2], source, flags=re.S)
+        if count != 1:
+            raise SystemExit("Seção do catálogo mudou: " + key)
+    html.write_text(source)
+
+def prepare(root, home):
+    with home.open(encoding="utf-8", newline="") as f:
+        source = f.read()
+    if '\r\n' in source:
+        # Match anchors without rewriting unrelated source bytes.
+        newline = '\r\n'
+    else:
+        newline = '\n'
+    data = catalog(root, source)
+    manifest = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    helper = (Path(__file__).parent / "rgb-tree-runtime.js").read_text()
+    src = once(source, "const greenHeader=document.getElementById('green-menu-header');",
+               "const rgbCatalogue=" + manifest + ";" + newline + helper.replace("\n", newline) +
+               "const greenHeader=document.getElementById('green-menu-header');")
+    begin = src.index("  const catalogueURL=new URL('web3.1/MENU-HTML.html'")
+    end = src.index("  function followGreen(route)", begin)
+    src = src[:begin] + src[end:]
+    begin = src.index("    let loaded=false,loading=false;", src.index("homeFolderIds.forEach"))
+    end = begin + re.search(r"  \}\);\r?\n\}\r?\nconst nav=document", src[begin:]).start()
+    src = src[:begin] + """    branch.addEventListener('toggle',()=>{
+      if(!branch.open || links.dataset.loaded)return;
+      links.dataset.loaded='1';
+      const rows=rgbCatalogue.items.green[folder]||[];
+      if(rows.length){
+        status.remove();
+        renderRgbTree(rows,links,action,'green');
+      }else if(folder==='social' && rgbCatalogue.socialLive){
+        status.textContent='Os outros apps ainda não têm páginas públicas na Colmeia.';
+        links.append(action('Abrir atalhos do Social','panel:social'));
+      }else{
+        status.textContent='Ainda não há páginas públicas nesta pasta.';
+      }
+    });
+""".replace("\n",newline) + src[end:]
+    src, count = re.subn(r"    view\.scrollIntoView\(\{block:'start',behavior:'instant'\}\);(?=\r?\n  \}\r?\n  function action)",
+                        "    if(!route.startsWith('panel:'))view.scrollIntoView({block:'start',behavior:'instant'});", src)
+    if count != 1:
+        raise SystemExit("Seleção do menu verde mudou.")
+    a = src.index("const social=[[")
+    b = a + re.search(r"\{\r?\n  const themeBox=", src[a:]).start()
+    src = src[:a] + """const se=document.getElementById('social');
+se.closest('.box').querySelector('h3').textContent='social';
+if(rgbCatalogue.socialLive)renderRgbTree([[['Canais ao vivo'],'BABY LIVE','web3.1/BABY-IA/BABY LIVE.html']],se,rgbSideButton,'red');
+else se.textContent='Ainda não há páginas públicas nesta pasta.';
+""".replace("\n",newline) + src[b:]
+    anchor = "addBlueBranches(blueFolders,blueTree,0);"
+    src = once(src, anchor, """filterBlueRoutes(blueFolders);
+addBlueBranches(blueFolders,blueTree,0);
+mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
+    home.write_bytes(src.encode("utf-8"))
+    update_directory(root, data["items"]["green"])
+    print("Rotas RGB únicas:", len(data["routes"]))
+
+def verify(site):
+    source = (site / "index.html").read_text()
+    data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
+    missing = [route for route in data["routes"] if not (site / route).is_file() or not (site / route).stat().st_size]
+    if missing:
+        raise SystemExit("Destinos RGB ausentes no Pages: " + ", ".join(missing))
+    print("Rotas RGB conferidas no artefato:", len(data["routes"]))
+
+mode, directory = sys.argv[1:]
+root = Path(directory)
+if mode == "prepare":
+    prepare(root, root / "index.html")
+elif mode == "verify":
+    verify(root)
+else:
+    raise SystemExit("Modo inválido")

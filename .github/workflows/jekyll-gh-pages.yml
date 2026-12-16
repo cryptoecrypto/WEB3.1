@@ -40,6 +40,10 @@ jobs:
             /index.html
             /LOGUIN WEB3.1.html
             /.github/scripts/prepare-home-login.py
+            /.github/scripts/prepare-rgb-trees.py
+            /.github/scripts/rgb-tree-runtime.js
+            /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA.html
+            /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA2.html
             /CNAME
             /assets/
             /web3.1/assets/
@@ -223,6 +227,8 @@ jobs:
         run: |
           mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
           python3 .github/scripts/prepare-home-login.py index.html "$RUNNER_TEMP/crypy-entry-source.html"
+      - name: Prepare RGB navigation trees
+        run: python3 .github/scripts/prepare-rgb-trees.py prepare .
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
@@ -292,6 +298,8 @@ jobs:
           web3.1/WHITEPAPER/WHITEPAPER.html
           SITE_PATHS
           test "$(head -c 5 _site/web3.1/index9.pdf)" = "%PDF-"
+      - name: Verify RGB menu destinations
+        run: python3 .github/scripts/prepare-rgb-trees.py verify _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
