@@ -333,7 +333,7 @@
  // NANOGRAMA / NANOGRAMA2 — fontes originais para o MESMO projetor do cursor.
  // Não injeta outro canvas, iframe ou enxame; só fornece geometrias ao GPU projector.
  const nanoPath=scriptUrl?new URL("../../NANORAMA/NANOGRAMA.html",scriptUrl):null;
- let nanoImages=null,nanoLoading=false,nanoError="",nanoPhoto=null,nanoPhotoId=-1;
+ let nanoImages=null,nanoLoading=false,nanoError="",nanoPhoto=null,nanoPhotoId=-1,nanoRetry=0;
  let nano2Sequence=-1,nano2Cache=null;
  function photoSample(img,id){
    const canvas=root.document.createElement("canvas");
@@ -356,7 +356,7 @@
       file:"NANOGRAMA.html",label:"NANOGRAMA · IMAGEM "+(id+1)+"/15",points:pts}:null;
  }
  async function loadNanoImages(){
-   if(nanoImages||nanoLoading||!nanoPath)return;
+   if(nanoImages||nanoLoading||!nanoPath||now()<nanoRetry)return;
    nanoLoading=true;
    try{
      const response=await root.fetch(nanoPath,{cache:"force-cache"});
@@ -370,7 +370,7 @@
      }
      if(images.filter(Boolean).length!==15)throw Error("15 imagens originais não encontradas");
      nanoImages=images;
-   }catch(error){nanoError=String(error?.message||error);nanoImages=null}
+   }catch(error){nanoError=String(error?.message||error);nanoImages=null;nanoRetry=now()+15000}
    finally{nanoLoading=false}
  }
  function nanoPhotoSource(elapsed){
@@ -388,7 +388,7 @@
  // Porta as 50 formas estáticas e 50 formas animadas do NANOGRAMA2
  // para um atlas tridimensional único, sem instanciar a app React original.
  function nano2Drawing(elapsed){
-   const sequence=Math.floor(elapsed/8000)%100;
+   const sequence=Math.floor(elapsed/68000)%100;
    if(sequence===nano2Sequence&&nano2Cache)return nano2Cache;
    const engine=sequence+1,video=engine>50,m=(engine-1)%50;
    const pts=[],count=3600,TAU=Math.PI*2,petals=3+m%8,turns=1+m%6*.5;
@@ -432,8 +432,7 @@
  root.CRYPY_NANOGRAMA_CURSOR={
    status:()=>({integrado:true,fonte:"NANOGRAMA.html + NANOGRAMA2.html",
      imagensCarregadas:nanoImages?.filter(Boolean).length||0,
-     imagemAtual:nanoPhotoId+1,motorAtual:nano2Sequence+1,erro:nanoError}),
-   selecionarImagem:i=>{if(Number.isInteger(i)&&i>=0&&i<15){nanoPhotoId=-1;return true}return false}
+     imagemAtual:nanoPhotoId+1,motorAtual:nano2Sequence+1,erro:nanoError})
  };
 
  function proSource(elapsed){
