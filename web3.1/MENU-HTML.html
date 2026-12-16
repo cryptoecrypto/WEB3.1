@@ -132,7 +132,7 @@
 <li><a href="CRYPY-GAMES-ARCADE/pluguins-tuto.html">pluguins tuto</a> <small>CRYPY-GAMES-ARCADE/pluguins-tuto.html</small></li>
 <li><a href="CRYPY-GAMES-ARCADE/relogio-mundial.html">relogio mundial</a> <small>CRYPY-GAMES-ARCADE/relogio-mundial.html</small></li></ul></section>
 <section id="social" data-count="0"><h2>CRYPY-SOCIAL <small>(0)</small></h2><p>Sem HTML público neste diretório.</p></section>
-<section id="baby" data-count="28"><h2>BABY I.A. <small>(28)</small></h2><ul class="files"><li><a href="BABY-IA/auto-config.html">auto config</a> <small>BABY-IA/auto-config.html</small></li>
+<section id="baby" data-count="27"><h2>BABY I.A. <small>(27)</small></h2><ul class="files"><li><a href="BABY-IA/auto-config.html">auto config</a> <small>BABY-IA/auto-config.html</small></li>
 <li><a href="BABY-IA/BABY%20LIVE.html">BABY LIVE</a> <small>BABY-IA/BABY LIVE.html</small></li>
 <li><a href="BABY-IA/baby-agente-cons.html">baby agente cons</a> <small>BABY-IA/baby-agente-cons.html</small></li>
 <li><a href="BABY-IA/baby-home.html">baby home</a> <small>BABY-IA/baby-home.html</small></li>
@@ -2046,4 +2046,46 @@
 <li><a href="GRUPO13.html">GRUPO13</a> <small>GRUPO13.html</small></li>
 <li><a href="HOLOGRAMAS.html">HOLOGRAMAS</a> <small>HOLOGRAMAS.html</small></li>
 <li><a href="LEGIONS.html">LEGIONS</a> <small>LEGIONS.html</small></li>
-<li><a href="NANO%20READER.html">NANO READER</a> <small>NANO READER.html</small></li></ul></section></div></main><script>(()=>{const sections=[...document.querySelectorAll('#all>section')];function show(){const id=location.hash.slice(1),active=sections.find(s=>s.id===id);sections.forEach(s=>s.hidden=!!active&&active!==s);document.title=(active?.querySelector('h2')?.textContent||'Árvores RGB')+' | WEB3.1'}addEventListener('hashchange',show);show()})()</script></body></html>
+<li><a href="NANO%20READER.html">NANO READER</a> <small>NANO READER.html</small></li></ul></section></div></main><script>(()=>{const sections=[...document.querySelectorAll('#all>section')];function show(){const id=location.hash.slice(1),active=sections.find(s=>s.id===id);sections.forEach(s=>s.hidden=!!active&&active!==s);document.title=(active?.querySelector('h2')?.textContent||'Árvores RGB')+' | WEB3.1'}addEventListener('hashchange',show);show()})()</script><script>
+// A arvore e montada somente ao abrir a secao, sem alterar os links estaticos lidos pela HOME.
+(function(){
+  var roots={infinyt:"CRYPY-INFINYT",nft:"NFT-COLLECTION",cores:"ESQUADRÃO-DAS-CORES",
+    academy:"CRYPY-ACADEMY",biografia:"BIOGRAFIA",news:"CRYPY-NEWS",museu:"MUSEU-DIGITAL",
+    market:"ART-FIGURE-MARKETPLACE",games:"CRYPY-GAMES-ARCADE",baby:"BABY-IA",contato:"CONTATO"};
+  var style=document.createElement("style");
+  style.textContent=".files details>summary{cursor:pointer;padding:7px;color:#b7ecff;border:1px solid #355572;border-radius:6px;background:#102337;overflow-wrap:anywhere}.files .rgb-dir{list-style:none;margin-left:-8px}.files details>.files{margin:5px 0 6px 10px;border-left:1px solid #355572;padding-left:18px}";
+  document.head.append(style);
+  function expand(section){
+    if(!section||section.dataset.treeReady)return;
+    var list=section.querySelector(":scope>ul.files");
+    if(!list){section.dataset.treeReady="1";return;}
+    var nodes=new Map(),frag=document.createDocumentFragment();
+    for(var li of Array.from(list.children)){
+      var path=li.querySelector("small")?.textContent.trim()||"";
+      var parts=path.split("/");
+      if(roots[section.id]===parts[0])parts.shift();
+      var parent=frag,key="";
+      for(var dir of parts.slice(0,-1)){
+        key+="/"+dir;
+        if(!nodes.has(key)){
+          var item=document.createElement("li"),details=document.createElement("details");
+          var summary=document.createElement("summary"),inner=document.createElement("ul");
+          item.className="rgb-dir";summary.textContent=dir.replace(/[-_]/g," ");
+          inner.className="files";details.append(summary,inner);item.append(details);parent.append(item);
+          nodes.set(key,inner);
+        }
+        parent=nodes.get(key);
+      }
+      parent.append(li);
+    }
+    list.append(frag);
+    section.dataset.treeReady="1";
+  }
+  function update(){
+    var id=location.hash.slice(1);
+    if(id){expand(document.getElementById(id));return;}
+    for(var section of document.querySelectorAll("#all>section:not(#bee):not(#quantum)"))expand(section);
+  }
+  window.addEventListener("hashchange",update);update();
+})();
+</script></body></html>
