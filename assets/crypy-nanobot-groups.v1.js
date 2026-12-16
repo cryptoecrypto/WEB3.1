@@ -12,11 +12,18 @@
   {id:3,name:"HOLOGRÁFICO RGB",count:1464,visual:4,color:"#ff4de3"}
  ];
  var total=GROUPS.reduce(function(n,g){return n+g.count;},0);
+ var slot=document.getElementById("crypy-blue-hive-controls");
+ if(slot){
+  var hud=document.createElement("div");hud.id="crypy-nanobot-groups-status";
+  var title=document.createElement("strong");title.textContent="COLMEIA · 3 GRUPOS";hud.append(title);
+  var statsLabels=["4.394 unidades lógicas · renderização adaptativa","G1 Enxame: 1.465","G2 Exploradores: 1.465","G3 Holográfico RGB: 1.464"];
+  statsLabels.forEach(function(text){var line=document.createElement("span");line.textContent=text;hud.append(line);});
+  slot.prepend(hud);
+  return; // A HOME recebe a caixa de estado, não um novo canvas.
+ }
  var canvas=document.createElement("canvas");canvas.id="crypy-nanobot-groups-canvas";canvas.setAttribute("aria-hidden","true");
  var ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
- var hud=document.createElement("div");hud.id="crypy-nanobot-groups-status";
- hud.innerHTML='<strong>COLMEIA · 3 GRUPOS</strong><span>4.394 unidades lógicas · renderização adaptativa</span><span>G1 Enxame: 1.465</span><span>G2 Exploradores: 1.465</span><span>G3 Holográfico RGB: 1.464</span>';
- document.body.append(canvas,hud);
+ document.body.append(canvas);
  var reducedQuery=root.matchMedia?root.matchMedia("(prefers-reduced-motion: reduce)"):null;
  var reduced=!!(reducedQuery&&reducedQuery.matches);
  var lowMemory=Number(navigator.deviceMemory||4)<=2;
@@ -25,7 +32,6 @@
  var dots=[];
  for(var i=0;i<GROUPS[0].visual;i++)dots.push({group:1,index:i,x:0,y:0,phase:i*.48,cx:0,cy:0});
  for(var j=0;j<GROUPS[1].visual;j++)dots.push({group:2,index:j,x:Math.random()*innerWidth,y:Math.random()*innerHeight,tx:Math.random()*innerWidth,ty:Math.random()*innerHeight,phase:j*.71,next:0});
- var symbols=["₿","◆","₮","C"];
  var raf=0,timer=0,alive=true,paused=document.visibilityState==="hidden",last=0,lastLayout=0,prim=[];
  function resize(){
   var dpr=Math.min(root.devicePixelRatio||1,maxDpr);
@@ -70,18 +76,7 @@
     ctx.beginPath();ctx.arc(p.x,p.y,1.35,0,Math.PI*2);ctx.fillStyle="rgba(0,217,255,.8)";ctx.fill();
    }
   });
-  // Grupo 3: quatro símbolos em holograma estilizado, com efeitos limitados para poupar GPU.
-  var cx=innerWidth*.5,cy=innerHeight*.5,scale=Math.min(innerWidth,innerHeight)*.12;
-  for(var k=0;k<4;k++){
-   var a=t*.00022+k*Math.PI/2,x=cx+Math.cos(a)*scale,y=cy+Math.sin(a)*scale*.55;
-   var hue=(t*.06+k*90)%360;
-   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*.0004+k)*.12);
-   ctx.strokeStyle="hsla("+hue+",100%,65%,.68)";ctx.fillStyle="hsla("+hue+",100%,70%,.14)";
-   ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(0,0,20,25,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.ellipse(0,0,26,9,Math.sin(t*.0003+k)*.4,0,Math.PI*2);ctx.stroke();
-   ctx.fillStyle="#fff";ctx.font="bold 17px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(symbols[k],0,1);
-   ctx.restore();
-  }
+  // Grupo 3 permanece lógico; o antigo desenho central não é renderizado.
   schedule();
  }
  function stop(){if(timer)root.clearTimeout(timer);if(raf)root.cancelAnimationFrame(raf);timer=0;raf=0;}
@@ -97,9 +92,9 @@
  if(!paused)schedule();
  root.CRYPY_NANOBOT_GROUPS=Object.freeze({
   version:"1.1.0",status:"LOGICAL_GROUPS_RENDERING_ADAPTIVE",
-  total:total,groups:GROUPS.map(function(g){return Object.freeze({id:g.id,name:g.name,count:g.count,visualRepresentatives:g.visual});}),
+  total:total,groups:GROUPS.map(function(g){return Object.freeze({id:g.id,name:g.name,count:g.count,visualRepresentatives:g.id===3?0:g.visual});}),
   visualMode:"ADAPTIVE_CANVAS_REPRESENTATIVES",biometricFaceRecognition:false,
   performance:Object.freeze({targetFps:reduced?1:(lowMemory?10:20),devicePixelRatioCap:maxDpr,layoutRefreshMs:250,pausesWhenHidden:true}),
-  stats:function(){return {total:total,groups:GROUPS.map(function(g){return {id:g.id,name:g.name,count:g.count};}),renderedRepresentatives:dots.length+4,biometricFaceRecognition:false,performance:{targetFps:reduced?1:(lowMemory?10:20),devicePixelRatioCap:maxDpr,layoutRefreshMs:250,paused:paused}};}
+  stats:function(){return {total:total,groups:GROUPS.map(function(g){return {id:g.id,name:g.name,count:g.count};}),renderedRepresentatives:dots.length,biometricFaceRecognition:false,performance:{targetFps:reduced?1:(lowMemory?10:20),devicePixelRatioCap:maxDpr,layoutRefreshMs:250,paused:paused}};}
  });
 })(window);
