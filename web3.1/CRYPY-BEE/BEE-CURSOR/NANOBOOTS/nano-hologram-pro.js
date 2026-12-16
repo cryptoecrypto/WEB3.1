@@ -255,7 +255,7 @@ function start(o){
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
   if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;if(gl)gl.viewport(0,0,bw,bh)}
   const ceiling=flat?(w<650?4000:6400):w<650?48000:146000;
-  if(!level)level=flat?(w<650?2400:4500):w<650?24000:52000;
+  if(!level)level=flat?1200:5200; // qualidade zero/minima padrao (Sensei): teto liberado nao e carga fixa
   baseMax=ceiling;max=baseMax+(boosted?extraPool:0);level=Math.min(level,max);
   return true;
  }
