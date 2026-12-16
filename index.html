@@ -2,7 +2,14 @@
 <html lang="en"><!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COMEIA WEB3.1</title>
+<script defer src="web3.1/assets/js/crypy-temas.js?v=configuracao-rgb-1"></script>
 <style>
+#red-configuration summary,#red-configuration select{text-transform:uppercase}
+#red-configuration details{margin:4px 0 7px}
+#red-configuration summary{cursor:pointer;border:1px solid #874046;border-radius:6px;padding:6px 7px;background:#351016;color:#ffe4e6;font:600 11px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}
+#red-configuration select{display:block;width:100%;margin:5px 0;padding:6px;border:1px solid #874046;border-radius:6px;background:#170a0c;color:#fff;font:500 11px/1.3 system-ui,sans-serif}
+#red-configuration details>.box-body{padding:5px 0 0}
+#red-configuration [hidden]{display:none!important}
 *{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial,system-ui,sans-serif}
 header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;border-bottom:1px solid #2aff00;padding:8px 10px;text-align:center}
 header h1{margin:0;font-size:18px;color:#2aff00;text-transform:uppercase;letter-spacing:2px}
@@ -361,9 +368,14 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>temas</h3><span>+</span></div><div class="box-body"><button type="button">tema atual</button><button type="button">+ tema 1</button><button type="button">+ tema 2</button><button type="button">+ tema 3</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
-<section class="box"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div><div class="box-body"><button type="button">abrir configuração</button></div></section>
+<section id="red-configuration" class="box">
+<div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>configuração</h3><span>+</span></div>
+<div class="box-body">
+<details open><summary>Tema da Colmeia</summary><div id="themeMenu" data-crypy-tema-seletor></div></details>
+<div id="red-bee-settings"></div>
+<details id="red-page-settings" hidden><summary>Ajustes da página aberta</summary><div class="box-body"></div></details>
+</div></section>
 </aside>
 <main>
 <iframe id="view" name="view" data-view-part="&lt;!DOCTYPE html&gt;
@@ -4374,8 +4386,6 @@ social.forEach(([label,src],i)=>{
       buttons.forEach(b=>b.classList.toggle('on',b===button));
     }));
   }
-  const configBox=Array.from(document.querySelectorAll('.layout > aside .box')).find(b=>b.querySelector('h3')?.textContent.trim()==='configuração');
-  configBox?.querySelector('.box-body button')?.addEventListener('click',()=>openInside('GRUPO-CONFIG.html'));
   const newsButton=document.getElementById('menuSite').closest('.box').nextElementSibling?.querySelector('button');
   if(newsButton){newsButton.textContent='CRYPY NEWS MARKET LIVE';newsButton.dataset.src='web3.1/CRYPY-NEWS/crypy-news-market-live.html';newsButton.addEventListener('click',()=>openInside(newsButton.dataset.src));}
 }
@@ -4610,6 +4620,90 @@ function addBlueBranches(items,parent,depth){
       parent.append(button);
     }
   }
+}
+// Central de configuração única no portal. Controles de cada página continuam no próprio documento.
+{
+  const config=document.getElementById('red-configuration');
+  const themes=config.querySelector('#themeMenu');
+  const pageFolder=config.querySelector('#red-page-settings');
+  const pageMount=pageFolder.querySelector('.box-body');
+  const blueBee=blueFolders.find(([label])=>label==='Bee')[1];
+  const settingsIndex=blueBee.findIndex(([label])=>label==='Configurações');
+  const [[,branches]]=blueBee.splice(settingsIndex,1);
+  // Os dois grupos de ajuste já aparecem na lista dos 13 grupos.
+  branches[0][1]=branches[0][1].filter(([,route])=>route==='GRUPO-CONFIG.html');
+  branches.push(['BABY I.A.',[
+    ['Auto-configuração', 'web3.1/BABY-IA/auto-config.html'],
+    ['Auto-configuração do esquadrão', 'web3.1/BABY-IA/esquadrao-auto-config.html']
+  ]]);
+  addBlueBranches(branches,config.querySelector('#red-bee-settings'),1);
+
+  window.CRYPY_CONFIG_PORTAL={owns(frame){return frame===view && !!themes.querySelector('select.crypy-tema-select')}};
+  const controls=[
+    ['crypy-settings-open','crypy-settings-panel','Central de ajustes da página'],
+    ['crypy-rgb-quantum-toggle','crypy-rgb-quantum-panel','RGB Quantum da página'],
+    ['crypy-nanobot-toggle','crypy-nanobot-panel','Abelhas e cursores da página']
+  ];
+  let observed,frameDoc,tick=0;
+  function child(){
+    try{return view.contentDocument?.body ? view.contentDocument : null}catch{return null}
+  }
+  function syncTheme(){
+    const w=child()?.defaultView;
+    const id=window.CRYPY_TEMAS?.current();
+    if(id && w?.CRYPY_TEMAS && w.document.documentElement.dataset.crypyTema!==id)w.CRYPY_TEMAS.apply(id);
+  }
+  function hide(node){if(node && !node.hidden)node.hidden=true}
+  function inspectFrame(){
+    const d=child();
+    if(!d)return;
+    const themeReady = !!themes.querySelector('select.crypy-tema-select');
+    if(themeReady && d.defaultView.CRYPY_TEMAS){
+      d.getElementById('crypy-tema-flutuante')?.remove();
+      d.querySelectorAll('[data-crypy-tema-seletor] select.crypy-tema-select').forEach(node=>node.remove());
+      syncTheme();
+    }
+    const hub=d.getElementById('crypy-settings-panel');
+    for(const [id,panel,label] of controls){
+      const trigger=d.getElementById(id), surface=d.getElementById(panel);
+      if(!trigger || !surface || (panel!=='crypy-settings-panel' && hub?.contains(surface)))continue;
+      if(!pageMount.querySelector('[data-adjust-origin="'+id+'"]')){
+        const button=document.createElement('button');
+        button.type='button';button.textContent=label;button.dataset.adjustOrigin=id;
+        button.addEventListener('click',()=>{
+          const current=child()?.getElementById(id);
+          if(current){current.click();closeSideMenusAfterSelection()}
+        });
+        pageMount.append(button);
+      }
+      hide(trigger);
+    }
+    pageFolder.hidden=!pageMount.childElementCount;
+  }
+  function connect(){
+    observed?.disconnect();clearTimeout(tick);tick=0;
+    pageMount.replaceChildren();pageFolder.hidden=true;
+    frameDoc=child();
+    if(!frameDoc)return;
+    const css=frameDoc.createElement('style');
+    css.textContent='#crypy-settings-open[hidden],#crypy-rgb-quantum-toggle[hidden],#crypy-nanobot-toggle[hidden]{display:none!important}';
+    frameDoc.head.append(css);
+    inspectFrame();
+    const seek='#crypy-tema-flutuante,select.crypy-tema-select,#crypy-settings-open,#crypy-settings-panel,#crypy-rgb-quantum-toggle,#crypy-nanobot-toggle,#crypy-rgb-quantum-panel,#crypy-nanobot-panel';
+    observed=new MutationObserver(records=>{
+      if(!tick && records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches(seek)||n.querySelector(seek))))){
+        tick=setTimeout(()=>{tick=0;inspectFrame()},80);
+      }
+    });
+    observed.observe(frameDoc.body,{childList:true,subtree:true});
+  }
+  view.addEventListener('load',connect);
+  themes.addEventListener('change',syncTheme);
+  window.addEventListener('storage',event=>{if(event.key==='crypy-tema')syncTheme()});
+  document.addEventListener('DOMContentLoaded',()=>{
+    connect();
+    if(location.hash==='#configuracao')findMenuBox('themeMenu');
+  },{once:true});
 }
 addBlueBranches(blueFolders,blueTree,0);
 document.querySelector('.layout').insertBefore(rightMenu,document.querySelector('main'));
