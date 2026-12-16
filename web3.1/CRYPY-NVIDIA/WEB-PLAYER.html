@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY WEB PLAYER</title>
+<style>
+body{margin:0;background:#000;color:#d8ffe9;font-family:system-ui,sans-serif;padding:20px}
+h1{color:#55d98b}video{width:min(100%,854px);max-height:480px;background:#111;display:block}
+button,input,select{background:#07130d;color:#d8ffe9;border:1px solid #55d98b;border-radius:8px;padding:9px;margin:4px 4px 4px 0}
+pre{white-space:pre-wrap;background:#07130d;border:1px solid #234;padding:12px;overflow:auto}
+a{color:#55d98b}
+</style>
+</head>
+<body data-modulo="WEB-PLAYER">
+<h1>CRYPY WEB PLAYER</h1>
+<p>Player web real em HTML5, qualidade zero: sem autoplay, preload desligado.
+Escolha um arquivo local ou cole a URL direta de uma mídia. O arquivo local
+não sai do seu aparelho.</p>
+<video id="player" controls preload="none" playsinline></video>
+<p id="status">Nenhuma mídia carregada.</p>
+<label>Arquivo local <input id="arquivo" type="file" accept="video/*,audio/*"></label>
+<p><input id="url" type="url" size="52" placeholder="URL direta da mídia (mp4, webm, mp3...)">
+<button id="carregar-url" type="button">Carregar</button></p>
+<label>Velocidade
+<select id="velocidade"><option>0.5</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+</label>
+<button id="pip" type="button">Picture-in-Picture</button>
+<button id="tela-cheia" type="button">Tela cheia</button>
+<p><a href="JAVA.html">Java: estado real e equivalente web</a> ·
+<a href="PAINEL-NVIDIA.html">Painel NVIDIA</a></p>
+<h2>Compatibilidade medida neste aparelho</h2>
+<pre id="saida">Medindo...</pre>
+<script src="crypy-web-player.js?v=web-player-java-1"></script>
+</body>
+</html>
