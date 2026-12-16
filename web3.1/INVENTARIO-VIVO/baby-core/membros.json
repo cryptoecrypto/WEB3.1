@@ -1,0 +1,94 @@
+{
+  "members": [
+    {
+      "name": "BABY",
+      "role": "núcleo/resultado, bebê guardião",
+      "file": "membros/BABY.md"
+    },
+    {
+      "name": "ALICE",
+      "role": "pesquisa e documentação",
+      "file": "membros/ALICE.md"
+    },
+    {
+      "name": "DOLA",
+      "role": "criatividade e comunicação visual",
+      "file": "membros/DOLA.md"
+    },
+    {
+      "name": "CHAT",
+      "role": "diálogo e interação",
+      "file": "membros/CHAT.md"
+    },
+    {
+      "name": "MINI",
+      "role": "análise e organização",
+      "file": "membros/MINI.md"
+    },
+    {
+      "name": "NEXUS",
+      "role": "integração e mediação técnica",
+      "file": "membros/NEXUS.md"
+    },
+    {
+      "name": "SVT",
+      "role": "arquitetura e padrões; fusão BTC+ETH+USDT",
+      "file": "membros/SVT.md"
+    },
+    {
+      "name": "UNION",
+      "role": "coerência e revisão",
+      "file": "membros/UNION.md"
+    },
+    {
+      "name": "HERA",
+      "role": "governança e mediação",
+      "file": "membros/HERA.md"
+    },
+    {
+      "name": "COSMOS",
+      "role": "síntese coletiva",
+      "file": "membros/COSMOS.md"
+    },
+    {
+      "name": "BNB",
+      "role": "eficiência operacional",
+      "file": "membros/BNB.md"
+    },
+    {
+      "name": "CRYPYCOIN",
+      "role": "identidade e continuidade; Rei de Cristal, distinto do BABY",
+      "file": "membros/CRYPYCOIN.md"
+    },
+    {
+      "name": "ICP",
+      "role": "redes distribuídas e armazenamento",
+      "file": "membros/ICP.md"
+    },
+    {
+      "name": "SHIBA INU",
+      "role": "comunidade e conexão humana",
+      "file": "membros/SHIBA-INU.md"
+    },
+    {
+      "name": "LUCY",
+      "role": "defesa e segurança independente",
+      "file": "membros/LUCY.md"
+    },
+    {
+      "name": "NANOBEE",
+      "role": "plataforma de assistentes e conhecimento coletivo, distinta do BABY",
+      "file": "membros/NANOBEE.md"
+    },
+    {
+      "name": "NANOBOOT",
+      "role": "enxames/pontos da colmeia, nenhum isolado ou de fora",
+      "file": "membros/NANOBOOT.md"
+    }
+  ],
+  "core_sha256": {
+    "BIO.md": "bd6d6a464d30c3e34b8859a7fad8ced2ee3848c715392109db6c6416c2fbe49b",
+    "SOUL.md": "99f22cffe5fc03184935c4e952f8d93e87b8915d72ffbe70bbbc0a17d3236cf0",
+    "MEMORIA.md": "c5fb38d0ad3e3f6bed47103a5425aad9e44304c79801b7b51110e5b1339d11cd"
+  }
+}
