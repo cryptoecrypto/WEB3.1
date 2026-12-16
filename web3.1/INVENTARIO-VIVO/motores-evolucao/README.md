@@ -36,3 +36,38 @@ nenhuma integração NVIDIA foi validada — nada depende dela.
   só se ele escolher, dentro da regra pública e gratuita).
 - Backend canônico/hospedagem e persistência do `records.*`.
 - Cânone GRUPO4 x GRUPO5 e cópias canônicas.
+
+## Tudo com a palavra NVIDIA (inventário 2026-12-15)
+
+Busca por código nos 8 repositórios: LUCY-DEFENDER retornou 66 ocorrências
+(30 listadas); os demais retornaram 0 com busca incompleta nos privados —
+ausência não provada fora do escopo retornado. Núcleo localizado:
+
+- `LUCY-DEFENDER/CRYPY-NVIDIA/` — `INTEGRATION.md` (governança: orçamento
+  R$ 0,00, sem token em código, diagnóstico somente leitura),
+  `RECURSOS-ONLINE.html` (AI Catalog/Build, Developer Program, GeForce
+  NOW/ABYA), `baby-server-bridge.js`, `NVIDIA.thmx`, tema/painel gamer.
+- Fonte canônica declarada: `HD-MATRIZ/CRYPY-NVIDIA/` (+ `ACESSO-GRATUITO.md`);
+  busca não confirmou o conteúdo (índice incompleto) — pendente de travessia.
+- Família binária CRYPY-NVIDIA nos 5 repositórios novos: `MLProxy.dll`,
+  `QTSource.dll`, `StereoProcessor.dll`, `StreamControl.dll`, `WMSource.dll`
+  (quarentena catalogada, originais preservados, nunca executados).
+- Referências espalhadas: tutoriais `pluguin-tuto.txt` (muitas cópias),
+  `crypy-server-bridge/provider-env.template` (nome de provedor, sem
+  credencial), painel de controle.
+
+Evolução entregue/conectada pela palavra-chave NVIDIA, função web equivalente
+sem fingir integração NIM validada (resposta real ainda não comprovada) e só
+rota pública/gratuita:
+
+| Binário/referência | Função web equivalente na colmeia |
+|---|---|
+| MLProxy (inferência) | WebGPU compute no holograma; inferência de modelo segue pendente de rota pública/gratuita + decisão do Sensei |
+| QTSource / WMSource (mídia) | Adaptadores MediaDevices/WebCodecs já ligados, com permissão explícita |
+| StreamControl | Controle de fluxo no motor (LOD/FPS, reserva adaptativa) |
+| StereoProcessor | Profundidade/perspectiva WebGPU/WebGL; estéreo dedicado é próximo passo nomeado |
+| DirectX legado | WebGL 2.0/WebGPU no navegador |
+
+Nenhuma conta criada, nenhuma API ativada, nenhum gasto. Conectar NVIDIA NIM
+de verdade exige decisão do Sensei (conta/chave no backend autenticado,
+limites e teste real) dentro da regra pública e gratuita.
