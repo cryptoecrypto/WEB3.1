@@ -1,16 +1,24 @@
-/* WEB COLMEIA: progresso de voo no mesmo navegador, sem dados identificáveis. */
+/* WEB COLMEIA: progresso de voo local + evolução global sincronizada.
+   Delta real medido (movimentos/XP) sobe anônimo pro backend da colmeia;
+   sem identidade, sem posição do cursor. Offline = fila local nomeada. */
 (() => {
  if(window.CRYPY_BEE_PROGRESS)return;
- const KEY='crypy-bee-progresso-v1',EVENT='crypy:bee-progress';
+ const KEY='crypy-bee-progresso-v1',QUEUE='crypy-bee-progresso-fila-v1',EVENT='crypy:bee-progress';
+ const API='https://baby-site-auth-production.up.railway.app/api/hive/evolution';
  const bees=Object.freeze(['MEL','VIVA','LUA','FLOR','FAÍSCA','ECO','LIA','BIT','PRISMA','NOVA','AURA','LUCY','BABY']);
  const number=new Intl.NumberFormat('pt-BR');
  const blank=()=>bees.map(()=>({moves:0n,xp:0n}));
  const val=v=>typeof v==='string'&&/^\d+$/.test(v)?BigInt(v):0n;
- let active=blank(),saved=blank(),localOnly=false,listeners=new Set(),debounce,timer,pending=0;
+ let active=blank(),saved=blank(),localOnly=false,listeners=new Set(),debounce,timer,pending=0,global=null,syncState='global: ainda não consultado',syncing=false;
  function read(){
   const r=JSON.parse(localStorage.getItem(KEY)||'[]');
   return bees.map((_,i)=>({moves:val(r?.[i]?.[0]),xp:val(r?.[i]?.[1])}));
  }
+ function readQueue(){
+  try{const r=JSON.parse(localStorage.getItem(QUEUE)||'[]');
+   return bees.map((_,i)=>({moves:val(r?.[i]?.[0]),xp:val(r?.[i]?.[1])}))}catch{return blank()}
+ }
+ function writeQueue(q){try{localStorage.setItem(QUEUE,JSON.stringify(q.map(x=>[String(x.moves),String(x.xp)])))}catch{}}
  try{saved=read()}catch{localOnly=true}
  function snapshot(){
   return bees.map((name,i)=>{
@@ -28,6 +36,7 @@
  }
  function persist(){
   if(!active.some(x=>x.moves>0n))return;
+  const q=readQueue();for(const [i,x] of active.entries()){q[i].moves+=x.moves;q[i].xp+=x.xp}writeQueue(q);
   if(localOnly){for(const [i,x] of active.entries()){saved[i].moves+=x.moves;saved[i].xp+=x.xp}active=blank();renderLater();return}
   try{
    const r=read();
@@ -41,6 +50,32 @@
   if(!localOnly&&navigator.locks?.request){
    navigator.locks.request(KEY,persist).catch(()=>persist());
   }else persist()
+ }
+ async function syncGlobal(){
+  if(syncing)return;syncing=true;
+  try{
+   const q=readQueue();
+   if(q.some(x=>x.moves>0n)){
+    const delta=q.map(x=>[Number(x.moves>10000n?10000n:x.moves),0]);
+    for(const [i,x] of q.entries()){const m=BigInt(delta[i][0]);delta[i][1]=Number(x.xp*m/(x.moves||1n));if(delta[i][1]<delta[i][0])delta[i][1]=delta[i][0];if(delta[i][1]>delta[i][0]*3)delta[i][1]=delta[i][0]*3}
+    const key=(crypto.randomUUID?crypto.randomUUID():'sync-'+Date.now()+'-'+Math.random());
+    const r=await fetch(API+'/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'home-swarm',delta,syncKey:key})});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    global=await r.json();
+    for(const [i,x] of q.entries()){x.moves-=BigInt(delta[i][0]);x.xp-=BigInt(delta[i][1]);if(x.moves<0n)x.moves=0n;if(x.xp<0n)x.xp=0n}
+    writeQueue(q);syncState='global sincronizado · '+new Date().toLocaleTimeString('pt-BR');
+   }else{
+    const r=await fetch(API);if(!r.ok)throw new Error('HTTP '+r.status);
+    global=await r.json();syncState='global consultado · '+new Date().toLocaleTimeString('pt-BR');
+   }
+  }catch(e){syncState='global offline ('+(e.message||'sem rede')+') — fila local preservada'}
+  syncing=false;renderLater();
+ }
+ function sourcesLine(){
+  const heart=window.CRPY_CORACAO?('coração '+number.format(window.CRPY_CORACAO.total)+' declarado'):'coração: ausente nesta página';
+  const tele=window.CRYPY_NANO_TELEMETRY?.snapshot?'telemetria NANO ligada':'telemetria NANO: ausente nesta página';
+  const src=global?('enxames ativos '+global.activeSources+' · sincronizações '+number.format(global.syncs)):'enxames: aguardando global';
+  return src+' · '+heart+' · '+tele+' · NANOBEE conhecimento: via backend, sessão Google';
  }
  function recordMotion(){pending++}
  function sample(px,py,xs,ys){
@@ -65,18 +100,24 @@
  function mount(target){
   if(!target||target.dataset.beeProgressMounted)return;
   target.dataset.beeProgressMounted='1';
-  const note=node('p');
+  const note=node('p');const globalNote=node('p');
   const table=node('table');table.style.cssText='width:100%;max-width:100%;border-collapse:collapse;font:inherit;font-size:.85em';table.setAttribute('aria-label','Níveis de voo das 13 abelhas');
   const body=table.createTBody(),head=table.createTHead().insertRow();
-  for(const label of ['Abelha','Nível','XP','Movimentos']){const cell=node('th',label);cell.scope='col';cell.style.cssText='text-align:left;padding:4px';head.append(cell);}
+  for(const label of ['Abelha','Nível','XP','Movimentos','Nível global','XP global']){const cell=node('th',label);cell.scope='col';cell.style.cssText='text-align:left;padding:4px';head.append(cell);}
   const rows=bees.map(name=>{
-   const row=body.insertRow();for(const item of [name,'0','0','0']){const cell=row.insertCell();cell.style.cssText='text-align:left;padding:4px;border-bottom:1px solid #71717155;overflow-wrap:anywhere';cell.textContent=item}
+   const row=body.insertRow();for(const item of [name,'0','0','0','—','—']){const cell=row.insertCell();cell.style.cssText='text-align:left;padding:4px;border-bottom:1px solid #71717155;overflow-wrap:anywhere';cell.textContent=item}
    return row
   });
-  target.append(note,table);
+  target.append(note,globalNote,table);syncGlobal();setInterval(syncGlobal,30000);
   const refresh=()=>{
-   note.textContent=(localOnly?'Memória desta sessão.':'Memória deste navegador. Seleção e pontuação não usam identidade.')+' A cada 100 XP, +1 nível.';
-   for(const [i,bee] of snapshot().entries())for(const [j,amount] of [bee.level,bee.xp,bee.moves].entries())rows[i].cells[j+1].textContent=number.format(amount)
+   note.textContent=(localOnly?'Memória desta sessão.':'Memória deste navegador + evolução global da colmeia. Sem identidade.')+' A cada 100 XP, +1 nível.';
+   globalNote.textContent=syncState+' · '+sourcesLine();
+   for(const [i,bee] of snapshot().entries()){
+    for(const [j,amount] of [bee.level,bee.xp,bee.moves].entries())rows[i].cells[j+1].textContent=number.format(amount);
+    const g=global?.bees?.[i];
+    rows[i].cells[4].textContent=g?number.format(BigInt(g.level)):'—';
+    rows[i].cells[5].textContent=g?number.format(BigInt(g.xp)):'—';
+   }
   };
   listeners.add(refresh);refresh()
  }
@@ -88,7 +129,7 @@
   const panel=node('div');x.append(panel);document.body.append(x);
   x.addEventListener('toggle',()=>{if(x.open)mount(panel)});
  }
- window.CRYPY_BEE_PROGRESS=Object.freeze({snapshot,recordMotion,sample,mount,format:v=>number.format(v)});
+ window.CRYPY_BEE_PROGRESS=Object.freeze({snapshot,recordMotion,sample,mount,syncGlobal,global:()=>global,format:v=>number.format(v)});
  if(document.currentScript?.hasAttribute('data-dock')){
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock,{once:true});else dock();
  }
