@@ -7,6 +7,13 @@
  let lastExternal=null,externalAt=0;
  const expectedOrigin=root.location&&root.location.origin;
  const now=()=>root.performance&&typeof root.performance.now==="function"?root.performance.now():Date.now();
+ async function fetchBounded(url,{asJSON=false,...options}={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{const response=await root.fetch(url,{...options,signal:controller.signal});
+   if(!response.ok)throw Error("HTTP "+response.status);
+   return await (asJSON?response.json():response.text());
+  }finally{clearTimeout(timer)}
+ }
  function readFrame(d){
   if(!d||d.type!=="CRYPY_GRUPO12_DESENHO"||d.version!==1||d.source!=="GRUPO12"||
      !Number.isSafeInteger(d.image)||d.image<1||d.logicalPopulation!==299169||
@@ -41,9 +48,7 @@
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
    if(!albumFiles.length){
-    const response=await root.fetch(new URL("catalogo-arvore-da-vida.json",base));
-    if(!response.ok)throw Error("catalogo");
-    const catalog=await response.json();
+    const catalog=await fetchBounded(new URL("catalogo-arvore-da-vida.json",base),{asJSON:true,cache:"default"});
     albumFiles=Array.from(new Set(catalog.items.filter(v=>v&&!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file)));
     if(!albumFiles.length)throw Error("album vazio");
    }
@@ -81,8 +86,10 @@
  }
  // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
  let holoFrame=null,holoTick=-1,holoModel=-1,holoMesh=[];
+ const meshCache=new Map();
  function mesh(model){
-  return Array.from({length:6000},(_,i)=>{
+  if(meshCache.has(model))return meshCache.get(model);
+  const result=Array.from({length:6000},(_,i)=>{
    const u=(i+.5)/6000,a=i*2.399963229728653,b=2*Math.PI*((i*0.61803398875)%1);
    const z=2*u-1,r=Math.sqrt(1-z*z),c=Math.cos(a),s=Math.sin(a);
    switch(model){
@@ -101,6 +108,7 @@
     default:return [r*c,z,r*s*(.65+.35*Math.sin(7*a))];
    }
   });
+  meshCache.set(model,result);return result;
  }
  function hologram(elapsed){
   const tick=Math.floor(elapsed/50),model=Math.floor(elapsed/8000)%13;
@@ -120,7 +128,9 @@
  }
  // Token holograms: use the project's original token artwork, not generic shapes.
  let tokenMesh=null,tokenKey="",tokenBusy=false,tokenRetry=0,tokenFrame=null,tokenTick=-1;
+ const tokenMeshCache=new Map();
  async function loadToken(key){
+  if(tokenMeshCache.has(key)){tokenMesh=tokenMeshCache.get(key);tokenKey=key;tokenTick=-1;return}
   if(tokenBusy||now()<tokenRetry)return;
   tokenBusy=true;
   try{
@@ -138,7 +148,7 @@
     mesh.push([x,y,"#"+[data[k],data[k+1],data[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("")]);
    }
    if(!mesh.length)throw Error("token vazio");
-   tokenMesh=mesh;tokenKey=key;tokenTick=-1;
+   tokenMeshCache.set(key,mesh);tokenMesh=mesh;tokenKey=key;tokenTick=-1;
   }catch(e){tokenRetry=now()+3000}
   finally{tokenBusy=false}
  }
@@ -359,9 +369,7 @@
    if(nanoImages||nanoLoading||!nanoPath||now()<nanoRetry)return;
    nanoLoading=true;
    try{
-     const response=await root.fetch(nanoPath,{cache:"force-cache"});
-     if(!response.ok)throw Error("NANOGRAMA HTTP "+response.status);
-     const html=await response.text(),images=[];
+     const html=await fetchBounded(nanoPath,{cache:"force-cache"}),images=[];
      const re=/<img\s+id="f(\d+)"\s+src="(data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+)"/g;
      let match;
      while((match=re.exec(html))!==null){
