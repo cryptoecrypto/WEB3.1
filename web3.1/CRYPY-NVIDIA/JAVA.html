@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY JAVA — estado real</title>
+<style>
+body{margin:0;background:#000;color:#d8ffe9;font-family:system-ui,sans-serif;padding:20px}
+h1{color:#55d98b}pre,code{white-space:pre-wrap;background:#07130d;border:1px solid #234;padding:12px;overflow:auto}
+a{color:#55d98b}
+</style>
+</head>
+<body data-modulo="JAVA">
+<h1>JAVA na Colmeia — estado real</h1>
+<p>Navegadores modernos não executam applet Java nem plugin NPAPI. Esta página
+<strong>não finge Java no navegador</strong> e não instala nada no seu PC.
+Ela detecta sinais legados e mostra o equivalente web real.</p>
+<ul>
+<li>No navegador: <a href="WEB-PLAYER.html">CRYPY WEB PLAYER</a> em HTML5,
+com WebAssembly quando o aparelho suporta.</li>
+<li>Java de verdade: desktop ou backend com JDK/JRE instalado fora do
+navegador. Para runtime, use somente o site oficial do Java.</li>
+<li>Verificador sem dependências incluído na colmeia:
+<code>java/CrypyJavaCheck.java</code></li>
+</ul>
+<pre>javac CrypyJavaCheck.java
+java CrypyJavaCheck</pre>
+<p>DirectX, StereoPlayer.exe e DLLs NVIDIA seguem preservados em quarentena
+catalogada; o equivalente web é WebGPU/WebGL no painel NVIDIA.</p>
+<p><a href="PAINEL-NVIDIA.html">Painel NVIDIA</a></p>
+<h2>Detecção neste aparelho</h2>
+<pre id="saida">Medindo...</pre>
+<script src="crypy-web-player.js?v=web-player-java-1"></script>
+</body>
+</html>
