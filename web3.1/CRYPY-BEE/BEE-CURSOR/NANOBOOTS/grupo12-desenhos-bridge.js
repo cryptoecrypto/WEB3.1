@@ -51,21 +51,30 @@
    const img=new root.Image();
    img.src=new URL(encodeURIComponent(file),base).href;
    await img.decode();
+   // ESPELHO EXATO (Sensei, 2026-12-15): grade fina 160x100, uma foto por vez,
+   // cor da particula = cor media real do pixel amostrado, sem recolorir.
    const canvas=root.document.createElement("canvas");
-   canvas.width=100;canvas.height=60;
+   canvas.width=160;canvas.height=100;
    const ctx=canvas.getContext("2d",{willReadFrequently:true});
-   const scale=Math.min(100/img.naturalWidth,60/img.naturalHeight);
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+   const scale=Math.min(160/img.naturalWidth,100/img.naturalHeight);
    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-   ctx.drawImage(img,(100-w)/2,(60-h)/2,w,h);
-   const pixels=ctx.getImageData(0,0,100,60).data,points=[],photo=[];
-   for(let i=0;i<6000;i++){
+   ctx.drawImage(img,(160-w)/2,(100-h)/2,w,h);
+   const pixels=ctx.getImageData(0,0,160,100).data,points=[],photo=[];
+   for(let i=0;i<16000;i++){
     const k=i*4;
+    if(pixels[k+3]<128)continue;
     const color="#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
-    points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,color]);
-    if(pixels[k+3]>=128)photo.push([(i%100-49.5)/50,(29.5-Math.floor(i/100))/50,color]);
+    // Escala uniforme nos dois eixos: forma e proporcao fieis a foto original.
+    photo.push([(i%160-79.5)/80,(49.5-Math.floor(i/160))/80,color]);
+   }
+   for(let i=0;i<6000;i++){
+    const src=photo.length?photo[Math.floor(i*photo.length/6000)]:[0,0,"#000000"];
+    points.push([(i%100+.5)*9,(Math.floor(i/100)+.5)*10,src[2]]);
    }
    albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
-   if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",points:photo,file};
+   if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,
+    label:"Árvore da Vida · espelho exato · "+file};
    albumNext=now()+8000;
   }catch(e){albumNext=now()+8000}
   finally{albumBusy=false}
@@ -400,7 +409,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-rolamento-360-5",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-espelho-exato-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
