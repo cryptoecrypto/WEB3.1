@@ -219,16 +219,18 @@ jobs:
             /web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Prepare approved login artwork
-        run: mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
+      - name: Prepare Colmeia's entry screen
+        run: |
+          mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
+          python3 .github/scripts/prepare-home-login.py index.html "$RUNNER_TEMP/crypy-entry-source.html"
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-      - name: Apply Colmeia's entry screen
+      - name: Verify Colmeia's entry screen
         run: |
-          python3 .github/scripts/prepare-home-login.py _site/index.html "$RUNNER_TEMP/crypy-entry-source.html"
+          grep -Fq 'id="crypy-entry-style"' _site/index.html
           test ! -e '_site/LOGUIN WEB3.1.html'
           test -s _site/assets/crypy-entry-coin.jpg
       - name: Verify published NANO-BEE and HTML menu paths
