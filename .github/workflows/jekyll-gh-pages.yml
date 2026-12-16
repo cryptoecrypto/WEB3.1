@@ -213,6 +213,134 @@ jobs:
             /web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html
             /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html
             /web3.1/MENU-HTML.html
+            # RGB: HTMLs verificados no WEB3.1 (exclui SSD, backups, serviços e nanobots gerados).
+            /web3.1/colisor-quantum.html
+            /web3.1/comeia-quantum-ia.html
+            /web3.1/CONCENTRADOS.html
+            /web3.1/CRYPY-BEE/AUTOPOST.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO2 G.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/GRUPO4 N.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/legion-infinit.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-R.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO3.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO4.html
+            /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO5.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/AUTOPOST.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO1-cursor-config-minimo.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO2.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO3.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO4.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO5.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO6.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO7.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO8.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO9.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO10.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO11.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO12.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO13.html
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/NANO READER.html
+            /web3.1/CRYPY-BEE/CONCENTRADOS.html
+            /web3.1/CRYPY-BEE/crypy-bee-adventure.html
+            /web3.1/CRYPY-BEE/GRUPO1-cursor-config-minimo.html
+            /web3.1/CRYPY-BEE/GRUPO2.html
+            /web3.1/CRYPY-BEE/GRUPO3.html
+            /web3.1/CRYPY-BEE/GRUPO3D-4D-5D.html
+            /web3.1/CRYPY-BEE/GRUPO4.html
+            /web3.1/CRYPY-BEE/GRUPO5.html
+            /web3.1/CRYPY-BEE/GRUPO6.html
+            /web3.1/CRYPY-BEE/GRUPO7.html
+            /web3.1/CRYPY-BEE/GRUPO8.html
+            /web3.1/CRYPY-BEE/GRUPO9.html
+            /web3.1/CRYPY-BEE/GRUPO10.html
+            /web3.1/CRYPY-BEE/GRUPO11.html
+            /web3.1/CRYPY-BEE/GRUPO12.html
+            /web3.1/CRYPY-BEE/GRUPO13.html
+            /web3.1/CRYPY-BEE/HOLOGRAMAS.html
+            /web3.1/CRYPY-BEE/LEGIONS.html
+            /web3.1/CRYPY-BEE/NANO READER.html
+            /web3.1/CRYPY-BEE/NANO-CLOCK.html
+            /web3.1/CRYPY-BEE/nano-coração.html
+            /web3.1/CRYPY-BEE/NANO-SOND/GRUPO9.html
+            /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA2.html
+            /web3.1/CRYPY-BEE/quantum-bee-control.html
+            /web3.1/CRYPY-BEE/WEB COMEIA.html
+            /web3.1/CRYPY-COIN/memory-boost-baby.html
+            /web3.1/CRYPY-COIN/memory-boost/baby-ia-agente.html
+            /web3.1/CRYPY-COIN/memory-boost/baby-ia-conectado.html
+            /web3.1/CRYPY-COIN/memory-boost/chatboot-baby-ia.html
+            /web3.1/CRYPY-COIN/memory-boost/health.html
+            /web3.1/CRYPY-COIN/memory-boost/pluguin.html
+            /web3.1/CRYPY-COIN/memory-boost/pluguins-tuto.html
+            /web3.1/CRYPY-COIN/memory-boost/relogio-mundial.html
+            /web3.1/CRYPY-COIN/relogio-mundial.html
+            /web3.1/crypy-game-engine-bee.html
+            /web3.1/CRYPY-GAMES-ARCADE/chatboot-baby-ia.html
+            /web3.1/CRYPY-GAMES-ARCADE/memory-boost-baby.html
+            /web3.1/CRYPY-GAMES-ARCADE/pluguin.html
+            /web3.1/CRYPY-GAMES-ARCADE/pluguin/chatboot-baby-ia.html
+            /web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguin.html
+            /web3.1/CRYPY-GAMES-ARCADE/pluguin/pluguins-tuto.html
+            /web3.1/CRYPY-GAMES-ARCADE/pluguins-tuto.html
+            /web3.1/CRYPY-GAMES-ARCADE/relogio-mundial.html
+            /web3.1/CRYPY-INFINYT/memory-boost/baby-ia-agente.html
+            /web3.1/CRYPY-INFINYT/memory-boost/baby-ia-conectado.html
+            /web3.1/CRYPY-INFINYT/memory-boost/chatboot-baby-ia.html
+            /web3.1/CRYPY-INFINYT/memory-boost/health.html
+            /web3.1/CRYPY-INFINYT/memory-boost/pluguin.html
+            /web3.1/CRYPY-INFINYT/memory-boost/pluguins-tuto.html
+            /web3.1/CRYPY-INFINYT/memory-boost/relogio-mundial.html
+            /web3.1/CRYPY-NEWS/BINANCE-SQUARE.html
+            /web3.1/CRYPY-NEWS/GRAFICO CRYPY-MARKET.html
+            /web3.1/CRYPY-NEWS/GRUPO7.html
+            /web3.1/CRYPY-NEWS/memory-boost/chatboot-baby-ia.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost-baby.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/baby-ia-agente.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/baby-ia-conectado.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/chatboot-baby-ia.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/health.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/pluguin.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/pluguins-tuto.html
+            /web3.1/CRYPY-NEWS/memory-boost/memory-boost/relogio-mundial.html
+            /web3.1/CRYPY-NEWS/memory-boost/relogio-mundial.html
+            /web3.1/CRYPY-NEWS/relogio-mundial.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/chatboot-baby-ia.html
+            /web3.1/ESQUADRÃO-DAS-CORES/TEAM SENTILENA.html
+            /web3.1/GRUPO1-cursor-config-minimo.html
+            /web3.1/GRUPO2.html
+            /web3.1/GRUPO3.html
+            /web3.1/GRUPO3D-4D-5D.html
+            /web3.1/GRUPO4.html
+            /web3.1/GRUPO5.html
+            /web3.1/GRUPO6.html
+            /web3.1/GRUPO7.html
+            /web3.1/GRUPO8.html
+            /web3.1/GRUPO9.html
+            /web3.1/GRUPO10.html
+            /web3.1/GRUPO11.html
+            /web3.1/GRUPO12.html
+            /web3.1/GRUPO13.html
+            /web3.1/HOLOGRAMAS.html
+            /web3.1/LEGIONS.html
+            /web3.1/NANO READER.html
+            /web3.1/NFT-COLLECTION/memory-boost/baby-ia-agente.html
+            /web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html
+            /web3.1/NFT-COLLECTION/memory-boost/chatboot-baby-ia.html
+            /web3.1/NFT-COLLECTION/memory-boost/health.html
+            /web3.1/NFT-COLLECTION/memory-boost/memory-boost-baby.html
+            /web3.1/NFT-COLLECTION/memory-boost/pluguin.html
+            /web3.1/NFT-COLLECTION/memory-boost/pluguins-tuto.html
+            /web3.1/NFT-COLLECTION/memory-boost/relogio-mundial.html
+            /web3.1/NFT-COLLECTION/relogio-mundial.html
+            /web3.1/painel-rgb-quantum.html
+            /web3.1/PROCESSOR-QUANTUM.html
+            /web3.1/quantum-binarie.html
+            /web3.1/QUANTUM-COLIDER.html
+            /web3.1/rgb-quantum.htm
+            /web3.1/CRYPY-BEE/NANORAMA/
+            /web3.1/CRYPY-BEE/BEE-GRUPOS/
+            /web3.1/BEE-GRUPOS/
             /web3.1/MUSEU-DIGITAL/MUSEU DIGITAL-MV.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/crypy-nft-edition.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-COIN-GENESIS/genesis-colection.html
