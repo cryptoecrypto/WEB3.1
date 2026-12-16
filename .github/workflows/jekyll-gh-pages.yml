@@ -43,6 +43,7 @@ jobs:
             /.github/scripts/prepare-rgb-trees.py
             /.github/scripts/prepare-market-banner.py
             /.github/scripts/rgb-tree-runtime.js
+            /.github/scripts/prepare-brl-quotes.py
             /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/CONCENTRADOS.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO3D-4D-5D.html
@@ -225,6 +226,8 @@ jobs:
             /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
+      - name: Prepare legacy BRL views
+        run: python3 .github/scripts/prepare-brl-quotes.py .
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Prepare Colmeia's entry screen
@@ -245,6 +248,7 @@ jobs:
           grep -Fq 'id="crypy-entry-style"' _site/index.html
           test ! -e '_site/LOGUIN WEB3.1.html'
           test -s _site/assets/crypy-entry-coin.jpg
+          python3 .github/scripts/prepare-brl-quotes.py _site --verify
       - name: Verify published NANO-BEE and HTML menu paths
         run: |
           while IFS= read -r path; do
