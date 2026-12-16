@@ -119,18 +119,18 @@
         "baseRelativaMuseus": "../ALBUM-CRYPY-ARVORE-DA-VIDA/",
         "catalogo": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/catalogo-arvore-da-vida.json",
         "catalogoArquivo": "catalogo-arvore-da-vida.json",
-        "totalFotos": 544,
-        "tamanhoTotalMB": 187.2,
-        "blobsUnicos": 519,
+        "totalFotos": 543,
+        "tamanhoTotalMB": 187.0,
+        "blobsUnicos": 518,
         "duplicatasPreservadas": 25,
         "formatos": {
           "jpg": 444,
-          "webp": 44,
+          "webp": 43,
           "jpeg": 40,
           "png": 15,
           "gif": 1
         },
-        "reconhecimento": "544 arquivos catalogados; 519 imagens únicas por conteúdo. As 25 cópias preservam todos os nomes e identificadores.",
+        "reconhecimento": "543 arquivos catalogados; 518 imagens únicas por conteúdo. As 25 cópias preservam todos os nomes e identificadores.",
         "absorcaoAutomatica": "Listagem viva da pasta via GitHub Contents API (cache de 10 min, fallback para o catálogo). Foto nova entra sozinha no próximo carregamento. Limites honestos: API sem token = 60 req/h por IP; listagem retorna até 1000 itens por pasta.",
         "identificacaoVisual": "Pendente em todas; nenhum personagem inventado."
       },
