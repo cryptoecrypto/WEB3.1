@@ -27,9 +27,12 @@
     ].join("\n");
     var panel=document.createElement("section");panel.id="crypy-baby-global-panel";panel.dataset.open="false";panel.setAttribute("aria-label","Chat Global do BABY");
     var frame=document.createElement("iframe");frame.id="crypy-baby-global-frame";frame.title="BABY · Chat Global — CRYPY";frame.loading="lazy";
-    frame.src="https://baby-site-auth-production.up.railway.app/chat";frame.referrerPolicy="strict-origin-when-cross-origin";panel.appendChild(frame);
+    var chatUrl="https://baby-site-auth-production.up.railway.app/chat";frame.referrerPolicy="strict-origin-when-cross-origin";panel.appendChild(frame);
+    function warmConnection(){var id="crypy-baby-preconnect";if(document.getElementById(id))return;var link=document.createElement("link");link.id=id;link.rel="preconnect";link.href=new URL(chatUrl).origin;document.head.appendChild(link);}
     var button=document.createElement("button");button.id="crypy-baby-global-toggle";button.type="button";button.textContent="🤖";button.setAttribute("aria-label","Abrir o Chat Global do BABY");button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls",panel.id);
-    function setOpen(open){panel.dataset.open=open?"true":"false";button.setAttribute("aria-expanded",open?"true":"false");button.setAttribute("aria-label",open?"Fechar o Chat Global do BABY":"Abrir o Chat Global do BABY");button.textContent=open?"×":"🤖";if(open&&frame.dataset.loaded!=="true")frame.dataset.loaded="true";}
+    function setOpen(open){panel.dataset.open=open?"true":"false";button.setAttribute("aria-expanded",open?"true":"false");button.setAttribute("aria-label",open?"Fechar o Chat Global do BABY":"Abrir o Chat Global do BABY");button.textContent=open?"×":"🤖";if(open&&frame.dataset.loaded!=="true"){warmConnection();frame.loading="eager";frame.src=chatUrl;frame.dataset.loaded="true";}}
+    button.addEventListener("pointerenter",warmConnection,{once:true,passive:true});
+    button.addEventListener("focus",warmConnection,{once:true});
     button.addEventListener("click",function(){setOpen(panel.dataset.open!=="true");});
     document.addEventListener("keydown",function(event){if(event.key==="Escape"&&panel.dataset.open==="true")setOpen(false);});
     root.appendChild(style);root.appendChild(panel);root.appendChild(button);document.body.appendChild(root);
