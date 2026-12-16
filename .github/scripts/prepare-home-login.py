@@ -58,6 +58,7 @@ html:not([data-crypy-entry-ready]) #member-google:not(:empty){
   width:min(100%,340px);padding:14px 8px;box-sizing:border-box;
   border:1px solid #00ff78;border-radius:16px;background:#050505;display:grid;justify-items:center;
 }
+#red-configuration :is(#red-general-settings,#red-page-settings){display:none!important}
 #crypy-entry-no-js{position:fixed;inset:0;padding:24px;color:white;background:black;z-index:2147483647}
 </style>
 <script>if(window.top!==window.self)document.documentElement.setAttribute('data-crypy-entry-ready','');</script>
@@ -97,6 +98,10 @@ once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelec
      "    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);if(isEntry)begin();else box.close();}")
 once("  begin();\n})();\n</script>\n<div class=\"layout\">",
      "  refreshEntry();\n  begin();\n})();\n</script>\n<div class=\"layout\">")
+
+# Keep native page controls available when the red shortcut is hidden.
+once("  function addContext(side,id,label,open){",
+     "  function addContext(side,id,label,open){\n    if(side==='red')return false;")
 
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)
