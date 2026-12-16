@@ -7317,6 +7317,11 @@ function nanoControl(){
    const movement=pointer.seen&&pointer.lastMove!==prevPointer;
    prevPointer=pointer.lastMove;
    const current=atlas.current();
+   if(!document.hidden&&pointer.seen&&idle<1000&&state!==2&&unit>0){
+     let x=0,y=0;
+     for(let b=0;b<13;b++){x+=leadersX[b];y+=leadersY[b]}
+     beeSkills.observeFlight(Kt.frameMs,Math.hypot(px-x/13,py-y/13));
+   }
    for(let b=0;b<13;b++){
      const row=rows[b],id=b*QA+(samples[b]%300);
      const speed=samples[b]?clamp(Math.hypot(leadersX[b]-prevX[b],leadersY[b]-prevY[b])/(38*elapsed)):0;
@@ -7366,7 +7371,70 @@ function nanoControl(){
  return {tick,guard,rows,report}
 }
 // GRUPO-CONFIG • uma animação, 13 especialidades. Sem iframes ou executores do anexo.
+// Aprende por medição no dispositivo: guarda só estatísticas de 20 padrões,
+// separadas por largura da tela. Não guarda o percurso do ponteiro.
+function createFlightLearning(storage){
+ const key='CRYPY_BEEV13__voo_medido_v1', N=20, MAX=500, clamp=n=>Math.max(0,Math.min(1,n));
+ const blank=()=>Array.from({length:N},()=>({n:0,frame:0,lag:0}));
+ const rows=[blank(),blank()];
+ let saved=false;
+ try{
+   const old=JSON.parse(storage()?.getItem(key)||'null');
+   for(let g=0;g<2;g++)for(let i=0;i<N;i++){
+     const a=old?.[g]?.[i];
+     if(a&&Number.isInteger(a.n)&&a.n>0&&a.n<=MAX&&Number.isFinite(a.frame)&&a.frame>=0&&a.frame<=100&&Number.isFinite(a.lag)&&a.lag>=0&&a.lag<=60){
+       rows[g][i]={n:a.n,frame:a.frame,lag:a.lag};saved=true
+     }
+   }
+ }catch{}
+ let active=-1,cohort=0,started=-1,enabled=false,samples=0,frameSum=0,lagSum=0,choice='sequencial',committed=false;
+ const score=a=>.45*clamp((a.frame-16.7)/33.3)+.55*clamp(a.lag/25);
+ function finish(){
+   if(!enabled||active<0||samples<16||committed)return;
+   committed=true;
+   const a=rows[cohort][active],weight=1/Math.min(a.n+1,10);
+   a.n=Math.min(MAX,a.n+1);
+   a.frame+=(frameSum/samples-a.frame)*weight;
+   a.lag+=(lagSum/samples-a.lag)*weight;
+   try{const store=storage();if(store){store.setItem(key,JSON.stringify(rows));saved=true}else saved=false}catch{saved=false}
+ }
+ function select(slot,nextCohort,on){
+   if(started===slot&&cohort===nextCohort&&enabled===on)return active;
+   if(enabled&&on&&cohort===nextCohort)finish();
+   active=slot%N;cohort=nextCohort;started=slot;enabled=on;committed=false;samples=frameSum=lagSum=0;choice='sequencial';
+   if(!enabled)return active;
+   const list=rows[cohort],measured=list.filter(a=>a.n>0);
+   // Aprende novos padrões regularmente; nos outros ciclos usa o melhor medido.
+   const explore=measured.length<4||slot%4===0;
+   if(explore){
+     const fewest=Math.min(...list.map(a=>a.n));
+     for(let n=0;n<N;n++){const i=(slot+n)%N;if(list[i].n===fewest){active=i;break}}
+     choice='exploração';
+   }else{
+     let best=Infinity;
+     for(let n=0;n<N;n++){const i=(slot+n)%N,a=list[i];if(a.n&&score(a)<best){best=score(a);active=i}}
+     choice='prioridade medida';
+   }
+   return active
+ }
+ function observe(clock,frame,lag){
+   if(!enabled||active<0||clock<started*13+.8||committed||!Number.isFinite(frame)||frame<=0||frame>100||!Number.isFinite(lag)||lag<0)return;
+   samples++;frameSum+=frame;lagSum+=Math.min(60,lag);
+   // Salva assim que há uma janela útil, ainda que a página seja fechada antes da troca.
+   if(samples===24)finish()
+ }
+ function report(){
+   const list=rows[cohort],a=list[active];
+   return {padrao:active<0?null:active+1,selecao:choice,perfisMedidos:list.filter(x=>x.n>0).length,
+     ciclosMedidos:list.reduce((total,x)=>total+x.n,0),amostrasDoCiclo:samples,
+     quadroMs:a?.n?+a.frame.toFixed(1):null,erroCursorUnidades:a?.n?+a.lag.toFixed(2):null,
+     memoria:saved?'neste navegador':'somente na sessão',ativo:enabled};
+ }
+ return {select,observe,report}
+}
+
 function beeFusion(){
+ const learning=createFlightLearning(()=>window.localStorage);
  let refreshPanel=null;
  function offsetDoPadrao(a,t,padrao){
   var s=a.slot*0.37+a.fase, f=padrao.freq, amp=padrao.amp, tt=t*f+padrao.fase*0.017, ox=0, oy=0;
@@ -7465,6 +7533,8 @@ const roles=[["Memória", "Coordenação, decisão e memória central"], ["Coord
    const dt=last<0?0:Math.max(0,Math.min(.1,t-last));last=t;
    state.clock+=dt*settings.speed;
    const z=state.clock,slot=Math.floor(z/13);
+   const adaptive=settings.mode===5&&settings.profile===0&&settings.speed===1&&!state.compact&&!state.sim&&!analyser;
+   pattern=learning.select(slot,window.innerWidth<=700?0:1,adaptive);
    if(analyser){
      analyser.getByteFrequencyData(bins);
      let low=0,hi=0;
@@ -7474,7 +7544,7 @@ const roles=[["Memória", "Coordenação, decisão e memória central"], ["Coord
    }else{energy=high=0}
    state.beat=Math.max(energy,high);
    if(slot!==lastSlot){
-     lastSlot=slot;pattern=slot%20;
+     lastSlot=slot;
      state.activity=slot*7%10;
      if((settings.mode===4||settings.mode===5&&state.activity===2)&&slot)state.burst=1;
      binario=binario.slice(1)+(Math.random()>.5?'1':'0');
@@ -7571,6 +7641,8 @@ const roles=[["Memória", "Coordenação, decisão e memória central"], ["Coord
   #bee-skills button{cursor:pointer}#bee-skills button:hover{border-color:#45ff91}
   #bee-skills output{display:block;padding:4px}#bee-skills canvas{width:100%;max-width:600px;height:auto}
   </style><output id="status"></output>
+  <details><summary>Evolução medida do voo</summary><output id="bee-flight-learning"></output>
+  <p>O enxame livre em renderização AUTO e ritmo 100% alterna os 20 padrões e prioriza os mais estáveis durante o uso do cursor. A memória é local. Não registra posições do cursor nem altera hologramas ou modos manuais.</p></details>
   <details open><summary>Voo e ambiente</summary>
   <label>Voo <select id="mode"></select></label><label>Cor <select id="env"></select></label>
   <label>Ritmo <input id="speed" type="range" min="25" max="175" value="100"></label>
@@ -7693,12 +7765,15 @@ function gerar(){
    if(document.hidden||panel.style.display==='none')return;
    const date=new Date();
    el('time').textContent=date.toLocaleString('pt-BR',{timeZone:el('zone').value});
-   el('status').textContent=(state.paused?'Pausado':acts[state.activity])+' · '+planets[Math.floor(state.clock/13)%8]+' · '+visited.size+'/20 padrões · Experiência '+levelText()+(state.sim>0?' · Alerta visual de teste':'');
+   el('status').textContent=(state.paused?'Pausado':acts[state.activity])+' · '+planets[Math.floor(state.clock/13)%8]+' · '+visited.size+'/20 padrões · Nível de ciclos '+levelText()+(state.sim>0?' · Alerta visual de teste':'');
+   const l=learning.report();
+   el('bee-flight-learning').textContent=(l.ativo?'Padrão '+l.padrao+' · '+l.selecao:'Inativo neste modo')+' · '+l.perfisMedidos+'/20 padrões medidos · '+l.ciclosMedidos+' ciclos avaliados · '+l.memoria+(l.quadroMs===null?'':' · '+l.quadroMs+' ms por quadro');
    el('history').textContent=history.slice(0,8).join(' • ');card();
    if(auto&&++ticks%3===0&&cv.closest('details').open)gerar()
   },1000)
  }
- return {refresh:()=>refreshPanel?.(),bind,config,update,state,settings,driftX,driftY,radar,calculate,audio:()=>!!analyser}
+ return {refresh:()=>refreshPanel?.(),bind,config,update,state,settings,driftX,driftY,radar,calculate,audio:()=>!!analyser,
+   observeFlight:(frame,lag)=>learning.observe(state.clock,frame,lag),flightReport:learning.report}
 }
 
 // BABY + LUCY + R2. Somente estado agregado do enxame; sem lições, áudio ou ponteiro.
@@ -7811,7 +7886,7 @@ if(typeof window.addEventListener==="function"){
  window.addEventListener('crypy:open-bee-skills',openSkills);
  if(document.getElementById('beesBox')?.style.display==='block')openSkills();
 }
-function SS(){let A=HA.useRef(null),t=HA.useRef([]),j=HA.useRef(!1),u=HA.useRef(`swarm-2grupos-${Date.now()}-${Math.random().toString(36).slice(2)}`),l=HA.useRef(Array.from({length:V},()=>0)),n=async()=>{if(j.current)return;j.current=!0;let S=await Pp("records.list",{collection:"swarm"});if(!S||!Array.isArray(S.records))return;if(S.records.length>0)return;await Pp("records.create",{collection:"swarm",value:{totalNanoboots:gl,bees:j7,groups:Ct,beesPerGroup:V,motoresPorNanoboot:88,motoresExistentes:23,motoresGraficosPro:13,motoresInteligenciaAdaptativa:13,motoresSentidosDigitais:13,motoresMemoriaComunicacao:13,motoresDefesaSobrevivencia:13,totalMotores:1144000000000,totalMotores36:468000000000,totalMotores23:299000000000,motoresPorNucleo:88000000000,motoresDasAbelhas:1144,totalGeralMotores:1144000001144,porAbelha:1e9,abelhas:13,emissores:13,motoresNano:[...ou],densidadeVisual:0.65,lodTier:Qn,instancing:!0,travado:!0,nota:"Capacidade matemática da arquitetura, sujeita à validação operacional."},idempotency_key:u.current}),await Pp("records.list",{collection:"swarm"})},R=HA.useRef([]),c=HA.useRef({x:0,y:0,seen:!1,lastMove:typeof performance<"u"?performance.now():0}),p=HA.useRef("draw");return HA.useEffect(()=>{n()},[n]),HA.useEffect(()=>{qr()},[]),HA.useEffect(()=>{let S=Xp(),I=zr(),a=cS(),r=W2(),i=I2();window.NANO_AUDITORIA_RESULTADO=i,window.NEXUS_AUDITORIA_RESULTADO=S,window.CRPY_AUDITORIA_TOTAL_GERAL=I,window.CRPY_AUDITORIA_36_MOTORES=a,window.CRPY_AUDITORIA_88_MOTORES=r},[]),HA.useEffect(()=>{let S=(r,i)=>{Xn=window.innerWidth>0?r/window.innerWidth:0.5,Bp=window.innerHeight>0?i/window.innerHeight:0.5,c.current.x=r,c.current.y=i,c.current.seen=!0,c.current.lastMove=performance.now(),c.current.absorbAt??=c.current.lastMove+3000,p.current="cursor"},I=(r)=>{if(!r.target?.closest?.("#beesBox"))S(r.clientX,r.clientY)},a=(r)=>{if(r.target?.closest?.("#beesBox"))return;let i=r.touches[0]||r.changedTouches[0];if(i)S(i.clientX,i.clientY)};return window.addEventListener("pointermove",I,{passive:!0}),window.addEventListener("pointerdown",I,{passive:!0}),window.addEventListener("touchmove",a,{passive:!0}),window.addEventListener("touchstart",a,{passive:!0}),()=>{window.removeEventListener("pointermove",I),window.removeEventListener("pointerdown",I),window.removeEventListener("touchmove",a),window.removeEventListener("touchstart",a)}},[]),HA.useEffect(()=>{R.current=ca(cA)},[]),HA.useEffect(()=>{let S=A.current;if(!S)return;let I=S.getContext("2d",{alpha:!0});if(!I)return;let a=0,r=0,i=0,d=1,z=()=>{r=window.innerWidth,i=window.innerHeight,d=Math.min(1.5,window.devicePixelRatio||1),S.style.width=`${r}px`,S.style.height=`${i}px`,S.width=Math.round(r*d),S.height=Math.round(i*d),I.setTransform(d,0,0,d,0,0)};z(),window.addEventListener("resize",z);let T=performance.now(),x=new Float32Array(cA),E=new Float32Array(cA),e=new Float32Array(cA),O=new Float32Array(cA),K=new Float32Array(LA),J=new Float32Array(LA),f=new Float32Array(LA),H=new Float32Array(LA),lA=new Float32Array(LA),q=new Float32Array(LA),kt=new Float32Array(LA),u7=!1,At=new Uint8Array(cA),Tt=new Float32Array(cA),IS=new Float32Array(cA),kS=new Float32Array(cA),Dn=new Uint8Array(cA),ES=new Float32Array(cA),iS=new Float32Array(cA),Zt=new Uint8Array(RA),ot=new Float32Array(RA),Et=new Float32Array(RA),it=new Float32Array(RA),xS=new Float32Array(RA),eS=new Float32Array(RA),Bn=new Uint8Array(RA),dS=new Float32Array(RA),rS=new Float32Array(RA),v2=-1,Vt=0,su=T,gj=!1,Y2=fr*0.65,aS=0,zS=0.6,X2=14,L2=Gr*0.6,US=0,OS=0.2,Q2=8,gn=90,Nu=Array.from({length:V},()=>[]);for(let PA=0;PA<cA;PA++){let Z=R.current[PA]?.unifiedBee??PA%V;Nu[Z].push(PA)}const motors=nanoControl();window.CRPY_EVOLUCAO_88.estadoLocal=motors.report;let field=nanoField(cA),swarmFlight=beeFlock(V),atlas=createBeeAtlas(),yS=T,KS=0,yj=new Float32Array(1024),Kj=new Float32Array(1024),bS=(PA)=>{
+function SS(){let A=HA.useRef(null),t=HA.useRef([]),j=HA.useRef(!1),u=HA.useRef(`swarm-2grupos-${Date.now()}-${Math.random().toString(36).slice(2)}`),l=HA.useRef(Array.from({length:V},()=>0)),n=async()=>{if(j.current)return;j.current=!0;let S=await Pp("records.list",{collection:"swarm"});if(!S||!Array.isArray(S.records))return;if(S.records.length>0)return;await Pp("records.create",{collection:"swarm",value:{totalNanoboots:gl,bees:j7,groups:Ct,beesPerGroup:V,motoresPorNanoboot:88,motoresExistentes:23,motoresGraficosPro:13,motoresInteligenciaAdaptativa:13,motoresSentidosDigitais:13,motoresMemoriaComunicacao:13,motoresDefesaSobrevivencia:13,totalMotores:1144000000000,totalMotores36:468000000000,totalMotores23:299000000000,motoresPorNucleo:88000000000,motoresDasAbelhas:1144,totalGeralMotores:1144000001144,porAbelha:1e9,abelhas:13,emissores:13,motoresNano:[...ou],densidadeVisual:0.65,lodTier:Qn,instancing:!0,travado:!0,nota:"Capacidade matemática da arquitetura, sujeita à validação operacional."},idempotency_key:u.current}),await Pp("records.list",{collection:"swarm"})},R=HA.useRef([]),c=HA.useRef({x:0,y:0,seen:!1,lastMove:typeof performance<"u"?performance.now():0}),p=HA.useRef("draw");return HA.useEffect(()=>{n()},[n]),HA.useEffect(()=>{qr()},[]),HA.useEffect(()=>{let S=Xp(),I=zr(),a=cS(),r=W2(),i=I2();window.NANO_AUDITORIA_RESULTADO=i,window.NEXUS_AUDITORIA_RESULTADO=S,window.CRPY_AUDITORIA_TOTAL_GERAL=I,window.CRPY_AUDITORIA_36_MOTORES=a,window.CRPY_AUDITORIA_88_MOTORES=r},[]),HA.useEffect(()=>{let S=(r,i)=>{Xn=window.innerWidth>0?r/window.innerWidth:0.5,Bp=window.innerHeight>0?i/window.innerHeight:0.5,c.current.x=r,c.current.y=i,c.current.seen=!0,c.current.lastMove=performance.now(),c.current.absorbAt??=c.current.lastMove+3000,p.current="cursor"},I=(r)=>{if(!r.target?.closest?.("#beesBox"))S(r.clientX,r.clientY)},a=(r)=>{if(r.target?.closest?.("#beesBox"))return;let i=r.touches[0]||r.changedTouches[0];if(i)S(i.clientX,i.clientY)};return window.addEventListener("pointermove",I,{passive:!0}),window.addEventListener("pointerdown",I,{passive:!0}),window.addEventListener("touchmove",a,{passive:!0}),window.addEventListener("touchstart",a,{passive:!0}),()=>{window.removeEventListener("pointermove",I),window.removeEventListener("pointerdown",I),window.removeEventListener("touchmove",a),window.removeEventListener("touchstart",a)}},[]),HA.useEffect(()=>{R.current=ca(cA)},[]),HA.useEffect(()=>{let S=A.current;if(!S)return;let I=S.getContext("2d",{alpha:!0});if(!I)return;let a=0,r=0,i=0,d=1,z=()=>{r=window.innerWidth,i=window.innerHeight,d=Math.min(1.5,window.devicePixelRatio||1),S.style.width=`${r}px`,S.style.height=`${i}px`,S.width=Math.round(r*d),S.height=Math.round(i*d),I.setTransform(d,0,0,d,0,0)};z(),window.addEventListener("resize",z);let T=performance.now(),x=new Float32Array(cA),E=new Float32Array(cA),e=new Float32Array(cA),O=new Float32Array(cA),K=new Float32Array(LA),J=new Float32Array(LA),f=new Float32Array(LA),H=new Float32Array(LA),lA=new Float32Array(LA),q=new Float32Array(LA),kt=new Float32Array(LA),u7=!1,At=new Uint8Array(cA),Tt=new Float32Array(cA),IS=new Float32Array(cA),kS=new Float32Array(cA),Dn=new Uint8Array(cA),ES=new Float32Array(cA),iS=new Float32Array(cA),Zt=new Uint8Array(RA),ot=new Float32Array(RA),Et=new Float32Array(RA),it=new Float32Array(RA),xS=new Float32Array(RA),eS=new Float32Array(RA),Bn=new Uint8Array(RA),dS=new Float32Array(RA),rS=new Float32Array(RA),v2=-1,Vt=0,su=T,gj=!1,Y2=fr*0.65,aS=0,zS=0.6,X2=14,L2=Gr*0.6,US=0,OS=0.2,Q2=8,gn=90,Nu=Array.from({length:V},()=>[]);for(let PA=0;PA<cA;PA++){let Z=R.current[PA]?.unifiedBee??PA%V;Nu[Z].push(PA)}const motors=nanoControl();window.CRPY_EVOLUCAO_88.estadoLocal=motors.report;window.CRPY_EVOLUCAO_88.aprendizadoDoVoo=beeSkills.flightReport;let field=nanoField(cA),swarmFlight=beeFlock(V),atlas=createBeeAtlas(),yS=T,KS=0,yj=new Float32Array(1024),Kj=new Float32Array(1024),bS=(PA)=>{
  const skill=beeSkills.state;
  if(skill.paused){
    const delay=Math.max(0,PA-yS);T+=delay;su+=delay;yS=PA;
