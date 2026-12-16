@@ -207,6 +207,168 @@ function start(o){
   };
   return true;
  }
+ // NANO-HOLOGRAM GPU PRO (Sensei, 2026-12-15): WebGPU real no motor existente —
+ // compute shader (morph/rolamento), GPU instancing (billboards), depth buffer,
+ // MSAA 4x, volumetric/bloom/Fresnel/iridescencia no fragmento, LOD adaptativo
+ // pelo mesmo nivel/FPS. Fallback real: WebGL 2.0 -> WebGL 1 -> Canvas 2D.
+ // Sem outro enxame, qualidade zero/RGB leve, custo zero, sem depender de NVIDIA.
+ let gpu=null,gpuTried=false,gpuKey="";
+ const wgslCommon=`
+ struct U{t:f32,mixShape:f32,aspect:f32,px:f32,gain:f32,exact:f32,dimX:f32,dimY:f32,
+ growth:f32,beat:f32,state:f32,count:f32,panelW:f32,panelH:f32,halo:f32,pad:f32}
+ @group(0) @binding(0) var<uniform> u:U;`;
+ const wgslCompute=wgslCommon+`
+ @group(0) @binding(1) var<storage,read> inA:array<vec4f>;
+ @group(0) @binding(2) var<storage,read> inB:array<vec4f>;
+ @group(0) @binding(3) var<storage,read_write> outP:array<vec4f>;
+ @compute @workgroup_size(256)
+ fn main(@builtin(global_invocation_id) gid:vec3u){
+  let i=gid.x; if(f32(i)>=u.count){return;}
+  let a0=inA[i*2u]; let a1=inA[i*2u+1u]; let b0=inB[i*2u]; let b1=inB[i*2u+1u];
+  var p=mix(a0.xyz,b0.xyz,u.mixShape);
+  let e=mix(a1.zw,b1.zw,u.mixShape);
+  var rgb=mix(vec3f(a0.w,a1.x,a1.y),vec3f(b0.w,b1.x,b1.y),u.mixShape);
+  let height=clamp((p.y+.68)/1.62,0.,1.);
+  let order=clamp(height*.72+abs(e.x)*.21,0.,.95);
+  let appear=smoothstep(order-.16,order+.05,u.growth);
+  let treeFlow=.5+.5*sin(u.beat-p.y*8.+e.x*2.3);
+  let branch=clamp((p.y+.52)*.70,0.,1.);
+  p.x=p.x*mix(1.,.28+.72*appear,u.dimX); p.z=p.z*mix(1.,.28+.72*appear,u.dimX);
+  p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),u.dimX);
+  let bloom=u.dimY*u.state; let balanced=u.dimY*(1.-u.state);
+  let spread=1.+branch*(bloom*.30-balanced*.15); p.x*=spread; p.z*=spread;
+  p.x+=branch*u.dimY*(.050*sin(u.t*1.25+p.y*3.+e.y*5.));
+  p.z+=branch*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+u.t*1.32);
+  p.y+=branch*bloom*.065*sin(p.z*8.+u.beat);
+  let yaw=mix(u.t*.39,sin(u.t*.39)*.34,u.exact);
+  let cy=cos(yaw); let sy=sin(yaw);
+  p=vec3f(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
+  let depthMix=clamp(p.z+.6,0.,1.2);
+  p.x+=sin(u.t*.32)*.16*(.72+.28*depthMix);
+  p.y+=sin(u.t*.32+1.5708)*.045*(.78+.22*depthMix);
+  let perspective=3.4/(3.4-p.z);
+  let fit=vec2f(min(1.,1./u.aspect),min(1.,u.aspect));
+  let clip=vec2f(p.x,p.y-.05)*fit*.66*perspective;
+  rgb=mix(rgb,rgb*.82+vec3f(.22,.28,.29)*treeFlow,u.dimY*.55*(1.-u.exact));
+  let seed=fract(sin(f32(i)*12.9898)*43758.5453);
+  let size=u.px*(4.8+4.4*seed)*perspective*mix(1.,1.35,u.exact);
+  var opacity=mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),u.dimX);
+  opacity=mix(opacity,1.,u.exact);
+  outP[i*2u]=vec4f(clip,clamp(-p.z*.27,-.9,.9)*.5+.5,size);
+  outP[i*2u+1u]=vec4f(rgb,opacity);
+ }`;
+ const wgslRender=wgslCommon+`
+ @group(0) @binding(1) var<storage,read> outP:array<vec4f>;
+ struct VOut{@builtin(position) pos:vec4f,@location(0) uv:vec2f,@location(1) rgb:vec3f,@location(2) alpha:f32,@location(3) depth:f32}
+ @vertex fn vs(@builtin(vertex_index) vi:u32,@builtin(instance_index) ii:u32)->VOut{
+  var corners=array<vec2f,6>(vec2f(-1.,-1.),vec2f(1.,-1.),vec2f(-1.,1.),vec2f(-1.,1.),vec2f(1.,-1.),vec2f(1.,1.));
+  let c=corners[vi]; let d0=outP[ii*2u]; let d1=outP[ii*2u+1u];
+  let size=d0.w*mix(1.,2.6,u.halo);
+  var o:VOut;
+  o.pos=vec4f(d0.xy+c*vec2f(size/u.panelW,size/u.panelH),d0.z,1.);
+  o.uv=c; o.rgb=d1.rgb; o.alpha=d1.a; o.depth=d0.z;
+  return o;
+ }
+ @fragment fn fs(in:VOut)->@location(0) vec4f{
+  let d=length(in.uv); if(d>=1.){discard;}
+  let body=1.-smoothstep(.02,.95,d);
+  let aura=pow(max(0.,1.-d),2.);
+  let facing=sqrt(max(0.,1.-d*d));
+  let fresnel=pow(1.-facing,2.);
+  let shift=.60+.40*cos(vec3f(0.,2.094,4.188)+in.depth*3.);
+  let glass=mix(in.rgb*.86,vec3f(.16,.84,1.)*shift,.28);
+  let rim=mix(in.rgb*.82,vec3f(.55,.96,1.)*(.78+.22*shift),.30);
+  var luminous=mix(glass,rim,clamp(fresnel*.55+in.depth*.22,0.,1.))*(.83+.30*in.depth);
+  var alpha=mix((body*.36+aura*.18+fresnel*.12*body),aura*.12,u.halo)*in.alpha*u.gain*(.78+in.depth*.20);
+  if(u.exact>.5){luminous=in.rgb;alpha=clamp((body*.94+aura*.10+fresnel*.20*body)*in.alpha*u.gain,0.,1.);}
+  return vec4f(luminous*alpha,alpha);
+ }`;
+ function replacePanel(){
+  const replacement=doc.createElement("canvas");
+  replacement.id=panel.id;replacement.dataset.style=panel.dataset.style;replacement.hidden=true;
+  replacement.setAttribute("aria-hidden","true");
+  replacement.style.cssText=panel.style.cssText;
+  panel.replaceWith(replacement);panel=replacement;
+  layout=true;
+ }
+ async function bootGPU(){
+  if(gpuTried||!root.navigator?.gpu)return false;
+  gpuTried=true;
+  try{
+   const adapter=await root.navigator.gpu.requestAdapter({powerPreference:"low-power"});
+   if(!adapter)return false;
+   const device=await adapter.requestDevice();
+   replacePanel();
+   const ctx=panel.getContext("webgpu");
+   if(!ctx)throw Error("webgpu ctx");
+   const format=root.navigator.gpu.getPreferredCanvasFormat();
+   ctx.configure({device,format,alphaMode:"premultiplied"});
+   const uni=device.createBuffer({size:64,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
+   const mkIn=()=>device.createBuffer({size:fullPool*32,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});
+   const inA=mkIn(),inB=mkIn();
+   const out=device.createBuffer({size:fullPool*32,usage:GPUBufferUsage.STORAGE});
+   const compute=device.createComputePipeline({layout:"auto",
+    compute:{module:device.createShaderModule({code:wgslCompute}),entryPoint:"main"}});
+   const renderModule=device.createShaderModule({code:wgslRender});
+   const blendAdd={color:{srcFactor:"one",dstFactor:"one"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha"}};
+   const blendNormal={color:{srcFactor:"one",dstFactor:"one-minus-src-alpha"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha"}};
+   const mkRender=blend=>device.createRenderPipeline({layout:"auto",
+    vertex:{module:renderModule,entryPoint:"vs"},
+    fragment:{module:renderModule,entryPoint:"fs",targets:[{format,blend}]},
+    primitive:{topology:"triangle-list"},
+    depthStencil:{format:"depth24plus",depthWriteEnabled:false,depthCompare:"less-equal"},
+    multisample:{count:4}});
+   const renderAdd=mkRender(blendAdd),renderNormal=mkRender(blendNormal);
+   const computeBind=device.createBindGroup({layout:compute.getBindGroupLayout(0),entries:[
+    {binding:0,resource:{buffer:uni}},{binding:1,resource:{buffer:inA}},
+    {binding:2,resource:{buffer:inB}},{binding:3,resource:{buffer:out}}]});
+   const renderBindAdd=device.createBindGroup({layout:renderAdd.getBindGroupLayout(0),entries:[
+    {binding:0,resource:{buffer:uni}},{binding:1,resource:{buffer:out}}]});
+   const renderBindNormal=device.createBindGroup({layout:renderNormal.getBindGroupLayout(0),entries:[
+    {binding:0,resource:{buffer:uni}},{binding:1,resource:{buffer:out}}]});
+   gpu={device,ctx,format,uni,inA,inB,out,compute,renderAdd,renderNormal,computeBind,renderBindAdd,renderBindNormal,msaa:null,depth:null,texW:0,texH:0};
+   gl=null;flat=null;buffers=null;capability="WebGPU";panel.dataset.renderer="webgpu";
+   draw=drawGPU;gpuKey="";level=0;
+   device.lost.then(()=>{if(gpu&&gpu.device===device){gpu=null;draw=null;capability=null;gpuTried=true;arm();}});
+   return true;
+  }catch{gpu=null;return false}
+ }
+ function drawGPU(elapsed,morph,fade){
+  if(!gpu||!geometry)return;
+  const {device,ctx}=gpu;
+  if(gpuKey!==key){
+   device.queue.writeBuffer(gpu.inA,0,fromShape||geometry);
+   device.queue.writeBuffer(gpu.inB,0,geometry);
+   gpuKey=key;
+  }
+  if(gpu.texW!==panel.width||gpu.texH!==panel.height){
+   gpu.texW=panel.width;gpu.texH=panel.height;
+   gpu.msaa=device.createTexture({size:[panel.width,panel.height],format:gpu.format,sampleCount:4,usage:GPUTextureUsage.RENDER_ATTACHMENT});
+   gpu.depth=device.createTexture({size:[panel.width,panel.height],format:"depth24plus",sampleCount:4,usage:GPUTextureUsage.RENDER_ATTACHMENT});
+  }
+  const pass=(halo,count)=>{
+   const uni=new Float32Array([elapsed/1000,morph,panel.width/panel.height,
+    cap(Math.min(panel.width,panel.height)/310,1.15,2.6),
+    exactSource?fade:fade*cap(56000/Math.max(1,level),.45,1.),exactSource?1:0,
+    dimensions[0],dimensions[1],growth,((Date.now()%2500)/2500)*Math.PI*6,state,count,
+    panel.width,panel.height,halo,0]);
+   device.queue.writeBuffer(gpu.uni,0,uni);
+   const enc=device.createCommandEncoder();
+   const cp=enc.beginComputePass();
+   cp.setPipeline(gpu.compute);cp.setBindGroup(0,gpu.computeBind);
+   cp.dispatchWorkgroups(Math.ceil(count/256));cp.end();
+   const rp=enc.beginRenderPass({
+    colorAttachments:[{view:gpu.msaa.createView(),resolveTarget:ctx.getCurrentTexture().createView(),
+     clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}],
+    depthStencilAttachment:{view:gpu.depth.createView(),depthClearValue:1,depthLoadOp:"clear",depthStoreOp:"store"}});
+   rp.setPipeline(exactSource?gpu.renderNormal:gpu.renderAdd);
+   rp.setBindGroup(0,exactSource?gpu.renderBindNormal:gpu.renderBindAdd);
+   rp.draw(6,count);rp.end();
+   device.queue.submit([enc.finish()]);
+  };
+  if(fps>=55&&!exactSource)pass(1,Math.floor(level*.10));
+  pass(0,level);
+ }
  function boot(){
   const options={alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true,powerPreference:"low-power"};
   let webgl2=false;
@@ -341,7 +503,7 @@ function start(o){
    state+=(stateTarget-state)*Math.min(.12,Math.max(0,ms)/650);
   }
   last=now;frames++;
-  if(gl&&capability==="WebGL"&&!boosted&&now-usedAt>=60000){
+  if(capability&&capability!=="Canvas 2D"&&!boosted&&now-usedAt>=60000){
    boosted=true;max=baseMax+extraPool;
    if(fps>=42)level=Math.min(max,level+extraPool);
   }
@@ -359,13 +521,25 @@ function start(o){
   }
   frame=root.requestAnimationFrame(tick);
  }
+ function launch(){
+  layout=true;startAt=performance.now();sampleAt=startAt;frames=0;last=0;lastFlatPaint=0;fps=60;next=0;
+  frame=root.requestAnimationFrame(tick);
+ }
  function begin(){
   timer=0;
   if(!enabled())return;
   if(performance.now()-usedAt<3000){arm();return}
-  if(!draw&&!boot())return;
-  layout=true;startAt=performance.now();sampleAt=startAt;frames=0;last=0;lastFlatPaint=0;fps=60;next=0;
-  frame=root.requestAnimationFrame(tick);
+  if(!draw){
+   if(!gpuTried&&root.navigator?.gpu){
+    void bootGPU().then(ok=>{
+     if(!ok&&!draw&&!boot())return;
+     if(enabled()&&performance.now()-usedAt>=3000)launch();else arm();
+    });
+    return;
+   }
+   if(!boot())return;
+  }
+  launch();
  }
  panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});
  for(const type of ["pointermove","mousemove","pointerover","pointerdown","wheel","keydown","touchstart","touchmove"])root.addEventListener(type,touch,{passive:true,capture:true});
