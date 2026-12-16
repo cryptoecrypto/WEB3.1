@@ -30,7 +30,7 @@ body{padding:20px}.wrap{max-width:1500px;margin:auto}.top{display:flex;justify-c
 <section class="toolbar" aria-label="Configurações dos gráficos">
  <label for="interval">PERÍODO</label><select id="interval"><option value="1m">1 minuto</option><option value="5m">5 minutos</option><option value="15m" selected>15 minutos</option><option value="1h">1 hora</option><option value="4h">4 horas</option><option value="1d">1 dia</option><option value="1w">1 semana</option></select>
  <label for="layout">VISUAL</label><select id="layout"><option value="all">Todos os gráficos</option><option value="focus">Foco no primeiro</option></select>
- <button class="primary" id="refresh">↻ Atualizar agora</button><span class="spacer"></span><span class="status">AUTO <b style="color:var(--green)">30s</b></span>
+ <button class="primary" id="refresh">↻ Atualizar agora</button><span class="spacer"></span><span class="status">AUTO <b id="autoRateLabel" style="color:var(--green)">30 s</b></span>
 </section>
 <section class="settings" aria-label="Configurações avançadas do gráfico">
  <h2>⚙ CONFIGURAÇÃO PROFISSIONAL DOS GRÁFICOS</h2>
@@ -77,7 +77,59 @@ body{padding:20px}.wrap{max-width:1500px;margin:auto}.top{display:flex;justify-c
 <script>
 (()=>{
 'use strict';
-const API='https://data-api.binance.vision';
+
+let spotBlockUntil=0;
+let spotQueue=Promise.resolve();
+function spotError(message,status=0){const error=new Error(message);error.status=status;return error}
+function spotFetch(path,params,signal){
+ const send=async()=>{
+  if(signal?.aborted)throw new DOMException("Cancelado","AbortError");
+  if(Date.now()<spotBlockUntil)throw spotError("Limite da Binance. Nova consulta em instantes.",429);
+  const url=new URL(path,"https://data-api.binance.vision/api/v3/");
+  for(const [key,value] of Object.entries(params))url.searchParams.set(key,value);
+  const controller=new AbortController(),abort=()=>controller.abort();
+  signal?.addEventListener("abort",abort,{once:true});
+  const timer=setTimeout(abort,18000);
+  try{
+   const response=await fetch(url,{signal:controller.signal,credentials:"omit",cache:"no-store"});
+   if(response.status===429||response.status===418){
+    const retry=response.headers.get("retry-after");
+    const seconds=/^\d+$/.test(retry||"")?Number(retry)*1000:Date.parse(retry)-Date.now();
+    spotBlockUntil=Math.max(spotBlockUntil,Date.now()+Math.max(120000,Number.isFinite(seconds)?seconds:0));
+    throw spotError("Limite da Binance. Aguarde antes de atualizar.",response.status);
+   }
+   if(!response.ok)throw spotError("Binance indisponível (HTTP "+response.status+").",response.status);
+   return await response.json();
+  }finally{clearTimeout(timer);signal?.removeEventListener("abort",abort)}
+ };
+ const job=spotQueue.then(send);spotQueue=job.catch(()=>{});return job;
+}
+const spotNum=v=>typeof v==="number"||typeof v==="string"&&v.trim()!==""?Number(v):NaN;
+const spotTickerMaxAge=150000;
+const spotStep={"1m":60000,"5m":300000,"15m":900000,"1h":3600000,"4h":14400000,"1d":86400000,"1w":604800000};
+function spotTickers(payload,allowed,now=Date.now()){
+ const map=new Map();
+ if(!Array.isArray(payload))return map;
+ for(const row of payload){
+  if(!allowed.includes(row?.symbol))continue;
+  const [price,change,high,low,volume,at]=[row.lastPrice,row.priceChangePercent,row.highPrice,row.lowPrice,row.volume,row.closeTime].map(spotNum);
+  if([price,change,high,low,volume,at].every(Number.isFinite)&&price>0&&high>=price&&low>0&&low<=price&&volume>=0&&at>=now-spotTickerMaxAge&&at<=now+60000)map.set(row.symbol,{price,change,high,low,volume,at});
+ }
+ return map;
+}
+function spotCandles(payload,interval,now=Date.now()){
+ if(!Array.isArray(payload)||!spotStep[interval])return [];
+ const step=spotStep[interval],byOpen=new Map();
+ for(const row of payload){
+  if(!Array.isArray(row)||row.length<7)continue;
+  const [open,o,h,l,c,v,end]=row.slice(0,7).map(spotNum);
+  if(![open,o,h,l,c,v,end].every(Number.isFinite)||!Number.isSafeInteger(open)||open<=0||open>now+1000||!Number.isSafeInteger(end)||end-open!==step-1||l<=0||Math.min(o,c)<l||Math.max(o,c)>h||v<0)continue;
+  byOpen.set(open,[open,o,h,l,c,v,end]);
+ }
+ const rows=[...byOpen.values()].sort((a,b)=>a[0]-b[0]);
+ return rows.length>=2&&rows.at(-1)[6]>=now-Math.max(step,120000)?rows:[];
+}
+
 const assets=[
  {id:'BTC',symbol:'BTCUSDT',digits:2},{id:'ETH',symbol:'ETHUSDT',digits:2},
  {id:'USDT',symbol:'USDTBRL',digits:4},{id:'ICP',symbol:'ICPUSDT',digits:3},
@@ -86,7 +138,9 @@ const assets=[
 ];
 const $=id=>document.getElementById(id);
 const fmt=(v,d=2)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
-let interval='15m',busy=false;
+let interval='15m',marketJob=null,depthJob=null,lastExchangeTime=null;
+const quoteTimes=new Map(),chartTimes=new Map();
+let depthExpires=0;
 function setStatus(kind,msg){$('connectionDot').className='dot '+kind;$('connectionText').textContent=msg}
 let config={chartType:'candles',candleLimit:150,timezone:'America/Sao_Paulo',refreshRate:30000,bullColor:'#00e887',bearColor:'#ff647c',showVolume:true,showGrid:true,showCrosshair:true,showSMA:false,showEMA:false,showMA7:false,showMA25:false,showMA99:false,showBollinger:false};
 let refreshTimer=null,clockUnsubscribe=null;const viewState={};const alerts=(()=>{try{return JSON.parse(localStorage.getItem('crypyMarketPriceAlerts')||'[]')}catch(_){return []}})();
@@ -96,7 +150,7 @@ function writeControls(){Object.keys(settingIds).forEach(k=>{const el=$(settingI
 function sma(values,n){return values.map((_,i)=>i+1<n?null:values.slice(i+1-n,i+1).reduce((a,b)=>a+b,0)/n);}
 function ema(values,n){let out=[],alpha=2/(n+1),v=null;values.forEach(x=>{v=v===null?x:x*alpha+v*(1-alpha);out.push(v)});return out;}
 function draw(id,rows){
- const c=$('chart-'+id);if(!c||!rows?.length)return;c.dataset.rows=JSON.stringify(rows);const allRows=rows;const state=viewState[id]||(viewState[id]={bars:90,offset:0});const end=Math.max(1,rows.length-state.offset),start=Math.max(0,end-state.bars);rows=rows.slice(start,end);const viewLabel=$('view-'+id);if(viewLabel)viewLabel.textContent=(start+1)+'–'+end+' / '+JSON.parse(c.dataset.rows).length+' velas';
+ const c=$('chart-'+id);if(!c||!rows?.length)return;c.dataset.rows=JSON.stringify(rows);const allRows=rows;const state=viewState[id]||(viewState[id]={bars:90,offset:0});const end=Math.max(1,rows.length-Math.max(0,state.offset)),start=Math.max(0,end-Math.max(1,state.bars));rows=rows.slice(start,end);const viewLabel=$('view-'+id);if(viewLabel)viewLabel.textContent=(start+1)+'–'+end+' / '+JSON.parse(c.dataset.rows).length+' velas';
  const rect=c.getBoundingClientRect(),w=Math.max(260,rect.width),h=Math.max(150,rect.height),ratio=Math.min(window.devicePixelRatio||1,2);
  c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);
  const x=c.getContext('2d');x.setTransform(ratio,0,0,ratio,0,0);x.clearRect(0,0,w,h);
@@ -128,42 +182,106 @@ function draw(id,rows){
  if(config.showCrosshair&&c.dataset.hoverX){const hx=Number(c.dataset.hoverX);x.strokeStyle='rgba(255,255,255,.55)';x.setLineDash([3,3]);x.beginPath();x.moveTo(hx,pad.t);x.lineTo(hx,pad.t+ch);x.stroke();x.setLineDash([]);}
  if(!c.dataset.crosshairBound){c.dataset.crosshairBound='1';c.addEventListener('pointermove',ev=>{if(!config.showCrosshair)return;const r=c.getBoundingClientRect();c.dataset.hoverX=String(ev.clientX-r.left);const rowsNow=JSON.parse(c.dataset.rows||'[]');draw(id,rowsNow)});c.addEventListener('pointerleave',()=>{delete c.dataset.hoverX;const rowsNow=JSON.parse(c.dataset.rows||'[]');draw(id,rowsNow)});}
 }
-async function json(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-async function updateAsset(a){
- const [ticker,klines]=await Promise.all([
-  json(API+'/api/v3/ticker/24hr?symbol='+a.symbol),
-  json(API+'/api/v3/klines?symbol='+a.symbol+'&interval='+interval+'&limit='+config.candleLimit)
- ]);
- const price=Number(ticker.lastPrice),change=Number(ticker.priceChangePercent);
- $('price-'+a.id).textContent=fmt(price,a.digits)+(a.id==='USDT'?' R$':' USDT');checkPriceAlerts(a.id,price);
+
+function clearChart(id,message='Histórico indisponível'){
+ const c=$('chart-'+id),ctx=c.getContext('2d');delete c.dataset.rows;delete c.dataset.hoverX;
+ chartTimes.delete(id);if(ctx){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);}
+ const label=$('view-'+id);if(label)label.textContent=message;
+}
+function clearQuote(id,message='Cotação indisponível'){
+ quoteTimes.delete(id);for(const field of ['price','high','low','volume'])$(field+'-'+id).textContent='—';
+ const ch=$('change-'+id);ch.textContent=message;ch.className='change error';
+}
+const exchangeFormat=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'medium',timeZone:'America/Sao_Paulo'});
+function renderExchangeTime(){
+ const current=[...quoteTimes.values()];
+ if(current.length)lastExchangeTime=Math.min(...current);
+ $('lastUpdate').textContent=lastExchangeTime?(current.length?'':'Últimos dados válidos: ')+exchangeFormat.format(lastExchangeTime)+' (Brasília)':'Nenhuma cotação disponível';
+}
+function updateQuote(a,ticker){
+ const {price,change,high,low,volume,at}=ticker;
+ quoteTimes.set(a.id,at);
+ $('price-'+a.id).textContent=fmt(price,a.digits)+(a.id==='USDT'?' R$':' USDT');
+ checkPriceAlerts(a.id,price);
  const ch=$('change-'+a.id);ch.textContent=(change>=0?'+':'')+fmt(change,2)+'% · 24h';ch.className='change '+(change>=0?'up':'down');
- $('high-'+a.id).textContent=fmt(ticker.highPrice,a.digits);
- $('low-'+a.id).textContent=fmt(ticker.lowPrice,a.digits);
- $('volume-'+a.id).textContent=Number(ticker.volume).toLocaleString('pt-BR',{maximumFractionDigits:0})+' '+a.id;
- draw(a.id,klines);
+ $('high-'+a.id).textContent=fmt(high,a.digits);
+ $('low-'+a.id).textContent=fmt(low,a.digits);
+ $('volume-'+a.id).textContent=volume.toLocaleString('pt-BR',{maximumFractionDigits:0})+' '+a.id;
 }
-async function refresh(){
- if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='Atualizando…';
- let ok=0,fail=0;
- await Promise.all(assets.map(async a=>{try{await updateAsset(a);ok++}catch(e){fail++;const el=$('change-'+a.id);el.textContent='Falha ao obter dados · '+e.message;el.className='change error'}}));
- $('lastUpdate').textContent=new Date().toLocaleTimeString('pt-BR');
- setStatus(ok===assets.length?'ok':ok?'':'bad',ok===assets.length?'Binance conectada · 7/7 ativos':ok+' de 7 ativos atualizados'+(fail?' · verifique conexão/API':''));
- $('refresh').disabled=false;$('refresh').textContent='↻ Atualizar agora';busy=false;
+async function refresh(event){
+ if(document.hidden&&!event)return;
+ const requested={interval,limit:config.candleLimit};
+ if(marketJob&&marketJob.interval===requested.interval&&marketJob.limit===requested.limit&&!event)return;
+ marketJob?.controller.abort();
+ const job={...requested,controller:new AbortController()};marketJob=job;
+ const own=()=>marketJob===job&&!job.controller.signal.aborted;
+ const pairKeys=assets.map(a=>a.symbol);
+ $('refresh').disabled=true;$('refresh').textContent='Atualizando…';
+ try{
+  let quotes=new Map();
+  try{quotes=spotTickers(await spotFetch('ticker/24hr',{symbols:JSON.stringify(pairKeys)},job.controller.signal),pairKeys)}catch(e){if(!own())return;}
+  if(!own())return;
+  for(const a of assets){const quote=quotes.get(a.symbol);if(quote)updateQuote(a,quote);else {clearQuote(a.id);if($('marketAsset').value===a.id)clearDepth('Cotação indisponível');}}
+  renderExchangeTime();
+  $('refresh').disabled=false;$('refresh').textContent='↻ Atualizar agora';
+  if(quotes.size)setStatus('ok','Cotações recebidas · carregando gráficos…');
+  const tasks=assets.map(async a=>{
+   const ticker=quotes.get(a.symbol);if(!ticker){clearChart(a.id);return;}
+   try{
+    const rows=spotCandles(await spotFetch('klines',{symbol:a.symbol,interval:job.interval,limit:job.limit},job.controller.signal),job.interval,Math.max(Date.now()-95000,ticker.at));
+    if(!own())return;
+    if(rows.length<2){clearChart(a.id);return;}
+    draw(a.id,rows);chartTimes.set(a.id,{at:rows.at(-1)[6],interval:job.interval});
+   }catch(e){if(own())clearChart(a.id);}
+  });
+  await Promise.all(tasks);
+  if(!own())return;
+  const limited=Date.now()<spotBlockUntil;
+  setStatus(!limited&&quotes.size?'ok':'bad',limited?'Limite da Binance · atualização em pausa':quotes.size===assets.length?'Binance conectada · 7/7 cotações':quotes.size+' de 7 cotações disponíveis');
+ }finally{if(own()){$('refresh').disabled=false;$('refresh').textContent='↻ Atualizar agora';marketJob=null;}}
 }
+function expireMarket(){
+ const now=Date.now();let expired=false;
+ for(const [id,at] of quoteTimes)if(now-at>spotTickerMaxAge){clearQuote(id);clearChart(id);if($('marketAsset').value===id)clearDepth('Cotação vencida. Consulte novamente.');expired=true;}
+ for(const [id,item] of chartTimes)if(now-item.at>Math.max(spotStep[item.interval],120000))clearChart(id);
+ if(expired){renderExchangeTime();setStatus(quoteTimes.size?'':'bad',quoteTimes.size?'Algumas cotações venceram':'Cotações indisponíveis');}
+ if(depthExpires&&now>depthExpires){depthExpires=0;clearDepth('Dados vencidos. Consulte novamente.');}
+}
+setInterval(expireMarket,5000);
 function renderMarketRows(id,rows,digits){const target=$(id);target.replaceChildren();rows.forEach(v=>{const line=document.createElement('div'),strong=document.createElement('b');line.append(document.createTextNode(fmt(v[0],digits)+' '));strong.textContent=fmt(v[1],4);line.append(strong);target.append(line);});}
-function renderTradeRows(rows,digits){const target=$('recentTrades');target.replaceChildren();rows.forEach(t=>{const line=document.createElement('div');line.textContent=new Date(t.time).toLocaleTimeString('pt-BR')+' · '+fmt(t.price,digits)+' · '+fmt(t.qty,4)+' '+(t.isBuyerMaker?'venda':'compra');target.append(line);});}
+function renderTradeRows(rows,digits){const target=$('recentTrades');target.replaceChildren();rows.forEach(t=>{const line=document.createElement('div');line.textContent=exchangeFormat.format(t.time)+' · '+fmt(t.price,digits)+' · '+fmt(t.qty,4)+' '+(t.isBuyerMaker?'venda':'compra');target.append(line);});}
 function saveAlerts(){try{localStorage.setItem('crypyMarketPriceAlerts',JSON.stringify(alerts))}catch(_){}renderAlerts()}
 function renderAlerts(){$('alertList').textContent=alerts.length?alerts.map(a=>a.asset+' '+(a.direction==='above'?'≥':'≤')+' '+a.target+' · '+(a.triggered?'DISPARADO':'aguardando')).join(' | '):'Nenhum alerta cadastrado. Alertas locais deste navegador.'}
 function checkPriceAlerts(id,price){alerts.forEach(a=>{if(!a.triggered&&a.asset===id&&((a.direction==='above'&&price>=a.target)||(a.direction==='below'&&price<=a.target))){a.triggered=true;try{if('Notification'in window&&Notification.permission==='granted')new Notification('CRYPY Market · Alerta '+id,{body:'Preço '+fmt(price,assets.find(x=>x.id===id).digits)+' atingiu seu alvo.'});}catch(_){}$('alertList').textContent='🔔 ALERTA DISPARADO: '+id+' atingiu '+a.target;saveAlerts();}})}
 $('addAlert').addEventListener('click',()=>{const asset=$('alertAsset').value,direction=$('alertDirection').value,target=Number($('alertPrice').value);if(!Number.isFinite(target)||target<=0){$('alertList').textContent='Informe um preço-alvo válido.';return;}alerts.push({asset,direction,target,triggered:false});$('alertPrice').value='';saveAlerts();if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});});
-async function loadMarketDepth(){const id=$('marketAsset').value,a=assets.find(x=>x.id===id);if(!a)return;['bids','asks','recentTrades'].forEach(k=>$(k).textContent='Consultando Binance…');try{const [book,trades]=await Promise.all([json(API+'/api/v3/depth?symbol='+a.symbol+'&limit=10'),json(API+'/api/v3/trades?symbol='+a.symbol+'&limit=10')]);renderMarketRows('bids',book.bids.slice(0,8),a.digits);renderMarketRows('asks',book.asks.slice(0,8),a.digits);renderTradeRows(trades.slice(-8).reverse(),a.digits);}catch(e){['bids','asks','recentTrades'].forEach(k=>$(k).textContent='Falha ao consultar: '+e.message)}}
+
+function clearDepth(message){['bids','asks','recentTrades'].forEach(k=>$(k).textContent=message);}
+async function loadMarketDepth(){
+ const id=$('marketAsset').value,a=assets.find(x=>x.id===id);if(!a)return;
+ depthJob?.abort();const job=new AbortController();depthJob=job;depthExpires=0;
+ const own=()=>depthJob===job&&!job.signal.aborted&&$('marketAsset').value===id;
+ clearDepth('Consultando Binance…');
+ try{
+  const [book,trades]=await Promise.all([spotFetch('depth',{symbol:a.symbol,limit:10},job.signal),spotFetch('trades',{symbol:a.symbol,limit:10},job.signal)]);
+  if(!own())return;
+  if(!quoteTimes.has(id)){clearDepth('Cotação indisponível');return;}
+  const validRows=rows=>Array.isArray(rows)?rows.filter(r=>Array.isArray(r)&&r.slice(0,2).length===2&&r.slice(0,2).every(x=>Number.isFinite(spotNum(x))&&spotNum(x)>0)):[];
+  const now=Date.now(),bids=validRows(book?.bids),asks=validRows(book?.asks);
+  if(bids.length&&asks.length){renderMarketRows('bids',bids.slice(0,8),a.digits);renderMarketRows('asks',asks.slice(0,8),a.digits);}
+  else for(const k of ['bids','asks'])$(k).textContent='Livro indisponível';
+  const available=Array.isArray(trades)?trades.filter(t=>t&&Number.isSafeInteger(t.time)&&t.time<=now+60000&&t.time>=now-spotTickerMaxAge&&[t.price,t.qty].every(x=>Number.isFinite(spotNum(x))&&spotNum(x)>0)):[];
+  if(available.length)renderTradeRows(available.sort((a,b)=>b.time-a.time).slice(0,8),a.digits);
+  else $('recentTrades').textContent='Nenhum negócio recente disponível';
+  depthExpires=now+60000;
+ }catch(e){if(own())clearDepth(Date.now()<spotBlockUntil?'Limite da Binance · consulte mais tarde':'Livro e negócios indisponíveis');}
+}
 $('loadMarketDepth').addEventListener('click',loadMarketDepth);$('marketAsset').addEventListener('change',loadMarketDepth);
 document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.chart,state=viewState[id]||(viewState[id]={bars:90,offset:0});state.bars=Math.max(10,Math.min(config.candleLimit,state.bars+(Number(b.dataset.zoom)>0?-10:10)));const c=$('chart-'+id);if(c?.dataset.rows)draw(id,JSON.parse(c.dataset.rows));}));
-document.querySelectorAll('[data-pan]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.chart,state=viewState[id]||(viewState[id]={bars:90,offset:0});state.offset=b.dataset.pan==='1'?0:Math.min(config.candleLimit-state.bars,state.offset+state.bars);const c=$('chart-'+id);if(c?.dataset.rows)draw(id,JSON.parse(c.dataset.rows));}));
+document.querySelectorAll('[data-pan]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.chart,state=viewState[id]||(viewState[id]={bars:90,offset:0});state.offset=b.dataset.pan==='1'?0:Math.max(0,Math.min(config.candleLimit-state.bars,state.offset+state.bars));const c=$('chart-'+id);if(c?.dataset.rows)draw(id,JSON.parse(c.dataset.rows));}));
 document.querySelectorAll('.chart').forEach(c=>{c.addEventListener('wheel',e=>{e.preventDefault();const id=c.id.replace('chart-',''),state=viewState[id]||(viewState[id]={bars:90,offset:0});state.bars=Math.max(10,Math.min(config.candleLimit,state.bars+(e.deltaY>0?10:-10)));if(c.dataset.rows)draw(id,JSON.parse(c.dataset.rows));},{passive:false});});
 function renderSavedSettings(){try{const saved=localStorage.getItem('crypyMarketChartSettingsV2');if(saved){config={...config,...JSON.parse(saved)};writeControls();}}catch(e){$('clockSyncStatus').textContent='Não foi possível carregar configurações salvas neste navegador.'}}
-function applySettings(){readControls();if(refreshTimer)clearInterval(refreshTimer);if(config.refreshRate>0)refreshTimer=setInterval(refresh,config.refreshRate);refresh();}
-$('interval').addEventListener('change',e=>{interval=e.target.value;refresh()});
+function applySettings(){readControls();if(refreshTimer)clearInterval(refreshTimer);$('autoRateLabel').textContent=config.refreshRate>0?config.refreshRate/1000+' s':'desligada';if(config.refreshRate>0)refreshTimer=setInterval(refresh,config.refreshRate);assets.forEach(a=>clearChart(a.id,'Carregando histórico…'));refresh(true);}
+$('interval').addEventListener('change',e=>{interval=e.target.value;assets.forEach(a=>clearChart(a.id,'Carregando histórico…'));refresh(true)});
 $('refresh').addEventListener('click',refresh);
 $('layout').addEventListener('change',e=>{document.querySelectorAll('.card').forEach(c=>c.classList.remove('focus'));if(e.target.value==='focus')document.querySelector('.card[data-id="BTC"]').classList.add('focus');setTimeout(()=>assets.forEach(a=>{const c=$('chart-'+a.id);if(c&&c.dataset.rows){try{draw(a.id,JSON.parse(c.dataset.rows))}catch(_){}}}),80)});
 Object.values(settingIds).forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{readControls();applySettings()})});

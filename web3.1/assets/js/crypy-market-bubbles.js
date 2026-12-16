@@ -1,14 +1,96 @@
-/* CRYPY MARKET NEWS — CryptoBubbles nativo com dados CoinGecko. */
+/* CRYPY MARKET NEWS — BOLHAS CRYPY com dados Binance Spot. */
 (function () {
   "use strict";
   if (window.__CRYPY_BUBBLES__) return;
   window.__CRYPY_BUBBLES__ = true;
 
-  var API = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h";
-  var CACHE = "crypy.bubbles.market.v1";
-  var PINNED = ["bitcoin", "ethereum", "tether", "binancecoin", "shiba-inu", "internet-computer"];
-  var root, statusNode, detailNode, timer;
-  var items = [];
+  // Shared by these two optional widgets, even when either is loaded by itself.
+  var market = window.__CRYPY_BINANCE_WIDGETS_V2__ || (window.__CRYPY_BINANCE_WIDGETS_V2__ = (function () {
+    var source = "https://data-api.binance.vision/api/v3/ticker/24hr";
+    var families = [
+      ["BTC", "Bitcoin", "BTCUSDT"], ["ETH", "Ethereum", "ETHUSDT"],
+      ["USDT", "Tether", "USDTBRL"], ["BNB", "BNB", "BNBUSDT"],
+      ["SHIB", "Shiba Inu", "SHIBUSDT"], ["ICP", "Internet Computer", "ICPUSDT"]
+    ];
+    var symbols = families.flatMap(function (family) { return family.slice(2); });
+    var CACHE = "crypy.binance-spot.widgets.v2";
+    var refresh = 60000, freshAge = 95000, maxAge = 86400000;
+    var snap = null, pending = null, lastStart = 0, blocked = 0, failure = "";
+    function number(value) {
+      if (value == null || (typeof value !== "number" && typeof value !== "string") ||
+          String(value).trim() === "") return null;
+      var n = Number(value);
+      return Number.isFinite(n) ? n : null;
+    }
+    function normalize(payload) {
+      if (!Array.isArray(payload)) return {};
+      var now = Date.now(), out = {};
+      payload.forEach(function (row) {
+        if (!row || !symbols.includes(row.symbol)) return;
+        var price = number(row.lastPrice), change = number(row.priceChangePercent);
+        var at = number(row.closeTime), vol = number(row.quoteVolume);
+        if (price > 0 && change !== null && at > now - maxAge && at <= now + 60000) {
+          out[row.symbol] = { price: price, change: change, at: at, vol: vol !== null && vol >= 0 ? vol : null };
+        }
+      });
+      return out;
+    }
+    function sanitize(data) {
+      if (!data || typeof data !== "object") return {};
+      return normalize(Object.keys(data).filter(function (key) { return data[key]; }).map(function (key) {
+        var d = data[key];
+        return { symbol: key, lastPrice: d.price, priceChangePercent: d.change, closeTime: d.at, quoteVolume: d.vol };
+      }));
+    }
+    try { snap = sanitize(JSON.parse(localStorage.getItem(CACHE) || "null")); } catch (e) {}
+    function state() {
+      var rows = sanitize(snap), quotes = Object.values(rows);
+      return { rows: rows, old: Boolean(quotes.length && (failure || !lastStart ||
+        quotes.some(function (quote) { return Date.now() - quote.at > freshAge; }))), error: failure };
+    }
+    function get(force) {
+      var now = Date.now();
+      if (pending) return pending;
+      if (navigator.onLine === false) { failure = "SEM CONEXÃO"; return Promise.resolve(state()); }
+      if (now < blocked || (lastStart && now - lastStart < (force ? 5000 : refresh - 3000))) return Promise.resolve(state());
+      lastStart = now;
+      var url = new URL(source);
+      url.searchParams.set("symbols", JSON.stringify(symbols));
+      var controller = new AbortController();
+      var stop = window.setTimeout(function () { controller.abort(); }, 12000);
+      pending = Promise.resolve().then(function () {
+        return fetch(url, { cache: "no-store", credentials: "omit", signal: controller.signal });
+      }).then(function (res) {
+        if (res.status === 429 || res.status === 418) {
+          var retry = res.headers.get("retry-after");
+          var seconds = retry == null ? NaN : Number(retry);
+          var delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(retry) - Date.now();
+          blocked = Date.now() + Math.max(120000, Number.isFinite(delay) ? delay : 0);
+          throw new Error("LIMITE DE CONSULTAS DA BINANCE");
+        }
+        if (!res.ok) throw new Error("BINANCE INDISPONÍVEL");
+        return res.json();
+      }).then(function (body) {
+        var data = normalize(body);
+        if (!Object.keys(data).length) throw new Error("SEM COTAÇÕES VÁLIDAS");
+        snap = data;
+        failure = "";
+        try { localStorage.setItem(CACHE, JSON.stringify(snap)); } catch (e) {}
+      }).catch(function (error) {
+        failure = error.message === "LIMITE DE CONSULTAS DA BINANCE" ? error.message : "BINANCE INDISPONÍVEL";
+      }).then(function () {
+        window.clearTimeout(stop);
+        var result = state();
+        pending = null;
+        window.dispatchEvent(new CustomEvent("crypy:binance-spot-widgets", { detail: result }));
+        return result;
+      });
+      return pending;
+    }
+    function unit(symbol) { return symbol.endsWith("USDT") ? "USDT" : symbol.endsWith("BRL") ? "BRL" : "USD"; }
+    return { families: families, get: get, state: state, unit: unit, refresh: refresh };
+  })());
+  var root, statusNode, detailNode, selected, lastView;
 
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
@@ -19,20 +101,12 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function money(n, currency) {
-    if (typeof n !== "number" || !isFinite(n)) return "—";
-    return new Intl.NumberFormat(currency === "BRL" ? "pt-BR" : "en-US", {
-      style: "currency", currency: currency, maximumSignificantDigits: 6
-    }).format(n);
-  }
-  function brlRate() {
-    try {
-      var cache = JSON.parse(localStorage.getItem("crypy.live-market.v1") || "null");
-      var tether = cache && cache.data && cache.data.tether;
-      if (tether && tether.usd && tether.brl) return tether.brl / tether.usd;
-    } catch (e) {}
-    return null;
-  }
+function money(n, unit) {
+  if (typeof n !== "number" || !isFinite(n)) return "—";
+  var options = { maximumSignificantDigits: 6 };
+  if (unit === "BRL") { options.style = "currency"; options.currency = "BRL"; }
+  return new Intl.NumberFormat("pt-BR", options).format(n) + (unit === "BRL" ? "" : " " + unit);
+}
   function findMarketBox() {
     var cover = document.querySelector('img[alt*="CRYPY MARKET NEWS" i]');
     if (cover) {
@@ -58,24 +132,6 @@
     })[0];
     if (!heading) return null;
     return heading.closest("section,article,.card,.box,.panel,[class*='card'],[class*='box'],[class*='panel']") || heading.parentElement;
-  }
-  function mergeSharedQuotes(list, quotes) {
-    var shared = quotes || null;
-    if (!shared) {
-      try {
-        var saved = JSON.parse(localStorage.getItem("crypy.live-market.v1") || "null");
-        shared = saved && saved.data;
-      } catch (e) {}
-    }
-    if (!shared) return;
-    list.forEach(function (coin) {
-      var quote = shared[coin.id];
-      if (!quote) return;
-      if (typeof quote.usd === "number") coin.current_price = quote.usd;
-      if (typeof quote.brl === "number") coin.__crypy_brl = quote.brl;
-      if (typeof quote.usd_24h_change === "number") coin.price_change_percentage_24h = quote.usd_24h_change;
-      if (quote.last_updated_at) coin.__crypy_updated = quote.last_updated_at * 1000;
-    });
   }
   function mount() {
     if (document.getElementById("crypy-market-bubbles")) return true;
@@ -106,10 +162,10 @@
     ].join("\n");
     var head = el("div", { className: "cb-head" });
     var titleWrap = el("div");
-    titleWrap.appendChild(el("div", { className: "cb-title" }, "CRYPTOBUBBLES · MERCADO AO VIVO"));
-    titleWrap.appendChild(el("div", { className: "cb-sub" }, "Tamanho = capitalização de mercado · cor = variação 24h · selecione uma moeda"));
+    titleWrap.appendChild(el("div", { className: "cb-title" }, "CRYPTOBUBBLES · BINANCE SPOT"));
+    titleWrap.appendChild(el("div", { className: "cb-sub" }, "Tamanho = volume negociado entre pares de mesma moeda · cor = variação 24h"));
     var actions = el("div", { className: "cb-actions" });
-    statusNode = el("span", { className: "cb-state", role: "status" }, "Conectando à CoinGecko…");
+    statusNode = el("span", { className: "cb-state", role: "status" }, "Conectando à Binance Spot…");
     var refresh = el("button", { type: "button" }, "ATUALIZAR");
     var original = el("a", { href: "https://cryptobubbles.net/", target: "_blank", rel: "noopener noreferrer" }, "ABRIR CRYPTOBUBBLES ORIGINAL ↗");
     actions.appendChild(statusNode); actions.appendChild(refresh); actions.appendChild(original);
@@ -126,80 +182,75 @@
     } else {
       host.appendChild(root);
     }
-    refresh.addEventListener("click", load);
+    refresh.addEventListener("click", function () { load(true); });
     return true;
   }
-  function showDetail(c) {
-    var change = typeof c.price_change_percentage_24h === "number" ? c.price_change_percentage_24h : null;
-    var rate = brlRate();
-    detailNode.replaceChildren();
-    detailNode.appendChild(el("strong", {}, c.name + " (" + String(c.symbol || "").toUpperCase() + ")"));
-    detailNode.appendChild(document.createTextNode(" · Preço: " + money(c.current_price, "USD") +
-      " · BRL: " + (typeof c.__crypy_brl === "number" ? money(c.__crypy_brl, "BRL") : (rate ? money(c.current_price * rate, "BRL") : "aguardando cotação BRL")) +
-      " · 24h: " + (change == null ? "—" : (change > 0 ? "+" : "") + change.toFixed(2) + "%") +
-      " · Market cap: " + money(c.market_cap, "USD") +
-      " · Atualizado: " + new Date(c.__crypy_updated || c.last_updated || Date.now()).toLocaleString("pt-BR")));
+function showDetail(coin, result) {
+  detailNode.replaceChildren();
+  detailNode.appendChild(el("strong", {}, coin[1] + " (" + coin[0] + ")"));
+  var markets = coin.slice(2).filter(function (symbol) { return result.rows[symbol]; });
+  if (!markets.length) {
+    detailNode.appendChild(document.createTextNode(" · Cotação indisponível"));
+    return;
   }
-  function render(list, stale) {
-    if (!root) return;
-    var field = document.getElementById("crypy-bubbles-field");
-    if (!field) return;
-    field.replaceChildren();
-    var max = Math.max.apply(null, list.map(function (c) { return Number(c.market_cap) || 0; }).concat([1]));
-    list.forEach(function (c) {
-      var ratio = Math.sqrt((Number(c.market_cap) || 0) / max);
-      var size = Math.round(58 + ratio * 86);
-      var change = Number(c.price_change_percentage_24h);
-      var bg = !isFinite(change) ? "#52605a" : change >= 0 ? "#087c42" : "#a8323c";
-      var button = el("button", { type: "button", className: "cb-bubble", title: c.name + " · " + money(c.current_price, "USD") });
-      button.style.width = size + "px"; button.style.height = size + "px"; button.style.background = bg;
-      if (c.image) {
-        var img = el("img", { src: c.image, alt: "Logo " + c.name, loading: "lazy" });
-        img.onerror = function () { img.remove(); };
-        button.appendChild(img);
-      }
-      button.appendChild(el("span", { className: "cb-symbol" }, String(c.symbol || "").toUpperCase()));
-      button.appendChild(el("span", { className: "cb-change" }, isFinite(change) ? (change > 0 ? "+" : "") + change.toFixed(2) + "%" : "—"));
-      button.addEventListener("click", function () { showDetail(c); });
-      field.appendChild(button);
-    });
-    statusNode.textContent = (stale ? "CACHE · " : "AO VIVO · ") + list.length + " ativos · fonte CoinGecko";
-  }
-  function load() {
-    statusNode.textContent = "Consultando mercado…";
-    fetch(API, { cache: "no-store", headers: { accept: "application/json" } })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (data) {
-        var byId = new Map(data.map(function (c) { return [c.id, c]; }));
-        var pinned = PINNED.map(function (id) { return byId.get(id); }).filter(Boolean);
-        var rest = data.filter(function (c) { return PINNED.indexOf(c.id) === -1; });
-        items = pinned.concat(rest).slice(0, 40);
-        mergeSharedQuotes(items);
-        render(items, false);
-        try { localStorage.setItem(CACHE, JSON.stringify({ savedAt: Date.now(), items: items })); } catch (e) {}
-      })
-      .catch(function (err) {
-        try {
-          var saved = JSON.parse(localStorage.getItem(CACHE) || "null");
-          if (saved && Array.isArray(saved.items)) { items = saved.items; render(items, true); return; }
-        } catch (e) {}
-        statusNode.textContent = "API indisponível · " + (err && err.message ? err.message : "sem conexão");
-      });
-  }
-  function start() {
-    window.addEventListener("crypy:market-updated", function (event) {
-      if (!items.length) return;
-      mergeSharedQuotes(items, event.detail || null);
-      render(items, false);
-    });
-    var attempts = 0;
-    function tryMount() {
-      attempts++;
-      if (mount()) { load(); timer = window.setInterval(load, 60000); return; }
-      if (attempts < 40) window.setTimeout(tryMount, 500);
+  var format = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "medium" });
+  markets.forEach(function (symbol) {
+    var q = result.rows[symbol], unit = market.unit(symbol);
+    detailNode.appendChild(el("div", {}, coin[0] + "/" + unit + " · Preço: " + money(q.price, unit) +
+      " · 24h: " + changeText(q.change) + " · Volume 24h: " + money(q.vol, unit) +
+      " · Fim da janela: " + format.format(q.at) + " (Brasília)" + (result.old ? " · DADO DESATUALIZADO" : "")));
+  });
+}
+function changeText(n) {
+  return n == null ? "—" : (n > 0 ? "+" : "") + n.toFixed(2).replace(".", ",") + "%";
+}
+function render(result, loading) {
+  if (!root) return;
+  var field = document.getElementById("crypy-bubbles-field");
+  if (!field) return;
+  if (result === lastView) return;
+  lastView = result;
+  field.replaceChildren();
+  var maxima = {};
+  var items = market.families.filter(function (coin) { return coin[2] && result.rows[coin[2]]; });
+  items.forEach(function (coin) {
+    var unit = market.unit(coin[2]);
+    maxima[unit] = Math.max(maxima[unit] || 0, result.rows[coin[2]].vol || 0);
+  });
+  items.forEach(function (coin) {
+    var q = result.rows[coin[2]], unit = market.unit(coin[2]);
+    var ratio = maxima[unit] ? Math.sqrt((q.vol || 0) / maxima[unit]) : 0;
+    var size = Math.round(58 + ratio * 86);
+    var bg = q.change === 0 ? "#52605a" : q.change > 0 ? "#087c42" : "#a8323c";
+    var button = el("button", { type: "button", className: "cb-bubble", title: coin[1] + " · " + money(q.price, unit) });
+    button.style.width = size + "px"; button.style.height = size + "px"; button.style.background = bg;
+    button.appendChild(el("span", { className: "cb-symbol" }, coin[0]));
+    button.appendChild(el("span", { className: "cb-change" }, changeText(q.change)));
+    button.addEventListener("click", function () { selected = coin; showDetail(coin, result); });
+    field.appendChild(button);
+  });
+  if (!items.length) field.appendChild(el("div", {}, loading ? "Carregando cotações…" : "Sem cotações da Binance Spot."));
+  if (selected) showDetail(selected, result);
+  statusNode.textContent = items.length ? (result.old ? "ÚLTIMA COTAÇÃO · " + (result.error || "DADOS DESATUALIZADOS") + " · " : "") +
+    items.length + " ativos · Binance Spot" : loading ? "Conectando à Binance Spot…" : result.error || "COTAÇÕES INDISPONÍVEIS";
+}
+function load(manual) { market.get(manual).then(render); }
+function start() {
+  var attempts = 0;
+  function tryMount() {
+    attempts++;
+    if (mount()) {
+      window.addEventListener("crypy:binance-spot-widgets", function (e) { render(e.detail); });
+      render(market.state(), true);
+      load(false);
+      window.setInterval(function () { load(false); }, market.refresh);
+      window.addEventListener("offline", function () { load(false); });
+      return;
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryMount, { once: true });
-    else tryMount();
+    if (attempts < 40) window.setTimeout(tryMount, 500);
   }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tryMount, { once: true });
+  else tryMount();
+}
   start();
 })();
