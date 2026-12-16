@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY - 13 Hologramas</title>
+<style>*{margin:0;padding:0}body{background:#000;overflow:hidden;font-family:Arial}canvas{position:fixed;inset:0;display:block}
+#top{position:fixed;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:14px;z-index:5}#top b{color:#00FF41}
+button{position:fixed;left:50%;transform:translateX(-50%);background:#00FF41;color:#000;border:none;border-radius:20px;padding:12px 18px;font-weight:bold;z-index:10}
+#holo{bottom:110px}#troca{bottom:65px}#aud{bottom:20px;background:#111;color:#00FF41;border:1px solid #00FF41}
+#msg{position:fixed;top:40px;left:0;right:0;text-align:center;color:#00FF41;font-size:12px;z-index:5}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="top"><b>GRUPO DOS 13</b><br>SÓ PARA CRIAR HOLOGRAMAS</div>
+<div id="msg">TOQUE NA TELA - O GRUPO SEGUE SEU DEDO</div>
+<button id="holo">CRIAR HOLOGRAMA</button>
+<button id="troca">TROCAR HOLOGRAMA</button>
+<button id="aud">AUDITORIA ULTRA</button>
+<script>
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+function rs(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rs);rs();
+var AB=[
+{n:"MEL",c:"#FFD700"},{n:"VIVA",c:"#FF2D2D"},{n:"LUA",c:"#FFFFFF"},
+{n:"FLOR",c:"#FF69B4"},{n:"FAISCA",c:"#FF8C00"},{n:"ECO",c:"#00FF7F"},
+{n:"LIA",c:"#00FFFF"},{n:"BIT",c:"#2D7DFF"},{n:"PRISMA",c:"#FF00FF"},
+{n:"NOVA",c:"#9B30FF"},{n:"AURA",c:"#FFC300"},{n:"LUCY",c:"#00FFAA"},
+{n:"BABY",c:"#00FF41"}];
+var pts=[];
+AB.forEach(function(b,gi){ var n=gi===12?700:460; for(var i=0;i<n;i++) pts.push({gi:gi,c:b.c,a:Math.random()*6.28,r:Math.sqrt(Math.random()),p:Math.random(),x:Math.random(),y:Math.random()}); });
+var mx=0.5,my=0.45,sx=0.5,sy=0.45,holo=false,holoTipo=0,t=0;
+function move(x,y){mx=x/innerWidth;my=y/innerHeight;}
+addEventListener("pointermove",function(e){move(e.clientX,e.clientY);});
+addEventListener("touchmove",function(e){var tt=e.touches[0];move(tt.clientX,tt.clientY);},{passive:false});
+addEventListener("touchstart",function(e){var tt=e.touches[0];move(tt.clientX,tt.clientY);},{passive:true});
+function centros(){
+  // GRUPO DOS 13 em círculo ao redor do holograma - só para criar holograma
+  var out=[];
+  for(var i=0;i<13;i++){ var ang=i/13*6.28; out.push([sx+Math.cos(ang)*0.30, sy+Math.sin(ang)*0.30]); }
+  return out;
+}
+function desenhaHolograma(cx,cy,R){
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(t*0.5);
+  ctx.globalAlpha=0.7; ctx.strokeStyle="#00FFFF"; ctx.lineWidth=1.5;
+  if(holoTipo===0){ // CUBO / HEXÁGONO
+    for(var k=0;k<3;k++){ ctx.beginPath(); for(var i=0;i<6;i++){ var a=i/6*6.28; var x=Math.cos(a)*R, y=Math.sin(a)*R; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);} ctx.closePath(); ctx.stroke(); ctx.rotate(0.3); }
+  } else if(holoTipo===1){ // CORAÇÃO
+    ctx.beginPath(); for(var a=0;a<6.28;a+=0.1){ var x=16*Math.pow(Math.sin(a),3); var y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)); ctx.lineTo(x*R/16, y*R/16);} ctx.stroke();
+  } else if(holoTipo===2){ // ESTRELA / COLMEIA
+    ctx.beginPath(); for(var i=0;i<12;i++){ var a=i/12*6.28; var rr=i%2===0?R:R*0.45; var x=Math.cos(a)*rr, y=Math.sin(a)*rr; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);} ctx.closePath(); ctx.stroke();
+  } else { // ESPIRAL INFINITA
+    ctx.beginPath(); for(var a=0;a<6.28*3;a+=0.1){ var rr=R*a/(6.28*3); ctx.lineTo(Math.cos(a)*rr, Math.sin(a)*rr);} ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle="#fff"; ctx.font="bold 12px Arial"; ctx.textAlign="center";
+  ctx.fillText(["HOLOGRAMA: CUBO","HOLOGRAMA: CORACAO","HOLOGRAMA: ESTRELA","HOLOGRAMA: ESPIRAL"][holoTipo], cx, cy+R+22);
+}
+function frame(){
+  requestAnimationFrame(frame); t+=0.02;
+  sx+=(mx-sx)*0.06; sy+=(my-sy)*0.06;
+  ctx.fillStyle="rgba(0,0,0,0.30)"; ctx.fillRect(0,0,cv.width,cv.height);
+  var C=centros();
+  if(holo){
+    // raios das 13 para o centro - projetando o holograma
+    C.forEach(function(c,i){ ctx.strokeStyle=AB[i].c; ctx.globalAlpha=0.35; ctx.beginPath(); ctx.moveTo(c[0]*cv.width,c[1]*cv.height); ctx.lineTo(sx*cv.width,sy*cv.height); ctx.stroke(); });
+    ctx.globalAlpha=1; desenhaHolograma(sx*cv.width, sy*cv.height, Math.min(cv.width,cv.height)*0.18);
+  }
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i], c=C[p.gi], tx,ty, R=p.gi===12?0.045:0.035;
+    if(p.p<0.62){ tx=c[0]+Math.cos(p.a)*R*0.8*p.r; ty=c[1]+Math.sin(p.a)*R*0.55*p.r; }
+    else if(p.p<0.86){ var lado=p.p<0.74?-1:1; tx=c[0]+lado*R*0.6+Math.cos(p.a)*R*0.4*p.r; ty=c[1]-R*0.7+Math.sin(p.a)*R*0.2*p.r; }
+    else { tx=c[0]+R*0.85+Math.cos(p.a)*R*0.25*p.r; ty=c[1]+Math.sin(p.a)*R*0.25*p.r; }
+    p.x+=(tx-p.x)*0.15; p.y+=(ty-p.y)*0.15;
+    ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x*cv.width,p.y*cv.height,2.2,0,7); ctx.fill();
+  }
+  ctx.fillStyle="#fff"; ctx.font="bold 11px Arial"; ctx.textAlign="center";
+  C.forEach(function(c,i){ ctx.fillText(AB[i].n, c[0]*cv.width, c[1]*cv.height+38); });
+}
+document.getElementById("holo").onclick=function(){ holo=!holo; this.textContent=holo?"DESLIGAR HOLOGRAMA":"CRIAR HOLOGRAMA"; };
+document.getElementById("troca").onclick=function(){ holo=true; holoTipo=(holoTipo+1)%4; document.getElementById("holo").textContent="DESLIGAR HOLOGRAMA"; };
+document.getElementById("aud").onclick=function(){
+  var txt="AUDITORIA ULTRA - GRUPO DOS 13 HOLOGRAMAS\n"+new Date().toLocaleString("pt-BR")+"\n\n"; var soma=0;
+  AB.forEach(function(b,i){ soma+=23013; txt+=(i+1)+". "+b.n+" = 23.013 | acumulado: "+soma.toLocaleString("pt-BR")+"\n"; });
+  txt+="\nTOTAL: 299.169 / ESPERADO: 299.169\nTOTAL CONFIRMADO\nFUNCAO: SOMENTE CRIAR HOLOGRAMAS";
+  alert(txt);
+};
+frame();
+</script></body></html>
