@@ -1,0 +1,131 @@
+{
+  "regraImutavel": "nenhum nanoboot de fora; proibido nanoboot isolado",
+  "contagemUmPorUm": {
+    "metodo": "soma enumerada enxame a enxame; camadas separadas; subconjuntos nao somados de novo",
+    "enxames": [
+      {
+        "enxame": "MEL",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29527,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "VIVA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29546,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "LUA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29618,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "FLOR",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 28771,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "FAÍSCA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29452,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "ECO",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29494,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "LIA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 28768,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "BIT",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29083,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "PRISMA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29097,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "NOVA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29902,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "AURA",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29681,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "LUCY",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29199,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      },
+      {
+        "enxame": "BABY",
+        "pontosCoracaoDeclarados": 3889197,
+        "xpNavegadorCaptura20261216": 29752,
+        "movimentosCaptura": 15617,
+        "isolado": false,
+        "conectadoPainelGlobal": true
+      }
+    ],
+    "somaCoracaoDeclarada": 50559561,
+    "somaXpCapturaNavegador": 381890
+  },
+  "camadasContaOficial": {
+    "itemAItem": 4623,
+    "familiaNanobootsInferidaTemplate": 270231,
+    "coracaoDeclarado": 50559561,
+    "totalOficial": 50834415,
+    "ligadas": 50827734,
+    "faltam": 6681
+  },
+  "subconjuntosNaoSomar": {
+    "reservaVisualInicial": 5200,
+    "reservaVisualTetoLiberado": 159000,
+    "quarentenaCab": 7
+  },
+  "declaradoSeparadoNaoSomado": {
+    "narrativa169Bilhoes": 169000000000,
+    "estado": "narrativa registrada; populacao logica fechada; nao entra na conta oficial"
+  }
+}
