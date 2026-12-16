@@ -13,17 +13,58 @@
     link.href = href;
     head.appendChild(link);
   }
+  // PERFORMANCE V13: deduplicação por recurso e recuperação limitada de rede.
+  var resources = new Map();
+  function resourceKey(src) {
+    var url = new URL(src, document.baseURI);
+    return url.origin + url.pathname;
+  }
   function addScript(id, src) {
     if (document.getElementById(id)) return;
-    var script = document.createElement("script");
-    script.id = id;
-    script.src = src;
-    script.async = true;
-    script.onerror = function () {
-      window.__CRYPY_GLOBAL_UI_ERROR__ = "Falha ao carregar " + src;
-    };
-    head.appendChild(script);
+    var key = resourceKey(src);
+    if (resources.has(key)) return;
+    // Os temas já podem estar presentes no HTML com outra versão de cache.
+    var existing = Array.from(document.querySelectorAll("script[src]")).some(function (node) {
+      return resourceKey(node.src) === key;
+    });
+    if (existing) return;
+    var state = { attempts: 0, status: "pending" };
+    resources.set(key, state);
+    function attempt() {
+      if (state.status === "loaded" || document.getElementById(id)) return;
+      if (navigator.onLine === false) {
+        state.status = "offline";
+        window.addEventListener("online", attempt, { once: true });
+        return;
+      }
+      state.attempts++;
+      state.status = "loading";
+      var script = document.createElement("script");
+      script.id = id;
+      script.src = src;
+      script.async = true;
+      script.onload = function () { state.status = "loaded"; };
+      script.onerror = function () {
+        script.remove();
+        if (state.attempts < 3) {
+          state.status = "retry";
+          setTimeout(attempt, 700 * Math.pow(2, state.attempts - 1));
+        } else {
+          state.status = "failed";
+          window.__CRYPY_GLOBAL_UI_ERROR__ = "Falha ao carregar " + src;
+        }
+      };
+      head.appendChild(script);
+    }
+    attempt();
   }
+  window.CRYPY_PERFORMANCE_V13 = Object.freeze({
+    status: function () {
+      return Array.from(resources, function (entry) {
+        return { resource: entry[0], attempts: entry[1].attempts, status: entry[1].status };
+      });
+    }
+  });
 
   addStyle("crypy-global-layouts-style-v1", "/assets/crypy-global-layouts.css?v=20261207-theme-sync-v2");
   addStyle("crypy-global-fonts-v2", "/assets/crypy-global-fonts.css?v=20261207-theme-sync-v2");
