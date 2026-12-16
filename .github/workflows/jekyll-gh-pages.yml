@@ -51,6 +51,20 @@ jobs:
             /web3.1/CRYPY-BEE/BEE-GRUPOS/LEGIONS.html
             /CNAME
             /assets/
+            # Retratos oficiais utilizados pelo cadastro das 13 abelhas.
+            /assets-bee/bee1.jpeg
+            /assets-bee/bee2.jpeg
+            /assets-bee/bee3.jpeg
+            /assets-bee/bee4.jpeg
+            /assets-bee/bee5.jpeg
+            /assets-bee/bee6.jpeg
+            /assets-bee/bee7.jpeg
+            /assets-bee/bee8.jpeg
+            /assets-bee/bee9.jpeg
+            /assets-bee/bee10.jpeg
+            /assets-bee/bee11.jpeg
+            /assets-bee/bee12.jpeg
+            /assets-bee/bee13.jpeg
             /web3.1/assets/
             /web3.1/CRYPY-BEE/BEE-CURSOR/App.tsx
             /web3.1/CRYPY-BEE/BEE-CURSOR/index.css
@@ -436,6 +450,27 @@ jobs:
           web3.1/WHITEPAPER/WHITEPAPER.html
           SITE_PATHS
           test "$(head -c 5 _site/web3.1/index9.pdf)" = "%PDF-"
+      - name: Verify published bee portraits
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          site = Path("_site")
+          registry = json.loads((site / "assets/crypy-bee-registry.v1.json").read_text(encoding="utf-8"))
+          identities = registry["swarm"]["identities"]
+          assert len(identities) == 13
+          assert {bee["id"] for bee in identities} == {f"abe-{i:02d}" for i in range(1, 14)}
+          assert len({bee["visual_asset"] for bee in identities}) == 13
+          for bee in identities:
+              index = int(bee["id"].split("-")[1])
+              expected = f"/assets-bee/bee{index}.jpeg"
+              assert bee["visual_asset"] == expected, bee["id"]
+              published = (site / expected.lstrip("/")).read_bytes()
+              assert (published.startswith(b"\xff\xd8\xff") or
+                      (published[:4] == b"RIFF" and published[8:12] == b"WEBP")), expected
+              assert published == Path(expected.lstrip("/")).read_bytes(), expected
+          PY
       - name: Verify Esquadrao market binding
         run: |
           grep -Fq 'crypy-market-frame' _site/index2.html
