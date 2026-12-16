@@ -15,6 +15,20 @@
 <img src="nano-bee.webp" width="540" height="540" alt="NANO-BEE, abelha robô dourada e prateada com olhos ciano">
 <div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>A abelha gigante que dá vida à Colmeia</p><p class="sub">Chat independente · memória pública</p></div>
 </header>
+<section id="nano-bee-video-panel" hidden aria-labelledby="nano-bee-video-title" style="margin:0 0 20px;border:1px solid #b78f30;border-radius:16px;background:#0b0a06;padding:14px;text-align:center">
+  <h2 id="nano-bee-video-title" style="margin:0 0 12px;color:#ffd24a;font-size:1.15rem">NANO-BEE — A abelha gigante</h2>
+  <video id="nano-bee-official-video" controls playsinline preload="none" poster="nano-bee.webp" width="960" height="960" style="display:block;width:min(100%,540px);height:auto;aspect-ratio:1;margin:auto;border-radius:12px;background:#080808" aria-label="Vídeo oficial da NANO-BEE">
+    <source src="1000046180.mp4" type="video/mp4">
+  </video>
+</section>
+<script>
+(()=>{const panel=document.getElementById('nano-bee-video-panel'),video=document.getElementById('nano-bee-official-video');
+const source=video.querySelector('source');
+fetch(source.src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok&&/^video\//i.test(r.headers.get('content-type')||'')){panel.hidden=false;}}).catch(()=>{});
+video.addEventListener('error',()=>{panel.hidden=true;});
+})();
+</script>
+
 <style>
 #bee-agent-builder{margin:1rem 0;color:#e8ffff;display:grid;gap:1rem}
 #bee-agent-builder h2,#bee-agent-builder p{margin:.35rem 0}
