@@ -56,6 +56,7 @@ jobs:
             /index7.html
             /index8.html
             /index9.html
+            /web3.1/index9.pdf
             /web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/
             /web3.1/ART-FIGURE-MARKETPLACE/
             /web3.1/BABY-IA/
@@ -225,6 +226,7 @@ jobs:
           while IFS= read -r path; do
             test -s "_site/$path" || { printf 'Missing or empty: %s\n' "$path"; exit 1; }
           done <<'SITE_PATHS'
+          web3.1/index9.pdf
           web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html
           web3.1/BABY-IA/BABY LIVE.html
           web3.1/BABY-IA/SSD-QUANTUM.html
@@ -276,6 +278,7 @@ jobs:
           web3.1/NFT-COLLECTION/nft-hub.html
           web3.1/WHITEPAPER/WHITEPAPER.html
           SITE_PATHS
+          test "$(head -c 5 _site/web3.1/index9.pdf)" = "%PDF-"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
