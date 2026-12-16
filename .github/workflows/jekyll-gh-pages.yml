@@ -38,6 +38,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /index.html
+            /LOGUIN WEB3.1.html
+            /.github/scripts/prepare-home-login.py
             /CNAME
             /assets/
             /web3.1/assets/
@@ -217,11 +219,18 @@ jobs:
             /web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Prepare approved login artwork
+        run: mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
+      - name: Apply Colmeia's entry screen
+        run: |
+          python3 .github/scripts/prepare-home-login.py _site/index.html "$RUNNER_TEMP/crypy-entry-source.html"
+          test ! -e '_site/LOGUIN WEB3.1.html'
+          test -s _site/assets/crypy-entry-coin.jpg
       - name: Verify published NANO-BEE and HTML menu paths
         run: |
           while IFS= read -r path; do
