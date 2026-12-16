@@ -123,6 +123,14 @@
    indexButtons.forEach(function(button){indexBody.append(button);});
    indexFolder.append(indexTitle,indexBody);red.append(indexFolder);
   }
+  var generalConfig=document.getElementById("red-general-settings");
+  if(generalConfig&&!generalConfig.querySelector('[data-rgb-group-config]')){
+   var groupConfig=document.createElement("button");
+   groupConfig.type="button";groupConfig.dataset.rgbGroupConfig="1";
+   groupConfig.dataset.src="GRUPO-CONFIG.html";groupConfig.textContent="Configuração dos 13 grupos BEE";
+   groupConfig.addEventListener("click",function(){window.openInside("GRUPO-CONFIG.html");});
+   generalConfig.prepend(groupConfig);
+  }
   var socialBox=social.closest(".box");
   var socialTitle=socialBox?.querySelector(".box-head h3");
   if(socialTitle)socialTitle.textContent="redes sociais";
