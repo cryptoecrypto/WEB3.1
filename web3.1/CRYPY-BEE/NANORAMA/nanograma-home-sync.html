@@ -1,26 +1,4 @@
-<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>CRYPY NANOGRAMA HOME SYNC</title></head>
-<body style="margin:0;background:transparent"><script>
-/* Carregado dentro do próprio documento HOME via iframe invisível.
-   Encaminha amostras do NANOGRAMA para o motor nanoField, sem outro enxame. */
-(function(){
-'use strict';
-var origin=location.origin;
-var source=document.createElement('iframe');
-source.src='NANOGRAMA-CURSOR-BRIDGE.html';
-source.title='NANOGRAMA — fonte dos desenhos';
-source.tabIndex=-1;
-source.setAttribute('aria-hidden','true');
-source.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
-document.body.appendChild(source);
-window.addEventListener('message',function(e){
- if(e.origin!==origin||e.source!==source.contentWindow)return;
- if(!e.data||e.data.type!=='CRYPY_NANOGRAMA_FRAME'||!Array.isArray(e.data.points))return;
- parent.postMessage(e.data,origin);
-});
-window.addEventListener('message',function(e){
- if(e.origin!==origin||e.source!==parent||!e.data||e.data.type!=='CRYPY_NANOGRAMA_REQUEST')return;
- if(source.contentWindow) source.contentWindow.postMessage(e.data,origin);
-});
-})();
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>CRYPY NANOGRAMA — ADAPTADOR</title></head><body style="margin:0;background:transparent"><script>
+/* Arquivo de compatibilidade: informa o endereço do adaptador em JavaScript. */
+window.CRYPY_NANOGRAMA_SCRIPT='nanograma-cursor-integration.js';
 </script></body></html>
