@@ -494,8 +494,144 @@
   }
   return procCache={key:"procedural:"+procSeed+":"+frame,kind:"atlas",label:"",points:pts};
  }
+
+ // Registro revisado: descreve uploads, sem carregar nem executar seus HTMLs.
+ // Os índices abaixo são SOMENTE malhas pré-existentes de mesh().
+ const recognizedData=[
+   {
+     "id": "concentrados",
+     "name": "CONCENTRADOS.html",
+     "role": "movimento",
+     "description": "Concentração, absorção e reinjeção.",
+     "models": [
+       0,
+       2,
+       10
+     ],
+     "source": "web3.1/CRYPY-BEE/BEE-GRUPOS/CONCENTRADOS.html",
+     "blob": "c4cf4c5a006c703a4c5e49cceef6fc0ae646b08b"
+   },
+   {
+     "id": "grupo3d-4d-5d",
+     "name": "GRUPO3D-4D-5D.html",
+     "role": "formacao",
+     "description": "Camadas visuais e objetos holográficos.",
+     "models": [
+       1,
+       7,
+       11
+     ],
+     "source": "web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO3D-4D-5D.html",
+     "blob": "f0f0273be6c4b7e94d6442dd67609854f3c5cf14"
+   },
+   {
+     "id": "hologramas",
+     "name": "HOLOGRAMAS.html",
+     "role": "formacao",
+     "description": "Projeção geométrica que acompanha o toque.",
+     "models": [
+       6,
+       1,
+       9
+     ],
+     "source": "web3.1/CRYPY-BEE/BEE-GRUPOS/HOLOGRAMAS.html",
+     "blob": "446ea6c754e5f146073370b516ec5b0f6080d8b6"
+   },
+   {
+     "id": "legions",
+     "name": "LEGIONS.html",
+     "role": "movimento",
+     "description": "Onda, jorro e fita; o microfone não é usado na prévia.",
+     "models": [
+       11,
+       2,
+       8
+     ],
+     "source": "web3.1/CRYPY-BEE/BEE-GRUPOS/LEGIONS.html",
+     "blob": "a590aca85db66ce5b9be02046348c2ac3608b645"
+   },
+   {
+     "id": "nano-reader",
+     "name": "NANO READER.html",
+     "role": "leitura",
+     "description": "Painel de leitura, relógio e auditoria; sem motor para prévia.",
+     "models": [],
+     "source": "web3.1/CRYPY-BEE/BEE-GRUPOS/NANO READER.html",
+     "blob": "62e73d12fbd605c08c2b2a93e1627991eee2eac8"
+   }
+ ];
+ const modelLimit=13,visitMillis=15000;
+ const knownNames=Object.freeze({"concentrados":"CONCENTRADOS.html","grupo3d-4d-5d":"GRUPO3D-4D-5D.html","hologramas":"HOLOGRAMAS.html","legions":"LEGIONS.html","nano-reader":"NANO READER.html"});
+ function validateProfiles(entries){
+  if(!Array.isArray(entries)||entries.length!==Object.keys(knownNames).length)throw Error("Catálogo BEE inválido");
+  const seen=new Set();
+  return Object.freeze(entries.map(e=>{
+   if(!e||!Object.hasOwn(knownNames,e.id)||seen.has(e.id)||e.name!==knownNames[e.id]||
+      e.source!=="web3.1/CRYPY-BEE/BEE-GRUPOS/"+e.name||!/^([0-9a-f]{40})$/.test(e.blob)||
+      typeof e.description!=="string"||e.description.length<1||e.description.length>160||
+      !["movimento","formacao","leitura"].includes(e.role)||
+      (e.id==="nano-reader")!==(e.role==="leitura")||
+      !Array.isArray(e.models)||e.models.length!==(e.role==="leitura"?0:3)||
+      new Set(e.models).size!==e.models.length||
+      !e.models.every(n=>Number.isInteger(n)&&n>=0&&n<modelLimit))throw Error("Perfil BEE inválido");
+   seen.add(e.id);
+   return Object.freeze({id:e.id,name:e.name,source:e.source,blob:e.blob,role:e.role,description:e.description,
+    models:Object.freeze(e.models.slice())});
+  }));
+ }
+ const recognized=validateProfiles(recognizedData);
+ let groupPreview=null;
+ function previewGroup(id){
+  if(!isHome()||root.document.hidden||root.document.getElementById("view").getAttribute("src"))return false;
+  const p=recognized.find(x=>x.id===id);
+  if(!p||!p.models.length)return false;
+  groupPreview={profile:p,at:now()};
+  return true;
+ }
+ function groupPreviewSource(){
+  if(!groupPreview)return null;
+  const age=now()-groupPreview.at;
+  if(age>=visitMillis){groupPreview=null;return null}
+  const p=groupPreview.profile,step=Math.min(p.models.length-1,Math.max(0,Math.floor((age-3000)/4000)));
+  return {key:"bee-grupo:"+p.id+":"+step,kind:"mesh",points:mesh(p.models[step])};
+ }
+ Object.defineProperty(root,"CRYPY_BEE_GROUP_PROFILES",{value:Object.freeze({
+  schema:1, profiles:recognized, preview:previewGroup,
+  active:()=>groupPreview&&now()-groupPreview.at<visitMillis?groupPreview.profile.id:null
+ }),writable:false,configurable:false});
+ function mountGroupProfiles(view){
+  const doc=root.document;
+  if(!view?.parentNode||doc.getElementById("crypy-bee-group-profiles"))return;
+  const box=doc.createElement("details");box.id="crypy-bee-group-profiles";
+  box.style.cssText="padding:0.6em;margin:.5em;color:#d9edff;border:1px solid #31566d;border-radius:.5em;font:inherit";
+  const summary=doc.createElement("summary");summary.textContent="BEE • 5 módulos reconhecidos";box.append(summary);
+  const intro=doc.createElement("p");intro.textContent="Prévia com o projetor da HOME; não executa os arquivos enviados nem muda a contagem do enxame.";box.append(intro);
+  const status=doc.createElement("p");status.setAttribute("role","status");
+  const list=doc.createElement("ul");
+  for(const p of recognized){
+   const item=doc.createElement("li");item.textContent=p.name+" — "+p.description+" ";
+   if(p.models.length){
+    const btn=doc.createElement("button");btn.type="button";btn.textContent="Prévia";
+    btn.setAttribute("aria-label","Prévia de "+p.name);
+    btn.addEventListener("click",()=>{
+     if(previewGroup(p.id)){
+      status.textContent="Prévia armada: "+p.name+". Deixe o cursor parado por 3 segundos.";
+      view.scrollIntoView({block:"start",behavior:"instant"});
+     }
+    });
+    item.append(btn);
+   }
+   list.append(item);
+  }
+  box.append(list,status);
+  view.after(box);
+  const sync=()=>{box.hidden=Boolean(view.getAttribute("src"));if(box.hidden)groupPreview=null;};
+  new MutationObserver(sync).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
+  sync();
+ }
  let orderCycle=-1,orderKinds=[];
  function proSource(elapsed){
+  const group=groupPreviewSource();if(group)return group;
   // Ordem ALEATORIA sem padrao (Sensei): cada ciclo embaralha as fontes.
   const cycle=Math.floor(elapsed/64000),slot=Math.floor((elapsed%64000)/8000);
   if(cycle!==orderCycle){orderCycle=cycle;orderKinds=nanoRandom.shuffle(["nano","nano2","tree","album","token","atlas","mesh","procedural"])}
@@ -579,8 +715,12 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-aleatorio-1",scriptUrl).href;
-  script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
+  script.src=new URL("nano-hologram-pro.js?v=bee-group-profiles-1",scriptUrl).href;
+  script.onload=()=>{
+   const view=root.document.getElementById("view");
+   root.CRYPY_PROJETOR_NANO?.start({view,source:proSource});
+   mountGroupProfiles(view);
+  };
   root.document.head.append(script);
  }
 })(typeof window!=="undefined"?window:globalThis);
