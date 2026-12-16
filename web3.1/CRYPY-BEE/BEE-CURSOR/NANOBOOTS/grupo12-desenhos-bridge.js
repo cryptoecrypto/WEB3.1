@@ -14,6 +14,17 @@
    return await (asJSON?response.json():response.text());
   }finally{clearTimeout(timer)}
  }
+ // PERFORMANCE V13: não inicia trabalho de rede quando a página está oculta.
+ function networkReady(){return !root.document?.hidden&&root.navigator?.onLine!==false}
+ async function decodeBounded(img,url){
+  let timer;
+  try{
+   img.decoding="async";
+   img.src=url;
+   await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Timeout de imagem")),15000)})]);
+  }catch(error){img.removeAttribute("src");throw error}
+  finally{clearTimeout(timer)}
+ }
  function readFrame(d){
   if(!d||d.type!=="CRYPY_GRUPO12_DESENHO"||d.version!==1||d.source!=="GRUPO12"||
      !Number.isSafeInteger(d.image)||d.image<1||d.logicalPopulation!==299169||
@@ -43,7 +54,7 @@
  const scriptUrl=root.document&&root.document.currentScript&&root.document.currentScript.src;
  if(scriptUrl&&root.addEventListener)root.addEventListener("pointermove",()=>{lastMove=now()},{passive:true});
  async function loadAlbum(){
-  if(!scriptUrl||albumBusy||now()<albumNext)return;
+  if(!scriptUrl||albumBusy||now()<albumNext||!networkReady())return;
   albumBusy=true;
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
@@ -54,8 +65,7 @@
    }
    const file=albumFiles[albumIndex++%albumFiles.length];
    const img=new root.Image();
-   img.src=new URL(encodeURIComponent(file),base).href;
-   await img.decode();
+   await decodeBounded(img,new URL(encodeURIComponent(file),base).href);
    // ESPELHO EXATO (Sensei, 2026-12-15): grade fina 160x100, uma foto por vez,
    // cor da particula = cor media real do pixel amostrado, sem recolorir.
    const canvas=root.document.createElement("canvas");
@@ -131,11 +141,11 @@
  const tokenMeshCache=new Map();
  async function loadToken(key){
   if(tokenMeshCache.has(key)){tokenMesh=tokenMeshCache.get(key);tokenKey=key;tokenTick=-1;return}
-  if(tokenBusy||now()<tokenRetry)return;
+  if(tokenBusy||now()<tokenRetry||!networkReady())return;
   tokenBusy=true;
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
-   const img=new root.Image();img.src=new URL(key==="USDT"?"avatarusdt.jpeg":key+".webp",base).href;await img.decode();
+   const img=new root.Image();await decodeBounded(img,new URL(key==="USDT"?"avatarusdt.jpeg":key+".webp",base).href);
    const canvas=root.document.createElement("canvas");canvas.width=100;canvas.height=100;
    const ctx=canvas.getContext("2d",{willReadFrequently:true});
    const scale=Math.min(100/img.naturalWidth,100/img.naturalHeight);
@@ -366,7 +376,7 @@
       file:"NANOGRAMA.html",label:"NANOGRAMA · IMAGEM "+(id+1)+"/15",points:pts}:null;
  }
  async function loadNanoImages(){
-   if(nanoImages||nanoLoading||!nanoPath||now()<nanoRetry)return;
+   if(nanoImages||nanoLoading||!nanoPath||now()<nanoRetry||!networkReady())return;
    nanoLoading=true;
    try{
      const html=await fetchBounded(nanoPath,{cache:"force-cache"}),images=[];
