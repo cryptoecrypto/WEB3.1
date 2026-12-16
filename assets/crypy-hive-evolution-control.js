@@ -4,14 +4,15 @@
  */
 (function(){
  "use strict";
- if(window.__CRYPY_HIVE_EVOLUTION_CONTROL_V1__)return;
+ var slot=document.getElementById("crypy-blue-hive-controls");
+ if(!slot||window.__CRYPY_HIVE_EVOLUTION_CONTROL_V1__)return;
  window.__CRYPY_HIVE_EVOLUTION_CONTROL_V1__=true;
  var root=document.documentElement,launcher,overlay,panel,selected=null,registry=null,cognition=null,latestStats=null,babyState=null;
  var GLOBAL_VARIABLE_NAME="CRYPY_NANOBOTS_GLOBAL",globalState=null,globalByBee=Object.create(null);
  var byId=function(id){return document.getElementById(id);};
  function node(tag,attrs,text){var n=document.createElement(tag);Object.keys(attrs||{}).forEach(function(k){if(k==="class")n.className=attrs[k];else n.setAttribute(k,attrs[k]);});if(text!==undefined)n.textContent=text;return n;}
  function safe(value,fallback){return value===undefined||value===null||value===""?fallback:String(value);}
- function showPanel(open){overlay.setAttribute("data-open",String(!!open));launcher.setAttribute("aria-expanded",String(!!open));if(open){refresh();panel.focus();}}
+ function showPanel(open){overlay.setAttribute("data-open",String(!!open));launcher.setAttribute("aria-expanded",String(!!open));if(open){refresh();panel.focus();}else if(launcher.isConnected){launcher.focus();}}
  function log(message){var feed=byId("crypy-hive-evolution-log");if(!feed)return;var line=new Date().toLocaleString("pt-BR")+" · "+message;feed.textContent=(line+"\n"+feed.textContent).slice(0,5000);}
  function metric(label,value){var box=node("div",{class:"crypy-hive-metric"});box.append(node("small",{},label),node("strong",{},String(value)));return box;}
  function dataItem(label,value){var box=node("div",{class:"crypy-hive-data"});box.append(node("small",{},label),node("strong",{},safe(value,"—")));return box;}
@@ -62,11 +63,9 @@
   var footer=node("footer",{class:"crypy-hive-foot"},"Evolução intelectual e crescimento de conhecimento podem ser contínuos, sem prometer armazenamento infinito ou execução sem limites. Os controles de segurança, permissões e aprovação de Sensei continuam válidos.");
   var statusSection=node("section",{class:"crypy-hive-section"});statusSection.append(node("h3",{},"STATUS E EVENTOS"),live);
   panel.append(head,banner,metrics,actions,colonySection,detailSection,config,statusSection,footer);
-  overlay.append(panel);document.body.append(launcher,overlay);
+  overlay.append(panel);slot.append(launcher);document.body.append(overlay);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.getAttribute("data-open")==="true")showPanel(false);});
-  renderAll();refresh();
-  var attempts=0;function waitForModules(){if(window.CRYPY_NANOBEE_COGNITION||attempts>=24){refresh();return;}attempts++;setTimeout(waitForModules,250);}waitForModules();
+  renderAll();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build,{once:true});else build();
- var observer=new MutationObserver(function(){if(document.body&&!byId("crypy-hive-evolution-overlay"))build();});observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
