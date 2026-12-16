@@ -30,16 +30,18 @@ void main(){
  p.x+=branchHeight*dimensions.y*(.050*sin(t*1.25+p.y*3.+e.y*5.));
  p.z+=branchHeight*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+t*1.32);
  p.y+=branchHeight*bloom*.065*sin(p.z*8.+beat);
- vec3 a=vec3(.19+t*.11,t*.39,.08+t*.09);
- float cx=cos(a.x),sx=sin(a.x),cy=cos(a.y),sy=sin(a.y),cz=cos(a.z),sz=sin(a.z);
- p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
+ // Sensei: volta completa de 360 graus no eixo vertical certo, sem diagonal.
+ float cy=cos(t*.39),sy=sin(t*.39);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
- p=vec3(p.x*cz-p.y*sz,p.x*sz+p.y*cz,p.z);
+ // Rolamento suave pelo espaço: translacao, sem inclinacao diagonal.
+ float depthMix=clamp(p.z+.6,0.,1.2);
+ p.x+=sin(t*.32)*.30*(.72+.28*depthMix);
+ p.y+=cos(t*.23)*.13*(.78+.22*depthMix);
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
  gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
  // Overlapping translucent splats give every shape a continuous luminous body.
- gl_PointSize=clamp(px*(2.8+2.8*seed)*perspective*mix(1.,2.55,haloPass),2.,25.);
+ gl_PointSize=clamp(px*(3.6+3.4*seed)*perspective*mix(1.,3.,haloPass),2.5,34.);
  rgb=mix(c0,c1,mixShape);
  rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
  light=clamp(.53+.38*p.z,.27,.88);
@@ -67,7 +69,7 @@ void main(){
  vec3 glass=mix(rgb*.86,vec3(.16,.84,1.)*shift,.28);
  vec3 rim=mix(rgb*.76,vec3(.55,.96,1.)*(.78+.22*shift),.54);
  vec3 luminous=mix(glass,rim,clamp(fresnel*.7+edge*.30+sweep*.24,0.,1.))*(light+.46);
- float alpha=mix((body*.16+aura*.13+fresnel*.17*body)*scan,aura*.19,haloPass)*opacity*gain*(.68+edge*.45+sweep*.68);
+ float alpha=mix((body*.30+aura*.22+fresnel*.32*body)*scan,aura*.30,haloPass)*opacity*gain*(.78+edge*.50+sweep*.72);
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -84,34 +86,44 @@ function start(o){
  panel.dataset.style="vidro-holografico";
  panel.setAttribute("aria-hidden","true");
  panel.hidden=true;
- panel.style.cssText="position:fixed;z-index:1003;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
+ panel.style.cssText="position:fixed;z-index:2147483000;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,7,14,.30),transparent 73%)";
  const badge=doc.createElement("div");
  badge.id="nano-tree-projection-mode";
  badge.hidden=true;
- badge.style.cssText="position:fixed;z-index:1003;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
+ badge.style.cssText="position:fixed;z-index:2147483001;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
  doc.body.append(panel,badge);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=100000,max=100000,boosted=false,capability=null;
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps)}}
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  root.CRYPY_PROJETOR_NANO.isActive=()=>active;
  function enabled(){
-  return !dead&&!disposed&&!doc.hidden&&!reduced?.matches&&view.isConnected&&!doc.querySelector(".layout > aside.mobile-expanded")&&view.hasAttribute("srcdoc")&&!view.hasAttribute("src");
+  if(dead||disposed||doc.hidden||!view.isConnected)return false;
+  const src=view.getAttribute("src");
+  if(!src)return true; // HOME em srcdoc (estado inicial e volta para home)
+  try{const path=new URL(src,root.location.href).pathname;return /\/(?:index\.html?)?$/.test(path)}catch{return false}
  }
  function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT);if(flat)flat.clearRect(0,0,panel.width,panel.height)}
  function stop(){
   root.clearTimeout(timer);timer=0;
   if(frame)root.cancelAnimationFrame(frame);
   if(boosted){level=Math.min(baseMax,Math.max(12000,level-extraPool));max=baseMax;boosted=false;}
-  frame=0;if(active)clear();active=false;panel.hidden=true;badge.hidden=true;last=0;
+  frame=0;if(active)clear();active=false;panel.hidden=true;panel.style.display="none";badge.hidden=true;badge.style.display="none";last=0;
  }
  function arm(){
   stop();
   if(enabled())timer=root.setTimeout(begin,Math.max(0,3000-(performance.now()-usedAt)));
  }
  function touch(){usedAt=performance.now();arm()}
+ function armOnly(){if(!timer&&!active)timer=root.setTimeout(begin,Math.max(0,3000-(performance.now()-usedAt)))}
+ function attachInput(target){
+  if(!target||target.__crypyHologramInput)return;
+  try{target.__crypyHologramInput=true;
+   for(const type of ["pointermove","pointerdown","wheel","keydown","touchstart"])target.addEventListener(type,touch,{passive:true});
+  }catch{}
+ }
  function compile(type,source){
   const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)){gl.deleteShader(sh);throw Error("shader");}
@@ -146,8 +158,7 @@ function start(o){
    lastFlatPaint=elapsed;
    const target=geometry,previous=fromShape||geometry,time=elapsed*.001;
    const width=panel.width,height=panel.height,scale=Math.min(width,height)*.40;
-   const a=.19+time*.11,b=time*.39,c=.08+time*.09;
-   const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c);
+   const b=time*.39,cb=Math.cos(b),sb=Math.sin(b); // 360 no eixo vertical, sem diagonal
    const d0=dimensions[0],d1=dimensions[1],bloom=state*d1,stability=d1*(1-state);
    const phase=(Date.now()%2500)/2500*Math.PI*6;
    clear();flat.globalCompositeOperation="lighter";
@@ -164,14 +175,15 @@ function start(o){
     x=x*push+branch*d1*.05*Math.sin(time*1.25+y*3+ey*5);
     z=z*push+branch*(bloom*.21-stability*.09)*Math.sin(ex*4+ey*6+time*1.32);
     y+=(-.62-y)*(1-open)*.59*d0+branch*bloom*.065*Math.sin(z*8+phase);
-    const yy=y*ca-z*sa,zz=y*sa+z*ca,xx=x*cb+zz*sb,depth=-x*sb+zz*cb;
-    const camera=3.4/(3.4-depth),sx=width/2+(xx*cc-yy*sc)*scale*camera,sy=height/2-(xx*sc+yy*cc)*scale*camera;
+    const yy=y,xx=x*cb+z*sb,depth=-x*sb+z*cb;
+    const camera=3.4/(3.4-depth),rollX=Math.sin(time*.32)*.30,rollY=Math.cos(time*.23)*.13;
+    const sx=width/2+(xx+rollX)*scale*camera,sy=height/2-(yy+rollY)*scale*camera;
     if(sx<0||sy<0||sx>=width||sy>=height)continue;
     const light=cap(.80+.30*depth,.48,1.12);
     const rgb=k=>cap(Math.round(255*(.04+light*(previous[j+k]+(target[j+k]-previous[j+k])*morph))),0,255);
     const alpha=fade*(1-d0+d0*(.16+.84*open)*(.64+.36*flow));
-    const beam=Math.exp(-15*Math.abs((yy*cc+xx*sc)-((time*.48)%1*1.85-.92)));
-    const scan=.78+.22*Math.cos(66*(yy*cc+xx*sc));
+    const beam=Math.exp(-15*Math.abs(yy-((time*.48)%1*1.85-.92)));
+    const scan=.78+.22*Math.cos(66*yy);
     const r=cap(scale/108*camera,2.1,5.8);
     flat.globalAlpha=cap(alpha*scan*(.57+beam*.71),0,1);
     flat.drawImage(stamp(rgb(3),rgb(4),rgb(5)),sx-r,sy-r,r*2,r*2);
@@ -317,7 +329,7 @@ function start(o){
    sampleAt=now;frames=0;
   }
   if(baseCount){
-   panel.hidden=false;badge.hidden=!badge.textContent;active=true;
+   panel.hidden=false;panel.style.display="block";badge.hidden=!badge.textContent;badge.style.display=badge.textContent?"block":"none";active=true;
    const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
    draw(elapsed,ease,cap(elapsed/720,.085,1));
   }
@@ -332,20 +344,19 @@ function start(o){
   frame=root.requestAnimationFrame(tick);
  }
  panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});
- for(const type of ["pointermove","pointerdown","wheel","keydown"])root.addEventListener(type,touch,{passive:true});
- function relayout(){layout=true;touch()}
+ for(const type of ["pointermove","pointerdown","wheel","keydown","touchstart"])root.addEventListener(type,touch,{passive:true});
+ attachInput(doc);
+ function relayout(){layout=true;if(active&&fit())layout=false;armOnly()}
  root.addEventListener("resize",relayout,{passive:true});
  root.addEventListener("scroll",relayout,{passive:true});
- doc.addEventListener("visibilitychange",touch);
- root.addEventListener("focus",arm);
- view.addEventListener("load",relayout);
- new MutationObserver(touch).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
- const menus=new MutationObserver(touch);
- doc.querySelectorAll(".layout > aside").forEach(menu=>menus.observe(menu,{attributes:true,attributeFilter:["class"]}));
- reduced?.addEventListener?.("change",touch);
+ doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else armOnly()});
+ root.addEventListener("focus",armOnly);
+ view.addEventListener("load",()=>{attachInput(view.contentDocument);relayout()});
+ try{attachInput(view.contentDocument)}catch{}
+ new MutationObserver(()=>{if(!enabled())stop();else armOnly()}).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
  root.addEventListener("pagehide",e=>{disposed=!e.persisted;stop()});
- root.addEventListener("pageshow",touch);
- touch();
+ root.addEventListener("pageshow",armOnly);
+ usedAt=performance.now()-3000;armOnly();
 }
 root.CRYPY_PROJETOR_NANO={start,status:()=>({active:false,renderer:null,points:0})};
 })(window);
