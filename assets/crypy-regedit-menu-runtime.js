@@ -203,7 +203,8 @@
     ["Painéis",[
       ["Painel RGB Quantum","/web3.1/painel-rgb-quantum.html"],
       ["Painel RGB Quantum (QUANTUN)","/web3.1/CRYPY-QUANTUN/painel-rgb-quantum.html"],
-      ["Painel de mercado CRYPY NEWS","/web3.1/CRYPY-NEWS/crypy-news-market-painel.html"]
+      ["Painel de mercado CRYPY NEWS","/web3.1/CRYPY-NEWS/crypy-news-market-painel.html"],
+      ["Painel NVIDIA — GPU e desempenho","/web3.1/CRYPY-NVIDIA/PAINEL-NVIDIA.html"]
     ]]
   ];
   function conteudoConfiguracao(){
