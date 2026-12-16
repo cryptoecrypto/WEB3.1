@@ -69,11 +69,11 @@ void main(){
  vec3 glass=mix(rgb*.86,vec3(.16,.84,1.)*shift,.28);
  vec3 rim=mix(rgb*.76,vec3(.55,.96,1.)*(.78+.22*shift),.54);
  vec3 luminous=mix(glass,rim,clamp(fresnel*.7+edge*.30+sweep*.24,0.,1.))*(light+.46);
- float alpha=mix((body*.30+aura*.22+fresnel*.32*body)*scan,aura*.30,haloPass)*opacity*gain*(.78+edge*.50+sweep*.72);
+ float alpha=mix((body*.22+aura*.14+fresnel*.24*body)*scan,aura*.16,haloPass)*opacity*gain*(.70+edge*.38+sweep*.50); // RGB leve (Sensei)
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
-const extraPool=13000,fullPool=100000+extraPool;
+const extraPool=13000,fullPool=146000+extraPool; // 100 mil + 23 mil hologramas + 23 mil sobreposicao RGB + 13 mil apos 1 min
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
 const unit=n=>((n>>>0)%65536)/65536;
 const hash=i=>Math.imul((i+17)^0x9e3779b9,0x85ebca6b)^Math.imul(i+3,0xc2b2ae35);
@@ -93,7 +93,7 @@ function start(o){
  badge.style.cssText="position:fixed;z-index:2147483001;pointer-events:none;transform:translateX(-50%);max-width:85vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #bf8542;border-radius:999px;background:#141009e8;color:#ffdc97;padding:3px 10px;font:600 11px/1.4 system-ui";
  doc.body.append(panel,badge);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
- let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=100000,max=100000,boosted=false,capability=null;
+ let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=146000,max=146000,boosted=false,capability=null; // +46 mil exclusivos: 23 mil hologramas + 23 mil sobreposicao RGB (Sensei)
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
@@ -233,9 +233,9 @@ function start(o){
     gl.uniform1f(u.gain,fade*cap(46000/level,.38,.90));
     clear();
     // Sparse broad glow pass only while there is frame budget.
-    if(fps>=48){
+    if(fps>=55){
      gl.uniform1f(u.haloPass,1);
-     gl.drawArrays(gl.POINTS,0,Math.floor(level*.22));
+     gl.drawArrays(gl.POINTS,0,Math.floor(level*.10));
     }
     gl.uniform1f(u.haloPass,0);gl.drawArrays(gl.POINTS,0,level);
    };
@@ -254,8 +254,8 @@ function start(o){
   panel.style.left=left+"px";panel.style.top=top+"px";panel.style.width=side+"px";panel.style.height=high+"px";
   const bw=Math.floor(side*dpr),bh=Math.floor(high*dpr);
   if(panel.width!==bw||panel.height!==bh){panel.width=bw;panel.height=bh;if(gl)gl.viewport(0,0,bw,bh)}
-  const ceiling=flat?(w<650?4000:6400):w<650?48000:100000;
-  if(!level)level=flat?(w<650?2400:4500):w<650?24000:52000;
+  const ceiling=flat?(w<650?4000:6400):w<650?48000:146000;
+  if(!level)level=flat?1200:5200; // qualidade zero/minima padrao (Sensei): teto liberado nao e carga fixa
   baseMax=ceiling;max=baseMax+(boosted?extraPool:0);level=Math.min(level,max);
   return true;
  }
