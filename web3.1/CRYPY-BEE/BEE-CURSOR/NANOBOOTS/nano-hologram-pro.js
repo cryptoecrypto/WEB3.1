@@ -287,7 +287,7 @@ function start(o){
     const mode=source.mode||null;
     growth=mode===4?cap((source.age+140)/3100,0,1):1;
     projectionMode=mode;
-    const label=mode?source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):(source.label||"");
+    const label=mode?"✦ NANO-HOLOGRAM · "+source.name+" · "+mode+"D"+(mode===5?" · "+(stateTarget?"Florescimento":"Equilíbrio"):""):("✦ NANO-HOLOGRAM · "+(source.label||""));
     if(badge.textContent!==label)badge.textContent=label;
    }
    if(source&&source.key!==key){
