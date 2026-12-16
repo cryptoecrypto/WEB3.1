@@ -106,9 +106,152 @@
    },{once:true});
   });
  }
+
+ // RGB-TREE-CATALOG-20261216: navigacao em arvore alimentada pelo catalogo HTML local.
+ function mountRgbTrees(){
+  if(window.top!==window || !document.getElementById("green-folder-tree"))return;
+  var green=document.getElementById("green-folder-tree");
+  var blue=document.querySelector("body>.layout>.mirror-right .blue-tree");
+  var red=document.getElementById("menuSite"),social=document.getElementById("social");
+  if(!blue||!red||!social||typeof window.openInside!=="function")return;
+  var redNews=red.closest(".box")?.nextElementSibling;
+  if(redNews?.querySelector(".box-head h3")?.textContent.trim().toLowerCase()==="crypy news live")redNews.remove();
+  var indexButtons=Array.from(red.querySelectorAll(":scope > button[data-src]"));
+  if(indexButtons.length===9){
+   var indexFolder=document.createElement("details"),indexTitle=document.createElement("summary"),indexBody=document.createElement("div");
+   indexFolder.open=true;indexTitle.textContent="9 INDEX";indexBody.className="rgb-red-index";
+   indexButtons.forEach(function(button){indexBody.append(button);});
+   indexFolder.append(indexTitle,indexBody);red.append(indexFolder);
+  }
+  var socialBox=social.closest(".box");
+  var socialTitle=socialBox?.querySelector(".box-head h3");
+  if(socialTitle)socialTitle.textContent="redes sociais";
+  social.replaceChildren();
+  var socialStatus=document.createElement("p");
+  socialStatus.className="rgb-social-status";
+  socialStatus.textContent="CRYPYKUT · CRYPY-SHOTS · CRYPY-LAND · CRYPY-CONECT: HTMLs ainda não publicados nesta pasta do WEB3.1.";
+  social.append(socialStatus);
+  var rules=document.createElement("style");
+  rules.id="crypy-rgb-tree-rules";
+  rules.textContent=[
+   "#menuSite details>summary{cursor:pointer;background:#31131a;border:1px solid #8d4046;border-radius:7px;color:#ffe4e4;padding:7px;font-weight:700}",
+   "#menuSite .rgb-red-index{display:grid;gap:5px;padding:7px 0}",
+   ".rgb-social-status{font:500 12px/1.5 system-ui,sans-serif;padding:8px;color:#ffd1d1}",
+   "#green-folder-tree .green-folder-branch details{position:relative;min-width:0}",
+   "#green-folder-tree .green-folder-branch details>summary{cursor:pointer;background:#152915;color:#bbffb4;padding:7px;border:1px solid #386b35;border-radius:6px;font:600 11px/1.3 system-ui,sans-serif;overflow-wrap:anywhere}",
+   "#green-folder-tree .green-folder-branch .rgb-child{display:grid;gap:4px;margin-left:9px;padding:5px 0 5px 8px;border-left:1px solid #3c8a3c;max-height:49vh;overflow:auto}",
+   ".mirror-right .blue-tree .rgb-child{display:grid;gap:4px;margin-left:8px;padding:4px 0 4px 7px;border-left:1px solid #316ba3}",
+   ".mirror-right .blue-tree .rgb-child button{min-width:0;white-space:normal;overflow-wrap:anywhere}",
+   ".mirror-right .blue-tree .rgb-child details{min-width:0}",
+   "#green-folder-tree details>summary,#green-folder-tree .green-folder-branch button{overflow-wrap:anywhere}"
+  ].join("\n");
+  document.head.append(rules);
+  var catURL=new URL("web3.1/MENU-HTML.html",location.href),catDir=new URL(".",catURL).pathname,promise;
+  function catalogue(){
+   if(!promise)promise=fetch(catURL,{credentials:"same-origin",cache:"no-store"}).then(function(response){
+    if(!response.ok)throw Error("Catalogo RGB HTTP "+response.status);
+    return response.text();
+   }).then(function(html){return new DOMParser().parseFromString(html,"text/html");}).catch(function(error){promise=null;throw error;});
+   return promise;
+  }
+  function renderSection(section,mount,isBlue){
+   var roots={infinyt:"CRYPY-INFINYT",nft:"NFT-COLLECTION",cores:"ESQUADRÃO-DAS-CORES",
+    academy:"CRYPY-ACADEMY",biografia:"BIOGRAFIA",news:"CRYPY-NEWS",museu:"MUSEU-DIGITAL",
+    market:"ART-FIGURE-MARKETPLACE",games:"CRYPY-GAMES-ARCADE",baby:"BABY-IA",contato:"CONTATO"};
+   var nodes=new Map(),seen=new Set(),fragment=document.createDocumentFragment(),count=0;
+   for(var link of section.querySelectorAll("ul.files a[href]")){
+    try{
+     var target=new URL(link.getAttribute("href"),catURL);
+     if(target.origin!==location.origin||!target.pathname.startsWith(catDir)||!/\.html?$/i.test(target.pathname))continue;
+     var path=decodeURI(target.pathname.slice(catDir.length));
+     if(/(^|\/)SSD[^/]*\.html?$/i.test(path))continue;
+     var route="web3.1/"+path+target.search+target.hash;
+     if(seen.has(route))continue;seen.add(route);
+     var parts=path.split("/");
+     if(roots[section.id]===parts[0])parts.shift();
+     var parent=fragment,key="";
+     for(var part of parts.slice(0,-1)){
+      key+="/"+part;
+      if(!nodes.has(key)){
+       var folder=document.createElement("details"),summary=document.createElement("summary"),body=document.createElement("div");
+       summary.textContent=part.replace(/[-_]/g," ");
+       body.className=(isBlue?"blue-branch ":"")+"rgb-child";
+       folder.append(summary,body);parent.append(folder);
+       nodes.set(key,body);
+      }
+      parent=nodes.get(key);
+     }
+     var button=document.createElement("button");
+     button.type="button";button.dataset.src=route;
+     button.textContent=link.textContent.trim()||parts[parts.length-1];
+     button.title=path;
+     button.addEventListener("click",function(destination){return function(){window.openInside(destination);};}(route));
+     parent.append(button);count++;
+    }catch(error){/* ignora apenas caminho sem HTML local valido */ }
+   }
+   mount.append(fragment);return count;
+  }
+  function makeFolder(label,mode){
+   var folder=document.createElement("details"),title=document.createElement("summary"),body=document.createElement("div");
+   title.textContent=label;
+   body.className=mode==="blue"?"box-body blue-branch":"green-folder-branch";
+   folder.append(title,body);
+   return {folder:folder,body:body};
+  }
+  function applyCatalog(doc){
+   var ids=["infinyt","nft","cores","academy","biografia","news","museu","market","games","social","baby","whitepaper","contato"];
+   var names=["CRYPY INFINYT","NFT-COLLECTION","ESQUADRÃO DAS CORES","CRYPY ACADEMY","BIOGRAFIA","CRYPY NEWS","MUSEU DIGITAL","ART-FIGURE / MARKETPLACE","CRYPY GAMES-ARCADE","CRYPY-SOCIAL","BABY I.A.","WHITE PAPER / CRYPY COIN","CONTATO"];
+   var newGreen=document.createElement("nav");newGreen.id="green-folder-tree";newGreen.setAttribute("aria-label","13 pastas do menu");
+   for(var i=0;i<ids.length;i++){
+    (function(id,name){
+     var source=doc.getElementById(id),item=makeFolder(name,"green"),loaded=false;
+     item.folder.setAttribute("name","crypy-green-folders");
+     item.folder.addEventListener("toggle",function(){
+      if(!item.folder.open||loaded)return;
+      if(source){
+       var count=renderSection(source,item.body,false);
+       if(!count){var p=document.createElement("p");p.textContent="Nenhum HTML público encontrado nesta pasta do WEB3.1.";item.body.append(p);}
+      }
+      loaded=true;
+     });
+     newGreen.append(item.folder);
+    })(ids[i],names[i]);
+   }
+   var freshBlue=document.createDocumentFragment();
+   var previousSlot=document.getElementById("crypy-blue-hive-controls");
+   var beeContext=document.getElementById("blue-bee-page-settings");
+   var quantumContext=document.getElementById("blue-quantum-page-settings");
+   for(var spec of [["quantum","QUANTUM"],["bee","BEE"]]){
+    (function(id,label){
+     var source=doc.getElementById(id),item=makeFolder(label,"blue"),loaded=false;
+     if(id==="bee"){
+      if(previousSlot)item.body.append(previousSlot);
+      if(beeContext)item.body.append(beeContext);
+     }else if(quantumContext)item.body.append(quantumContext);
+     item.folder.addEventListener("toggle",function(){
+      if(!item.folder.open||loaded)return;
+      if(source)renderSection(source,item.body,true);
+      loaded=true;
+     });
+     freshBlue.append(item.folder);
+    })(spec[0],spec[1]);
+   }
+   green.replaceWith(newGreen);
+   blue.replaceChildren(freshBlue);
+   console.info("[RGB] Arvores oficiais carregadas: 13 verdes, QUANTUM e BEE.");
+  }
+  function update(){catalogue().then(applyCatalog).catch(function(error){console.warn("[RGB] Catalogo indisponivel; menus originais mantidos.",error);});}
+  green.addEventListener("pointerenter",update,{once:true});
+  blue.addEventListener("pointerenter",update,{once:true});
+  green.addEventListener("focusin",update,{once:true});
+  blue.addEventListener("focusin",update,{once:true});
+  setTimeout(update,1800);
+ }
+
  function boot(){
   paintRgbHud();
   mountHiveControls();
+  mountRgbTrees();
   // A HOME tem o seletor geral; não injete mais caixas flutuantes.
   if(!hasCentralSelector())mountInline();
  }
