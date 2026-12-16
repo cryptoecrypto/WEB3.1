@@ -154,6 +154,8 @@
    "#green-folder-tree details>summary,#green-folder-tree .green-folder-branch button{overflow-wrap:anywhere}"
   ].join("\n");
   document.head.append(rules);
+  // No GitHub Pages o build ja embute a arvore validada, sem fetch nem remonte duplo.
+  if(typeof rgbCatalogue!=="undefined" && rgbCatalogue?.items?.green && rgbCatalogue?.items?.blue)return;
   var catURL=new URL("web3.1/MENU-HTML.html",location.href),catDir=new URL(".",catURL).pathname,promise;
   function catalogue(){
    if(!promise)promise=fetch(catURL,{credentials:"same-origin",cache:"no-store"}).then(function(response){
