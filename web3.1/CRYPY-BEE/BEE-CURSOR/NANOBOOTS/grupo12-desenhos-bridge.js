@@ -231,6 +231,9 @@
  }
  const memory=Object.freeze({register,receive,restored,lastReplay:()=>replayedId});
  const getExternal=()=>{
+  // Modelo antigo pontilhado excluido por autorizacao do Sensei (2026-12-15):
+  // os desenhos vivem no painel holografico; o nanoField nao recebe mais o feed pontilhado.
+  return null;
   const idle=now()-lastMove;
   if(scriptUrl&&idle>=3000){
    const elapsed=idle-3000;
@@ -382,14 +385,14 @@
    return current
   }
   function target(index,total,time,out){
-   const p=select(time),t=(index+.5)/Math.max(1,total),m=shape(p.type,t,p.params),n=shape(p.secondary,t,p.params);
-   // Transformação suave entre as fórmulas e movimento discreto de ondas.
-   const mix=p.mix,drift=Math.sin(time*.55+t*TAU*p.params.arms)*.025;
-   const X=(m.x*(1-mix)+n.x*mix)*(1+drift),Y=(m.y*(1-mix)+n.y*mix)*(1+drift);
-   const a=time*.55,z=(index%2?1:-1)*.06,D=z*Math.cos(a)-X*Math.sin(a),perspective=4/(4-D);
-   const x=(X*Math.cos(a)+z*Math.sin(a))*perspective,y=Y*perspective;
-   if(out){out.x=x;out.y=y;out.color=PALETTES[p.palette];return out}
-   return {x,y,color:PALETTES[p.palette]}
+   // Modelo antigo de desenho pontilhado excluido (autorizacao do Sensei):
+   // o nanoField vira campo ambiente rolando; os desenhos vivem no holograma.
+   const u=(index+.5)/Math.max(1,total);
+   const x=((u*7.13)%2)-1+Math.sin(time*.32+u*6.28)*.08;
+   const y=((u*11.37)%2)-1+Math.cos(time*.23+u*6.28)*.06;
+   const color=PALETTES[index%PALETTES.length];
+   if(out){out.x=x;out.y=y;out.color=color;return out}
+   return {x,y,color}
   }
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
@@ -397,7 +400,7 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-vidro-2",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-rolamento-360-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
