@@ -76,7 +76,7 @@ code{color:#9fffc3;overflow-wrap:anywhere}
 
 </style>
 <style data-fundo-oficial>body{background-color:#000;background-image:url('/FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}</style>
-</head>
+<script src="/web3.1/assets/js/crypy-bee-progresso.js" defer data-dock></script></head>
 <body>
 <header>
 <div class="kicker">WEB3.1 · CRYPY-QUANTUN · SÍNTESE DOS 7 HTMLs</div>
@@ -292,6 +292,6 @@ window.CRPY_QUANTUM_DATA_PROMISE.then(({data})=>{
 })();
 </script>
 
-<script>(function(){"use strict";const $=id=>document.getElementById(id),p=window.CRPY_QUANTUM_DATA_PROMISE;if(!p)return;p.then(async({bytes,data})=>{$("binary-count").textContent=data.dossiers.length;$("binary-bytes").textContent=bytes.length.toLocaleString("pt-BR");$("binary-bits").textContent=(bytes.length*8).toLocaleString("pt-BR");$("binary-sample").textContent=data.dossiers.slice(0,3).map((d,i)=>d.id+" → "+i.toString(2).padStart(10,"0")+" → |"+i+"⟩").join(" · ");try{if(!window.crypto||!crypto.subtle)throw Error("Web Crypto indisponível");const digest=await crypto.subtle.digest("SHA-256",bytes),hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join(""),r=await fetch("./QUANTUM-COLISOR-SEAL.json",{cache:"no-cache"});if(!r.ok)throw Error("Manifesto não encontrado");const seal=await r.json(),valid=hash===seal.catalog_sha256;$("seal-status").textContent=valid?"SELO ÍNTEGRO · SHA-256 CONFERE · "+hash:"ALERTA · HASH DO CATÁLOGO NÃO CONFERE";$("seal-status").style.color=valid?"#32ff91":"#ff7777"}catch(e){$("seal-status").textContent="Verificação criptográfica indisponível: "+e.message}}).catch(e=>{$("seal-status").textContent="Falha na codificação: "+e.message})})();</script>
+<script>(function(){"use strict";const $=id=>document.getElementById(id),p=window.CRPY_QUANTUM_DATA_PROMISE;if(!p)return;p.then(async({bytes,data})=>{$("binary-count").textContent=data.dossiers.length;$("binary-bytes").textContent=bytes.length.toLocaleString("pt-BR");$("binary-bits").textContent=(bytes.length*8).toLocaleString("pt-BR");$("binary-sample").textContent=data.dossiers.slice(0,3).map((d,i)=>d.id+" → "+i.toString(2).padStart(10,"0")+" → |"+i+"⟩").join(" · ");try{if(!window.crypto||!crypto.subtle)throw Error("Web Crypto indisponível");const digest=await crypto.subtle.digest("SHA-256",bytes),hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join(""),r=await fetch("./QUANTUM-COLISOR-SEAL.json",{cache:"no-cache"});if(!r.ok)throw Error("Manifesto não encontrado");const seal=await r.json(),valid=hash===(seal.catalog?.sha256??seal.catalog_sha256);$("seal-status").textContent=valid?"SELO ÍNTEGRO · SHA-256 CONFERE · "+hash:"ALERTA · HASH DO CATÁLOGO NÃO CONFERE";$("seal-status").style.color=valid?"#32ff91":"#ff7777"}catch(e){$("seal-status").textContent="Verificação criptográfica indisponível: "+e.message}}).catch(e=>{$("seal-status").textContent="Falha na codificação: "+e.message})})();</script>
 </body>
 </html>
