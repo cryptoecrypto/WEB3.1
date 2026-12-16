@@ -22,36 +22,39 @@ void main(){
  float appear=smoothstep(order-.16,order+.05,growth);
  float treeFlow=.5+.5*sin(beat-p.y*8.+e.x*2.3);
  float branchHeight=clamp((p.y+.52)*.70,0.,1.);
- p.xz*=mix(1.,.28+.72*appear,dimensions.x);
- p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),dimensions.x);
- float bloom=dimensions.y*adaptiveState;
- float balanced=dimensions.y*(1.-adaptiveState);
+ float dimX=dimensions.x*(1.-exact);
+ p.xz*=mix(1.,.28+.72*appear,dimX);
+ p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),dimX);
+ float dimY=dimensions.y*(1.-exact); // foto exata: sem deformacao 4D/5D
+ float bloom=dimY*adaptiveState;
+ float balanced=dimY*(1.-adaptiveState);
  p.xz*=1.+branchHeight*(bloom*.30-balanced*.15);
- p.x+=branchHeight*dimensions.y*(.050*sin(t*1.25+p.y*3.+e.y*5.));
+ p.x+=branchHeight*dimY*(.050*sin(t*1.25+p.y*3.+e.y*5.));
  p.z+=branchHeight*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+t*1.32);
  p.y+=branchHeight*bloom*.065*sin(p.z*8.+beat);
  // Sensei: volta completa de 360 graus no eixo vertical certo, sem diagonal.
  // Espelho exato da foto: balanco suave de rolamento, nunca de costas/espelhado.
- float yaw=mix(t*.39,sin(t*.39)*.34,exact);
+ float yaw=mix(t*.39,sin(t*.39)*.12,exact); // foto de frente: balanco maximo ~7 graus, sem diagonal/inversao
  float cy=cos(yaw),sy=sin(yaw);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
  // Rolamento suave pelo espaço: translacao, sem inclinacao diagonal.
  float depthMix=clamp(p.z+.6,0.,1.2);
- p.x+=sin(t*.32)*.16*(.72+.28*depthMix);
- p.y+=sin(t*.32+1.5708)*.045*(.78+.22*depthMix);
+ float rollAmt=1.-exact*.95; // foto quase parada no centro
+ p.x+=sin(t*.32)*.16*(.72+.28*depthMix)*rollAmt;
+ p.y+=sin(t*.32+1.5708)*.045*(.78+.22*depthMix)*rollAmt;
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
  gl_Position=vec4(vec2(p.x,p.y-.05)*fit*.66*perspective,clamp(-p.z*.27,-.9,.9),1.);
  // Overlapping translucent splats give every shape a continuous luminous body.
- gl_PointSize=clamp(px*(4.8+4.4*seed)*perspective*mix(1.,2.6,haloPass)*mix(1.,1.35,exact),3.,44.);
+ gl_PointSize=clamp(px*(4.8+4.4*seed)*perspective*mix(1.,2.6,haloPass)*mix(1.,1.7,exact),3.,44.);
  rgb=mix(c0,c1,mixShape);
- rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
+ rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimY*.55);
  light=clamp(.53+.38*p.z,.27,.88);
  edge=smoothstep(-.48,.68,p.z);
  scan=.78+.22*cos(66.*p.y);
  float beam=abs(p.y-(fract(t*.48)*1.85-.92));
  sweep=exp(-15.*beam);
- opacity=mix((.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimensions.x),1.,exact);
+ opacity=mix((.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimX),1.,exact);
 }`;
 const fragment=`
 precision mediump float;
@@ -74,7 +77,7 @@ void main(){
  float alpha=mix((body*.36+aura*.18+fresnel*.12*body)*scan,aura*.12,haloPass)*opacity*gain*(.78+edge*.20+sweep*.22); // RGB leve (Sensei)
  // ESPELHO EXATO (Sensei): cor da particula = cor real do pixel da foto.
  // Brilho de borda entra so no alfa, sem trocar a cor base nem desbotar.
- if(exact>.5){luminous=rgb;alpha=clamp((body*.94+aura*.10+fresnel*.20*body)*opacity*gain,0.,1.);}
+ if(exact>.5){luminous=rgb;alpha=clamp((body*1.05+aura*.06)*opacity*gain,0.,1.); // opaco: sem veu, cor estavel}
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -173,8 +176,8 @@ function start(o){
    lastFlatPaint=elapsed;
    const target=geometry,previous=fromShape||geometry,time=elapsed*.001;
    const width=panel.width,height=panel.height,scale=Math.min(width,height)*.33;
-   const b=exactSource?Math.sin(time*.39)*.34:time*.39,cb=Math.cos(b),sb=Math.sin(b); // 360 sem diagonal; foto em balanco exato
-   const d0=dimensions[0],d1=dimensions[1],bloom=state*d1,stability=d1*(1-state);
+   const b=exactSource?Math.sin(time*.39)*.12:time*.39,cb=Math.cos(b),sb=Math.sin(b); // 360 sem diagonal; foto em balanco exato
+   const d0=exactSource?0:dimensions[0],d1=exactSource?0:dimensions[1],bloom=state*d1,stability=d1*(1-state);
    const phase=(Date.now()%2500)/2500*Math.PI*6;
    clear();flat.globalCompositeOperation=exactSource?"source-over":"lighter";
    for(let n=0;n<level;n++){
@@ -191,7 +194,7 @@ function start(o){
     z=z*push+branch*(bloom*.21-stability*.09)*Math.sin(ex*4+ey*6+time*1.32);
     y+=(-.62-y)*(1-open)*.59*d0+branch*bloom*.065*Math.sin(z*8+phase);
     const yy=y,xx=x*cb+z*sb,depth=-x*sb+z*cb;
-    const camera=3.4/(3.4-depth),rollX=Math.sin(time*.32)*.16,rollY=Math.sin(time*.32+1.5708)*.045-.05;
+    const camera=3.4/(3.4-depth),rollAmt=exactSource?.05:1,rollX=Math.sin(time*.32)*.16*rollAmt,rollY=Math.sin(time*.32+1.5708)*.045*rollAmt-.05;
     const sx=width/2+(xx+rollX)*scale*camera,sy=height/2-(yy+rollY)*scale*camera;
     if(sx<0||sy<0||sx>=width||sy>=height)continue;
     const light=cap(.80+.30*depth,.48,1.12);
@@ -233,26 +236,28 @@ function start(o){
   let appear=smoothstep(order-.16,order+.05,u.growth);
   let treeFlow=.5+.5*sin(u.beat-p.y*8.+e.x*2.3);
   let branch=clamp((p.y+.52)*.70,0.,1.);
-  p.x=p.x*mix(1.,.28+.72*appear,u.dimX); p.z=p.z*mix(1.,.28+.72*appear,u.dimX);
-  p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),u.dimX);
-  let bloom=u.dimY*u.state; let balanced=u.dimY*(1.-u.state);
+  let dimX=u.dimX*(1.-u.exact); let dimY=u.dimY*(1.-u.exact);
+  p.x=p.x*mix(1.,.28+.72*appear,dimX); p.z=p.z*mix(1.,.28+.72*appear,dimX);
+  p.y=mix(p.y,mix(p.y,-.62,(1.-appear)*.59),dimX);
+  let bloom=dimY*u.state; let balanced=dimY*(1.-u.state);
   let spread=1.+branch*(bloom*.30-balanced*.15); p.x*=spread; p.z*=spread;
-  p.x+=branch*u.dimY*(.050*sin(u.t*1.25+p.y*3.+e.y*5.));
+  p.x+=branch*dimY*(.050*sin(u.t*1.25+p.y*3.+e.y*5.));
   p.z+=branch*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+u.t*1.32);
   p.y+=branch*bloom*.065*sin(p.z*8.+u.beat);
-  let yaw=mix(u.t*.39,sin(u.t*.39)*.34,u.exact);
+  let yaw=mix(u.t*.39,sin(u.t*.39)*.12,u.exact);
   let cy=cos(yaw); let sy=sin(yaw);
   p=vec3f(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
   let depthMix=clamp(p.z+.6,0.,1.2);
-  p.x+=sin(u.t*.32)*.16*(.72+.28*depthMix);
-  p.y+=sin(u.t*.32+1.5708)*.045*(.78+.22*depthMix);
+  let rollAmt=1.-u.exact*.95;
+  p.x+=sin(u.t*.32)*.16*(.72+.28*depthMix)*rollAmt;
+  p.y+=sin(u.t*.32+1.5708)*.045*(.78+.22*depthMix)*rollAmt;
   let perspective=3.4/(3.4-p.z);
   let fit=vec2f(min(1.,1./u.aspect),min(1.,u.aspect));
   let clip=vec2f(p.x,p.y-.05)*fit*.66*perspective;
-  rgb=mix(rgb,rgb*.82+vec3f(.22,.28,.29)*treeFlow,u.dimY*.55*(1.-u.exact));
+  rgb=mix(rgb,rgb*.82+vec3f(.22,.28,.29)*treeFlow,dimY*.55);
   let seed=fract(sin(f32(i)*12.9898)*43758.5453);
-  let size=u.px*(4.8+4.4*seed)*perspective*mix(1.,1.35,u.exact);
-  var opacity=mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),u.dimX);
+  let size=u.px*(4.8+4.4*seed)*perspective*mix(1.,1.7,u.exact);
+  var opacity=mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimX);
   opacity=mix(opacity,1.,u.exact);
   outP[i*2u]=vec4f(clip,clamp(-p.z*.27,-.9,.9)*.5+.5,size);
   outP[i*2u+1u]=vec4f(rgb,opacity);
@@ -280,7 +285,7 @@ function start(o){
   let rim=mix(in.rgb*.82,vec3f(.55,.96,1.)*(.78+.22*shift),.30);
   var luminous=mix(glass,rim,clamp(fresnel*.55+in.depth*.22,0.,1.))*(.83+.30*in.depth);
   var alpha=mix((body*.36+aura*.18+fresnel*.12*body),aura*.12,u.halo)*in.alpha*u.gain*(.78+in.depth*.20);
-  if(u.exact>.5){luminous=in.rgb;alpha=clamp((body*.94+aura*.10+fresnel*.20*body)*in.alpha*u.gain,0.,1.);}
+  if(u.exact>.5){luminous=in.rgb;alpha=clamp((body*1.05+aura*.06)*in.alpha*u.gain,0.,1.);}
   return vec4f(luminous*alpha,alpha);
  }`;
  function replacePanel(){
@@ -481,7 +486,7 @@ function start(o){
    next=now+330;
    const source=o.source(elapsed);
    if(source){
-    dimensions=[source.four||0,source.five||0];
+    dimensions=source.exact?[0,0]:[source.four||0,source.five||0];
     const mode=source.mode||null;
     growth=mode===4?cap((source.age+140)/3100,0,1):1;
     projectionMode=mode;
@@ -494,7 +499,9 @@ function start(o){
      const old=geometry||target;
      if(buffers)buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
      fromShape=old;
-     geometry=target;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;mixAt=now;baseCount=source.points.length;
+     geometry=target;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;mixAt=exactSource?now-1000:now; // foto entra de frente, sem nuvem de morph
+     if(exactSource)level=Math.max(level,Math.min(max,20000)); // grade 160x100 coberta: foto reconhecivel
+     baseCount=source.points.length;
     }
    }
   }

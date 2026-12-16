@@ -75,8 +75,8 @@
    albumFrame=readFrame({type:"CRYPY_GRUPO12_DESENHO",version:1,source:"GRUPO12",image:++albumId,logicalPopulation:299169,points});
    if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,
     label:"Árvore da Vida · espelho exato · "+file};
-   albumNext=now()+8000;
-  }catch(e){albumNext=now()+8000}
+   albumNext=now()+20000; // foto segura a fase inteira, sem trocar no meio
+  }catch(e){albumNext=now()+4000}
   finally{albumBusy=false}
  }
  // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
@@ -330,20 +330,25 @@
   return atlasOutput;
  }
  function proSource(elapsed){
-  const cycle=elapsed%52000,modelStep=Math.floor(elapsed/8000);
+  // ESPELHO EXATO primeiro e longo (Sensei): foto 20s de frente com selo,
+  // depois arvore 12s, tokens 24s, atlas 8s. Nada atropela a fase da foto.
+  const cycle=elapsed%64000,modelStep=Math.floor(elapsed/8000);
+  if(cycle<20000){
+   void loadAlbum();
+   if(albumPro)return albumPro;
+   return {key:"arvore-carregando",kind:"tree",points:lifeTree(),
+    label:"Árvore da Vida · espelho exato · carregando foto"};
+  }
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
-  if(cycle<12000){return treeMode(cycle);
-  }else if(cycle<20000){
-   void loadAlbum();
-   if(albumPro)return albumPro;
-  }else if(cycle<44000){
-   const key=["BTC","ETH","USDT"][Math.floor((cycle-20000)/8000)];
+  if(cycle<32000){return treeMode(cycle-20000);
+  }else if(cycle<56000){
+   const key=["BTC","ETH","USDT"][Math.floor((cycle-32000)/8000)];
    if(tokenKey===key&&tokenMesh)return {key,kind:"token",points:tokenMesh};
    void loadToken(key);
   }
-  if(cycle>=44000){const a=atlasDrawing(Math.floor(elapsed/52000));if(a)return a}
+  if(cycle>=56000){const a=atlasDrawing(Math.floor(elapsed/64000));if(a)return a}
   const model=modelStep%13;
   if(proModel!==model){proModel=model;proMesh=mesh(model)}
   return {key:"geometria:"+model,kind:"mesh",points:proMesh};
@@ -409,7 +414,8 @@
  root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-espelho-exato-1",scriptUrl).href;
+  void loadAlbum(); // preload: foto pronta antes do cursor parar
+  script.src=new URL("nano-hologram-pro.js?v=home-espelho-exato-2",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
