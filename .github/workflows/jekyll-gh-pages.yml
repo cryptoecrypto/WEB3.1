@@ -57,6 +57,7 @@ jobs:
             /index8.html
             /index9.html
             /web3.1/index9.pdf
+            /web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js
             /web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/
             /web3.1/ART-FIGURE-MARKETPLACE/
             /web3.1/BABY-IA/
@@ -227,6 +228,7 @@ jobs:
             test -s "_site/$path" || { printf 'Missing or empty: %s\n' "$path"; exit 1; }
           done <<'SITE_PATHS'
           web3.1/index9.pdf
+          web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js
           web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html
           web3.1/BABY-IA/BABY LIVE.html
           web3.1/BABY-IA/SSD-QUANTUM.html
