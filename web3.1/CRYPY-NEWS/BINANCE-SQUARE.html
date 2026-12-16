@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRYPY NEWS | Binance Square</title><style>
 :root{color-scheme:dark;--gold:#f0b90b;--green:#34e7a1}*{box-sizing:border-box}body{margin:0;background:#080b10;color:#eef2f6;font:16px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px}header{border-bottom:1px solid #343b44;padding:16px 0 24px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:.04em;margin:10px 0;color:var(--green)}.brand{color:var(--gold);font-weight:700;letter-spacing:.13em}p{line-height:1.6}button,a{color:var(--gold)}button{background:#161b23;border:1px solid #46515e;border-radius:8px;padding:10px 15px;cursor:pointer}article{padding:20px;border:1px solid #303946;border-radius:12px;margin:14px 0;background:#10151d}article p{white-space:pre-wrap;overflow-wrap:anywhere}time,#status{color:#a8b4c2;font-size:14px}a{overflow-wrap:anywhere}h2{font-size:20px}
-</style></head><body><main><header><a href="../../index.html" id="back">Voltar à HOME</a><p class="brand">BINANCE SQUARE • WEB3.1</p><h1>CRYPY NEWS</h1><p>Espelho das publicações confirmadas pelo motor da Colmeia. O conteúdo original é preservado.</p><button id="refresh" type="button">Atualizar</button></header><p id="status" role="status" aria-live="polite">Consultando o feed…</p><section id="feed" aria-label="Publicações"></section></main><script>
+</style></head><body><main><header><a href="../../index.html" id="back">Voltar à HOME</a><p class="brand">BINANCE SQUARE • WEB3.1</p><h1>CRYPY NEWS</h1><p>Espelho das publicações confirmadas pelo motor da Colmeia. O conteúdo original é preservado.</p><button id="refresh" type="button">Atualizar</button></header><section aria-label="Mercado Binance" style="margin:24px 0"><h2>Mercado Spot • Binance</h2><label>Par <input id="pair" value="BTCUSDT" maxlength="20" pattern="[A-Za-z0-9]+" style="max-width:130px"></label> <label>Período <select id="period"><option>1m</option><option>5m</option><option>15m</option><option selected>1h</option><option>4h</option><option>1d</option><option>1w</option></select></label> <button type="button" id="marketRefresh">Consultar</button><p id="marketStats" role="status">Consultando mercado…</p><canvas id="marketChart" width="900" height="420" style="width:100%;height:auto;background:#10151d;border-radius:12px" aria-label="Gráfico de candles e volume"></canvas><p style="font-size:13px;color:#a8b4c2">Fonte: Binance Spot. Atualização a cada 30 segundos; sem dados simulados. Valores na moeda de cotação do par.</p><p><a href="crypy-news-market-painel.html">Painel de mercado</a> · <a href="crypy-news-market-live.html">Market Live</a> · <a href="GRAFICO%20CRYPY-MARKET.html">Gráfico original</a></p></section><p id="status" role="status" aria-live="polite">Consultando o feed…</p><section id="feed" aria-label="Publicações"></section></main><script>
 'use strict';
 const endpoint='https://baby-site-auth-production.up.railway.app/api/news/binance-square';
 const feed=document.getElementById('feed'),status=document.getElementById('status');
@@ -23,4 +23,23 @@ async function refresh(){
 }
 document.getElementById('refresh').addEventListener('click',refresh);
 refresh();setInterval(()=>{if(!document.hidden)refresh();},60000);
+</script><script>
+'use strict';
+(()=>{
+const base='https://data-api.binance.vision/api/v3/', pair=document.getElementById('pair'), period=document.getElementById('period'), out=document.getElementById('marketStats'), canvas=document.getElementById('marketChart'), ctx=canvas.getContext('2d');
+let busy=false;
+const fmt=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:8});
+function draw(rows){
+ const data=rows.map(r=>r.slice(0,6).map(Number)).filter(r=>r.length===6&&r.every(Number.isFinite));
+ if(!data.length)throw Error('Sem candles');
+ const W=canvas.width,H=canvas.height,L=18,R=105,T=16,B=310,hi=Math.max(...data.map(r=>r[2])),lo=Math.min(...data.map(r=>r[3])),span=hi-lo||1,dx=(W-L-R)/data.length,vol=Math.max(...data.map(r=>r[5]))||1;
+ const y=v=>B-(v-lo)/span*(B-T);
+ ctx.clearRect(0,0,W,H);ctx.font='14px system-ui';
+ for(let i=0;i<=4;i++){let yy=T+(B-T)*i/4;ctx.strokeStyle='#34404c';ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-R,yy);ctx.stroke();ctx.fillStyle='#b6c4d1';ctx.fillText(fmt(hi-span*i/4),W-R+6,yy+5);}
+ data.forEach((r,i)=>{const x=L+(i+.5)*dx,col=r[4]>=r[1]?'#34e7a1':'#ff6376';ctx.strokeStyle=col;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y(r[2]));ctx.lineTo(x,y(r[3]));ctx.stroke();ctx.fillRect(x-dx*.32,Math.min(y(r[1]),y(r[4])),Math.max(1,dx*.64),Math.max(1,Math.abs(y(r[1])-y(r[4]))));ctx.globalAlpha=.6;ctx.fillRect(x-dx*.32,400-r[5]/vol*65,Math.max(1,dx*.64),r[5]/vol*65);ctx.globalAlpha=1;});
+}
+async function get(path,query){const u=new URL(path,base);u.search=new URLSearchParams(query);const r=await fetch(u,{signal:AbortSignal.timeout(12000),cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+async function refreshMarket(){if(busy)return;const symbol=pair.value.trim().toUpperCase(),interval=period.value;if(!/^[A-Z0-9]{3,20}$/.test(symbol)){out.textContent='Par inválido.';return;}busy=true;try{const [rows,t]=await Promise.all([get('klines',{symbol,interval,limit:'120'}),get('ticker/24hr',{symbol})]);if(!Array.isArray(rows)||!Number.isFinite(Number(t.lastPrice)))throw Error('Dados inválidos');draw(rows);out.textContent=symbol+' • Preço '+fmt(t.lastPrice)+' • 24h '+fmt(t.priceChangePercent)+'% • Máx. '+fmt(t.highPrice)+' • Mín. '+fmt(t.lowPrice)+' • Volume '+fmt(t.volume)+' • '+new Date().toLocaleTimeString('pt-BR');}catch(e){ctx.clearRect(0,0,canvas.width,canvas.height);out.textContent='Mercado indisponível ('+e.message+').';}finally{busy=false;}}
+document.getElementById('marketRefresh').addEventListener('click',refreshMarket);period.addEventListener('change',refreshMarket);refreshMarket();setInterval(()=>{if(!document.hidden)refreshMarket()},30000);
+})();
 </script></body></html>
