@@ -8,7 +8,7 @@ attribute float seed;
 attribute vec2 extra0,extra1;
 uniform vec2 dimensions;
 uniform float growth,beat,adaptiveState;
-uniform float t,mixShape,aspect,px;
+uniform float t,mixShape,aspect,px,exact;
 uniform mediump float haloPass;
 varying vec3 rgb;
 varying float light,scan,opacity,edge,sweep;
@@ -31,17 +31,19 @@ void main(){
  p.z+=branchHeight*(bloom*.21-balanced*.09)*sin(e.x*4.+e.y*6.+t*1.32);
  p.y+=branchHeight*bloom*.065*sin(p.z*8.+beat);
  // Sensei: volta completa de 360 graus no eixo vertical certo, sem diagonal.
- float cy=cos(t*.39),sy=sin(t*.39);
+ // Espelho exato da foto: balanco suave de rolamento, nunca de costas/espelhado.
+ float yaw=mix(t*.39,sin(t*.39)*.34,exact);
+ float cy=cos(yaw),sy=sin(yaw);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
  // Rolamento suave pelo espaço: translacao, sem inclinacao diagonal.
  float depthMix=clamp(p.z+.6,0.,1.2);
- p.x+=sin(t*.32)*.30*(.72+.28*depthMix);
- p.y+=cos(t*.23)*.13*(.78+.22*depthMix);
+ p.x+=sin(t*.32)*.16*(.72+.28*depthMix);
+ p.y+=sin(t*.32+1.5708)*.045*(.78+.22*depthMix);
  float perspective=3.4/(3.4-p.z);
  vec2 fit=vec2(min(1.,1./aspect),min(1.,aspect));
- gl_Position=vec4(p.xy*fit*.80*perspective,clamp(-p.z*.27,-.9,.9),1.);
+ gl_Position=vec4(vec2(p.x,p.y-.05)*fit*.66*perspective,clamp(-p.z*.27,-.9,.9),1.);
  // Overlapping translucent splats give every shape a continuous luminous body.
- gl_PointSize=clamp(px*(3.6+3.4*seed)*perspective*mix(1.,3.,haloPass),2.5,34.);
+ gl_PointSize=clamp(px*(4.8+4.4*seed)*perspective*mix(1.,2.6,haloPass)*mix(1.,1.35,exact),3.,44.);
  rgb=mix(c0,c1,mixShape);
  rgb=mix(rgb,rgb*.82+vec3(.22,.28,.29)*treeFlow,dimensions.y*.55);
  light=clamp(.53+.38*p.z,.27,.88);
@@ -49,13 +51,13 @@ void main(){
  scan=.78+.22*cos(66.*p.y);
  float beam=abs(p.y-(fract(t*.48)*1.85-.92));
  sweep=exp(-15.*beam);
- opacity=(.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimensions.x);
+ opacity=mix((.78+.22*sin(t*3.+seed*19.))*mix(1.,(.13+.87*appear)*(.64+.36*treeFlow),dimensions.x),1.,exact);
 }`;
 const fragment=`
 precision mediump float;
 varying vec3 rgb;
 varying float light,scan,opacity,edge,sweep;
-uniform float gain;
+uniform float gain,exact;
 uniform mediump float haloPass;
 void main(){
  float d=length(gl_PointCoord-.5)*2.;
@@ -67,9 +69,12 @@ void main(){
  float fresnel=pow(1.-facing,2.);
  vec3 shift=.60+.40*cos(vec3(0.,2.094,4.188)+edge*3.+sweep*1.8);
  vec3 glass=mix(rgb*.86,vec3(.16,.84,1.)*shift,.28);
- vec3 rim=mix(rgb*.76,vec3(.55,.96,1.)*(.78+.22*shift),.54);
- vec3 luminous=mix(glass,rim,clamp(fresnel*.7+edge*.30+sweep*.24,0.,1.))*(light+.46);
- float alpha=mix((body*.22+aura*.14+fresnel*.24*body)*scan,aura*.16,haloPass)*opacity*gain*(.70+edge*.38+sweep*.50); // RGB leve (Sensei)
+ vec3 rim=mix(rgb*.82,vec3(.55,.96,1.)*(.78+.22*shift),.30);
+ vec3 luminous=mix(glass,rim,clamp(fresnel*.55+edge*.22+sweep*.14,0.,1.))*(light+.30);
+ float alpha=mix((body*.36+aura*.18+fresnel*.12*body)*scan,aura*.12,haloPass)*opacity*gain*(.78+edge*.20+sweep*.22); // RGB leve (Sensei)
+ // ESPELHO EXATO (Sensei): cor da particula = cor real do pixel da foto.
+ // Brilho de borda entra so no alfa, sem trocar a cor base nem desbotar.
+ if(exact>.5){luminous=rgb;alpha=clamp((body*.94+aura*.10+fresnel*.20*body)*opacity*gain,0.,1.);}
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -94,9 +99,9 @@ function start(o){
  doc.body.append(panel,badge);
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=146000,max=146000,boosted=false,capability=null; // +46 mil exclusivos: 23 mil hologramas + 23 mil sobreposicao RGB (Sensei)
- let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0;
+ let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0,exactSource=false;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,exactColor:active&&exactSource,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  root.CRYPY_PROJETOR_NANO.isActive=()=>active;
  function enabled(){
@@ -121,7 +126,7 @@ function start(o){
  function attachInput(target){
   if(!target||target.__crypyHologramInput)return;
   try{target.__crypyHologramInput=true;
-   for(const type of ["pointermove","pointerdown","wheel","keydown","touchstart"])target.addEventListener(type,touch,{passive:true});
+   for(const type of ["pointermove","mousemove","pointerover","pointerdown","wheel","keydown","touchstart","touchmove"])target.addEventListener(type,touch,{passive:true,capture:true});
   }catch{}
  }
  function compile(type,source){
@@ -144,6 +149,16 @@ function start(o){
   // Cache the glow stamp by quantized RGB; avoid building a gradient per point per frame.
   const stamps=new Map();
   function stamp(r,g,b){
+   if(exactSource){
+    const k="e"+r+","+g+","+b;
+    if(stamps.has(k))return stamps.get(k);
+    const tile=doc.createElement("canvas");tile.width=tile.height=20;
+    const ctx=tile.getContext("2d"),glo=ctx.createRadialGradient(10,10,0,10,10,10);
+    glo.addColorStop(0,"rgba("+r+","+g+","+b+",.96)");
+    glo.addColorStop(.72,"rgba("+r+","+g+","+b+",.88)");
+    glo.addColorStop(1,"rgba("+r+","+g+","+b+",0)");
+    ctx.fillStyle=glo;ctx.fillRect(0,0,20,20);stamps.set(k,tile);return tile;
+   }
    r=r>>5;g=g>>5;b=b>>5;
    const k=r*64+g*8+b;
    if(stamps.has(k))return stamps.get(k);
@@ -157,11 +172,11 @@ function start(o){
    if(!geometry||elapsed-lastFlatPaint<29&&elapsed>=lastFlatPaint)return;
    lastFlatPaint=elapsed;
    const target=geometry,previous=fromShape||geometry,time=elapsed*.001;
-   const width=panel.width,height=panel.height,scale=Math.min(width,height)*.40;
-   const b=time*.39,cb=Math.cos(b),sb=Math.sin(b); // 360 no eixo vertical, sem diagonal
+   const width=panel.width,height=panel.height,scale=Math.min(width,height)*.33;
+   const b=exactSource?Math.sin(time*.39)*.34:time*.39,cb=Math.cos(b),sb=Math.sin(b); // 360 sem diagonal; foto em balanco exato
    const d0=dimensions[0],d1=dimensions[1],bloom=state*d1,stability=d1*(1-state);
    const phase=(Date.now()%2500)/2500*Math.PI*6;
-   clear();flat.globalCompositeOperation="lighter";
+   clear();flat.globalCompositeOperation=exactSource?"source-over":"lighter";
    for(let n=0;n<level;n++){
     // Stride across the same geometry used by WebGL.
     const j=n*8;
@@ -176,16 +191,16 @@ function start(o){
     z=z*push+branch*(bloom*.21-stability*.09)*Math.sin(ex*4+ey*6+time*1.32);
     y+=(-.62-y)*(1-open)*.59*d0+branch*bloom*.065*Math.sin(z*8+phase);
     const yy=y,xx=x*cb+z*sb,depth=-x*sb+z*cb;
-    const camera=3.4/(3.4-depth),rollX=Math.sin(time*.32)*.30,rollY=Math.cos(time*.23)*.13;
+    const camera=3.4/(3.4-depth),rollX=Math.sin(time*.32)*.16,rollY=Math.sin(time*.32+1.5708)*.045-.05;
     const sx=width/2+(xx+rollX)*scale*camera,sy=height/2-(yy+rollY)*scale*camera;
     if(sx<0||sy<0||sx>=width||sy>=height)continue;
     const light=cap(.80+.30*depth,.48,1.12);
-    const rgb=k=>cap(Math.round(255*(.04+light*(previous[j+k]+(target[j+k]-previous[j+k])*morph))),0,255);
+    const rgb=k=>cap(Math.round(255*(exactSource?(previous[j+k]+(target[j+k]-previous[j+k])*morph):(.04+light*(previous[j+k]+(target[j+k]-previous[j+k])*morph)))),0,255);
     const alpha=fade*(1-d0+d0*(.16+.84*open)*(.64+.36*flow));
     const beam=Math.exp(-15*Math.abs(yy-((time*.48)%1*1.85-.92)));
     const scan=.78+.22*Math.cos(66*yy);
-    const r=cap(scale/108*camera,2.1,5.8);
-    flat.globalAlpha=cap(alpha*scan*(.57+beam*.71),0,1);
+    const r=cap(scale/82*camera,2.6,7.2);
+    flat.globalAlpha=exactSource?cap(fade,0,1):cap(alpha*scan*(.57+beam*.71),0,1);
     flat.drawImage(stamp(rgb(3),rgb(4),rgb(5)),sx-r,sy-r,r*2,r*2);
    }
    flat.globalAlpha=1;
@@ -212,7 +227,7 @@ function start(o){
    gl.bindBuffer(gl.ARRAY_BUFFER,seedBuffer);gl.bufferData(gl.ARRAY_BUFFER,seeds,gl.STATIC_DRAW);
    gl.enableVertexAttribArray(sd);gl.vertexAttribPointer(sd,1,gl.FLOAT,false,0,0);
    const attrs=["p0","c0","extra0","p1","c1","extra1"].map(s=>gl.getAttribLocation(gpu,s));
-   const u=Object.fromEntries(["t","mixShape","aspect","px","gain","dimensions","growth","beat","adaptiveState","haloPass"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
+   const u=Object.fromEntries(["t","mixShape","aspect","px","gain","exact","dimensions","growth","beat","adaptiveState","haloPass"].map(s=>[s,gl.getUniformLocation(gpu,s)]));
    gl.clearColor(0,0,0,0);gl.enable(gl.BLEND);
    // Additive light on the transparent layer; core and halo use different intensity.
    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
@@ -229,11 +244,15 @@ function start(o){
     gl.uniform1f(u.beat,((Date.now()%2500)/2500)*Math.PI*6);
     gl.uniform1f(u.adaptiveState,state);
     gl.uniform1f(u.t,elapsed/1000);gl.uniform1f(u.mixShape,dt);gl.uniform1f(u.aspect,panel.width/panel.height);
-    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/420,1,2.1));
-    gl.uniform1f(u.gain,fade*cap(46000/level,.38,.90));
+    gl.uniform1f(u.px,cap(Math.min(panel.width,panel.height)/310,1.15,2.6));
+    gl.uniform1f(u.exact,exactSource?1:0);
+    gl.uniform1f(u.gain,exactSource?fade:fade*cap(56000/level,.45,1.));
+    // Espelho exato usa mistura normal: luz somada desbotaria a cor da foto.
+    if(exactSource)gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    else gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     clear();
-    // Sparse broad glow pass only while there is frame budget.
-    if(fps>=55){
+    // Sparse broad glow pass only while there is frame budget; nunca na foto exata.
+    if(fps>=55&&!exactSource){
      gl.uniform1f(u.haloPass,1);
      gl.drawArrays(gl.POINTS,0,Math.floor(level*.10));
     }
@@ -263,14 +282,17 @@ function start(o){
   const {kind,points}=src;
   if(!Array.isArray(points)||!points.length)return null;
   const out=new Float32Array(fullPool*8), palette=new Map();
+  let step=7919;const gcd=(a,b)=>b?gcd(b,a%b):a;
+  while(gcd(step,points.length)>1)step+=2;
   for(let i=0,j=0;i<fullPool;i++,j+=8){
-   const q=points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
-   const fuzz=i<points.length?.008:.019;
+   // Foto exata: espalhamento deterministico cobre a foto inteira ja no nivel leve.
+   const q=kind==="photo"?points[(i*step)%points.length]:points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
+   const fuzz=kind==="photo"?0:(i<points.length?.008:.019);
    let x,y,z,hex;
    if(kind==="tree"){[x,y,z,hex]=q;out[j+6]=q[4];out[j+7]=q[5];}
    else if(kind==="mesh"){[x,y,z]=q;y=-y;hex=null}
    else if(kind==="atlas"){[x,y,z,hex]=q;}
-   else if(kind==="photo"){x=q[0]*.99;y=q[1]*.99;hex=q[2];z=(roll-.5)*(.09+.2*cap(1-Math.hypot(x,y),0,1));}
+   else if(kind==="photo"){x=q[0];y=q[1];hex=q[2];z=0;}
    else if(kind==="token"){x=q[0]*.91;y=-q[1]*.91;hex=q[2];z=(roll-.5)*(.12+.21*Math.sqrt(Math.max(0,1-x*x-y*y)))}
    else{x=(q[0]-450)/420;y=(300-q[1])/390;hex=q[2];z=(roll-.5)*(.13+.24*cap(1-Math.hypot(x,y),0,1))}
    out[j]=x+(roll-.5)*fuzz;out[j+1]=y+(wing-.5)*fuzz;out[j+2]=z+(wing-.5)*fuzz;
@@ -283,6 +305,8 @@ function start(o){
     rgb=[0,2.094,4.188].map(d=>.22+.70*(.5+.5*Math.cos(hue+d)));
    }
    out[j+3]=rgb[0];out[j+4]=rgb[1];out[j+5]=rgb[2];
+   // Volume da foto vem da luz real dela: pixel claro mais perto, sem mexer na cor.
+   if(kind==="photo")out[j+2]=((rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722)-.5)*.07;
   }
   return out;
  }
@@ -308,7 +332,7 @@ function start(o){
      const old=geometry||target;
      if(buffers)buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
      fromShape=old;
-     geometry=target;key=source.key;sourceFile=source.file||null;mixAt=now;baseCount=source.points.length;
+     geometry=target;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;mixAt=now;baseCount=source.points.length;
     }
    }
   }
@@ -330,8 +354,8 @@ function start(o){
   }
   if(baseCount){
    panel.hidden=false;panel.style.display="block";badge.hidden=!badge.textContent;badge.style.display=badge.textContent?"block":"none";active=true;
-   const f=cap((now-mixAt)/1100,0,1),ease=f*f*(3-2*f);
-   draw(elapsed,ease,cap(elapsed/720,.085,1));
+   const f=cap((now-mixAt)/650,0,1),ease=f*f*(3-2*f);
+   draw(elapsed,ease,cap(elapsed/420,.12,1));
   }
   frame=root.requestAnimationFrame(tick);
  }
@@ -344,15 +368,15 @@ function start(o){
   frame=root.requestAnimationFrame(tick);
  }
  panel.addEventListener("webglcontextlost",e=>{e.preventDefault();stop();if(useFlat())arm()});
- for(const type of ["pointermove","pointerdown","wheel","keydown","touchstart"])root.addEventListener(type,touch,{passive:true});
+ for(const type of ["pointermove","mousemove","pointerover","pointerdown","wheel","keydown","touchstart","touchmove"])root.addEventListener(type,touch,{passive:true,capture:true});
  attachInput(doc);
  function relayout(){layout=true;if(active&&fit())layout=false;armOnly()}
  root.addEventListener("resize",relayout,{passive:true});
  root.addEventListener("scroll",relayout,{passive:true});
  doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stop();else armOnly()});
  root.addEventListener("focus",armOnly);
- view.addEventListener("load",()=>{attachInput(view.contentDocument);relayout()});
- try{attachInput(view.contentDocument)}catch{}
+ view.addEventListener("load",()=>{attachInput(view.contentDocument);attachInput(view.contentWindow);relayout()});
+ try{attachInput(view.contentDocument);attachInput(view.contentWindow)}catch{}
  new MutationObserver(()=>{if(!enabled())stop();else armOnly()}).observe(view,{attributes:true,attributeFilter:["src","srcdoc"]});
  root.addEventListener("pagehide",e=>{disposed=!e.persisted;stop()});
  root.addEventListener("pageshow",armOnly);
