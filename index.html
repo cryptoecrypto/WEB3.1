@@ -365,7 +365,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:78vh}
 </script>
 <div class="layout">
 <aside>
-<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>menu igual site</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
+<section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>páginas da colmeia</h3><span>+</span></div><div class="box-body" id="menuSite"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>crypy news live</h3><span>+</span></div><div class="box-body"><button type="button" data-src="index.html">home — index.html</button></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>social — 9</h3><span>+</span></div><div class="box-body" id="social"></div></section>
 <section class="box open"><div class="box-head" onclick="this.parentElement.classList.toggle('open')"><h3>abelhas — no final</h3><span>+</span></div><div class="box-body"><button type="button" onclick="showBees()">ver abelhas no final</button></div></section>
@@ -4266,7 +4266,7 @@ document.addEventListener('click',function(e){
   view.scrollIntoView({block:'start',behavior:'instant'});
 },true);
 const greenHeader=document.getElementById('green-menu-header');
-const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTION","web3.1/NFT-COLLECTION/nft-hub.html"],["ESQUADRÃO DAS CORES","web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html"],["CRYPY ACADEMY","web3.1/CRYPY-ACADEMY/academia.html"],["BIOGRAFIA","web3.1/BIOGRAFIA/BIOGRAFIA.html"],["CRYPY NEWS","web3.1/CRYPY-NEWS/crypy-news-market-live.html"],["MUSEU DIGITAL","web3.1/MUSEU-DIGITAL/museu-digital-live.html"],["ART-FIGURE / MARKETPLACE","web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html"],["CRYPY GAMES-ARCADE","web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"],["CRYPY-SOCIAL","panel:social"],["BABY I.A.","web3.1/BABY-IA/baby-home.html"],["WHITE PAPER / CRYPY COIN","web3.1/WHITEPAPER/WHITEPAPER.html"],["CONTATO","web3.1/CONTATO/CONTATO.html"]];
+const indexPages=[["COMEIA WEB3.1","index.html"],["CRYPY — ESQUADRÃO DAS CORES","index2.html"],["CRYPY-WEB3.1 — SISTEMA CRYPTOËCRYPTO","index3.html"],["CRYPY NFT HUB — METAVERSO 3D","index4.html"],["CRYPY INFINYT — HOME MATRIX","index5.html"],["CRYPY — MARKET NEWS","index6.html"],["NOVEMBRO • COLMEIA","index7.html"],["COMEIA + WEB3.1 — ECOSSISTEMA CRYPY","index8.html"],["COMEIA + WEB3.1 — APRESENTAÇÃO CRYPY (PDF)","index9.html"]];
 /* Menu G: mesma entrada HTML para o topo e os 13 cartões do centro. */
 {
   const labels=['CRYPY INFINYT','NFT-COLLECTION','ESQUADRÃO DAS CORES','CRYPY ACADEMY','BIOGRAFIA','CRYPY NEWS','MUSEU DIGITAL','ART-FIGURE / MARKETPLACE','CRYPY GAMES-ARCADE','CRYPY-SOCIAL','BABY I.A.','WHITE PAPER / CRYPY COIN','CONTATO'];
@@ -4361,7 +4361,7 @@ const menu=[["CRYPY INFINYT","web3.1/CRYPY-INFINYT/INFINIT.html"],["NFT-COLLECTI
   });
 }
 const nav=document.getElementById('menuSite');
-[['HOME','index.html'],...menu].forEach(([label,src])=>{
+indexPages.forEach(([label,src])=>{
   const button=document.createElement('button');button.type='button';button.dataset.src=src;
   button.textContent=label;button.addEventListener('click',()=>openInside(src));nav.appendChild(button);
 });
