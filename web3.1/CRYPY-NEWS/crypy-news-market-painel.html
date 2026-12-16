@@ -1814,7 +1814,7 @@ function spotFetch(path,params,signal){
   for(const [key,value] of Object.entries(params))url.searchParams.set(key,value);
   const controller=new AbortController(),abort=()=>controller.abort();
   signal?.addEventListener("abort",abort,{once:true});
-  const timer=setTimeout(abort,8000);
+  const timer=setTimeout(abort,18000);
   try{
    const response=await fetch(url,{signal:controller.signal,credentials:"omit",cache:"no-store"});
    if(response.status===429||response.status===418){

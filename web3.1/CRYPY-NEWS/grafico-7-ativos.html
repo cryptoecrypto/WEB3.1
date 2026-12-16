@@ -89,7 +89,7 @@ function spotFetch(path,params,signal){
   for(const [key,value] of Object.entries(params))url.searchParams.set(key,value);
   const controller=new AbortController(),abort=()=>controller.abort();
   signal?.addEventListener("abort",abort,{once:true});
-  const timer=setTimeout(abort,8000);
+  const timer=setTimeout(abort,18000);
   try{
    const response=await fetch(url,{signal:controller.signal,credentials:"omit",cache:"no-store"});
    if(response.status===429||response.status===418){
@@ -223,6 +223,8 @@ async function refresh(event){
   if(!own())return;
   for(const a of assets){const quote=quotes.get(a.symbol);if(quote)updateQuote(a,quote);else {clearQuote(a.id);if($('marketAsset').value===a.id)clearDepth('Cotação indisponível');}}
   renderExchangeTime();
+  $('refresh').disabled=false;$('refresh').textContent='↻ Atualizar agora';
+  if(quotes.size)setStatus('ok','Cotações recebidas · carregando gráficos…');
   const tasks=assets.map(async a=>{
    const ticker=quotes.get(a.symbol);if(!ticker){clearChart(a.id);return;}
    try{
