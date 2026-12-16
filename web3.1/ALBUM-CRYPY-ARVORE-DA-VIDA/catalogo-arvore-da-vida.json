@@ -3,15 +3,15 @@
   "title": "CRYPY — Árvore da Vida",
   "sourceDirectory": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/",
   "generatedAt": "2026-12-12",
-  "totalImages": 540,
-  "uniqueBinaryFiles": 515,
+  "totalImages": 544,
+  "uniqueBinaryFiles": 519,
   "duplicateEntries": 25,
   "policy": {
     "preserveOriginalFiles": true,
     "preserveDuplicateFiles": true,
     "uniqueCatalogIds": true,
     "visualIdentification": "Não atribuída automaticamente; requer análise visual confirmada.",
-    "display": "Embaralhamento sem repetir o mesmo arquivo até percorrer o conjunto."
+    "display": "Mostra uma vez por conteúdo; nomes de todas as cópias continuam pesquisáveis."
   },
   "items": [
     {
@@ -5953,6 +5953,50 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "2794c1f5549a5d834e5bbf6f6220e59bc2b34bf2"
+    },
+    {
+      "id": "arvore-vida-0541",
+      "file": "1000045173.png",
+      "src": "1000045173.png",
+      "format": "png",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "d4e68a8169f14dc43bd5116e1949ab95b9470a86"
+    },
+    {
+      "id": "arvore-vida-0542",
+      "file": "1000045174.png",
+      "src": "1000045174.png",
+      "format": "png",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "6a8895594c074d67ae040f65ddfec4bc7e558208"
+    },
+    {
+      "id": "arvore-vida-0543",
+      "file": "CRYPY- GRAFIC.png",
+      "src": "CRYPY- GRAFIC.png",
+      "format": "png",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "1d82d75f73a5c7c113be35bbddc52233e48459d2"
+    },
+    {
+      "id": "arvore-vida-0544",
+      "file": "baby13jpeg.webp",
+      "src": "baby13jpeg.webp",
+      "format": "webp",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "3066b1fd66b684de1abbccf94b1a9f0686a89052"
     }
   ],
   "inventarioVivo": "web3.1/INVENTARIO-VIVO/inventario-vivo.json",
