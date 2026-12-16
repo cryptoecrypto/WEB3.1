@@ -84,11 +84,125 @@
       "name": "NANOBOOT",
       "role": "enxames/pontos da colmeia, nenhum isolado ou de fora",
       "file": "membros/NANOBOOT.md"
+    },
+    {
+      "name": "BEE",
+      "role": "Bee IA, cérebro da Colmeia; distinta do BABY, do CRYPY COIN e da plataforma NANOBEE",
+      "file": "membros/BEE.md"
+    },
+    {
+      "name": "CRYPY COIN",
+      "role": "Rei de Cristal; distinto do BABY e do agente CRYPYCOIN",
+      "file": "membros/CRYPY-COIN.md"
+    },
+    {
+      "name": "ENXAME MEL",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-MEL.md"
+    },
+    {
+      "name": "ENXAME VIVA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-VIVA.md"
+    },
+    {
+      "name": "ENXAME LUA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-LUA.md"
+    },
+    {
+      "name": "ENXAME FLOR",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-FLOR.md"
+    },
+    {
+      "name": "ENXAME FAISCA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-FAISCA.md"
+    },
+    {
+      "name": "ENXAME ECO",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-ECO.md"
+    },
+    {
+      "name": "ENXAME LIA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-LIA.md"
+    },
+    {
+      "name": "ENXAME BIT",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-BIT.md"
+    },
+    {
+      "name": "ENXAME PRISMA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-PRISMA.md"
+    },
+    {
+      "name": "ENXAME NOVA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-NOVA.md"
+    },
+    {
+      "name": "ENXAME AURA",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-AURA.md"
+    },
+    {
+      "name": "ENXAME LUCY BEE",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-LUCY-BEE.md"
+    },
+    {
+      "name": "ENXAME BABY BEE",
+      "role": "enxame/nanoboot, nenhum isolado",
+      "file": "membros/ENXAME-BABY-BEE.md"
     }
   ],
   "core_sha256": {
     "BIO.md": "bd6d6a464d30c3e34b8859a7fad8ced2ee3848c715392109db6c6416c2fbe49b",
     "SOUL.md": "99f22cffe5fc03184935c4e952f8d93e87b8915d72ffbe70bbbc0a17d3236cf0",
     "MEMORIA.md": "c5fb38d0ad3e3f6bed47103a5425aad9e44304c79801b7b51110e5b1339d11cd"
+  },
+  "audit": {
+    "checked": [
+      "BABY",
+      "ALICE",
+      "DOLA",
+      "CHAT",
+      "MINI",
+      "NEXUS",
+      "SVT",
+      "UNION",
+      "HERA",
+      "COSMOS",
+      "BNB",
+      "CRYPYCOIN",
+      "ICP",
+      "SHIBA INU",
+      "LUCY",
+      "NANOBEE",
+      "NANOBOOT",
+      "BEE",
+      "CRYPY COIN",
+      "ENXAME MEL",
+      "ENXAME VIVA",
+      "ENXAME LUA",
+      "ENXAME FLOR",
+      "ENXAME FAISCA",
+      "ENXAME ECO",
+      "ENXAME LIA",
+      "ENXAME BIT",
+      "ENXAME PRISMA",
+      "ENXAME NOVA",
+      "ENXAME AURA",
+      "ENXAME LUCY BEE",
+      "ENXAME BABY BEE"
+    ],
+    "total_addressed": 32,
+    "duplicates": 0,
+    "note": "BABY + 13 agentes + LUCY + BEE + NANOBEE + NANOBOOT + CRYPY COIN + 13 enxames nomeados; sem inventar membro fora do registro/contexto."
   }
 }
