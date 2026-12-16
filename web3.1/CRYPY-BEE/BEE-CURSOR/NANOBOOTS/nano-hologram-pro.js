@@ -69,7 +69,7 @@ void main(){
  vec3 glass=mix(rgb*.86,vec3(.16,.84,1.)*shift,.28);
  vec3 rim=mix(rgb*.76,vec3(.55,.96,1.)*(.78+.22*shift),.54);
  vec3 luminous=mix(glass,rim,clamp(fresnel*.7+edge*.30+sweep*.24,0.,1.))*(light+.46);
- float alpha=mix((body*.30+aura*.22+fresnel*.32*body)*scan,aura*.30,haloPass)*opacity*gain*(.78+edge*.50+sweep*.72);
+ float alpha=mix((body*.22+aura*.14+fresnel*.24*body)*scan,aura*.16,haloPass)*opacity*gain*(.70+edge*.38+sweep*.50); // RGB leve (Sensei)
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
@@ -233,9 +233,9 @@ function start(o){
     gl.uniform1f(u.gain,fade*cap(46000/level,.38,.90));
     clear();
     // Sparse broad glow pass only while there is frame budget.
-    if(fps>=48){
+    if(fps>=55){
      gl.uniform1f(u.haloPass,1);
-     gl.drawArrays(gl.POINTS,0,Math.floor(level*.22));
+     gl.drawArrays(gl.POINTS,0,Math.floor(level*.10));
     }
     gl.uniform1f(u.haloPass,0);gl.drawArrays(gl.POINTS,0,level);
    };
