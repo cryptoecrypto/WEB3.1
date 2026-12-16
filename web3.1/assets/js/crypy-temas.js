@@ -61,7 +61,15 @@
   try{return window.parent!==window && window.parent.CRYPY_CONFIG_PORTAL?.owns(window.frameElement);}
   catch(e){return false;}
  }
+ function paintRgbHud(){
+  if(window.top!==window || !document.getElementById("green-menu-header") || !document.querySelector("body > .layout > aside.mirror-right") || document.getElementById("crypy-rgb-hud"))return;
+  var hud=document.createElement("style");
+  hud.id="crypy-rgb-hud";
+  hud.textContent="/* RGB HUD: acabamento visual das caixas, sem alterar a navegação. */\n#green-folder-tree{--hud-edge:rgba(99,255,105,.55);--hud-tint:rgba(73,220,87,.18);--hud-focus:#adff9d}\nbody>.layout>aside:not(.mirror-right){--hud-edge:rgba(255,92,92,.56);--hud-tint:rgba(246,63,70,.2);--hud-focus:#ffb2b2}\nbody>.layout>aside.mirror-right{--hud-edge:rgba(71,172,255,.56);--hud-tint:rgba(43,150,255,.2);--hud-focus:#a9dcff}\n\n#green-folder-tree :is(summary,.green-folder-branch,button,a),\nbody>.layout>aside:not(.mirror-right) :is(.box-head,.box-body button,.box-body a,#red-configuration summary,#red-configuration select,.mobile-menu-toggle),\nbody>.layout>aside.mirror-right :is(.blue-tree summary,.blue-tree button,.blue-tree a,.mobile-menu-toggle){\n  background-image:linear-gradient(var(--hud-edge),var(--hud-edge)),linear-gradient(125deg,var(--hud-tint),transparent 66%) !important;\n  background-repeat:no-repeat;\n  background-size:18px 1px,100% 100%;\n  background-position:7px 0,0 0;\n}\nbody>.layout>aside:not(.mirror-right)>.box,\nbody>.layout>aside.mirror-right .blue-tree>details{\n  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5);\n}\n#green-folder-tree :is(summary,button,a):focus-visible,\nbody>.layout>aside :is(.box-head,.box-body button,.box-body a,#red-configuration summary,#red-configuration select,.blue-tree summary,.mobile-menu-toggle):focus-visible{\n  outline:2px solid var(--hud-focus) !important;\n  outline-offset:-3px !important;\n}\n@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){\n  #green-folder-tree :is(summary,button,a),\n  body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,#red-configuration summary){\n    transition:box-shadow 120ms ease-out;\n  }\n}\n@media (hover:hover) and (pointer:fine){\n  #green-folder-tree :is(summary,button,a):hover,\n  body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,#red-configuration summary):hover{\n    box-shadow:inset 0 0 0 1px var(--hud-edge),inset 0 0 9px var(--hud-tint);\n  }\n}\n\n";
+  document.head.appendChild(hud);
+ }
  function boot(){
+  paintRgbHud();
   // A HOME tem o seletor geral; não injete mais caixas flutuantes.
   if(!hasCentralSelector())mountInline();
  }
