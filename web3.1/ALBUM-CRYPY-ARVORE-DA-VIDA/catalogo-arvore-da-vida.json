@@ -13,6 +13,7 @@
     "visualIdentification": "Não atribuída automaticamente; requer análise visual confirmada.",
     "display": "Mostra uma vez por conteúdo; nomes de todas as cópias continuam pesquisáveis."
   },
+  "retiradas": [{"file":"2011-04-26-cityville2.webp","gitBlobSha":"70789f381fa598222841efe4d2f8e8e50ac46fd7"}],
   "items": [
     {
       "id": "arvore-vida-0001",
@@ -50,6 +51,7 @@
     {
       "id": "arvore-vida-0004",
       "file": "1000026620.jpg",
+      "tituloExibicao": "Capacete de visor verde",
       "src": "1000026620.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -61,6 +63,7 @@
     {
       "id": "arvore-vida-0005",
       "file": "1000026969.jpg",
+      "tituloExibicao": "Guardião em cristal de gelo",
       "src": "1000026969.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -72,6 +75,7 @@
     {
       "id": "arvore-vida-0006",
       "file": "1000027128.jpg",
+      "tituloExibicao": "Esquadrão das Cores — quatro armaduras",
       "src": "1000027128.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -83,6 +87,7 @@
     {
       "id": "arvore-vida-0007",
       "file": "1000027140.jpg",
+      "tituloExibicao": "Guardião roxo de óculos 3D",
       "src": "1000027140.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -94,6 +99,7 @@
     {
       "id": "arvore-vida-0008",
       "file": "1000027141.jpg",
+      "tituloExibicao": "Guardião vermelho em moldura",
       "src": "1000027141.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -105,6 +111,7 @@
     {
       "id": "arvore-vida-0009",
       "file": "1000027166.jpg",
+      "tituloExibicao": "Guardião roxo em fundo branco",
       "src": "1000027166.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -116,6 +123,7 @@
     {
       "id": "arvore-vida-0010",
       "file": "1000027167.jpg",
+      "tituloExibicao": "Guardião azul em fundo branco",
       "src": "1000027167.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -127,6 +135,7 @@
     {
       "id": "arvore-vida-0011",
       "file": "1000027182.jpg",
+      "tituloExibicao": "Esquadrão das Cores — formação em fundo preto",
       "src": "1000027182.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -138,6 +147,7 @@
     {
       "id": "arvore-vida-0012",
       "file": "1000027203.jpg",
+      "tituloExibicao": "Guardião roxo em fundo preto",
       "src": "1000027203.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -149,6 +159,7 @@
     {
       "id": "arvore-vida-0013",
       "file": "1000027207.jpg",
+      "tituloExibicao": "Guardião verde em fundo preto",
       "src": "1000027207.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -160,6 +171,7 @@
     {
       "id": "arvore-vida-0014",
       "file": "1000027208.jpg",
+      "tituloExibicao": "Guardião vermelho em fundo preto",
       "src": "1000027208.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -171,6 +183,7 @@
     {
       "id": "arvore-vida-0015",
       "file": "1000027209.jpg",
+      "tituloExibicao": "Guardião azul em fundo preto",
       "src": "1000027209.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -182,6 +195,7 @@
     {
       "id": "arvore-vida-0016",
       "file": "1000027450.jpg",
+      "tituloExibicao": "Robô de visor verde e painéis técnicos",
       "src": "1000027450.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -193,6 +207,7 @@
     {
       "id": "arvore-vida-0017",
       "file": "1000028109.jpg",
+      "tituloExibicao": "Guardião prateado em moldura",
       "src": "1000028109.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -204,6 +219,7 @@
     {
       "id": "arvore-vida-0018",
       "file": "1000029084.jpg",
+      "tituloExibicao": "Guardião congelado com símbolo luminoso",
       "src": "1000029084.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -215,6 +231,7 @@
     {
       "id": "arvore-vida-0019",
       "file": "1000029106.jpg",
+      "tituloExibicao": "Esquadrão das Cores — retrato cósmico",
       "src": "1000029106.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -3988,6 +4005,7 @@
     {
       "id": "arvore-vida-0362",
       "file": "12-07-49-893_512.gif",
+      "tituloExibicao": "Mão e galáxia espiral — animação",
       "src": "12-07-49-893_512.gif",
       "format": "gif",
       "status": "catalogado",
@@ -4164,6 +4182,7 @@
     {
       "id": "arvore-vida-0379",
       "file": "20250728_00_galaxia_andromeda_astronomia-768x403.jpg",
+      "tituloExibicao": "Galáxia de Andrômeda",
       "src": "20250728_00_galaxia_andromeda_astronomia-768x403.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -4197,6 +4216,7 @@
     {
       "id": "arvore-vida-0382",
       "file": "4900307ef50b484eb107b81290779b4d.jpg",
+      "tituloExibicao": "Robô de visor verde na floresta",
       "src": "4900307ef50b484eb107b81290779b4d.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -4208,6 +4228,7 @@
     {
       "id": "arvore-vida-0383",
       "file": "4a32728dd8ec4b3e99f3a6e06269698c.jpg",
+      "tituloExibicao": "CRYPY — dragões de Bitcoin, Ethereum e Tether",
       "src": "4a32728dd8ec4b3e99f3a6e06269698c.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -4241,6 +4262,7 @@
     {
       "id": "arvore-vida-0386",
       "file": "674b1b218f35477994c64070e7f50fce.jpg",
+      "tituloExibicao": "Mascotes da Colmeia — retrato de grupo",
       "src": "674b1b218f35477994c64070e7f50fce.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -4263,6 +4285,7 @@
     {
       "id": "arvore-vida-0388",
       "file": "7963327af95544cb9213da16678263f2.jpeg",
+      "tituloExibicao": "Emblema CRYPY WEB3.1 — máscara facetada",
       "src": "7963327af95544cb9213da16678263f2.jpeg",
       "format": "jpeg",
       "status": "catalogado",
@@ -4285,6 +4308,7 @@
     {
       "id": "arvore-vida-0390",
       "file": "8ebfb468ac574c89ac372a71d8dd3827.jpg",
+      "tituloExibicao": "Retrato com quatro guardiões",
       "src": "8ebfb468ac574c89ac372a71d8dd3827.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -4406,6 +4430,7 @@
     {
       "id": "arvore-vida-0401",
       "file": "928500406_1459157469015455_8575566978672580869_n.webp",
+      "tituloExibicao": "CRYPY ANIMAL — mascotes e dragões",
       "src": "928500406_1459157469015455_8575566978672580869_n.webp",
       "format": "webp",
       "status": "catalogado",
@@ -4461,6 +4486,7 @@
     {
       "id": "arvore-vida-0406",
       "file": "930732511_1703608388092444_195986006904650944_n.webp",
+      "tituloExibicao": "Mascote verde com reflexo",
       "src": "930732511_1703608388092444_195986006904650944_n.webp",
       "format": "webp",
       "status": "catalogado",
@@ -5693,6 +5719,7 @@
     {
       "id": "arvore-vida-0518",
       "file": "Picsart_26-11-16_05-25-50-591.jpg",
+      "tituloExibicao": "Núcleo de partículas RGB",
       "src": "Picsart_26-11-16_05-25-50-591.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5704,6 +5731,7 @@
     {
       "id": "arvore-vida-0519",
       "file": "Picsart_26-11-16_12-26-01-449.jpg",
+      "tituloExibicao": "Guardião alado com espada e escudo",
       "src": "Picsart_26-11-16_12-26-01-449.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5715,6 +5743,7 @@
     {
       "id": "arvore-vida-0520",
       "file": "Picsart_26-11-16_12-37-10-159.jpg",
+      "tituloExibicao": "Guardião alado em fundo branco",
       "src": "Picsart_26-11-16_12-37-10-159.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5726,6 +5755,7 @@
     {
       "id": "arvore-vida-0521",
       "file": "Picsart_26-11-16_13-29-31-851.jpg",
+      "tituloExibicao": "Robô de visor verde e armadura preta",
       "src": "Picsart_26-11-16_13-29-31-851.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5737,6 +5767,7 @@
     {
       "id": "arvore-vida-0522",
       "file": "Picsart_26-11-16_18-47-58-672.jpg",
+      "tituloExibicao": "Guardião alado com luz azul",
       "src": "Picsart_26-11-16_18-47-58-672.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5748,6 +5779,7 @@
     {
       "id": "arvore-vida-0523",
       "file": "Picsart_26-11-19_17-42-05-491.jpg",
+      "tituloExibicao": "Núcleo de servidores da BABY I.A.",
       "src": "Picsart_26-11-19_17-42-05-491.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5759,6 +5791,7 @@
     {
       "id": "arvore-vida-0524",
       "file": "Picsart_26-11-20_16-00-59-775.jpg",
+      "tituloExibicao": "Mascote de visor verde no estúdio CRYPY News",
       "src": "Picsart_26-11-20_16-00-59-775.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5770,6 +5803,7 @@
     {
       "id": "arvore-vida-0525",
       "file": "Picsart_26-11-21_10-36-33-238.jpg",
+      "tituloExibicao": "Guardião dourado de asas multicoloridas",
       "src": "Picsart_26-11-21_10-36-33-238.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5781,6 +5815,7 @@
     {
       "id": "arvore-vida-0526",
       "file": "Picsart_26-11-21_14-34-18-144.jpg",
+      "tituloExibicao": "BABY I.A. de visor azul",
       "src": "Picsart_26-11-21_14-34-18-144.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5792,6 +5827,7 @@
     {
       "id": "arvore-vida-0527",
       "file": "Picsart_26-11-23_03-23-18-861.jpg",
+      "tituloExibicao": "Visor verde luminoso",
       "src": "Picsart_26-11-23_03-23-18-861.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5803,6 +5839,7 @@
     {
       "id": "arvore-vida-0528",
       "file": "Picsart_26-11-24_20-12-25-116.jpg",
+      "tituloExibicao": "Medalhão CRYPY WEB3.1",
       "src": "Picsart_26-11-24_20-12-25-116.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5814,6 +5851,7 @@
     {
       "id": "arvore-vida-0529",
       "file": "Picsart_26-11-25_20-31-43-749.jpg",
+      "tituloExibicao": "CRYPY News — arte de abertura",
       "src": "Picsart_26-11-25_20-31-43-749.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5825,6 +5863,7 @@
     {
       "id": "arvore-vida-0530",
       "file": "Picsart_26-11-25_21-54-05-083.jpg",
+      "tituloExibicao": "Guardião vermelho com órbita de energia",
       "src": "Picsart_26-11-25_21-54-05-083.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5836,6 +5875,7 @@
     {
       "id": "arvore-vida-0531",
       "file": "Picsart_26-11-25_21-54-37-305.jpg",
+      "tituloExibicao": "Guardião vermelho com núcleo incandescente",
       "src": "Picsart_26-11-25_21-54-37-305.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5847,6 +5887,7 @@
     {
       "id": "arvore-vida-0532",
       "file": "Picsart_26-11-25_21-56-05-296.jpg",
+      "tituloExibicao": "Guardião azul em esfera orbital",
       "src": "Picsart_26-11-25_21-56-05-296.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5858,6 +5899,7 @@
     {
       "id": "arvore-vida-0533",
       "file": "Picsart_26-11-25_21-56-31-835.jpg",
+      "tituloExibicao": "Guardião azul com núcleo luminoso",
       "src": "Picsart_26-11-25_21-56-31-835.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5869,6 +5911,7 @@
     {
       "id": "arvore-vida-0534",
       "file": "Picsart_26-11-25_21-57-42-568.jpg",
+      "tituloExibicao": "Minirobô de visor verde",
       "src": "Picsart_26-11-25_21-57-42-568.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5880,6 +5923,7 @@
     {
       "id": "arvore-vida-0535",
       "file": "Picsart_26-11-25_21-58-23-169.jpg",
+      "tituloExibicao": "Guardião roxo com fitas de energia",
       "src": "Picsart_26-11-25_21-58-23-169.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5891,6 +5935,7 @@
     {
       "id": "arvore-vida-0536",
       "file": "Picsart_26-11-25_21-58-49-377.jpg",
+      "tituloExibicao": "Guardião roxo sob arco luminoso",
       "src": "Picsart_26-11-25_21-58-49-377.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5902,6 +5947,7 @@
     {
       "id": "arvore-vida-0537",
       "file": "Picsart_26-11-26_17-52-02-051.jpg",
+      "tituloExibicao": "CRYPY Coin — medalhão CCG",
       "src": "Picsart_26-11-26_17-52-02-051.jpg",
       "format": "jpg",
       "status": "catalogado",
@@ -5913,6 +5959,7 @@
     {
       "id": "arvore-vida-0538",
       "file": "Picsart_26-11-28_14-41-51-712.jpg",
+      "tituloExibicao": "Convite oficial da Colmeia",
       "src": "Picsart_26-11-28_14-41-51-712.jpg",
       "format": "jpg",
       "status": "catalogado",
