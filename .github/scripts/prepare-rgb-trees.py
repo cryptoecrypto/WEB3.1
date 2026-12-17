@@ -27,6 +27,16 @@ IGNORED = re.compile(r"(?:^|/|[-_. ])(?:ssd|secret|segredo|private|privado|backu
                      r"server|bridge|sync|sincronizacao|matriz)(?:$|/|[-_. ])", re.I)
 INTERNAL = {"assets", "node_modules", "vendor", "database", "docs", "src", "dist", "build"}
 RED_SHORTCUTS = set()  # Notícias e BABY permanecem nas categorias oficiais.
+BABY_LINKS = {
+    "web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html": "BABY IA AGENTE",
+    "web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html": "BABY CHAT",
+}
+ALBUM_SENTINELA = re.compile(r"^web3\.1/ALBUM-CRYPY-ARVORE-DA-VIDA/(?:.*/)?13[-_ ]ia[-_ ]sentinela\.html?$", re.I)
+MUSE_LABEL = re.compile(r"\bmuse(?:chat)?\b", re.I)
+
+def public_label(text):
+    text = re.sub(r"\b(?:chat[ -]+baby[ -]+muse|(?:baby[ -]+)?(?:chat[ -]+muse|muse[ -]*chat|baby[ -]+muse))\b", "BABY CHAT", text, flags=re.I)
+    return MUSE_LABEL.sub("BABY", text)
 
 def hidden_rgb(value):
     normalized = "".join(c for c in unicodedata.normalize("NFKD", unquote(str(value)).casefold()) if not unicodedata.combining(c))
@@ -73,7 +83,7 @@ def catalog(root, source):
     # Match the existing blue destinations, including root-level compatibility links.
     block = source.split("const blueFolders = [", 1)[1].split("function addBlueBranches", 1)[0]
     old_blue = dict(re.findall(r'"([^"\n]+)",\s*"([^"\n]+\.html?)"', block, re.I))
-    priority = {route: i for i, route in enumerate([*sorted(RED_SHORTCUTS), *old_blue.values(), *labels])}
+    priority = {route: i for i, route in enumerate(dict.fromkeys([*BABY_LINKS, *sorted(RED_SHORTCUTS), *old_blue.values(), *labels]))}
     routes = defaultdict(list)
     groups = {d: ("green", k, len(v) > 1) for k, v in GREEN.items() for d in v}
     groups.update({d: ("blue", k, True) for k, v in BLUE.items() for d in v})
@@ -89,6 +99,9 @@ def catalog(root, source):
                 continue
             p = file.relative_to(root)
             if not safe(p) or not file.stat().st_size:
+                continue
+            route = p.as_posix()
+            if ALBUM_SENTINELA.fullmatch(route):
                 continue
             rel = p.parts[2:]
             folders = list(rel[:-1])
@@ -132,10 +145,15 @@ def catalog(root, source):
         if route in RED_SHORTCUTS or route in old:
             continue
         for kind, group, folders in routes[route]:
-            title = labels.get(route) or Path(route).stem.replace("-", " ").replace("_", " ")
+            if kind == "green" and group == "baby":
+                if route in BABY_LINKS:
+                    items[kind][group].append([[], BABY_LINKS[route], route])
+                continue
+            title = public_label(labels.get(route) or Path(route).stem.replace("-", " ").replace("_", " "))
             if title.casefold() == "página principal":
                 title = "Página principal · " + Path(route).stem.replace("-", " ")
-            items[kind][group].append([folders, title, route])
+            items[kind][group].append([[public_label(folder) for folder in folders], title, route])
+    assert [r[2] for r in items["green"]["baby"]] == list(BABY_LINKS), "Destinos oficiais BABY ausentes"
     return {"items": items, "existingBlue": sorted(kept & old),
             "routes": sorted(kept), "socialLive": "web3.1/BABY-IA/BABY LIVE.html" in kept}
 
@@ -224,7 +242,7 @@ const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261216-v3")
+               "crypy-temas.js?v=arvores-rgb-20261217-baby")
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
@@ -248,6 +266,10 @@ mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
 def verify(site):
     source = (site / "index.html").read_text()
     data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
+    if data["items"]["green"]["baby"] != [[[], label, route] for route, label in BABY_LINKS.items()]:
+        raise SystemExit("O menu BABY I.A. deve ter somente os dois atalhos oficiais.")
+    if any(ALBUM_SENTINELA.fullmatch(route) for route in data["routes"]):
+        raise SystemExit("Atalho 13 IA SENTINELA não deve aparecer no Álbum.")
     if any(hidden_rgb(route) for route in data["routes"]):
         raise SystemExit("Rota oculta reapareceu no menu RGB.")
     missing = [route for route in data["routes"] if not (site / route).is_file() or not (site / route).stat().st_size]
