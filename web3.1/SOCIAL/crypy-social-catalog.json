@@ -1,0 +1,75 @@
+{
+  "version": "2026-12-16",
+  "groups": [
+    {
+      "label": "01-CRYPYKUT",
+      "files": [
+        "01-CRYPYKUT/01-HOME/pagina-01-pagina-inicial.html",
+        "01-CRYPYKUT/01-HOME/pagina-02-atualizacoes-dos-amigos.html",
+        "01-CRYPYKUT/01-HOME/pagina-03-meu-scrapbook.html",
+        "01-CRYPYKUT/01-HOME/pagina-04-atividades-recentes.html",
+        "01-CRYPYKUT/01-HOME/pagina-05-notificacoes.html",
+        "01-CRYPYKUT/01-HOME/pagina-06-mensagens-nao-lidas.html",
+        "01-CRYPYKUT/01-HOME/pagina-07-aniversarios-de-hoje.html",
+        "01-CRYPYKUT/01-HOME/pagina-08-amigos-online-agora.html",
+        "01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html"
+      ],
+      "pending": "Demais páginas e subpastas do CRYPYKUT ainda precisam ser copiadas."
+    },
+    {
+      "label": "02-CRYPY-LAND",
+      "files": [
+        "02-CRYPY-LAND/crypy-land.html"
+      ],
+      "pending": "Páginas e recursos complementares ainda em integração.",
+      "pendingFolders": [
+        "CRYPY LEGEND"
+      ]
+    },
+    {
+      "label": "03-CRYPY-SHOTS",
+      "files": [
+        "03-CRYPY-SHOTS/01-feed-para-voce.html"
+      ],
+      "pending": "Demais páginas e subpastas do CRYPY-SHOTS ainda precisam ser copiadas."
+    },
+    {
+      "label": "04-CRYPY-CONECT",
+      "files": [],
+      "pending": "Página principal e subpastas ainda não publicadas."
+    },
+    {
+      "label": "05-BABY LIVE",
+      "files": [
+        "05-BABY LIVE/BABY LIVE.html"
+      ],
+      "pending": "Página de moderação e recursos complementares ainda não publicados."
+    },
+    {
+      "label": "06-BLOCKLAND-BANK",
+      "files": [
+        "06-BLOCKLAND-BANK/BLOCKLAND.html"
+      ],
+      "pending": "Demais páginas e recursos ainda não publicados."
+    },
+    {
+      "label": "07-CRYPY QUEEN",
+      "files": [
+        "07-CRYPY QUEEN/CRYPY QUEEN.html"
+      ],
+      "pending": "Recursos complementares ainda não publicados."
+    },
+    {
+      "label": "08-CRYPY-BEE-ADVENTURE",
+      "files": [],
+      "pending": "Página principal e recursos ainda não publicados."
+    },
+    {
+      "label": "09-NANOBEE",
+      "files": [
+        "09-NANOBEE/NANOBEE.html"
+      ],
+      "pending": "Recursos complementares ainda não publicados."
+    }
+  ]
+}
