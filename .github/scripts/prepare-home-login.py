@@ -271,6 +271,51 @@ def add_simple_entry(page, root):
     const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{""")
     compact_script = checked(compact_script, "    return result;\n  }",
         "    return result;\n    } finally {clearTimeout(requestTimer);}\n  }")
+    # Generated HOME and standalone entry share the same mobile detection.
+    # The standalone route hosts Google at top level; desktop is unchanged.
+    compact_script = checked(compact_script, "  function refreshEntry() {",
+        """  const mobileAuth=matchMedia('(pointer: coarse) and (max-width: 950px), (pointer: coarse) and (max-device-width: 950px)').matches;
+  let verifyingMobile=false;
+  if(mobileAuth)addEventListener('pageshow', event=>{if(event.persisted)location.reload();});
+  function refreshEntry() {""")
+    compact_script = checked(compact_script,
+        "          if(attempt!==loginAttempt || pending || !box.open) return;",
+        """          if(attempt!==loginAttempt || (mobileAuth ? verifyingMobile : pending) || !box.open) return;
+          if(mobileAuth)verifyingMobile=true;""")
+    compact_script = checked(compact_script,
+        "            display(await api('google',{credential:response.credential,nonce:info.nonce}));",
+        """            const confirmed=await api('google',{credential:response.credential,nonce:info.nonce});
+            if(mobileAuth && confirmed?.member) {
+              let stored=false;
+              try {
+                if(confirmed.session) {
+                  sessionStorage.setItem('crypy_member_session',confirmed.session);
+                  stored=sessionStorage.getItem('crypy_member_session')===confirmed.session;
+                }
+              } catch {}
+              // If Web Storage is blocked, check that the next page can restore
+              // the session through the cookie before leaving the login page.
+              if(!stored) {
+                const cookieSession=await api('session');
+                if(cookieSession?.member?.id!==confirmed.member.id || !cookieSession?.member)
+                  throw new Error('mobile-storage-unavailable');
+              }
+            }
+            display(confirmed);""")
+    compact_script = checked(compact_script,
+        "          finally {pending=false;}",
+        "          finally {pending=false;verifyingMobile=false;}")
+    compact_script = checked(compact_script,
+        "    if(pending) return;",
+        "    if(pending || verifyingMobile) return;")
+    compact_script = checked(compact_script,
+        "        msg.textContent='Use sua conta do Google para entrar.';",
+        "        if(!mobileAuth || (!verifyingMobile && !account))msg.textContent='Use sua conta do Google para entrar.';")
+    compact_script = checked(compact_script,
+        "        : 'Não foi possível concluir o login. Tente novamente.';",
+        """        : error?.message==='mobile-storage-unavailable'
+          ? 'O navegador não manteve a sessão. Abra a Colmeia diretamente no Chrome e tente novamente.'
+          : 'Não foi possível concluir o login. Tente novamente.';""")
     shell = """<!doctype html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -314,6 +359,43 @@ if '--standalone' in sys.argv[3:]:
     once("    account=data?.member || null;", "    account=data?.member && Number(data.until)>Date.now() ? data.member : null;")
     once("    sid=account ? (data.session || sid) : '';",
          "    sid=account ? (data.session || sid) : '';\n    try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+    once("  let sid=storedSession, account=null, expiry, sdk, pending=false;",
+         """  let sid=storedSession, account=null, expiry, sdk, pending=false;
+  const mobileAuth=matchMedia('(pointer: coarse) and (max-width: 950px), (pointer: coarse) and (max-device-width: 950px)').matches;
+  if(mobileAuth)addEventListener('pageshow', event=>{if(event.persisted)location.reload();});""")
+    once("    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{",
+         """    const aborter=mobileAuth ? new AbortController() : null;
+    const requestTimer=aborter ? setTimeout(()=>aborter.abort(),15000) : null;
+    try {
+    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{""")
+    once("signal:AbortSignal.timeout(15000)",
+         "signal:aborter ? aborter.signal : AbortSignal.timeout(15000)")
+    once("    return result;\n  }",
+         "    return result;\n    } finally {if(requestTimer!==null)clearTimeout(requestTimer);}\n  }")
+    once("  open.onclick=()=>{box.showModal();begin();};",
+         """  open.onclick=()=>{
+    if(mobileAuth && !account){location.assign('./entrada.html');return;}
+    box.showModal();begin();
+  };""")
+    once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}",
+         """    if(mobileAuth){
+      if(pending){logout.disabled=false;return;}
+      pending=true;
+      msg.textContent='Saindo da Colmeia…';
+      try {
+        const result=await api('logout');
+        if(result?.ok!==true)throw new Error('logout-not-confirmed');
+        if((await api('session'))?.member)throw new Error('logout-not-confirmed');
+        // Optional Google cleanup must never prevent local/server logout.
+        try {window.google?.accounts?.id?.disableAutoSelect();} catch {}
+        display(null);
+        location.replace('./entrada.html');
+      } catch {
+        msg.textContent='Não foi possível confirmar a saída. Toque em Sair para tentar novamente.';
+      } finally {pending=false;logout.disabled=false;}
+      return;
+    }
+    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}""")
     start = data.index('<dialog id="member-box"')
     end = data.index('</dialog>', start)
     data = data[:end] + '<p><a href="./entrada.html">Usar a tela de entrada simples</a></p>\n' + data[end:]
