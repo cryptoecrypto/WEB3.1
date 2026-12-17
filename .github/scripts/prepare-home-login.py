@@ -237,6 +237,40 @@ def add_simple_entry(page, root):
         'if(checkingAtEntry && account)return;')
     compact_script = checked(compact_script, "            if(!account)throw new Error('Sessão não confirmada.');\n            box.close();",
         "            if(!account)throw new Error('Sessão não confirmada.');")
+    # Use the browser-mediated account chooser where supported instead of relying on a popup.
+    compact_script = checked(compact_script, "pending=false, googleLoadAttempts=0;",
+        "pending=false, googleLoadAttempts=0, loginAttempt=0, googleWait;")
+    compact_script = checked(compact_script, "    const checkingAtEntry=isEntry && !account;",
+        "    const attempt=++loginAttempt;\n    clearTimeout(googleWait);\n    const checkingAtEntry=isEntry && !account;")
+    compact_script = checked(compact_script,
+        "        id.initialize({client_id:info.clientId,nonce:info.nonce,auto_select:false,callback:async response=>{\n          if(pending || !box.open) return;",
+        """        id.initialize({client_id:info.clientId,nonce:info.nonce,auto_select:false,
+          use_fedcm_for_button:true,button_auto_select:false,callback:async response=>{
+          if(attempt!==loginAttempt || pending || !box.open) return;
+          clearTimeout(googleWait);
+          retry.hidden=true;""")
+    compact_script = checked(compact_script,
+        "width:Math.min(300,Math.max(200,window.innerWidth-52))});",
+        """width:Math.min(300,Math.max(200,window.innerWidth-52)),
+          click_listener:()=>{
+            clearTimeout(googleWait);
+            msg.textContent='Conclua a seleção da conta na tela do Google.';
+            googleWait=setTimeout(()=>{
+              if(attempt!==loginAttempt || account || pending) return;
+              msg.textContent='Se o Google ficou em branco, volte a esta aba e tente novamente.';
+              retry.hidden=false;
+            },20000);
+          }});""")
+    compact_script = checked(compact_script, "signal:AbortSignal.timeout(15000)",
+        "signal:aborter.signal")
+    compact_script = checked(compact_script,
+        "    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{",
+        """    const aborter=new AbortController();
+    const requestTimer=setTimeout(()=>aborter.abort(),15000);
+    try {
+    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{""")
+    compact_script = checked(compact_script, "    return result;\n  }",
+        "    return result;\n    } finally {clearTimeout(requestTimer);}\n  }")
     shell = """<!doctype html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
