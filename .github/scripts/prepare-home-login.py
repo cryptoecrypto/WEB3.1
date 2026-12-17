@@ -149,8 +149,51 @@ once("  begin();\n})();\n</script>\n<div class=\"layout\">",
 once("  function addContext(side,id,label,open){",
      "  function addContext(side,id,label,open){\n    if(side==='red')return false;")
 
+def defer_home_bundles(page, asset_dir):
+    """Keep the two self-contained HOME bundles out of the login response."""
+    regex = re.compile(r'<script type="module">([\s\S]*?)</script\s*>')
+    modules = list(regex.finditer(page))
+    # These entry points do not have imports, and their original bytes are preserved.
+    targets = ('root', 'root-beev13')
+    if len(modules) != len(targets):
+        raise SystemExit("Os módulos da HOME mudaram; revisar antes de publicar a entrada.")
+    assets = []
+    for module, target in zip(modules, targets):
+        body = module[1]
+        if (len(body) < 500_000 or f'createRoot(document.getElementById("{target}"))' not in body
+                or re.search(r'(?m)^\s*(import|export)\s|\bimport\s*\(|\bimport\.meta', body)):
+            raise SystemExit(f"O módulo {target} mudou; revisar a publicação da entrada.")
+        raw = body.encode('utf-8')
+        digest = hashlib.sha256(raw).hexdigest()
+        name = f"crypy-home-{target}-{digest[:16]}.js"
+        assets.append((name, raw))
+    first, second = modules
+    loader = """<script type="module" id="crypy-home-bundles">
+(() => {
+  const entry = document.documentElement;
+  const gate = () => window.top !== window.self || entry.hasAttribute('data-crypy-entry-ready');
+  let launched = false;
+  const observer = new MutationObserver(start);
+  async function start() {
+    if (launched || !gate()) return;
+    launched = true;
+    observer.disconnect();
+    for (const url of __HOME_ASSETS__) {
+      try { await import(url); }
+      catch (error) { console.error('Não foi possível carregar um módulo da Colmeia.', error); }
+    }
+  }
+  observer.observe(entry, {attributes:true, attributeFilter:['data-crypy-entry-ready']});
+  start();
+})();
+</script>""".replace('__HOME_ASSETS__', repr(['./assets/' + name for name, _ in assets]))
+    for name, raw in assets:
+        (asset_dir / name).write_bytes(raw)
+    return page[:first.start()] + page[first.end():second.start()] + loader + page[second.end():]
+
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)
 asset.write_bytes(coin)
+data = defer_home_bundles(data, asset.parent)
 ROOT.write_bytes(data.encode("utf-8"))
 print("Entrada personalizada aplicada à HOME de publicação; arte aprovada conferida.")
