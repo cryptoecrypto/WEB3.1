@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import re
 import sys
+import unicodedata
 from urllib.parse import quote, unquote, urlsplit
 
 GREEN = {
@@ -27,8 +28,12 @@ IGNORED = re.compile(r"(?:^|/|[-_. ])(?:ssd|secret|segredo|private|privado|backu
 INTERNAL = {"assets", "node_modules", "vendor", "database", "docs", "src", "dist", "build"}
 RED_SHORTCUTS = set()  # Notícias e BABY permanecem nas categorias oficiais.
 
+def hidden_rgb(value):
+    normalized = "".join(c for c in unicodedata.normalize("NFKD", unquote(str(value)).casefold()) if not unicodedata.combining(c))
+    return bool(re.search(r"(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial", normalized))
+
 def safe(path):
-    return (path.suffix.lower() in (".html", ".htm") and
+    return (not hidden_rgb(path) and path.suffix.lower() in (".html", ".htm") and
             all(part not in (".", "..") and not part.startswith((".", "_")) and
                 part.casefold() not in INTERNAL for part in path.parts) and
             not IGNORED.search(path.as_posix()) and not re.search(r"[\x00-\x1f%?#\\]", str(path)))
@@ -116,6 +121,8 @@ def catalog(root, source):
     def order(route):
         return (priority.get(route, 99999), route.casefold(), route)
     for route in sorted(routes, key=order):
+        if hidden_rgb(route) or hidden_rgb(labels.get(route, '')):
+            continue
         with (root / route).open("rb") as file:
             digest = file_digest(file, "sha256").digest()
         if digest in seen:
@@ -220,7 +227,7 @@ mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
                "crypy-temas.js?v=arvores-rgb-20261216-v3")
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
-    sections = dict(data["items"]["green"])
+    sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
     for name, key in (("Quantum", "quantum"), ("Bee", "bee")):
         rows = list(data["items"]["blue"].get(name, []))
         recorded = {route for _, _, route in rows}
@@ -241,6 +248,8 @@ mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
 def verify(site):
     source = (site / "index.html").read_text()
     data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
+    if any(hidden_rgb(route) for route in data["routes"]):
+        raise SystemExit("Rota oculta reapareceu no menu RGB.")
     missing = [route for route in data["routes"] if not (site / route).is_file() or not (site / route).stat().st_size]
     if missing:
         raise SystemExit("Destinos RGB ausentes no Pages: " + ", ".join(missing))
