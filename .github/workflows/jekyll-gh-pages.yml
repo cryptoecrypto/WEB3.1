@@ -478,6 +478,13 @@ jobs:
           grep -Fq 'Imagem de arquivo. Os preços impressos não são cotações atuais.' _site/web3.1/CRYPY-NEWS/portal-crypy-news.html
       - name: Verify RGB menu destinations
         run: python3 .github/scripts/prepare-rgb-trees.py verify _site
+      - name: Activate independent login as public entry
+        run: |
+          cp _site/index.html _site/home.html
+          cp _site/entrada.html _site/index.html
+          test -s _site/assets/crypy-entry-coin.jpg
+          grep -Fq "location.replace('./home.html')" _site/index.html
+          grep -Fq 'const rgbCatalogue=' _site/home.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
