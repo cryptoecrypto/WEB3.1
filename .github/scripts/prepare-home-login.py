@@ -63,17 +63,18 @@ html:not([data-crypy-entry-ready]) #member-google:not(:empty){
 </style>
 <script>if(window.top!==window.self)document.documentElement.setAttribute('data-crypy-entry-ready','');</script>
 """
-once("<title>COMEIA WEB3.1</title>", "<title>COMEIA WEB3.1</title>\n"+css)
+once("<title>COMEIA WEB3.1</title>", "<title>COMEIA WEB3.1</title>\n"
+     '<link rel="preconnect" href="https://baby-site-auth-production.up.railway.app" crossorigin="use-credentials">\n'+css)
 once('<dialog id="member-box" aria-labelledby="member-title">',
      '<noscript id="crypy-entry-no-js">Ative o JavaScript para entrar com sua conta Google.</noscript>\n'
      '<dialog id="member-box" aria-labelledby="member-title">')
 old='<h2 id="member-title">Conta da Colmeia</h2>'
 once(old, '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="" decoding="async">\n'
-          +old+'\n<p class="crypy-entry-welcome">Entre com sua conta Google para acessar a Colmeia.</p>')
+          +old+'\n<p class="crypy-entry-welcome">Entre com sua conta do Google para acessar a Colmeia.</p>')
 once("  let sid='', account=null, expiry, sdk, pending=false;",
      """  const entryRoot=document.documentElement, isEntry=window.top===window.self;
   const title=byId('title');
-  let sid='', account=null, expiry, sdk, pending=false;
+  let sid='', account=null, expiry, sdk, pending=false, googleLoadAttempts=0;
   function refreshEntry() {
     if(!isEntry) return;
     entryRoot.toggleAttribute('data-crypy-entry-ready', Boolean(account));
@@ -88,12 +89,57 @@ once("    pending=false;\n    target.replaceChildren();\n    msg.textContent=err
      "    pending=false;\n    target.replaceChildren();\n    msg.textContent='Não foi possível concluir o login. Tente novamente.';")
 once("    pending=true; retry.hidden=true; target.replaceChildren();",
      "    const checkingAtEntry=isEntry && !account;\n    pending=true; retry.hidden=true; target.replaceChildren();")
+# A rede pode bloquear o SDK sem disparar load/error. Termine a espera e permita nova tentativa.
+once("""  function loadGoogle() {
+    if(window.google?.accounts?.id) return Promise.resolve();
+    if(!sdk) sdk=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://accounts.google.com/gsi/client';
+      script.onload=resolve;
+      script.onerror=()=>{sdk=null;script.remove();reject(new Error('Não foi possível carregar o Google.'));};
+      document.head.appendChild(script);
+    });
+    return sdk;
+  }""", """  function loadGoogle() {
+    if(window.google?.accounts?.id) return Promise.resolve();
+    if(!sdk) {
+      const requestNumber=++googleLoadAttempts;
+      sdk=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://accounts.google.com/gsi/client'+(requestNumber>1?'?crypy_retry='+requestNumber:'');
+        const timer=setTimeout(()=>fail(),10000);
+        function clean() {clearTimeout(timer); script.onload=script.onerror=null;}
+        function fail() {clean();script.remove();reject(new Error('google-sdk-unavailable'));}
+        script.onload=()=>{if(window.google?.accounts?.id){clean();resolve();}else fail();};
+        script.onerror=fail;
+        document.head.appendChild(script);
+      }).catch(error=>{sdk=null;throw error;});
+    }
+    return sdk;
+  }
+  function waitForGoogleButton() {
+    const ready=()=>Boolean(target.querySelector('iframe,button,[role="button"]'));
+    if(ready())return Promise.resolve();
+    return new Promise((resolve,reject)=>{
+      const observer=new MutationObserver(()=>{if(ready()){stop();resolve();}});
+      const timer=setTimeout(()=>{stop();reject(new Error('google-button-unavailable'));},8000);
+      function stop(){clearTimeout(timer);observer.disconnect();}
+      observer.observe(target,{childList:true,subtree:true});
+    });
+  }""")
+once("    msg.textContent='Não foi possível concluir o login. Tente novamente.';",
+     """    msg.textContent=error?.name==='TimeoutError' || error?.name==='AbortError'
+      ? 'O serviço de entrada demorou a responder. Tente novamente.'
+      : error?.message==='google-sdk-unavailable' || error?.message==='google-button-unavailable'
+        ? 'O botão do Google não carregou. Tente novamente.'
+        : 'Não foi possível concluir o login. Tente novamente.';""")
+once("        await loadGoogle();", "        msg.textContent='Carregando o botão do Google…';\n        await loadGoogle();")
 once("      display(info);\n      if(!account && box.open) {",
      "      display(info);\n      if(checkingAtEntry && account && box.open)box.close();\n      if(!account && box.open) {")
 once("            display(await api('google',{credential:response.credential,nonce:info.nonce}));\n            box.close();",
      "            display(await api('google',{credential:response.credential,nonce:info.nonce}));\n            if(!account)throw new Error('Sessão não confirmada.');\n            box.close();")
 once("        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR'});",
-     "        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR',width:Math.min(300,Math.max(200,window.innerWidth-52))});")
+     "        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR',width:Math.min(300,Math.max(200,window.innerWidth-52))});\n        await waitForGoogleButton();\n        msg.textContent='Use sua conta do Google para entrar.';")
 once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}",
      "    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);if(isEntry)begin();else box.close();}")
 once("  begin();\n})();\n</script>\n<div class=\"layout\">",
