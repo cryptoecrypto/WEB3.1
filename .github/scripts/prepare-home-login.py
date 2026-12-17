@@ -54,6 +54,7 @@ html:not([data-crypy-entry-ready]) .crypy-entry-welcome{
   display:block;margin:0;text-align:center;color:#d5e8da;
 }
 html:not([data-crypy-entry-ready]) #member-msg{text-align:center;margin:0;max-width:34ch}
+html:not([data-crypy-entry-ready]) #member-retry:not([hidden]){display:block!important;visibility:visible!important}
 html:not([data-crypy-entry-ready]) #member-google:not(:empty){
   width:min(100%,340px);padding:14px 8px;box-sizing:border-box;
   border:1px solid #00ff78;border-radius:16px;background:#050505;display:grid;justify-items:center;
@@ -74,7 +75,7 @@ once(old, '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt=""
 once("  let sid='', account=null, expiry, sdk, pending=false;",
      """  const entryRoot=document.documentElement, isEntry=window.top===window.self;
   const title=byId('title');
-  let sid='', account=null, expiry, sdk, pending=false, googleLoadAttempts=0;
+  let sid=sessionStorage.getItem('crypy_member_session')||'', account=null, expiry, sdk, pending=false, googleLoadAttempts=0;
   function refreshEntry() {
     if(!isEntry) return;
     entryRoot.toggleAttribute('data-crypy-entry-ready', Boolean(account));
@@ -82,6 +83,7 @@ once("  let sid='', account=null, expiry, sdk, pending=false;",
     if(!account && !box.open) box.showModal();
   }
   box.addEventListener('cancel',event=>{if(isEntry && !account)event.preventDefault();});""")
+once("    sid=account ? (data.session || sid) : '';", "    sid=account ? (data.session || sid) : '';\n    if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');")
 once("    account=data?.member || null;", "    account=data?.member && Number(data.until)>Date.now() ? data.member : null;")
 once("    if(account) expiry=setTimeout(()=>{display(null);if(box.open) begin();},Math.max(0,data.until-Date.now()));",
      "    refreshEntry();\n    if(account) expiry=setTimeout(()=>{display(null);if(box.open) begin();},Math.max(0,data.until-Date.now()));")
