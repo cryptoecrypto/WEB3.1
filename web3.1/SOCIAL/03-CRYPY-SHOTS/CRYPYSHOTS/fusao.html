@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPY SHOTS · Fusão de Plataformas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050505 0%, #0a1a0f 50%, #050505 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 1px solid #1a3a25;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 42px;
+            color: #39ff6e;
+            text-shadow: 0 0 15px #39ff6e, 0 0 30px #39ff6e50;
+            letter-spacing: 6px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #88cc99;
+            font-size: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #39ff6e30, #00aa4430);
+            border: 1px solid #39ff6e60;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #b8ffc8;
+        }
+
+        /* ===== ABA DE NAVEGAÇÃO ===== */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            padding: 25px 20px 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 28px;
+            background: #0f2015;
+            border: 1px solid #224433;
+            color: #88cc99;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover {
+            background: #1a3022;
+            color: #b8ffc8;
+        }
+
+        .tab.ativa {
+            background: #152a1e;
+            border-bottom: 2px solid #39ff6e;
+            color: #39ff6e;
+            box-shadow: 0 -5px 15px #39ff6e20;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        .conteudo {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .aba-conteudo {
+            display: none;
+            animation: aparece 0.4s ease;
+        }
+
+        .aba-conteudo.mostra {
+            display: block;
+        }
+
+        @keyframes aparece {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== GRID DE VÍDEOS ===== */
+        .grid-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card-video {
+            background: #0f1f15;
+            border: 1px solid #224433;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px #39ff6e20;
+            border-color: #39ff6e70;
+        }
+
+        .video-espaco {
+            background: #000;
+            aspect-ratio: 9/16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-espaco span {
+            font-size: 60px;
+            opacity: 0.15;
+            color: #39ff6e;
+        }
+
+        .video-espaco .play-icon {
+            position: absolute;
+            font-size: 50px;
+            color: #39ff6e;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .card-video:hover .play-icon {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h3 {
+            font-size: 15px;
+            color: #d0ffdc;
+            margin-bottom: 6px;
+        }
+
+        .video-info p {
+            font-size: 12px;
+            color: #669977;
+        }
+
+        .plataforma-tag {
+            display: inline-block;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        .youtube { background: #ff000025; color: #ff8888; border: 1px solid #ff000040; }
+        .tiktok { background: #00f2ea25; color: #77efff; border: 1px solid #00f2ea40; }
+        .kwai { background: #ff780025; color: #ffbb77; border: 1px solid #ff780040; }
+
+        /* ===== SEÇÃO UNIFICADA ===== */
+        .unificado {
+            background: linear-gradient(135deg, #0f2a1e, #0a1a12);
+            border: 1px solid #2a5540;
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .unificado h2 {
+            font-size: 28px;
+            color: #39ff6e;
+            margin-bottom: 15px;
+        }
+
+        .unificado p {
+            color: #99ccaa;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .icones-plataformas {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .icone-plataforma {
+            text-align: center;
+        }
+
+        .icone-plataforma .circulo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 10px;
+            border: 2px solid;
+        }
+
+        .icone-plataforma.youtube .circulo { border-color: #ff0000; color: #ff4444; background: #ff000015; }
+        .icone-plataforma.tiktok .circulo { border-color: #00f2ea; color: #00f2ea; background: #00f2ea15; }
+        .icone-plataforma.kwai .circulo { border-color: #ff7800; color: #ff9933; background: #ff780015; }
+
+        .icone-plataforma span {
+            font-size: 13px;
+            color: #88aa99;
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #1a3326;
+            color: #446655;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #39ff6e;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media(max-width: 768px) {
+            header h1 { font-size: 28px; }
+            .tabs { gap: 2px; }
+            .tab { padding: 10px 15px; font-size: 13px; }
+            .unificado { padding: 25px 20px; }
+            .icones-plataformas { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CABEÇALHO ===== -->
+    <header>
+        <h1>CRYPY SHOTS</h1>
+        <p>📺 Fusão de Conteúdos · YouTube · TikTok · Kwai</p>
+        <div class="badge">⚡ Tudo em um só lugar</div>
+    </header>
+
+    <!-- ===== SEÇÃO DESTAQUE UNIFICADO ===== -->
+    <section class="conteudo" style="padding-bottom: 0;">
+        <div class="unificado">
+            <h2>🌐 Três Plataformas. Um Universo.</h2>
+            <p>Agora todos os seus vídeos curtos, transmissões e edições estão organizados em um espaço só. Acompanhe pelo YouTube, TikTok ou Kwai — escolha onde prefere nos acompanhar!</p>
+            <div class="icones-plataformas">
+                <div class="icone-plataforma youtube">
+                    <div class="circulo">▶</div>
+                    <span>YouTube</span>
+                </div>
+                <div class="icone-plataforma tiktok">
+                    <div class="circulo">♪</div>
+                    <span>TikTok</span>
+                </div>
+                <div class="icone-plataforma kwai">
+                    <div class="circulo">K</div>
+                    <span>Kwai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABAS ===== -->
+    <div class="tabs">
+        <div class="tab ativa" onclick="mudaAba('todos')">🌟 Todos</div>
+        <div class="tab" onclick="mudaAba('youtube')">▶ YouTube</div>
+        <div class="tab" onclick="mudaAba('tiktok')">♪ TikTok</div>
+        <div class="tab" onclick="mudaAba('kwai')">K Kwai</div>
+    </div>
+
+    <!-- ===== CONTEÚDO DAS ABAS ===== -->
+    <main class="conteudo">
+
+        <!-- ABA: TODOS OS VÍDEOS -->
+        <div id="aba-todos" class="aba-conteudo mostra">
+            <div class="grid-videos">
+                <!-- YouTube -->
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>▶</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>CRYPY NEWS — Edição 01</h3>
+                        <p>Notícias do mercado cripto com o Baby Nova</p>
+                        <span class="plataforma-tag youtube">YouTube</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>♪</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Dica Rápida: O que é WEB3.1?</h3>
+                        <p>Explicação simples em menos de 60s</p>
+                        <span class="plataforma-tag tiktok">TikTok</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>K</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Conhecendo o CRYPY</h3>
+                        <p>O projeto, os objetivos e o futuro</p>
+                        <span class="plataforma-tag kwai">Kwai</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>▶</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Análise de Mercado Semanal</h3>
+                        <p>BTC, ETH e principais tendências</p>
+                        <span class="plataforma-tag youtube">YouTube</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>♪</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Baby Nova Responde #01</h3>
+                        <p>Perguntas da comunidade respondidas</p>
+                        <span class="plataforma-tag tiktok">TikTok</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>K</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Por que CRYPY?</h3>
+                        <p>A visão por trás do projeto</p>
+                        <span class="plataforma-tag kwai">Kwai</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA: YOUTUBE -->
+        <div id="aba-youtube" class="aba-conteudo">
+            <div class="grid-videos">
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>▶</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>CRYPY NEWS — Edição 01</h3>
+                        <p>Notícias completas do mercado cripto</p>
+                        <span class="plataforma-tag youtube">YouTube</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>▶</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Análise de Mercado Semanal</h3>
+                        <p>BTC, ETH e principais tendências</p>
+                        <span class="plataforma-tag youtube">YouTube</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>▶</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Tutorial: Como funciona o CRYPY?</h3>
+                        <p>Guia completo para iniciantes</p>
+                        <span class="plataforma-tag youtube">YouTube</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA: TIKTOK -->
+        <div id="aba-tiktok" class="aba-conteudo">
+            <div class="grid-videos">
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>♪</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Dica Rápida: O que é WEB3.1?</h3>
+                        <p>Explicação simples em menos de 60s</p>
+                        <span class="plataforma-tag tiktok">TikTok</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>♪</span>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Baby Nova Responde #01</h3>
+                        <p>Perguntas da comunidade respondidas</p>
+                        <span class="plataforma-tag tiktok">TikTok</span>
+                    </div>
+                </div>
+                <div class="card-video">
+                    <div class="video-espaco">
+                        <span>♪</span>
+                        <div class="play-icon
+
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>

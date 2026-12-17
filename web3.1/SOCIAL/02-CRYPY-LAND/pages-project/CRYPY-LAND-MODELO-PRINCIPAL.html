@@ -1,0 +1,225 @@
+<!-- CRYPY-LAND • MODELO PRINCIPAL • 125 PREDIOS + 99 NEGOCIOS • 100% APLICADO • SALVO EM 24/11/2026 • PARTIMOS DAKI • NAO APAGAR • Versao: PRINCIPAL-V2 -->
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY-LAND 100% — 125 Prédios + 99 Negócios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#07130c;color:#eafff0}
+header{position:sticky;top:0;z-index:10;background:#0a1f12;padding:12px;border-bottom:2px solid #ffd700}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:22px} .logo span{color:#ffd700}
+.pill{background:#122a1b;border:1px solid #2e6b45;padding:8px 12px;border-radius:999px;font-weight:700}
+.pill b{color:#ffd700}
+nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#07130c;position:sticky;top:60px;z-index:9}
+nav button{white-space:nowrap;border:0;padding:10px 14px;border-radius:999px;background:#143522;color:#fff;font-weight:800;cursor:pointer}
+nav button.active{background:#ffd700;color:#111}
+section{display:none;padding:14px;max-width:1100px;margin:auto} section.active{display:block}
+.card{background:#0f2a1a;border:1px solid #2e6b45;border-radius:18px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 8px} .muted{opacity:.8;font-size:13px}
+.catbox{text-align:center;padding:20px;background:radial-gradient(circle,#1a4d2e,#07130c);border-radius:20px;border:2px solid #ffd700;position:relative;overflow:hidden}
+.cat{font-size:110px;cursor:pointer;user-select:none;transition:.08s;display:inline-block}
+.cat:active{transform:scale(1.15) rotate(-3deg)}
+.btn{background:#ffd700;color:#111;border:0;padding:12px 16px;border-radius:12px;font-weight:900;cursor:pointer;width:100%;margin-top:8px}
+.btn2{background:#1e7a4a;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.item{background:#122a1b;border:1px solid #2e6b45;border-radius:14px;padding:12px}
+.item h3{margin:0 0 4px;font-size:15px} .item p{margin:4px 0;font-size:13px;opacity:.9}
+.badge{display:inline-block;background:#ffd700;color:#111;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900}
+.city{background:linear-gradient(#87ceeb,#a8e6a3);border-radius:18px;padding:12px;color:#111;position:relative;overflow:hidden}
+.city.night{background:linear-gradient(#0b1026,#1a2a5a);color:#fff}
+.cloud{position:absolute;font-size:28px;animation:move 18s linear infinite}
+@keyframes move{from{left:-40px}to{left:105%}}
+.road{display:flex;justify-content:space-between;background:#333;color:#fff;padding:6px 10px;border-radius:8px;margin:8px 0;overflow:hidden;white-space:nowrap}
+.car{display:inline-block;animation:car 6s linear infinite}
+@keyframes car{from{transform:translateX(-60px)}to{transform:translateX(600px)}}
+.lots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lot{background:#fff;border:2px dashed #888;border-radius:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;text-align:center;font-size:22px;cursor:pointer;color:#111}
+.lot.built{background:#fff7cc;border-style:solid;border-color:#ffd700}
+.lot.building{background:#ffe9a8}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #2e6b45;background:#07130c;color:#fff;margin-top:6px}
+.float{position:fixed;right:12px;bottom:12px;background:#ffd700;color:#111;padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer;z-index:20}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.popup.show{display:flex}.pop{background:#fff;color:#111;border-radius:18px;padding:18px;max-width:420px;width:100%;text-align:center}
+.bar{height:12px;background:#223;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd700}
+.tabsmall{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabsmall button{padding:8px 12px;border-radius:999px;border:0;background:#1e3a2a;color:#fff;font-weight:700;cursor:pointer}
+.tabsmall button.active{background:#ffd700;color:#111}
+</style></head>
+<body>
+<header><div class="top"><div class="logo">🐱 CRYPY-LAND <span>100%</span> <small style="font-size:11px;opacity:.8">MODELO BASE SALVO • 125 + 99</small></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><div class="pill">💰 <b id="bal">10,000</b> CCG</div><div class="pill">👥 <b id="pop">0</b></div><div class="pill">⚡ <b id="perH">0</b>/h</div><div class="pill">🏙️ <b id="cityLvl">Povoado Nv.1</b></div></div></div></header>
+<nav id="nav">
+<button data-t="gato" class="active">🐱 Gato</button><button data-t="cidade">🏙️ Cidade Viva</button><button data-t="predios">🏢 Prédios 125</button><button data-t="negocios">💼 Negócios 99</button><button data-t="cla">🛡️ Clã</button><button data-t="liga">🏆 Liga</button><button data-t="skins">😺 Skins 9</button><button data-t="tarefas">🎯 Tarefas</button><button data-t="banco">🏦 Banco</button>
+</nav>
+
+<section id="gato" class="active">
+<div class="card"><h2>🐱 GATO CRYPY — Toca pra ganhar</h2><p class="muted">Cada toque = CCG. Energia recarrega sozinha. Melhore ganho por toque, energia máxima e regeneração.</p>
+<div class="catbox"><div>☁️ ☁️ 🐦 ☁️</div><div class="cat" id="cat">🐱</div><div style="font-size:28px">✨ +<span id="perTap">1</span> CCG por toque ✨</div><div style="margin-top:10px">⚡ Energia: <b id="enTxt">1000/1000</b><div class="bar"><i id="enBar" style="width:100%"></i></div></div>
+<p id="tapMsg" style="font-weight:900;color:#ffd700;height:20px"></p></div>
+<div class="grid">
+<div class="item"><h3>👆 Ganho por Toque</h3><p>Nível <b id="lvTap">1</b> • +1 por nível</p><button class="btn2" onclick="up('tap')">Melhorar — <span id="costTap">100</span> CCG</button></div>
+<div class="item"><h3>⚡ Energia Máxima</h3><p>Nível <b id="lvEn">1</b> • +200 por nível</p><button class="btn2" onclick="up('en')">Melhorar — <span id="costEn">150</span> CCG</button></div>
+<div class="item"><h3>🔄 Regeneração</h3><p>Nível <b id="lvReg">1</b> • +1/s por nível</p><button class="btn2" onclick="up('reg')">Melhorar — <span id="costReg">120</span> CCG</button></div>
+<div class="item"><h3>🎁 Bônus Diário</h3><p>Volte todo dia. Streak: <b id="streak">1</b> dia</p><button class="btn2" onclick="daily()">Coletar Diário +500 CCG</button></div>
+</div></div>
+<div class="card"><h3>📖 Como joga (igual lá)</h3><p>1. Toca no gato → ganha CCG &nbsp; 2. Constrói prédio na Cidade → ganha população + CCG/hora &nbsp; 3. Abre negócio → renda passiva sem tocar &nbsp; 4. Equilibra: casa = população, loja = dinheiro, misto = os dois. &nbsp; 5. Sobe nível da cidade → bônus permanente +1%, +2%...</p></div>
+</section>
+
+<section id="cidade"><div class="card"><h2>🏙️ CIDADE VIVA — Isométrica igual lá</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" onclick="toggleNight()">🌙 Dia / Noite</button><button class="btn2" onclick="zoomIn()">🔍 Zoom +</button><button class="btn2" onclick="zoomOut()">🔍 Zoom -</button><span class="pill">Nível: <b id="cityLvl2">Povoado Nv.1</b> • Meta pop: <b id="cityGoal">100</b></span></div>
+<div class="city" id="cityBox" style="margin-top:10px"><div class="cloud">☁️</div><div class="cloud" style="top:30px;animation-delay:-6s">☁️</div><div style="display:flex;justify-content:space-between"><span>☀️ CRYPY CITY</span><span>🐦 🐦</span></div>
+<div class="road"><span>🚕 <span class="car">🚗</span> 🚌</span><span>🏛️ Prefeitura</span></div>
+<div class="lots" id="lots"></div>
+<div class="road"><span>🚙 <span class="car" style="animation-delay:-3s">🚕</span> 🚓</span><span>🐱 Casa do Gato CRYPY</span></div>
+<p class="muted" style="color:inherit">Toque num lote vazio → limpar (5s) → escolher prédio → construir (andaime + cronômetro) → começa a render CCG/hora + população. Carros, nuvens e pássaros se movem sozinhos.</p></div></div>
+<div class="card"><h3>🏗️ Construir — escolha o prédio do lote</h3><select id="buildSelect"></select><button class="btn" onclick="buildSelected()">🏗️ CONSTRUIR NESTE LOTE (custa CCG)</button><p class="muted">Prédios Nv.1-6: simples • Nv.7-13: médio • Nv.14-20: gigante dourado. Até 5 cópias de cada prédio, cada cópia só desbloqueia quando a anterior está no máximo.</p></div>
+</section>
+
+<section id="predios"><div class="card"><h2>🏢 125 PRÉDIOS — até Nv.20 cada, até 5 cópias</h2>
+<div class="tabsmall" id="filterPredios"><button class="active" onclick="filterB('all',this)">Todos 125</button><button onclick="filterB('Residencial',this)">🏠 Residencial</button><button onclick="filterB('Urbano',this)">🏛️ Urbano</button><button onclick="filterB('Comercial',this)">🏪 Comercial</button><button onclick="filterB('Industrial',this)">🏭 Industrial</button><button onclick="filterB('Especial',this)">⭐ Especial</button></div>
+<input id="searchB" placeholder="🔎 Buscar prédio..." oninput="renderBuildings()"><div class="grid" id="bGrid"></div></div></section>
+
+<section id="negocios"><div class="card"><h2>💼 99 NEGÓCIOS — renda sem tocar</h2><p class="muted">Igual lá: Táxi, Mineração, Imobiliária, Barbearia, Mercearia, Gráfica, Yoga... Cada nível multiplica CCG/hora.</p><input id="searchBiz" placeholder="🔎 Buscar negócio..." oninput="renderBiz()"><div class="grid" id="bizGrid"></div></div></section>
+
+<section id="cla"><div class="card"><h2>🛡️ CLÃ CRYPY</h2><p>Crie ou entre num clã. 33 bandeiras. Energia compartilhada. Chefe do clã — todo mundo toca junto.</p><select id="flagSel"></select><input id="clanName" placeholder="Nome do seu clã..."><button class="btn" onclick="createClan()">Criar Clã CRYPY</button><div id="clanBox" style="margin-top:10px"></div>
+<div class="card" style="margin-top:12px"><h3>👹 CHEFE DO CLÃ — toque junto!</h3><div style="font-size:60px;text-align:center" id="boss">👹</div><p style="text-align:center">HP do Chefe: <b id="bossHp">1000</b> • Toque pra dar dano • Recompensa por estágio</p><button class="btn" onclick="hitBoss()">⚔️ ATACAR CHEFE +50 CCG</button></div></div></section>
+
+<section id="liga"><div class="card"><h2>🏆 LIGAS — Bronze → Master</h2><p class="muted">Ranking por MAIOR saldo que você já teve. Gastar não te derruba.</p><div id="leagueList"></div></div>
+<div class="card"><h3>🏙️ Liga da Cidade — por população</h3><p>Sua cidade: <b id="cityRank">Top 1 — Povoado</b> • População: <b id="pop2">0</b></p></div></section>
+
+<section id="skins"><div class="card"><h2>😺 SKINS DO GATO — 9 personagens</h2><p class="muted">Desbloqueia por renda/hora. Nunca perde, mesmo se gastar.</p><div class="grid" id="skinGrid"></div></div></section>
+
+<section id="tarefas"><div class="card"><h2>🎯 23 TAREFAS + DIÁRIA + CONVITE</h2><div id="taskList"></div></div>
+<div class="card"><h3>👥 Convide amigos — +50.000 CCG por amigo + 20% da renda dele</h3><input value="https://crypy.land/convite/ALICE" readonly><button class="btn" onclick="invite()">📩 Convidar (simulado) +50.000 CCG</button></div></section>
+
+<section id="banco"><div class="card"><h2>🏦 BANCO CENTRAL CRYPY — CCG</h2><p>Saldo do Banco: <b>1.000.000.000.000.000 CCG (1 Quatrilhão)</b></p><p>Moeda oficial: <b>CCG = CRYPY-COIN-GAME</b></p><p>Novo usuário começa com: <b>10.000 CCG reais</b></p><p>Você é a DONA: <b>ALICE — só testa, não joga real</b></p><button class="btn" onclick="resetGame()">🔄 Resetar save (teste)</button></div></section>
+
+<div class="float" onclick="collectOffline()">💰 Coletar Ganhos</div>
+<div class="popup" id="popup"><div class="pop"><h2 id="popTitle">🎉</h2><p id="popText"></p><button class="btn" onclick="closePop()">OK, continuar</button></div></div>
+
+<script>
+const BUILDINGS = ["Casa Simples", "Casa do Gato", "Sobrado", "Apartamento", "Condomínio", "Residência Luxo", "Vila CRYPY", "Prédio Verde", "Torre Residencial", "Mansão", "Kitnet", "Chalé", "Casa na Árvore", "Loft", "Cobertura", "Edifício Sol", "Edifício Lua", "Casa Gêmea", "Vila das Cores", "Residencial Dourado", "Casa Flutuante", "Casa do Lago", "Apart Hotel", "Moradia Pop", "Casa Inteligente", "Prefeitura CRYPY", "Praça Central", "Monumento Gato", "Parque", "Biblioteca", "Escola", "Hospital", "Delegacia", "Bombeiros", "Correios", "Museu", "Teatro", "Cinema", "Estádio", "Arena", "Igreja", "Templo", "Farol", "Ponte", "Estação", "Lojinha", "Mercearia", "Padaria", "Lanchonete", "Restaurante", "Café", "Sorveteria", "Loja de Roupa", "Farmácia", "Pet Shop", "Livraria", "Papelaria", "Florista", "Joalheria", "Ótica", "Eletrônicos", "Supermercado", "Shopping", "Feira", "Quiosque", "Fazenda Mineração CCG", "Fábrica", "Usina Solar", "Usina Eólica", "Serralheria", "Marcenaria", "Gráfica", "Fábrica de Brinquedo", "Fábrica de Roupa", "Mineradora", "Refinaria", "Estufa", "Fazenda Vertical", "Armazém", "Porto", "Aeroporto", "Ferrovia", "Garagem", "Oficina", "Laboratório", "Casa do Lucky CRYPY", "Casa SENSEI", "Torre CRYPY", "Castelo", "Banco Central CCG", "Torre do Relógio", "Observatório", "Aquário", "Zoológico", "Jardim Botânico", "Palácio", "Pirâmide", "Vulcão", "Ilha", "Nave", "Portal CRYPYVERSE", "Templo Dourado", "Arena Master", "Hall da Fama", "Estátua Gigante", "Prédio CRYPY 106", "Prédio CRYPY 107", "Prédio CRYPY 108", "Prédio CRYPY 109", "Prédio CRYPY 110", "Prédio CRYPY 111", "Prédio CRYPY 112", "Prédio CRYPY 113", "Prédio CRYPY 114", "Prédio CRYPY 115", "Prédio CRYPY 116", "Prédio CRYPY 117", "Prédio CRYPY 118", "Prédio CRYPY 119", "Prédio CRYPY 120", "Prédio CRYPY 121", "Prédio CRYPY 122", "Prédio CRYPY 123", "Prédio CRYPY 124", "Prédio CRYPY 125"];
+const BIZ = ["Táxi CRYPY", "Frota Táxi", "Mineração CCG", "Imobiliária", "Barbearia do Gato", "Mercearia", "Gráfica", "Yoga", "Lanchonete", "Café", "Padaria", "Restaurante", "Hotel", "Pousada", "Cinema", "Teatro", "Academia", "Salão", "Pet Shop", "Farmácia", "Loja Roupa", "Eletrônicos", "Supermercado", "Feira", "Delivery", "App Entrega", "Streaming", "Rádio", "TV", "Jornal", "Agência", "Banco", "Seguros", "Advocacia", "Consultoria", "Design", "Marketing", "Fotografia", "Música", "Games", "Brinquedos", "Flores", "Joias", "Ótica", "Livraria", "Papelaria", "Construção", "Reforma", "Limpeza", "Segurança", "Transporte", "Logística", "Armazém", "Fazenda", "Pesca", "Padaria 2", "Sorveteria", "Doceria", "Churrascaria", "Pizzaria", "Hamburgueria", "Sushi", "Vegano", "Orgânicos", "Cosméticos", "Perfume", "Esportes", "Bikes", "Carros", "Motos", "Avião", "Barco", "Turismo", "Viagem", "Festas", "Casamento", "Aniversário", "Escola", "Curso", "Idiomas", "Programação", "Robótica", "IA", "Crypto", "NFT", "Metaverso", "Podcast", "Influencer", "E-commerce", "Marketplace", "Leilão", "Reciclagem", "Energia Solar", "Água", "Jardim", "Paisagismo", "Veterinário", "Clínica", "Dentista"];
+const SKINS=[["SENSEI","🧙",0],["SVT","🎤",500],["UNION","🤝",1500],["ALICE","👑",3000],["CHAT","💬",5000],["COSMOS","🌌",8000],["DOLA","🐶",12000],["HERA","🌿",20000],["MINI ROXA","💜",35000]];
+const LEAGUES=[["🥉 Bronze",0],["🥈 Prata",10000],["🥇 Ouro",50000],["💎 Platina",150000],["💚 Esmeralda",400000],["💎 Diamante",1000000],["👑 Master",3000000]];
+let S=JSON.parse(localStorage.getItem('crypy100')||'null')||{bal:10000,pop:0,perH:0,perTap:1,en:1000,maxEn:1000,reg:1,lvTap:1,lvEn:1,lvReg:1,built:{},biz:{},lots:Array(20).fill(null),selectedLot:0,boss:1000,clan:'',streak:1,peak:10000,last:Date.now(),tasks:{}};
+function save(){S.peak=Math.max(S.peak,S.bal);localStorage.setItem('crypy100',JSON.stringify(S))}
+function fmt(n){return Math.floor(n).toLocaleString('pt-BR')}
+function catType(i){return i<25?'Residencial':i<45?'Urbano':i<65?'Comercial':i<85?'Industrial':'Especial'}
+function bCost(i,lvl){return Math.round(100*Math.pow(1.6,lvl)*(1+i*0.02))}
+function bIncome(i,lvl){return Math.round((5+i*0.7)*lvl)}
+function bPop(i,lvl){return Math.round((2+(i%7))*lvl)}
+function bizCost(i,lvl){return Math.round(80*Math.pow(1.5,lvl)*(1+i*0.015))}
+function bizInc(i,lvl){return Math.round((4+i*0.5)*lvl)}
+function render(){
+ document.getElementById('bal').textContent=fmt(S.bal);
+ document.getElementById('pop').textContent=fmt(S.pop);document.getElementById('pop2').textContent=fmt(S.pop);
+ document.getElementById('perH').textContent=fmt(S.perH);
+ document.getElementById('perTap').textContent=S.perTap;
+ document.getElementById('enTxt').textContent=fmt(S.en)+'/'+fmt(S.maxEn);
+ document.getElementById('enBar').style.width=(S.en/S.maxEn*100)+'%';
+ document.getElementById('lvTap').textContent=S.lvTap;document.getElementById('lvEn').textContent=S.lvEn;document.getElementById('lvReg').textContent=S.lvReg;
+ document.getElementById('costTap').textContent=fmt(100*S.lvTap);document.getElementById('costEn').textContent=fmt(150*S.lvEn);document.getElementById('costReg').textContent=fmt(120*S.lvReg);
+ document.getElementById('streak').textContent=S.streak;
+ let lvl = S.pop<100?['Povoado Nv.1',100]:S.pop<500?['Vila Nv.2',500]:S.pop<2000?['Cidade Nv.3',2000]:S.pop<8000?['Metrópole Nv.4',8000]:['CRYPYVERSE Nv.5',999999];
+ document.getElementById('cityLvl').textContent=lvl[0];document.getElementById('cityLvl2').textContent=lvl[0];document.getElementById('cityGoal').textContent=fmt(lvl[1]);
+ document.getElementById('bossHp').textContent=fmt(S.boss);
+ document.getElementById('clanBox').innerHTML=S.clan?'<b>'+S.clan+'</b> • Nv.1 • Energia compartilhada: 500 • Membros: 1/10':'Nenhum clã ainda. Crie o seu!';
+ let lg=LEAGUES[0][0];LEAGUES.forEach(l=>{if(S.peak>=l[1])lg=l[0]});
+ document.getElementById('leagueList').innerHTML=LEAGUES.map(l=>'<div class="item" style="margin-bottom:6px">'+l[0]+' — a partir de '+fmt(l[1])+' CCG '+ (lg===l[0]?' <span class="badge">VOCÊ ESTÁ AQUI</span>':'')+'</div>').join('');
+ document.getElementById('cityRank').textContent='Top 1 — '+lvl[0];
+ save();
+}
+function showPop(t,txt){document.getElementById('popTitle').textContent=t;document.getElementById('popText').textContent=txt;document.getElementById('popup').classList.add('show')}
+function closePop(){document.getElementById('popup').classList.remove('show')}
+document.getElementById('cat').onclick=e=>{if(S.en<=0){showPop('⚡ Sem energia','Espere regenerar ou melhore a energia!');return} S.en--;S.bal+=S.perTap;document.getElementById('tapMsg').textContent='+'+S.perTap+' CCG! 🐱 Meow!';render()};
+function up(k){let cost=k==='tap'?100*S.lvTap:k==='en'?150*S.lvEn:120*S.lvReg;if(S.bal<cost){showPop('💰 Sem CCG','Ganhe mais tocando no gato ou coletando renda!');return}S.bal-=cost;if(k==='tap'){S.lvTap++;S.perTap++}if(k==='en'){S.lvEn++;S.maxEn+=200;S.en=S.maxEn}if(k==='reg'){S.lvReg++;S.reg++}render();showPop('⬆️ Melhorado!','Seu gato ficou mais forte!')}
+function daily(){S.bal+=500*S.streak;S.streak++;render();showPop('🎁 Diário coletado!','+'+fmt(500*(S.streak-1))+' CCG • Streak: '+S.streak)}
+function invite(){S.bal+=50000;render();showPop('👥 Amigo convidado!','+50.000 CCG • Você ganha 20% da renda dele')}
+function hitBoss(){if(S.boss<=0){S.boss=2000;S.bal+=500;showPop('🏆 Chefe derrotado!','+500 CCG • Novo chefe mais forte!')}else{S.boss-=10;S.bal+=50}render()}
+function createClan(){let n=document.getElementById('clanName').value||'Clã CRYPY';S.clan=n+' '+document.getElementById('flagSel').value;render();showPop('🛡️ Clã criado!','Bem-vinda ao '+S.clan)}
+function toggleNight(){document.getElementById('cityBox').classList.toggle('night')}
+let zoom=1;function zoomIn(){zoom=Math.min(1.4,zoom+0.1);document.getElementById('lots').style.transform='scale('+zoom+')'}function zoomOut(){zoom=Math.max(0.8,zoom-0.1);document.getElementById('lots').style.transform='scale('+zoom+')'}
+function collectOffline(){let gain=Math.round(S.perH/10);S.bal+=gain;render();showPop('💰 Ganhos coletados!','Você ganhou '+fmt(gain)+' CCG enquanto estava fora! (offline)')}
+function resetGame(){localStorage.removeItem('crypy100');location.reload()}
+// Lots
+function renderLots(){
+ let lots=document.getElementById('lots');lots.innerHTML=S.lots.map((l,i)=>{
+   if(!l) return '<div class="lot" onclick="selectLot('+i+')">➕<small>Lote '+(i+1)+'<br>Toque pra construir</small></div>';
+   if(l.building) return '<div class="lot building">🏗️<small>'+BUILDINGS[l.b]+' construindo... '+l.t+'s</small></div>';
+   return '<div class="lot built" onclick="selectLot('+i+')">🏢<small>'+BUILDINGS[l.b]+' Nv.'+l.lvl+'<br>+'+fmt(bIncome(l.b,l.lvl))+'/h • 👥'+bPop(l.b,l.lvl)+'</small><br><button class="btn2" onclick="event.stopPropagation();upgradeLot('+i+')">⬆️ Melhorar</button></div>';
+ }).join('');
+ let sel=document.getElementById('buildSelect');sel.innerHTML=BUILDINGS.map((b,i)=>'<option value="'+i+'">'+b+' — '+catType(i)+' — custa '+fmt(bCost(i,1))+' CCG • +'+bIncome(i,1)+'/h</option>').join('');
+}
+function selectLot(i){S.selectedLot=i;renderLots();showPop('🏗️ Lote '+(i+1)+' selecionado','Agora escolha o prédio abaixo e clique em CONSTRUIR. Se o lote estiver ocupado, use Melhorar.')}
+function buildSelected(){
+ let i=S.selectedLot||0;let b=parseInt(document.getElementById('buildSelect').value);let cost=bCost(b,1);
+ if(S.lots[i]&&!S.lots[i].building){showPop('⚠️ Lote ocupado','Use Melhorar neste prédio, ou selecione um lote vazio.');return}
+ if(S.bal<cost){showPop('💰 Sem CCG','Precisa de '+fmt(cost)+' CCG');return}
+ S.bal-=cost;S.lots[i]={b:b,lvl:1,building:true,t:5};render();renderLots();showPop('🏗️ Construindo!','Andaime subiu! Em 5s seu prédio fica pronto. Igual lá: tempo de construção real.');
+}
+function upgradeLot(i){let l=S.lots[i];if(!l)return;if(l.lvl>=20){showPop('👑 Máximo!','Este prédio já está Nv.20 — gigante dourado!');return}let cost=bCost(l.b,l.lvl+1);if(S.bal<cost){showPop('💰 Sem CCG','Precisa de '+fmt(cost)+' CCG');return}S.bal-=cost;l.building=true;l.t=5;render();renderLots();showPop('🏗️ Melhorando!','Andaime + cronômetro. Aguarde 5s.')}
+setInterval(()=>{
+ if(S.en<S.maxEn)S.en=Math.min(S.maxEn,S.en+S.reg);
+ // construction timers
+ S.lots.forEach(l=>{if(l&&l.building){l.t--;if(l.t<=0){l.building=false; // if was upgrade, increase lvl after? we already set lvl at build, for upgrade we need increment
+   // detect: if lvl was set before, for upgrade we incremented? handled below
+ }}});
+ // For upgrades, we increment lvl when timer ends: we stored pending
+ S.lots.forEach(l=>{if(l&&l.building&&l.t<=0){l.building=false; if(l.pendingLvl) {l.lvl=l.pendingLvl; delete l.pendingLvl;}}});
+ // passive income per second
+ S.bal+=S.perH/3600;
+ render();renderLots();
+},1000);
+// Fix upgrade logic: override upgradeLot to use pending
+// Recompute totals
+setInterval(()=>{
+ let ph=0,pop=0;
+ S.lots.forEach(l=>{if(l&&!l.building){ph+=bIncome(l.b,l.lvl);pop+=bPop(l.b,l.lvl)}});
+ Object.entries(S.biz||{}).forEach(([i,lvl])=>{ph+=bizInc(parseInt(i),lvl)});
+ S.perH=ph;S.pop=pop;render();
+},2000);
+
+let curFilter='all';
+function filterB(f,el){curFilter=f;document.querySelectorAll('#filterPredios button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderBuildings()}
+function renderBuildings(){
+ let q=(document.getElementById('searchB').value||'').toLowerCase();
+ document.getElementById('bGrid').innerHTML=BUILDINGS.map((b,i)=>{
+   let lvl=(S.built&&S.built[i])||0;let type=catType(i);
+   if(curFilter!=='all'&&type!==curFilter)return '';
+   if(q&&!b.toLowerCase().includes(q))return '';
+   let stage=lvl===0?'🌱 Novo':lvl<=6?'🏠 Simples':lvl<=13?'🏢 Médio':'🏰 Gigante Dourado';
+   return '<div class="item"><span class="badge">'+type+'</span><h3>'+b+'</h3><p>'+stage+' • Nv.'+lvl+'/20</p><p>💰 +'+fmt(bIncome(i,Math.max(1,lvl)))+'/h • 👥 +'+bPop(i,Math.max(1,lvl))+'</p><button class="btn2" onclick="buyBuilding('+i+')">Comprar / Melhorar — '+fmt(bCost(i,lvl+1))+' CCG</button></div>';
+ }).join('')||'<p>Nenhum prédio encontrado.</p>';
+}
+function buyBuilding(i){let lvl=S.built[i]||0;let cost=bCost(i,lvl+1);if(S.bal<cost){showPop('💰 Sem CCG','Precisa de '+fmt(cost)+' CCG');return}S.bal-=cost;S.built[i]=lvl+1;render();renderBuildings();showPop('🏢 Prédio melhorado!',''+BUILDINGS[i]+' agora Nv.'+(lvl+1)+' — '+ (lvl+1<=6?'Simples':lvl+1<=13?'Médio':'Gigante Dourado!'))}
+function renderBiz(){
+ let q=(document.getElementById('searchBiz').value||'').toLowerCase();
+ document.getElementById('bizGrid').innerHTML=BIZ.map((b,i)=>{
+   let lvl=(S.biz&&S.biz[i])||0;if(q&&!b.toLowerCase().includes(q))return '';
+   return '<div class="item"><span class="badge">Negócio '+(i+1)+'/99</span><h3>'+b+'</h3><p>Nv.'+lvl+' • +'+fmt(bizInc(i,Math.max(1,lvl)))+'/h passivo</p><button class="btn2" onclick="buyBiz('+i+')">Abrir / Melhorar — '+fmt(bizCost(i,lvl+1))+' CCG</button></div>';
+ }).join('');
+}
+function buyBiz(i){let lvl=S.biz[i]||0;let cost=bizCost(i,lvl+1);if(S.bal<cost){showPop('💰 Sem CCG','Precisa de '+fmt(cost)+' CCG');return}S.bal-=cost;S.biz[i]=lvl+1;render();renderBiz();showPop('💼 Negócio melhorado!',''+BIZ[i]+' Nv.'+(lvl+1)+' gerando renda sem você tocar!')}
+function renderSkins(){
+ document.getElementById('skinGrid').innerHTML=SKINS.map((s,i)=>'<div class="item"><div style="font-size:50px;text-align:center">'+s[1]+'</div><h3 style="text-align:center">'+s[0]+'</h3><p style="text-align:center">Desbloqueia com '+fmt(s[2])+' CCG/h</p><button class="btn2" onclick="pickSkin('+i+',\''+s[1]+'\')">Usar esta skin</button></div>').join('');
+}
+function pickSkin(i,emo){if(S.perH<SKINS[i][2]){showPop('🔒 Bloqueada','Precisa de '+fmt(SKINS[i][2])+' CCG/h pra desbloquear '+SKINS[i][0]);return}document.getElementById('cat').textContent=emo;showPop('😺 Skin aplicada!','Agora seu gato é '+SKINS[i][0]+'!')}
+// Tasks
+const TASKS=["Entre no jogo","Toque 10x no gato","Construa 1 prédio","Abra 1 negócio","Convide 1 amigo","Colete diário","Suba Nv.2 da cidade","Melhore gato 3x","Tenha 100 pop","Tenha 1000 CCG/h","Crie um clã","Ataque o chefe","Use uma skin","Limpe 1 lote","Construa 5 prédios","Abra 5 negócios","Chegue em Ouro","Tenha 1000 pop","Tenha 5000 CCG","Jogue 5 min","Volte amanhã","Compartilhe CRYPY","Seja Master"];
+function renderTasks(){document.getElementById('taskList').innerHTML=TASKS.map((t,i)=>'<div class="item" style="display:flex;justify-content:space-between;align-items:center"><span>'+(i+1)+'. '+t+' — +'+fmt(100*(i+1))+' CCG</span><button class="btn2" onclick="doTask('+i+','+(100*(i+1))+')">Fazer</button></div>').join('')}
+function doTask(i,rew){S.bal+=rew;render();showPop('🎯 Tarefa feita!','+'+fmt(rew)+' CCG — '+TASKS[i])}
+// Nav
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(b.dataset.t).classList.add('active')});
+document.getElementById('flagSel').innerHTML=Array.from({length:33},(_,i)=>'<option>🏳️ Bandeira '+(i+1)+'</option>').join('');
+// Offline popup on load
+let away=Math.floor((Date.now()-S.last)/1000);if(away>20&&S.perH>0){setTimeout(()=>showPop('💰 Você ganhou enquanto estava fora!','+'+fmt(Math.round(S.perH*away/3600))+' CCG em '+away+'s offline. Clique em Coletar!'),800)}
+S.last=Date.now();
+// Patch upgrade to use pendingLvl
+let origUpgrade=upgradeLot;
+upgradeLot=function(i){let l=S.lots[i];if(!l)return;if(l.lvl>=20){showPop('👑 Máximo!','Nv.20!');return}let cost=bCost(l.b,l.lvl+1);if(S.bal<cost){showPop('💰 Sem CCG','Precisa de '+fmt(cost)+' CCG');return}S.bal-=cost;l.pendingLvl=l.lvl+1;l.building=true;l.t=5;render();renderLots();showPop('🏗️ Melhorando!','Andaime + 5s. Depois vira Nv.'+l.pendingLvl);};
+
+render();renderLots();renderBuildings();renderBiz();renderSkins();renderTasks();
+</script><script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body></html>

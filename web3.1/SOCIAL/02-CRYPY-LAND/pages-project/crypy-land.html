@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRYPY-LAND</title>
+<style>
+:root{--bg:#dff3e6;--panel:rgba(255,255,255,.9);--tx:#0f2d1a;--mut:#46644f;--ac:#12a150;--acx:#fff;--bd:rgba(18,161,80,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#06140b;--panel:rgba(5,20,11,.88);--tx:#d8ffe4;--mut:#8dbd9b;--ac:#39ff14;--acx:#03110a;--bd:rgba(57,255,20,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#06140b;--panel:rgba(5,20,11,.88);--tx:#d8ffe4;--mut:#8dbd9b;--ac:#39ff14;--acx:#03110a;--bd:rgba(57,255,20,.4)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+#c{position:fixed;inset:0}#c canvas{display:block;touch-action:none}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--panel);border-bottom:1px solid var(--bd);font-size:14px;backdrop-filter:blur(6px)}
+#hud .logo{font-weight:800;letter-spacing:.5px;color:var(--ac)}
+#hud b{font-variant-numeric:tabular-nums}
+.bt{margin-left:auto;display:flex;gap:6px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--tx);padding:6px 11px;min-height:34px}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#bot{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box;display:grid;gap:8px}
+#baby,#panel{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;backdrop-filter:blur(6px)}
+#baby{color:var(--mut)}
+#panel{display:grid;gap:6px}
+#panel small{color:var(--mut)}
+#act{background:var(--ac);color:var(--acx);border:0;font-weight:700;padding:10px 14px;min-height:44px}
+#act:disabled{opacity:.5;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div id="c"></div>
+<div id="hud">
+  <span class="logo">🌍 CRYPY-LAND</span>
+  <span>🪙 <b id="s">0</b> CCG</span>
+  <span>⚡ <b id="inc">0</b>/s</span>
+  <span>🗺️ <b id="nl">0</b>/100</span>
+  <span>🎯 <b id="ms">0</b>/4</span>
+  <span class="bt"><button id="zi" aria-label="Aproximar">＋</button><button id="zo" aria-label="Afastar">－</button><button id="rs" aria-label="Reiniciar jogo">↺</button></span>
+</div>
+<div id="bot"><div id="baby"></div><div id="panel"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const DIST=[["Centro",2500,14,"#8b5cf6"],["Residencial",900,5,"#22c55e"],["Praia",1600,9,"#06b6d4"],["Indústria",1200,8,"#f59e0b"],["Tech",2000,12,"#ec4899"]];
+const UC=[0,400,1000,2500],MUL=[0,.6,2,5],NAMES=["Terreno","Casa","Prédio","Torre"];
+let st={s:10000,o:{},m:[]};
+try{const r=localStorage.getItem('crypy_v1');if(r){const p=JSON.parse(r);if(p&&typeof p.s==='number')st=Object.assign(st,p)}}catch(e){}
+const save=()=>{try{localStorage.setItem('crypy_v1',JSON.stringify(st))}catch(e){}};
+const lots=[];
+for(let i=0;i<100;i++){const d=DIST[Math.floor(i/20)];lots.push({i,d,x:(i%10-4.5)*10,z:(Math.floor(i/10)-4.5)*10,price:Math.round(d[1]*(.85+((i*37)%40)/100))})}
+const owned=i=>st.o[i]!==undefined;
+let inc=0,sel=-1;
+const recalc=()=>{inc=0;for(const k in st.o)inc+=lots[k].d[2]*MUL[st.o[k]]};
+
+/* ---------- cena 3D ---------- */
+if(typeof THREE==='undefined'){$('baby').textContent='Não foi possível carregar o motor 3D. Verifique a internet e recarregue.'}
+const sky=dark?0x06142a:0x9fd8ff;
+const scene=new THREE.Scene();scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,130,280);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,500);
+const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(innerWidth,innerHeight);$('c').appendChild(rd.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x4a7a55,dark?.8:1.1));
+const sun=new THREE.DirectionalLight(0xffffff,dark?.6:.9);sun.position.set(40,80,30);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),new THREE.MeshLambertMaterial({color:dark?0x0b2a16:0x7ed957}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const street=new THREE.Mesh(new THREE.PlaneGeometry(104,104),new THREE.MeshLambertMaterial({color:0x3a3f45}));street.rotation.x=-Math.PI/2;street.position.y=.03;scene.add(street);
+
+const tiles=[],bg=[];
+lots.forEach(l=>{
+  const m=new THREE.Mesh(new THREE.BoxGeometry(8,1,8),new THREE.MeshLambertMaterial({color:0xffffff}));
+  m.position.set(l.x,.5,l.z);scene.add(m);tiles.push(m);
+  const g=new THREE.Group();g.position.set(l.x,1,l.z);scene.add(g);bg.push(g);
+});
+function paint(i){const c=new THREE.Color(lots[i].d[3]);if(!owned(i))c.lerp(new THREE.Color(0x8a8f94),.6);tiles[i].material.color=c}
+function build(i){
+  const g=bg[i];while(g.children.length)g.remove(g.children[0]);
+  const L=st.o[i];if(!L)return;
+  const M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0});
+  const add=(geo,mat,y)=>{const m=new THREE.Mesh(geo,mat);m.position.y=y;g.add(m);return m};
+  if(L===1){add(new THREE.BoxGeometry(4,3,4),M(0xfff4e0),1.5);const r=add(new THREE.ConeGeometry(3.3,2,4),M(0xd9534f),4);r.rotation.y=Math.PI/4}
+  if(L===2){add(new THREE.BoxGeometry(4.6,8,4.6),M(0x9fb4c8),4);add(new THREE.BoxGeometry(5,.6,5),M(0x39ff14,0x1a8a0a),8.3)}
+  if(L===3){add(new THREE.BoxGeometry(4,14,4),M(0x2b3440),7);add(new THREE.BoxGeometry(4.2,.8,4.2),M(0x39ff14,0x39ff14),14.4);add(new THREE.CylinderGeometry(.1,.1,4),M(0xcccccc),16.8)}
+}
+const marker=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(8.6,1.6,8.6)),new THREE.LineBasicMaterial({color:0xffee00}));marker.visible=false;scene.add(marker);
+
+/* BABY, o robô guardião da cidade */
+const baby=new THREE.Group(),bm=new THREE.MeshLambertMaterial({color:0x1b1f24});
+baby.add(new THREE.Mesh(new THREE.SphereGeometry(2,24,16),bm));
+const vis=new THREE.Mesh(new THREE.BoxGeometry(2.8,1,.6),new THREE.MeshBasicMaterial({color:0x39ff14}));vis.position.set(0,.2,1.7);baby.add(vis);
+const bd=new THREE.Mesh(new THREE.SphereGeometry(1.4,20,14),bm);bd.position.y=-2.6;baby.add(bd);
+const an=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,1.8),bm);an.position.y=2.8;baby.add(an);
+baby.position.set(0,26,0);scene.add(baby);
+
+/* ---------- câmera orbital ---------- */
+let th=Math.PI/4,ph=1,dist=115;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function upd(){cam.position.set(dist*Math.sin(ph)*Math.sin(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0)}
+const el=rd.domElement;let drag=null,moved=0;
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);th-=dx*.007;ph=clamp(ph-dy*.006,.35,1.45);drag={x:e.clientX,y:e.clientY};upd()});
+el.addEventListener('pointerup',e=>{if(drag&&moved<6)pick(e);drag=null});
+el.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.1,40,200);upd()},{passive:false});
+$('zi').onclick=()=>{dist=clamp(dist-15,40,200);upd()};
+$('zo').onclick=()=>{dist=clamp(dist+15,40,200);upd()};
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight)});
+
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+function pick(e){
+  v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam);
+  const hit=ray.intersectObjects([...tiles,...bg],true)[0];if(!hit)return;
+  const c=Math.round(hit.point.x/10+4.5),r=Math.round(hit.point.z/10+4.5);
+  if(c<0||c>9||r<0||r>9)return;
+  sel=r*10+c;marker.position.set(lots[sel].x,.8,lots[sel].z);marker.visible=true;panel();
+}
+
+/* ---------- jogo ---------- */
+const say=t=>{$('baby').textContent='🤖 BABY: '+t};
+function panel(){
+  const p=$('panel');
+  if(sel<0){p.innerHTML='<b>Toque em um terreno</b><small>Arraste para girar a câmera. CCG é moeda fictícia: este jogo é uma simulação, sem blockchain real.</small>';return}
+  const l=lots[sel],L=st.o[sel];
+  let h='<b>Lote '+(l.i+1)+' — '+l.d[0]+'</b>';
+  if(L===undefined)h+='<span>Terreno livre por '+fmt(l.price)+' CCG</span><button id="act">Comprar terreno</button>';
+  else{h+='<span>'+NAMES[L]+' · renda '+(l.d[2]*MUL[L]).toFixed(1)+' CCG/s</span>';
+    h+=L<3?'<button id="act">'+(L?'Melhorar':'Construir')+' '+NAMES[L+1]+' por '+fmt(UC[L+1])+' CCG</button>':'<small>Nível máximo: Torre.</small>'}
+  p.innerHTML=h;const a=$('act');if(a)a.onclick=act;
+}
+function act(){
+  const i=sel,l=lots[i],L=st.o[i],cost=L===undefined?l.price:UC[L+1];
+  if(st.s<cost){say('Saldo insuficiente. Faltam '+fmt(cost-st.s)+' CCG; deixe a renda trabalhar.');return}
+  st.s-=cost;st.o[i]=L===undefined?0:L+1;
+  paint(i);build(i);recalc();panel();hud();checkM();save();
+  say(L===undefined?'Terreno seu! Agora construa uma casa para gerar renda.':NAMES[st.o[i]]+' pronta. Renda total: '+inc.toFixed(1)+' CCG/s.');
+}
+const MS=[["Comprar 1 terreno",()=>Object.keys(st.o).length>=1],["Construir 3 imóveis",()=>Object.values(st.o).filter(v=>v>0).length>=3],["Ter 6 terrenos",()=>Object.keys(st.o).length>=6],["Ter uma Torre",()=>Object.values(st.o).includes(3)]];
+function checkM(){MS.forEach((m,j)=>{if(!st.m.includes(j)&&m[1]()){st.m.push(j);st.s+=500;say('Missão cumprida: '+m[0]+'. Bônus de 500 CCG!')}})}
+function hud(){$('s').textContent=fmt(st.s);$('inc').textContent=inc.toFixed(1);$('nl').textContent=Object.keys(st.o).length;$('ms').textContent=st.m.length}
+let rsArm=0;
+$('rs').onclick=()=>{
+  if(!rsArm){rsArm=1;$('rs').textContent='Apagar tudo?';setTimeout(()=>{rsArm=0;$('rs').textContent='↺'},3000);return}
+  st={s:10000,o:{},m:[]};save();lots.forEach(l=>{paint(l.i);build(l.i)});recalc();sel=-1;marker.visible=false;panel();hud();say('Cidade reiniciada. Vamos construir de novo!');rsArm=0;$('rs').textContent='↺';
+};
+
+lots.forEach(l=>{paint(l.i);build(l.i)});recalc();checkM();panel();hud();upd();
+say(Object.keys(st.o).length?'Bem-vindo de volta! Sua cidade continua rendendo.':'Bem-vindo ao CRYPY-LAND! Toque em um terreno e compre o primeiro.');
+let last=performance.now(),acc=0,sv=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+(function loop(t){
+  const dt=Math.min(.1,(t-last)/1000);last=t;st.s+=inc*dt;acc+=dt;sv+=dt;
+  baby.position.y=26+Math.sin(t/600);baby.rotation.y=t/2500;
+  if(acc>.25){acc=0;hud();checkM()}
+  if(sv>5){sv=0;save()}
+  rd.render(scene,cam);requestAnimationFrame(loop);
+})(performance.now());
+</script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body>
+</html>
