@@ -101,7 +101,7 @@ def main():
             marker = SUB + "/index.html"
             if marker not in html:
                 link = '<div style="padding:12px;text-align:center"><a href="' + marker + '" style="color:#00ff88">Novas fotos e vídeos da Árvore da Vida</a></div>'
-                html = re.sub(r"(<main\\b[^>]*>)", lambda m: m.group(1) + link, html, count=1, flags=re.I)
+                html = re.sub(r"(<main\b[^>]*>)", lambda m: m.group(1) + link, html, count=1, flags=re.I)
                 wallpaper.write_text(html, encoding="utf-8")
         print("Local import ready; review git diff and push.")
 
