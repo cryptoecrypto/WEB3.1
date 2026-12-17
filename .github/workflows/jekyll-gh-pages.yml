@@ -485,6 +485,31 @@ jobs:
           test -s _site/assets/crypy-entry-coin.jpg
           grep -Fq "location.replace('./home.html')" _site/index.html
           grep -Fq 'const rgbCatalogue=' _site/home.html
+      - name: Optimize mobile HOME startup
+        run: |
+          sudo python3 - <<'PY'
+          from pathlib import Path
+          import re, hashlib
+          home = Path('_site/home.html')
+          page = home.read_text(encoding='utf-8')
+          modules = list(re.finditer(r'<script type="module">([\s\S]*?)</script\s*>', page))
+          heavy = [m for m in modules if len(m[1]) > 500000]
+          assert len(heavy) == 2, 'Unexpected HOME modules'
+          for m in reversed(heavy):
+              raw = m[1].encode('utf-8')
+              name = 'home-mobile-' + hashlib.sha256(raw).hexdigest()[:16] + '.js'
+              (home.parent / 'assets' / name).write_bytes(raw)
+              loader = """<script type="module">
+          const launch=()=>import('./assets/NAME').catch(e=>console.error('HOME module',e));
+          if(matchMedia('(max-width: 900px), (pointer: coarse)').matches){
+            const start=()=>setTimeout(launch,1500);
+            if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+          }else launch();
+          </script>""".replace('NAME',name)
+              page = page[:m.start()] + loader + page[m.end():]
+          home.write_text(page,encoding='utf-8')
+          assert home.stat().st_size < 6000000
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
