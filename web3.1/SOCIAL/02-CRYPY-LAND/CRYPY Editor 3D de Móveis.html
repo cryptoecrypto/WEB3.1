@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRYPY Editor 3D de Móveis</title>
+<style>
+:root{--bg:#dff3e6;--pn:rgba(255,255,255,.92);--tx:#10301a;--mu:#52705c;--ac:#12a150;--ax:#fff;--bd:rgba(18,161,80,.4);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#06140b;--pn:rgba(5,20,11,.9);--tx:#d8ffe4;--mu:#8dbd9b;--ac:#39ff14;--ax:#03110a;--bd:rgba(57,255,20,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#06140b;--pn:rgba(5,20,11,.9);--tx:#d8ffe4;--mu:#8dbd9b;--ac:#39ff14;--ax:#03110a;--bd:rgba(57,255,20,.4)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+#c{position:fixed;inset:0}#c canvas{display:block;touch-action:none}
+.pn{background:var(--pn);border:1px solid var(--bd);backdrop-filter:blur(6px)}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-width:0 0 1px;font-size:14px}
+#top .sp{flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--tx);padding:6px 10px;min-height:40px}
+button.p{background:var(--ac);color:var(--ax);border:0;font-weight:700}
+button.on{background:var(--ac);color:var(--ax);border-color:var(--ac)}
+button:disabled{opacity:.45}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#ms{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:10px;right:10px;font-size:13px;text-align:center;pointer-events:none;color:var(--tx);text-shadow:0 0 6px var(--bg),0 0 6px var(--bg)}
+#zm{position:fixed;right:10px;top:50%;display:grid;gap:6px;transform:translateY(-50%)}
+#zm button{width:42px;padding:0}
+#bot{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);display:grid;gap:0}
+#bot>div{padding:8px 10px}
+#sel,#pnl{border-width:1px 0 0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#cards{display:flex;gap:8px;overflow-x:auto;border-width:1px 0 0;padding-bottom:10px}
+.cd{flex:0 0 auto;min-width:92px;text-align:center;padding:6px 8px;font-size:12px}
+.cd span{display:block;font-size:24px}.cd small{color:var(--mu)}
+.sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid var(--bd)}
+.hid{display:none!important}
+h4{margin:0;font-size:13px}
+</style>
+</head>
+<body>
+<div id="c"></div>
+<div id="top" class="pn"><b>🛠️ Editor 3D</b><span>🪙 <b id="mn">0</b> CCG</span><span class="sp"></span><button id="bu" aria-label="Desfazer">↶</button><button id="bt" aria-label="Terreno e ambiente">⚙️</button><button id="bc" aria-label="Limpar tudo">🗑️</button></div>
+<div id="ms"></div>
+<div id="zm"><button id="zi" class="pn" aria-label="Aproximar">＋</button><button id="zo" class="pn" aria-label="Afastar">－</button></div>
+<div id="bot">
+  <div id="pnl" class="pn hid">
+    <div class="row"><h4>Terreno</h4><span id="szs" class="row"></span></div>
+    <div class="row" style="margin-top:6px"><h4>Piso</h4><span id="fls" class="row"></span></div>
+    <div class="row" style="margin-top:6px"><h4>Paredes</h4><span id="wls" class="row"></span><button id="tw">Mostrar</button><button id="tn">Noite</button></div>
+  </div>
+  <div id="sel" class="pn hid">
+    <div class="row"><h4 id="sn"></h4><span class="sp" style="flex:1"></span><button id="sr" aria-label="Girar 90 graus">↻ Girar</button><button id="sd">⧉</button><button id="sx">🗑️</button><button id="sc" aria-label="Fechar">✕</button></div>
+    <div class="row" id="scol" style="margin-top:6px"></div>
+  </div>
+  <div id="pl" class="pn hid"><div class="row"><span id="pt" style="flex:1;font-size:13px"></span><button id="pr">↻ Girar</button><button id="pc">Parar</button></div><div class="row" id="pcol" style="margin-top:6px"></div></div>
+  <div id="tabs" class="pn row"></div>
+  <div id="cards" class="pn"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString('pt-BR');
+const dark0=matchMedia('(prefers-color-scheme: dark)').matches;
+const CATN=['Sala','Quarto','Cozinha','Decoração','Estrutura'];
+const lg=(w,d,h,t,c)=>[[1,1],[-1,1],[1,-1],[-1,-1]].map(a=>['b',[t,h,t,a[0]*(w/2-t/2),h/2,a[1]*(d/2-t/2),c]]);
+const B=(a,c)=>['b',a,c],C=(a,c)=>['c',a,c];
+/* nome, categoria, largura, profundidade, preço, cor padrão, ícone, partes */
+const CAT=[
+['Sofá',0,2.2,.9,800,'#4a7fb5','🛋️',[B([2.2,.45,.9,0,.225,0],'m'),B([2.2,.5,.25,0,.7,-.325],'m'),B([.25,.6,.9,-.975,.3,0],'m'),B([.25,.6,.9,.975,.3,0],'m')]],
+['Poltrona',0,.9,.9,450,'#b5654a','💺',[B([.9,.45,.9,0,.225,0],'m'),B([.9,.5,.2,0,.7,-.35],'m'),B([.15,.6,.9,-.375,.3,0],'m'),B([.15,.6,.9,.375,.3,0],'m')]],
+['Mesa de centro',0,1.2,.7,250,'#8b5a2b','☕',[B([1.2,.08,.7,0,.4,0],'m'),...lg(1.2,.7,.4,.08,'m')]],
+['TV com rack',0,1.6,.5,900,'#6b4a2f','📺',[B([1.6,.4,.5,0,.2,0],'m'),B([1.3,.75,.06,0,.8,0],0x111111),B([.5,.05,.2,0,.42,0],0x222222)]],
+['Estante',0,1.2,.4,500,'#a0724a','📚',[B([1.2,1.8,.4,0,.9,0],'m'),B([1.1,.04,.38,0,.4,.01],0xe8e0d0),B([1.1,.04,.38,0,.9,.01],0xe8e0d0),B([1.1,.04,.38,0,1.4,.01],0xe8e0d0)]],
+['Tapete',0,2,1.4,200,'#c0504d','🟥',[B([2,.03,1.4,0,.015,0],'m')]],
+['Cama casal',1,1.6,2,1200,'#7d5fa8','🛏️',[B([1.6,.4,2,0,.2,0],'m'),B([1.5,.2,1.9,0,.5,.02],0xf2f2f2),B([.5,.12,.3,-.4,.66,-.75],0xffffff),B([.5,.12,.3,.4,.66,-.75],0xffffff),B([1.6,.9,.1,0,.6,-1],'m')]],
+['Guarda-roupa',1,1.4,.6,950,'#c9a77a','🚪',[B([1.4,2.1,.6,0,1.05,0],'m'),B([.04,.3,.04,-.08,1,.32],0x222222),B([.04,.3,.04,.08,1,.32],0x222222)]],
+['Criado-mudo',1,.5,.5,200,'#a0724a','🗄️',[B([.5,.5,.5,0,.25,0],'m'),B([.2,.03,.03,0,.35,.26],0x222222)]],
+['Mesa de jantar',2,1.6,.9,700,'#8b5a2b','🍽️',[B([1.6,.08,.9,0,.75,0],'m'),...lg(1.6,.9,.75,.1,'m')]],
+['Cadeira',2,.5,.5,150,'#a0724a','🪑',[B([.5,.06,.5,0,.45,0],'m'),B([.5,.5,.06,0,.72,-.22],'m'),...lg(.5,.5,.45,.05,'m')]],
+['Geladeira',2,.8,.7,1100,'#e6e9ee','🧊',[B([.8,1.8,.7,0,.9,0],'m'),B([.03,.5,.03,.3,1.2,.37],0x888888),B([.7,.02,.02,0,1.05,.355],0x999999)]],
+['Fogão',2,.8,.7,600,'#d8d8d8','🔥',[B([.8,.9,.7,0,.45,0],'m'),C([.1,.1,.02,-.2,.91,-.15],0x111111),C([.1,.1,.02,.2,.91,-.15],0x111111),C([.1,.1,.02,-.2,.91,.15],0x111111),C([.1,.1,.02,.2,.91,.15],0x111111),B([.6,.3,.02,0,.45,.36],0x222222)]],
+['Pia',2,1.4,.6,650,'#c9c2b8','🚰',[B([1.4,.9,.6,0,.45,0],'m'),B([.5,.03,.35,0,.91,0],0x8fa3ad),C([.02,.02,.3,0,1.05,-.2],0xaaaaaa)]],
+['Planta',3,.6,.6,120,'#2e8b3a','🪴',[C([.2,.16,.35,0,.175,0],0x8b5a2b),C([.05,.35,.7,0,.7,0],'m')]],
+['Luminária',3,.4,.4,300,'#ffd27a','💡',[C([.15,.18,.05,0,.025,0],0x333333),C([.03,.03,1.5,0,.8,0],0x333333),C([.12,.22,.3,0,1.6,0],'m')]],
+['Parede',4,2,.2,150,'#d8d2c8','🧱',[B([2,2.5,.2,0,1.25,0],'m')]]
+];
+const FLAT=5,LAMP=15,BUDGET=20000;
+const FLS=['#d9c3a0','#b08a5a','#cfd6d9','#8a8f94','#e8e0d0','#6f9a6f'],WLS=['#e8e4dc','#cfe3f0','#f0d9d2','#d9e8d2','#bdb6c9','#f5f5f5'],COLS=['#ffffff','#d9d2c3','#8b5a2b','#4a7fb5','#2e8b3a','#c0504d','#ffd27a','#333333'];
+
+let S=12,fl=FLS[0],wl=WLS[0],wa=true,nt=dark0,items=[],sel=null,hist=[],mode=null,gh=null,ghR=0,ghC=null,tabC=0,msgT=0;
+const money=()=>BUDGET-items.reduce((a,i)=>a+CAT[i.t][4],0);
+const say=t=>{$('ms').textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>{$('ms').textContent=''},3500)};
+const snapJ=()=>JSON.stringify({S,fl,wl,wa,nt,it:items.map(i=>({t:i.t,x:i.x,z:i.z,r:i.r,c:i.c}))});
+const store=()=>{try{localStorage.setItem('crypy_edit_v1',snapJ())}catch(e){}};
+
+/* ---------- cena ---------- */
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,300);
+const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.setSize(innerWidth,innerHeight);$('c').appendChild(rd.domElement);
+const hemi=new THREE.HemisphereLight(0xffffff,0x6a8a6a,1),sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(8,16,6);scene.add(hemi,sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshLambertMaterial({color:0x7ed957}));ground.rotation.x=-Math.PI/2;ground.position.y=-.21;scene.add(ground);
+let lot=null;
+function lighting(){const sky=nt?0x07101f:0x9fd8ff;scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,60,160);hemi.intensity=nt?.35:1;sun.intensity=nt?.15:.8;ground.material.color.setHex(nt?0x0c2a16:0x7ed957);items.forEach(i=>night(i.g));$('tn').classList.toggle('on',nt)}
+function night(g){g.traverse(o=>{if(o.isLight)o.intensity=nt?1.4:0})}
+function buildLot(){if(lot)scene.remove(lot);lot=new THREE.Group();
+  const f=new THREE.Mesh(new THREE.BoxGeometry(S,.2,S),new THREE.MeshLambertMaterial({color:fl}));f.position.y=-.1;lot.add(f);
+  const gr=new THREE.GridHelper(S,S*2,0x000000,0x000000);gr.position.y=.005;gr.material.opacity=.12;gr.material.transparent=true;lot.add(gr);
+  if(wa){const wm=new THREE.MeshLambertMaterial({color:wl,transparent:true,opacity:.35});
+    const a=new THREE.Mesh(new THREE.BoxGeometry(S+.2,2.8,.2),wm);a.position.set(-.1,1.4,-S/2-.1);const b=new THREE.Mesh(new THREE.BoxGeometry(.2,2.8,S),wm);b.position.set(-S/2-.1,1.4,0);lot.add(a,b)}
+  scene.add(lot);dist=Math.max(dist,S*1.2)}
+
+/* ---------- móveis ---------- */
+function mk(t,col){const T=CAT[t],g=new THREE.Group(),mm=new THREE.MeshLambertMaterial({color:col});
+  T[7].forEach(p=>{const a=p[1],geo=p[0]==='b'?new THREE.BoxGeometry(a[0],a[1],a[2]):new THREE.CylinderGeometry(a[0],a[1],a[2],16);
+    const m=new THREE.Mesh(geo,p[2]==='m'?mm:new THREE.MeshLambertMaterial({color:p[2]}));m.position.set(a[3],a[4],a[5]);g.add(m)});
+  if(t===LAMP){const l=new THREE.PointLight(0xffd9a0,0,8);l.position.y=1.5;g.add(l)}
+  g.userData.main=mm;return g}
+const tint=(g,h)=>g.traverse(o=>{if(o.material&&o.material.emissive)o.material.emissive.setHex(h)});
+const fp=(t,r)=>r%2?[CAT[t][3],CAT[t][2]]:[CAT[t][2],CAT[t][3]];
+function valid(t,r,x,z,ig){const [w,d]=fp(t,r);if(Math.abs(x)+w/2>S/2+1e-6||Math.abs(z)+d/2>S/2+1e-6)return false;
+  for(const o of items){if(o===ig)continue;const [ow,od]=fp(o.t,o.r);if(Math.abs(x-o.x)<(w+ow)/2-1e-3&&Math.abs(z-o.z)<(d+od)/2-1e-3&&((t===FLAT)===(o.t===FLAT)))return false}return true}
+function put(i){i.g.position.set(i.x,0,i.z);i.g.rotation.y=i.r*Math.PI/2}
+function add(t,x,z,r,c){const i={t,x,z,r,c,g:mk(t,c)};put(i);night(i.g);scene.add(i.g);items.push(i);return i}
+function clearAll(){items.forEach(i=>scene.remove(i.g));items=[];setSel(null)}
+function load(j){const d=JSON.parse(j);clearAll();S=d.S;fl=d.fl;wl=d.wl;wa=d.wa;nt=d.nt;buildLot();d.it.forEach(o=>add(o.t,o.x,o.z,o.r,o.c));lighting();ui()}
+const push=()=>{hist.push(snapJ());if(hist.length>40)hist.shift()};
+
+/* ---------- câmera e ponteiro ---------- */
+let th=-.7,ph=1,dist=S*1.6;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+function upd(){cam.position.set(dist*Math.sin(ph)*Math.sin(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.cos(th));cam.lookAt(0,.5,0)}
+const pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),ray=new THREE.Raycaster(),v2=new THREE.Vector2(),hp=new THREE.Vector3();
+const setRay=e=>{v2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(v2,cam)};
+const fpt=e=>{setRay(e);return ray.ray.intersectPlane(pl,hp)?hp:null};
+function pick(e){setRay(e);const h=ray.intersectObjects(items.map(i=>i.g),true)[0];if(!h)return null;let o=h.object;while(o){const f=items.find(i=>i.g===o);if(f)return f;o=o.parent}return null}
+const snap=v=>Math.round(v*2)/2;
+const el=rd.domElement,ptr=new Map();let drag=null,moved=0,pd=0,idrag=null;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptr.size===2){pd=0;idrag=null;return}
+  drag={x:e.clientX,y:e.clientY};moved=0;
+  if(mode==='place')moveGhost(e);
+  else if(sel&&pick(e)===sel){const p=fpt(e);if(p)idrag={ox:sel.x-p.x,oz:sel.z-p.z,x0:sel.x,z0:sel.z,pushed:false}}});
+el.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);
+  if(!o){if(mode==='place')moveGhost(e);return}
+  o.x=e.clientX;o.y=e.clientY;
+  if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)dist=cl(dist*pd/d,4,90);pd=d;upd();return}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);drag={x:e.clientX,y:e.clientY};
+  if(idrag){if(moved<4)return;const p=fpt(e);if(!p)return;if(!idrag.pushed){push();idrag.pushed=true}
+    sel.x=snap(p.x+idrag.ox);sel.z=snap(p.z+idrag.oz);put(sel);tint(sel.g,valid(sel.t,sel.r,sel.x,sel.z,sel)?0x1a5a1a:0x700000);return}
+  if(mode==='place'&&moved<6)return;
+  th-=dx*.007;ph=cl(ph-dy*.006,.25,1.5);upd()});
+el.addEventListener('pointerup',e=>{ptr.delete(e.pointerId);if(ptr.size<2)pd=0;
+  if(idrag){if(!valid(sel.t,sel.r,sel.x,sel.z,sel)){sel.x=idrag.x0;sel.z=idrag.z0;put(sel);say('Posição ocupada ou fora do terreno.')}tint(sel.g,0x1a5a1a);idrag=null;store();drag=null;return}
+  if(drag&&moved<6){if(mode==='place')placeAt(e);else setSel(pick(e))}drag=null});
+el.addEventListener('wheel',e=>{e.preventDefault();dist=cl(dist+e.deltaY*.03,4,90);upd()},{passive:false});
+$('zi').onclick=()=>{dist=cl(dist-3,4,90);upd()};$('zo').onclick=()=>{dist=cl(dist+3,4,90);upd()};
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rd.setSize(innerWidth,innerHeight)});
+
+/* ---------- colocar, selecionar, editar ---------- */
+function startPlace(t){setSel(null);stopPlace();mode='place';ghR=0;ghC=CAT[t][5];gh={t,x:0,z:0,g:mk(t,ghC)};gh.g.traverse(o=>{if(o.material){o.material.transparent=true;o.material.opacity=.7}});gh.g.traverse(o=>{if(o.isLight)o.intensity=0});scene.add(gh.g);ghUp();ui();say('Toque no piso para posicionar. Arraste para girar a câmera.')}
+function stopPlace(){if(gh)scene.remove(gh.g);gh=null;mode=null;ui()}
+function ghUp(){gh.g.position.set(gh.x,0,gh.z);gh.g.rotation.y=ghR*Math.PI/2;tint(gh.g,valid(gh.t,ghR,gh.x,gh.z)&&money()>=CAT[gh.t][4]?0x0a5a0a:0x700000)}
+function moveGhost(e){const p=fpt(e);if(!p||!gh)return;gh.x=snap(p.x);gh.z=snap(p.z);ghUp()}
+function placeAt(e){moveGhost(e);const T=CAT[gh.t];
+  if(money()<T[4]){say('Saldo insuficiente para '+T[0]+'.');return}
+  if(!valid(gh.t,ghR,gh.x,gh.z)){say('Aqui não cabe: ocupado ou fora do terreno.');return}
+  push();add(gh.t,gh.x,gh.z,ghR,ghC);store();ui()}
+function setSel(i){if(sel)tint(sel.g,0);sel=i;if(sel)tint(sel.g,0x1a5a1a);ui()}
+function rot(){if(gh){ghR=(ghR+1)%4;ghUp();return}if(!sel)return;const r=(sel.r+1)%4;if(!valid(sel.t,r,sel.x,sel.z,sel)){say('Não há espaço para girar aqui.');return}push();sel.r=r;put(sel);store()}
+function dup(){if(!sel)return;const T=CAT[sel.t];if(money()<T[4]){say('Saldo insuficiente.');return}
+  for(const [dx,dz] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1],[2,0],[0,2]]){const x=sel.x+dx*(CAT[sel.t][2]>1?CAT[sel.t][2]:1),z=sel.z+dz;if(valid(sel.t,sel.r,x,z)){push();setSel(add(sel.t,x,z,sel.r,'#'+sel.g.userData.main.color.getHexString()));store();return}}say('Sem espaço livre ao lado.')}
+function del(){if(!sel)return;push();scene.remove(sel.g);items=items.filter(i=>i!==sel);sel=null;store();ui()}
+function recolor(c){if(gh){ghC=c;gh.g.userData.main.color.set(c);return}if(!sel)return;push();sel.c=c;sel.g.userData.main.color.set(c);store()}
+$('sr').onclick=rot;$('pr').onclick=rot;$('sd').onclick=dup;$('sx').onclick=del;$('sc').onclick=()=>setSel(null);$('pc').onclick=stopPlace;
+$('bu').onclick=()=>{if(!hist.length){say('Nada para desfazer.');return}stopPlace();load(hist.pop());store()};
+let arm=0;$('bc').onclick=()=>{if(!arm){arm=1;$('bc').textContent='Apagar tudo?';setTimeout(()=>{arm=0;$('bc').textContent='🗑️'},3000);return}arm=0;$('bc').textContent='🗑️';push();clearAll();store();ui()};
+$('bt').onclick=()=>$('pnl').classList.toggle('hid');
+$('tw').onclick=()=>{wa=!wa;buildLot();store();ui()};$('tn').onclick=()=>{nt=!nt;lighting();store()};
+
+/* ---------- interface ---------- */
+const swatch=(c,f)=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.setAttribute('aria-label','Cor '+c);b.onclick=()=>f(c);return b};
+function fill(id,list,f){const n=$(id);n.innerHTML='';list.forEach(c=>n.appendChild(swatch(c,f)))}
+function ui(){$('mn').textContent=fmt(money());
+  $('sel').classList.toggle('hid',!sel||!!mode);$('pl').classList.toggle('hid',!mode);
+  if(sel)$('sn').textContent=CAT[sel.t][0];
+  if(mode)$('pt').textContent='Colocando: '+CAT[gh.t][0]+' ('+fmt(CAT[gh.t][4])+' CCG)';
+  $('tw').textContent=wa?'Ocultar':'Mostrar';
+  $('szs').innerHTML='';[8,12,16].forEach(n=>{const b=document.createElement('button');b.textContent=n+'×'+n;b.className=n===S?'on':'';b.onclick=()=>{S=n;items.filter(i=>!valid(i.t,i.r,i.x,i.z,i)).forEach(i=>{scene.remove(i.g);items=items.filter(o=>o!==i)});push();buildLot();store();ui()};$('szs').appendChild(b)});
+  $('tabs').innerHTML='';CATN.forEach((n,k)=>{const b=document.createElement('button');b.textContent=n;b.className=k===tabC?'on':'';b.onclick=()=>{tabC=k;ui()};$('tabs').appendChild(b)});
+  $('cards').innerHTML='';CAT.forEach((T,t)=>{if(T[1]!==tabC)return;const b=document.createElement('button');b.className='cd pn';b.innerHTML='<span>'+T[6]+'</span>'+T[0]+'<br><small>'+fmt(T[4])+' CCG</small>';b.disabled=money()<T[4];b.onclick=()=>startPlace(t);$('cards').appendChild(b)})}
+fill('fls',FLS,c=>{fl=c;buildLot();store()});fill('wls',WLS,c=>{wl=c;buildLot();store()});fill('scol',COLS,recolor);fill('pcol',COLS,recolor);
+
+try{const r=localStorage.getItem('crypy_edit_v1');if(r)load(r);else{buildLot();lighting();ui()}}catch(e){buildLot();lighting();ui()}
+if(!items.length)say('Escolha um móvel embaixo e toque no piso para colocar. Toque em um móvel para editar.');
+upd();
+(function loop(){rd.render(scene,cam);requestAnimationFrame(loop)})();
+</script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body>
+</html>
