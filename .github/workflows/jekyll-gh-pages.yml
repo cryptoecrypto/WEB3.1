@@ -38,6 +38,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /index.html
+            /harmony-bee.html
+            /nano-coração.html
+            /CORE-BEE.html
             /LOGUIN WEB3.1.html
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
@@ -391,6 +394,7 @@ jobs:
         run: |
           test -s _site/index.html
           test -s _site/entrada.html
+          for motor in harmony-bee.html nano-coração.html CORE-BEE.html; do grep -Fq "crypy.flight.v1" "_site/$motor" || exit 1; done
           ! grep -Fq 'id="crypy-entry-style"' _site/index.html
           python3 .github/scripts/prepare-brl-quotes.py _site --verify
       - name: Verify published NANO-BEE and HTML menu paths
