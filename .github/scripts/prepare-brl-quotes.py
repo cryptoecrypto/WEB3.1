@@ -1,4 +1,6 @@
 """Correct legacy BRL panels on the existing Pages publication, not source HTML."""
+import hashlib
+import re
 from html import escape
 from pathlib import Path
 import sys
@@ -105,6 +107,19 @@ def run(root,verify=False):
         file=root/route
         source=file.read_bytes().decode('utf-8')
         if verify:
+            # HOME splits its signed-in modules during the Pages build.
+            if route == 'index.html' and 'id="crypy-home-bundles"' in source:
+                loader = re.search(r'<script type="module" id="crypy-home-bundles">([\s\S]*?)</script>', source)
+                names = re.findall(r'\./assets/(crypy-home-root(?:-beev13)?-([a-f0-9]{16})\.js)', loader[1] if loader else '')
+                if len(names) != 2 or not names[0][0].startswith('crypy-home-root-') or not names[1][0].startswith('crypy-home-root-beev13-'):
+                    raise ValueError('Módulos da HOME não encontrados no carregador de entrada.')
+                if names[0][0].startswith('crypy-home-root-beev13-'):
+                    raise ValueError('Módulo principal da HOME não encontrado.')
+                for name, digest in names:
+                    raw = (root / 'assets' / name).read_bytes()
+                    if hashlib.sha256(raw).hexdigest()[:16] != digest:
+                        raise ValueError('Módulo da HOME não corresponde à versão publicada: ' + name)
+                    source += raw.decode('utf-8')
             if 'data-brl-live-panel' not in source or 'R$ 512.480,00' in source:
                 raise ValueError("Página BRL não corrigida: "+route)
         else:
