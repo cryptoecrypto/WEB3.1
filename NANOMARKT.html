@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY • SEM LAG</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#07090D;color:#E6EDF3;font-family:Inter,Arial}
+#top{background:#0B0E11;border-bottom:1px solid #1E2329;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#top b{font-size:18px}.live{color:#00FF41;font-size:11px;font-weight:bold}
+#wrap{max-width:1400px;margin:0 auto;padding:10px}
+.card{background:#11151B;border:1px solid #1E2329;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.hd{padding:10px 12px;border-bottom:1px solid #1E2329;display:flex;justify-content:space-between;align-items:center}.hd b{font-size:12px;letter-spacing:1px}.hd span{font-size:11px;color:#848E9C}
+.tabs{display:flex;gap:4px;padding:8px 10px;overflow-x:auto}.tab{padding:7px 10px;background:#1E2329;border:none;color:#848E9C;border-radius:20px;font-weight:bold;font-size:11px}.tab.on{background:#F0B90B;color:#000}
+.times{display:flex;gap:4px;padding:0 10px 8px}.time{padding:5px 9px;background:none;border:none;color:#848E9C;font-size:11px}.time.on{color:#fff;background:#2B3139;border-radius:6px}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+#cvMain{height:480px}
+#contador{padding:8px 12px;text-align:center;font-size:13px;background:#000;border-bottom:1px solid #1E2329}#contador b{color:#00FF41}
+.mini{height:110px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+#btns{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}button{padding:10px 16px;border:none;border-radius:20px;background:#F0B90B;color:#000;font-weight:bold}button.sec{background:#2B3139;color:#fff}
+#status{text-align:center;font-size:11px;color:#848E9C;padding:6px}
+#fps{position:fixed;top:8px;right:8px;background:#000;border:1px solid #1E2329;padding:6px 10px;border-radius:20px;font-size:11px;z-index:99}
+</style></head><body>
+<div id="fps">FPS <b id="fpsN" style="color:#00FF41">--</b> • LAG 0</div>
+<div id="top"><div><b>CRYPY • SEM LAG</b> <span class="live">● AO VIVO</span><br><span style="font-size:12px;color:#848E9C" id="simTxt">BTC / USDT</span> <b id="precoTop" style="color:#00FF41;font-size:18px">--</b> <span id="varTop"></span></div><div style="text-align:right"><b style="color:#00FF41">● 23.013 NANOBOOTS • LEVE</b><br><span style="font-size:11px;color:#848E9C">SEM SOMBRA • SEM BRILHO PESADO • 60 FPS</span></div></div>
+<div id="contador">🐝 <b>23.013</b> NANOBOOTS • AGORA LEVE • <span id="adaptTxt" style="color:#00FF41">AGUARDANDO CONEXÃO...</span> • <span id="perfTxt">MODO: ULTRA LEVE</span></div>
+
+<div id="wrap">
+<div class="card">
+<div class="hd"><b>1 • PREÇO • NANOBOOTS • SEM LAG</b><span id="apiStatus">● CONECTANDO...</span></div>
+<div class="tabs"><button class="tab on" data-s="BTCUSDT">BTC</button><button class="tab" data-s="ETHUSDT">ETH</button><button class="tab" data-s="USDCUSDT">USDT</button><button class="tab" data-s="BNBUSDT">BNB</button><button class="tab" data-s="ICPUSDT">ICP</button><button class="tab" data-s="SHIBUSDT">SHIB</button></div>
+<div class="times"><button class="time" data-i="1s">1s</button><button class="time on" data-i="1m">1m</button><button class="time" data-i="5m">5m</button><button class="time" data-i="15m">15m</button><button class="time" data-i="1h">1h</button><button class="time" data-i="4h">4h</button><button class="time" data-i="1d">1d</button></div>
+<canvas id="cvMain"></canvas>
+<div style="padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button onclick="explodir()">💥 EXPLODIR</button><button class="sec" onclick="juntar()">🐝 JUNTAR</button><button class="sec" onclick="trocarPerf()">⚡ MODO: <span id="modoTxt">ULTRA LEVE</span></button><span style="font-size:12px;color:#848E9C">Mexe o mouse — eles fogem, sem travar.</span></div>
+</div>
+
+<div class="grid2">
+<div class="card"><div class="hd"><b>2 • VOLUME</b><span>NANOBOOTS</span></div><canvas id="cvVol" class="mini"></canvas></div>
+<div class="card"><div class="hd"><b>3 • RSI</b><span>NANOBOOTS</span></div><canvas id="cvRsi" class="mini"></canvas></div>
+<div class="card"><div class="hd"><b>4 • MACD</b><span>NANOBOOTS</span></div><canvas id="cvMacd" class="mini"></canvas></div>
+<div class="card"><div class="hd"><b>5 • EQUITY ROBÔ</b><span>NANOBOOTS</span></div><canvas id="cvEq" class="mini"></canvas></div>
+</div>
+<div class="card"><div class="hd"><b>🤖 ROBÔ</b><span id="posStatus">SEM POSIÇÃO</span></div><div id="pos" style="padding:10px;font-size:12px">Aguardando...</div><div id="trades" style="padding:10px"></div></div>
+</div>
+<div id="btns"><button onclick="zoom(1)">+ ZOOM</button><button onclick="zoom(-1)">- ZOOM</button><button class="sec" onclick="carregar()">↻ RECONECTAR</button></div>
+<div id="status">SEM LAG: sem sombra, sem brilho, sem redesenhar tudo a cada frame. Nanoboots desenhados em lote, 1 retângulo por nanoboot.</div>
+
+<script>
+// ===== SEM LAG: o que foi tirado =====
+// ANTES: shadowBlur em cada um dos 23013 + arc() + Math.random() a cada frame + 4 mini canvas com 23013 cada = travava
+// AGORA: sem shadowBlur, sem arc, fillRect em lote, posições pré-calculadas, mini gráficos com 800 pontos só, FPS limitado, DPR=1
+var cv=document.getElementById("cvMain"),ctx=cv.getContext("2d");
+var cvVol=document.getElementById("cvVol"),ctxVol=cvVol.getContext("2d");
+var cvRsi=document.getElementById("cvRsi"),ctxRsi=cvRsi.getContext("2d");
+var cvMacd=document.getElementById("cvMacd"),ctxMacd=cvMacd.getContext("2d");
+var cvEq=document.getElementById("cvEq"),ctxEq=cvEq.getContext("2d");
+function rs(c){ var w=c.clientWidth,h=c.clientHeight; c.width=w; c.height=h; } // DPR=1 = metade do peso
+function rsAll(){ [cv,cvVol,cvRsi,cvMacd,cvEq].forEach(rs); } addEventListener("resize",rsAll); rsAll();
+var simbolo="BTCUSDT",intervalo="1m",velas=[],precoAtual=0,sel=-1,zoomN=40,ws=null,t=0,mouse={x:-1,y:-1},mouseDown=false;
+var TOTAL=23013;
+// Float32Array = muito mais leve que 23013 objetos
+var px=new Float32Array(TOTAL), py=new Float32Array(TOTAL), tx=new Float32Array(TOTAL), ty=new Float32Array(TOTAL), fase=new Float32Array(TOTAL), isGreen=new Uint8Array(TOTAL);
+for(var i=0;i<TOTAL;i++){ px[i]=Math.random(); py[i]=Math.random(); tx[i]=px[i]; ty[i]=py[i]; fase[i]=Math.random()*6.28; }
+var modoLeve=true, explodiu=false, explodiuTempo=0;
+var saldo=10000, pos=null, trades=[], equityHist=[10000], ultimoSinal=0, rsiHist=[], macdHist=[], frames=0, lastFps=Date.now();
+function nome(s){ return {BTCUSDT:"BTC / USDT",ETHUSDT:"ETH / USDT",USDCUSDT:"USDT / USDC",BNBUSDT:"BNB / USDT",ICPUSDT:"ICP / USDT",SHIBUSDT:"SHIB / USDT"}[s]||s; }
+function emaCalc(d,p){ var k=2/(p+1); var e=d[0]; for(var i=1;i<d.length;i++){ e=d[i]*k+e*(1-k); } return e; }
+function trocarPerf(){ modoLeve=!modoLeve; document.getElementById("modoTxt").textContent=modoLeve?"ULTRA LEVE":"NORMAL"; document.getElementById("perfTxt").textContent="MODO: "+(modoLeve?"ULTRA LEVE":"NORMAL"); }
+function explodir(){ explodiu=true; explodiuTempo=Date.now(); }
+function juntar(){ explodiu=false; }
+function recalcularAlvos(){
+  if(!velas.length) return;
+  var W=cv.clientWidth,H=cv.clientHeight;
+  var min=Infinity,max=-Infinity; for(var vi=0;vi<velas.length;vi++){ if(velas[vi].l<min) min=velas[vi].l; if(velas[vi].h>max) max=velas[vi].h; } if(max===min) max=min+1;
+  var areaH=H*0.82, areaY=10, por=Math.floor(TOTAL/velas.length);
+  var idx=0;
+  for(var v=0;v<velas.length;v++){
+    var c=velas[v]; var x0=(v/velas.length)*W+4, x1=((v+1)/velas.length)*W-4;
+    var yH=areaY+(1-(c.h-min)/(max-min))*areaH, yL=areaY+(1-(c.l-min)/(max-min))*areaH;
+    var yO=areaY+(1-(c.o-min)/(max-min))*areaH, yC=areaY+(1-(c.c-min)/(max-min))*areaH;
+    var top=Math.min(yO,yC), bot=Math.max(yO,yC), sobe=c.c>=c.o?1:0;
+    // pré-calcula alvo UMA VEZ, não a cada frame
+    for(var k=0;k<por && idx<TOTAL;k++,idx++){
+      // usa índice como seed, não Math.random() a cada frame
+      var seed=(idx*2654435761%1000)/1000;
+      var seed2=(idx*40503%1000)/1000;
+      if(k<por*0.12){ tx[idx]=x0+(x1-x0)/2; ty[idx]=yH+(yL-yH)*(k/(por*0.12)); }
+      else { tx[idx]=x0+seed*(x1-x0); ty[idx]=top+seed2*Math.max(6,bot-top); }
+      isGreen[idx]=sobe;
+    }
+  }
+  // guarda min/max pra usar no frame sem recalcular
+  window._min=min; window._max=max;
+}
+async function carregar(){
+  document.getElementById("simTxt").textContent=nome(simbolo);
+  document.getElementById("adaptTxt").textContent="CONECTANDO...";
+  try{
+    var r=await fetch("https://data-api.binance.vision/api/v3/klines?symbol="+simbolo+"&interval="+intervalo+"&limit="+zoomN);
+    var j=await r.json(); velas=j.map(function(k){ return {o:parseFloat(k[1]),h:parseFloat(k[2]),l:parseFloat(k[3]),c:parseFloat(k[4]),v:parseFloat(k[5]),tempo:k[0]}; });
+    precoAtual=velas[velas.length-1].c; topo(); recalcularAlvos(); conectaWS();
+    document.getElementById("adaptTxt").textContent="✅ CONECTOU — SEM LAG";
+    document.getElementById("apiStatus").textContent="● CONECTADO — SEM LAG"; document.getElementById("apiStatus").style.color="#00FF41";
+  }catch(e){ document.getElementById("adaptTxt").textContent="SEM CONEXÃO — CONGELADO"; setTimeout(carregar,5000); }
+}
+function topo(){ if(!velas.length) return; document.getElementById("precoTop").textContent="$ "+precoAtual.toLocaleString("en-US",{maximumFractionDigits:8}); var prim=velas[0].o, vari=((precoAtual-prim)/prim*100); var el=document.getElementById("varTop"); el.textContent=(vari>=0?"▲ +":"▼ ")+vari.toFixed(2)+"%"; el.style.color=vari>=0?"#00FF41":"#FF2D2D"; }
+function conectaWS(){ if(ws) ws.close(); try{ ws=new WebSocket("wss://stream.binance.com:9443/ws/"+simbolo.toLowerCase()+"@kline_"+intervalo); ws.onmessage=function(ev){ var d=JSON.parse(ev.data),k=d.k; var v={o:parseFloat(k.o),h:parseFloat(k.h),l:parseFloat(k.l),c:parseFloat(k.c),v:parseFloat(k.v),tempo:k.t}; if(velas.length && velas[velas.length-1].tempo===v.tempo) velas[velas.length-1]=v; else { velas.push(v); if(velas.length>zoomN) velas.shift(); } precoAtual=v.c; topo(); recalcularAlvos(); }; }catch(e){} }
+document.querySelectorAll(".tab").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); simbolo=b.dataset.s; sel=-1; pos=null; carregar(); }; });
+document.querySelectorAll(".time").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".time").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); intervalo=b.dataset.i; sel=-1; carregar(); }; });
+function posM(e){ var r=cv.getBoundingClientRect(); var p=e.touches?e.touches[0]:e; return {x:p.clientX-r.left,y:p.clientY-r.top}; }
+cv.addEventListener("pointermove",function(e){ var p=posM(e); mouse.x=p.x; mouse.y=p.y; });
+cv.addEventListener("pointerdown",function(e){ var p=posM(e); mouse.x=p.x; mouse.y=p.y; mouseDown=true; });
+cv.addEventListener("pointerup",function(){ mouseDown=false; });
+cv.addEventListener("pointerleave",function(){ mouse.x=-1; });
+function zoom(d){ zoomN=Math.max(20,Math.min(60,zoomN+(d>0?10:-10))); carregar(); }
+function calcRobo(){
+  if(velas.length<30 || frames%30!==0) return; // robô só a cada 30 frames = menos peso
+  var closes=velas.map(function(v){return v.c});
+  var gains=0,losses=0; for(var i=closes.length-14;i<closes.length;i++){ var d=closes[i]-closes[i-1]; if(d>0) gains+=d; else losses+=-d; }
+  var rs=gains/(losses||1); var rsi=100-(100/(1+rs)); rsiHist.push(rsi); if(rsiHist.length>80) rsiHist.shift();
+  var macd=emaCalc(closes.slice(-30),12)-emaCalc(closes.slice(-30),26); macdHist.push(macd); if(macdHist.length>80) macdHist.shift();
+  var e9=emaCalc(closes.slice(-30),9), e21=emaCalc(closes.slice(-30),21);
+  var sumPV=0,sumV=0; velas.forEach(function(v){ var tp=(v.h+v.l+v.c)/3; sumPV+=tp*v.v; sumV+=v.v; }); var vwap=sumPV/(sumV||1);
+  var cvd=0; velas.forEach(function(v){ cvd+=(v.c>v.o? v.v : -v.v); });
+  var pontos=0; if(rsi<30) pontos++; if(rsi>70) pontos--; if(macd>0) pontos++; else pontos--; if(e9>e21) pontos++; else pontos--; if(precoAtual>vwap) pontos++; else pontos--; if(cvd>=0) pontos++; else pontos--;
+  if(!pos && pontos>=4 && Date.now()-ultimoSinal>15000){ pos={lado:"COMPRA",entrada:precoAtual,stop:precoAtual*0.985,alvo:precoAtual*1.03,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🟢 COMPRADO"; document.getElementById("pos").innerHTML="🟢 COMPRA $ "+precoAtual.toFixed(2)+" • Stop $ "+pos.stop.toFixed(2)+" • Alvo $ "+pos.alvo.toFixed(2); }
+  else if(!pos && pontos<=-4 && Date.now()-ultimoSinal>15000){ pos={lado:"VENDA",entrada:precoAtual,stop:precoAtual*1.015,alvo:precoAtual*0.97,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🔴 VENDIDO"; document.getElementById("pos").innerHTML="🔴 VENDA $ "+precoAtual.toFixed(2)+" • Stop $ "+pos.stop.toFixed(2)+" • Alvo $ "+pos.alvo.toFixed(2); }
+  else if(pos){ var pnl=pos.lado==="COMPRA" ? (precoAtual-pos.entrada)*pos.qtd : (pos.entrada-precoAtual)*pos.qtd; var saiu=false,motivo=""; if(pos.lado==="COMPRA" && precoAtual>=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="COMPRA" && precoAtual<=pos.stop){saiu=true;motivo="🛑 STOP"} if(pos.lado==="VENDA" && precoAtual<=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="VENDA" && precoAtual>=pos.stop){saiu=true;motivo="🛑 STOP"} document.getElementById("pos").innerHTML=(pos.lado==="COMPRA"?"🟢":"🔴")+" "+pos.lado+" $ "+pos.entrada.toFixed(2)+" → $ "+precoAtual.toFixed(2)+" • PnL $ "+pnl.toFixed(2); if(saiu){ saldo+=pnl; equityHist.push(saldo); trades.unshift({lado:pos.lado,lucro:pnl,motivo:motivo}); document.getElementById("trades").innerHTML=trades.slice(0,5).map(function(tr){ return "<div>"+tr.lado+" • $ "+tr.lucro.toFixed(2)+" • "+tr.motivo+"</div>"; }).join(""); pos=null; document.getElementById("posStatus").textContent="SEM POSIÇÃO"; } }
+}
+function drawMiniLeve(canvas,ctx2,vals,color){
+  var W=canvas.clientWidth,H=canvas.clientHeight; ctx2.fillStyle="#0B0E11"; ctx2.fillRect(0,0,W,H);
+  if(!vals.length) return;
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals); if(mx===mn) mx=mn+1;
+  // SÓ 800 pontos nos minis, não 23013 x 4 = 92052
+  var N=800;
+  ctx2.fillStyle=color;
+  ctx2.beginPath();
+  for(var i=0;i<N;i++){ var vi=Math.floor(i/N*vals.length); var x=i/N*W; var y=H-((vals[vi]-mn)/(mx-mn))*(H-16)-8; ctx2.rect(x,y,2,2); }
+  ctx2.fill();
+}
+var lastTime=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(now-lastTime<16) return; // trava em 60fps, não deixa o celular tentar 120 e esquentar
+  lastTime=now; t+=0.02; frames++;
+  if(Date.now()-lastFps>1000){ document.getElementById("fpsN").textContent=frames; frames=0; lastFps=Date.now(); }
+  calcRobo();
+  var W=cv.clientWidth,H=cv.clientHeight;
+  ctx.fillStyle="#0B0E11"; ctx.fillRect(0,0,W,H);
+  if(velas.length===0){ ctx.fillStyle="#fff"; ctx.font="16px Arial"; ctx.textAlign="center"; ctx.fillText("🐝 23.013 NANOBOOTS ESPERANDO...",W/2,H/2); return; }
+  // DESENHO EM LOTE: 2 paths só, um verde e um vermelho, sem arc, sem shadow
+  var cx=W/2, cy=H/2;
+  var explodindo = explodiu && (Date.now()-explodiuTempo<1800);
+  if(!explodindo && explodiu && Date.now()-explodiuTempo>=1800) explodiu=false;
+  ctx.fillStyle="#00FF41"; ctx.beginPath();
+  for(var i=0;i<TOTAL;i++){
+    var alvoX, alvoY;
+    if(explodindo){ alvoX=cx+( (i*37%1000)/1000 -0.5)*W*0.9; alvoY=cy+( (i*91%1000)/1000 -0.5)*H*0.9; }
+    else { alvoX=tx[i]; alvoY=ty[i]; }
+    // foge do mouse só se estiver perto - sem sqrt caro em todos
+    var dx=px[i]-mouse.x, dy=py[i]-mouse.y;
+    if(mouse.x>=0 && dx*dx+dy*dy<3600){ alvoX+=dx*0.4; alvoY+=dy*0.4; }
+    px[i]+=(alvoX-px[i])*0.14; py[i]+=(alvoY-py[i])*0.14;
+    if(isGreen[i]) ctx.rect(px[i],py[i], modoLeve?2:3, modoLeve?2:3);
+  }
+  ctx.fill();
+  ctx.fillStyle="#FF2D2D"; ctx.beginPath();
+  for(var j=0;j<TOTAL;j++){ if(!isGreen[j]) ctx.rect(px[j],py[j], modoLeve?2:3, modoLeve?2:3); }
+  ctx.fill();
+  if(mouse.x>=0 && window._min!==undefined){ ctx.strokeStyle="rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.moveTo(mouse.x,0); ctx.lineTo(mouse.x,H); ctx.stroke(); var val=window._min+(1-mouse.y/H)*(window._max-window._min); ctx.fillStyle="#F0B90B"; ctx.font="11px Arial"; ctx.fillText("$"+val.toLocaleString("en-US",{maximumFractionDigits:4}),W-110,mouse.y-5); }
+  // minis só a cada 3 frames
+  if(frames%3===0 && velas.length){
+    drawMiniLeve(cvVol,ctxVol,velas.map(function(v){return v.v}),"#F0B90B");
+    if(rsiHist.length) drawMiniLeve(cvRsi,ctxRsi,rsiHist,"#00FFFF");
+    if(macdHist.length) drawMiniLeve(cvMacd,ctxMacd,macdHist,"#FFD700");
+    drawMiniLeve(cvEq,ctxEq,equityHist,"#00FF41");
+  }
+}
+carregar(); setInterval(function(){ if(!ws||ws.readyState!==1) carregar(); },10000); requestAnimationFrame(frame);
+</script></body></html>
