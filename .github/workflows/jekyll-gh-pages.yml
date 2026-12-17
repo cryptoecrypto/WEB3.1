@@ -43,6 +43,7 @@ jobs:
             /CORE-BEE.html
             /LOGUIN WEB3.1.html
             /.github/scripts/connect-flight.py
+            /.github/scripts/collective-flight.py
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
             /.github/scripts/rename-public-baby.py
@@ -498,6 +499,11 @@ jobs:
           test -s _site/assets/crypy-entry-coin.jpg
           grep -Fq "location.replace('./home.html')" _site/index.html
           grep -Fq 'const rgbCatalogue=' _site/home.html
+      - name: Test and activate collective tracking on HOME
+        run: |
+          cp _site/home.html "$RUNNER_TEMP/collective-home.html"
+          python3 .github/scripts/collective-flight.py "$RUNNER_TEMP/collective-home.html"
+          sudo install -m 644 "$RUNNER_TEMP/collective-home.html" _site/home.html
       - name: Optimize mobile HOME startup
         run: |
           sudo python3 - <<'PY'
