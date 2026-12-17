@@ -11,7 +11,7 @@
     fotosPorPagina: 12,
     rotacaoSegundos: 15
   };
-  var CACHE_KEY = "crypy-inventario-vivo-museus:v1";
+  var CACHE_KEY = "crypy-inventario-vivo-museus:v2";
   var CACHE_MS = 10 * 60 * 1000;
   var EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
 
@@ -23,7 +23,7 @@
   section.id = "crypy-arvore-vida-gallery";
   section.innerHTML = '<div class="av-wrap"><h2>ÁRVORE DA VIDA — ACERVO VISUAL</h2>' +
     '<p class="av-sub">Inventário Vivo CRYPY · Bloco 01 Museus. Arquivos originais preservados, nomes das duplicatas pesquisáveis sem repetir a imagem. Foto nova na Árvore é absorvida automaticamente. A leitura dos pixels mostra dimensões, orientação e cores. Nomes só aparecem quando há uma referência; fotos sem referência ficam sem identificação.</p>' +
-    '<div class="av-controls"><input id="av-search" type="search" placeholder="Buscar arquivo, personagem ou orientação" aria-label="Buscar fotos">' +
+    '<div class="av-controls"><input id="av-search" type="search" placeholder="Buscar por título, identificação ou arquivo" aria-label="Buscar fotos">' +
     '<button id="av-prev" type="button">← Anterior</button><button id="av-next" type="button">Próximas fotos →</button>' +
     '<button id="av-shuffle" type="button">Embaralhar</button><button id="av-pause" type="button">Pausar rotação</button>' +
     '<span class="av-count" id="av-count">Consultando inventário vivo…</span></div>' +
@@ -47,11 +47,14 @@
     }
     return a;
   }
+  function normalizeSearch(value) {
+    return value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("pt-BR");
+  }
   function reset() {
-    var q = search.value.trim().toLowerCase();
+    var q = normalizeSearch(search.value.trim());
     filtered = all.filter(function (x) {
       var p = x.visual || {};
-      return !q || [x.file,x.id,p.orientacao,p.correspondencia?.rotulo].concat(p.textoDetectado || [],x.aliases || []).join(" ").toLowerCase().indexOf(q) >= 0;
+      return !q || normalizeSearch([x.file,x.id,x.tituloExibicao,p.orientacao,p.correspondencia?.rotulo].concat(p.textoDetectado || [],x.aliases || []).join(" ")).indexOf(q) >= 0;
     });
     order = shuffled(filtered); cursor = 0; cycle = 1; render();
   }
@@ -63,13 +66,20 @@
       var card = document.createElement("article"); card.className = "av-card";
       var img = document.createElement("img");
       img.loading = "lazy"; img.decoding = "async";
-      img.alt = "Foto da Árvore da Vida — " + item.id;
+      img.alt = item.tituloExibicao || item.visual?.correspondencia?.rotulo || ("Foto da Árvore da Vida — " + item.id);
       img.src = item.url;
       img.onload = function () { card.dataset.imagem = "carregada"; };
       img.onerror = function () { this.alt = "Imagem indisponível: " + item.file; this.style.opacity = ".25"; };
       var meta = document.createElement("div"); meta.className = "av-meta";
       var name = document.createElement("p"); name.className = "av-name";
-      name.textContent = item.id + " · " + item.file;
+      name.textContent = item.tituloExibicao || item.visual?.correspondencia?.rotulo || item.file;
+      name.title = item.id + " · " + item.file;
+      if (item.tituloExibicao) {
+        var editorial = document.createElement("small");
+        editorial.className = "av-sub";
+        editorial.textContent = "Título da galeria";
+        name.append(" · ", editorial);
+      }
       var label = document.createElement("p"); label.className = "av-state";
       label.textContent = item.origem === "pasta-viva"
         ? "FOTO NOVA ABSORVIDA · ACERVO"
@@ -184,7 +194,9 @@
         var data = loaded[0]; leitura = loaded[1];
         var itens = Array.isArray(data.items) ? data.items : [];
         itens.forEach(function (it) { it.origem = "catalogo"; });
-        return { inv: inv, itens: itens, duplicatas: data.duplicateEntries || 0 };
+        var retiradas = Array.isArray(data.retiradas) ? data.retiradas : [];
+        var removidos = new Set(retiradas.flatMap(function (x) { return [x?.file,x?.gitBlobSha].filter(Boolean); }));
+        return { inv: inv, itens: itens, removidos: removidos, duplicatas: data.duplicateEntries || 0 };
       });
     }).then(function (base) {
       // 3) Listagem viva da pasta: absorve foto nova automaticamente.
@@ -204,7 +216,7 @@
         var novas = 0;
         if (Array.isArray(listagem)) {
           var fotos = listagem.filter(function (f) {
-            return f && f.type === "file" && EXT.test(f.name || "");
+            return f && f.type === "file" && EXT.test(f.name || "") && !base.removidos.has(f.name) && !base.removidos.has(f.sha);
           });
           totalNaPasta = fotos.length;
           fotos.forEach(function (f) {
@@ -224,6 +236,9 @@
           fonte = "inventário vivo + catálogo (listagem ao vivo indisponível agora)";
         }
         var byContent = new Map();
+        var titles = new Map(base.itens.filter(function (it) {
+          return it && it.gitBlobSha && it.tituloExibicao;
+        }).map(function (it) { return [it.gitBlobSha,it.tituloExibicao]; }));
         var originals = base.itens.filter(function (it) {
           return it && typeof it.file === "string" && !/[\\/]/.test(it.file) && EXT.test(it.file);
         });
@@ -236,6 +251,7 @@
           }
           byContent.set(key, Object.assign({}, it, {
             url: new URL(encodeURIComponent(it.file), albumBase).href,
+            tituloExibicao: titles.get(it.gitBlobSha) || null,
             aliases: [],
             visual: it.gitBlobSha ? leitura?.porBlob[it.gitBlobSha] || null : null
           }));
@@ -244,7 +260,7 @@
         all = Array.from(byContent.values());
         var colecao = all.map(function (it) {
           return {
-            id: it.id, name: it.file.replace(/\.[^.]+$/, ""), gitBlobSha: it.gitBlobSha,
+            id: it.id, name: it.tituloExibicao || it.visual?.correspondencia?.rotulo || it.file.replace(/\.[^.]+$/, ""), gitBlobSha: it.gitBlobSha,
             aliases: [it.id, it.file].concat(it.aliases), src: it.url,
             group: "ÁRVORE DA VIDA", tags: ["ÁRVORE DA VIDA", "ACERVO"], era: "Árvore da Vida",
             confidence: null, visual: it.visual,
@@ -259,6 +275,8 @@
           fotosUnicas: colecao.length, fotosNovasAbsorvidas: novas, fonte: fonte,
           itens: originals, colecao: colecao,
           leituraVisual: {
+            identificadas: colecao.filter(function (x) { return !!x.visual?.correspondencia; }).length,
+            titulosDaGaleria: all.filter(function (x) { return !!x.tituloExibicao; }).length,
             imagensAnalisadas: colecao.filter(function (x) { return !!x.visual; }).length,
             referencias: colecao.filter(function (x) { return x.visual?.correspondencia?.metodo === "referencia-nomeada"; }).length,
             correspondencias: colecao.filter(function (x) { return x.visual?.correspondencia?.metodo === "composicao-correspondente"; }).length
@@ -270,7 +288,9 @@
         status.textContent = fileCount + " arquivos catalogados · " + colecao.length +
           " fotos únicas · " + (fileCount - colecao.length) +
           " cópias preservadas, sem repetição. " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.imagensAnalisadas +
-          " imagens analisadas por pixels. Fonte: " + fonte + ".";
+          " imagens analisadas por pixels · " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.identificadas +
+          " com referência ou correspondência confirmada · " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.titulosDaGaleria +
+          " com título da galeria. Fonte: " + fonte + ".";
         if (!paused) timer = setInterval(advance, (cfg.rotacaoSegundos || 15) * 1000);
       });
     }).catch(function (error) {
