@@ -533,6 +533,31 @@ jobs:
           </style>'''
           path.write_bytes(page.replace(b'</head>', style + b'</head>', 1) + closing + b'\n')
           PY
+      - name: Keep NFT Colors in exhibition mode
+        run: |
+          sudo python3 - "_site/web3.1/NFT-COLLECTION/NFT-CRYPY-COLLECTION/nft-colors-collection.html" "_site/web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-crypy-colors.html" "_site/web3.1/NFT-COLLECTION/NFT-CRYPY-COLORS/nft-colors-deluxe.html" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+          
+          paths = [Path(p) for p in sys.argv[1:]]
+          assert paths
+          for path in paths:
+              page = path.read_bytes().decode("utf-8")
+              page, prices = re.subn(r'<div class="price">\s*💎\s*[\d.,]+\s+CRYPY COIN\s*<small>([^<]*)</small></div>', r'<div class="price"><small>\1</small></div>', page)
+              page, purchases = re.subn(r"""<button onclick="alert\('Você comprou[^"]*"\s*>\s*(?:🛒 COMPRAR NFT|✦ ADQUIRIR ESTA OBRA ✦)\s*</button>""", '', page)
+              page, stories = re.subn(r"""<button class="ghost" onclick="alert\('História completa[^"]*"\s*>[^<]*</button>""", '<a class="exhibit-story" href="#historia-completa">HISTÓRIA COMPLETA</a>', page)
+              assert prices == purchases == stories == 9, (path.name, prices, purchases, stories)
+              assert page.count('<div class="saga">') == 1
+              assert page.count('</style>') == 1
+              page = page.replace('<div class="saga">','<div class="saga" id="historia-completa">')
+              page = page.replace(' — e agora você pode ter um pedaço dessa história.', '.')
+              page = page.replace('</header>', '<p class="exhibit-note">Exposição digital. Nenhuma obra está à venda no momento.</p></header>', 1)
+              page = page.replace('COLEÇÃO PREMIUM • CRYPY COIN 🪙','EXPOSIÇÃO DIGITAL')
+              page = page.replace('</style>', '.exhibit-story{display:block;text-align:center;text-decoration:none;border:1px solid var(--c,#FFD700);border-radius:999px;color:inherit;padding:10px;margin-top:6px;font-size:.85rem;font-weight:800}.exhibit-story:hover,.exhibit-story:focus-visible{outline:2px solid var(--c,#FFD700);outline-offset:2px}.exhibit-note{margin-top:.5rem}#historia-completa{scroll-margin-top:1rem}</style>', 1)
+              assert not re.search(r'Você comprou|COMPRAR NFT|ADQUIRIR ESTA OBRA|\b[\d.,]+\s+CRYPY COIN',page,re.I), path
+              path.write_bytes(page.encode('utf-8'))
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
