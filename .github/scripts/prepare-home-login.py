@@ -193,9 +193,83 @@ def defer_home_bundles(page, asset_dir):
         (asset_dir / name).write_bytes(raw)
     return page[:first.start()] + page[first.end():second.start()] + loader + page[second.end():]
 
+# Independent entry reuses the verified Google controller without any HOME runtime.
+def add_simple_entry(page, root):
+    marker = '<dialog id="member-box"'
+    start = page.index(marker)
+    end = page.index('</dialog>', start) + len('</dialog>')
+    script_start = page.index('<script>', end)
+    script_end = page.index('</script>', script_start) + len('</script>')
+    if page[end:script_start].strip():
+        raise SystemExit("Não foi possível isolar o controlador de entrada.")
+    form = page[start:end]
+    controller = page[script_start:script_end].replace("\r\n", "\n")
+    def checked(original, before, after):
+        if original.count(before) != 1:
+            raise SystemExit("Revisar entrada simples: " + before)
+        return original.replace(before, after, 1)
+    # Storage may be disabled by the browser. The server still validates every session.
+    controller = checked(controller, "let sid=sessionStorage.getItem('crypy_member_session')||''",
+    """let savedSession='';
+  try {savedSession=sessionStorage.getItem('crypy_member_session')||'';} catch {}
+  let sid=savedSession""")
+    controller = checked(controller,
+        "if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');",
+        "try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+    compact = checked(form,
+        '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="" decoding="async">',
+        '')
+    compact = checked(compact, 'Entre com sua conta do Google para acessar a Colmeia.',
+        'Use sua conta do Google para entrar na Colmeia.')
+    compact_script = checked(controller, '    refreshEntry();\n    if(account) expiry=',
+        """    if(account && isEntry) {
+      msg.textContent='Conta confirmada. Abrindo a Colmeia…';
+      window.location.replace('./index.html');
+      return;
+    }
+    refreshEntry();
+    if(account) expiry=""")
+    # The standalone can never be embedded as a sign-in prompt.
+    compact_script = checked(compact_script, '  const title=byId(\'title\');',
+        "  if(!isEntry) return;\n  const title=byId('title');")
+    compact_script = checked(compact_script, 'if(checkingAtEntry && account && box.open)box.close();',
+        'if(checkingAtEntry && account)return;')
+    compact_script = checked(compact_script, "            if(!account)throw new Error('Sessão não confirmada.');\n            box.close();",
+        "            if(!account)throw new Error('Sessão não confirmada.');")
+    shell = """<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar na Colmeia WEB3.1</title>
+<link rel="preconnect" href="https://accounts.google.com">
+<link rel="preconnect" href="https://baby-site-auth-production.up.railway.app" crossorigin="use-credentials">
+<style>
+:root{color-scheme:dark;background:#101310;color:#f3f7f2;font:16px/1.5 system-ui,sans-serif}
+body{margin:0}dialog{background:#101310;color:inherit;border:0;width:min(420px,calc(100% - 48px));padding:24px;margin:auto;box-sizing:border-box}
+dialog::backdrop{background:#101310}dialog form{display:none}h2{color:#e4f8e3;margin:0}
+#member-msg{min-height:3em}button:not([hidden]){font:inherit;padding:8px 14px;cursor:pointer}
+#member-google{min-height:44px}#member-retry{margin-top:12px}
+</style></head><body>
+<button id="member-open" type="button" hidden>Entrar</button>
+<noscript>Ative o JavaScript para entrar com sua conta do Google.</noscript>
+""" + compact + compact_script + "</body></html>\n"
+    root.with_name("entrada.html").write_text(shell, encoding="utf-8")
+    form = checked(form, '</dialog>',
+        '<a class="crypy-entry-fallback" href="./entrada.html">Usar a tela de entrada simples</a>\n</dialog>')
+    page = page[:start] + form + page[end:script_start] + controller + page[script_end:]
+    css = """<style id="crypy-entry-fallback-style">
+.crypy-entry-fallback{display:none}
+html:not([data-crypy-entry-ready]) .crypy-entry-fallback{display:block;color:#c0e6bf;text-decoration:underline}
+</style>"""
+    match = re.search(r'</head>\s*<body>', page)
+    if not match:
+        raise SystemExit('Cabeçalho da HOME não encontrado.')
+    return page[:match.start()] + css + page[match.start():]
+
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)
 asset.write_bytes(coin)
 data = defer_home_bundles(data, asset.parent)
+data = add_simple_entry(data, ROOT)
 ROOT.write_bytes(data.encode("utf-8"))
 print("Entrada personalizada aplicada à HOME de publicação; arte aprovada conferida.")
+
