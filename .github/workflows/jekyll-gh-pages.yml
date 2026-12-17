@@ -42,6 +42,7 @@ jobs:
             /nano-coração.html
             /CORE-BEE.html
             /LOGUIN WEB3.1.html
+            /.github/scripts/connect-flight.py
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
             /.github/scripts/rename-public-baby.py
@@ -565,6 +566,8 @@ jobs:
           PY
       - name: Clean public BABY display names
         run: sudo python3 .github/scripts/rename-public-baby.py _site
+      - name: Distribute approved BABY flight profile to published bee pages
+        run: sudo python3 .github/scripts/connect-flight.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
