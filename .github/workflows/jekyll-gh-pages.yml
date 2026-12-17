@@ -385,6 +385,34 @@ jobs:
         run: python3 .github/scripts/prepare-home-login.py index.html 'LOGUIN WEB3.1.html' --standalone
       - name: Prepare live market banner in Esquadrao
         run: python3 .github/scripts/prepare-market-banner.py index2.html web3.1/CRYPY-NEWS/portal-crypy-news.html
+      - name: Connect the study card to CRYPY Academy
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          
+          page = Path("index2.html")
+          html = page.read_bytes()
+          old = b"https://www.meta.ai/share/a/af7246f6-06f7-4d55-af99-d03281be650b"
+          academy = b"/web3.1/CRYPY-ACADEMY/academia.html"
+          for q in (b'"', b"&quot;"):
+              link = b"l(" + q + b"a" + q + b",{href:" + q
+              prefix = link + old + q + b",target:" + q + b"_blank" + q + b",rel:" + q + b"noopener" + q
+              button = prefix + b",className:" + q + b"area-reservada-button "
+              replacement = link + academy + q + b",className:" + q + b"area-reservada-button "
+              duplicate = b"," + prefix + b",className:" + q + b"mt-4 block "
+              label = b",children:" + q + old + q + b"})"
+              if html.count(button) != 1:
+                  raise SystemExit("Expected one study button per encoding")
+              pattern = re.escape(duplicate) + rb"[^\r\n]*?" + re.escape(label)
+              html, count = re.subn(pattern, b"", html)
+              if count != 1:
+                  raise SystemExit("Expected one duplicate Meta link per encoding")
+              html = html.replace(button, replacement, 1)
+          if old in html or html.count(academy) < 2:
+              raise SystemExit("Study destination verification failed")
+          page.write_bytes(html)
+          PY
       - name: Prepare RGB navigation trees
         run: python3 .github/scripts/prepare-rgb-trees.py prepare .
       - name: Build with Jekyll
@@ -486,6 +514,8 @@ jobs:
       - name: Verify Esquadrao market binding
         run: |
           grep -Fq 'crypy-market-frame' _site/index2.html
+          grep -Fq 'href:"/web3.1/CRYPY-ACADEMY/academia.html",className:"area-reservada-button ' _site/index2.html
+          ! grep -Fq 'af7246f6-06f7-4d55-af99-d03281be650b' _site/index2.html
           grep -Fq 'crypy-market-snapshot-v1' _site/index2.html
           grep -Fq 'crypy-market-snapshot-v1' _site/web3.1/CRYPY-NEWS/crypy-news-market-live.html
           ! grep -Fq 'USDTUSDT' _site/index2.html
