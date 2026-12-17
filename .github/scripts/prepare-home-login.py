@@ -219,13 +219,13 @@ def add_simple_entry(page, root):
         "try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
     compact = checked(form,
         '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="" decoding="async">',
-        '')
+        '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="CRYPY COIN" decoding="async">')
     compact = checked(compact, 'Entre com sua conta do Google para acessar a Colmeia.',
         'Use sua conta do Google para entrar na Colmeia.')
     compact_script = checked(controller, '    refreshEntry();\n    if(account) expiry=',
         """    if(account && isEntry) {
       msg.textContent='Conta confirmada. Abrindo a Colmeia…';
-      window.location.replace('./index.html');
+      window.location.replace('./home.html');
       return;
     }
     refreshEntry();
@@ -245,8 +245,8 @@ def add_simple_entry(page, root):
 <link rel="preconnect" href="https://baby-site-auth-production.up.railway.app" crossorigin="use-credentials">
 <style>
 :root{color-scheme:dark;background:#101310;color:#f3f7f2;font:16px/1.5 system-ui,sans-serif}
-body{margin:0}dialog{background:#101310;color:inherit;border:0;width:min(420px,calc(100% - 48px));padding:24px;margin:auto;box-sizing:border-box}
-dialog::backdrop{background:#101310}dialog form{display:none}h2{color:#e4f8e3;margin:0}
+body{margin:0;background:#000} .crypy-entry-art{display:block;width:min(62vw,32vh,340px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 60px #00ff7888} dialog{background:#000;color:inherit;border:0;width:min(420px,calc(100% - 48px));padding:24px;margin:auto;box-sizing:border-box}
+dialog::backdrop{background:#000}dialog form{display:none}h2{color:#e4f8e3;margin:0}
 #member-msg{min-height:3em}button:not([hidden]){font:inherit;padding:8px 14px;cursor:pointer}
 #member-google{min-height:44px}#member-retry{margin-top:12px}
 </style></head><body>
@@ -268,6 +268,9 @@ html:not([data-crypy-entry-ready]) .crypy-entry-fallback{display:block;color:#c0
 
 if '--standalone' in sys.argv[3:]:
     # Keep index.html public as requested; publish only a standalone Google entry.
+    asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    asset.write_bytes(coin)
     add_simple_entry(data, ROOT)
     data = original
     once('  let sid=\'\', account=null, expiry, sdk, pending=false;',
