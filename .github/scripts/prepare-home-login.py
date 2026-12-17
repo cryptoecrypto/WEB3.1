@@ -5,8 +5,9 @@ import hashlib
 import re
 import sys
 
-ROOT, ART = map(Path, sys.argv[1:])
+ROOT, ART = map(Path, sys.argv[1:3])
 data = ROOT.read_bytes().decode("utf-8")
+original = data
 source = ART.read_bytes()
 image = re.search(rb'<img\s+src="(data:image/jpeg;base64,[A-Za-z0-9+/=]+)"', source)
 expected = "31cad212753515a114c1aabdb7f27d996474af8a2b94862ca7a9ddd14611e62d"
@@ -264,6 +265,24 @@ html:not([data-crypy-entry-ready]) .crypy-entry-fallback{display:block;color:#c0
     if not match:
         raise SystemExit('Cabeçalho da HOME não encontrado.')
     return page[:match.start()] + css + page[match.start():]
+
+if '--standalone' in sys.argv[3:]:
+    # Keep index.html public as requested; publish only a standalone Google entry.
+    add_simple_entry(data, ROOT)
+    data = original
+    once('  let sid=\'\', account=null, expiry, sdk, pending=false;',
+         """  let storedSession='';
+  try {storedSession=sessionStorage.getItem('crypy_member_session')||'';} catch {}
+  let sid=storedSession, account=null, expiry, sdk, pending=false;""")
+    once("    account=data?.member || null;", "    account=data?.member && Number(data.until)>Date.now() ? data.member : null;")
+    once("    sid=account ? (data.session || sid) : '';",
+         "    sid=account ? (data.session || sid) : '';\n    try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+    start = data.index('<dialog id="member-box"')
+    end = data.index('</dialog>', start)
+    data = data[:end] + '<p><a href="./entrada.html">Usar a tela de entrada simples</a></p>\n' + data[end:]
+    ROOT.write_bytes(data.encode('utf-8'))
+    print('Entrada simples publicada sem bloquear a abertura da HOME original.')
+    sys.exit(0)
 
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)

@@ -372,10 +372,8 @@ jobs:
         run: python3 .github/scripts/prepare-brl-quotes.py .
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Prepare Colmeia's entry screen
-        run: |
-          mv -- 'LOGUIN WEB3.1.html' "$RUNNER_TEMP/crypy-entry-source.html"
-          python3 .github/scripts/prepare-home-login.py index.html "$RUNNER_TEMP/crypy-entry-source.html"
+      - name: Prepare optional Colmeia Google entry
+        run: python3 .github/scripts/prepare-home-login.py index.html 'LOGUIN WEB3.1.html' --standalone
       - name: Prepare live market banner in Esquadrao
         run: python3 .github/scripts/prepare-market-banner.py index2.html web3.1/CRYPY-NEWS/portal-crypy-news.html
       - name: Prepare RGB navigation trees
@@ -385,11 +383,11 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Verify Colmeia's entry screen
+      - name: Verify original HOME
         run: |
-          grep -Fq 'id="crypy-entry-style"' _site/index.html
-          test ! -e '_site/LOGUIN WEB3.1.html'
-          test -s _site/assets/crypy-entry-coin.jpg
+          test -s _site/index.html
+          test -s _site/entrada.html
+          ! grep -Fq 'id="crypy-entry-style"' _site/index.html
           python3 .github/scripts/prepare-brl-quotes.py _site --verify
       - name: Verify published NANO-BEE and HTML menu paths
         run: |
