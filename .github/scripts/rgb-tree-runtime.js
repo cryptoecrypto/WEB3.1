@@ -131,7 +131,7 @@ function mountRgbAdditional(blue, redPages, blueSettings) {
 
  // Hide only navigation entries, including static and asynchronously inserted shortcuts.
  function hideRgbAuxiliaryEntries(){
-   const hidden = value => /(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial/i.test(String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+   const hidden = value => /(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial|plu(?:guin|gin)s?(?:[\s_.-]*(?:plu(?:guin|gin)s?|tuto(?:rial)?))?/i.test(String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''));
    for(const el of document.querySelectorAll('#green-folder-tree :is(button,a,summary), #green-menu-header :is(button,a,summary), .blue-tree :is(button,a,summary), .layout>aside :is(button,a,summary)')){
      if(!hidden(el.textContent) && !hidden(el.dataset.src) && !hidden(el.getAttribute('href')))continue;
      const node=el.tagName==='SUMMARY'?el.parentElement:el;
