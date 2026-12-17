@@ -236,11 +236,18 @@
      var path=decodeURI(target.pathname.slice(catDir.length));
      if(/(^|\/)SSD[^/]*\.html?$/i.test(path))continue;
      var route="web3.1/"+path+target.search+target.hash;
+     var label=link.textContent.trim()||path.split("/").at(-1);
+     if(/^ALBUM-CRYPY-ARVORE-DA-VIDA\/(?:.*\/)?13[-_ ]ia[-_ ]sentinela\.html?$/i.test(path))continue;
+     if(section.id==="baby"){
+      if(path==="CRYPY-13-CHATBOOTS/baby-ia-agente.html")label="BABY IA AGENTE";
+      else if(path==="CRYPY-13-CHATBOOTS/chat-baby-muse.html")label="BABY CHAT";
+      else continue;
+     }else label=label.replace(/\bmuse(?:chat)?\b/gi,"BABY");
      if(seen.has(route))continue;seen.add(route);
      var parts=path.split("/");
      if(roots[section.id]===parts[0])parts.shift();
      var parent=fragment,key="";
-     for(var part of parts.slice(0,-1)){
+     for(var part of section.id==="baby"?[]:parts.slice(0,-1)){
       key+="/"+part;
       if(!nodes.has(key)){
        var folder=document.createElement("details"),summary=document.createElement("summary"),body=document.createElement("div");
@@ -253,8 +260,8 @@
      }
      var button=document.createElement("button");
      button.type="button";button.dataset.src=route;
-     button.textContent=link.textContent.trim()||parts[parts.length-1];
-     button.title=path;
+     button.textContent=label;
+     button.title=section.id==="baby"?label:path;
      button.addEventListener("click",function(destination){return function(){window.openInside(destination);};}(route));
      parent.append(button);count++;
     }catch(error){/* ignora apenas caminho sem HTML local valido */ }

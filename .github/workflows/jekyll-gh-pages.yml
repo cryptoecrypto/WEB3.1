@@ -41,6 +41,7 @@ jobs:
             /LOGUIN WEB3.1.html
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
+            /.github/scripts/rename-public-baby.py
             /.github/scripts/prepare-market-banner.py
             /.github/scripts/rgb-tree-runtime.js
             /.github/scripts/prepare-brl-quotes.py
@@ -558,6 +559,8 @@ jobs:
               assert not re.search(r'Você comprou|COMPRAR NFT|ADQUIRIR ESTA OBRA|\b[\d.,]+\s+CRYPY COIN',page,re.I), path
               path.write_bytes(page.encode('utf-8'))
           PY
+      - name: Clean public BABY display names
+        run: sudo python3 .github/scripts/rename-public-baby.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
