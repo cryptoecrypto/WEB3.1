@@ -3,7 +3,25 @@
   "use strict";
   if (document.getElementById("crypy-arvore-vida-gallery")) return;
 
-  var INVENTARIO_URL = new URL("../INVENTARIO-VIVO/inventario-vivo.json", window.location.href);
+  /* Sincronização dos dois museus (2026-12-16): os caminhos nascem do
+     próprio script, não da página. Dentro da HOME (iframe/srcdoc) o
+     location muda e o caminho relativo antigo quebrava, deixando o
+     Museu MV só com os quadros vazios. Candidatos em ordem: pasta do
+     script, relativo à página e caminho absoluto do site. */
+  var SCRIPT_SRC = (document.currentScript && document.currentScript.src) || "";
+  function candidatos(relScript, relPagina, absoluto) {
+    var urls = [];
+    function add(u) { try { var h = new URL(u, window.location.href).href; if (urls.indexOf(h) < 0) urls.push(h); } catch (e) { /* ignora */ } }
+    if (SCRIPT_SRC) add(new URL(relScript, SCRIPT_SRC).href);
+    add(relPagina);
+    add(absoluto);
+    return urls;
+  }
+  var INVENTARIO_URLS = candidatos(
+    "inventario-vivo.json",
+    "../INVENTARIO-VIVO/inventario-vivo.json",
+    "/web3.1/INVENTARIO-VIVO/inventario-vivo.json"
+  );
   var PADRAO = {
     albumDir: "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA",
     albumBase: "../ALBUM-CRYPY-ARVORE-DA-VIDA/",
@@ -161,10 +179,21 @@
       return r.json();
     });
   }
+  /* Tenta cada candidato até um responder; devolve {data, url}. */
+  function buscarJsonMulti(urls) {
+    var i = 0;
+    function tentar() {
+      if (i >= urls.length) return Promise.reject(new Error("nenhum caminho respondeu"));
+      var url = urls[i++];
+      return buscarJson(url).then(function (data) { return { data: data, url: url }; }, tentar);
+    }
+    return tentar();
+  }
+  window.CRYPY_MUSEUS_SYNC = { inventarioUrls: INVENTARIO_URLS, candidatos: candidatos };
 
   function conectar() {
     // 1) Consulta o inventário central (caminhos/contagens oficiais do bloco).
-    return buscarJson(INVENTARIO_URL.href).then(function (inv) {
+    return buscarJsonMulti(INVENTARIO_URLS).then(function (res) { var inv = res.data;
       var bloco = inv && inv.blocos && inv.blocos.museus;
       var arvore = bloco && bloco.arvoreDaVida;
       if (arvore) {
@@ -177,12 +206,21 @@
         if (q.fotosPorPagina) cfg.fotosPorPagina = q.fotosPorPagina;
         if (q.rotacaoSegundos) cfg.rotacaoSegundos = q.rotacaoSegundos;
       }
-      albumBase = new URL(cfg.albumBase, window.location.href);
       return inv;
     }).catch(function () { return null; }).then(function (inv) {
       // 2) Catálogo detalhado da Árvore (registro por foto, ids oficiais).
-      var catalogoUrl = new URL(cfg.catalogo, albumBase);
-      var resultUrl = new URL("reconhecimento-visual.json?v=arvore-pixels-1", albumBase);
+      // Mesma fonte nos dois museus; albumBase nasce do caminho que respondeu.
+      var catalogoUrls = candidatos(
+        "../ALBUM-CRYPY-ARVORE-DA-VIDA/" + cfg.catalogo,
+        cfg.albumBase + cfg.catalogo,
+        "/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/" + cfg.catalogo
+      );
+      var catalogoPromise = buscarJsonMulti(catalogoUrls).then(function (res) {
+        albumBase = new URL(".", res.url);
+        return res.data;
+      });
+      var resultUrl = new URL("reconhecimento-visual.json?v=arvore-pixels-1",
+        catalogoUrls[0]);
       var visualController = new AbortController();
       var visualTimeout = setTimeout(function () { visualController.abort(); }, 6500);
       var visualPromise = fetch(resultUrl.href, { cache: "no-cache", signal: visualController.signal })
@@ -190,7 +228,7 @@
         .then(function (doc) { return doc?.versao === 1 && doc.porBlob ? doc : null; })
         .catch(function () { return null; })
         .finally(function () { clearTimeout(visualTimeout); });
-      return Promise.all([buscarJson(catalogoUrl.href),visualPromise]).then(function (loaded) {
+      return Promise.all([catalogoPromise,visualPromise]).then(function (loaded) {
         var data = loaded[0]; leitura = loaded[1];
         var itens = Array.isArray(data.items) ? data.items : [];
         itens.forEach(function (it) { it.origem = "catalogo"; });
