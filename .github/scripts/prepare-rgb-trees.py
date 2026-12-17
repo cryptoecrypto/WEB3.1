@@ -30,7 +30,7 @@ RED_SHORTCUTS = set()  # Notícias e BABY permanecem nas categorias oficiais.
 
 def hidden_rgb(value):
     normalized = "".join(c for c in unicodedata.normalize("NFKD", unquote(str(value)).casefold()) if not unicodedata.combining(c))
-    return bool(re.search(r"(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial", normalized))
+    return bool(re.search(r"(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial|plu(?:guin|gin)s?(?:[\s_.-]*(?:plu(?:guin|gin)s?|tuto(?:rial)?))?", normalized))
 
 def safe(path):
     return (not hidden_rgb(path) and path.suffix.lower() in (".html", ".htm") and
