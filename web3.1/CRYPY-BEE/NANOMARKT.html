@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRYPY • SEM LAG</title>
+<title>NANOMARKT · Binance Spot</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#07090D;color:#E6EDF3;font-family:Inter,Arial}
 #top{background:#0B0E11;border-bottom:1px solid #1E2329;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 #top b{font-size:18px}.live{color:#00FF41;font-size:11px;font-weight:bold}
@@ -17,14 +17,14 @@ canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
 #status{text-align:center;font-size:11px;color:#848E9C;padding:6px}
 #fps{position:fixed;top:8px;right:8px;background:#000;border:1px solid #1E2329;padding:6px 10px;border-radius:20px;font-size:11px;z-index:99}
 </style></head><body>
-<div id="fps">FPS <b id="fpsN" style="color:#00FF41">--</b> • LAG 0</div>
-<div id="top"><div><b>CRYPY • SEM LAG</b> <span class="live">● AO VIVO</span><br><span style="font-size:12px;color:#848E9C" id="simTxt">BTC / USDT</span> <b id="precoTop" style="color:#00FF41;font-size:18px">--</b> <span id="varTop"></span></div><div style="text-align:right"><b style="color:#00FF41">● 23.013 NANOBOOTS • LEVE</b><br><span style="font-size:11px;color:#848E9C">SEM SOMBRA • SEM BRILHO PESADO • 60 FPS</span></div></div>
+<div id="fps">FPS <b id="fpsN" style="color:#00FF41">--</b></div>
+<div id="top"><div><b>NANOMARKT</b> <span class="live" id="liveBadge"></span><br><span style="font-size:12px;color:#848E9C" id="simTxt">BTC / USDT</span> <b id="precoTop" style="color:#00FF41;font-size:18px">--</b> <span id="varTop"></span><br><small id="dataTime" style="color:#aab4c4">Sem horário de cotação</small></div><div style="text-align:right"><b style="color:#00FF41">● 23.013 NANOBOOTS • LEVE</b><br><span style="font-size:11px;color:#848E9C">RENDERIZAÇÃO LEVE • ATÉ 60 FPS</span></div></div>
 <div id="contador">🐝 <b>23.013</b> NANOBOOTS • AGORA LEVE • <span id="adaptTxt" style="color:#00FF41">AGUARDANDO CONEXÃO...</span> • <span id="perfTxt">MODO: ULTRA LEVE</span></div>
 
 <div id="wrap">
 <div class="card">
 <div class="hd"><b>1 • PREÇO • NANOBOOTS • SEM LAG</b><span id="apiStatus">● CONECTANDO...</span></div>
-<div class="tabs"><button class="tab on" data-s="BTCUSDT">BTC</button><button class="tab" data-s="ETHUSDT">ETH</button><button class="tab" data-s="USDCUSDT">USDT</button><button class="tab" data-s="BNBUSDT">BNB</button><button class="tab" data-s="ICPUSDT">ICP</button><button class="tab" data-s="SHIBUSDT">SHIB</button></div>
+<div class="tabs"><button class="tab on" data-s="BTCUSDT">BTC</button><button class="tab" data-s="ETHUSDT">ETH</button><button class="tab" data-s="USDCUSDT">USDC</button><button class="tab" data-s="BNBUSDT">BNB</button><button class="tab" data-s="ICPUSDT">ICP</button><button class="tab" data-s="SHIBUSDT">SHIB</button></div>
 <div class="times"><button class="time" data-i="1s">1s</button><button class="time on" data-i="1m">1m</button><button class="time" data-i="5m">5m</button><button class="time" data-i="15m">15m</button><button class="time" data-i="1h">1h</button><button class="time" data-i="4h">4h</button><button class="time" data-i="1d">1d</button></div>
 <canvas id="cvMain"></canvas>
 <div style="padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button onclick="explodir()">💥 EXPLODIR</button><button class="sec" onclick="juntar()">🐝 JUNTAR</button><button class="sec" onclick="trocarPerf()">⚡ MODO: <span id="modoTxt">ULTRA LEVE</span></button><span style="font-size:12px;color:#848E9C">Mexe o mouse — eles fogem, sem travar.</span></div>
@@ -34,9 +34,9 @@ canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
 <div class="card"><div class="hd"><b>2 • VOLUME</b><span>NANOBOOTS</span></div><canvas id="cvVol" class="mini"></canvas></div>
 <div class="card"><div class="hd"><b>3 • RSI</b><span>NANOBOOTS</span></div><canvas id="cvRsi" class="mini"></canvas></div>
 <div class="card"><div class="hd"><b>4 • MACD</b><span>NANOBOOTS</span></div><canvas id="cvMacd" class="mini"></canvas></div>
-<div class="card"><div class="hd"><b>5 • EQUITY ROBÔ</b><span>NANOBOOTS</span></div><canvas id="cvEq" class="mini"></canvas></div>
+<div class="card"><div class="hd"><b>5 • SALDO DE TREINO</b><span>NANOBOOTS</span></div><canvas id="cvEq" class="mini"></canvas></div>
 </div>
-<div class="card"><div class="hd"><b>🤖 ROBÔ</b><span id="posStatus">SEM POSIÇÃO</span></div><div id="pos" style="padding:10px;font-size:12px">Aguardando...</div><div id="trades" style="padding:10px"></div></div>
+<div class="card"><div class="hd"><b>🤖 ROBÔ DE TREINO · SEM ORDENS REAIS</b><span id="posStatus">SEM POSIÇÃO</span></div><div id="pos" style="padding:10px;font-size:12px">Aguardando...</div><div id="trades" style="padding:10px"></div></div>
 </div>
 <div id="btns"><button onclick="zoom(1)">+ ZOOM</button><button onclick="zoom(-1)">- ZOOM</button><button class="sec" onclick="carregar()">↻ RECONECTAR</button></div>
 <div id="status">SEM LAG: sem sombra, sem brilho, sem redesenhar tudo a cada frame. Nanoboots desenhados em lote, 1 retângulo por nanoboot.</div>
@@ -51,7 +51,7 @@ var cvRsi=document.getElementById("cvRsi"),ctxRsi=cvRsi.getContext("2d");
 var cvMacd=document.getElementById("cvMacd"),ctxMacd=cvMacd.getContext("2d");
 var cvEq=document.getElementById("cvEq"),ctxEq=cvEq.getContext("2d");
 function rs(c){ var w=c.clientWidth,h=c.clientHeight; c.width=w; c.height=h; } // DPR=1 = metade do peso
-function rsAll(){ [cv,cvVol,cvRsi,cvMacd,cvEq].forEach(rs); } addEventListener("resize",rsAll); rsAll();
+function rsAll(){ [cv,cvVol,cvRsi,cvMacd,cvEq].forEach(rs); } addEventListener("resize",function(){rsAll();recalcularAlvos();}); rsAll();
 var simbolo="BTCUSDT",intervalo="1m",velas=[],precoAtual=0,sel=-1,zoomN=40,ws=null,t=0,mouse={x:-1,y:-1},mouseDown=false;
 var TOTAL=23013;
 // Float32Array = muito mais leve que 23013 objetos
@@ -59,7 +59,7 @@ var px=new Float32Array(TOTAL), py=new Float32Array(TOTAL), tx=new Float32Array(
 for(var i=0;i<TOTAL;i++){ px[i]=Math.random(); py[i]=Math.random(); tx[i]=px[i]; ty[i]=py[i]; fase[i]=Math.random()*6.28; }
 var modoLeve=true, explodiu=false, explodiuTempo=0;
 var saldo=10000, pos=null, trades=[], equityHist=[10000], ultimoSinal=0, rsiHist=[], macdHist=[], frames=0, lastFps=Date.now();
-function nome(s){ return {BTCUSDT:"BTC / USDT",ETHUSDT:"ETH / USDT",USDCUSDT:"USDT / USDC",BNBUSDT:"BNB / USDT",ICPUSDT:"ICP / USDT",SHIBUSDT:"SHIB / USDT"}[s]||s; }
+function nome(s){ return {BTCUSDT:"BTC / USDT",ETHUSDT:"ETH / USDT",USDCUSDT:"USDC / USDT",BNBUSDT:"BNB / USDT",ICPUSDT:"ICP / USDT",SHIBUSDT:"SHIB / USDT"}[s]||s; }
 function emaCalc(d,p){ var k=2/(p+1); var e=d[0]; for(var i=1;i<d.length;i++){ e=d[i]*k+e*(1-k); } return e; }
 function trocarPerf(){ modoLeve=!modoLeve; document.getElementById("modoTxt").textContent=modoLeve?"ULTRA LEVE":"NORMAL"; document.getElementById("perfTxt").textContent="MODO: "+(modoLeve?"ULTRA LEVE":"NORMAL"); }
 function explodir(){ explodiu=true; explodiuTempo=Date.now(); }
@@ -88,19 +88,117 @@ function recalcularAlvos(){
   // guarda min/max pra usar no frame sem recalcular
   window._min=min; window._max=max;
 }
-async function carregar(){
-  document.getElementById("simTxt").textContent=nome(simbolo);
-  document.getElementById("adaptTxt").textContent="CONECTANDO...";
-  try{
-    var r=await fetch("https://data-api.binance.vision/api/v3/klines?symbol="+simbolo+"&interval="+intervalo+"&limit="+zoomN);
-    var j=await r.json(); velas=j.map(function(k){ return {o:parseFloat(k[1]),h:parseFloat(k[2]),l:parseFloat(k[3]),c:parseFloat(k[4]),v:parseFloat(k[5]),tempo:k[0]}; });
-    precoAtual=velas[velas.length-1].c; topo(); recalcularAlvos(); conectaWS();
-    document.getElementById("adaptTxt").textContent="✅ CONECTOU — SEM LAG";
-    document.getElementById("apiStatus").textContent="● CONECTADO — SEM LAG"; document.getElementById("apiStatus").style.color="#00FF41";
-  }catch(e){ document.getElementById("adaptTxt").textContent="SEM CONEXÃO — CONGELADO"; setTimeout(carregar,5000); }
+var restBase="https://data-api.binance.vision/api/v3/klines";
+var socketBase="wss://data-stream.binance.vision:443/ws/";
+var loadedKey="", requestKey="", version=0, inFlight=null, retryTimer=0, lastSourceAt=0, lastSocketAt=0, halted=false, latestClose=0, allCandles=[], lastIndicatorCandle=0, dataState="loading";
+var apiStatus=document.getElementById("apiStatus"),adaptTxt=document.getElementById("adaptTxt"),liveBadge=document.getElementById("liveBadge"),dataTime=document.getElementById("dataTime");
+var clockFormat=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+function priceText(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:8})+" USDT";}
+function paintStatus(state){
+  dataState=state;
+  var label={loading:"CONECTANDO À BINANCE",rest:"BINANCE SPOT · CONSULTA",live:"BINANCE SPOT · TRANSMISSÃO",stale:"ÚLTIMO DADO · DESATUALIZADO",offline:"FONTE INDISPONÍVEL",limit:"LIMITE DA BINANCE · PAUSADO"}[state];
+  liveBadge.textContent=state==="live"?"● AO VIVO":state==="rest"?"● BINANCE":"";
+  apiStatus.textContent=label;adaptTxt.textContent=label;
+  apiStatus.style.color=state==="live"||state==="rest"?"#00FF41":"#F0B90B";
+  dataTime.textContent=lastSourceAt?(state==="live"?"Último evento: ":"Última consulta válida: ")+clockFormat.format(lastSourceAt)+" (Brasília)":"Sem horário de cotação";
 }
-function topo(){ if(!velas.length) return; document.getElementById("precoTop").textContent="$ "+precoAtual.toLocaleString("en-US",{maximumFractionDigits:8}); var prim=velas[0].o, vari=((precoAtual-prim)/prim*100); var el=document.getElementById("varTop"); el.textContent=(vari>=0?"▲ +":"▼ ")+vari.toFixed(2)+"%"; el.style.color=vari>=0?"#00FF41":"#FF2D2D"; }
-function conectaWS(){ if(ws) ws.close(); try{ ws=new WebSocket("wss://stream.binance.com:9443/ws/"+simbolo.toLowerCase()+"@kline_"+intervalo); ws.onmessage=function(ev){ var d=JSON.parse(ev.data),k=d.k; var v={o:parseFloat(k.o),h:parseFloat(k.h),l:parseFloat(k.l),c:parseFloat(k.c),v:parseFloat(k.v),tempo:k.t}; if(velas.length && velas[velas.length-1].tempo===v.tempo) velas[velas.length-1]=v; else { velas.push(v); if(velas.length>zoomN) velas.shift(); } precoAtual=v.c; topo(); recalcularAlvos(); }; }catch(e){} }
+function parseCandle(k){
+  if(!Array.isArray(k)||k.length<7||k.slice(0,7).some(function(x){return x===null||x==="";}))return null;
+  var n=k.slice(0,7).map(Number);
+  if(n.some(function(x){return !Number.isFinite(x);})||n[0]<=0||n[6]<n[0]||Math.min(n[1],n[2],n[3],n[4])<=0||n[2]<Math.max(n[1],n[4])||n[3]>Math.min(n[1],n[4])||n[5]<0)return null;
+  return {tempo:n[0],o:n[1],h:n[2],l:n[3],c:n[4],v:n[5],close:n[6]};
+}
+function disconnect(){
+  if(!ws)return;
+  var old=ws; ws=null;old.onopen=old.onmessage=old.onerror=old.onclose=null;try{old.close();}catch(_){}
+}
+function schedule(delay){clearTimeout(retryTimer);if(!halted&&!document.hidden)retryTimer=setTimeout(function(){poll(version);},delay);}
+function commitRows(rows,sourceAt,state){
+  var last=rows[rows.length-1],now=Date.now();
+  if(!last||sourceAt<lastSourceAt||last.close<now-120000)return;
+  allCandles=rows.slice(-120);velas=allCandles.slice(-zoomN);
+  latestClose=last.close;lastSourceAt=sourceAt;precoAtual=last.c;loadedKey=requestKey;
+  var completed=allCandles.filter(function(v){return v.close<=sourceAt;}); if(completed.length&&completed[completed.length-1].tempo!==lastIndicatorCandle){lastIndicatorCandle=completed[completed.length-1].tempo;updateIndicators(completed);}
+  topo();recalcularAlvos();paintStatus(state);
+}
+async function poll(token){
+  if(halted||document.hidden||token!==version||inFlight)return;
+  if(lastSourceAt&&Date.now()-lastSourceAt>90000)paintStatus("stale");
+  if(ws&&ws.readyState===1&&Date.now()-lastSocketAt<18000&&lastSocketAt){schedule(15000);return;}
+  var ctl=new AbortController();inFlight=ctl;var timeout=setTimeout(function(){ctl.abort();},14000),symbol=simbolo,interval=intervalo;
+  try{
+    var query=new URLSearchParams({symbol:symbol,interval:interval,limit:"120"});
+    var r=await fetch(restBase+"?"+query,{signal:ctl.signal,cache:"no-store",credentials:"omit"});
+    if(token!==version)return;
+    if(r.status===429||r.status===418){halted=true;disconnect();clearTimeout(retryTimer);paintStatus("limit");return;}
+    if(!r.ok)throw Error("HTTP "+r.status);
+    var json=await r.json(),rows=Array.isArray(json)?json.map(parseCandle):[];
+    if(token!==version)return;
+    if(!rows.length||rows.some(function(v,i){return !v||(i>0&&v.tempo<=rows[i-1].tempo);}))throw Error("Dados inválidos");
+    var last=rows[rows.length-1],now=Date.now(),server=Date.parse(r.headers.get("date")||"")||now;
+    if(last.close<now-120000||server<now-120000)throw Error("Dados desatualizados");
+    if(lastSocketAt<=server)commitRows(rows,Math.min(now,server),"rest");
+    if(!ws||ws.readyState>=2||(!lastSocketAt&&ws.readyState===1))conectaWS(token);
+  }catch(e){if(token===version&&!halted&&!document.hidden&&(!lastSourceAt||Date.now()-lastSourceAt>18000))paintStatus(loadedKey===requestKey?"stale":"offline");}
+  finally{clearTimeout(timeout);if(inFlight===ctl)inFlight=null;if(token===version&&!halted)schedule(15000);}
+}
+function conectaWS(token){
+  disconnect();lastSocketAt=0;var symbol=simbolo,interval=intervalo,socket;
+  try{socket=new WebSocket(socketBase+symbol.toLowerCase()+"@kline_"+interval);}catch(_){return;}
+  ws=socket;
+  socket.onmessage=function(ev){
+    if(token!==version||ws!==socket||halted||document.hidden)return;
+    try{
+      var d=JSON.parse(ev.data),k=d.k;if(!k||k.s!==symbol||k.i!==interval)return;
+      var v=parseCandle([k.t,k.o,k.h,k.l,k.c,k.v,k.T]),at=Number(d.E);
+      if(!v||!Number.isFinite(at)||at<Date.now()-120000||at>Date.now()+120000||at<lastSourceAt)return;
+      var rows=allCandles.slice(),last=rows[rows.length-1];
+      if(last&&v.tempo<last.tempo)return;
+      if(last&&v.tempo===last.tempo)rows[rows.length-1]=v;else rows.push(v);
+      lastSocketAt=at;commitRows(rows,at,"live");
+    }catch(_){}
+  };
+  socket.onerror=function(){try{socket.close();}catch(_){}};
+  socket.onclose=function(){if(ws===socket){ws=null;lastSocketAt=0;if(!halted&&!document.hidden)schedule(2500);}};
+}
+function carregar(){
+  var key=simbolo+":"+intervalo;
+  document.getElementById("simTxt").textContent=nome(simbolo);
+  if(requestKey!==key){
+    version++;if(inFlight){inFlight.abort();inFlight=null;}clearTimeout(retryTimer);disconnect();
+    requestKey=key;loadedKey="";lastSourceAt=0;lastSocketAt=0;latestClose=0;lastIndicatorCandle=0;velas=[];allCandles=[];precoAtual=0;sel=-1;
+    saldo=10000;pos=null;trades=[];equityHist=[10000];ultimoSinal=0;rsiHist=[];macdHist=[];
+    document.getElementById("precoTop").textContent="—";document.getElementById("varTop").textContent="";
+    document.getElementById("posStatus").textContent="SEM POSIÇÃO";document.getElementById("pos").textContent="Aguardando dados da Binance.";document.getElementById("trades").textContent="";
+    [[cvVol,ctxVol],[cvRsi,ctxRsi],[cvMacd,ctxMacd],[cvEq,ctxEq]].forEach(function(v){v[1].clearRect(0,0,v[0].width,v[0].height);});
+    paintStatus(halted?"limit":"loading");
+  }
+  if(halted){paintStatus("limit");return;}
+  if(inFlight)return;
+  disconnect();lastSocketAt=0;clearTimeout(retryTimer);poll(version);
+}
+function topo(){
+  if(!velas.length)return;
+  document.getElementById("precoTop").textContent=priceText(precoAtual);
+  var vari=(precoAtual-velas[0].o)/velas[0].o*100,el=document.getElementById("varTop");
+  el.textContent=(vari>=0?"▲ +":"▼ ")+vari.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"% no gráfico";el.style.color=vari>=0?"#00FF41":"#FF2D2D";
+}
+function updateIndicators(rows){
+  var closes=rows.map(function(v){return v.c;});if(closes.length<15)return;
+  var gains=0,losses=0;
+  for(var i=1;i<=14;i++){var delta=closes[i]-closes[i-1];gains+=Math.max(0,delta);losses+=Math.max(0,-delta);}
+  gains/=14;losses/=14;var rsis=[];
+  function rsi(){return losses===0?(gains===0?50:100):100-100/(1+gains/losses);}
+  rsis.push(rsi());
+  for(var j=15;j<closes.length;j++){var d=closes[j]-closes[j-1];gains=(gains*13+Math.max(0,d))/14;losses=(losses*13+Math.max(0,-d))/14;rsis.push(rsi());}
+  var e12=closes[0],e26=closes[0],line=[];
+  closes.forEach(function(c,i){e12+=(c-e12)*2/13;e26+=(c-e26)*2/27;if(i>=25)line.push(e12-e26);});
+  rsiHist=rsis.slice(-80);macdHist=line.slice(-80);
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){clearTimeout(retryTimer);disconnect();}
+  else if(!halted){if(lastSourceAt&&Date.now()-lastSourceAt>90000)paintStatus("stale");schedule(0);}
+});
 document.querySelectorAll(".tab").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); simbolo=b.dataset.s; sel=-1; pos=null; carregar(); }; });
 document.querySelectorAll(".time").forEach(function(b){ b.onclick=function(){ document.querySelectorAll(".time").forEach(function(x){x.classList.remove("on")}); b.classList.add("on"); intervalo=b.dataset.i; sel=-1; carregar(); }; });
 function posM(e){ var r=cv.getBoundingClientRect(); var p=e.touches?e.touches[0]:e; return {x:p.clientX-r.left,y:p.clientY-r.top}; }
@@ -108,20 +206,18 @@ cv.addEventListener("pointermove",function(e){ var p=posM(e); mouse.x=p.x; mouse
 cv.addEventListener("pointerdown",function(e){ var p=posM(e); mouse.x=p.x; mouse.y=p.y; mouseDown=true; });
 cv.addEventListener("pointerup",function(){ mouseDown=false; });
 cv.addEventListener("pointerleave",function(){ mouse.x=-1; });
-function zoom(d){ zoomN=Math.max(20,Math.min(60,zoomN+(d>0?10:-10))); carregar(); }
+function zoom(d){ zoomN=Math.max(20,Math.min(60,zoomN+(d>0?10:-10))); velas=allCandles.slice(-zoomN);topo();recalcularAlvos(); }
 function calcRobo(){
-  if(velas.length<30 || frames%30!==0) return; // robô só a cada 30 frames = menos peso
+  if(velas.length<30 || frames%30!==0 || !["live","rest"].includes(dataState) || Date.now()-lastSourceAt>90000) return; // robô só a cada 30 frames = menos peso
   var closes=velas.map(function(v){return v.c});
-  var gains=0,losses=0; for(var i=closes.length-14;i<closes.length;i++){ var d=closes[i]-closes[i-1]; if(d>0) gains+=d; else losses+=-d; }
-  var rs=gains/(losses||1); var rsi=100-(100/(1+rs)); rsiHist.push(rsi); if(rsiHist.length>80) rsiHist.shift();
-  var macd=emaCalc(closes.slice(-30),12)-emaCalc(closes.slice(-30),26); macdHist.push(macd); if(macdHist.length>80) macdHist.shift();
+  var rsi=rsiHist.at(-1),macd=macdHist.at(-1);if(!Number.isFinite(rsi)||!Number.isFinite(macd))return;
   var e9=emaCalc(closes.slice(-30),9), e21=emaCalc(closes.slice(-30),21);
   var sumPV=0,sumV=0; velas.forEach(function(v){ var tp=(v.h+v.l+v.c)/3; sumPV+=tp*v.v; sumV+=v.v; }); var vwap=sumPV/(sumV||1);
   var cvd=0; velas.forEach(function(v){ cvd+=(v.c>v.o? v.v : -v.v); });
   var pontos=0; if(rsi<30) pontos++; if(rsi>70) pontos--; if(macd>0) pontos++; else pontos--; if(e9>e21) pontos++; else pontos--; if(precoAtual>vwap) pontos++; else pontos--; if(cvd>=0) pontos++; else pontos--;
-  if(!pos && pontos>=4 && Date.now()-ultimoSinal>15000){ pos={lado:"COMPRA",entrada:precoAtual,stop:precoAtual*0.985,alvo:precoAtual*1.03,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🟢 COMPRADO"; document.getElementById("pos").innerHTML="🟢 COMPRA $ "+precoAtual.toFixed(2)+" • Stop $ "+pos.stop.toFixed(2)+" • Alvo $ "+pos.alvo.toFixed(2); }
-  else if(!pos && pontos<=-4 && Date.now()-ultimoSinal>15000){ pos={lado:"VENDA",entrada:precoAtual,stop:precoAtual*1.015,alvo:precoAtual*0.97,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🔴 VENDIDO"; document.getElementById("pos").innerHTML="🔴 VENDA $ "+precoAtual.toFixed(2)+" • Stop $ "+pos.stop.toFixed(2)+" • Alvo $ "+pos.alvo.toFixed(2); }
-  else if(pos){ var pnl=pos.lado==="COMPRA" ? (precoAtual-pos.entrada)*pos.qtd : (pos.entrada-precoAtual)*pos.qtd; var saiu=false,motivo=""; if(pos.lado==="COMPRA" && precoAtual>=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="COMPRA" && precoAtual<=pos.stop){saiu=true;motivo="🛑 STOP"} if(pos.lado==="VENDA" && precoAtual<=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="VENDA" && precoAtual>=pos.stop){saiu=true;motivo="🛑 STOP"} document.getElementById("pos").innerHTML=(pos.lado==="COMPRA"?"🟢":"🔴")+" "+pos.lado+" $ "+pos.entrada.toFixed(2)+" → $ "+precoAtual.toFixed(2)+" • PnL $ "+pnl.toFixed(2); if(saiu){ saldo+=pnl; equityHist.push(saldo); trades.unshift({lado:pos.lado,lucro:pnl,motivo:motivo}); document.getElementById("trades").innerHTML=trades.slice(0,5).map(function(tr){ return "<div>"+tr.lado+" • $ "+tr.lucro.toFixed(2)+" • "+tr.motivo+"</div>"; }).join(""); pos=null; document.getElementById("posStatus").textContent="SEM POSIÇÃO"; } }
+  if(!pos && pontos>=4 && Date.now()-ultimoSinal>15000){ pos={lado:"COMPRA",entrada:precoAtual,stop:precoAtual*0.985,alvo:precoAtual*1.03,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🟢 COMPRADO"; document.getElementById("pos").innerHTML="🟢 COMPRA USDT "+precoAtual.toFixed(2)+" • Stop USDT "+pos.stop.toFixed(2)+" • Alvo USDT "+pos.alvo.toFixed(2); }
+  else if(!pos && pontos<=-4 && Date.now()-ultimoSinal>15000){ pos={lado:"VENDA",entrada:precoAtual,stop:precoAtual*1.015,alvo:precoAtual*0.97,qtd:(saldo*0.01)/(precoAtual*0.015)}; ultimoSinal=Date.now(); document.getElementById("posStatus").textContent="🔴 VENDIDO"; document.getElementById("pos").innerHTML="🔴 VENDA USDT "+precoAtual.toFixed(2)+" • Stop USDT "+pos.stop.toFixed(2)+" • Alvo USDT "+pos.alvo.toFixed(2); }
+  else if(pos){ var pnl=pos.lado==="COMPRA" ? (precoAtual-pos.entrada)*pos.qtd : (pos.entrada-precoAtual)*pos.qtd; var saiu=false,motivo=""; if(pos.lado==="COMPRA" && precoAtual>=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="COMPRA" && precoAtual<=pos.stop){saiu=true;motivo="🛑 STOP"} if(pos.lado==="VENDA" && precoAtual<=pos.alvo){saiu=true;motivo="🎯 ALVO"} if(pos.lado==="VENDA" && precoAtual>=pos.stop){saiu=true;motivo="🛑 STOP"} document.getElementById("pos").innerHTML=(pos.lado==="COMPRA"?"🟢":"🔴")+" "+pos.lado+" USDT "+pos.entrada.toFixed(2)+" → USDT "+precoAtual.toFixed(2)+" • PnL USDT "+pnl.toFixed(2); if(saiu){ saldo+=pnl; equityHist.push(saldo); trades.unshift({lado:pos.lado,lucro:pnl,motivo:motivo}); document.getElementById("trades").innerHTML=trades.slice(0,5).map(function(tr){ return "<div>"+tr.lado+" • USDT "+tr.lucro.toFixed(2)+" • "+tr.motivo+"</div>"; }).join(""); pos=null; document.getElementById("posStatus").textContent="SEM POSIÇÃO"; } }
 }
 function drawMiniLeve(canvas,ctx2,vals,color){
   var W=canvas.clientWidth,H=canvas.clientHeight; ctx2.fillStyle="#0B0E11"; ctx2.fillRect(0,0,W,H);
@@ -137,13 +233,13 @@ function drawMiniLeve(canvas,ctx2,vals,color){
 var lastTime=0;
 function frame(now){
   requestAnimationFrame(frame);
-  if(now-lastTime<16) return; // trava em 60fps, não deixa o celular tentar 120 e esquentar
+  if(document.hidden||now-lastTime<16) return; // trava em 60fps, não deixa o celular tentar 120 e esquentar
   lastTime=now; t+=0.02; frames++;
   if(Date.now()-lastFps>1000){ document.getElementById("fpsN").textContent=frames; frames=0; lastFps=Date.now(); }
   calcRobo();
   var W=cv.clientWidth,H=cv.clientHeight;
   ctx.fillStyle="#0B0E11"; ctx.fillRect(0,0,W,H);
-  if(velas.length===0){ ctx.fillStyle="#fff"; ctx.font="16px Arial"; ctx.textAlign="center"; ctx.fillText("🐝 23.013 NANOBOOTS ESPERANDO...",W/2,H/2); return; }
+  if(velas.length===0){ ctx.fillStyle="#fff"; ctx.font="16px Arial"; ctx.textAlign="center"; ctx.fillText(dataState==="loading"?"Aguardando candles da Binance":"Sem dados para este par",W/2,H/2); return; }
   // DESENHO EM LOTE: 2 paths só, um verde e um vermelho, sem arc, sem shadow
   var cx=W/2, cy=H/2;
   var explodindo = explodiu && (Date.now()-explodiuTempo<1800);
@@ -163,7 +259,7 @@ function frame(now){
   ctx.fillStyle="#FF2D2D"; ctx.beginPath();
   for(var j=0;j<TOTAL;j++){ if(!isGreen[j]) ctx.rect(px[j],py[j], modoLeve?2:3, modoLeve?2:3); }
   ctx.fill();
-  if(mouse.x>=0 && window._min!==undefined){ ctx.strokeStyle="rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.moveTo(mouse.x,0); ctx.lineTo(mouse.x,H); ctx.stroke(); var val=window._min+(1-mouse.y/H)*(window._max-window._min); ctx.fillStyle="#F0B90B"; ctx.font="11px Arial"; ctx.fillText("$"+val.toLocaleString("en-US",{maximumFractionDigits:4}),W-110,mouse.y-5); }
+  if(mouse.x>=0 && window._min!==undefined){ ctx.strokeStyle="rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.moveTo(mouse.x,0); ctx.lineTo(mouse.x,H); ctx.stroke(); var val=window._min+Math.max(0,Math.min(1,1-(mouse.y-10)/(H*0.82)))*(window._max-window._min); ctx.fillStyle="#F0B90B"; ctx.font="11px Arial"; ctx.textAlign="left";ctx.fillText(priceText(val),Math.max(4,W-120),mouse.y-5); }
   // minis só a cada 3 frames
   if(frames%3===0 && velas.length){
     drawMiniLeve(cvVol,ctxVol,velas.map(function(v){return v.v}),"#F0B90B");
@@ -172,5 +268,5 @@ function frame(now){
     drawMiniLeve(cvEq,ctxEq,equityHist,"#00FF41");
   }
 }
-carregar(); setInterval(function(){ if(!ws||ws.readyState!==1) carregar(); },10000); requestAnimationFrame(frame);
+carregar(); requestAnimationFrame(frame);
 </script></body></html>
