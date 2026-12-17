@@ -12,6 +12,7 @@ import { Policy } from './policy.js';
 import { TASKS, taskList } from './tasks.js';
 import { ensureDir, hashObject, nowIso } from './util.js';
 import { Vault } from './vault.js';
+import { createCollectiveBridge } from './collective-bridge.js';
 
 export const VERSION = '0.1.0';
 
@@ -25,6 +26,7 @@ export async function createBaby(overrides = {}) {
   const audit = await new AuditLog({ dir: path.join(config.dataDir, 'audit') }).init();
   const memory = await new Memory({ dir: path.join(config.dataDir, 'memory'), policy, audit }).init();
   const operationalMemory = await new OperationalMemory({ dir: config.memoryDir, legacyFile: config.legacyMemoryFile, legacyManifestFile: config.legacyManifestFile, legacyQueueFile: config.legacyQueueFile, legacyTimelineFile: config.legacyTimelineFile, audit }).init();
+  const collective = createCollectiveBridge({ operationalMemory });
   const dropbox = new DropboxMemorySync({ dir: config.dataDir });
   const vault = await new Vault({ dir: path.join(config.dataDir, 'vault'), policy, audit }).init();
   const ledger = await new Ledger({ dir: config.dataDir, projectRoot: config.projectRoot, policy, audit, vault }).init();
@@ -83,6 +85,7 @@ export async function createBaby(overrides = {}) {
         memoryBoost: memoryBoostStatus,
         dropbox: dropboxStatus,
       },
+      collective: collective.status(),
       roots, adapters: config.adapters, tasks: taskList(),
       paths: { projectRoot: config.projectRoot, dataDir: config.dataDir, targetRoot: config.targetRoot, sandboxDir: config.sandboxDir, evidenceDir: config.evidenceDir },
     };
@@ -94,5 +97,5 @@ export async function createBaby(overrides = {}) {
     return result;
   }
 
-  return { ...ctx, run, status, prepareContext, version: VERSION, startedAt, taskList };
+  return { ...ctx, collective, run, status, prepareContext, version: VERSION, startedAt, taskList };
 }
