@@ -89,10 +89,11 @@
     document.querySelectorAll('button.google').forEach(b=>b.hidden=true);
     async function memberRequest(route,data){
       const sid=sessionStorage.getItem('crypy_member_session');
-      const res=await fetch(api+route,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',...(sid?{'X-Portal-Session':sid}:{})},body:JSON.stringify(data||{})});
+      const res=await fetch(api+route,{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',...(sid?{'X-Portal-Session':sid}:{})},body:JSON.stringify(data||{}),cache:'no-store',signal:AbortSignal.timeout(15000)});
       const result=await res.json(); if(!res.ok) throw new Error(result.error||'Falha na autenticação'); return result;
     }
     async function initGoogle(){
+      status.textContent='Conectando…';
       try{
         const config=await memberRequest('session');
         if(config.member){if(config.session) sessionStorage.setItem('crypy_member_session',config.session); location.replace('/index.html');return;}
@@ -104,11 +105,12 @@
             sessionStorage.setItem('crypy_member_session',result.session);
             status.textContent='Conta Google autenticada.';
             location.replace('/index.html');
-          }catch(e){status.textContent=e.message;googleBox.replaceChildren();await initGoogle();}
+          }catch(e){status.textContent=e.message;googleBox.replaceChildren();showRetry();}
         }});
         google.accounts.id.renderButton(googleBox,{theme:'outline',size:'large',text:'continue_with',locale:'pt-BR'});
-      }catch(e){status.textContent=e.message;}
+      }catch(e){status.textContent=e.name==='TimeoutError'?'Servidor demorou a responder.':e.message;showRetry();}
     }
+    function showRetry(){if(googleBox.querySelector('button'))return;const b=document.createElement('button');b.type='button';b.textContent='Tentar novamente';b.onclick=()=>{b.remove();initGoogle();};googleBox.append(b);}
     const gis=document.createElement('script');gis.src='https://accounts.google.com/gsi/client';gis.async=true;gis.onload=initGoogle;gis.onerror=()=>{status.textContent='Não foi possível carregar o Google.';};document.head.append(gis);
   </script>
 </body></html>
