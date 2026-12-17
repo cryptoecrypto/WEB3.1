@@ -93,6 +93,7 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   <aside class="left" aria-label="Conversas">
     <div class="brand"><img data-baby-img alt="BABY"><div><b>BABY 👶💚</b><small>Chat da Colmeia</small></div></div>
     <button class="new" id="newChat" type="button">＋ Nova conversa</button>
+    <input type="search" id="historySearch" aria-label="Buscar nas conversas" placeholder="Buscar nas conversas" style="width:100%;min-width:0;background:#101a14;border:1px solid #315942;border-radius:10px;color:inherit;padding:10px;font:inherit">
     <div class="conv-list" id="convList"></div>
     <nav class="side-links">
       <a href="/">🏠 HOME da Colmeia</a>
@@ -127,7 +128,7 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
     </div>
     <div class="composer-wrap">
       <form class="composer" id="chatForm">
-        <textarea id="message" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
+        <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
       </form>
       <p class="hint" id="hint">Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha</p>
@@ -199,29 +200,78 @@ function typing(on) {
   row.append(img, dots); $('thread').appendChild(row); $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
 }
 /* conversas: espaço privado do usuário logado; sem login, só neste aparelho */
-function localLoad() { try { conversations = JSON.parse(localStorage.getItem('baby-chat-muse') || '[]'); } catch { conversations = []; } }
-function localSave() { try { localStorage.setItem('baby-chat-muse', JSON.stringify(conversations.slice(0, 30))); } catch {} }
-async function remoteSave() {
-  localSave();
-  if (!member) return;
-  try { await api('/api/member/storage', {action:'set', key:'baby-chat-muse', value:conversations.slice(0, 30)}); $('memState').textContent = 'salvo no seu espaço'; }
-  catch { $('memState').textContent = 'salvo neste aparelho'; }
+let saveQueue = Promise.resolve(), loaded = false, version = null, generation = 0;
+const localKey = id => 'baby-chat-muse:' + id;
+function localCopy(id, value, pending) {
+  try {
+    localStorage.setItem(localKey(id), JSON.stringify({value,pending,version}));
+    return true;
+  } catch { return false; }
+}
+function remoteSave() {
+  const id = member?.id, g = generation;
+  if (!id || !loaded) return;
+  const value = structuredClone(conversations);
+  const local = localCopy(id, value, true);
+  $('memState').textContent = 'salvando…';
+  saveQueue = saveQueue.then(async () => {
+    if (generation !== g || id !== member?.id) return;
+    try {
+      const result = await api('/api/member/storage', {action:'set', key:'baby-chat-muse', value, expectedVersion:version, owner:id});
+      if (g !== generation) return;
+      if (!result.ok || JSON.stringify(result.value) !== JSON.stringify(value)) throw Error('sem confirmação');
+      version = result.updatedAt;
+      if (JSON.stringify(value) === JSON.stringify(conversations)) {
+        localCopy(id,value,false);
+        $('memState').textContent = 'salvo no servidor';
+      }
+    } catch (e) {
+      if (g === generation) $('memState').textContent = (local ? 'só neste aparelho' : 'não salvo') + ' · ' + e.message;
+    }
+  });
 }
 async function remoteLoad() {
-  localLoad();
-  if (member) {
+  const g = ++generation, id = member?.id;
+  conversations = []; version = null; loaded = false; activeId = null;
+  $('thread').replaceChildren(); $('historySearch').value = ''; renderList();
+  if (id) {
+    let local;
+    try { local = JSON.parse(localStorage.getItem(localKey(id))); } catch {}
     try {
       const r = await api('/api/member/storage', {action:'get', key:'baby-chat-muse'});
-      if (Array.isArray(r.item?.value) && r.item.value.length) conversations = r.item.value;
-      $('memState').textContent = 'seu espaço ligado';
-    } catch { $('memState').textContent = 'salvo neste aparelho'; }
+      if (g !== generation) return;
+      if (!r.ok) throw Error();
+      conversations = Array.isArray(r.item?.value) ? r.item.value : [];
+      version = r.item?.updatedAt || null;
+      if (local?.pending && Array.isArray(local.value)) {
+        for (const c of local.value) {
+          const other = conversations.find(x=>x.id===c.id);
+          if (!other) conversations.push(c);
+          else if (JSON.stringify(other.messages)!==JSON.stringify(c.messages)) {
+            const prefix = (a,b)=>a.length<=b.length && a.every((m,i)=>JSON.stringify(m)===JSON.stringify(b[i]));
+            if (prefix(other.messages,c.messages)) Object.assign(other,c);
+            else if (!prefix(c.messages,other.messages)) conversations.push({...c,id:crypto.randomUUID(),title:'Cópia local · '+c.title});
+          }
+        }
+      }
+      loaded = true;
+      $('memState').textContent = 'histórico carregado';
+      if (local?.pending) remoteSave();
+    } catch {
+      if (g !== generation) return;
+      conversations = Array.isArray(local?.value) ? local.value : [];
+      $('memState').textContent = 'sem sincronização · recarregue';
+    }
   }
   renderList();
   if (conversations.length) openConv(conversations[0].id); else newConv(false);
 }
+$('historySearch').oninput = renderList;
 function renderList() {
   const list = $('convList'); list.replaceChildren();
+  const term = $('historySearch').value.trim().toLowerCase();
   for (const c of conversations) {
+    if (term && ![c.title, ...c.messages.map(m=>m.content)].some(s=>String(s).toLowerCase().includes(term))) continue;
     const b = document.createElement('button'); b.type = 'button';
     b.className = 'conv' + (c.id === activeId ? ' active' : '');
     b.textContent = c.title || 'Conversa com o BABY';
@@ -229,6 +279,7 @@ function renderList() {
   }
 }
 function newConv(save = true) {
+  if (save && (busy || !loaded)) return;
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   renderList(); if (save) remoteSave(); $('message').focus();
@@ -257,9 +308,40 @@ async function ensureAssistant() {
   }
   assistantId = a.id; return assistantId;
 }
+async function privateTool(text) {
+  const g = generation;
+  $('hero').hidden = true;
+  if (/^\/apis$/i.test(text)) {
+    const result = await api('/api/member/baby-connections');
+    if (generation === g) add('assistant',result.reply);
+    return;
+  }
+  const query = text.replace(/^\/gmail\s+buscar\s*/i,'');
+  const action = /^\/gmail conectar$/i.test(text) ? 'connect' : /^\/gmail buscar(?:\s|$)/i.test(text) ? 'list' : 'status';
+  const r = await api('/api/member/gmail',{action,query:action==='list' ? query : '',max:5});
+  if (g!==generation) return;
+  if (action==='connect') {
+    const url = new URL(r.authUrl);
+    if (url.origin !== 'https://accounts.google.com') throw Error('Endereço de autorização inválido');
+    const a=document.createElement('a');
+    a.href=url.href; a.textContent='Autorizar leitura do Gmail no Google'; a.className='new';
+    a.target='_blank'; a.rel='noopener noreferrer';
+    $('thread').appendChild(a); a.scrollIntoView({block:'nearest'});
+  } else if (action==='list') {
+    add('assistant',r.messages.map(m=>[m.date,m.from,m.subject].join(' · ')).join('\n\n') || 'Sem mensagens encontradas.');
+  } else add('assistant',r.connected ? 'Gmail vinculado. Use /gmail buscar termo.' : 'Gmail não vinculado. Use /gmail conectar.');
+}
 async function send(text) {
   if (busy || !text) return;
   if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
+  if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) {
+    busy=true;
+    try { await privateTool(text); } catch(err) { add('assistant',err.message); }
+    finally { busy=false; }
+    return;
+  }
+  if (!loaded) { add('assistant','Histórico indisponível. Recarregue para sincronizar antes de enviar.'); $('message').value=text; return; }
+  const g = generation;
   const c = active() || (newConv(false), active());
   $('hero').hidden = true;
   add('user', text); c.messages.push({role:'user', content:text});
@@ -268,14 +350,17 @@ async function send(text) {
   busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
   try {
     const id = await ensureAssistant();
-    const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text});
+    if (g !== generation) return;
+    const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
-    typing(false); add('assistant', reply); c.messages.push({role:'assistant', content:reply});
+    if (g !== generation) return;
+    typing(false); if (activeId === c.id) add('assistant', reply); c.messages.push({role:'assistant', content:reply});
     if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
   } catch (err) {
+    if (g !== generation) return;
     typing(false);
     add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
-  } finally { busy = false; $('send').disabled = false; remoteSave(); $('message').focus(); }
+  } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); $('message').focus(); }
 }
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
@@ -334,12 +419,13 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
+  if (member?.id !== data?.member?.id) assistantId = null;
   member = data?.member || null; if (data?.session) sid = data.session;
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
-  $('hint').textContent = member ? 'Conversa salva no seu espaço privado · Enter envia' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
+  $('hint').textContent = member ? '/apis · /github · /colmeia · /lembrar' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
   if (!member) $('memState').textContent = 'aguardando login';
 }
 async function begin() {
