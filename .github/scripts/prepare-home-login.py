@@ -316,6 +316,20 @@ def add_simple_entry(page, root):
         """        : error?.message==='mobile-storage-unavailable'
           ? 'O navegador não manteve a sessão. Abra a Colmeia diretamente no Chrome e tente novamente.'
           : 'Não foi possível concluir o login. Tente novamente.';""")
+    compact_script = checked(compact_script, "  refreshEntry();\n  begin();\n})();",
+        """  refreshEntry();
+  if(mobileAuth && new URLSearchParams(location.search).get('saida')==='1') {
+    msg.textContent='Para acessar a Colmeia novamente, escolha Entrar.';
+    retry.textContent='Entrar';
+    retry.hidden=false;
+    retry.onclick=()=>{
+      retry.textContent='Tentar novamente';
+      retry.onclick=begin;
+      history.replaceState(null,'',location.pathname);
+      begin();
+    };
+  } else begin();
+})();""")
     shell = """<!doctype html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -372,10 +386,19 @@ if '--standalone' in sys.argv[3:]:
          "signal:aborter ? aborter.signal : AbortSignal.timeout(15000)")
     once("    return result;\n  }",
          "    return result;\n    } finally {if(requestTimer!==null)clearTimeout(requestTimer);}\n  }")
+    once("  async function api(path, data={}) {\n    const headers={'Content-Type':'application/json'};\n    if(sid) headers['X-Portal-Session']=sid;\n    const aborter=mobileAuth ? new AbortController() : null;",
+         """  async function api(path, data={}, mode='regular') {
+    const headers={'Content-Type':'application/json'};
+    if(sid && mode!=='cookie') headers['X-Portal-Session']=sid;
+    const aborter=mobileAuth ? new AbortController() : null;""")
+    # This original line occurs once in the staged HOME.
+    once("method:'POST',credentials:'include',cache:'no-store',headers,body:JSON.stringify(data),signal:aborter ? aborter.signal : AbortSignal.timeout(15000)",
+         "method:'POST',credentials:mode==='header'?'omit':'include',cache:'no-store',headers,body:JSON.stringify(data),signal:aborter ? aborter.signal : AbortSignal.timeout(15000)")
     once("  open.onclick=()=>{box.showModal();begin();};",
          """  open.onclick=()=>{
     if(mobileAuth && !account){location.assign('./entrada.html');return;}
-    box.showModal();begin();
+    box.showModal();
+    if(!mobileAuth)begin();
   };""")
     once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}",
          """    if(mobileAuth){
@@ -383,13 +406,19 @@ if '--standalone' in sys.argv[3:]:
       pending=true;
       msg.textContent='Saindo da Colmeia…';
       try {
-        const result=await api('logout');
-        if(result?.ok!==true)throw new Error('logout-not-confirmed');
-        if((await api('session'))?.member)throw new Error('logout-not-confirmed');
+        // The server gives priority to the session header over the cookie.
+        // Revoke the cookie first, then the tab's token, without mixing them.
+        const localSession=sid;
+        const cookieResult=await api('logout',{},'cookie');
+        if(cookieResult?.ok!==true)throw new Error('logout-not-confirmed');
+        if(localSession) {
+          const tabResult=await api('logout',{},'header');
+          if(tabResult?.ok!==true)throw new Error('logout-not-confirmed');
+        }
         // Optional Google cleanup must never prevent local/server logout.
         try {window.google?.accounts?.id?.disableAutoSelect();} catch {}
         display(null);
-        location.replace('./entrada.html');
+        location.replace('./entrada.html?saida=1');
       } catch {
         msg.textContent='Não foi possível confirmar a saída. Toque em Sair para tentar novamente.';
       } finally {pending=false;logout.disabled=false;}
