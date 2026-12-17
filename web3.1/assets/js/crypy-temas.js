@@ -124,7 +124,7 @@
    indexFolder.append(indexTitle,indexBody);red.append(indexFolder);
   }
   var generalConfig=document.getElementById("red-general-settings");
-  if(generalConfig&&!generalConfig.querySelector('[data-rgb-group-config]')){
+  if(generalConfig&&!blue.querySelector('[data-blue-configuration]')&&!generalConfig.querySelector('[data-rgb-group-config]')){
    var groupConfig=document.createElement("button");
    groupConfig.type="button";groupConfig.dataset.rgbGroupConfig="1";
    groupConfig.dataset.src="GRUPO-CONFIG.html";groupConfig.textContent="Configuração dos 13 grupos BEE";

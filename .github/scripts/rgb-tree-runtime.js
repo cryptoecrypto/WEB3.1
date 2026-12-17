@@ -42,7 +42,33 @@ function filterBlueRoutes(folders, seen = new Set(), allowed = new Set(rgbCatalo
     }
   }
 }
-function mountRgbAdditional(blue, redPages) {
+function isBlueSetting(route) {
+  return /(?:^|\/)(?:grupo-config|grupo\d+-[^/]*config[^/]*|quantum-bee-control|painel-rgb-quantum|rgb-quantum|processor-quantum|cpu-baby-quantum|comeia-quantum-ia)\.html?$/i.test(route);
+}
+function collectBlueSettings(folders) {
+  const settings = new Map();
+  for (const [group, entries] of folders) {
+    const selected = [];
+    function pick(list, target) {
+      const rest = [];
+      for (const [label, value] of list) {
+        if (label === 'Configurações' && Array.isArray(value)) target.push(...value);
+        else if ((label === 'Ajustes da página aberta' && typeof value === 'function') ||
+                 (typeof value === 'string' && isBlueSetting(value))) target.push([label,value]);
+        else if (Array.isArray(value)) {
+          const children = [], keep = pick(value, children);
+          if (children.length) target.push([label,children]);
+          if (keep.length) rest.push([label,keep]);
+        } else rest.push([label,value]);
+      }
+      return rest;
+    }
+    entries.splice(0, entries.length, ...pick(entries, selected));
+    if (selected.length) settings.set(group, selected);
+  }
+  return settings;
+}
+function mountRgbAdditional(blue, redPages, blueSettings) {
   const style = document.createElement('style');
   style.textContent = `
     #green-folder-tree .green-folder-branch:not([data-loaded]){min-height:2rem}
@@ -55,12 +81,39 @@ function mountRgbAdditional(blue, redPages) {
     :is(#green-folder-tree,.layout>aside) .rgb-content-tree>summary:focus-visible{outline:2px solid currentColor;outline-offset:1px}
   `;
   document.head.append(style);
+  const generatedSettings = new Map();
   for (const folder of blue.querySelectorAll(':scope > details')) {
     const name = folder.querySelector(':scope > summary').textContent;
-    const rows = rgbCatalogue.items.blue[name];
-    if (rows?.length) renderRgbTree(rows.map(([parts,title,path])=>[['Pastas e páginas',...parts],title,path]),
+    const rows = rgbCatalogue.items.blue[name] || [];
+    const pages = rows.filter(([, , route]) => !isBlueSetting(route));
+    const settings = rows.filter(([, , route]) => isBlueSetting(route));
+    if (pages.length) renderRgbTree(pages.map(([parts,title,path])=>[['Pastas e páginas',...parts],title,path]),
       folder.querySelector(':scope > .blue-branch'), rgbSideButton, 'blue');
+    if (settings.length) generatedSettings.set(name, settings);
   }
+  const config = document.createElement('details');
+  config.dataset.blueConfiguration = '1';
+  const head = document.createElement('summary');
+  head.textContent = 'CONFIGURAÇÃO';
+  const body = document.createElement('div');
+  body.className = 'box-body blue-branch';
+  for (const group of ['Bee', 'Quantum']) {
+    const known = blueSettings.get(group) || [];
+    const generated = generatedSettings.get(group) || [];
+    if (!known.length && !generated.length) continue;
+    const section = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = group.toUpperCase();
+    const mount = document.createElement('div');
+    mount.className = 'box-body blue-branch';
+    if (known.length) addBlueBranches(known, mount, 2);
+    if (generated.length) renderRgbTree(generated,mount,rgbSideButton,'blue');
+    section.append(title,mount);
+    body.append(section);
+  }
+  config.append(head,body);
+  blue.append(config);
+  document.querySelector('#red-general-settings [data-rgb-group-config]')?.remove();
   const rows = rgbCatalogue.items.red.more;
   if (rows?.length) renderRgbTree(rows.map(([parts,title,path])=>[['Mais páginas',...parts],title,path]),
     redPages, rgbSideButton, 'red');

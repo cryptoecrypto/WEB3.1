@@ -213,10 +213,11 @@ else se.textContent='Ainda não há páginas públicas nesta pasta.';
 """.replace("\n",newline) + src[b:]
     anchor = "addBlueBranches(blueFolders,blueTree,0);"
     src = once(src, anchor, """filterBlueRoutes(blueFolders);
+const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
-mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
+mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261216-v2")
+               "crypy-temas.js?v=arvores-rgb-20261216-v3")
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = dict(data["items"]["green"])
