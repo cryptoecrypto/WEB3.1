@@ -517,6 +517,22 @@ jobs:
           home.write_text(page,encoding='utf-8')
           assert home.stat().st_size < 6000000
           PY
+      - name: Publish only the CPU BABY QUANTUM panel
+        run: |
+          sudo python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path('_site/web3.1/CPU-BABY-QUANTUM.html')
+          page, closing, trailing = path.read_bytes().partition(b'</html>')
+          assert closing and b'id="root"' in page
+          assert b'aria-label":"Banner bin' in page
+          assert b'PONTE DE INTEGRA' in trailing and page.count(b'</head>') == 1
+          style = b'''<style id="cpu-quantum-hide-file-sections">
+          #root > [data-safe-area-inset-root] > header [aria-label^="Banner bin"],
+          #root > [data-safe-area-inset-root] > header ~ * { display: none !important; }
+          </style>'''
+          path.write_bytes(page.replace(b'</head>', style + b'</head>', 1) + closing + b'\n')
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
