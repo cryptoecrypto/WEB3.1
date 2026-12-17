@@ -67,8 +67,8 @@
 <div class="status">
     <div>🔴 SISTEMA: ATIVO</div>
     <div>🟢 BACKUP: INTEGRIDADE 100%</div>
-    <div>🔷 MODO: TEMPO REAL</div>
-    <div>⚠️ SEM INTERRUPTOR</div>
+    <div>MODO VISUAL ADAPTATIVO</div>
+    
 </div>
 
 <div class="warning">
@@ -91,292 +91,123 @@ PROTOCOLO:PRESERVAR_VERIFICAR_SELAR||
 INTEGRIDADE:CONFIRMADA||ASSINATURA:BRUNOCASTILHOSTOSTA||
 `;
 
-const canvas = document.getElementById('collider');
-const ctx = canvas.getContext('2d');
-
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-});
-
-// CONVERSÃO CARACTERE → BINÁRIO
-function charToBin(char) {
-    return char.charCodeAt(0).toString(2).padStart(8, '0');
+const canvas=document.getElementById('collider'),ctx=canvas.getContext('2d');
+const bits=[];
+for(const char of BACKUP_DATA){
+ if(!char.trim())continue;
+ for(const digit of char.charCodeAt(0).toString(2).padStart(8,'0'))bits.push(Number(digit));
 }
-
-// TRANSFORMA TEXTO EM SEQUÊNCIA DE BITS
-function dataToBits(text) {
-    let bits = [];
-    for (let char of text) {
-        if (char.trim() === '') continue;
-        const bin = charToBin(char);
-        for (let bit of bin) {
-            bits.push(bit === '1' ? 1 : 0);
-        }
-    }
-    return bits;
+const count=bits.length,x=new Float32Array(count),y=new Float32Array(count),vx=new Float32Array(count),vy=new Float32Array(count),radius=new Float32Array(count);
+const links=new Int32Array(count),cells=new Int32Array(count);
+const palette=['#0088FF','#00FF88'];
+const counters={collisions:document.getElementById('collisionCount'),bytes:document.getElementById('byteCount'),particles:document.getElementById('particleCount')};
+const systemStatus=document.querySelector('.status div');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const CELL=10,MAX_CHECKS=80000,MAX_EFFECTS=72,MAX_FPS=45;
+let w=0,h=0,ratio=1,cols=0,rows=0,buckets=new Int32Array(0),raf=0,previous=0,collisions=0,turn=0,visible=true;
+let quality=1,avg=9,lastHud=0,drawCount=0,lastChecks=0,frames=0;
+const effects=Array.from({length:MAX_EFFECTS},()=>({x:0,y:0,bit:0,life:0}));
+let effectIndex=0;
+function makeSprite(color){
+ const c=document.createElement('canvas');c.width=c.height=36;const g=c.getContext('2d');
+ const halo=g.createRadialGradient(18,18,3,18,18,18);
+ halo.addColorStop(0,color+'B0');halo.addColorStop(.45,color+'60');halo.addColorStop(1,color+'00');
+ g.fillStyle=halo;g.fillRect(0,0,36,36);g.fillStyle=color;
+ g.beginPath();g.arc(18,18,6,0,2*Math.PI);g.fill();return c;
 }
-
-const BITS = dataToBits(BACKUP_DATA);
-console.log(`📦 Backup carregado: ${BACKUP_DATA.length} caracteres → ${BITS.length} bits`);
-
-// ESTATÍSTICAS
-let collisionTotal = 0;
-const byteCounter = document.getElementById('byteCount');
-const particleCounter = document.getElementById('particleCount');
-const collisionCounter = document.getElementById('collisionCount');
-byteCounter.textContent = Math.round(BACKUP_DATA.length);
-
-// CLASSE DE PARTÍCULA BINÁRIA
-class Particle {
-    constructor(bit, x, y, vx, vy) {
-        this.bit = bit;
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.radius = 3 + Math.random() * 2;
-        this.alpha = 1;
-        this.trail = [];
-        this.color = bit === 1 ? '#00FF88' : '#0088FF';
-        this.glow = bit === 1 ? 'rgba(0, 255, 136, 0.5)' : 'rgba(0, 136, 255, 0.5)';
-    }
-
-    update(speedMultiplier) {
-        // Trilha
-        this.trail.push({ x: this.x, y: this.y, alpha: 0.6 });
-        if (this.trail.length > 8) this.trail.shift();
-        this.trail.forEach(t => t.alpha -= 0.07);
-
-        // Movimento na velocidade da luz (simulado em escala de tela)
-        this.x += this.vx * speedMultiplier;
-        this.y += this.vy * speedMultiplier;
-
-        // Reflexão nas bordas
-        if (this.x <= 0 || this.x >= canvas.width) this.vx *= -1;
-        if (this.y <= 0 || this.y >= canvas.height) this.vy *= -1;
-    }
-
-    draw() {
-        // Desenha trilha
-        for (let i = 1; i < this.trail.length; i++) {
-            const t = this.trail[i];
-            ctx.beginPath();
-            ctx.arc(t.x, t.y, this.radius * 0.4, 0, Math.PI * 2);
-            ctx.fillStyle = this.color;
-            ctx.globalAlpha = t.alpha * 0.3;
-            ctx.fill();
-        }
-
-        // Desenha partícula
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = this.glow;
-        ctx.globalAlpha = this.alpha;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-    }
+const sprites=palette.map(makeSprite);
+function resize(){
+ const ww=Math.max(1,innerWidth),hh=Math.max(1,innerHeight);
+ if(w&&h)for(let i=0;i<count;i++){x[i]*=ww/w;y[i]*=hh/h;}
+ w=ww;h=hh;ratio=Math.min(1,Math.sqrt(850000/(w*h)));
+ canvas.width=Math.max(1,Math.floor(w*ratio));canvas.height=Math.max(1,Math.floor(h*ratio));
+ canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ cols=Math.ceil(w/CELL);rows=Math.ceil(h/CELL);buckets=new Int32Array(cols*rows);
+ quality=Math.min(quality,matchMedia('(pointer: coarse)').matches?.65:1);
 }
-
-// INICIALIZAÇÃO DAS PARTÍCULAS
-let particles = [];
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2;
-
-for (let i = 0; i < BITS.length; i++) {
-    const angle = (Math.PI * 2 * i) / BITS.length + Math.random() * 0.5;
-    const distance = 100 + Math.random() * 200;
-    const x = centerX + Math.cos(angle) * distance;
-    const y = centerY + Math.sin(angle) * distance;
-    
-    const speed = 1.5 + Math.random() * 2;
-    const dir = Math.random() * Math.PI * 2;
-    
-    particles.push(new Particle(
-        BITS[i],
-        x, y,
-        Math.cos(dir) * speed,
-        Math.sin(dir) * speed
-    ));
+function init(){
+ resize();
+ const scale=Math.min(1,Math.min(w,h)/630);
+ for(let i=0;i<count;i++){
+  const a=2*Math.PI*i/count+Math.random()*.5,r=(100+Math.random()*200)*scale;
+  const velocity=1.5+Math.random()*2,direction=Math.random()*2*Math.PI;
+  x[i]=w*.5+Math.cos(a)*r;y[i]=h*.5+Math.sin(a)*r;
+  vx[i]=Math.cos(direction)*velocity;vy[i]=Math.sin(direction)*velocity;radius[i]=3+Math.random()*2;
+ }
+ counters.bytes.textContent=BACKUP_DATA.length;counters.particles.textContent=count;
 }
-
-particleCounter.textContent = particles.length;
-
-// SISTEMA DE COLISÃO
-function checkCollisions() {
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const p1 = particles[i];
-            const p2 = particles[j];
-            const dx = p2.x - p1.x;
-            const dy = p2.y - p1.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const minDist = p1.radius + p2.radius;
-
-            if (dist < minDist) {
-                // COLISÃO DETECTADA
-                collisionTotal++;
-                collisionCounter.textContent = collisionTotal;
-
-                // TROCA DE VELOCIDADES (FÍSICA REAL)
-                const tempVx = p1.vx;
-                const tempVy = p1.vy;
-                p1.vx = p2.vx;
-                p1.vy = p2.vy;
-                p2.vx = tempVx;
-                p2.vy = tempVy;
-
-                // SE BITS DIFERENTES → FAÍSCA
-                if (p1.bit !== p2.bit) {
-                    createSpark((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
-                }
-
-                // SE BITS IGUAIS → FUSÃO TEMPORÁRIA
-                if (p1.bit === p2.bit) {
-                    createGlow((p1.x + p2.x) / 2, (p1.y + p2.y) / 2, p1.color);
-                }
-
-                // SEPARAÇÃO PARA NÃO TRAVAR
-                const overlap = minDist - dist;
-                const nx = dx / dist;
-                const ny = dy / dist;
-                p1.x -= nx * overlap / 2;
-                p1.y -= ny * overlap / 2;
-                p2.x += nx * overlap / 2;
-                p2.y += ny * overlap / 2;
-            }
-        }
-    }
+function reflect(i){
+ if(x[i]<0||x[i]>=w){x[i]=Math.min(w-.01,Math.max(0,x[i]));vx[i]=x[i]===0?Math.abs(vx[i]):-Math.abs(vx[i]);}
+ if(y[i]<0||y[i]>=h){y[i]=Math.min(h-.01,Math.max(0,y[i]));vy[i]=y[i]===0?Math.abs(vy[i]):-Math.abs(vy[i]);}
 }
-
-// FAÍSCAS DE COLISÃO
-let sparks = [];
-class Spark {
-    constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        this.life = 1;
-        this.size = 2 + Math.random() * 3;
-        this.vx = (Math.random() - 0.5) * 4;
-        this.vy = (Math.random() - 0.5) * 4;
-        this.color = `hsl(${150 + Math.random() * 120}, 100%, 60%)`;
+function advance(dt){
+ buckets.fill(-1);
+ for(let i=0;i<count;i++){
+  x[i]+=vx[i]*dt;y[i]+=vy[i]*dt;reflect(i);
+  const c=Math.floor(y[i]/CELL)*cols+Math.floor(x[i]/CELL);
+  cells[i]=c;links[i]=buckets[c];buckets[c]=i;
+ }
+ let checks=0,bursts=0;
+ outer: for(let k=0;k<count;k++){
+  const i=(k+turn)%count,c=cells[i],cx=c%cols,cy=Math.floor(c/cols);
+  for(let yy=Math.max(0,cy-1);yy<=Math.min(rows-1,cy+1);yy++){
+   for(let xx=Math.max(0,cx-1);xx<=Math.min(cols-1,cx+1);xx++){
+    for(let j=buckets[yy*cols+xx];j!==-1;j=links[j]){
+     if(++checks>MAX_CHECKS)break outer;
+     if((j-turn+count)%count<=k)continue;
+     const dx=x[j]-x[i],dy=y[j]-y[i],rr=radius[i]+radius[j],d2=dx*dx+dy*dy;
+     if(d2>=rr*rr)continue;
+     collisions++;
+     const dxv=vx[i],dyv=vy[i];vx[i]=vx[j];vy[i]=vy[j];vx[j]=dxv;vy[j]=dyv;
+     if(bursts++<10){
+      const e=effects[effectIndex++%MAX_EFFECTS];
+      e.x=(x[i]+x[j])/2;e.y=(y[i]+y[j])/2;e.bit=bits[i];e.life=12;
+     }
+     const d=Math.sqrt(d2),padding=(rr-d)*.5,nx=d?dx/d:1,ny=d?dy/d:0;
+     x[i]-=nx*padding;y[i]-=ny*padding;x[j]+=nx*padding;y[j]+=ny*padding;
     }
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.life -= 0.03;
-    }
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size * this.life, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.globalAlpha = this.life;
-        ctx.fill();
-    }
+   }
+  }
+ }
+ lastChecks=Math.min(checks,MAX_CHECKS);turn=(turn+131)%count;
 }
-
-function createSpark(x, y) {
-    for (let i = 0; i < 4; i++) {
-        sparks.push(new Spark(x, y));
-    }
+function draw(){
+ ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(0,5,10,.72)';ctx.fillRect(0,0,w,h);
+ const visibleLimit=Math.min(count,Math.max(650,Math.round(count*quality)));
+ for(let j=0;j<visibleLimit;j++){
+  const i=Math.floor(j*count/visibleLimit),s=radius[i]*4.7;
+  ctx.drawImage(sprites[bits[i]],x[i]-s/2,y[i]-s/2,s,s);
+ }
+ drawCount=visibleLimit;
+ for(const e of effects){
+  if(e.life<=0)continue;
+  ctx.globalAlpha=e.life/19;
+  ctx.strokeStyle=palette[e.bit];ctx.lineWidth=1;ctx.beginPath();
+  ctx.arc(e.x,e.y,4+(12-e.life)*1.15,0,Math.PI*2);ctx.stroke();e.life--;
+ }
+ ctx.globalAlpha=1;
 }
-
-// BRILHO DE FUSÃO
-let glows = [];
-class Glow {
-    constructor(x, y, color) {
-        this.x = x;
-        this.y = y;
-        this.radius = 5;
-        this.maxRadius = 25;
-        this.life = 1;
-        this.color = color;
-    }
-    update() {
-        this.radius += 0.8;
-        this.life -= 0.04;
-    }
-    draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = this.color;
-        ctx.globalAlpha = this.life * 0.6;
-        ctx.lineWidth = 2;
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = this.color;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-    }
+function allowed(){return visible&&!document.hidden&&!reduced.matches}
+function updateStatus(){systemStatus.textContent=allowed()?'🟢 SISTEMA: ATIVO':'⏸ ANIMAÇÃO PAUSADA';}
+function queueFrame(){if(!raf&&allowed())raf=requestAnimationFrame(frame)}
+function pause(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0;updateStatus();}
+function frame(t){
+ raf=0;if(!allowed()){pause();return;}
+ const interval=1000/(quality<.73?30:MAX_FPS);
+ if(previous&&t-previous<interval-.5){queueFrame();return;}
+ const dt=previous?Math.min((t-previous)*.11,4.5):2;
+ previous=t;const started=performance.now();advance(dt);draw();frames++;
+ avg=avg*.92+(performance.now()-started)*.08;
+ if(frames%24===0){if(avg>16)quality=Math.max(.28,quality*.82);else if(avg<8)quality=Math.min(matchMedia('(pointer:coarse)').matches?.65:1,quality+.04);}
+ if(t-lastHud>250){lastHud=t;counters.collisions.textContent=collisions;}
+ queueFrame()
 }
-
-function createGlow(x, y, color) {
-    glows.push(new Glow(x, y, color));
-}
-
-// ANIMAÇÃO PRINCIPAL — SEM PARADA
-const SPEED_OF_LIGHT_SCALE = 3.5; // Velocidade da luz em escala de tela
-
-function animate() {
-    requestAnimationFrame(animate);
-    
-    // Fundo com fade para rastro
-    ctx.fillStyle = 'rgba(0, 5, 10, 0.12)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Linhas de conexão entre partículas próximas
-    ctx.lineWidth = 0.3;
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const p1 = particles[i];
-            const p2 = particles[j];
-            const dx = p2.x - p1.x;
-            const dy = p2.y - p1.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 60) {
-                ctx.beginPath();
-                ctx.moveTo(p1.x, p1.y);
-                ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = p1.bit === p2.bit 
-                    ? (p1.bit === 1 ? 'rgba(0,255,136,0.15)' : 'rgba(0,136,255,0.15)')
-                    : 'rgba(255,255,255,0.08)';
-                ctx.stroke();
-            }
-        }
-    }
-
-    // Atualiza e desenha partículas
-    particles.forEach(p => {
-        p.update(SPEED_OF_LIGHT_SCALE);
-        p.draw();
-    });
-
-    // Verifica colisões
-    checkCollisions();
-
-    // Atualiza faíscas
-    sparks = sparks.filter(s => s.life > 0);
-    sparks.forEach(s => {
-        s.update();
-        s.draw();
-    });
-
-    // Atualiza brilhos
-    glows = glows.filter(g => g.life > 0);
-    glows.forEach(g => {
-        g.update();
-        g.draw();
-    });
-}
-
-// INÍCIO — SEM BOTÃO DE DESLIGAR
-console.log('⚡ COLISOR BINÁRIO INICIADO — SEM INTERRUPTOR');
-animate();
-
+init();draw();updateStatus();queueFrame();
+addEventListener('resize',()=>{resize();draw();queueFrame()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else{updateStatus();queueFrame()}});
+reduced.addEventListener('change',()=>{if(reduced.matches)pause();else{updateStatus();queueFrame()}});
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)pause();else{updateStatus();queueFrame()}},{threshold:0}).observe(canvas);
 </script>
 </body>
 </html>
