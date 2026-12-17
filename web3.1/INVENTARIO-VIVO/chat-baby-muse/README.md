@@ -19,3 +19,16 @@ Página: `web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html`
   aparelho e o chat pede login — nada inventado.
 - Status da IA ao vivo via `/api/ai/status`, sem fingir conexão.
 - Nada apagado; conta oficial inalterada 50.834.415.
+
+## Animações do BABY (19, qualidade zero, lazy)
+
+Seletor na página + rotação automática a cada 12s; trabalhando/comemorando
+trocam sozinhas. Cada animação é um arquivo leve em
+`web3.1/CRYPY-13-CHATBOOTS/baby-anim/<nome>.js` (320px, 10fps, sem áudio),
+carregado só quando toca — a página abre leve.
+
+- 6 novas da foto enviada: nova-1…nova-6
+- Tamagotchi/dançando: dancando, com-fome, comendo, doente, dormindo,
+  evoluindo, feliz, triste
+- Variantes do avatar atual: parado, trabalhando, criando, comemorando,
+  acordando

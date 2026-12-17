@@ -30,13 +30,17 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .hero{text-align:center;padding:18px 0 8px}
 .baby-stage{position:relative;width:min(300px,62vw);margin:0 auto}
 .baby-stage::before{content:"";position:absolute;inset:8% -6% 2%;background:radial-gradient(closest-side,rgba(85,217,139,.35),transparent 70%);filter:blur(6px);animation:glow 3.2s ease-in-out infinite}
-.baby-hero{position:relative;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:28px;border:2px solid #2d5b40;box-shadow:0 24px 60px #000a,0 0 0 6px rgba(85,217,139,.08);animation:float 4s ease-in-out infinite}
+.baby-hero,.baby-video{position:relative;width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:28px;border:2px solid #2d5b40;box-shadow:0 24px 60px #000a,0 0 0 6px rgba(85,217,139,.08);animation:float 4s ease-in-out infinite}
 .spark{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 14px var(--accent2);animation:spark 2.6s ease-in-out infinite}
 .spark.s1{left:4%;top:16%}.spark.s2{right:5%;top:26%;animation-delay:.8s}.spark.s3{left:10%;bottom:18%;animation-delay:1.5s}.spark.s4{right:11%;bottom:12%;animation-delay:.4s}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes spark{0%,100%{transform:translateY(0) scale(.7);opacity:.35}50%{transform:translateY(-16px) scale(1.25);opacity:1}}
-body.busy .baby-hero{animation:talk .65s ease-in-out infinite}
+body.busy .baby-hero,body.busy .baby-video{animation:talk .65s ease-in-out infinite}
+.baby-video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:28px;border:2px solid #2d5b40;box-shadow:0 24px 60px #000a}
+.anim-bar{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.anim-bar select{max-width:min(320px,80vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px}
+.anim-bar button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 13px;font-size:14px}
 @keyframes talk{0%,100%{transform:rotate(-2.4deg) translateY(0)}25%{transform:rotate(2.4deg) translateY(-5px)}50%{transform:rotate(-1.6deg) translateY(-8px)}75%{transform:rotate(1.8deg) translateY(-3px)}}
 .baby-hero.celebrate{animation:celebrate .9s ease-in-out 2}
 @keyframes celebrate{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-18px) scale(1.05) rotate(-5deg)}60%{transform:translateY(0) scale(1.03) rotate(4deg)}100%{transform:translateY(0) scale(1)}}
@@ -105,9 +109,11 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
           <div class="baby-stage">
             <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
             <img class="baby-hero" id="babyHero" data-baby-img alt="BABY, bebê guardião de armadura preta e verde neon, capacete com anteninhas e infinito iridescente no peito">
+            <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-label="BABY animado"></video>
           </div>
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
+          <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
           <div class="chips" id="chips">
             <button class="chip" type="button">Quem é você, BABY?</button>
@@ -259,13 +265,13 @@ async function send(text) {
   add('user', text); c.messages.push({role:'user', content:text});
   if (c.title === 'Nova conversa') c.title = text.slice(0, 42);
   renderList(); remoteSave();
-  busy = true; $('send').disabled = true; typing(true);
+  busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
   try {
     const id = await ensureAssistant();
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     typing(false); add('assistant', reply); c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) celebrate();
+    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
   } catch (err) {
     typing(false);
     add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
@@ -276,6 +282,36 @@ $('message').addEventListener('input', function(){ this.style.height = 'auto'; t
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
 $('newChat').onclick = () => newConv(true);
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
+
+/* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
+const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
+let animIdx = 0, animTimer = null;
+function loadAnim(slug) {
+  return new Promise((resolve, reject) => {
+    if (window.__BABY_ANIM__?.[slug]) return resolve(window.__BABY_ANIM__[slug]);
+    const s = document.createElement('script'); s.src = 'baby-anim/' + slug + '.js';
+    s.onload = () => window.__BABY_ANIM__?.[slug] ? resolve(window.__BABY_ANIM__[slug]) : reject(new Error('animação vazia'));
+    s.onerror = () => reject(new Error('animação não carregou'));
+    document.head.appendChild(s);
+  });
+}
+async function playAnim(slug) {
+  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
+  animIdx = i; $('animSelect').value = slug;
+  try {
+    const src = await loadAnim(slug); const v = $('babyVideo');
+    if (v.dataset.slug !== slug) { v.src = src; v.dataset.slug = slug; }
+    v.hidden = false; await v.play().catch(() => {});
+  } catch { $('babyVideo').hidden = true; }
+}
+function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
+$('animSelect').addEventListener('change', e => playAnim(e.target.value));
+$('animNext').onclick = nextAnim;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  playAnim('nova-1');
+  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+}
+
 /* status real da IA */
 fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
   .then(r => r.json()).then(s => {
