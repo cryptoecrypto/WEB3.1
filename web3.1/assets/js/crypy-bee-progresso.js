@@ -134,3 +134,63 @@
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock,{once:true});else dock();
  }
 })();
+
+/* CRYPY — login que salva + espaço de armazenamento do usuário (2026-12-16).
+   Antes: a página só conferia a sessão ao clicar em "Entrar" e nunca chamava
+   o salvamento — recarregar parecia deslogar e nenhum dado era gravado.
+   Agora: confere a sessão ao abrir (cookie HttpOnly), mostra o nome, expõe
+   window.CRYPY_MEMBER_STORAGE (get/set/delete/list) e sincroniza o progresso
+   das abelhas para o espaço privado do usuário logado. Sem login, nada é
+   enviado e nada é inventado. */
+(() => {
+  const API = 'https://baby-site-auth-production.up.railway.app/api/member/';
+  let member = null;
+  async function api(path, data = {}) {
+    const res = await fetch(API + path, {
+      method: 'POST', credentials: 'include', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data), signal: AbortSignal.timeout(15000),
+    });
+    const result = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(result.error || 'Serviço indisponível.');
+    return result;
+  }
+  const storage = {
+    get member() { return member; },
+    async list() { return api('storage', { action: 'list' }); },
+    async get(key) { return (await api('storage', { action: 'get', key })).item; },
+    async set(key, value) { return api('storage', { action: 'set', key, value }); },
+    async delete(key) { return api('storage', { action: 'delete', key }); },
+    async progress() { return api('progress', { action: 'get' }); },
+    async saveProgress(progress) { return api('progress', { action: 'save', progress }); },
+  };
+  window.CRYPY_MEMBER_STORAGE = Object.freeze(storage);
+  let lastSent = '';
+  async function syncBeeProgress() {
+    if (!member || !window.CRYPY_BEE_PROGRESS) return;
+    try {
+      const snapshot = window.CRYPY_BEE_PROGRESS.snapshot()
+        .map(b => ({ name: b.name, level: String(b.level), xp: String(b.xp), moves: String(b.moves) }));
+      const text = JSON.stringify(snapshot);
+      if (text === lastSent) return;
+      await storage.set('bee-progresso', snapshot);
+      lastSent = text;
+    } catch { /* sem rede/sessão: tenta no próximo ciclo, sem inventar */ }
+  }
+  async function checkSession() {
+    try {
+      const info = await api('session');
+      member = info.member || null;
+      const open = document.getElementById('member-open');
+      if (open && member) open.textContent = member.name;
+      if (member) {
+        document.dispatchEvent(new CustomEvent('crypy:member', { detail: { member, storage: info.storage || null } }));
+        syncBeeProgress();
+      }
+    } catch { /* visitante sem login: segue anônimo */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkSession, { once: true });
+  else checkSession();
+  setInterval(syncBeeProgress, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) syncBeeProgress(); });
+})();
