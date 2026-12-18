@@ -155,6 +155,19 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 .baby-voice-choices button[aria-pressed="true"]::after{content:"✓";color:var(--accent)}
 .baby-tone-tune input{width:100%;accent-color:var(--accent)}
 .baby-tone-scale{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted)}
+
+.app{height:var(--baby-visible-height,100dvh);margin-top:var(--baby-visible-top,0px);grid-template-rows:minmax(0,1fr)}
+.thread-wrap{min-height:0;overscroll-behavior:contain}
+.composer-wrap{flex:none}
+@media(max-width:720px){
+  .thread-wrap{padding:12px}
+  .composer-wrap{padding:8px 12px max(12px,env(safe-area-inset-bottom))}
+  #message{max-height:min(40dvh,180px)}
+  .baby-short-view .thread-wrap{padding:0 10px}
+  .baby-short-view .composer-wrap{padding:4px 8px max(6px,env(safe-area-inset-bottom))}
+  .baby-short-view .composer{padding:4px 6px 4px 10px}
+  .baby-short-view .composer-wrap #hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -957,6 +970,60 @@ function openMember() { if (!$('memberBox').open) $('memberBox').showModal(); be
 $('memberBtn').onclick = openMember;
 $('memberRetry').onclick = begin;
 $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } catch {} sid = ''; assistantId = null; display(null); $('memberBox').close(); remoteLoad(); };
+/* The chat uses the visible portion of the HOME frame, not its full layout height. */
+(() => {
+  const root=document.documentElement;
+  let host=window, frame=null, header=null, frameRequest=0;
+  try {
+    const candidate=window.frameElement;
+    if(candidate?.id==='view'&&window.parent!==window&&window.parent.location.origin===location.origin){
+      host=window.parent;frame=candidate;header=host.document.getElementById('green-menu-header');
+    }
+  } catch {}
+  function measure(){
+    frameRequest=0;
+    const viewport=host.visualViewport;
+    const size=viewport?.height||host.innerHeight;
+    const offset=viewport?.offsetTop||0;
+    if((viewport?.width||host.innerWidth)>720){
+      root.style.removeProperty('--baby-visible-height');
+      root.style.removeProperty('--baby-visible-top');
+      root.classList.remove('baby-short-view');
+      return;
+    }
+    let start=offset, end=offset+size, origin=0;
+    if(frame){
+      const box=frame.getBoundingClientRect();
+      origin=box.top+frame.clientTop;
+      start=Math.max(start, origin, header?.getBoundingClientRect().bottom||0);
+      end=Math.min(end,origin+frame.clientHeight);
+    }
+    const available=Math.floor(end-start);
+    if(available<=0) return;
+    root.style.setProperty('--baby-visible-height',available+'px');
+    root.style.setProperty('--baby-visible-top',Math.max(0,Math.ceil(start-origin))+'px');
+    root.classList.toggle('baby-short-view',available<340);
+  }
+  const queue=()=>{if(!frameRequest)frameRequest=requestAnimationFrame(measure);};
+  const sources=[[host,'resize',measure],[host,'scroll',queue],[host.visualViewport,'resize',measure],[host.visualViewport,'scroll',queue]];
+  for(const [target,event,fn] of sources)target?.addEventListener(event,fn,{passive:true});
+  const resize=typeof ResizeObserver==='function'?new ResizeObserver(queue):null;
+  if(frame)resize?.observe(frame);
+  if(header)resize?.observe(header);
+  window.addEventListener('pagehide',()=>{
+    for(const [target,event,fn] of sources)target?.removeEventListener(event,fn);
+    resize?.disconnect();
+    if(frameRequest)cancelAnimationFrame(frameRequest);
+    frameRequest=0;
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted){
+    for(const [target,event,fn] of sources)target?.addEventListener(event,fn,{passive:true});
+    if(frame)resize?.observe(frame);if(header)resize?.observe(header);
+    queue();
+  }});
+  measure();
+})();
+
 api('/api/member/session').then(info => { display(info); remoteLoad(); }).catch(() => { display(null); remoteLoad(); });
 })();
 </script>
