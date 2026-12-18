@@ -131,6 +131,26 @@ def prepare_portal(file):
     file.write_text(source)
     print("Portal: painel canônico no lugar das cotações fixas do cabeçalho.")
 
+def prepare_editorial(file):
+    script = file.with_name("crypy-noticia-baby.js")
+    if not script.is_file():
+        raise SystemExit("O leitor de notícias do BABY não está no pacote público.")
+    source = file.read_bytes()
+    marker = b'<script defer src="/web3.1/CRYPY-NEWS/crypy-noticia-baby.js?v=baby-editorial-v1"></script>'
+    if marker in source:
+        return
+    for anchor in (b'id:"noticia-do-dia"', b'id:"principais-noticias"'):
+        if anchor not in source:
+            raise SystemExit("O quadro editorial do CRYPY NEWS mudou; a integração precisa ser revisada.")
+    result, count = re.subn(rb"</head\s*>", lambda match: marker + match.group(), source, count=1, flags=re.I)
+    if count != 1:
+        raise SystemExit("Não encontrei o cabeçalho do CRYPY NEWS.")
+    file.write_bytes(result)
+
+
 if __name__=="__main__":
     prepare(Path(sys.argv[1]))
-    if len(sys.argv)>2:prepare_portal(Path(sys.argv[2]))
+    if len(sys.argv)>2:
+        portal = Path(sys.argv[2])
+        prepare_portal(portal)
+        prepare_editorial(portal.with_name("CRYPY NEWS MARKET LIVE.html"))
