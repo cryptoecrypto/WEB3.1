@@ -78,7 +78,33 @@ class Labels(HTMLParser):
             self.labels[self.href] = "".join(self.name).strip()
             self.href = None
 
-def catalog(root, source):
+
+OFFICIAL_BABY_CHAT = "web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html"
+LEGACY_FLOAT_CHAT_PAGE = """<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BABY CHAT · Colmeia</title>
+<style>body{max-width:36rem;margin:2rem auto;padding:0 1rem;background:#0b1510;color:#eef7f0;font:1rem/1.5 system-ui,sans-serif}a{display:inline-block;color:#73eaa0;padding:.65rem 0}</style>
+</head>
+<body><main data-crypy-legacy-baby-hidden><h1>Chat antigo ocultado</h1>
+<p>O chat flutuante não abre mais pela Colmeia.</p>
+<a href="/%s">Abrir o BABY CHAT oficial</a>
+</main></body>
+</html>
+""" % OFFICIAL_BABY_CHAT
+
+
+def legacy_float_chat_files(root):
+    """Match the floating legacy bot, not the official chat or other widgets."""
+    for file in (root / "web3.1").rglob("*"):
+        if file.name.casefold() not in {"chatboot-baby-ia.html", "chatboot-baby-ia.htm"} or file.is_symlink() or not file.is_file():
+            continue
+        source = file.read_text(encoding="utf-8", errors="replace")
+        if all(token in source for token in ('id="fab"', 'abrirChat()', 'Fale com o BABY I.A...')):
+            yield file
+
+
+def catalog(root, source, hidden_legacy=()):
     labels = Labels((root / "web3.1/MENU-HTML.html").read_text()).labels
     # Match the existing blue destinations, including root-level compatibility links.
     block = source.split("const blueFolders = [", 1)[1].split("function addBlueBranches", 1)[0]
@@ -134,7 +160,7 @@ def catalog(root, source):
     def order(route):
         return (priority.get(route, 99999), route.casefold(), route)
     for route in sorted(routes, key=order):
-        if hidden_rgb(route) or hidden_rgb(labels.get(route, '')):
+        if route in hidden_legacy or hidden_rgb(route) or hidden_rgb(labels.get(route, '')):
             continue
         with (root / route).open("rb") as file:
             digest = file_digest(file, "sha256").digest()
@@ -199,7 +225,12 @@ def prepare(root, home):
         newline = '\r\n'
     else:
         newline = '\n'
-    data = catalog(root, source)
+    legacy_files = tuple(legacy_float_chat_files(root))
+    hidden_legacy = {file.relative_to(root).as_posix() for file in legacy_files}
+    data = catalog(root, source, hidden_legacy)
+    # Build-time only: original legacy code and user data are not deleted.
+    for file in legacy_files:
+        file.write_text(LEGACY_FLOAT_CHAT_PAGE, encoding="utf-8")
     manifest = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     helper = (Path(__file__).parent / "rgb-tree-runtime.js").read_text()
     src = once(source, "const greenHeader=document.getElementById('green-menu-header');",
@@ -272,6 +303,12 @@ def verify(site):
         raise SystemExit("Atalho 13 IA SENTINELA não deve aparecer no Álbum.")
     if any(hidden_rgb(route) for route in data["routes"]):
         raise SystemExit("Rota oculta reapareceu no menu RGB.")
+    if next(legacy_float_chat_files(site), None) is not None:
+        raise SystemExit("Chat flutuante antigo não deve ser executado no Pages.")
+    for route in data["routes"]:
+        if Path(route).name.casefold() in {"chatboot-baby-ia.html", "chatboot-baby-ia.htm"}:
+            if "data-crypy-legacy-baby-hidden" in (site / route).read_text(encoding="utf-8", errors="replace"):
+                raise SystemExit("Atalho antigo não deve aparecer no menu RGB: " + route)
     missing = [route for route in data["routes"] if not (site / route).is_file() or not (site / route).stat().st_size]
     if missing:
         raise SystemExit("Destinos RGB ausentes no Pages: " + ", ".join(missing))
