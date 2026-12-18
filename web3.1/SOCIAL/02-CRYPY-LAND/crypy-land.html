@@ -39,7 +39,7 @@ section{margin:24px 0}h2{font-size:26px}h3{color:#00E5FF}
 footer{padding:20px;color:#888;font-size:13px}
 @media(max-width:820px){.wrap{grid-template-columns:1fr}nav{max-height:320px}}
 </style></head><body>
-<header><div class="logo">CRYPYVERSE <span>NFTGAME</span></div><div class="badge">💰 Saldo Banco: <b id="saldoTopo">1.000.000.000.000.000 CMG</b></div><input id="busca" placeholder="Buscar nas 93 seções... Ex: banco, terreno, RA, profissão"><button class="btn" onclick="alert('Carteira conectada (simulada)')"><a href="./crypy-land-cidade-viva.html" style="display:inline-block;background:#00ff88;color:#00190c;font-weight:900;padding:10px 14px;border-radius:999px;text-decoration:none">🏙️ Abrir Cidade Viva</a>Conectar Carteira</button></header>
+<header><div class="logo">CRYPYVERSE <span>NFTGAME</span></div><div class="badge">💰 Saldo de demonstração: <b id="saldoTopo">1.000.000.000.000.000 CMG</b></div><input id="busca" placeholder="Buscar nas 93 seções... Ex: banco, terreno, RA, profissão"><button class="btn" onclick="alert('Carteira conectada (simulada)')">Conectar Carteira</button></header><p role="note" style="padding:0 16px">Demonstração local: itens, saldo e operações são exemplos. Nenhuma transação ou emissão é enviada.</p>
 <div class="wrap"><nav><h3>MENU DO GAME • 31 PÁGINAS • 31x3 = 93 SEÇÕES</h3><div id="menu"></div><div style="margin-top:14px"><b>Banco Central</b><p style="color:#ccc;font-size:13px">1 quadrilhão CMG depositado. Protótipo / design com blockchain simulada.</p></div></nav>
 <main id="main"></main></div>
 <script>
@@ -113,7 +113,7 @@ function renderPage(){
 let meu=0;
 function depositar(){let v=parseInt(document.getElementById('valor').value||0); if(v>0){meu+=v; saldo-=v; document.getElementById('meuSaldo').textContent=fmt(meu)+' CMG'; document.getElementById('saldoTopo').textContent=fmt(saldo)+' CMG'; document.getElementById('extrato').innerHTML+=`<p>✅ Depósito +${fmt(v)} CMG</p>`}}
 function sacar(){let v=parseInt(document.getElementById('valor').value||0); if(v>0&&meu>=v){meu-=v; saldo+=v; document.getElementById('meuSaldo').textContent=fmt(meu)+' CMG'; document.getElementById('saldoTopo').textContent=fmt(saldo)+' CMG'; document.getElementById('extrato').innerHTML+=`<p>💸 Saque -${fmt(v)} CMG</p>`}}
-function comprar(){let id=Math.floor(Math.random()*9000)+1000; document.getElementById('nftGerado').innerHTML=`<div class="card" style="margin-top:10px">🎉 NFT Cunhado! <b>CRYPY-LAND #${id}</b> • Registrado na blockchain simulada • Hash: 0xCRYPY${id} • Salvo no seu inventário.</div>`}
+function comprar(){let id=Math.floor(Math.random()*9000)+1000; document.getElementById('nftGerado').innerHTML=`<div class="card" style="margin-top:10px">Exemplo de NFT, sem emissão real. <b>CRYPY-LAND #${id}</b> • Registrado na blockchain simulada • Hash: 0xCRYPY${id} • Salvo no seu inventário.</div>`}
 function prev(){if(current.s>0)current.s--; else if(current.p>0){current.p--; current.s=2} renderMenu(); renderPage()}
 function next(){if(current.s<2)current.s++; else if(current.p<30){current.p++; current.s=0} renderMenu(); renderPage()}
 document.getElementById('busca').addEventListener('input',e=>{let q=e.target.value.toLowerCase(); if(q.length>2){let found=null; pages.forEach((p,pi)=>p[1].forEach((s,si)=>{if(s.toLowerCase().includes(q)&&!found)found={p:pi,s:si}})); if(found){current=found; renderMenu(); renderPage();}}});
