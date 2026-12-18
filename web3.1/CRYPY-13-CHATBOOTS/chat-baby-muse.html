@@ -136,6 +136,15 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 
 #babyMic{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel2);font:inherit}
 @media(prefers-reduced-motion:no-preference){.voice-speaking .baby-chat-dock .baby-stage{animation:talk .7s ease-in-out infinite}}
+
+.baby-chat-menu{position:relative;justify-self:end;align-self:center;text-align:left}
+.baby-chat-menu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--text);font-size:25px;line-height:1;border:1px solid var(--line);background:var(--panel2)}
+.baby-chat-menu>summary::-webkit-details-marker{display:none}
+.baby-chat-menu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:10;display:grid;gap:2px;width:min(218px,calc(100vw - 36px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 30px #0008}
+.baby-chat-menu:not([open])>nav{display:none}
+.baby-chat-menu>nav>button,.baby-chat-menu #openBabyGallery{display:block;max-width:none;width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
+.baby-chat-menu>nav>button:is(:hover,:focus-visible){background:var(--panel2)}
+.baby-chat-menu :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -163,12 +172,15 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
         </div>
         <span id="babyMotionStatus">Pronto</span>
       </div>
-      <button id="openBabyGallery" type="button" aria-haspopup="dialog">GALERIA BABY</button>
+      <details id="babyChatMenu" class="baby-chat-menu">
+        <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY"><span aria-hidden="true">⋯</span></summary>
+        <nav aria-label="Opções do chat BABY">
+          <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
+          <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
+          <button id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Galeria BABY</button>
+        </nav>
+      </details>
     </div>
-    <nav class="baby-bar" aria-label="Atalhos do chat BABY">
-      <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
-      <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
-    </nav>
     <dialog id="babyGallery" aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
@@ -618,6 +630,15 @@ $('babyMic').onclick=async()=>{
 window.addEventListener('pagehide',stopBabyMic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBabyMic();});
 
+const chatMenu=$('babyChatMenu'), chatMenuButton=$('babyChatMenuButton');
+function closeChatMenu(focus=false){chatMenu.open=false;if(focus)chatMenuButton.focus();}
+chatMenu.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatMenu.open){e.preventDefault();e.stopPropagation();closeChatMenu(true);}});
+chatMenu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('button'))closeChatMenu();},true);
+document.addEventListener('pointerdown',e=>{if(chatMenu.open&&!chatMenu.contains(e.target))closeChatMenu();});
+document.addEventListener('focusin',e=>{if(chatMenu.open&&!chatMenu.contains(e.target))closeChatMenu();});
+for(const id of ['babyHistoryDialog','babySettingsDialog','babyGallery']){
+  $(id).addEventListener('close',()=>{if(!document.querySelector('dialog[open]')&&!document.activeElement?.matches('#message'))chatMenuButton.focus();});
+}
 const quickToggle=$('babyOpenTalks');
 const settingsDialog=$('babySettingsDialog'), settingsToggle=$('babyOpenSettings');
 const historyDialog=$('babyHistoryDialog'), historySearch=$('historySearch'), historyList=$('convList');
@@ -763,7 +784,7 @@ $('openBabyGallery').addEventListener('click',()=>{
 $('babyGalleryClose').addEventListener('click',()=>gallery.close());
 gallery.addEventListener('close',()=>{
  for(const state of galleryCards.values())syncGalleryClip(state);
- drawChatMotion();$('openBabyGallery').focus();
+ drawChatMotion();chatMenuButton.focus();
 });
 function syncMotionEnvironment(){
  $('babyGalleryNote').textContent=motionPreference.matches
