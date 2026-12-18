@@ -607,6 +607,8 @@ jobs:
         run: sudo python3 .github/scripts/connect-flight.py _site
       - name: Apply mobile ultra performance to the published site
         run: sudo python3 .github/scripts/prepare-mobile-ultra.py _site
+      - name: Enable daily visual on reviewed pages
+        run: sudo python3 .github/scripts/prepare-daily-visual.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
