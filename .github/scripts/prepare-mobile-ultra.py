@@ -71,11 +71,12 @@ def swarm(page):
 def baby_hologram(page):
     # The local engines only render. Authenticated publication, server validation
     # and the shared epoch stay in the existing BEEV13 service.
+    page = "const babyHeartPilot=new URLSearchParams(location.search).get('beev13-piloto')==='coracao';\n" + page
     pairs = [
         ("let status='Aguardando BABY',detail='',follow=true,lastClock=-1,model=-1,engine=0;",
          "let status='Aguardando BABY',detail='',follow=true,lastClock=-1,model=-1,engine=0;\n let hologramUntil=0;"),
         ("+(detail?' · '+detail:'');",
-         "+(detail?' · '+detail:'')+' · Hologramas BABY '+(hologramUntil>Date.now()?'sincronizados':'pausados');"),
+         "+(detail?' · '+detail:'')+(babyHeartPilot?' · Piloto Coração: '+(hologramUntil>Date.now()?'sincronizado':'aguardando BABY'):'');"),
         ("     if(data.r2===true){",
          "     hologramUntil=0;\n     if(data.r2===true){"),
         ("       if(data.revision>=revision){",
@@ -87,25 +88,30 @@ def baby_hologram(page):
         ("   if(!epoch)return null;",
          "   if(!epoch||Date.now()>=hologramUntil)return null;"),
         (" let start=0,offset=0,last=-1,previous=-1,from=null,to=null,ratio=1;",
-         " let start=0,previous=-1,from=null,to=null,ratio=1;"),
+         " let start=0,offset=0,last=-1,previous=-1,from=null,to=null,ratio=1;"),
         ("   if(state===1&&previous!==1){start=time;offset=last+1;if(offset%6===5)offset++}",
-         "   if(state===1&&previous!==1)start=time;"),
+         "   if(state===1&&previous!==1){start=time;offset=last+1;if(offset%6===5)offset++}"),
         ("   if(state===0){from=to=null;return}\n   if(state===3)return;\n   const common=cloudSync.clock(),elapsed=common??Math.max(0,time-start-15),slot=(common===null?offset:0)+Math.floor(elapsed/10);last=slot;",
-         "   const elapsed=cloudSync.clock();\n   if(state===0||elapsed===null){from=to=null;activeModel=-1;activeEngine=0;return}\n   if(state===3)return;\n   const slot=Math.floor(elapsed/10);"),
+         "   const common=cloudSync.clock();\n   if(state===0||(babyHeartPilot&&common===null)){from=to=null;activeModel=-1;activeEngine=0;return}\n   if(state===3)return;\n   const elapsed=common??Math.max(0,time-start-15),slot=(common===null?offset:0)+Math.floor(elapsed/10);last=slot;"),
         ("   from=slot===offset||ratio===1?to:get(slot-1);",
-         "   from=slot===0||ratio===1?to:get(slot-1);"),
+         "   from=(babyHeartPilot?slot===0:slot===offset)||ratio===1?to:get(slot-1);"),
         (" let hologramUntil=0;", " let hologramUntil=0,hologramCues=null;"),
         ("     hologramUntil=0;", "     hologramUntil=0;hologramCues=null;"),
-        ("         if(data.lucy==='ok'&&data.epoch<=data.now)hologramUntil=Date.now()+85000;", "         const h=data.hologram,first=Math.max(0,Math.floor((data.now-data.epoch)/10000)-1);\n         if(data.lucy==='ok'&&data.epoch<=data.now&&h?.schema==='crypy.hologram.v1'&&h.revision===data.revision&&h.firstSlot===first&&Array.isArray(h.cues)&&h.cues.length===12&&h.cues.every(cue=>Array.isArray(cue)&&cue.length===2&&valid(cue[0],-1,22)&&valid(cue[1],0,168)&&(cue[0]!==-1||cue[1]===0))){\n           hologramCues={first,cues:h.cues};hologramUntil=Date.now()+85000;\n         }"),
+        ("         if(data.lucy==='ok'&&data.epoch<=data.now)hologramUntil=Date.now()+85000;", "         const h=data.hologram,first=Math.max(0,Math.floor((data.now-data.epoch)/10000)-1);\n         if(data.lucy==='ok'&&data.epoch<=data.now&&babyHeartPilot&&h?.schema==='crypy.hologram.v1'&&h.pilot==='heart'&&h.revision===data.revision&&h.firstSlot===first&&Array.isArray(h.cues)&&h.cues.length===12&&h.cues.every(cue=>Array.isArray(cue)&&cue.length===2&&(cue[0]===2||cue[0]===-1)&&cue[1]===0)){\n           hologramCues={first,cues:h.cues};hologramUntil=Date.now()+85000;\n         }"),
         ("else{status='Modo local · conexão não confirmada';detail='';remote=null;hologramUntil=0}", "else{status='Modo local · conexão não confirmada';detail='';remote=null;hologramUntil=0;hologramCues=null}"),
-        ("   if(!epoch||Date.now()>=hologramUntil)return null;", "   if(!epoch||!hologramCues||Date.now()>=hologramUntil)return null;"),
+        ("   if(!epoch||Date.now()>=hologramUntil)return null;", "   if(!epoch||(babyHeartPilot&&(!hologramCues||Date.now()>=hologramUntil)))return null;"),
         ("   return lastClock\n }}", "   return lastClock\n },cue(slot){return hologramCues?.cues[slot-hologramCues.first]??null}}"),
-        ("   if(slot<0||slot%6===5)return null;\n   const order=slot-Math.floor(slot/6),model=order%23,round=Math.floor(order/23);\n   const engine=(round*(53+model*13))%169,key=model*169+engine;", "   const cue=cloudSync.cue(slot);\n   if(!cue||cue[0]<0)return null;\n   const [model,engine]=cue,key=model*169+engine;"),
-        ("   to=get(slot);activeModel=to?(slot-Math.floor(slot/6))%23:-1;activeEngine=to?Math.floor((slot-Math.floor(slot/6))/23)*(53+activeModel*13)%169:0;", "   const cue=cloudSync.cue(slot);\n   to=get(slot);activeModel=to?cue[0]:-1;activeEngine=to?cue[1]:0;"),
+        ("   if(slot<0||slot%6===5)return null;\n   const order=slot-Math.floor(slot/6),model=order%23,round=Math.floor(order/23);\n   const engine=(round*(53+model*13))%169,key=model*169+engine;", "   const cue=selectHologramCue(slot);\n   if(!cue||cue[0]<0)return null;\n   const [model,engine]=cue,key=model*169+engine;"),
+        ("   to=get(slot);activeModel=to?(slot-Math.floor(slot/6))%23:-1;activeEngine=to?Math.floor((slot-Math.floor(slot/6))/23)*(53+activeModel*13)%169:0;", "   const cue=selectHologramCue(slot);\n   to=get(slot);activeModel=to?cue[0]:-1;activeEngine=to?cue[1]:0;"),
     ]
     for before, after in pairs:
         page = swap(page, before, after)
-    return page
+    helper = (
+        "function selectHologramCue(slot){ if(babyHeartPilot) return cloudSync.cue(slot);"
+        "if(slot<0||slot%6===5) return null; const order=slot-Math.floor(slot/6),model=order%23;"
+        "return [model,Math.floor(order/23)*(53+model*13)%169]; }\n"
+    )
+    return swap(page, "let start=0,offset=0,last=-1,previous=-1,from=null,to=null,ratio=1;", helper+"let start=0,offset=0,last=-1,previous=-1,from=null,to=null,ratio=1;")
 
 def game(page):
     page = swap(page,"const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});",f'const crypyUltra=matchMedia("{MOBILE}").matches;let lastRender=-Infinity;const renderer=new THREE.WebGLRenderer({{antialias:!crypyUltra,alpha:false}});')
