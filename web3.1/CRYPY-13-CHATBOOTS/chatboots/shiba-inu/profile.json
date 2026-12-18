@@ -47,5 +47,17 @@
     "não acessar HD-MATRIZ sem autorização",
     "registrar fontes e limites",
     "solicitar aprovação humana quando exigida"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "shiba-inu",
+        "label": "Alegre e comunitária",
+        "pitch": 1.35,
+        "rate": 1.12
+      }
+    ]
+  }
 }

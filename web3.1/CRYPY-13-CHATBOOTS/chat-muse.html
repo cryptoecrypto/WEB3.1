@@ -204,7 +204,7 @@ INTEGRIDADE E MODO REAL
 JURAMENTO
 "O que o NEXUS conecta, a HERA preserva. O que o tempo esquece, a Matriz recorda. Estamos integrados."`;
   const messages=[{role:'system',content:system},{role:'system',content:'Contexto recuperado do BABY (pode estar vazio ou incompleto):\n'+JSON.stringify(context).slice(0,18000)},...history.slice(-16)];
-  const result=await post('/api/nvidia/chat',{messages,maxTokens:900,confirmFreeEndpoint:true});
+  const result=await post('/api/admin/chat',{messages,maxTokens:900,confirmFreeEndpoint:true});
   const reply=String(result.reply||'').trim();if(!reply)throw new Error('O modelo não retornou uma resposta textual.');
   hideTyping();add('assistant',reply);history.push({role:'assistant',content:reply});
   if(/🎉|parabéns|consegui|deu certo/i.test(reply))celebrate();
@@ -218,5 +218,6 @@ $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.p
 fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
 })();
 </script>
+<script defer src="/web3.1/CRYPY-13-CHATBOOTS/hive-chat-local.js" data-host="#composerWrap" data-thread="#thread" data-input="#message" data-agent="baby"></script>
 </body>
 </html>

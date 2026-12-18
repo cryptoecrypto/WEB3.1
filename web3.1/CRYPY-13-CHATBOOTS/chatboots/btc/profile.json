@@ -51,5 +51,17 @@
     "não acessar HD-MATRIZ sem autorização",
     "registrar fontes e limites",
     "solicitar aprovação humana quando exigida"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "btc",
+        "label": "Grave e cuidadosa",
+        "pitch": 0.82,
+        "rate": 0.87
+      }
+    ]
+  }
 }

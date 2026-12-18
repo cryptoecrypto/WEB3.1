@@ -48,5 +48,29 @@
     "não acessar HD-MATRIZ sem autorização",
     "registrar fontes e limites",
     "solicitar aprovação humana quando exigida"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "doce",
+        "label": "Bebê doce",
+        "pitch": 1.65,
+        "rate": 0.9
+      },
+      {
+        "id": "alegre",
+        "label": "Bebê alegre",
+        "pitch": 1.9,
+        "rate": 1.06
+      },
+      {
+        "id": "calmo",
+        "label": "Bebê calminho",
+        "pitch": 1.43,
+        "rate": 0.82
+      }
+    ]
+  }
 }

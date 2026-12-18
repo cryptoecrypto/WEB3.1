@@ -57,8 +57,8 @@ body.busy .baby-hero,body.busy .baby-video{animation:talk .65s ease-in-out infin
 .message.user{justify-content:flex-end}
 .msg-avatar{width:34px;height:44px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid var(--accent);flex:none;animation:float 5s ease-in-out infinite}
 .bubble{max-width:min(88%,640px);padding:12px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:#1d3527;border:1px solid #2d5b40;border-bottom-right-radius:5px}
-.assistant .bubble{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}
+.user .bubble{background:#78e59d;color:#07120b;border:1px solid #31b86a;border-bottom-right-radius:5px}
+.assistant .bubble{background:#a2efb0;color:#07120b;border:1px solid #31b86a;border-bottom-left-radius:5px}.bubble .voice-read,.bubble .doc-action{background:#07120b;color:#d0ffe0;border:1px solid #173b24;border-radius:8px;padding:7px;margin:6px 4px 0 0;cursor:pointer}.agent-label{display:block;font-size:11px;font-weight:800;margin-bottom:5px}.chat-toolrow{max-width:720px;margin:0 auto 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.chat-toolrow select,.chat-toolrow input,.chat-toolrow button{background:#101a14;color:#effff2;border:1px solid #315942;border-radius:8px;padding:8px;font:inherit;min-height:36px}.chat-toolrow input{width:62px}.chat-toolrow label{font-size:12px;color:var(--muted)}
 .typing{display:flex;gap:10px;align-items:flex-end;margin:0 0 20px}
 .typing .dots{background:var(--panel);border:1px solid var(--line);border-radius:18px;border-bottom-left-radius:5px;padding:14px 16px;display:flex;gap:6px}
 .typing .dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;animation:dot 1.2s ease-in-out infinite}
@@ -86,6 +86,21 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
+
+/* BABY VOZ: perfis locais, sem novas chamadas de rede. Animação reaproveita estados do chat Muse. */
+body.voice-speaking .baby-hero,body.voice-speaking .baby-video,.message.voice-playing .msg-avatar{animation:talk .7s ease-in-out infinite}
+.message.voice-playing .voice-read{border-color:var(--accent);box-shadow:0 0 10px #55d98b45}
+@media(prefers-reduced-motion:reduce){body.voice-speaking .baby-hero,body.voice-speaking .baby-video,.message.voice-playing .msg-avatar{animation:none!important}}
+.voice-bar{max-width:720px;margin:0 auto 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.voice-bar label{display:inline-flex;gap:5px;align-items:center}
+.voice-bar select,.voice-bar button,.voice-read{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 9px;font:inherit;min-height:36px}
+.voice-bar select{max-width:100%;font-size:14px}
+.voice-bar input{accent-color:var(--accent);width:18px;height:18px}
+.voice-bar button:hover,.voice-read:hover{border-color:var(--accent)}
+.voice-status{flex-basis:100%;font-size:12px;line-height:1.3}
+.voice-status:empty{display:none}
+.voice-read{display:block;margin-top:9px;font:600 12px/1.2 system-ui,sans-serif;color:var(--accent);min-height:40px;white-space:normal}
+@media(max-width:720px){.voice-bar{gap:7px}.voice-bar>label:first-child{flex:1;min-width:0}.voice-bar select{min-width:0;width:100%}.voice-bar button,.voice-bar select{min-height:42px}.voice-read{min-height:44px}}
 </style>
 </head>
 <body>
@@ -127,6 +142,47 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
       </div>
     </div>
     <div class="composer-wrap">
+      <div class="chat-toolrow" aria-label="Chatbots e arquivos">
+        <label for="chatIdentity">AGENTE</label><select id="chatIdentity" aria-label="Escolher agente"><option value="baby">BABY</option><option value="alice">ALICE</option><option value="dola">DOLA</option><option value="chat">CHAT</option><option value="mini">MINI</option><option value="nexus">NEXUS</option><option value="svt">SVT</option><option value="union">UNION</option><option value="hera">HERA</option><option value="cosmos">COSMOS</option><option value="bnb">BNB</option><option value="crypycoin">CRYPY COIN</option><option value="icp">ICP</option><option value="shiba-inu">SHIBA INU</option><option value="lucy">LUCY</option><option value="btc">BTC</option><option value="eth">ETH</option><option value="usdt">USDT</option><option value="nanobee">NANO-BEE</option><option value="nanoboot">NANOBOOT VIRTUAL</option></select>
+        <span id="virtualPicker" hidden><label>Abelha <select id="virtualBee"><option value="abe-01">MEL</option><option value="abe-02">VIVA</option><option value="abe-03">LUA</option><option value="abe-04">FLOR</option><option value="abe-05">FAÍSCA</option><option value="abe-06">ECO</option><option value="abe-07">LIA</option><option value="abe-08">BIT</option><option value="abe-09">PRISMA</option><option value="abe-10">NOVA</option><option value="abe-11">AURA</option><option value="abe-12">LUCY BEE</option><option value="abe-13">BABY BEE</option></select></label><label>Enxame <input id="virtualSwarm" type="number" min="1" max="13" value="1"></label><label>Unidade <input id="virtualUnit" type="number" min="1" max="100" value="1"></label><button id="openVirtual" type="button">Abrir</button></span>
+        <button id="saveDocument" type="button">💾 Gravar resposta</button><button id="listDocuments" type="button">📁 Arquivos</button><button id="createImage" type="button">🖼 Imagem</button><button id="requestVideo" type="button">🎬 Vídeo</button>
+        <button id="recordAudio" type="button" aria-pressed="false">⏺ Gravar áudio</button><button id="downloadAudio" type="button" disabled>Baixar áudio</button>
+      </div>
+      <div class="voice-bar" id="babyVoice" aria-label="Voz do BABY">
+        <label for="babyVoiceProfile">🔊 Voz de leitura <select id="babyVoiceProfile">
+          <option value="doce">Bebê doce</option>
+          <option value="alegre">Bebê alegre</option>
+          <option value="calmo">Bebê calminho</option>
+          <optgroup label="Perfis dos agentes">
+          <option value="alice">ALICE — Clara e didática</option>
+          <option value="dola">DOLA — Criativa e expressiva</option>
+          <option value="chat">CHAT — Acolhedora e conversacional</option>
+          <option value="mini">MINI — Ágil e analítica</option>
+          <option value="nexus">NEXUS — Firme e técnica</option>
+          <option value="svt">SVT — Precisa e estruturada</option>
+          <option value="union">UNION — Objetiva e equilibrada</option>
+          <option value="hera">HERA — Serena e conciliadora</option>
+          <option value="cosmos">COSMOS — Profunda e contemplativa</option>
+          <option value="bnb">BNB — Energética e proativa</option>
+          <option value="crypycoin">CRYPY COIN — Solene e confiante</option>
+          <option value="icp">ICP — Técnica e dinâmica</option>
+          <option value="shiba-inu">SHIBA INU — Alegre e comunitária</option>
+          <option value="lucy">LUCY — Vigilante e protetora</option>
+          <option value="btc">BTC — Grave e cuidadosa</option>
+          <option value="eth">ETH — Construtiva e ágil</option>
+          <option value="usdt">USDT — Estável e tranquila</option>
+          </optgroup>
+          <option value="personal" disabled>Meu timbre (aproximação local)</option>
+        </select></label>
+        <button type="button" id="babyVoicePreview">Testar</button>
+        <button type="button" id="babyVoiceStop">Parar</button>
+        <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
+        <button type="button" id="babyMic" aria-pressed="false">🎙️ Microfone</button>
+        <button type="button" id="babyVoiceCalibrate">Ajustar meu timbre</button>
+        <label><input type="checkbox" id="babyVoiceConversation"> Conversa por voz</label>
+        <button type="button" id="mobileHistory">Histórico</button>
+        <span class="voice-status" id="babyVoiceStatus" role="status"></span>
+      </div>
       <form class="composer" id="chatForm">
         <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
@@ -151,6 +207,13 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 </div>
 
+<dialog id="mobileHistoryBox" aria-labelledby="mobileHistoryTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <h2 id="mobileHistoryTitle">Suas conversas</h2>
+  <button type="button" class="action" id="mobileNewChat">＋ Nova conversa</button>
+  <div id="mobileHistoryList" class="conv-list" style="max-height:55dvh;margin-top:12px"></div>
+</dialog>
+
 <dialog id="memberBox" aria-labelledby="memberTitle">
   <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
   <h2 id="memberTitle">Conta da Colmeia</h2>
@@ -169,6 +232,319 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll('[data-baby-img]').forEach(el=>{el.src=BABY_IMG;});
 let member = null, sid = '', assistantId = null, busy = false, sdk = null;
 let conversations = [], activeId = null;
+const officialAssistants = new Map(); let chatCatalog = new Map(); let localAudio=null, recording=null, audioEpoch=0;
+const defaultIdentity=()=>({id:"baby"});
+function initialIdentity(){const id=new URLSearchParams(location.search).get('agent');return id&&Array.from($('chatIdentity').options).some(o=>o.value===id)&&id!=='nanoboot'?{id}:defaultIdentity();}
+function selectedIdentity(){const id=$("chatIdentity").value;if(id!=="nanoboot")return {id};const swarm=Number($("virtualSwarm").value),unit=Number($("virtualUnit").value);if(!Number.isInteger(swarm)||swarm<1||swarm>13||!Number.isInteger(unit)||unit<1||unit>100)throw Error("Escolha enxame 1–13 e unidade 1–100.");return {id,beeId:$("virtualBee").value,swarm,unit};}
+function identityName(identity){return identity?.id==="nanoboot"?"NANOBOOT · "+identity.beeId+" / "+identity.swarm+" / "+identity.unit:chatCatalog.get(identity?.id)?.name || $("chatIdentity").querySelector("option[value=\""+(Object.hasOwn(BABY_VOICE_PROFILES,identity?.id)||["baby","nanobee","nanoboot"].includes(identity?.id)?identity.id:"baby")+"\"]")?.textContent || "BABY";}
+function applyIdentity(identity){const i=identity||defaultIdentity();$("chatIdentity").value=i.id;$("virtualPicker").hidden=i.id!=="nanoboot";if(i.id==="nanoboot"){$("virtualBee").value=i.beeId;$("virtualSwarm").value=i.swarm;$("virtualUnit").value=i.unit;}const voice=chatCatalog.get(i.id)?.voice||(Object.hasOwn(BABY_VOICE_PROFILES,i.id)?i.id:"doce");if(Object.hasOwn(BABY_VOICE_PROFILES,voice))$("babyVoiceProfile").value=voice;$("hero").querySelector("h1").textContent=i.id==="baby"?"Oi, eu sou o BABY! 👶💚":identityName(i)+" · inteligência BABY";}
+async function syncAgentCatalog(owner){try{const r=await api("/api/member/nanobee",{action:"catalog"});if(owner!==member?.id)return;if(Array.isArray(r.profiles)){chatCatalog=new Map(r.profiles.map(x=>[x.id,x]));for(const option of $("chatIdentity").options)if(option.value!=="nanoboot"&&option.value!=="baby")option.disabled=chatCatalog.get(option.value)?.available!==true;}}catch{voiceStatus("Catálogo de agentes não confirmado pelo servidor.");}}
+
+/* BABY VOZ v1 — apenas síntese local do dispositivo, sem enviar texto privado a um novo provedor. */
+const BABY_VOICE_PROFILES = Object.freeze({
+  "doce": {
+    "pitch": 1.65,
+    "rate": 0.9,
+    "sample": "Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?"
+  },
+  "alegre": {
+    "pitch": 1.9,
+    "rate": 1.06,
+    "sample": "Eba, Sensei! Minha anteninha está pronta para mais uma aventura!"
+  },
+  "calmo": {
+    "pitch": 1.43,
+    "rate": 0.82,
+    "sample": "Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege."
+  },
+  "alice": {
+    "pitch": 1.12,
+    "rate": 0.96,
+    "sample": "Teste de voz de leitura do perfil ALICE."
+  },
+  "dola": {
+    "pitch": 1.28,
+    "rate": 1.04,
+    "sample": "Teste de voz de leitura do perfil DOLA."
+  },
+  "chat": {
+    "pitch": 1.05,
+    "rate": 0.98,
+    "sample": "Teste de voz de leitura do perfil CHAT."
+  },
+  "mini": {
+    "pitch": 1.06,
+    "rate": 1.1,
+    "sample": "Teste de voz de leitura do perfil MINI."
+  },
+  "nexus": {
+    "pitch": 0.9,
+    "rate": 1,
+    "sample": "Teste de voz de leitura do perfil NEXUS."
+  },
+  "svt": {
+    "pitch": 0.88,
+    "rate": 0.94,
+    "sample": "Teste de voz de leitura do perfil SVT."
+  },
+  "union": {
+    "pitch": 0.95,
+    "rate": 0.92,
+    "sample": "Teste de voz de leitura do perfil UNION."
+  },
+  "hera": {
+    "pitch": 1.03,
+    "rate": 0.86,
+    "sample": "Teste de voz de leitura do perfil HERA."
+  },
+  "cosmos": {
+    "pitch": 0.78,
+    "rate": 0.85,
+    "sample": "Teste de voz de leitura do perfil COSMOS."
+  },
+  "bnb": {
+    "pitch": 1.17,
+    "rate": 1.1,
+    "sample": "Teste de voz de leitura do perfil BNB."
+  },
+  "crypycoin": {
+    "pitch": 0.76,
+    "rate": 0.92,
+    "sample": "Teste de voz de leitura do perfil CRYPY COIN."
+  },
+  "icp": {
+    "pitch": 0.92,
+    "rate": 1.06,
+    "sample": "Teste de voz de leitura do perfil ICP."
+  },
+  "shiba-inu": {
+    "pitch": 1.35,
+    "rate": 1.12,
+    "sample": "Teste de voz de leitura do perfil SHIBA INU."
+  },
+  "lucy": {
+    "pitch": 0.83,
+    "rate": 0.96,
+    "sample": "Teste de voz de leitura do perfil LUCY."
+  },
+  "btc": {
+    "pitch": 0.82,
+    "rate": 0.87,
+    "sample": "Teste de voz de leitura do perfil BTC."
+  },
+  "eth": {
+    "pitch": 1,
+    "rate": 1.04,
+    "sample": "Teste de voz de leitura do perfil ETH."
+  },
+  "usdt": {
+    "pitch": 0.98,
+    "rate": 0.9,
+    "sample": "Teste de voz de leitura do perfil USDT."
+  }
+});
+let serverVoiceProfiles = Object.create(null), personalVoice = null;
+async function syncVoiceCatalog(ownerId) {
+  try {
+    const catalog = await api('/api/member/voice-profiles');
+    if (member?.id !== ownerId || catalog.schema !== 'crypy.voice.v1' || !Array.isArray(catalog.profiles)) return;
+    const fresh = Object.create(null);
+    for (const item of catalog.profiles) {
+      if (item?.voice?.engine !== 'web-speech-local' || !Array.isArray(item.voice.presets)) continue;
+      for (const p of item.voice.presets) {
+        if (!Object.hasOwn(BABY_VOICE_PROFILES,p.id) || typeof p.pitch !== 'number' || typeof p.rate !== 'number' || p.pitch < .5 || p.pitch > 2 || p.rate < .5 || p.rate > 2) continue;
+        fresh[p.id] = {...BABY_VOICE_PROFILES[p.id],pitch:p.pitch,rate:p.rate};
+      }
+    }
+    serverVoiceProfiles = fresh;
+  } catch { /* os perfis locais continuam disponíveis mesmo antes do deploy do catálogo */ }
+}
+const babySynth = window.speechSynthesis;
+const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
+let voiceRun = 0, currentUtterance = null, speakingRow = null;
+function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
+function voiceStatus(text) { $('babyVoiceStatus').textContent = text; }
+function voiceProfile() { const id=$('babyVoiceProfile').value; return (id==='personal' ? personalVoice : serverVoiceProfiles[id] || BABY_VOICE_PROFILES[id]) || BABY_VOICE_PROFILES.doce; }
+function localPortugueseVoice() {
+  if (!voiceSupported) return null;
+  const available = babySynth.getVoices().filter(v => v.localService === true);
+  return available.find(v => /^pt[-_]BR$/i.test(v.lang)) || available.find(v => /^pt(?:[-_]|$)/i.test(v.lang)) || null;
+}
+function stopBabyVoice(showStatus = false) {
+  voiceRun++;
+  currentUtterance = null;
+  animateVoice(false);
+  if (voiceSupported) babySynth.cancel();
+  if (showStatus) voiceStatus('Voz parada.');
+  else voiceStatus('');
+}
+function babyVoiceChunks(text) {
+  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
+  const chunks = [];
+  let chunk = '';
+  for (const word of words) {
+    if (chunk && chunk.length + 1 + word.length > 160) { chunks.push(chunk); chunk = ''; }
+    if (word.length > 160) {
+      for (let i=0; i<word.length; i+=160) chunks.push(word.slice(i,i+160));
+    } else chunk += (chunk ? ' ' : '') + word;
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks;
+}
+function speakBaby(text,row=null) {
+  if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
+  const selectedVoice = localPortugueseVoice();
+  if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
+  const chunks = babyVoiceChunks(text); if (!chunks.length) return false;
+  stopBabyVoice(); const run = voiceRun, profile = voiceProfile();
+  function play(i) {
+    if (run !== voiceRun) return;
+    if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus('Reprodução concluída.'); return; }
+    const u = new window.SpeechSynthesisUtterance(chunks[i]);
+    u.voice = selectedVoice; u.lang = selectedVoice.lang;
+    u.pitch = profile.pitch; u.rate = profile.rate; u.volume = 1;
+    currentUtterance = u;
+    u.onstart = () => { if (run === voiceRun) { animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
+    u.onend = () => { if (run === voiceRun) play(i+1); };
+    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
+    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
+  }
+  voiceStatus('Preparando a voz…'); play(0); return true;
+}
+$('babyVoicePreview').onclick = () => speakBaby(voiceProfile().sample);
+$('babyVoiceStop').onclick = () => stopBabyVoice(true);
+$('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
+$('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
+try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
+if (!voiceSupported) {
+  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto']) $(id).disabled = true;
+  voiceStatus('Voz indisponível neste navegador.');
+}
+window.addEventListener('pagehide', () => stopBabyVoice());
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
+
+
+/* Entrada por voz — reconhecimento exclusivamente local, sem gravador, sem fallback remoto. */
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null, recognitionApproved = false, calibration = null;
+let recognitionRequest=0;
+function stopBabyMic() {
+  recognitionRequest++; const r=recognition; recognition=null;
+  if(r) { try{r.abort();}catch{} }
+  $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='🎙️ Microfone';
+}
+function stopCalibration() {
+  const active=calibration; calibration=null;
+  if(!active) return;
+  if(active.stream) active.stream.getTracks().forEach(t=>t.stop());
+  if(active.context) active.context.close().catch(()=>{});
+}
+$('babyVoiceConversation').onchange=()=>{
+  if($('babyVoiceConversation').checked) {
+    $('babyVoiceAuto').checked=true;
+    voiceStatus('Modo conversa: toque no microfone, fale e sua mensagem final será enviada automaticamente.');
+  } else { $('babyVoiceAuto').checked=false; stopBabyVoice(); stopBabyMic(); }
+};
+$('babyMic').onclick=async()=>{
+  if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
+  if(!Recognition){voiceStatus('Ditado local indisponível neste navegador. Nenhum áudio será enviado para fora.');return;}
+  if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
+  if(busy){voiceStatus('Aguarde o BABY terminar a resposta.');return;}
+  if(!recognitionApproved){
+    if(!window.confirm('Ativar o ditado exclusivamente local? O BABY não grava nem envia o áudio a outros serviços. O texto reconhecido fica no chat e só segue para a inteligência do BABY quando enviado.'))return;
+    recognitionApproved=true;
+  }
+  stopCalibration();stopBabyVoice(); if(typeof discardAudio==='function')discardAudio();
+  const r=new Recognition();
+  // Se o navegador não permite exigir processamento local, não inicia o microfone.
+  if(!('processLocally' in r)||typeof Recognition.available!=='function'){
+    voiceStatus('O navegador não confirma ditado offline. Microfone bloqueado para proteger sua privacidade.');return;
+  }
+  r.processLocally=true;
+  if(r.processLocally!==true){voiceStatus('Ditado local não confirmado.');return;}
+  const startOwner=member.id,startConversation=activeId,request=++recognitionRequest;
+  try {
+    let availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability==='downloadable'&&typeof Recognition.install==='function'){
+      if(!window.confirm('Baixar o pacote de reconhecimento offline de português? Nenhuma gravação será compartilhada.'))return;
+      if(!await Recognition.install({langs:['pt-BR'],processLocally:true})){voiceStatus('Pacote offline não instalado.');return;}
+      availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    }
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability!=='available'){voiceStatus('Pacote de ditado offline indisponível. Nenhum áudio foi enviado.');return;}
+  }catch{voiceStatus('Não foi possível confirmar ditado offline.');return;}
+  recognition=r;
+  r.lang='pt-BR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  let transcript='';
+  r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■ Parar microfone';voiceStatus('Ouvindo…');}};
+  r.onresult=e=>{if(recognition===r){for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=(transcript?' ':'')+e.results[i][0].transcript;}};
+  r.onerror=e=>{if(recognition===r){stopBabyMic();voiceStatus(e.error==='not-allowed'?'Permissão do microfone não concedida.':'Não consegui reconhecer a fala. Tente novamente.');}};
+  r.onend=()=>{
+    if(recognition!==r)return;
+    stopBabyMic();
+    if(member?.id!==startOwner||activeId!==startConversation||!transcript.trim())return;
+    const input=$('message');input.value=(input.value.trim()+' '+transcript.trim()).trim().slice(0,8000);
+    if($('babyVoiceConversation').checked&&!busy){$('chatForm').requestSubmit();}
+    else {voiceStatus('Fala convertida em texto. Confira e envie.');input.focus();}
+  };
+  try{r.start();}catch{stopBabyMic();voiceStatus('Não foi possível iniciar o microfone.');}
+};
+if(!Recognition) $('babyMic').title='Reconhecimento offline indisponível neste navegador.';
+/* Adaptação aproximada de altura tonal, sem gravar áudio, identificar a pessoa ou clonar voz. */
+function estimatePitch(buffer, sampleRate) {
+  let energy=0;for(const v of buffer)energy+=v*v;
+  if(Math.sqrt(energy/buffer.length)<.015)return null;
+  const min=Math.floor(sampleRate/400),max=Math.min(Math.floor(sampleRate/75),Math.floor(buffer.length/2));
+  let best=0,lag=0,previous=0,previousLag=0;
+  for(let k=min;k<=max;k++){
+    let xy=0,xx=0,yy=0;
+    for(let i=0;i<buffer.length-k;i+=2){const x=buffer[i],y=buffer[i+k];xy+=x*y;xx+=x*x;yy+=y*y;}
+    const corr=xy/Math.sqrt(xx*yy||1);
+    if(previous>.72&&corr<previous&&previous>best){best=previous;lag=previousLag;if(best>.88)break;}
+    previous=corr;previousLag=k;
+  }
+  return lag&&best>.72 ? sampleRate/lag : null;
+}
+$('babyVoiceCalibrate').onclick=async()=>{
+  if(calibration){stopCalibration();voiceStatus('Ajuste cancelado.');return;}
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx||!navigator.mediaDevices?.getUserMedia||!voiceSupported){voiceStatus('Ajuste de timbre indisponível neste aparelho.');return;}
+  if(!window.confirm('Este ajuste usa o microfone por até três segundos, só no aparelho, para estimar a altura da voz. Não grava áudio nem copia sua identidade vocal. Continuar?'))return;
+  stopBabyMic();stopBabyVoice();
+  const task={stream:null,context:null};calibration=task;
+  try {
+    const ctx=new AudioCtx();task.context=ctx;await ctx.resume();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    if(calibration!==task){stream.getTracks().forEach(t=>t.stop());return;}
+    task.stream=stream;
+    const analyser=ctx.createAnalyser();analyser.fftSize=2048;ctx.createMediaStreamSource(stream).connect(analyser);
+    const buffer=new Float32Array(analyser.fftSize), pitches=[];
+    voiceStatus('Fale normalmente por três segundos…');
+    for(let i=0;i<15;i++){
+      await new Promise(resolve=>setTimeout(resolve,180));
+      if(calibration!==task)return;
+      analyser.getFloatTimeDomainData(buffer);const p=estimatePitch(buffer,ctx.sampleRate);if(p&&p>=75&&p<=400)pitches.push(p);
+    }
+    if(calibration!==task)return;
+    if(pitches.length<4){voiceStatus('Não captei um timbre suficiente. Tente de novo em ambiente silencioso.');return;}
+    pitches.sort((a,b)=>a-b);const median=pitches[Math.floor(pitches.length/2)];
+    personalVoice={pitch:Math.max(.72,Math.min(1.85,median/185)),rate:1,sample:'Esta é uma aproximação do timbre pelo motor de voz do aparelho, não uma cópia da sua voz.'};
+    $('babyVoiceProfile').querySelector('option[value="personal"]').disabled=false;
+    $('babyVoiceProfile').value='personal';voiceStatus('Timbre aproximado configurado nesta sessão. Toque em Testar.');
+  } catch {voiceStatus('Não foi possível acessar o microfone para o ajuste.');}
+  finally {if(calibration===task)stopCalibration();}
+};
+function resetVoiceSession(){
+  discardAudio();
+  stopBabyMic();stopCalibration();stopBabyVoice();recognitionApproved=false;
+  personalVoice=null;serverVoiceProfiles=Object.create(null);
+  $('babyVoiceAuto').checked=false;$('babyVoiceConversation').checked=false;
+  const option=$('babyVoiceProfile').querySelector('option[value="personal"]');if(option)option.disabled=true;
+  if($('babyVoiceProfile').value==='personal')$('babyVoiceProfile').value='doce';
+}
+window.addEventListener('pagehide',resetVoiceSession);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopBabyMic();stopCalibration();}});
 
 async function api(path, data = {}) {
   const headers = {'Content-Type':'application/json'};
@@ -186,6 +562,8 @@ function add(role, text) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  if(role==='assistant'){const label=document.createElement('span');label.className='agent-label';label.textContent=identityName(active()?.identity||defaultIdentity());bubble.prepend(label);}
+  if (role === 'assistant' && voiceSupported) { const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'voice-read'; listen.textContent = '🔊 Ouvir'; listen.setAttribute('aria-label','Ouvir esta resposta do BABY'); listen.onclick = () => speakBaby(text,row); bubble.appendChild(listen); }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
@@ -233,6 +611,7 @@ function remoteSave() {
 async function remoteLoad() {
   const g = ++generation, id = member?.id;
   conversations = []; version = null; loaded = false; activeId = null;
+  $('message').value=''; $('message').style.height='auto'; $('mobileHistoryBox').close();
   $('thread').replaceChildren(); $('historySearch').value = ''; renderList();
   if (id) {
     let local;
@@ -264,7 +643,8 @@ async function remoteLoad() {
     }
   }
   renderList();
-  if (conversations.length) openConv(conversations[0].id); else newConv(false);
+  // Sessão sempre começa em conversa nova; as anteriores permanecem no histórico do membro.
+  newConv(false,initialIdentity());
 }
 $('historySearch').oninput = renderList;
 function renderList() {
@@ -278,22 +658,31 @@ function renderList() {
     b.onclick = () => openConv(c.id); list.appendChild(b);
   }
 }
-function newConv(save = true) {
+function newConv(save = true, identity = defaultIdentity()) {
   if (save && (busy || !loaded)) return;
-  const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
-  conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
+  stopBabyMic(); stopCalibration(); stopBabyVoice();
+  discardAudio();const c = {id: crypto.randomUUID(), title:'Nova conversa', identity, messages:[]};
+  conversations.unshift(c); activeId = c.id; applyIdentity(identity); $('thread').replaceChildren(); $('hero').hidden = false;
   renderList(); if (save) remoteSave(); $('message').focus();
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
-  activeId = id; $('thread').replaceChildren();
+  stopBabyMic(); stopCalibration(); stopBabyVoice();
+  discardAudio();activeId = id; applyIdentity(c.identity||defaultIdentity()); $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
   for (const m of c.messages) add(m.role, m.content);
   renderList();
 }
 function active() { return conversations.find(x => x.id === activeId); }
 /* NANOBEE: assistente BABY do usuário, inteligência NVIDIA provada no backend */
-async function ensureAssistant() {
+async function ensureAssistant(identity=defaultIdentity()) {
+  const startOwner=member?.id,startGeneration=generation;
+  if(identity.id!=='baby'){
+    const key=JSON.stringify(identity);if(officialAssistants.has(key))return officialAssistants.get(key);
+    const result=await api('/api/member/nanobee',{action:'official',identity});
+    if(startOwner!==member?.id||startGeneration!==generation)throw Error('Sessão alterada.');
+    if(!result.assistant?.id)throw Error('Perfil não confirmado pelo servidor.');officialAssistants.set(key,result.assistant.id);return result.assistant.id;
+  }
   if (assistantId) return assistantId;
   const r = await api('/api/member/nanobee', {action:'list'});
   let a = (r.assistants || []).find(x => x.name === 'BABY');
@@ -306,6 +695,7 @@ async function ensureAssistant() {
     }});
     a = created.assistant;
   }
+  if(startOwner!==member?.id||startGeneration!==generation)throw Error('Sessão alterada.');
   assistantId = a.id; return assistantId;
 }
 async function privateTool(text) {
@@ -331,6 +721,13 @@ async function privateTool(text) {
     add('assistant',r.messages.map(m=>[m.date,m.from,m.subject].join(' · ')).join('\n\n') || 'Sem mensagens encontradas.');
   } else add('assistant',r.connected ? 'Gmail vinculado. Use /gmail buscar termo.' : 'Gmail não vinculado. Use /gmail conectar.');
 }
+function downloadLocal(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),15000);}
+function attachGeneratedImage(row,result){if(result?.contentType!=='image/jpeg'||typeof result.image!=='string'||result.image.length>8000000||!/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(result.image))return;const bubble=row.querySelector('.bubble');if(!bubble)return;const owner=member?.id,g=generation;const img=document.createElement('img');img.alt='Imagem gerada pelo FLUX';img.style.cssText='display:block;max-width:100%;height:auto;border-radius:12px;margin-top:8px';img.src='data:image/jpeg;base64,'+result.image;bubble.appendChild(img);const b=document.createElement('button');b.type='button';b.className='doc-action';b.textContent='⬇ Baixar imagem';b.onclick=()=>{if(owner!==member?.id||g!==generation)return;try{const bytes=Uint8Array.from(atob(result.image),c=>c.charCodeAt(0));downloadLocal(new Blob([bytes],{type:'image/jpeg'}),'crypy-flux.jpg');}catch{voiceStatus('Imagem indisponível para baixar.');}};bubble.appendChild(b);}
+function attachDocumentActions(row,result){const bubble=row.querySelector('.bubble');if(!bubble)return;const owner=member?.id,g=generation;const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='doc-action';b.textContent=label;b.onclick=()=>{if(member?.id===owner&&generation===g)fn();};bubble.appendChild(b);};if(result.document?.verified&&typeof result.document.content==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,59}\.(md|txt)$/i.test(result.document.name))button('⬇ Baixar arquivo',()=>downloadLocal(new Blob([result.document.content],{type:'text/plain;charset=utf-8'}),result.document.name));if(Array.isArray(result.files))for(const f of result.files.slice(0,32))if(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,59}\.(md|txt)$/i.test(f.name))button('Abrir '+f.name,()=>send('/abrir '+f.name));}
+function discardAudio(){audioEpoch++;localAudio=null;$('downloadAudio').disabled=true;const r=recording;recording=null;if(r){clearTimeout(r.timer);try{if(r.recorder.state!=='inactive')r.recorder.stop();}catch{}r.stream.getTracks().forEach(t=>t.stop());}$('recordAudio').setAttribute('aria-pressed','false');$('recordAudio').textContent='⏺ Gravar áudio';}
+$('recordAudio').onclick=async()=>{if(recording){try{recording.recorder.stop();}catch{discardAudio();}return;}if(!member){openMember();return;}if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia){voiceStatus('Gravação local indisponível.');return;}if(!window.confirm('Gravar áudio localmente por até 60 segundos? Nenhum áudio será enviado ou salvo no servidor. Você poderá baixar o arquivo neste aparelho.'))return;stopBabyMic();stopCalibration();stopBabyVoice();discardAudio();const epoch=audioEpoch,owner=member.id;let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true});if(epoch!==audioEpoch||owner!==member?.id){stream.getTracks().forEach(t=>t.stop());return;}const recorder=new MediaRecorder(stream);const chunks=[];const timer=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},60000);recording={recorder,stream,timer};recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};recorder.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());if(epoch!==audioEpoch||owner!==member?.id)return;recording=null;$('recordAudio').setAttribute('aria-pressed','false');$('recordAudio').textContent='⏺ Gravar áudio';if(chunks.length){localAudio=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});$('downloadAudio').disabled=false;voiceStatus('Áudio local pronto para baixar; não enviado ao servidor.');}};recorder.onerror=()=>{discardAudio();voiceStatus('Falha na gravação local.');};recorder.start();$('recordAudio').setAttribute('aria-pressed','true');$('recordAudio').textContent='⏹ Parar gravação';voiceStatus('Gravando somente neste aparelho.');}catch(e){stream?.getTracks().forEach(t=>t.stop());discardAudio();voiceStatus('Microfone não autorizado ou indisponível.');}};
+$('downloadAudio').onclick=()=>{if(localAudio){const ext=localAudio.type.includes('mp4')?'m4a':localAudio.type.includes('ogg')?'ogg':'webm';downloadLocal(localAudio,'crypy-audio.'+ext);}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)discardAudio();});
 async function send(text) {
   if (busy || !text) return;
   if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
@@ -349,12 +746,12 @@ async function send(text) {
   renderList(); remoteSave();
   busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
   try {
-    const id = await ensureAssistant();
+    const id = await ensureAssistant(c.identity||defaultIdentity());
     if (g !== generation) return;
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
-    typing(false); if (activeId === c.id) add('assistant', reply); c.messages.push({role:'assistant', content:reply});
+    typing(false); if (activeId === c.id) { const row=add('assistant', reply); if(r.agentId && Object.hasOwn(BABY_VOICE_PROFILES,r.voiceProfile))$('babyVoiceProfile').value=r.voiceProfile; attachDocumentActions(row,r); attachGeneratedImage(row,r); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row); } c.messages.push({role:'assistant', content:reply});
     if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
   } catch (err) {
     if (g !== generation) return;
@@ -365,7 +762,15 @@ async function send(text) {
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
-$('newChat').onclick = () => newConv(true);
+$('newChat').onclick = () => newConv(true,active()?.identity||defaultIdentity());
+$('chatIdentity').onchange=()=>{if(busy){applyIdentity(active()?.identity||defaultIdentity());return;}if($('chatIdentity').value==='nanoboot'){$('virtualPicker').hidden=false;return;}try{newConv(!!member&&loaded,selectedIdentity());}catch(e){voiceStatus(e.message);}};
+$('openVirtual').onclick=()=>{if(busy)return;try{newConv(!!member&&loaded,selectedIdentity());}catch(e){voiceStatus(e.message);}};
+$('saveDocument').onclick=()=>{if(!member){openMember();return;}if(busy)return;const name=window.prompt('Nome do arquivo privado, sem sobrescrever:','resposta.md');if(name&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,59}\.(md|txt)$/i.test(name))send('/salvar '+name);else if(name)voiceStatus('Use um nome simples .md ou .txt.');};
+$('listDocuments').onclick=()=>send('/arquivos');
+$('createImage').onclick=()=>{if(!member){openMember();return;}const prompt=window.prompt('Descrição da imagem FLUX (sujeita à cota validada):');if(prompt?.trim())send('/imagem '+prompt.trim());};
+$('requestVideo').onclick=()=>send('/video status');
+$('mobileHistory').onclick=()=>{ if(!member){openMember();return;}const list=$('mobileHistoryList');list.replaceChildren();for(const c of conversations){if(!c.messages.length)continue;const b=document.createElement('button');b.type='button';b.className='conv';b.textContent=c.title||'Conversa com o BABY';b.onclick=()=>{$('mobileHistoryBox').close();openConv(c.id);};list.appendChild(b);}$('mobileHistoryBox').showModal();};
+$('mobileNewChat').onclick=()=>{$('mobileHistoryBox').close();newConv(true);};
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
@@ -394,7 +799,7 @@ $('animSelect').addEventListener('change', e => playAnim(e.target.value));
 $('animNext').onclick = nextAnim;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   playAnim('nova-1');
-  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+  animTimer = setInterval(() => { if (!busy && !currentUtterance && !$('hero').hidden) nextAnim(); }, 12000);
 }
 
 /* status real da IA */
@@ -419,13 +824,15 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
-  if (member?.id !== data?.member?.id) assistantId = null;
+  const identityChanged=member?.id !== data?.member?.id;
+  if (identityChanged) { assistantId = null; officialAssistants.clear(); chatCatalog.clear(); resetVoiceSession(); }
   member = data?.member || null; if (data?.session) sid = data.session;
+  if(identityChanged && member) {void syncVoiceCatalog(member.id);void syncAgentCatalog(member.id);}
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
-  $('hint').textContent = member ? '/apis · /github · /colmeia · /lembrar' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
+  $('hint').textContent = member ? '/google · /crypto · /colmeia · /salvar · /arquivos' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
   if (!member) $('memState').textContent = 'aguardando login';
 }
 async function begin() {

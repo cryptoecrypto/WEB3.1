@@ -46,5 +46,17 @@
     "nexus",
     "union",
     "icp"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "svt",
+        "label": "Precisa e estruturada",
+        "pitch": 0.88,
+        "rate": 0.94
+      }
+    ]
+  }
 }

@@ -56,5 +56,17 @@
     "icp",
     "shiba-inu"
   ],
-  "executionMode": "collective_synthesis"
+  "executionMode": "collective_synthesis",
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "cosmos",
+        "label": "Profunda e contemplativa",
+        "pitch": 0.78,
+        "rate": 0.85
+      }
+    ]
+  }
 }

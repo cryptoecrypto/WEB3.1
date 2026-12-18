@@ -47,5 +47,17 @@
     "union",
     "nexus",
     "chat"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "hera",
+        "label": "Serena e conciliadora",
+        "pitch": 1.03,
+        "rate": 0.86
+      }
+    ]
+  }
 }

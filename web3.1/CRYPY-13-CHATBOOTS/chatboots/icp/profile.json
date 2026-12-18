@@ -49,5 +49,17 @@
     "não acessar HD-MATRIZ sem autorização",
     "registrar fontes e limites",
     "solicitar aprovação humana quando exigida"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "icp",
+        "label": "Técnica e dinâmica",
+        "pitch": 0.92,
+        "rate": 1.06
+      }
+    ]
+  }
 }
