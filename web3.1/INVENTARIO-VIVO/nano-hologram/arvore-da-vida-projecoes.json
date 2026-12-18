@@ -1,7 +1,7 @@
 {
  "schema": "crypy-arvore-da-vida-projecoes/1",
  "fonte": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/",
- "totalFotos": 540,
+ "totalFotos": 495,
  "regra": "identificacao so com confianca alta; resto ACERVO. Carregamento leve: uma foto por vez, amostragem de pixels, qualidade minima.",
  "fotos": [
   {
@@ -302,24 +302,6 @@
    "projetavel": true
   },
   {
-   "ordem": 34,
-   "nome": "1000029269.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000029269.jpg",
-   "bytes": 70810,
-   "sha": "b2e2bc28c4b6",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 35,
-   "nome": "1000029270.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000029270.jpg",
-   "bytes": 60806,
-   "sha": "d8b9eeaf8549",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 36,
    "nome": "1000029499.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000029499.jpg",
@@ -599,15 +581,6 @@
    "projetavel": true
   },
   {
-   "ordem": 67,
-   "nome": "1000035650.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035650.jpg",
-   "bytes": 15350,
-   "sha": "fb8971fa24e7",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 68,
    "nome": "1000035651.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035651.jpg",
@@ -779,15 +752,6 @@
    "projetavel": true
   },
   {
-   "ordem": 87,
-   "nome": "1000035670.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035670.jpg",
-   "bytes": 31044,
-   "sha": "8e7af67cd5d7",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 88,
    "nome": "1000035677.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035677.jpg",
@@ -829,15 +793,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035681.jpg",
    "bytes": 8268,
    "sha": "b6960d8cfa30",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 93,
-   "nome": "1000035682.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035682.jpg",
-   "bytes": 67755,
-   "sha": "9b3880555d31",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -1058,27 +1013,9 @@
    "projetavel": true
   },
   {
-   "ordem": 118,
-   "nome": "1000035708.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035708.jpg",
-   "bytes": 114526,
-   "sha": "b72c8d343e0f",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 119,
    "nome": "1000035709.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035709.jpg",
-   "bytes": 64361,
-   "sha": "b3afb8dcaae6",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 120,
-   "nome": "1000035710.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035710.jpg",
    "bytes": 64361,
    "sha": "b3afb8dcaae6",
    "tema": "ACERVO",
@@ -1193,15 +1130,6 @@
    "projetavel": true
   },
   {
-   "ordem": 133,
-   "nome": "1000035724.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035724.jpg",
-   "bytes": 17575,
-   "sha": "d31a3c4d5990",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 134,
    "nome": "1000035725.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035725.jpg",
@@ -1279,15 +1207,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035733.jpg",
    "bytes": 210524,
    "sha": "e9075180d597",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 143,
-   "nome": "1000035734.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035734.jpg",
-   "bytes": 71512,
-   "sha": "308be6d4fd81",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -1418,15 +1337,6 @@
    "projetavel": true
   },
   {
-   "ordem": 158,
-   "nome": "1000035749.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035749.jpg",
-   "bytes": 15337,
-   "sha": "935baf7b1112",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 159,
    "nome": "1000035750.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035750.jpg",
@@ -1544,24 +1454,6 @@
    "projetavel": true
   },
   {
-   "ordem": 172,
-   "nome": "1000035763.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035763.jpg",
-   "bytes": 23099,
-   "sha": "8c7d53424fc2",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 173,
-   "nome": "1000035764.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035764.jpg",
-   "bytes": 22712,
-   "sha": "3807cfdcfea6",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 174,
    "nome": "1000035765.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035765.jpg",
@@ -1612,15 +1504,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035774.jpg",
    "bytes": 234736,
    "sha": "19505e4fbab0",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 180,
-   "nome": "1000035775.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035775.jpg",
-   "bytes": 222932,
-   "sha": "9233997cd4d6",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -1778,15 +1661,6 @@
    "projetavel": true
   },
   {
-   "ordem": 198,
-   "nome": "1000035793.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035793.jpg",
-   "bytes": 86771,
-   "sha": "65daf519840a",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 199,
    "nome": "1000035794.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035794.jpg",
@@ -1855,15 +1729,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035801.jpg",
    "bytes": 273766,
    "sha": "1ac7ae143f1b",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 207,
-   "nome": "1000035803.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035803.jpg",
-   "bytes": 208329,
-   "sha": "8486a9a24d71",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2012,33 +1877,6 @@
    "projetavel": true
   },
   {
-   "ordem": 224,
-   "nome": "1000035820.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035820.jpg",
-   "bytes": 9973,
-   "sha": "e54ce4360357",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 225,
-   "nome": "1000035821.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035821.jpg",
-   "bytes": 11092,
-   "sha": "e13c84630d66",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 226,
-   "nome": "1000035822.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035822.jpg",
-   "bytes": 40550,
-   "sha": "7d92996bac45",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 227,
    "nome": "1000035823.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035823.jpg",
@@ -2071,15 +1909,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035826.jpg",
    "bytes": 13006,
    "sha": "6ca5872a717a",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 231,
-   "nome": "1000035827.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035827.jpg",
-   "bytes": 15435,
-   "sha": "923449bfaf3c",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2231,15 +2060,6 @@
    "ordem": 248,
    "nome": "1000035844.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035844.jpg",
-   "bytes": 115148,
-   "sha": "56519c1a7183",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 249,
-   "nome": "1000035845.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035845.jpg",
    "bytes": 115148,
    "sha": "56519c1a7183",
    "tema": "ACERVO",
@@ -2498,15 +2318,6 @@
    "projetavel": true
   },
   {
-   "ordem": 278,
-   "nome": "1000035874.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035874.jpg",
-   "bytes": 66667,
-   "sha": "54df69b8760a",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 279,
    "nome": "1000035875.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035875.jpg",
@@ -2521,15 +2332,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035876.jpg",
    "bytes": 279114,
    "sha": "d1607ae291a7",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 281,
-   "nome": "1000035877.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035877.jpg",
-   "bytes": 89698,
-   "sha": "467674d3cf23",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2593,24 +2395,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035888.jpg",
    "bytes": 46038,
    "sha": "75fc46ecfc6a",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 289,
-   "nome": "1000035889.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035889.jpg",
-   "bytes": 97399,
-   "sha": "e7c5e99c670d",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 290,
-   "nome": "1000035890.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035890.jpg",
-   "bytes": 108288,
-   "sha": "384cc87da32f",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2696,15 +2480,6 @@
    "projetavel": true
   },
   {
-   "ordem": 300,
-   "nome": "1000035900.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035900.jpg",
-   "bytes": 22726,
-   "sha": "b0c645158b2f",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 301,
    "nome": "1000035901.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035901.jpg",
@@ -2714,83 +2489,11 @@
    "projetavel": true
   },
   {
-   "ordem": 302,
-   "nome": "1000035902.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035902.jpg",
-   "bytes": 121727,
-   "sha": "3c1463df86ae",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 303,
-   "nome": "1000035903.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035903.jpg",
-   "bytes": 121727,
-   "sha": "3c1463df86ae",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 304,
-   "nome": "1000035904.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035904.jpg",
-   "bytes": 111028,
-   "sha": "2d269d016ecf",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 305,
    "nome": "1000035905.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035905.jpg",
    "bytes": 74374,
    "sha": "a27460ddb07f",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 306,
-   "nome": "1000035906.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035906.jpg",
-   "bytes": 210469,
-   "sha": "386799c907b5",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 307,
-   "nome": "1000035907.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035907.jpg",
-   "bytes": 70810,
-   "sha": "b2e2bc28c4b6",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 308,
-   "nome": "1000035908.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035908.jpg",
-   "bytes": 60806,
-   "sha": "d8b9eeaf8549",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 309,
-   "nome": "1000035909.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035909.jpg",
-   "bytes": 209900,
-   "sha": "968b84db083e",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 310,
-   "nome": "1000035910.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035910.jpg",
-   "bytes": 176659,
-   "sha": "b4fa98305ac7",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2827,15 +2530,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035914.jpg",
    "bytes": 139009,
    "sha": "4a632bbcf390",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 315,
-   "nome": "1000035915.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035915.jpg",
-   "bytes": 31079,
-   "sha": "4a43d660ec48",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2890,33 +2584,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035921.jpg",
    "bytes": 105802,
    "sha": "1414a11dcf5b",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 322,
-   "nome": "1000035922.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035922.jpg",
-   "bytes": 78973,
-   "sha": "4062963fb6f9",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 323,
-   "nome": "1000035923.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035923.jpg",
-   "bytes": 17503,
-   "sha": "f01b4b4420e3",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 324,
-   "nome": "1000035924.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035924.jpg",
-   "bytes": 23104,
-   "sha": "4c4e20dbc898",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -2998,15 +2665,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035933.jpg",
    "bytes": 239646,
    "sha": "ebc4a158a2b0",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 334,
-   "nome": "1000035934.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1000035934.jpg",
-   "bytes": 86775,
-   "sha": "e04e630be06e",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -3322,15 +2980,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1794511135158.jpg",
    "bytes": 425984,
    "sha": "1a5d0b6cf94e",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 370,
-   "nome": "1794511142228.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/1794511142228.jpg",
-   "bytes": 525249,
-   "sha": "31e1e9c98390",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -3848,15 +3497,6 @@
    "projetavel": true
   },
   {
-   "ordem": 428,
-   "nome": "IMG-20261102-WA0008(1).jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008(1).jpg",
-   "bytes": 538541,
-   "sha": "9de543e95eec",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 429,
    "nome": "IMG-20261102-WA0008.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/IMG-20261102-WA0008.jpg",
@@ -4235,15 +3875,6 @@
    "projetavel": true
   },
   {
-   "ordem": 471,
-   "nome": "Picsart_26-11-26_17-52-02-051.jpg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/Picsart_26-11-26_17-52-02-051.jpg",
-   "bytes": 603401,
-   "sha": "35c207ab40bb",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 472,
    "nome": "Picsart_26-11-28_14-41-51-712.jpg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/Picsart_26-11-28_14-41-51-712.jpg",
@@ -4276,15 +3907,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/alice-nft.jpeg",
    "bytes": 772766,
    "sha": "d6f9ee1a0ec1",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 476,
-   "nome": "alice.webp",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/alice.webp",
-   "bytes": 189148,
-   "sha": "be83aba138a2",
    "tema": "ACERVO",
    "projetavel": true
   },
@@ -4370,15 +3992,6 @@
    "projetavel": true
   },
   {
-   "ordem": 486,
-   "nome": "baby.jpeg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby.jpeg",
-   "bytes": 487398,
-   "sha": "a4367ddda008",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
    "ordem": 487,
    "nome": "baby2.png",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/baby2.png",
@@ -4436,15 +4049,6 @@
    "ordem": 493,
    "nome": "bee12 (2).jpeg",
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee12 (2).jpeg",
-   "bytes": 579960,
-   "sha": "cf61a77adb96",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 494,
-   "nome": "bee12.jpeg",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/bee12.jpeg",
    "bytes": 579960,
    "sha": "cf61a77adb96",
    "tema": "ACERVO",
@@ -4591,15 +4195,6 @@
    "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/dola-nft.jpeg",
    "bytes": 782804,
    "sha": "dc34d27ce0a9",
-   "tema": "ACERVO",
-   "projetavel": true
-  },
-  {
-   "ordem": 511,
-   "nome": "dola.webp",
-   "caminho": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/dola.webp",
-   "bytes": 218528,
-   "sha": "567eecf47f93",
    "tema": "ACERVO",
    "projetavel": true
   },
