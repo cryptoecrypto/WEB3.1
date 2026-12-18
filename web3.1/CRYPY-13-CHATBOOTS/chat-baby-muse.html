@@ -193,6 +193,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
               <button data-baby-voice="doce" type="button" aria-pressed="false">Doce</button>
               <button data-baby-voice="alegre" type="button" aria-pressed="false">Alegre</button>
               <button data-baby-voice="calmo" type="button" aria-pressed="false">Calmo</button>
+              <button id="babyVoiceOriginalMenu" type="button">Ouvir áudio original</button>
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
           </details>
@@ -277,7 +278,8 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
                   <div class="baby-tone-scale"><span>Mais grave</span><span>Mais agudo</span></div>
                 </div>
                 <button type="button" id="babyVoiceReset">Restaurar tom</button>
-                <p class="hint">São três estilos da voz em português instalada no aparelho.</p>
+                <p class="hint">Tom ajustado com referência nas animações. A fala nova usa a voz local do aparelho; compare com o áudio original.</p>
+                <button type="button" id="babyVoiceOriginal">Ouvir áudio original do BABY</button>
                 <button type="button" id="babyVoicePreview">Testar a voz</button>
                 <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
                 <button type="button" id="babyVoiceStop">Parar voz</button>
@@ -519,17 +521,17 @@ $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shif
 $('newChat').onclick = () => newConv(true);
 const BABY_VOICE_PROFILES = Object.freeze({
   "doce": {
-    "pitch": 1.65,
+    "pitch": 1.85,
     "rate": 0.9,
     "sample": "Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?"
   },
   "alegre": {
-    "pitch": 1.9,
+    "pitch": 1.95,
     "rate": 1.06,
     "sample": "Eba, Sensei! Minha anteninha está pronta para mais uma aventura!"
   },
   "calmo": {
-    "pitch": 1.43,
+    "pitch": 1.60,
     "rate": 0.82,
     "sample": "Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege."
   },
@@ -537,6 +539,12 @@ const BABY_VOICE_PROFILES = Object.freeze({
 const babySynth = window.speechSynthesis;
 const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
 let voiceRun = 0, currentUtterance = null, speakingRow = null;
+// Trecho original: BABY-apresentando.mp3, carregado somente por ação do usuário.
+// A análise encontrou componentes periódicos em 251–503 Hz (p10–p90,
+// mediana 398 Hz). Não são uma medição isolada da fala; os três valores
+// de pitch são aproximações perceptivas, não uma conversão de Hz.
+const referenceAudio = typeof window.Audio==='function' ? new window.Audio() : null;
+let referenceSource = null;
 function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
 function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
 function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
@@ -568,9 +576,38 @@ function stopBabyVoice(showStatus = false) {
   voiceRun++;
   currentUtterance = null;
   animateVoice(false);
+  if (referenceAudio) {
+    referenceAudio.onplaying=referenceAudio.onended=referenceAudio.onerror=null;
+    referenceAudio.pause();
+    try{referenceAudio.currentTime=0;}catch{}
+  }
   if (voiceSupported) babySynth.cancel();
   if (showStatus) voiceStatus('Voz parada.');
   else voiceStatus('');
+}
+async function playBabyReference() {
+  if (!referenceAudio) {voiceStatus('Reprodução de áudio indisponível neste navegador.');return false;}
+  stopBabyMic(); stopBabyVoice(); const run=voiceRun;
+  voiceStatus('Preparando áudio original…');
+  try {
+    if (!referenceSource) {
+      const response=await fetch('baby-voice/apresentando.json',{credentials:'same-origin',cache:'force-cache'});
+      if(!response.ok)throw Error('Referência indisponível.');
+      const asset=await response.json();
+      if(asset.mime!=='audio/mpeg'||typeof asset.base64!=='string'||asset.base64.length>150000||!(/^[A-Za-z0-9+/]+={0,2}$/).test(asset.base64))throw Error('Referência inválida.');
+      referenceSource='data:audio/mpeg;base64,'+asset.base64;
+    }
+    if(run!==voiceRun)return false;
+    if(referenceAudio.src!==referenceSource)referenceAudio.src=referenceSource;
+    referenceAudio.onplaying=()=>{if(run===voiceRun){animateVoice(true);voiceStatus('Áudio original da animação BABY.');}};
+    referenceAudio.onended=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Áudio original concluído.');}};
+    referenceAudio.onerror=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Não foi possível reproduzir a referência.');}};
+    await referenceAudio.play();
+    return run===voiceRun;
+  } catch {
+    if(run===voiceRun){animateVoice(false);voiceStatus('Não foi possível reproduzir o áudio original. Toque novamente para tentar.');}
+    return false;
+  }
 }
 function babyVoiceChunks(text) {
   const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
@@ -586,11 +623,12 @@ function babyVoiceChunks(text) {
   return chunks;
 }
 function speakBaby(text,row=null) {
+  stopBabyVoice();
   if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
   const selectedVoice = localPortugueseVoice();
   if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
   const chunks = babyVoiceChunks(text); if (!chunks.length) return false;
-  stopBabyVoice(); const run = voiceRun, profile = voiceProfile();
+  const run = voiceRun, profile = voiceProfile();
   function play(i) {
     if (run !== voiceRun) return;
     if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus('Reprodução concluída.'); return; }
@@ -605,7 +643,10 @@ function speakBaby(text,row=null) {
   }
   voiceStatus('Preparando a voz…'); play(0); return true;
 }
-$('babyVoicePreview').onclick = () => speakBaby(babyVoiceSample);
+$('babyVoicePreview').onclick = () => {stopBabyMic();speakBaby(babyVoiceSample);};
+$('babyVoiceOriginal').onclick = playBabyReference;
+$('babyVoiceOriginalMenu').onclick = playBabyReference;
+if(!referenceAudio){$('babyVoiceOriginal').disabled=true;$('babyVoiceOriginalMenu').disabled=true;}
 $('babyVoiceStop').onclick = () => stopBabyVoice(true);
 $('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
 $('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
@@ -628,7 +669,7 @@ for(const b of voiceChoiceButtons){
 renderBabyVoiceChoices();
 
 if (!voiceSupported) {
-  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto','babyVoicePitch','babyVoiceReset']) $(id).disabled = true;
+  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceAuto','babyVoicePitch','babyVoiceReset']) $(id).disabled = true;
   voiceStatus('Voz indisponível neste navegador.');
 }
 window.addEventListener('pagehide', () => stopBabyVoice());
