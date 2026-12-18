@@ -86,6 +86,18 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
+
+/* BABY VOZ: três perfis locais, sem novas chamadas de rede. */
+.voice-bar{max-width:720px;margin:0 auto 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.voice-bar label{display:inline-flex;gap:5px;align-items:center}
+.voice-bar select,.voice-bar button,.voice-read{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 9px;font:inherit;min-height:36px}
+.voice-bar select{max-width:100%;font-size:14px}
+.voice-bar input{accent-color:var(--accent);width:18px;height:18px}
+.voice-bar button:hover,.voice-read:hover{border-color:var(--accent)}
+.voice-status{flex-basis:100%;font-size:12px;line-height:1.3}
+.voice-status:empty{display:none}
+.voice-read{display:block;margin-top:9px;font:600 12px/1.2 system-ui,sans-serif;color:var(--accent);min-height:40px;white-space:normal}
+@media(max-width:720px){.voice-bar{gap:7px}.voice-bar>label:first-child{flex:1;min-width:0}.voice-bar select{min-width:0;width:100%}.voice-bar button,.voice-bar select{min-height:42px}.voice-read{min-height:44px}}
 </style>
 </head>
 <body>
@@ -127,6 +139,17 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
       </div>
     </div>
     <div class="composer-wrap">
+      <div class="voice-bar" id="babyVoice" aria-label="Voz do BABY">
+        <label for="babyVoiceProfile">🔊 Voz <select id="babyVoiceProfile">
+          <option value="doce">Bebê doce</option>
+          <option value="alegre">Bebê alegre</option>
+          <option value="calmo">Bebê calminho</option>
+        </select></label>
+        <button type="button" id="babyVoicePreview">Testar</button>
+        <button type="button" id="babyVoiceStop">Parar</button>
+        <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
+        <span class="voice-status" id="babyVoiceStatus" role="status"></span>
+      </div>
       <form class="composer" id="chatForm">
         <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
@@ -170,6 +193,74 @@ document.querySelectorAll('[data-baby-img]').forEach(el=>{el.src=BABY_IMG;});
 let member = null, sid = '', assistantId = null, busy = false, sdk = null;
 let conversations = [], activeId = null;
 
+/* BABY VOZ v1 — apenas síntese local do dispositivo, sem enviar texto privado a um novo provedor. */
+const BABY_VOICE_PROFILES = Object.freeze({
+  doce: Object.freeze({pitch:1.65, rate:0.9, sample:'Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?'}),
+  alegre: Object.freeze({pitch:1.9, rate:1.06, sample:'Eba, Sensei! Minha anteninha está pronta para mais uma aventura!'}),
+  calmo: Object.freeze({pitch:1.43, rate:0.82, sample:'Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege.'})
+});
+const babySynth = window.speechSynthesis;
+const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
+let voiceRun = 0, currentUtterance = null;
+function voiceStatus(text) { $('babyVoiceStatus').textContent = text; }
+function voiceProfile() { return BABY_VOICE_PROFILES[$('babyVoiceProfile').value] || BABY_VOICE_PROFILES.doce; }
+function localPortugueseVoice() {
+  if (!voiceSupported) return null;
+  const available = babySynth.getVoices().filter(v => v.localService === true);
+  return available.find(v => /^pt[-_]BR$/i.test(v.lang)) || available.find(v => /^pt(?:[-_]|$)/i.test(v.lang)) || null;
+}
+function stopBabyVoice(showStatus = false) {
+  voiceRun++;
+  currentUtterance = null;
+  if (voiceSupported) babySynth.cancel();
+  if (showStatus) voiceStatus('Voz parada.');
+  else voiceStatus('');
+}
+function babyVoiceChunks(text) {
+  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
+  const chunks = [];
+  let chunk = '';
+  for (const word of words) {
+    if (chunk && chunk.length + 1 + word.length > 160) { chunks.push(chunk); chunk = ''; }
+    if (word.length > 160) {
+      for (let i=0; i<word.length; i+=160) chunks.push(word.slice(i,i+160));
+    } else chunk += (chunk ? ' ' : '') + word;
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks;
+}
+function speakBaby(text) {
+  if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
+  const selectedVoice = localPortugueseVoice();
+  if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
+  const chunks = babyVoiceChunks(text); if (!chunks.length) return false;
+  stopBabyVoice(); const run = voiceRun, profile = voiceProfile();
+  function play(i) {
+    if (run !== voiceRun) return;
+    if (i >= chunks.length) { currentUtterance=null; voiceStatus('Reprodução concluída.'); return; }
+    const u = new window.SpeechSynthesisUtterance(chunks[i]);
+    u.voice = selectedVoice; u.lang = selectedVoice.lang;
+    u.pitch = profile.pitch; u.rate = profile.rate; u.volume = 1;
+    currentUtterance = u;
+    u.onstart = () => { if (run === voiceRun) voiceStatus('BABY está falando…'); };
+    u.onend = () => { if (run === voiceRun) play(i+1); };
+    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
+    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
+  }
+  voiceStatus('Preparando a voz…'); play(0); return true;
+}
+$('babyVoicePreview').onclick = () => speakBaby(voiceProfile().sample);
+$('babyVoiceStop').onclick = () => stopBabyVoice(true);
+$('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { localStorage.setItem('crypy-baby-voice-profile-v1',$('babyVoiceProfile').value); } catch {} };
+$('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
+try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
+if (!voiceSupported) {
+  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto']) $(id).disabled = true;
+  voiceStatus('Voz indisponível neste navegador.');
+}
+window.addEventListener('pagehide', () => stopBabyVoice());
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
+
 async function api(path, data = {}) {
   const headers = {'Content-Type':'application/json'};
   if (sid) headers['X-Portal-Session'] = sid;
@@ -186,6 +277,7 @@ function add(role, text) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  if (role === 'assistant' && voiceSupported) { const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'voice-read'; listen.textContent = '🔊 Ouvir'; listen.setAttribute('aria-label','Ouvir esta resposta do BABY'); listen.onclick = () => speakBaby(text); bubble.appendChild(listen); }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
@@ -280,12 +372,14 @@ function renderList() {
 }
 function newConv(save = true) {
   if (save && (busy || !loaded)) return;
+  stopBabyVoice();
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   renderList(); if (save) remoteSave(); $('message').focus();
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
+  stopBabyVoice();
   activeId = id; $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
   for (const m of c.messages) add(m.role, m.content);
@@ -354,7 +448,7 @@ async function send(text) {
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
-    typing(false); if (activeId === c.id) add('assistant', reply); c.messages.push({role:'assistant', content:reply});
+    typing(false); if (activeId === c.id) { add('assistant', reply); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply); } c.messages.push({role:'assistant', content:reply});
     if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
   } catch (err) {
     if (g !== generation) return;
@@ -419,7 +513,7 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
-  if (member?.id !== data?.member?.id) assistantId = null;
+  if (member?.id !== data?.member?.id) { assistantId = null; stopBabyVoice(); $('babyVoiceAuto').checked = false; }
   member = data?.member || null; if (data?.session) sid = data.session;
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
