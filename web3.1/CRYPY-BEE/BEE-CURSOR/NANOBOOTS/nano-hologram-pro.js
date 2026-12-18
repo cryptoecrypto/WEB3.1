@@ -97,7 +97,7 @@ function start(o){
  let gl=null,flat=null,draw=null,buffers=null,dead=false,usedAt=0,next=0,frame=0,timer=0,layout=true;
  let startAt=0,sampleAt=0,last=0,fps=0,frames=0,level=0,baseMax=146000,max=146000,boosted=false,capability=null; // +46 mil exclusivos: 23 mil hologramas + 23 mil sobreposicao RGB (Sensei)
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0,exactSource=false;
- let geometryCount=0,enabledSrc=null,enabledCache=false,touchAt=0,relayoutQueued=false;
+ let geometryCount=0,enabledSrc=undefined,enabledCache=false,touchAt=0,relayoutQueued=false;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
  function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,exactColor:active&&exactSource,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
  root.CRYPY_PROJETOR_NANO.status=stats;
