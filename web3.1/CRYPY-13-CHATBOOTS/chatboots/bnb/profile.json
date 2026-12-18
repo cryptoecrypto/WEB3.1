@@ -46,5 +46,17 @@
     "não acessar HD-MATRIZ sem autorização",
     "registrar fontes e limites",
     "solicitar aprovação humana quando exigida"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "bnb",
+        "label": "Energética e proativa",
+        "pitch": 1.17,
+        "rate": 1.1
+      }
+    ]
+  }
 }

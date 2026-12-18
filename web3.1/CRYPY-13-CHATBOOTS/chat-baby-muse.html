@@ -87,7 +87,10 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
 
-/* BABY VOZ: três perfis locais, sem novas chamadas de rede. */
+/* BABY VOZ: perfis locais, sem novas chamadas de rede. Animação reaproveita estados do chat Muse. */
+body.voice-speaking .baby-hero,body.voice-speaking .baby-video,.message.voice-playing .msg-avatar{animation:talk .7s ease-in-out infinite}
+.message.voice-playing .voice-read{border-color:var(--accent);box-shadow:0 0 10px #55d98b45}
+@media(prefers-reduced-motion:reduce){body.voice-speaking .baby-hero,body.voice-speaking .baby-video,.message.voice-playing .msg-avatar{animation:none!important}}
 .voice-bar{max-width:720px;margin:0 auto 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .voice-bar label{display:inline-flex;gap:5px;align-items:center}
 .voice-bar select,.voice-bar button,.voice-read{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 9px;font:inherit;min-height:36px}
@@ -140,14 +143,38 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
     </div>
     <div class="composer-wrap">
       <div class="voice-bar" id="babyVoice" aria-label="Voz do BABY">
-        <label for="babyVoiceProfile">🔊 Voz <select id="babyVoiceProfile">
+        <label for="babyVoiceProfile">🔊 Voz de leitura <select id="babyVoiceProfile">
           <option value="doce">Bebê doce</option>
           <option value="alegre">Bebê alegre</option>
           <option value="calmo">Bebê calminho</option>
+          <optgroup label="Perfis dos agentes">
+          <option value="alice">ALICE — Clara e didática</option>
+          <option value="dola">DOLA — Criativa e expressiva</option>
+          <option value="chat">CHAT — Acolhedora e conversacional</option>
+          <option value="mini">MINI — Ágil e analítica</option>
+          <option value="nexus">NEXUS — Firme e técnica</option>
+          <option value="svt">SVT — Precisa e estruturada</option>
+          <option value="union">UNION — Objetiva e equilibrada</option>
+          <option value="hera">HERA — Serena e conciliadora</option>
+          <option value="cosmos">COSMOS — Profunda e contemplativa</option>
+          <option value="bnb">BNB — Energética e proativa</option>
+          <option value="crypycoin">CRYPY COIN — Solene e confiante</option>
+          <option value="icp">ICP — Técnica e dinâmica</option>
+          <option value="shiba-inu">SHIBA INU — Alegre e comunitária</option>
+          <option value="lucy">LUCY — Vigilante e protetora</option>
+          <option value="btc">BTC — Grave e cuidadosa</option>
+          <option value="eth">ETH — Construtiva e ágil</option>
+          <option value="usdt">USDT — Estável e tranquila</option>
+          </optgroup>
+          <option value="personal" disabled>Meu timbre (aproximação local)</option>
         </select></label>
         <button type="button" id="babyVoicePreview">Testar</button>
         <button type="button" id="babyVoiceStop">Parar</button>
         <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
+        <button type="button" id="babyMic" aria-pressed="false">🎙️ Microfone</button>
+        <button type="button" id="babyVoiceCalibrate">Ajustar meu timbre</button>
+        <label><input type="checkbox" id="babyVoiceConversation"> Conversa por voz</label>
+        <button type="button" id="mobileHistory">Histórico</button>
         <span class="voice-status" id="babyVoiceStatus" role="status"></span>
       </div>
       <form class="composer" id="chatForm">
@@ -174,6 +201,13 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 </div>
 
+<dialog id="mobileHistoryBox" aria-labelledby="mobileHistoryTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <h2 id="mobileHistoryTitle">Suas conversas</h2>
+  <button type="button" class="action" id="mobileNewChat">＋ Nova conversa</button>
+  <div id="mobileHistoryList" class="conv-list" style="max-height:55dvh;margin-top:12px"></div>
+</dialog>
+
 <dialog id="memberBox" aria-labelledby="memberTitle">
   <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
   <h2 id="memberTitle">Conta da Colmeia</h2>
@@ -195,15 +229,129 @@ let conversations = [], activeId = null;
 
 /* BABY VOZ v1 — apenas síntese local do dispositivo, sem enviar texto privado a um novo provedor. */
 const BABY_VOICE_PROFILES = Object.freeze({
-  doce: Object.freeze({pitch:1.65, rate:0.9, sample:'Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?'}),
-  alegre: Object.freeze({pitch:1.9, rate:1.06, sample:'Eba, Sensei! Minha anteninha está pronta para mais uma aventura!'}),
-  calmo: Object.freeze({pitch:1.43, rate:0.82, sample:'Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege.'})
+  "doce": {
+    "pitch": 1.65,
+    "rate": 0.9,
+    "sample": "Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?"
+  },
+  "alegre": {
+    "pitch": 1.9,
+    "rate": 1.06,
+    "sample": "Eba, Sensei! Minha anteninha está pronta para mais uma aventura!"
+  },
+  "calmo": {
+    "pitch": 1.43,
+    "rate": 0.82,
+    "sample": "Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege."
+  },
+  "alice": {
+    "pitch": 1.12,
+    "rate": 0.96,
+    "sample": "Teste de voz de leitura do perfil ALICE."
+  },
+  "dola": {
+    "pitch": 1.28,
+    "rate": 1.04,
+    "sample": "Teste de voz de leitura do perfil DOLA."
+  },
+  "chat": {
+    "pitch": 1.05,
+    "rate": 0.98,
+    "sample": "Teste de voz de leitura do perfil CHAT."
+  },
+  "mini": {
+    "pitch": 1.06,
+    "rate": 1.1,
+    "sample": "Teste de voz de leitura do perfil MINI."
+  },
+  "nexus": {
+    "pitch": 0.9,
+    "rate": 1,
+    "sample": "Teste de voz de leitura do perfil NEXUS."
+  },
+  "svt": {
+    "pitch": 0.88,
+    "rate": 0.94,
+    "sample": "Teste de voz de leitura do perfil SVT."
+  },
+  "union": {
+    "pitch": 0.95,
+    "rate": 0.92,
+    "sample": "Teste de voz de leitura do perfil UNION."
+  },
+  "hera": {
+    "pitch": 1.03,
+    "rate": 0.86,
+    "sample": "Teste de voz de leitura do perfil HERA."
+  },
+  "cosmos": {
+    "pitch": 0.78,
+    "rate": 0.85,
+    "sample": "Teste de voz de leitura do perfil COSMOS."
+  },
+  "bnb": {
+    "pitch": 1.17,
+    "rate": 1.1,
+    "sample": "Teste de voz de leitura do perfil BNB."
+  },
+  "crypycoin": {
+    "pitch": 0.76,
+    "rate": 0.92,
+    "sample": "Teste de voz de leitura do perfil CRYPY COIN."
+  },
+  "icp": {
+    "pitch": 0.92,
+    "rate": 1.06,
+    "sample": "Teste de voz de leitura do perfil ICP."
+  },
+  "shiba-inu": {
+    "pitch": 1.35,
+    "rate": 1.12,
+    "sample": "Teste de voz de leitura do perfil SHIBA INU."
+  },
+  "lucy": {
+    "pitch": 0.83,
+    "rate": 0.96,
+    "sample": "Teste de voz de leitura do perfil LUCY."
+  },
+  "btc": {
+    "pitch": 0.82,
+    "rate": 0.87,
+    "sample": "Teste de voz de leitura do perfil BTC."
+  },
+  "eth": {
+    "pitch": 1,
+    "rate": 1.04,
+    "sample": "Teste de voz de leitura do perfil ETH."
+  },
+  "usdt": {
+    "pitch": 0.98,
+    "rate": 0.9,
+    "sample": "Teste de voz de leitura do perfil USDT."
+  }
 });
+let serverVoiceProfiles = Object.create(null), personalVoice = null;
+async function syncVoiceCatalog(ownerId) {
+  try {
+    const catalog = await api('/api/member/voice-profiles');
+    if (member?.id !== ownerId || catalog.schema !== 'crypy.voice.v1' || !Array.isArray(catalog.profiles)) return;
+    const fresh = Object.create(null);
+    for (const item of catalog.profiles) {
+      if (item?.voice?.engine !== 'web-speech-local' || !Array.isArray(item.voice.presets)) continue;
+      for (const p of item.voice.presets) {
+        if (!Object.hasOwn(BABY_VOICE_PROFILES,p.id) || typeof p.pitch !== 'number' || typeof p.rate !== 'number' || p.pitch < .5 || p.pitch > 2 || p.rate < .5 || p.rate > 2) continue;
+        fresh[p.id] = {...BABY_VOICE_PROFILES[p.id],pitch:p.pitch,rate:p.rate};
+      }
+    }
+    serverVoiceProfiles = fresh;
+  } catch { /* os perfis locais continuam disponíveis mesmo antes do deploy do catálogo */ }
+}
 const babySynth = window.speechSynthesis;
 const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
-let voiceRun = 0, currentUtterance = null;
+let voiceRun = 0, currentUtterance = null, speakingRow = null;
+function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
 function voiceStatus(text) { $('babyVoiceStatus').textContent = text; }
-function voiceProfile() { return BABY_VOICE_PROFILES[$('babyVoiceProfile').value] || BABY_VOICE_PROFILES.doce; }
+function voiceProfile() { const id=$('babyVoiceProfile').value; return (id==='personal' ? personalVoice : serverVoiceProfiles[id] || BABY_VOICE_PROFILES[id]) || BABY_VOICE_PROFILES.doce; }
 function localPortugueseVoice() {
   if (!voiceSupported) return null;
   const available = babySynth.getVoices().filter(v => v.localService === true);
@@ -212,6 +360,7 @@ function localPortugueseVoice() {
 function stopBabyVoice(showStatus = false) {
   voiceRun++;
   currentUtterance = null;
+  animateVoice(false);
   if (voiceSupported) babySynth.cancel();
   if (showStatus) voiceStatus('Voz parada.');
   else voiceStatus('');
@@ -229,7 +378,7 @@ function babyVoiceChunks(text) {
   if (chunk) chunks.push(chunk);
   return chunks;
 }
-function speakBaby(text) {
+function speakBaby(text,row=null) {
   if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
   const selectedVoice = localPortugueseVoice();
   if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
@@ -237,21 +386,21 @@ function speakBaby(text) {
   stopBabyVoice(); const run = voiceRun, profile = voiceProfile();
   function play(i) {
     if (run !== voiceRun) return;
-    if (i >= chunks.length) { currentUtterance=null; voiceStatus('Reprodução concluída.'); return; }
+    if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus('Reprodução concluída.'); return; }
     const u = new window.SpeechSynthesisUtterance(chunks[i]);
     u.voice = selectedVoice; u.lang = selectedVoice.lang;
     u.pitch = profile.pitch; u.rate = profile.rate; u.volume = 1;
     currentUtterance = u;
-    u.onstart = () => { if (run === voiceRun) voiceStatus('BABY está falando…'); };
+    u.onstart = () => { if (run === voiceRun) { animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
     u.onend = () => { if (run === voiceRun) play(i+1); };
-    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
-    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
+    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
+    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
   }
   voiceStatus('Preparando a voz…'); play(0); return true;
 }
 $('babyVoicePreview').onclick = () => speakBaby(voiceProfile().sample);
 $('babyVoiceStop').onclick = () => stopBabyVoice(true);
-$('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { localStorage.setItem('crypy-baby-voice-profile-v1',$('babyVoiceProfile').value); } catch {} };
+$('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
 $('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
 try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
 if (!voiceSupported) {
@@ -260,6 +409,110 @@ if (!voiceSupported) {
 }
 window.addEventListener('pagehide', () => stopBabyVoice());
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
+
+
+/* Entrada por voz — captação por gesto explícito, sem gravador nem envio de áudio ao BABY.
+   O reconhecimento do navegador pode utilizar seu próprio serviço; consentimento por sessão. */
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null, recognitionApproved = false, calibration = null;
+function stopBabyMic() {
+  const r=recognition; recognition=null;
+  if(r) { try{r.abort();}catch{} }
+  $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='🎙️ Microfone';
+}
+function stopCalibration() {
+  const active=calibration; calibration=null;
+  if(!active) return;
+  if(active.stream) active.stream.getTracks().forEach(t=>t.stop());
+  if(active.context) active.context.close().catch(()=>{});
+}
+$('babyVoiceConversation').onchange=()=>{
+  if($('babyVoiceConversation').checked) {
+    $('babyVoiceAuto').checked=true;
+    voiceStatus('Modo conversa: toque no microfone, fale e sua mensagem final será enviada automaticamente.');
+  } else { $('babyVoiceAuto').checked=false; stopBabyVoice(); stopBabyMic(); }
+};
+$('babyMic').onclick=()=>{
+  if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
+  if(!Recognition){voiceStatus('Ditado indisponível neste navegador. Use o microfone do teclado do celular.');return;}
+  if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
+  if(busy){voiceStatus('Aguarde o BABY terminar a resposta.');return;}
+  if(!recognitionApproved){
+    if(!window.confirm('Ativar o ditado? O navegador pode processar o áudio em um serviço de reconhecimento próprio. O BABY não grava o áudio; apenas recebe o texto se você enviar.'))return;
+    recognitionApproved=true;
+  }
+  stopCalibration();stopBabyVoice();
+  const r=new Recognition(); recognition=r;
+  const startOwner=member.id, startConversation=activeId;
+  r.lang='pt-BR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  let transcript='';
+  r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■ Parar microfone';voiceStatus('Ouvindo…');}};
+  r.onresult=e=>{if(recognition===r){for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=(transcript?' ':'')+e.results[i][0].transcript;}};
+  r.onerror=e=>{if(recognition===r){stopBabyMic();voiceStatus(e.error==='not-allowed'?'Permissão do microfone não concedida.':'Não consegui reconhecer a fala. Tente novamente.');}};
+  r.onend=()=>{
+    if(recognition!==r)return;
+    stopBabyMic();
+    if(member?.id!==startOwner||activeId!==startConversation||!transcript.trim())return;
+    const input=$('message');input.value=(input.value.trim()+' '+transcript.trim()).trim().slice(0,8000);
+    if($('babyVoiceConversation').checked&&!busy){$('chatForm').requestSubmit();}
+    else {voiceStatus('Fala convertida em texto. Confira e envie.');input.focus();}
+  };
+  try{r.start();}catch{stopBabyMic();voiceStatus('Não foi possível iniciar o microfone.');}
+};
+if(!Recognition) $('babyMic').title='Use o ditado do teclado caso o navegador não suporte reconhecimento de voz.';
+/* Adaptação aproximada de altura tonal, sem gravar áudio, identificar a pessoa ou clonar voz. */
+function estimatePitch(buffer, sampleRate) {
+  let energy=0;for(const v of buffer)energy+=v*v;
+  if(Math.sqrt(energy/buffer.length)<.015)return null;
+  const min=Math.floor(sampleRate/400),max=Math.min(Math.floor(sampleRate/75),Math.floor(buffer.length/2));
+  let best=0,lag=0,previous=0,previousLag=0;
+  for(let k=min;k<=max;k++){
+    let xy=0,xx=0,yy=0;
+    for(let i=0;i<buffer.length-k;i+=2){const x=buffer[i],y=buffer[i+k];xy+=x*y;xx+=x*x;yy+=y*y;}
+    const corr=xy/Math.sqrt(xx*yy||1);
+    if(previous>.72&&corr<previous&&previous>best){best=previous;lag=previousLag;if(best>.88)break;}
+    previous=corr;previousLag=k;
+  }
+  return lag&&best>.72 ? sampleRate/lag : null;
+}
+$('babyVoiceCalibrate').onclick=async()=>{
+  if(calibration){stopCalibration();voiceStatus('Ajuste cancelado.');return;}
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx||!navigator.mediaDevices?.getUserMedia||!voiceSupported){voiceStatus('Ajuste de timbre indisponível neste aparelho.');return;}
+  if(!window.confirm('Este ajuste usa o microfone por até três segundos, só no aparelho, para estimar a altura da voz. Não grava áudio nem copia sua identidade vocal. Continuar?'))return;
+  stopBabyMic();stopBabyVoice();
+  const task={stream:null,context:null};calibration=task;
+  try {
+    const ctx=new AudioCtx();task.context=ctx;await ctx.resume();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    if(calibration!==task){stream.getTracks().forEach(t=>t.stop());return;}
+    task.stream=stream;
+    const analyser=ctx.createAnalyser();analyser.fftSize=2048;ctx.createMediaStreamSource(stream).connect(analyser);
+    const buffer=new Float32Array(analyser.fftSize), pitches=[];
+    voiceStatus('Fale normalmente por três segundos…');
+    for(let i=0;i<15;i++){
+      await new Promise(resolve=>setTimeout(resolve,180));
+      if(calibration!==task)return;
+      analyser.getFloatTimeDomainData(buffer);const p=estimatePitch(buffer,ctx.sampleRate);if(p&&p>=75&&p<=400)pitches.push(p);
+    }
+    if(calibration!==task)return;
+    if(pitches.length<4){voiceStatus('Não captei um timbre suficiente. Tente de novo em ambiente silencioso.');return;}
+    pitches.sort((a,b)=>a-b);const median=pitches[Math.floor(pitches.length/2)];
+    personalVoice={pitch:Math.max(.72,Math.min(1.85,median/185)),rate:1,sample:'Esta é uma aproximação do timbre pelo motor de voz do aparelho, não uma cópia da sua voz.'};
+    $('babyVoiceProfile').querySelector('option[value="personal"]').disabled=false;
+    $('babyVoiceProfile').value='personal';voiceStatus('Timbre aproximado configurado nesta sessão. Toque em Testar.');
+  } catch {voiceStatus('Não foi possível acessar o microfone para o ajuste.');}
+  finally {if(calibration===task)stopCalibration();}
+};
+function resetVoiceSession(){
+  stopBabyMic();stopCalibration();stopBabyVoice();recognitionApproved=false;
+  personalVoice=null;serverVoiceProfiles=Object.create(null);
+  $('babyVoiceAuto').checked=false;$('babyVoiceConversation').checked=false;
+  const option=$('babyVoiceProfile').querySelector('option[value="personal"]');if(option)option.disabled=true;
+  if($('babyVoiceProfile').value==='personal')$('babyVoiceProfile').value='doce';
+}
+window.addEventListener('pagehide',resetVoiceSession);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopBabyMic();stopCalibration();}});
 
 async function api(path, data = {}) {
   const headers = {'Content-Type':'application/json'};
@@ -277,7 +530,7 @@ function add(role, text) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
-  if (role === 'assistant' && voiceSupported) { const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'voice-read'; listen.textContent = '🔊 Ouvir'; listen.setAttribute('aria-label','Ouvir esta resposta do BABY'); listen.onclick = () => speakBaby(text); bubble.appendChild(listen); }
+  if (role === 'assistant' && voiceSupported) { const listen = document.createElement('button'); listen.type = 'button'; listen.className = 'voice-read'; listen.textContent = '🔊 Ouvir'; listen.setAttribute('aria-label','Ouvir esta resposta do BABY'); listen.onclick = () => speakBaby(text,row); bubble.appendChild(listen); }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
@@ -325,6 +578,7 @@ function remoteSave() {
 async function remoteLoad() {
   const g = ++generation, id = member?.id;
   conversations = []; version = null; loaded = false; activeId = null;
+  $('message').value=''; $('message').style.height='auto'; $('mobileHistoryBox').close();
   $('thread').replaceChildren(); $('historySearch').value = ''; renderList();
   if (id) {
     let local;
@@ -356,7 +610,8 @@ async function remoteLoad() {
     }
   }
   renderList();
-  if (conversations.length) openConv(conversations[0].id); else newConv(false);
+  // Sessão sempre começa em conversa nova; as anteriores permanecem no histórico do membro.
+  newConv(false);
 }
 $('historySearch').oninput = renderList;
 function renderList() {
@@ -372,14 +627,14 @@ function renderList() {
 }
 function newConv(save = true) {
   if (save && (busy || !loaded)) return;
-  stopBabyVoice();
-  const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
+  stopBabyMic(); stopCalibration(); stopBabyVoice();
+  const c = {id: crypto.randomUUID(), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   renderList(); if (save) remoteSave(); $('message').focus();
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
-  stopBabyVoice();
+  stopBabyMic(); stopCalibration(); stopBabyVoice();
   activeId = id; $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
   for (const m of c.messages) add(m.role, m.content);
@@ -448,7 +703,7 @@ async function send(text) {
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
-    typing(false); if (activeId === c.id) { add('assistant', reply); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply); } c.messages.push({role:'assistant', content:reply});
+    typing(false); if (activeId === c.id) { const row=add('assistant', reply); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row); } c.messages.push({role:'assistant', content:reply});
     if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
   } catch (err) {
     if (g !== generation) return;
@@ -460,6 +715,8 @@ $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $(
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
 $('newChat').onclick = () => newConv(true);
+$('mobileHistory').onclick=()=>{ if(!member){openMember();return;}const list=$('mobileHistoryList');list.replaceChildren();for(const c of conversations){if(!c.messages.length)continue;const b=document.createElement('button');b.type='button';b.className='conv';b.textContent=c.title||'Conversa com o BABY';b.onclick=()=>{$('mobileHistoryBox').close();openConv(c.id);};list.appendChild(b);}$('mobileHistoryBox').showModal();};
+$('mobileNewChat').onclick=()=>{$('mobileHistoryBox').close();newConv(true);};
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
@@ -488,7 +745,7 @@ $('animSelect').addEventListener('change', e => playAnim(e.target.value));
 $('animNext').onclick = nextAnim;
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   playAnim('nova-1');
-  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+  animTimer = setInterval(() => { if (!busy && !currentUtterance && !$('hero').hidden) nextAnim(); }, 12000);
 }
 
 /* status real da IA */
@@ -513,8 +770,10 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
-  if (member?.id !== data?.member?.id) { assistantId = null; stopBabyVoice(); $('babyVoiceAuto').checked = false; }
+  const identityChanged=member?.id !== data?.member?.id;
+  if (identityChanged) { assistantId = null; resetVoiceSession(); }
   member = data?.member || null; if (data?.session) sid = data.session;
+  if(identityChanged && member) void syncVoiceCatalog(member.id);
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();

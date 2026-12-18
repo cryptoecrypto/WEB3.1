@@ -46,5 +46,17 @@
     "nexus",
     "hera",
     "chat"
-  ]
+  ],
+  "voice": {
+    "engine": "web-speech-local",
+    "language": "pt-BR",
+    "presets": [
+      {
+        "id": "union",
+        "label": "Objetiva e equilibrada",
+        "pitch": 0.95,
+        "rate": 0.92
+      }
+    ]
+  }
 }
