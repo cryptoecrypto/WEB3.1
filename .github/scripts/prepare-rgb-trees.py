@@ -191,6 +191,64 @@ def update_directory(root, sections):
             raise SystemExit("Seção do catálogo mudou: " + key)
     html.write_text(source)
 
+def dress_rgb(src, newline):
+    """Style the existing RGB menus without editing their catalogs or routes."""
+    src = once(src, "  greenHeader.append(tree);", """  const greenDock=document.createElement('details');
+  greenDock.id='green-menu-dock';
+  const greenToggle=document.createElement('summary');
+  greenToggle.textContent='MENU G';
+  greenToggle.setAttribute('aria-controls',tree.id);
+  greenDock.append(greenToggle,tree);
+  greenHeader.append(greenDock);
+  greenDock.addEventListener('toggle',()=>{
+    if(!greenDock.open)for(const branch of tree.querySelectorAll('details[open]'))branch.open=false;
+  });
+  greenDock.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!e.defaultPrevented&&greenDock.open){
+      e.preventDefault();greenDock.open=false;greenToggle.focus({preventScroll:true});
+    }
+  });""".replace("\n",newline))
+    css = """<style id="crypy-rgb-gamer">
+:root{--rgb-hud-font:system-ui,sans-serif}
+#green-menu-header{--hud:#8ffc76;--hud-line:#336c31;--hud-fill:#112418;
+  background:linear-gradient(155deg,#102317 0%,#08100f 55%,#111b16 100%);border-bottom:1px solid var(--hud-line)}
+body>.layout>aside:not(.mirror-right){--hud:#ff858d;--hud-line:#793c49;--hud-fill:#2b141d}
+body>.layout>aside.mirror-right{--hud:#86ccff;--hud-line:#305e8c;--hud-fill:#112840}
+#green-menu-dock{text-align:center}
+#green-menu-header #green-menu-dock>summary{display:inline-flex;align-items:center;gap:12px;margin:5px auto 0;
+  min-height:32px;padding:3px 14px;box-sizing:border-box;cursor:pointer;list-style:none;
+  color:var(--hud);font:800 12px/1.2 var(--rgb-hud-font);letter-spacing:.13em;
+  border:1px solid var(--hud-line);border-left:3px solid var(--hud);border-radius:2px 9px 2px 9px;background:var(--hud-fill)}
+#green-menu-dock>summary::-webkit-details-marker{display:none}
+#green-menu-dock>summary::after{content:'+';font-size:15px}
+#green-menu-dock[open]>summary::after{content:'−'}
+#green-menu-header #green-menu-dock:not([open]) #green-folder-tree{display:none}
+#green-menu-header #green-folder-tree :is(summary,button),
+body>.layout>aside :is(.box-head,.box-body button,details>summary,.blue-tree button,.mobile-menu-toggle){
+  box-sizing:border-box;border:1px solid var(--hud-line)!important;border-left:3px solid var(--hud)!important;
+  border-radius:2px 8px 2px 8px!important;
+  background:linear-gradient(115deg,var(--hud-fill),#0a1016 83%)!important;
+  color:#eef4f7!important;font-family:var(--rgb-hud-font);
+}
+body>.layout>aside>.box{background:#0a1016!important;border-color:var(--hud-line)!important;border-radius:5px}
+body>.layout>aside .box-body{background:#0a1016!important}
+body>.layout>aside .box-head :is(h3,span){color:var(--hud)!important}
+#green-menu-header #green-folder-tree :is(summary,button):hover,
+body>.layout>aside :is(.box-head,.box-body button,details>summary,.blue-tree button,.mobile-menu-toggle):hover{
+  border-color:var(--hud)!important;color:#fff!important;
+}
+#green-menu-header #green-folder-tree button.on,body>.layout>aside :is(.box-body button,.blue-tree button).on{
+  border-color:var(--hud)!important;color:#fff!important;
+  box-shadow:inset 0 -2px var(--hud);
+}
+#green-menu-header :is(summary,button):focus-visible,
+body>.layout>aside :is(summary,button,[role=button]):focus-visible{outline:2px solid var(--hud);outline-offset:2px}
+@media(pointer:coarse){#green-menu-header #green-menu-dock>summary{min-height:40px}}
+</style>"""
+    marker = '<header id="green-menu-header">'
+    return once(src, marker, css.replace("\n",newline)+newline+marker)
+
+
 def prepare(root, home):
     with home.open(encoding="utf-8", newline="") as f:
         source = f.read()
@@ -243,6 +301,7 @@ addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
                "crypy-temas.js?v=arvores-rgb-20261217-baby")
+    src = dress_rgb(src, newline)
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
