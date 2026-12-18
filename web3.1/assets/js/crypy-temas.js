@@ -131,70 +131,7 @@
    groupConfig.addEventListener("click",function(){window.openInside("GRUPO-CONFIG.html");});
    generalConfig.prepend(groupConfig);
   }
-  var socialBox=social.closest(".box");
-  var socialTitle=socialBox?.querySelector(".box-head h3");
-  if(socialTitle)socialTitle.textContent="redes sociais";
-  // Menu R (vermelho esquerdo): arvore SOCIAL a partir de arquivos publicados na HOME.
-  social.replaceChildren();
-  var socialStatus=document.createElement("p");
-  socialStatus.className="rgb-social-status";
-  socialStatus.textContent="Carregando redes sociais...";
-  social.append(socialStatus);
-  fetch("/web3.1/SOCIAL/crypy-social-catalog.json?v=20261216-social-r-1",{credentials:"same-origin"})
-   .then(function(response){if(!response.ok)throw Error("Catálogo SOCIAL HTTP "+response.status);return response.json();})
-   .then(function(catalog){
-    if(!catalog||!Array.isArray(catalog.groups))throw Error("Catálogo SOCIAL inválido");
-    social.replaceChildren();
-    catalog.groups.forEach(function(group){
-     var folder=document.createElement("details");
-     var title=document.createElement("summary");
-     var body=document.createElement("div");
-     title.textContent=group.label;
-     body.className="rgb-social-branch";
-     folder.append(title,body);social.append(folder);
-     var nodes=new Map();
-     (group.files||[]).forEach(function(relative){
-      if(typeof relative!=="string"||relative.includes("..")||!relative.startsWith(group.label+"/")||!/\.html?$/i.test(relative))return;
-      var parts=relative.split("/"),parent=body,partKey=parts[0];
-      for(var k=1;k<parts.length-1;k++){
-       partKey+="/"+parts[k];
-       if(!nodes.has(partKey)){
-        var sub=document.createElement("details"),caption=document.createElement("summary"),children=document.createElement("div");
-        caption.textContent=parts[k].replace(/[-_]/g," ");
-        children.className="rgb-social-branch";
-        sub.append(caption,children);parent.append(sub);nodes.set(partKey,children);
-       }
-       parent=nodes.get(partKey);
-      }
-      var destination="web3.1/SOCIAL/"+relative;
-      var button=document.createElement("button");
-      button.type="button";
-      button.dataset.src=destination;
-      button.textContent=parts[parts.length-1].replace(/\.html?$/i,"").replace(/[-_]/g," ");
-      button.addEventListener("click",function(){window.openInside(destination);});
-      parent.append(button);
-     });
-     (group.pendingFolders||[]).forEach(function(label){
-     var sub=document.createElement("details"),title=document.createElement("summary"),body2=document.createElement("div");
-     title.textContent=label;
-     body2.className="rgb-social-branch";
-     var p=document.createElement("p");
-     p.className="rgb-social-status";
-     p.textContent="Página em integração; nenhum destino foi publicado para este item.";
-     body2.append(p);sub.append(title,body2);body.append(sub);
-    });
-    if(group.pending){
-      var note=document.createElement("p");
-      note.className="rgb-social-status";
-      note.textContent=group.pending;
-      body.append(note);
-     }
-    });
-   }).catch(function(error){
-    console.warn("[SOCIAL] Falha ao ler catálogo vermelho",error);
-    socialStatus.textContent="Redes temporariamente indisponíveis: catálogo não carregado.";
-    social.replaceChildren(socialStatus);
-   });
+  // The red SOCIAL tree is compiled with the HTML destinations by GitHub Pages.
   var rules=document.createElement("style");
   rules.id="crypy-rgb-tree-rules";
   rules.textContent=[

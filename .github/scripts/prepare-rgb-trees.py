@@ -191,6 +191,39 @@ def update_directory(root, sections):
             raise SystemExit("Seção do catálogo mudou: " + key)
     html.write_text(source)
 
+SOCIAL_JSON = Path("web3.1/SOCIAL/crypy-social-catalog.json")
+SOCIAL_LABELS = ("CRYPYKUT", "CRYPY-LAND", "CRYPY-SHOTS", "CRYPY-CONECT",
+                 "BABY LIVE", "BLOCKLAND-BANK", "CRYPY QUEEN", "CRYPY-BEE-ADVENTURE", "NANOBEE")
+
+def social_content(root):
+    doc = json.loads((root / SOCIAL_JSON).read_text(encoding="utf-8"))
+    groups = doc["groups"]
+    if doc.get("version") != 2 or tuple(g["label"] for g in groups) != SOCIAL_LABELS:
+        raise SystemExit("O menu SOCIAL deve conter as nove pastas oficiais.")
+    routes = set()
+    def render(node):
+        label = node["label"]
+        if not label or label != label.upper():
+            raise SystemExit("Rótulo SOCIAL deve estar em caixa alta.")
+        if "route" in node:
+            route = node["route"]
+            p = Path(route)
+            if (not route.startswith("web3.1/") or not safe(p) or not (root / p).is_file()
+                    or route in routes or re.search(r"c[oó]nect|blockland", route, re.I)):
+                raise SystemExit("Rota SOCIAL indisponível, duplicada ou restrita: " + route)
+            routes.add(route)
+            return ("<button type=\"button\" data-src=\"" + escape(route, quote=True) +
+                    "\" data-social-route>" + escape(label) + "</button>")
+        note = node["note"]
+        return ("<details class=\"rgb-content-tree\" data-social-folder><summary>" + escape(label) +
+                "</summary><div class=\"rgb-social-branch\">" +
+                ("<p class=\"rgb-social-status\">" + escape(note) + "</p>" if note else "") +
+                "".join(map(render, node["items"])) + "</div></details>")
+    for restricted in (3, 5):
+        if groups[restricted]["items"]:
+            raise SystemExit("Área restrita não pode ter atalho público.")
+    return "".join(map(render, groups)), routes
+
 def prepare(root, home):
     with home.open(encoding="utf-8", newline="") as f:
         source = f.read()
@@ -231,18 +264,22 @@ def prepare(root, home):
         raise SystemExit("Seleção do menu verde mudou.")
     a = src.index("const social=[[")
     b = a + re.search(r"\{\r?\n  const themeBox=", src[a:]).start()
-    src = src[:a] + """const se=document.getElementById('social');
-se.closest('.box').querySelector('h3').textContent='social';
-if(rgbCatalogue.socialLive)renderRgbTree([[['Canais ao vivo'],'BABY LIVE','web3.1/BABY-IA/BABY LIVE.html']],se,rgbSideButton,'red');
-else se.textContent='Ainda não há páginas públicas nesta pasta.';
-""".replace("\n",newline) + src[b:]
+    social_html, _ = social_content(root)
+    src = src[:a] + ("""const se=document.getElementById('social');
+se.closest('.box').classList.remove('open');
+se.closest('.box').querySelector('h3').textContent='SOCIAL';
+se.innerHTML=SOCIAL_HTML;
+for (const button of se.querySelectorAll('[data-social-route]')) {
+  button.addEventListener('click',()=>openInside(button.dataset.src));
+}
+""".replace("SOCIAL_HTML", json.dumps(social_html, ensure_ascii=True).replace("<", r"\u003c"))).replace("\n",newline) + src[b:]
     anchor = "addBlueBranches(blueFolders,blueTree,0);"
     src = once(src, anchor, """filterBlueRoutes(blueFolders);
 const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261217-baby")
+               "crypy-temas.js?v=arvores-rgb-20261218-social")
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
@@ -275,7 +312,8 @@ def verify(site):
     missing = [route for route in data["routes"] if not (site / route).is_file() or not (site / route).stat().st_size]
     if missing:
         raise SystemExit("Destinos RGB ausentes no Pages: " + ", ".join(missing))
-    print("Rotas RGB conferidas no artefato:", len(data["routes"]))
+    _, social_routes = social_content(site)
+    print("Rotas RGB conferidas no artefato:", len(data["routes"]), "mais atalhos de SOCIAL:", len(social_routes))
 
 mode, directory = sys.argv[1:]
 root = Path(directory)

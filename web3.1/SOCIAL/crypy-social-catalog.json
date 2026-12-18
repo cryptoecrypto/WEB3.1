@@ -1,75 +1,101 @@
 {
-  "version": "2026-12-16",
+  "version": 2,
   "groups": [
     {
-      "label": "01-CRYPYKUT",
-      "files": [
-        "01-CRYPYKUT/01-HOME/pagina-01-pagina-inicial.html",
-        "01-CRYPYKUT/01-HOME/pagina-02-atualizacoes-dos-amigos.html",
-        "01-CRYPYKUT/01-HOME/pagina-03-meu-scrapbook.html",
-        "01-CRYPYKUT/01-HOME/pagina-04-atividades-recentes.html",
-        "01-CRYPYKUT/01-HOME/pagina-05-notificacoes.html",
-        "01-CRYPYKUT/01-HOME/pagina-06-mensagens-nao-lidas.html",
-        "01-CRYPYKUT/01-HOME/pagina-07-aniversarios-de-hoje.html",
-        "01-CRYPYKUT/01-HOME/pagina-08-amigos-online-agora.html",
-        "01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html"
-      ],
-      "pending": "Demais páginas e subpastas do CRYPYKUT ainda precisam ser copiadas."
-    },
-    {
-      "label": "02-CRYPY-LAND",
-      "files": [
-        "02-CRYPY-LAND/crypy-land.html"
-      ],
-      "pending": "Páginas e recursos complementares ainda em integração.",
-      "pendingFolders": [
-        "CRYPY LEGEND"
+      "label": "CRYPYKUT",
+      "note": "Prévia. Conta, publicações e dados entre usuários ainda não validados.",
+      "items": [
+        {
+          "label": "SOCIAL-CRYPYKUT",
+          "note": "",
+          "items": [
+            {
+              "label": "ABRIR PRÉVIA",
+              "route": "web3.1/SOCIAL/01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html"
+            }
+          ]
+        }
       ]
     },
     {
-      "label": "03-CRYPY-SHOTS",
-      "files": [
-        "03-CRYPY-SHOTS/01-feed-para-voce.html"
-      ],
-      "pending": "Demais páginas e subpastas do CRYPY-SHOTS ainda precisam ser copiadas."
+      "label": "CRYPY-LAND",
+      "note": "Jogo de demonstração, sem saldo real nem compras.",
+      "items": [
+        {
+          "label": "ABRIR PRÉVIA",
+          "route": "web3.1/SOCIAL/02-CRYPY-LAND/crypy-land.html"
+        },
+        {
+          "label": "CRYPY-LEGENDS",
+          "note": "Protótipo. Partidas online não validadas.",
+          "items": [
+            {
+              "label": "ABRIR PROTÓTIPO",
+              "route": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
+            }
+          ]
+        }
+      ]
     },
     {
-      "label": "04-CRYPY-CONECT",
-      "files": [],
-      "pending": "Página principal e subpastas ainda não publicadas."
+      "label": "CRYPY-SHOTS",
+      "note": "Rascunho neste navegador. Sem envio de vídeo ou publicação para outras pessoas.",
+      "items": [
+        {
+          "label": "ABRIR PRÉVIA",
+          "route": "web3.1/SOCIAL/03-CRYPY-SHOTS/01-feed-para-voce.html"
+        }
+      ]
     },
     {
-      "label": "05-BABY LIVE",
-      "files": [
-        "05-BABY LIVE/BABY LIVE.html"
-      ],
-      "pending": "Página de moderação e recursos complementares ainda não publicados."
+      "label": "CRYPY-CONECT",
+      "note": "Exclusivo para I.As autorizadas. Não há acesso público.",
+      "items": []
     },
     {
-      "label": "06-BLOCKLAND-BANK",
-      "files": [
-        "06-BLOCKLAND-BANK/BLOCKLAND.html"
-      ],
-      "pending": "Demais páginas e recursos ainda não publicados."
+      "label": "BABY LIVE",
+      "note": "Interface. Transmissão ao vivo entre contas ainda não validada.",
+      "items": [
+        {
+          "label": "ABRIR INTERFACE",
+          "route": "web3.1/BABY-IA/BABY LIVE.html"
+        }
+      ]
     },
     {
-      "label": "07-CRYPY QUEEN",
-      "files": [
-        "07-CRYPY QUEEN/CRYPY QUEEN.html"
-      ],
-      "pending": "Recursos complementares ainda não publicados."
+      "label": "BLOCKLAND-BANK",
+      "note": "Em revisão. Nenhum acesso público a login, saldos ou transações nesta etapa.",
+      "items": []
     },
     {
-      "label": "08-CRYPY-BEE-ADVENTURE",
-      "files": [],
-      "pending": "Página principal e recursos ainda não publicados."
+      "label": "CRYPY QUEEN",
+      "note": "Prévia de jogo. Ranking e partidas online ainda não validados.",
+      "items": [
+        {
+          "label": "ABRIR PRÉVIA",
+          "route": "web3.1/SOCIAL/07-CRYPY QUEEN/CRYPY QUEEN.html"
+        }
+      ]
     },
     {
-      "label": "09-NANOBEE",
-      "files": [
-        "09-NANOBEE/NANOBEE.html"
-      ],
-      "pending": "Recursos complementares ainda não publicados."
+      "label": "CRYPY-BEE-ADVENTURE",
+      "note": "Jogo no navegador. O progresso compartilhado não está ativo.",
+      "items": [
+        {
+          "label": "ABRIR JOGO",
+          "route": "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
+        }
+      ]
+    },
+    {
+      "label": "NANOBEE",
+      "note": "Prévia. Histórico por conta e sincronização com o BABY ainda não validados.",
+      "items": [
+        {
+          "label": "ABRIR PRÉVIA",
+          "route": "web3.1/NANOBEE/NANOBEE.html"
+        }
+      ]
     }
   ]
 }
