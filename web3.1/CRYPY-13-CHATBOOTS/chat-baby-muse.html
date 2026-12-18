@@ -411,12 +411,12 @@ window.addEventListener('pagehide', () => stopBabyVoice());
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
 
 
-/* Entrada por voz — captação por gesto explícito, sem gravador nem envio de áudio ao BABY.
-   O reconhecimento do navegador pode utilizar seu próprio serviço; consentimento por sessão. */
+/* Entrada por voz — reconhecimento exclusivamente local, sem gravador, sem fallback remoto. */
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null, recognitionApproved = false, calibration = null;
+let recognitionRequest=0;
 function stopBabyMic() {
-  const r=recognition; recognition=null;
+  recognitionRequest++; const r=recognition; recognition=null;
   if(r) { try{r.abort();}catch{} }
   $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='🎙️ Microfone';
 }
@@ -432,18 +432,36 @@ $('babyVoiceConversation').onchange=()=>{
     voiceStatus('Modo conversa: toque no microfone, fale e sua mensagem final será enviada automaticamente.');
   } else { $('babyVoiceAuto').checked=false; stopBabyVoice(); stopBabyMic(); }
 };
-$('babyMic').onclick=()=>{
+$('babyMic').onclick=async()=>{
   if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
-  if(!Recognition){voiceStatus('Ditado indisponível neste navegador. Use o microfone do teclado do celular.');return;}
+  if(!Recognition){voiceStatus('Ditado local indisponível neste navegador. Nenhum áudio será enviado para fora.');return;}
   if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
   if(busy){voiceStatus('Aguarde o BABY terminar a resposta.');return;}
   if(!recognitionApproved){
-    if(!window.confirm('Ativar o ditado? O navegador pode processar o áudio em um serviço de reconhecimento próprio. O BABY não grava o áudio; apenas recebe o texto se você enviar.'))return;
+    if(!window.confirm('Ativar o ditado exclusivamente local? O BABY não grava nem envia o áudio a outros serviços. O texto reconhecido fica no chat e só segue para a inteligência do BABY quando enviado.'))return;
     recognitionApproved=true;
   }
   stopCalibration();stopBabyVoice();
-  const r=new Recognition(); recognition=r;
-  const startOwner=member.id, startConversation=activeId;
+  const r=new Recognition();
+  // Se o navegador não permite exigir processamento local, não inicia o microfone.
+  if(!('processLocally' in r)||typeof Recognition.available!=='function'){
+    voiceStatus('O navegador não confirma ditado offline. Microfone bloqueado para proteger sua privacidade.');return;
+  }
+  r.processLocally=true;
+  if(r.processLocally!==true){voiceStatus('Ditado local não confirmado.');return;}
+  const startOwner=member.id,startConversation=activeId,request=++recognitionRequest;
+  try {
+    let availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability==='downloadable'&&typeof Recognition.install==='function'){
+      if(!window.confirm('Baixar o pacote de reconhecimento offline de português? Nenhuma gravação será compartilhada.'))return;
+      if(!await Recognition.install({langs:['pt-BR'],processLocally:true})){voiceStatus('Pacote offline não instalado.');return;}
+      availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    }
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability!=='available'){voiceStatus('Pacote de ditado offline indisponível. Nenhum áudio foi enviado.');return;}
+  }catch{voiceStatus('Não foi possível confirmar ditado offline.');return;}
+  recognition=r;
   r.lang='pt-BR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
   let transcript='';
   r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■ Parar microfone';voiceStatus('Ouvindo…');}};
@@ -459,7 +477,7 @@ $('babyMic').onclick=()=>{
   };
   try{r.start();}catch{stopBabyMic();voiceStatus('Não foi possível iniciar o microfone.');}
 };
-if(!Recognition) $('babyMic').title='Use o ditado do teclado caso o navegador não suporte reconhecimento de voz.';
+if(!Recognition) $('babyMic').title='Reconhecimento offline indisponível neste navegador.';
 /* Adaptação aproximada de altura tonal, sem gravar áudio, identificar a pessoa ou clonar voz. */
 function estimatePitch(buffer, sampleRate) {
   let energy=0;for(const v of buffer)energy+=v*v;
