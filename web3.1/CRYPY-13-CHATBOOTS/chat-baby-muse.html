@@ -86,6 +86,28 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
+
+/* BABY MOTION: compact live avatar and separate lazy full gallery. */
+.baby-chat-dock{flex:none;display:grid;grid-template-columns:1fr minmax(68px,auto) 1fr;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2;text-align:center}
+.baby-chat-dock .baby-stage{width:45px;height:45px;margin:0 auto}
+.baby-chat-dock .baby-stage::before{display:none}
+.baby-chat-dock .baby-hero,.baby-chat-dock .baby-video{width:45px;height:45px;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:center 28%;border-width:1px;box-shadow:none;animation:none}
+.baby-chat-dock .baby-video[hidden]{display:none}
+#babyMotionStatus{display:block;font-size:10px;line-height:1.3;color:var(--muted);max-width:110px;margin-top:3px}
+#openBabyGallery{justify-self:end;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:7px 9px;font:inherit;font-size:11px;cursor:pointer}
+#babyGallery{width:min(96vw,860px);max-width:none;max-height:88dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px}
+#babyGallery::backdrop{background:#000a}
+.baby-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.baby-gallery-heading h2{margin:0;font-size:18px}
+#babyGalleryClose{color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px}
+#babyGalleryNote{font-size:12px;color:var(--muted);margin:4px 0 10px}
+#babyGalleryScroll{max-height:68dvh;overflow:auto;overscroll-behavior:contain}
+#babyGalleryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.baby-clip{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}
+.baby-clip video{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#050805}
+.baby-clip figcaption{padding:5px;font-size:11px;text-align:center;overflow-wrap:anywhere}
+@media(max-width:600px){#babyGalleryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.baby-chat-dock{padding:5px 6px}}
+
 </style>
 </head>
 <body>
@@ -104,17 +126,28 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 
   <main>
+    <div class="baby-chat-dock" aria-label="Avatar do BABY durante a conversa">
+      <span aria-hidden="true"></span>
+      <div>
+        <div class="baby-stage">
+          <img class="baby-hero" id="babyHero" data-baby-img alt="BABY">
+          <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
+        </div>
+        <span id="babyMotionStatus">Pronto</span>
+      </div>
+      <button id="openBabyGallery" type="button" aria-haspopup="dialog">GALERIA BABY</button>
+    </div>
+    <dialog id="babyGallery" aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
+      <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
+      <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
+      <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
+      <div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div>
+    </dialog>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
-          <div class="baby-stage">
-            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
-            <img class="baby-hero" id="babyHero" data-baby-img alt="BABY, bebê guardião de armadura preta e verde neon, capacete com anteninhas e infinito iridescente no peito">
-            <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-label="BABY animado"></video>
-          </div>
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
-          <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
           <div class="chips" id="chips">
             <button class="chip" type="button">Quem é você, BABY?</button>
@@ -347,7 +380,7 @@ async function send(text) {
   add('user', text); c.messages.push({role:'user', content:text});
   if (c.title === 'Nova conversa') c.title = text.slice(0, 42);
   renderList(); remoteSave();
-  busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
+  busy = true; $('send').disabled = true; typing(true); setChatMotion('working');
   try {
     const id = await ensureAssistant();
     if (g !== generation) return;
@@ -355,12 +388,13 @@ async function send(text) {
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     typing(false); if (activeId === c.id) add('assistant', reply); c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
+    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); setChatMotion('milestone',5000); }
+    else setChatMotion('reply',5000);
   } catch (err) {
     if (g !== generation) return;
-    typing(false);
+    typing(false); setChatMotion('error',4000);
     add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
-  } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); $('message').focus(); }
+  } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); else setChatMotion('idle'); $('message').focus(); }
 }
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
@@ -370,32 +404,102 @@ $('chips').addEventListener('click', e => { if (e.target.classList.contains('chi
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
 const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
-let animIdx = 0, animTimer = null;
+const allowedAnims = new Set(ANIMS.map(a=>a.slug)), clipSources = new Map();
 function loadAnim(slug) {
-  return new Promise((resolve, reject) => {
-    if (window.__BABY_ANIM__?.[slug]) return resolve(window.__BABY_ANIM__[slug]);
-    const s = document.createElement('script'); s.src = 'baby-anim/' + slug + '.js';
-    s.onload = () => window.__BABY_ANIM__?.[slug] ? resolve(window.__BABY_ANIM__[slug]) : reject(new Error('animação vazia'));
-    s.onerror = () => reject(new Error('animação não carregou'));
+  if (!allowedAnims.has(slug)) return Promise.reject(Error('Clipe indisponível'));
+  const loaded=window.__BABY_ANIM__?.[slug];
+  if (loaded) return Promise.resolve(loaded);
+  if (clipSources.has(slug)) return clipSources.get(slug);
+  const promise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script'); s.src='baby-anim/'+slug+'.js';
+    s.onload=()=>{s.remove();const source=window.__BABY_ANIM__?.[slug];if(source)resolve(source);else reject(Error('Clipe vazio'));};
+    s.onerror=()=>{s.remove();reject(Error('Clipe não carregou'));};
     document.head.appendChild(s);
   });
+  clipSources.set(slug,promise);
+  promise.catch(()=>{if(clipSources.get(slug)===promise)clipSources.delete(slug);});
+  return promise;
 }
-async function playAnim(slug) {
-  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
-  animIdx = i; $('animSelect').value = slug;
-  try {
-    const src = await loadAnim(slug); const v = $('babyVideo');
-    if (v.dataset.slug !== slug) { v.src = src; v.dataset.slug = slug; }
-    v.hidden = false; await v.play().catch(() => {});
-  } catch { $('babyVideo').hidden = true; }
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const gallery=$('babyGallery'), chatVideo=$('babyVideo');
+const chatMotion={
+ idle:['avatar-idle','Pronto'],
+ working:['avatar-working','Processando…'],
+ reply:['avatar-making','Respondeu'],
+ milestone:['avatar-milestone','Comemorando'],
+ waking:['avatar-waking','Bem-vindo'],
+ error:['avatar-idle','Sem resposta']
+};
+let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
+const galleryCards=new Map();
+function motionAllowed(){return !document.hidden&&!motionPreference.matches;}
+async function drawChatMotion(){
+ const token=++motionGen;
+ if(!motionAllowed()||gallery.open){chatVideo.pause();chatVideo.hidden=true;return;}
+ const [slug]=chatMotion[motionState];
+ try{
+  const source=await loadAnim(slug);
+  if(token!==motionGen||!motionAllowed()||gallery.open)return;
+  if(chatVideo.dataset.slug!==slug){chatVideo.src=source;chatVideo.dataset.slug=slug;}
+  chatVideo.hidden=false;
+  await chatVideo.play().catch(()=>{if(token===motionGen)chatVideo.hidden=true;});
+ }catch{if(token===motionGen)chatVideo.hidden=true;}
 }
-function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
-$('animSelect').addEventListener('change', e => playAnim(e.target.value));
-$('animNext').onclick = nextAnim;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  playAnim('nova-1');
-  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+function setChatMotion(state,resetMs){
+ if(!Object.hasOwn(chatMotion,state))return;
+ clearTimeout(motionTimer);motionState=state;
+ $('babyMotionStatus').textContent=chatMotion[state][1];
+ $('babyMotionStatus').dataset.state=state;
+ drawChatMotion();
+ if(resetMs)motionTimer=setTimeout(()=>setChatMotion('idle'),resetMs);
 }
+async function syncGalleryClip(record){
+ const {video,slug}=record,token=++record.generation;
+ if(!gallery.open||!motionAllowed()||!record.visible){video.pause();return;}
+ try{
+  if(!video.src){
+   const source=await loadAnim(slug);
+   if(token!==record.generation||!gallery.open||!motionAllowed()||!record.visible)return;
+   video.src=source;
+  }
+  await video.play().catch(()=>{});
+ }catch{ /* poster remains visible */ }
+}
+function prepareGallery(){
+ if(galleryCards.size)return;
+ for(const {slug,label} of ANIMS){
+  const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
+  tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
+  video.setAttribute('aria-hidden','true');caption.textContent=label;
+  tile.append(video,caption);$('babyGalleryGrid').append(tile);
+  galleryCards.set(tile,{video,slug,visible:false,generation:0});
+ }
+ galleryObserver=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   const record=galleryCards.get(e.target);record.visible=e.isIntersecting;syncGalleryClip(record);
+  }
+ },{root:$('babyGalleryScroll'),threshold:.15});
+ for(const tile of galleryCards.keys())galleryObserver.observe(tile);
+}
+$('openBabyGallery').addEventListener('click',()=>{
+ prepareGallery();gallery.showModal();syncMotionEnvironment();
+});
+$('babyGalleryClose').addEventListener('click',()=>gallery.close());
+gallery.addEventListener('close',()=>{
+ for(const state of galleryCards.values())syncGalleryClip(state);
+ drawChatMotion();$('openBabyGallery').focus();
+});
+function syncMotionEnvironment(){
+ $('babyGalleryNote').textContent=motionPreference.matches
+   ?'Movimento reduzido: todos os clipes aparecem em prévia estática.'
+   :'Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.';
+ drawChatMotion();
+ for(const state of galleryCards.values())syncGalleryClip(state);
+}
+document.addEventListener('visibilitychange',syncMotionEnvironment);
+motionPreference.addEventListener('change',syncMotionEnvironment);
+setChatMotion('idle');
+
 
 /* status real da IA */
 fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
@@ -436,7 +540,7 @@ async function begin() {
       await loadGoogle();
       const id = window.google.accounts.id;
       id.initialize({client_id:info.clientId, nonce:info.nonce, auto_select:false, callback: async response => {
-        try { display(await api('/api/member/google', {credential:response.credential, nonce:info.nonce})); $('memberBox').close(); celebrate(); remoteLoad(); }
+        try { display(await api('/api/member/google', {credential:response.credential, nonce:info.nonce})); $('memberBox').close(); celebrate(); setChatMotion('waking',5000); remoteLoad(); }
         catch (err) { $('memberMsg').textContent = err.message; $('memberRetry').hidden = false; }
       }});
       id.renderButton($('memberGoogle'), {theme:'outline', size:'large', text:'signin_with', locale:'pt_BR'});
