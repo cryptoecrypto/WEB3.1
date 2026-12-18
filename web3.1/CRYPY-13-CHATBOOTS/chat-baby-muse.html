@@ -145,6 +145,16 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 .baby-chat-menu>nav>button,.baby-chat-menu #openBabyGallery{display:block;max-width:none;width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
 .baby-chat-menu>nav>button:is(:hover,:focus-visible){background:var(--panel2)}
 .baby-chat-menu :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.baby-chat-menu>nav{max-height:65dvh;overflow:auto}
+.baby-voice-choices>summary,.baby-voice-choices button{min-height:44px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--text);border:0;border-radius:10px;background:transparent;font:inherit;width:100%;text-align:left}
+.baby-voice-choices>summary{list-style:none}
+.baby-voice-choices>summary::-webkit-details-marker{display:none}
+.baby-voice-choices>div{margin:2px 4px 4px 12px;padding-left:5px;border-left:1px solid var(--line)}
+.baby-voice-choices button[aria-pressed="true"],.baby-voice-choices :is(summary,button):focus-visible{background:var(--panel2)}
+.baby-voice-choices button[aria-pressed="true"]::after{content:"✓";color:var(--accent)}
+.baby-tone-tune input{width:100%;accent-color:var(--accent)}
+.baby-tone-scale{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -177,6 +187,15 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
         <nav aria-label="Opções do chat BABY">
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
+          <details class="baby-voice-choices">
+            <summary>Voz do BABY <span aria-hidden="true">›</span></summary>
+            <div role="group" aria-label="Três estilos de voz">
+              <button data-baby-voice="doce" type="button" aria-pressed="false">Doce</button>
+              <button data-baby-voice="alegre" type="button" aria-pressed="false">Alegre</button>
+              <button data-baby-voice="calmo" type="button" aria-pressed="false">Calmo</button>
+              <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
+            </div>
+          </details>
           <button id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Galeria BABY</button>
         </nav>
       </details>
@@ -251,7 +270,14 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
   <details id="babyVoiceSettings">
               <summary>Voz do BABY</summary>
               <div class="options">
-                <label for="babyVoiceProfile">Timbre <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
+                <label for="babyVoiceProfile">Estilo <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
+                <div class="baby-tone-tune">
+                  <label for="babyVoicePitch">Tom <output id="babyVoicePitchValue" for="babyVoicePitch">0</output></label>
+                  <input id="babyVoicePitch" type="range" min="-35" max="35" step="5" value="0" aria-label="Ajuste de tom">
+                  <div class="baby-tone-scale"><span>Mais grave</span><span>Mais agudo</span></div>
+                </div>
+                <button type="button" id="babyVoiceReset">Restaurar tom</button>
+                <p class="hint">São três estilos da voz em português instalada no aparelho.</p>
                 <button type="button" id="babyVoicePreview">Testar a voz</button>
                 <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
                 <button type="button" id="babyVoiceStop">Parar voz</button>
@@ -514,6 +540,25 @@ let voiceRun = 0, currentUtterance = null, speakingRow = null;
 function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
 function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
 function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
+const babyVoiceToneKey='crypy-baby-voice-tone-v1';
+const voiceChoiceButtons=[...document.querySelectorAll('[data-baby-voice]')];
+const babyVoiceSample='Oi, Sensei! Eu sou o BABY. Um bloquinho de cada vez.';
+function validBabyTone(value){
+  const n=Number(value);
+  return Number.isFinite(n)?Math.max(-35,Math.min(35,Math.round(n/5)*5)):0;
+}
+function renderBabyVoiceChoices(){
+  const id=$('babyVoiceProfile').value;
+  voiceChoiceButtons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.babyVoice===id)));
+  const n=validBabyTone($('babyVoicePitch').value);
+  $('babyVoicePitchValue').textContent=n>0?'+'+n:String(n);
+}
+function saveBabyTone(){
+  const n=validBabyTone($('babyVoicePitch').value);
+  $('babyVoicePitch').value=String(n);
+  try {localStorage.setItem(babyVoiceToneKey,String(n));} catch {}
+  renderBabyVoiceChoices();
+}
 function localPortugueseVoice() {
   if (!voiceSupported) return null;
   const available = babySynth.getVoices().filter(v => v.localService === true);
@@ -551,7 +596,7 @@ function speakBaby(text,row=null) {
     if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus('Reprodução concluída.'); return; }
     const u = new window.SpeechSynthesisUtterance(chunks[i]);
     u.voice = selectedVoice; u.lang = selectedVoice.lang;
-    u.pitch = profile.pitch; u.rate = profile.rate; u.volume = 1;
+    u.pitch = Math.min(2, Math.max(0.5, profile.pitch + validBabyTone($('babyVoicePitch').value)/100)); u.rate = profile.rate; u.volume = 1;
     currentUtterance = u;
     u.onstart = () => { if (run === voiceRun) { if (row && !busy && motionState==='idle') setChatMotion('reply',5000); animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
     u.onend = () => { if (run === voiceRun) play(i+1); };
@@ -560,13 +605,30 @@ function speakBaby(text,row=null) {
   }
   voiceStatus('Preparando a voz…'); play(0); return true;
 }
-$('babyVoicePreview').onclick = () => speakBaby(voiceProfile().sample);
+$('babyVoicePreview').onclick = () => speakBaby(babyVoiceSample);
 $('babyVoiceStop').onclick = () => stopBabyVoice(true);
 $('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
 $('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
 try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
+try {$('babyVoicePitch').value=String(validBabyTone(localStorage.getItem(babyVoiceToneKey)));}catch{}
+$('babyVoicePitch').addEventListener('input',renderBabyVoiceChoices);
+$('babyVoicePitch').addEventListener('change',()=>{stopBabyVoice();saveBabyTone();});
+$('babyVoiceReset').onclick=()=>{stopBabyVoice();$('babyVoicePitch').value='0';saveBabyTone();};
+$('babyVoiceProfile').addEventListener('change',renderBabyVoiceChoices);
+for(const b of voiceChoiceButtons){
+  b.disabled=!voiceSupported;
+  b.onclick=()=>{
+    $('babyVoiceProfile').value=b.dataset.babyVoice;
+    $('babyVoiceProfile').dispatchEvent(new Event('change'));
+    $('babyChatMenuButton').focus();
+    stopBabyMic();
+    speakBaby(babyVoiceSample);
+  };
+}
+renderBabyVoiceChoices();
+
 if (!voiceSupported) {
-  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto']) $(id).disabled = true;
+  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto','babyVoicePitch','babyVoiceReset']) $(id).disabled = true;
   voiceStatus('Voz indisponível neste navegador.');
 }
 window.addEventListener('pagehide', () => stopBabyVoice());
@@ -661,6 +723,12 @@ historyDialog.addEventListener('close',()=>{
 historyList.addEventListener('click', e=>{if(historyDialog.open&&e.target.closest('button.conv'))historyDialog.close();});
 quickToggle.onclick=showHistory;
 settingsToggle.onclick=()=>settingsDialog.showModal();
+$('babyFineVoice').onclick=()=>{
+  $('babyVoiceSettings').open=true;
+  settingsDialog.showModal();
+  $('babyVoicePitch').focus();
+};
+
 $('babyAccount').onclick=()=>{settingsDialog.close();$('memberBtn').click();};
 $('babyAttachText').onclick=()=>{historyDialog.close();noteTool('');$('babyTextFile').click();};
 $('babyMobileNew').onclick=()=>{
