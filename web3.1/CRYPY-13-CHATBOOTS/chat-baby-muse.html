@@ -86,20 +86,28 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
-/* Atalhos do compositor BABY: uma caixa recolhida, sem novo motor. */
-#babyQuickMenu{position:relative;flex:none;align-self:center}
-#babyQuickMenu>summary{display:grid;place-items:center;list-style:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);color:var(--text);cursor:pointer;font-size:25px}
-#babyQuickMenu>summary::-webkit-details-marker{display:none}
-#babyQuickMenu[open]>summary{border-color:var(--accent);color:var(--accent)}
-#babyQuickTools{position:absolute;z-index:9;bottom:calc(100% + 10px);left:0;width:min(255px,calc(100vw - 56px));max-height:45dvh;overflow:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 26px #0009}
-#babyQuickTools :is(button,a){display:flex;align-items:center;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--text);font:inherit;text-align:left;text-decoration:none}
-#babyQuickTools :is(button,a):hover{background:var(--panel2)}
-#babyQuickMenu :focus-visible,#babyHistoryDialog :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#babyHistoryDialog{width:min(400px,calc(100% - 28px));max-height:75dvh}
-#babyHistoryDialog #convList{max-height:52dvh;overflow:auto;margin-top:8px}
-#babyVoiceSettings>summary,.baby-voice-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px;cursor:pointer}
-.baby-voice-options select{max-width:100%;color:var(--text);background:var(--panel2);padding:5px;border-radius:7px;border:1px solid var(--line)}
-.baby-voice-options{border-left:1px solid var(--line);margin-left:12px}
+/* Os dois atalhos superiores são locais a este chat. */
+.baby-bar{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.baby-bar button,.baby-pane :is(button,a,.anim-bar select){min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;text-decoration:none}
+.baby-bar button:first-child{background:var(--accent);color:#07120b;font-weight:700}
+.baby-bar :focus-visible,.baby-pane :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.baby-pane{width:min(450px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
+.baby-pane h2{font-size:1.2rem;margin:8px 0 16px}
+.baby-pane details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 10px}
+.baby-pane summary,.baby-pane label{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.baby-pane summary::before{content:"+"}.baby-pane details[open]>summary::before{content:"−"}
+.baby-pane .options{display:grid;gap:8px;padding-bottom:10px}
+.baby-pane select{max-width:100%;font:inherit;color:var(--text);background:var(--panel2);padding:6px;border:1px solid var(--line);border-radius:8px}
+.baby-pane .anim-bar{justify-content:flex-start;margin:0}
+.baby-pane .anim-bar select{max-width:100%}
+.baby-pane .baby-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#babyHistoryDialog #convList{max-height:40dvh;overflow:auto;margin-top:8px}
+#babyHistoryDialog #convList button{overflow:hidden;text-overflow:ellipsis}
+.thread-wrap{padding-top:16px}
+body.baby-large .bubble,body.baby-large #message{font-size:1.2rem}
+body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--text:#fff;--muted:#e1efe4;background:#000}
+body.baby-still :is(.baby-hero,.baby-video,.spark,.msg-avatar,.profile img,.typing i),body.baby-still .baby-stage::before{animation:none!important}
+body.baby-still .thread-wrap{scroll-behavior:auto}
 .voice-read{display:block;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:inherit}
 .voice-playing .voice-read{border-color:var(--accent)}
 #message{min-width:0}
@@ -121,17 +129,20 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 
   <main>
+    <nav class="baby-bar" aria-label="Atalhos do chat BABY">
+      <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
+      <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
+    </nav>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
           <div class="baby-stage">
             <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
             <img class="baby-hero" id="babyHero" data-baby-img alt="BABY, bebê guardião de armadura preta e verde neon, capacete com anteninhas e infinito iridescente no peito">
-            <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-label="BABY animado"></video>
+            <video class="baby-video" id="babyVideo" muted playsinline preload="none" hidden aria-label="BABY animado"></video>
           </div>
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
-          <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
           <div class="chips" id="chips">
             <button class="chip" type="button">Quem é você, BABY?</button>
@@ -145,25 +156,6 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
     </div>
     <div class="composer-wrap">
       <form class="composer" id="chatForm">
-        <details id="babyQuickMenu">
-          <summary aria-label="Mais opções do BABY" aria-controls="babyQuickTools">+</summary>
-          <div id="babyQuickTools">
-            <button type="button" data-baby-tool="file">Anexar texto (.txt ou .md)</button>
-                        <details id="babyVoiceSettings">
-              <summary>Voz do BABY</summary>
-              <div class="baby-voice-options">
-                <label for="babyVoiceProfile">Timbre <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
-                <button type="button" id="babyVoicePreview">Testar a voz</button>
-                <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
-                <button type="button" id="babyVoiceStop">Parar voz</button>
-                <button type="button" id="babyMic" aria-pressed="false">🎙️ Microfone</button>
-              </div>
-            </details>
-            <button type="button" data-baby-tool="new">Nova conversa</button>
-            <button type="button" data-baby-tool="history">Buscar conversas</button>
-            <button type="button" data-baby-tool="account">Minha conta</button>
-          </div>
-        </details>
         <input id="babyTextFile" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
         <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
@@ -189,11 +181,45 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 </div>
 
-<dialog id="babyHistoryDialog" aria-labelledby="babyHistoryTitle">
+<dialog class="baby-pane" id="babyHistoryDialog" aria-labelledby="babyHistoryTitle">
   <form method="dialog"><button class="close" aria-label="Fechar histórico">×</button></form>
   <h2 id="babyHistoryTitle">Conversas com o BABY</h2>
+  <div class="baby-actions">
+    <button id="babyMobileNew" type="button">Nova conversa</button>
+    <button id="babyAttachText" type="button">Anexar texto</button>
+    <button id="babyMic" aria-pressed="false" type="button">Ditar</button>
+  </div>
   <div id="babyHistoryMount"></div>
   <p class="hint" id="babyHistoryStatus" role="status"></p>
+</dialog>
+<dialog class="baby-pane" id="babySettingsDialog" aria-labelledby="babySettingsTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar configurações">×</button></form>
+  <h2 id="babySettingsTitle">Configurações do BABY</h2>
+  <details><summary>Conta e privacidade</summary><div class="options">
+    <button id="babyAccount" type="button">Minha conta</button>
+    <p class="hint">O histórico usa a sua conta da Colmeia. Estas preferências de aparência ficam neste navegador.</p>
+  </div></details>
+  <details id="babyVoiceSettings">
+              <summary>Voz do BABY</summary>
+              <div class="options">
+                <label for="babyVoiceProfile">Timbre <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
+                <button type="button" id="babyVoicePreview">Testar a voz</button>
+                <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
+                <button type="button" id="babyVoiceStop">Parar voz</button>
+
+              </div>
+            </details>
+  <p class="hint" id="babySettingsVoiceStatus" role="status" hidden></p>
+  <details><summary>Aparência e animações</summary><div class="options">
+    <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
+    <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
+    <label><input type="checkbox" id="babyAnimLoop"> Repetir animações na tela inicial</label>
+    <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
+    <p class="hint">O ciclo roda na tela inicial do chat e pausa ao sair dela.</p>
+  </div></details>
+  <details><summary>Navegação da Colmeia</summary><div class="options">
+    <a href="/home.html">Home e menus da Colmeia</a>
+  </div></details>
 </dialog>
 <dialog id="memberBox" aria-labelledby="memberTitle">
   <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
@@ -396,7 +422,7 @@ async function send(text) {
   add('user', text); c.messages.push({role:'user', content:text});
   if (c.title === 'Nova conversa') c.title = text.slice(0, 42);
   renderList(); remoteSave();
-  busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
+  busy = true; $('send').disabled = true; typing(true);
   try {
     const id = await ensureAssistant();
     if (g !== generation) return;
@@ -404,14 +430,14 @@ async function send(text) {
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     typing(false); if (activeId === c.id) { const row=add('assistant',reply); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row); } c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
+    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); }
   } catch (err) {
     if (g !== generation) return;
     typing(false);
     add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
   } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); $('message').focus(); }
 }
-$('chatForm').addEventListener('submit', e => { e.preventDefault(); $('babyQuickMenu').open=false; const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
+$('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
 $('newChat').onclick = () => newConv(true);
@@ -437,7 +463,7 @@ const babySynth = window.speechSynthesis;
 const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
 let voiceRun = 0, currentUtterance = null, speakingRow = null;
 function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
-function voiceStatus(text) { const status=$('babyVoiceStatus');status.textContent=text;status.hidden=!text; }
+function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
 function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
 function localPortugueseVoice() {
   if (!voiceSupported) return null;
@@ -504,9 +530,10 @@ let recognitionRequest=0;
 function stopBabyMic() {
   recognitionRequest++; const r=recognition; recognition=null;
   if(r) { try{r.abort();}catch{} }
-  $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='🎙️ Microfone';
+  $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='Ditar';
 }
 $('babyMic').onclick=async()=>{
+  $('babyHistoryDialog').close();
   if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
   if(!Recognition){voiceStatus('Ditado local indisponível neste navegador. Nenhum áudio será enviado para fora.');return;}
   if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
@@ -554,8 +581,8 @@ $('babyMic').onclick=async()=>{
 
 window.addEventListener('pagehide',stopBabyMic);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBabyMic();});
-const quick=$('babyQuickMenu');
-const quickToggle=quick.querySelector('summary');
+const quickToggle=$('babyOpenTalks');
+const settingsDialog=$('babySettingsDialog'), settingsToggle=$('babyOpenSettings');
 const historyDialog=$('babyHistoryDialog'), historySearch=$('historySearch'), historyList=$('convList');
 const originalHistoryParent=historyList.parentNode, historyNext=historyList.nextSibling;
 const composerStatus=document.createElement('p');
@@ -571,21 +598,19 @@ function showHistory(){
 historyDialog.addEventListener('close',()=>{
   originalHistoryParent.insertBefore(historySearch,historyNext);
   originalHistoryParent.insertBefore(historyList,historyNext);
-  historySearch.value='';renderList();quickToggle.focus();
+  historySearch.value='';renderList();
 });
 historyList.addEventListener('click', e=>{if(historyDialog.open&&e.target.closest('button.conv'))historyDialog.close();});
-quick.addEventListener('keydown',e=>{if(e.key==='Escape'&&quick.open){e.preventDefault();quick.open=false;quickToggle.focus();}});
-document.addEventListener('pointerdown',e=>{if(quick.open&&!quick.contains(e.target))quick.open=false;});
-$('babyQuickTools').addEventListener('click',e=>{
-  const tool=e.target.closest('[data-baby-tool]')?.dataset.babyTool;
-  if(!tool)return;
-  quick.open=false; noteTool('');
-  if(tool==='file'){$('babyTextFile').click();return;}
-  if(tool==='history'){showHistory();return;}
-  if(tool==='account'||!member){quickToggle.focus();$('memberBtn').click();return;}
-  if(!loaded||busy){noteTool('Aguarde o BABY terminar antes de abrir outra conversa.');quickToggle.focus();return;}
+quickToggle.onclick=showHistory;
+settingsToggle.onclick=()=>settingsDialog.showModal();
+$('babyAccount').onclick=()=>{settingsDialog.close();$('memberBtn').click();};
+$('babyAttachText').onclick=()=>{historyDialog.close();noteTool('');$('babyTextFile').click();};
+$('babyMobileNew').onclick=()=>{
+  historyDialog.close();noteTool('');
+  if(!member){$('memberBtn').click();return;}
+  if(!loaded||busy){noteTool('Aguarde o BABY terminar antes de abrir outra conversa.');return;}
   $('newChat').click();
-});
+};
 $('babyTextFile').addEventListener('change',async e=>{
   const input=e.currentTarget,file=input.files?.[0];
   input.value='';if(!file)return;
@@ -608,32 +633,76 @@ $('chips').addEventListener('click', e => { if (e.target.classList.contains('chi
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
 const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
-let animIdx = 0, animTimer = null;
+let animIdx=0, animTimer=null, animEpoch=0;
+const pendingAnimations=new Map();
 function loadAnim(slug) {
-  return new Promise((resolve, reject) => {
-    if (window.__BABY_ANIM__?.[slug]) return resolve(window.__BABY_ANIM__[slug]);
-    const s = document.createElement('script'); s.src = 'baby-anim/' + slug + '.js';
-    s.onload = () => window.__BABY_ANIM__?.[slug] ? resolve(window.__BABY_ANIM__[slug]) : reject(new Error('animação vazia'));
-    s.onerror = () => reject(new Error('animação não carregou'));
-    document.head.appendChild(s);
-  });
+  if(window.__BABY_ANIM__?.[slug])return Promise.resolve(window.__BABY_ANIM__[slug]);
+  if(pendingAnimations.has(slug))return pendingAnimations.get(slug);
+  const task=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src='baby-anim/'+slug+'.js';
+    let timeout;
+    const finish=()=>{clearTimeout(timeout);tag.remove();const src=window.__BABY_ANIM__?.[slug];src?resolve(src):reject(new Error('animação indisponível'));};
+    tag.onload=finish;tag.onerror=finish;timeout=setTimeout(finish,8000);
+    document.head.appendChild(tag);
+  }).finally(()=>pendingAnimations.delete(slug));
+  pendingAnimations.set(slug,task);
+  return task;
+}
+const animVideo=$('babyVideo'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+function pref(id, value) {
+  const key='crypy-baby-ui-'+id+'-v1';
+  try {if(value!==undefined)localStorage.setItem(key,value?'on':'off');return localStorage.getItem(key);}catch{return null;}
+}
+for(const [id,cls] of [['babyContrast','baby-contrast'],['babyLargeText','baby-large']]){
+  const box=$(id);box.checked=pref(id)==='on';
+  const paint=()=>document.body.classList.toggle(cls,box.checked);
+  paint();box.onchange=()=>{pref(id,box.checked);paint();};
+}
+const loopToggle=$('babyAnimLoop');
+function repeatOn(){return loopToggle.checked&&!motion.matches&&!document.hidden&&!$('hero').hidden;}
+function stopAnim(){
+  animEpoch++;clearTimeout(animTimer);animVideo.pause();animVideo.hidden=true;
+}
+function scheduleNext(){
+  clearTimeout(animTimer);
+  if(repeatOn())animTimer=setTimeout(nextAnim,3000);
 }
 async function playAnim(slug) {
-  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
-  animIdx = i; $('animSelect').value = slug;
-  try {
-    const src = await loadAnim(slug); const v = $('babyVideo');
-    if (v.dataset.slug !== slug) { v.src = src; v.dataset.slug = slug; }
-    v.hidden = false; await v.play().catch(() => {});
-  } catch { $('babyVideo').hidden = true; }
+  const i=ANIMS.findIndex(a=>a.slug===slug);
+  if(i<0||!repeatOn())return;
+  clearTimeout(animTimer);
+  const run=++animEpoch;
+  animIdx=i;$('animSelect').value=slug;
+  try{
+    const src=await loadAnim(slug);
+    if(run!==animEpoch||!repeatOn())return;
+    if(animVideo.dataset.slug!==slug){animVideo.src=src;animVideo.dataset.slug=slug;}
+    animVideo.currentTime=0;animVideo.hidden=false;
+    await animVideo.play();
+  }catch{
+    if(run===animEpoch){animVideo.hidden=true;scheduleNext();}
+  }
 }
-function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
-$('animSelect').addEventListener('change', e => playAnim(e.target.value));
-$('animNext').onclick = nextAnim;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  playAnim('nova-1');
-  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+function nextAnim(){playAnim(ANIMS[(animIdx+1)%ANIMS.length].slug);}
+function syncAnim(){
+  document.body.classList.toggle('baby-still',motion.matches||!loopToggle.checked);
+  $('animSelect').disabled=$('animNext').disabled=!repeatOn();
+  if(!repeatOn()){stopAnim();return;}
+  if(animVideo.hidden||animVideo.paused)playAnim(ANIMS[animIdx].slug);
 }
+animVideo.addEventListener('ended',()=>{if(repeatOn())nextAnim();});
+animVideo.addEventListener('error',()=>{if(repeatOn())scheduleNext();});
+$('animSelect').onchange=e=>playAnim(e.target.value);
+$('animNext').onclick=nextAnim;
+loopToggle.checked=pref('loop')!=='off';
+loopToggle.onchange=()=>{pref('loop',loopToggle.checked);syncAnim();};
+motion.addEventListener('change',syncAnim);
+new MutationObserver(syncAnim).observe($('hero'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',syncAnim);
+window.addEventListener('pagehide',stopAnim);
+window.addEventListener('pageshow',syncAnim);
+syncAnim();
 
 /* status real da IA */
 fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
@@ -688,6 +757,5 @@ $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } 
 api('/api/member/session').then(info => { display(info); remoteLoad(); }).catch(() => { display(null); remoteLoad(); });
 })();
 </script>
-<script defer src="/assets/crypy-regedit-menu-runtime.js"></script>
 </body>
 </html>
