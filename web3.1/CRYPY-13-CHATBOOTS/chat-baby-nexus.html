@@ -172,5 +172,6 @@ $('checkBtn').addEventListener('click',probeStatus);
 fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
 })();
 </script>
+<script defer src="/web3.1/CRYPY-13-CHATBOOTS/hive-chat-local.js" data-host="#thread" data-thread="#thread" data-agent="nexus"></script>
 </body>
 </html>

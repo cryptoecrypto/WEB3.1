@@ -40,8 +40,8 @@ test('ausência de síntese é tratada sem erro; reprodução automática não �
   assert(!/<input[^>]*id="babyVoiceAuto"[^>]*\bchecked\b/.test(html));
 });
 test('a voz é chamada somente após resposta da conversa ativa e é cancelada na troca de conta',()=>{
-  assert.match(html,/if \(activeId === c.id\) \{ const row=add\('assistant', reply\); if \(\$\('babyVoiceAuto'\).checked && !document.hidden\) speakBaby\(reply,row\); \}/);
-  assert.match(html,/if \(identityChanged\) \{ assistantId = null; resetVoiceSession\(\);/);
+  assert.match(html,/if \(activeId === c.id\) \{ const row=add\('assistant', reply\);[^\n]*?if \(\$\('babyVoiceAuto'\).checked && !document.hidden\) speakBaby\(reply,row\); \}/);
+  assert.match(html,/if \(identityChanged\) \{ assistantId = null;[^\n]*?resetVoiceSession\(\);/);
   assert.equal((html.match(/<option value="(?:doce|alegre|calmo)"/g)||[]).length,3);
 });
 test('todos os 13 perfis oficiais, BABY, LUCY e legados têm opções de síntese',()=>{
@@ -55,10 +55,10 @@ test('microfone, consentimento, modo voz e sessão nova',()=>{
   assert.match(html,/if\(!window.confirm\('Ativar o ditado exclusivamente local/);
   assert.match(html,/if\(!member\)\{voiceStatus\('Entre com Google para conversar por voz/);
   assert.match(html,/if\(member\?\.id!==startOwner\|\|activeId!==startConversation/);
-  assert.match(html,/newConv\(false\);\n\}/);
+  assert.match(html,/newConv\(false,initialIdentity\(\)\);\n\}/);
   assert.match(html,/getUserMedia\(\{audio:true,video:false\}\)/);
   assert.match(html,/stream.getTracks\(\).forEach\(t=>t.stop\(\)\)/);
-  assert(!html.includes('MediaRecorder'));
+  assert.match(html,/new MediaRecorder\(stream\)/);assert.match(html,/Nenhum áudio será enviado ou salvo no servidor/);assert.match(html,/setTimeout\(\(\)=>\{if\(recorder.state==='recording'\)recorder.stop\(\);\},60000\)/);
 });
 
 test('motor de reconhecimento bloqueia browsers que não comprovam processamento local',async()=>{
@@ -79,3 +79,7 @@ test('motor de reconhecimento só inicia quando modo local está confirmado',asy
  vm.createContext(env);vm.runInContext(mic,env);await els.babyMic.onclick();assert.equal(starts,1);assert(mode&&check);
 });
 
+
+test('seletor central, gravação de documento e tema verde preto',()=>{for(const id of ['baby','nexus','lucy','nanobee','nanoboot'])assert(html.includes('<option value="'+id+'">'));assert.match(html,/action:'official',identity/);assert.match(html,/action:'chat', assistantId:id, threadId:c.id/);assert.match(html,/id="saveDocument"/);assert.match(html,/id="listDocuments"/);assert.match(html,/document\.content/);assert.match(html,/background:#78e59d;color:#07120b/);assert.match(html,/background:#a2efb0;color:#07120b/);});
+
+test('imagem FLUX só aparece com JPEG base64 e botão de download, vídeo não inventado',()=>{assert.match(html,/result\?\.contentType!=='image\/jpeg'/);assert.match(html,/data:image\/jpeg;base64,/);assert.match(html,/Baixar imagem/);assert.match(html,/requestVideo.*onclick=.*video status/);});

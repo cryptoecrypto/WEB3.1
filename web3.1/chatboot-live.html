@@ -155,5 +155,6 @@ $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.p
 fetch(API+'/api/auth/session',{credentials:'include'}).then(r=>r.json()).then(s=>{if(s.authenticated)showChat();else showLogin();}).catch(()=>showLogin());
 })();
 </script>
+<script defer src="/web3.1/CRYPY-13-CHATBOOTS/hive-chat-local.js" data-host="#composerWrap" data-thread="#thread" data-input="#message" data-agent="baby"></script>
 </body>
 </html>
