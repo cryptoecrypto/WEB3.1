@@ -86,6 +86,31 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
 @media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
+/* Os dois atalhos superiores são locais a este chat. */
+.baby-bar{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.baby-bar button,.baby-pane :is(button,a,.anim-bar select){min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;text-decoration:none}
+.baby-bar button:first-child{background:var(--accent);color:#07120b;font-weight:700}
+.baby-bar :focus-visible,.baby-pane :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.baby-pane{width:min(450px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px}
+.baby-pane h2{font-size:1.2rem;margin:8px 0 16px}
+.baby-pane details{border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 10px}
+.baby-pane summary,.baby-pane label{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.baby-pane summary::before{content:"+"}.baby-pane details[open]>summary::before{content:"−"}
+.baby-pane .options{display:grid;gap:8px;padding-bottom:10px}
+.baby-pane select{max-width:100%;font:inherit;color:var(--text);background:var(--panel2);padding:6px;border:1px solid var(--line);border-radius:8px}
+.baby-pane .anim-bar{justify-content:flex-start;margin:0}
+.baby-pane .anim-bar select{max-width:100%}
+.baby-pane .baby-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#babyHistoryDialog #convList{max-height:40dvh;overflow:auto;margin-top:8px}
+#babyHistoryDialog #convList button{overflow:hidden;text-overflow:ellipsis}
+.thread-wrap{padding-top:16px}
+body.baby-large .bubble,body.baby-large #message{font-size:1.2rem}
+body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--text:#fff;--muted:#e1efe4;background:#000}
+body.baby-still :is(.baby-hero,.baby-video,.spark,.msg-avatar,.profile img,.typing i),body.baby-still .baby-stage::before{animation:none!important}
+body.baby-still .thread-wrap{scroll-behavior:auto}
+.voice-read{display:block;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:inherit}
+.voice-playing .voice-read{border-color:var(--accent)}
+#message{min-width:0}
 </style>
 </head>
 <body>
@@ -104,17 +129,20 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 
   <main>
+    <nav class="baby-bar" aria-label="Atalhos do chat BABY">
+      <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
+      <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
+    </nav>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
           <div class="baby-stage">
             <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
             <img class="baby-hero" id="babyHero" data-baby-img alt="BABY, bebê guardião de armadura preta e verde neon, capacete com anteninhas e infinito iridescente no peito">
-            <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-label="BABY animado"></video>
+            <video class="baby-video" id="babyVideo" muted playsinline preload="none" hidden aria-label="BABY animado"></video>
           </div>
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
-          <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
           <div class="chips" id="chips">
             <button class="chip" type="button">Quem é você, BABY?</button>
@@ -128,9 +156,11 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
     </div>
     <div class="composer-wrap">
       <form class="composer" id="chatForm">
+        <input id="babyTextFile" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
         <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
       </form>
+      <p class="hint" id="babyVoiceStatus" role="status" hidden></p>
       <p class="hint" id="hint">Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha</p>
     </div>
   </main>
@@ -151,6 +181,46 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
   </aside>
 </div>
 
+<dialog class="baby-pane" id="babyHistoryDialog" aria-labelledby="babyHistoryTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar histórico">×</button></form>
+  <h2 id="babyHistoryTitle">Conversas com o BABY</h2>
+  <div class="baby-actions">
+    <button id="babyMobileNew" type="button">Nova conversa</button>
+    <button id="babyAttachText" type="button">Anexar texto</button>
+    <button id="babyMic" aria-pressed="false" type="button">Ditar</button>
+  </div>
+  <div id="babyHistoryMount"></div>
+  <p class="hint" id="babyHistoryStatus" role="status"></p>
+</dialog>
+<dialog class="baby-pane" id="babySettingsDialog" aria-labelledby="babySettingsTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar configurações">×</button></form>
+  <h2 id="babySettingsTitle">Configurações do BABY</h2>
+  <details><summary>Conta e privacidade</summary><div class="options">
+    <button id="babyAccount" type="button">Minha conta</button>
+    <p class="hint">O histórico usa a sua conta da Colmeia. Estas preferências de aparência ficam neste navegador.</p>
+  </div></details>
+  <details id="babyVoiceSettings">
+              <summary>Voz do BABY</summary>
+              <div class="options">
+                <label for="babyVoiceProfile">Timbre <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
+                <button type="button" id="babyVoicePreview">Testar a voz</button>
+                <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
+                <button type="button" id="babyVoiceStop">Parar voz</button>
+
+              </div>
+            </details>
+  <p class="hint" id="babySettingsVoiceStatus" role="status" hidden></p>
+  <details><summary>Aparência e animações</summary><div class="options">
+    <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
+    <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
+    <label><input type="checkbox" id="babyAnimLoop"> Repetir animações na tela inicial</label>
+    <div class="anim-bar"><label for="animSelect">🎬 Animações do BABY</label><select id="animSelect"><option value="nova-1">Nova 1</option><option value="nova-2">Nova 2</option><option value="nova-3">Nova 3</option><option value="nova-4">Nova 4</option><option value="nova-5">Nova 5</option><option value="nova-6">Nova 6</option><option value="dancando">Dancando</option><option value="tamagotchi-com-fome">Tamagotchi Com Fome</option><option value="tamagotchi-comendo">Tamagotchi Comendo</option><option value="tamagotchi-doente">Tamagotchi Doente</option><option value="tamagotchi-dormindo">Tamagotchi Dormindo</option><option value="tamagotchi-evoluindo">Tamagotchi Evoluindo</option><option value="tamagotchi-feliz">Tamagotchi Feliz</option><option value="tamagotchi-triste">Tamagotchi Triste</option><option value="avatar-idle">Avatar parado</option><option value="avatar-working">Avatar trabalhando</option><option value="avatar-making">Avatar criando</option><option value="avatar-milestone">Avatar comemorando</option><option value="avatar-waking">Avatar acordando</option></select><button type="button" id="animNext">Próxima ▶</button></div>
+    <p class="hint">O ciclo roda na tela inicial do chat e pausa ao sair dela.</p>
+  </div></details>
+  <details><summary>Navegação da Colmeia</summary><div class="options">
+    <a href="/home.html">Home e menus da Colmeia</a>
+  </div></details>
+</dialog>
 <dialog id="memberBox" aria-labelledby="memberTitle">
   <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
   <h2 id="memberTitle">Conta da Colmeia</h2>
@@ -186,6 +256,9 @@ function add(role, text) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  if(role==='assistant'&&voiceSupported){
+    const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';listen.setAttribute('aria-label','Ouvir resposta do BABY');listen.onclick=()=>speakBaby(text,row);bubble.appendChild(listen);
+  }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
@@ -280,12 +353,14 @@ function renderList() {
 }
 function newConv(save = true) {
   if (save && (busy || !loaded)) return;
+  stopBabyVoice();stopBabyMic();
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   renderList(); if (save) remoteSave(); $('message').focus();
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
+  stopBabyVoice();stopBabyMic();
   activeId = id; $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
   for (const m of c.messages) add(m.role, m.content);
@@ -347,15 +422,15 @@ async function send(text) {
   add('user', text); c.messages.push({role:'user', content:text});
   if (c.title === 'Nova conversa') c.title = text.slice(0, 42);
   renderList(); remoteSave();
-  busy = true; $('send').disabled = true; typing(true); playAnim('avatar-working');
+  busy = true; $('send').disabled = true; typing(true);
   try {
     const id = await ensureAssistant();
     if (g !== generation) return;
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
-    typing(false); if (activeId === c.id) add('assistant', reply); c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); playAnim('avatar-milestone'); }
+    typing(false); if (activeId === c.id) { const row=add('assistant',reply); if ($('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row); } c.messages.push({role:'assistant', content:reply});
+    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); }
   } catch (err) {
     if (g !== generation) return;
     typing(false);
@@ -366,36 +441,268 @@ $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $(
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
 $('newChat').onclick = () => newConv(true);
+/* Os atalhos reutilizam a conta, histórico e compositor existentes. */
+const BABY_VOICE_PROFILES = Object.freeze({
+  "doce": {
+    "pitch": 1.65,
+    "rate": 0.9,
+    "sample": "Oi, Sensei! Eu sou o BABY. Vamos aprender juntos?"
+  },
+  "alegre": {
+    "pitch": 1.9,
+    "rate": 1.06,
+    "sample": "Eba, Sensei! Minha anteninha está pronta para mais uma aventura!"
+  },
+  "calmo": {
+    "pitch": 1.43,
+    "rate": 0.82,
+    "sample": "Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege."
+  },
+});
+const babySynth = window.speechSynthesis;
+const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
+let voiceRun = 0, currentUtterance = null, speakingRow = null;
+function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
+function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
+function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
+function localPortugueseVoice() {
+  if (!voiceSupported) return null;
+  const available = babySynth.getVoices().filter(v => v.localService === true);
+  return available.find(v => /^pt[-_]BR$/i.test(v.lang)) || available.find(v => /^pt(?:[-_]|$)/i.test(v.lang)) || null;
+}
+function stopBabyVoice(showStatus = false) {
+  voiceRun++;
+  currentUtterance = null;
+  animateVoice(false);
+  if (voiceSupported) babySynth.cancel();
+  if (showStatus) voiceStatus('Voz parada.');
+  else voiceStatus('');
+}
+function babyVoiceChunks(text) {
+  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
+  const chunks = [];
+  let chunk = '';
+  for (const word of words) {
+    if (chunk && chunk.length + 1 + word.length > 160) { chunks.push(chunk); chunk = ''; }
+    if (word.length > 160) {
+      for (let i=0; i<word.length; i+=160) chunks.push(word.slice(i,i+160));
+    } else chunk += (chunk ? ' ' : '') + word;
+  }
+  if (chunk) chunks.push(chunk);
+  return chunks;
+}
+function speakBaby(text,row=null) {
+  if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
+  const selectedVoice = localPortugueseVoice();
+  if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
+  const chunks = babyVoiceChunks(text); if (!chunks.length) return false;
+  stopBabyVoice(); const run = voiceRun, profile = voiceProfile();
+  function play(i) {
+    if (run !== voiceRun) return;
+    if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus('Reprodução concluída.'); return; }
+    const u = new window.SpeechSynthesisUtterance(chunks[i]);
+    u.voice = selectedVoice; u.lang = selectedVoice.lang;
+    u.pitch = profile.pitch; u.rate = profile.rate; u.volume = 1;
+    currentUtterance = u;
+    u.onstart = () => { if (run === voiceRun) { animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
+    u.onend = () => { if (run === voiceRun) play(i+1); };
+    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
+    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
+  }
+  voiceStatus('Preparando a voz…'); play(0); return true;
+}
+$('babyVoicePreview').onclick = () => speakBaby(voiceProfile().sample);
+$('babyVoiceStop').onclick = () => stopBabyVoice(true);
+$('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
+$('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
+try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
+if (!voiceSupported) {
+  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceStop','babyVoiceAuto']) $(id).disabled = true;
+  voiceStatus('Voz indisponível neste navegador.');
+}
+window.addEventListener('pagehide', () => stopBabyVoice());
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
+
+
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null, recognitionApproved = false;
+let recognitionRequest=0;
+function stopBabyMic() {
+  recognitionRequest++; const r=recognition; recognition=null;
+  if(r) { try{r.abort();}catch{} }
+  $('babyMic').setAttribute('aria-pressed','false'); $('babyMic').textContent='Ditar';
+}
+$('babyMic').onclick=async()=>{
+  $('babyHistoryDialog').close();
+  if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
+  if(!Recognition){voiceStatus('Ditado local indisponível neste navegador. Nenhum áudio será enviado para fora.');return;}
+  if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
+  if(busy){voiceStatus('Aguarde o BABY terminar a resposta.');return;}
+  if(!recognitionApproved){
+    if(!window.confirm('Ativar o ditado exclusivamente local? O BABY não grava nem envia o áudio a outros serviços. O texto reconhecido fica no chat e só segue para a inteligência do BABY quando enviado.'))return;
+    recognitionApproved=true;
+  }
+  stopBabyVoice();
+  const r=new Recognition();
+  // Se o navegador não permite exigir processamento local, não inicia o microfone.
+  if(!('processLocally' in r)||typeof Recognition.available!=='function'){
+    voiceStatus('O navegador não confirma ditado offline. Microfone bloqueado para proteger sua privacidade.');return;
+  }
+  r.processLocally=true;
+  if(r.processLocally!==true){voiceStatus('Ditado local não confirmado.');return;}
+  const startOwner=member.id,startConversation=activeId,request=++recognitionRequest;
+  try {
+    let availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability==='downloadable'&&typeof Recognition.install==='function'){
+      if(!window.confirm('Baixar o pacote de reconhecimento offline de português? Nenhuma gravação será compartilhada.'))return;
+      if(!await Recognition.install({langs:['pt-BR'],processLocally:true})){voiceStatus('Pacote offline não instalado.');return;}
+      availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+    }
+    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
+    if(availability!=='available'){voiceStatus('Pacote de ditado offline indisponível. Nenhum áudio foi enviado.');return;}
+  }catch{voiceStatus('Não foi possível confirmar ditado offline.');return;}
+  recognition=r;
+  r.lang='pt-BR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
+  let transcript='';
+  r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■ Parar microfone';voiceStatus('Ouvindo…');}};
+  r.onresult=e=>{if(recognition===r){for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=(transcript?' ':'')+e.results[i][0].transcript;}};
+  r.onerror=e=>{if(recognition===r){stopBabyMic();voiceStatus(e.error==='not-allowed'?'Permissão do microfone não concedida.':'Não consegui reconhecer a fala. Tente novamente.');}};
+  r.onend=()=>{
+    if(recognition!==r)return;
+    stopBabyMic();
+    if(member?.id!==startOwner||activeId!==startConversation||!transcript.trim())return;
+    const input=$('message'), next=input.value+(input.value?' ':'')+transcript.trim();
+    if(next.length>input.maxLength){voiceStatus('O ditado ultrapassa o limite da mensagem. Nada foi enviado.');return;}
+    input.value=next;input.dispatchEvent(new Event('input'));voiceStatus('Fala convertida em texto. Confira e envie.');input.focus();
+  };
+  try{r.start();}catch{stopBabyMic();voiceStatus('Não foi possível iniciar o microfone.');}
+};
+
+window.addEventListener('pagehide',stopBabyMic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBabyMic();});
+const quickToggle=$('babyOpenTalks');
+const settingsDialog=$('babySettingsDialog'), settingsToggle=$('babyOpenSettings');
+const historyDialog=$('babyHistoryDialog'), historySearch=$('historySearch'), historyList=$('convList');
+const originalHistoryParent=historyList.parentNode, historyNext=historyList.nextSibling;
+const composerStatus=document.createElement('p');
+composerStatus.className='hint';composerStatus.setAttribute('role','status');composerStatus.hidden=true;
+$('hint').before(composerStatus);
+function noteTool(text){composerStatus.hidden=!text;composerStatus.textContent=text;}
+function showHistory(){
+  $('babyHistoryMount').append(historySearch,historyList);
+  historySearch.value=''; renderList();
+  $('babyHistoryStatus').textContent=member ? (loaded ? (conversations.length?'':'Nenhuma conversa por aqui.') : 'Aguarde o histórico carregar.') : 'Entre com sua conta para ver suas conversas.';
+  historyDialog.showModal(); historySearch.focus();
+}
+historyDialog.addEventListener('close',()=>{
+  originalHistoryParent.insertBefore(historySearch,historyNext);
+  originalHistoryParent.insertBefore(historyList,historyNext);
+  historySearch.value='';renderList();
+});
+historyList.addEventListener('click', e=>{if(historyDialog.open&&e.target.closest('button.conv'))historyDialog.close();});
+quickToggle.onclick=showHistory;
+settingsToggle.onclick=()=>settingsDialog.showModal();
+$('babyAccount').onclick=()=>{settingsDialog.close();$('memberBtn').click();};
+$('babyAttachText').onclick=()=>{historyDialog.close();noteTool('');$('babyTextFile').click();};
+$('babyMobileNew').onclick=()=>{
+  historyDialog.close();noteTool('');
+  if(!member){$('memberBtn').click();return;}
+  if(!loaded||busy){noteTool('Aguarde o BABY terminar antes de abrir outra conversa.');return;}
+  $('newChat').click();
+};
+$('babyTextFile').addEventListener('change',async e=>{
+  const input=e.currentTarget,file=input.files?.[0];
+  input.value='';if(!file)return;
+  if(!/\.(txt|md)$/i.test(file.name)||file.size>32768){
+    noteTool('Escolha um arquivo TXT ou Markdown pequeno. Nada foi enviado.');quickToggle.focus();return;
+  }
+  try{
+    const field=$('message'),ownerVersion=generation,text=await file.text();
+    if(ownerVersion!==generation)return;
+    if(!text.trim()||text.includes('\0')){noteTool('O arquivo não tem texto legível. Nada foi enviado.');quickToggle.focus();return;}
+    const next=field.value+(field.value?'\n\n':'')+text;
+    if(next.length>field.maxLength){noteTool('O texto ultrapassa o limite da mensagem. Divida o arquivo. Nada foi enviado.');quickToggle.focus();return;}
+    field.value=next;field.dispatchEvent(new Event('input'));field.focus();
+    noteTool('Texto inserido. Revise antes de enviar.');
+  }catch{noteTool('Não deu para ler o arquivo. Nada foi enviado.');quickToggle.focus();}
+});
+$('message').addEventListener('input',()=>noteTool(''));
+
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
 const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
-let animIdx = 0, animTimer = null;
+let animIdx=0, animTimer=null, animEpoch=0;
+const pendingAnimations=new Map();
 function loadAnim(slug) {
-  return new Promise((resolve, reject) => {
-    if (window.__BABY_ANIM__?.[slug]) return resolve(window.__BABY_ANIM__[slug]);
-    const s = document.createElement('script'); s.src = 'baby-anim/' + slug + '.js';
-    s.onload = () => window.__BABY_ANIM__?.[slug] ? resolve(window.__BABY_ANIM__[slug]) : reject(new Error('animação vazia'));
-    s.onerror = () => reject(new Error('animação não carregou'));
-    document.head.appendChild(s);
-  });
+  if(window.__BABY_ANIM__?.[slug])return Promise.resolve(window.__BABY_ANIM__[slug]);
+  if(pendingAnimations.has(slug))return pendingAnimations.get(slug);
+  const task=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src='baby-anim/'+slug+'.js';
+    let timeout;
+    const finish=()=>{clearTimeout(timeout);tag.remove();const src=window.__BABY_ANIM__?.[slug];src?resolve(src):reject(new Error('animação indisponível'));};
+    tag.onload=finish;tag.onerror=finish;timeout=setTimeout(finish,8000);
+    document.head.appendChild(tag);
+  }).finally(()=>pendingAnimations.delete(slug));
+  pendingAnimations.set(slug,task);
+  return task;
+}
+const animVideo=$('babyVideo'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+function pref(id, value) {
+  const key='crypy-baby-ui-'+id+'-v1';
+  try {if(value!==undefined)localStorage.setItem(key,value?'on':'off');return localStorage.getItem(key);}catch{return null;}
+}
+for(const [id,cls] of [['babyContrast','baby-contrast'],['babyLargeText','baby-large']]){
+  const box=$(id);box.checked=pref(id)==='on';
+  const paint=()=>document.body.classList.toggle(cls,box.checked);
+  paint();box.onchange=()=>{pref(id,box.checked);paint();};
+}
+const loopToggle=$('babyAnimLoop');
+function repeatOn(){return loopToggle.checked&&!motion.matches&&!document.hidden&&!$('hero').hidden;}
+function stopAnim(){
+  animEpoch++;clearTimeout(animTimer);animVideo.pause();animVideo.hidden=true;
+}
+function scheduleNext(){
+  clearTimeout(animTimer);
+  if(repeatOn())animTimer=setTimeout(nextAnim,3000);
 }
 async function playAnim(slug) {
-  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
-  animIdx = i; $('animSelect').value = slug;
-  try {
-    const src = await loadAnim(slug); const v = $('babyVideo');
-    if (v.dataset.slug !== slug) { v.src = src; v.dataset.slug = slug; }
-    v.hidden = false; await v.play().catch(() => {});
-  } catch { $('babyVideo').hidden = true; }
+  const i=ANIMS.findIndex(a=>a.slug===slug);
+  if(i<0||!repeatOn())return;
+  clearTimeout(animTimer);
+  const run=++animEpoch;
+  animIdx=i;$('animSelect').value=slug;
+  try{
+    const src=await loadAnim(slug);
+    if(run!==animEpoch||!repeatOn())return;
+    if(animVideo.dataset.slug!==slug){animVideo.src=src;animVideo.dataset.slug=slug;}
+    animVideo.currentTime=0;animVideo.hidden=false;
+    await animVideo.play();
+  }catch{
+    if(run===animEpoch){animVideo.hidden=true;scheduleNext();}
+  }
 }
-function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
-$('animSelect').addEventListener('change', e => playAnim(e.target.value));
-$('animNext').onclick = nextAnim;
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  playAnim('nova-1');
-  animTimer = setInterval(() => { if (!busy && !$('hero').hidden) nextAnim(); }, 12000);
+function nextAnim(){playAnim(ANIMS[(animIdx+1)%ANIMS.length].slug);}
+function syncAnim(){
+  document.body.classList.toggle('baby-still',motion.matches||!loopToggle.checked);
+  $('animSelect').disabled=$('animNext').disabled=!repeatOn();
+  if(!repeatOn()){stopAnim();return;}
+  if(animVideo.hidden||animVideo.paused)playAnim(ANIMS[animIdx].slug);
 }
+animVideo.addEventListener('ended',()=>{if(repeatOn())nextAnim();});
+animVideo.addEventListener('error',()=>{if(repeatOn())scheduleNext();});
+$('animSelect').onchange=e=>playAnim(e.target.value);
+$('animNext').onclick=nextAnim;
+loopToggle.checked=pref('loop')!=='off';
+loopToggle.onchange=()=>{pref('loop',loopToggle.checked);syncAnim();};
+motion.addEventListener('change',syncAnim);
+new MutationObserver(syncAnim).observe($('hero'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',syncAnim);
+window.addEventListener('pagehide',stopAnim);
+window.addEventListener('pageshow',syncAnim);
+syncAnim();
 
 /* status real da IA */
 fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
@@ -419,7 +726,7 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
-  if (member?.id !== data?.member?.id) assistantId = null;
+  if (member?.id !== data?.member?.id) {assistantId=null;stopBabyVoice();stopBabyMic();recognitionApproved=false;$('babyVoiceAuto').checked=false;}
   member = data?.member || null; if (data?.session) sid = data.session;
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
@@ -450,6 +757,5 @@ $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } 
 api('/api/member/session').then(info => { display(info); remoteLoad(); }).catch(() => { display(null); remoteLoad(); });
 })();
 </script>
-<script defer src="/assets/crypy-regedit-menu-runtime.js"></script>
 </body>
 </html>
