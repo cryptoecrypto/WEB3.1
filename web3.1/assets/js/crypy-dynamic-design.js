@@ -6,7 +6,7 @@
  var script=document.currentScript;
  var root=new URL("../../",script&&script.src?script.src:document.baseURI);
  var configUrl=new URL("assets/data/crypy-design-calendar.json",root);
- var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var enrolled=script?.hasAttribute("data-crypy-daily-public");
  var fallback={
   monthlyThemes:[{month:1,name:"MATRIX",background:"#020805",panel:"#071810",accent:"#00ff88",accent2:"#269cff",accent3:"#ff3a58",glow:"#00ff88"}],
   dailySkins:[{name:"NEON",accent:"#00ff88",accent2:"#269cff",accent3:"#ff3a58",effect:"glow"}],
@@ -23,6 +23,14 @@
  function seededIndex(seed,length,salt){var value=(seed^Math.imul((salt+1),0x9e3779b1))>>>0;value^=value>>>16;value=Math.imul(value,0x7feb352d);value^=value>>>15;return (value>>>0)%length;}
  function nextLocalMidnight(){var now=new Date(),p=saoPauloParts(now),seconds=Number(p.hour)*3600+Number(p.minute)*60+Number(p.second),milliseconds=now.getMilliseconds();return Math.max(1000,(86400-seconds)*1000-milliseconds+25);}
  function ensureWidget(message,theme,skin){
+  if(enrolled){
+   var mount=document.getElementById("red-configuration")?.querySelector(".box-body");
+   if(!mount)return;
+   var notice=document.getElementById("crypy-daily-notice");
+   if(!notice){notice=document.createElement("p");notice.id="crypy-daily-notice";mount.appendChild(notice);}
+   notice.textContent="VISUAL DO BABY · "+skin.name+" · "+document.documentElement.dataset.crypyDailyLayout;
+   return;
+  }
   var previous=document.getElementById("crypy-daily-idea");if(previous)previous.remove();
   var box=document.createElement("aside");box.id="crypy-daily-idea";
   var style=document.createElement("style");
@@ -38,7 +46,7 @@
   toggle.addEventListener("click",function(){box.setAttribute("data-open",box.getAttribute("data-open")==="true"?"false":"true");});
   close.addEventListener("click",function(){box.setAttribute("data-open","false");});
  }
- function apply(config){
+ function apply(config, shared){
   var now=new Date(),parts=saoPauloParts(now),month=Number(parts.month),day=dayNumber(now);
   var themes=config.monthlyThemes&&config.monthlyThemes.length?config.monthlyThemes:fallback.monthlyThemes;
   var skins=config.dailySkins&&config.dailySkins.length?config.dailySkins:fallback.dailySkins;
@@ -55,12 +63,13 @@
    {name:"FUSÃO",accent:"#ff456b",accent2:"#26e0d0",accent3:"#b58cff",glow:"#ff456b"},
    {name:"OCEANO ELÉTRICO",accent:"#39d8ff",accent2:"#287cff",accent3:"#70ffd0",glow:"#39d8ff"}
   ];
-  var palette=pick(palettes,seededIndex(seed,palettes.length,3));
+  var palette=shared ? palettes.find(function(p){return p.name===shared.palette;}) : pick(palettes,day);
   var layouts=[
    {name:"ORBITAL",radius:"22px",gap:"18px"},{name:"CRISTAL",radius:"8px",gap:"12px"},
    {name:"FLUIDO",radius:"28px",gap:"16px"},{name:"GEOMETRICO",radius:"4px",gap:"11px"},
    {name:"COLMEIA",radius:"15px",gap:"14px"}
-  ],layout=pick(layouts,seededIndex(seed,layouts.length,4));
+  ],layout=shared ? layouts.find(function(l){return l.name===shared.layout;}) : pick(layouts,day);
+  if(!palette||!layout)throw new Error("Perfil visual do BABY fora do catálogo.");
   var rootEl=document.documentElement;
   rootEl.style.setProperty("--crypy-theme-bg",theme.background);
   rootEl.style.setProperty("--crypy-theme-panel",theme.panel);
@@ -81,23 +90,23 @@
   var css=document.getElementById(cssId);
   if(!css){css=document.createElement("style");css.id=cssId;document.head.appendChild(css);}
   css.textContent=[
-   "body{background-color:var(--crypy-theme-bg)!important;background-image:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--crypy-theme-accent) 10%,transparent) 0 2px,transparent 3px),linear-gradient(30deg,transparent 48%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 49%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 51%,transparent 52%),linear-gradient(150deg,transparent 48%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 49%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 51%,transparent 52%)!important;background-size:38px 44px,38px 44px,38px 44px!important;background-attachment:fixed!important;transition:background-color 1.2s ease,color 1.2s ease}",
-   "body:before{background:radial-gradient(ellipse at 12% 10%,color-mix(in srgb,var(--crypy-theme-accent) 18%,transparent),transparent 34%),radial-gradient(ellipse at 88% 16%,color-mix(in srgb,var(--crypy-daily-accent2) 18%,transparent),transparent 32%),linear-gradient(180deg,transparent,var(--crypy-theme-bg) 90%)!important}",
-   ":where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.box,.caixa,article){border-color:color-mix(in srgb,var(--crypy-daily-accent) 58%,transparent)!important;border-radius:var(--crypy-daily-radius);box-shadow:0 0 0 1px color-mix(in srgb,var(--crypy-daily-accent2) 18%,transparent),0 10px 30px color-mix(in srgb,var(--crypy-daily-accent) 9%,transparent);transition:border-color 1s ease,box-shadow 1s ease,background-color 1s ease,border-radius 1s ease}",
-   ":where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.box,.caixa,article):hover{box-shadow:0 0 0 1px var(--crypy-daily-accent2),0 0 24px color-mix(in srgb,var(--crypy-daily-accent) 30%,transparent),0 0 38px color-mix(in srgb,var(--crypy-daily-accent3) 18%,transparent)}",
+   "body{background-color:var(--crypy-theme-bg)!important;background-image:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--crypy-theme-accent) 10%,transparent) 0 2px,transparent 3px),linear-gradient(30deg,transparent 48%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 49%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 51%,transparent 52%),linear-gradient(150deg,transparent 48%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 49%,color-mix(in srgb,var(--crypy-theme-accent) 8%,transparent) 51%,transparent 52%)!important;background-size:38px 44px,38px 44px,38px 44px!important;background-attachment:scroll!important}",
+   ":where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.caixa,article){border-color:color-mix(in srgb,var(--crypy-daily-accent) 58%,transparent)!important;border-radius:var(--crypy-daily-radius);box-shadow:0 0 0 1px color-mix(in srgb,var(--crypy-daily-accent2) 18%,transparent),0 10px 30px color-mix(in srgb,var(--crypy-daily-accent) 9%,transparent);transition:border-color 1s ease,box-shadow 1s ease,background-color 1s ease,border-radius 1s ease}",
+   ":where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.caixa,article):hover{box-shadow:0 0 0 1px var(--crypy-daily-accent2),0 0 24px color-mix(in srgb,var(--crypy-daily-accent) 30%,transparent),0 0 38px color-mix(in srgb,var(--crypy-daily-accent3) 18%,transparent)}",
    ":where(h1,h2,h3,.section-kicker,.eyebrow,.band-label){text-shadow:0 0 14px color-mix(in srgb,var(--crypy-theme-accent) 28%,transparent)}",
    ":where(button,.btn,.track-button,.level-button):focus-visible,:where(a,input,textarea,select):focus-visible{outline:2px solid var(--crypy-daily-accent)!important;outline-offset:3px}",
    "#crypy-global-nav-toggle{border-color:var(--crypy-daily-accent)!important;color:var(--crypy-daily-accent)!important;box-shadow:0 0 18px color-mix(in srgb,var(--crypy-daily-accent) 25%,transparent)!important}",
-   "body[data-crypy-daily-effect=glass] :where(.card,.panel,.tile,.module,article){backdrop-filter:blur(10px)}",
+
    "body[data-crypy-daily-effect=edge] :where(.card,.panel,.tile,.module,article){border-left:3px solid var(--crypy-daily-accent)}",
    "body[data-crypy-daily-effect=grid]{background-image:linear-gradient(color-mix(in srgb,var(--crypy-daily-accent) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--crypy-daily-accent) 5%,transparent) 1px,transparent 1px);background-size:32px 32px}",
    ":where(.grid,.grid2,.grid3,.stats,.gal,.steps,.theme-grid,.levels){gap:var(--crypy-daily-gap)}",
-   "body[data-crypy-daily-layout=GEOMETRICO] :where(.card,.panel,.tile,.module,article){border-style:solid;border-width:1px}",
-   "@keyframes crypyIridescentPulse{0%,100%{filter:saturate(1)}50%{filter:saturate(1.22)}}",
-   "@keyframes crypyPrismGlow{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--crypy-daily-accent) 22%,transparent),0 8px 24px color-mix(in srgb,var(--crypy-daily-accent2) 10%,transparent)}50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--crypy-daily-accent2) 55%,transparent),0 0 26px color-mix(in srgb,var(--crypy-daily-accent3) 22%,transparent)}}",
-   ":where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.box,.caixa,article){animation:crypyPrismGlow 8s ease-in-out infinite}",
-   "body[data-crypy-daily-effect=prism] :where(h1,h2,h3,.section-kicker,.eyebrow){animation:crypyIridescentPulse 7s ease-in-out infinite}",
-   "@media(prefers-reduced-motion:reduce){:where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.box,.caixa,article,h1,h2,h3){animation:none!important;transition:none!important}}"
+   "html[data-crypy-daily-layout=GEOMETRICO] :where(.card,.panel,.tile,.module,article){border-style:solid;border-width:1px}",
+   "@media(prefers-reduced-motion:reduce){:where(.card,.panel,.tile,.module,.hive-card,.team-card,.lesson,.track-card,.feature-card,.chapter,.stat,.theme,.product-card,.game-card,.nft-card,.menu-card,.caixa,article,h1,h2,h3){animation:none!important;transition:none!important}}"
+  ].join("\n");
+  if(enrolled)css.textContent=[
+   "html[data-crypy-daily-skin]:not([data-crypy-tema]),html[data-crypy-daily-skin][data-crypy-tema=padrao]{--accent:var(--crypy-daily-accent);--accent-2:var(--crypy-daily-accent2)}",
+   "html[data-crypy-daily-skin]:is(:not([data-crypy-tema]),[data-crypy-tema=padrao]) :where(main,section:not(.box)) :where(.card,.panel,.tile,.track-card,.feature-card,.chapter,.stat){border-color:var(--crypy-daily-accent);border-radius:var(--crypy-daily-radius);}",
+   "html[data-crypy-daily-layout] :where(main,section:not(.box)) :where(.grid,.grid2,.grid3,.stats,.steps,.levels){gap:var(--crypy-daily-gap)}"
   ].join("\n");
   var monthlyLayouts={"aurora":"html[data-crypy-monthly-theme='AURORA']{--crypy-card-radius:24px;--crypy-layout-gap:16px;--crypy-card-border:solid;--crypy-card-shadow:0 12px 36px rgba(85,245,199,.10)}","pulse":"html[data-crypy-monthly-theme='PULSE']{--crypy-card-radius:30px;--crypy-layout-gap:13px;--crypy-card-border:solid;--crypy-card-shadow:0 10px 30px rgba(255,79,163,.12)}","cyber":"html[data-crypy-monthly-theme='CYBER']{--crypy-card-radius:5px;--crypy-layout-gap:10px;--crypy-card-border:solid;--crypy-card-shadow:0 0 0 1px rgba(0,255,200,.12)}","prism":"html[data-crypy-monthly-theme='PRISM']{--crypy-card-radius:17px;--crypy-layout-gap:15px;--crypy-card-border:double;--crypy-card-shadow:0 12px 30px rgba(167,139,250,.13)}","ocean":"html[data-crypy-monthly-theme='OCEAN']{--crypy-card-radius:20px;--crypy-layout-gap:16px;--crypy-card-border:solid;--crypy-card-shadow:inset 0 -3px 0 rgba(57,216,255,.13)}","solar":"html[data-crypy-monthly-theme='SOLAR']{--crypy-card-radius:11px;--crypy-layout-gap:12px;--crypy-card-border:solid;--crypy-card-shadow:0 10px 26px rgba(255,202,85,.12)}","neon":"html[data-crypy-monthly-theme='NEON']{--crypy-card-radius:7px;--crypy-layout-gap:11px;--crypy-card-border:solid;--crypy-card-shadow:0 0 18px rgba(213,107,255,.14)}","quantum":"html[data-crypy-monthly-theme='QUANTUM']{--crypy-card-radius:15px;--crypy-layout-gap:18px;--crypy-card-border:dashed;--crypy-card-shadow:0 8px 30px rgba(74,168,255,.12)}","matrix":"html[data-crypy-monthly-theme='MATRIX']{--crypy-card-radius:3px;--crypy-layout-gap:10px;--crypy-card-border:solid;--crypy-card-shadow:0 0 0 1px rgba(0,255,136,.12)}","ember":"html[data-crypy-monthly-theme='EMBER']{--crypy-card-radius:12px;--crypy-layout-gap:12px;--crypy-card-border:solid;--crypy-card-shadow:0 10px 28px rgba(255,113,71,.14)}","galaxy":"html[data-crypy-monthly-theme='GALAXY']{--crypy-card-radius:26px;--crypy-layout-gap:17px;--crypy-card-border:solid;--crypy-card-shadow:0 12px 38px rgba(114,167,255,.13)}","crystal":"html[data-crypy-monthly-theme='CRYSTAL']{--crypy-card-radius:8px;--crypy-layout-gap:14px;--crypy-card-border:double;--crypy-card-shadow:0 0 0 1px rgba(167,244,255,.13)}"};
   var layoutStyle=document.getElementById("crypy-dynamic-month-layout");
@@ -106,8 +115,28 @@
   if(document.body){document.body.dataset.crypyMonthlyTheme=theme.name;document.body.dataset.crypyDailyEffect=skin.effect||"glow";}
   ensureWidget(message,theme,{name:palette.name,effect:skin.effect||"prism"});
  }
+ var calendarPromise,activeRequest,blockedDay,retryAfter=0;
  function boot(){
-  fetch(configUrl.href,{cache:"default",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(apply).catch(function(){apply(fallback);});
+  if(enrolled){
+   if(activeRequest)return activeRequest;
+   var now=new Date();
+   if(blockedDay===dayNumber(now)|| now.getTime()<retryAfter)return;
+   var ctl=new AbortController(), timeout=window.setTimeout(function(){ctl.abort();},6500);
+   activeRequest=fetch("https://baby-site-auth-production.up.railway.app/api/hive/daily-visual",{cache:"no-store",credentials:"omit",signal:ctl.signal})
+    .then(function(r){if(r.status===429)blockedDay=dayNumber(new Date());if(!r.ok)throw Error("BABY HTTP "+r.status);return r.json();})
+    .then(function(shared){
+     var p=saoPauloParts(new Date()), date=p.year+"-"+p.month+"-"+p.day;
+     if(shared.schema!=="crypy.baby.daily-visual.v1"||shared.ok!==true||shared.source!=="BABY"||shared.timeZone!=="America/Sao_Paulo"||shared.date!==date)throw Error("Perfil diário inválido.");
+     apply(fallback,shared);
+    }).catch(function(){
+     retryAfter=Date.now()+60000;
+     var notice=document.getElementById("crypy-daily-notice");
+     if(notice)notice.textContent="VISUAL DO BABY INDISPONÍVEL · último tema mantido";
+    }).finally(function(){window.clearTimeout(timeout);activeRequest=null;});
+   return activeRequest;
+  }
+  if(!calendarPromise)calendarPromise=fetch(configUrl.href,{cache:"default",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).catch(function(){return fallback;});
+  calendarPromise.then(apply);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
  var midnightTimer=null;
