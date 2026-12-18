@@ -241,8 +241,17 @@ else se.textContent='Ainda não há páginas públicas nesta pasta.';
 const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
+    # Start collapsed without touching the visitor's later menu interactions.
+    src = once(src, "      folder.open=depth===0 || (depth===1 && label==='Colmeia e enxame');",
+               "      folder.open=false;")
+    start = src.index('<div class="layout">')
+    end = src.index("</aside>", start)
+    left, count = re.subn(r'(<section class="box) open(">)', r'\1\2', src[start:end])
+    if count != 3:
+        raise SystemExit("Estado inicial das três caixas do menu vermelho mudou.")
+    src = src[:start] + left + src[end:]
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261217-baby")
+               "crypy-temas.js?v=arvores-rgb-20261218-recolhidos")
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
