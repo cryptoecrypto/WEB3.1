@@ -137,10 +137,21 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 #babyMic{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel2);font:inherit}
 @media(prefers-reduced-motion:no-preference){.voice-speaking .baby-chat-dock .baby-stage{animation:talk .7s ease-in-out infinite}}
 
-.baby-chat-menu{position:relative;justify-self:end;align-self:center;text-align:left}
-.baby-chat-menu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--text);font-size:25px;line-height:1;border:1px solid var(--line);background:var(--panel2)}
+.baby-chat-menu{position:relative;justify-self:start;align-self:center;text-align:left;grid-column:1;grid-row:1}
+.baby-chat-dock>.baby-dock-avatar{grid-column:2;grid-row:1}
+.baby-chat-dock .baby-stage{isolation:isolate}
+.baby-chat-dock .baby-video{position:absolute;inset:0;z-index:1}
+.baby-chat-dock .baby-gallery-shortcut{grid-column:3;grid-row:1;justify-self:end;min-height:44px;font-size:clamp(10px,3vw,13px);padding:4px 7px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--panel2)}
+#babyGalleryHome{flex:none;min-width:0;padding:4px 8px 6px;background:var(--panel);border-bottom:1px solid var(--line);text-align:left}
+#babyGalleryHome h2{font-size:10px;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+#babyGalleryHome #babyGalleryScroll{max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}
+#babyGalleryHome #babyGalleryGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;gap:5px}
+#babyGalleryHome .baby-clip video{height:40px;aspect-ratio:auto}
+#babyGalleryHome .baby-clip figcaption{padding:1px 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:8px}
+@media(max-height:440px){#babyGalleryHome h2,#babyGalleryHome figcaption{display:none}#babyGalleryHome .baby-clip video{height:30px}}
+.baby-chat-menu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-width:60px;min-height:44px;padding:0 10px;border-radius:10px;color:#111;font-size:11px;font-weight:900;letter-spacing:.09em;border:1px solid #ffe56a;background:#f5c400}
 .baby-chat-menu>summary::-webkit-details-marker{display:none}
-.baby-chat-menu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:10;display:grid;gap:2px;width:min(218px,calc(100vw - 36px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 30px #0008}
+.baby-chat-menu>nav{position:absolute;left:0;top:calc(100% + 6px);z-index:10;display:grid;gap:2px;width:min(218px,calc(100vw - 36px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 30px #0008}
 .baby-chat-menu:not([open])>nav{display:none}
 .baby-chat-menu>nav>button,.baby-chat-menu #openBabyGallery{display:block;max-width:none;width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
 .baby-chat-menu>nav>button:is(:hover,:focus-visible){background:var(--panel2)}
@@ -174,8 +185,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 
   <main>
     <div class="baby-chat-dock" aria-label="Avatar do BABY durante a conversa">
-      <span aria-hidden="true"></span>
-      <div>
+      <div class="baby-dock-avatar">
         <div class="baby-stage">
           <img class="baby-hero" id="babyHero" data-baby-img alt="BABY">
           <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
@@ -183,30 +193,31 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
         <span id="babyMotionStatus">Pronto</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
-        <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY"><span aria-hidden="true">⋯</span></summary>
+        <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
-            <summary>Voz do BABY <span aria-hidden="true">›</span></summary>
+            <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
             <div role="group" aria-label="Três estilos de voz">
               <button data-baby-voice="doce" type="button" aria-pressed="false">Doce</button>
               <button data-baby-voice="alegre" type="button" aria-pressed="false">Alegre</button>
               <button data-baby-voice="calmo" type="button" aria-pressed="false">Calmo</button>
-              <button id="babyVoiceOriginalMenu" type="button">Ouvir áudio original</button>
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
           </details>
-          <button id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Galeria BABY</button>
+          <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
         </nav>
       </details>
+      <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
     <dialog id="babyGallery" aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
       <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
-      <div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div>
+      <div id="babyGalleryModalMount"></div>
     </dialog>
+    <section id="babyGalleryHome" aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
@@ -287,7 +298,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
               </div>
             </details>
   <p class="hint" id="babySettingsVoiceStatus" role="status" hidden></p>
-  <details><summary>Aparência e animações</summary><div class="options">
+  <details><summary>Aparência</summary><div class="options">
     <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
     <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
   </div></details>
@@ -506,8 +517,10 @@ async function send(text) {
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     typing(false); const row = activeId === c.id ? add('assistant', reply) : null; c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); setChatMotion('milestone',5000); }
-    else setChatMotion('reply',5000);
+    const mood=replyMood(reply,r.emotion);
+    if(mood==='milestone')celebrate();
+    if(row)setChatMotion(mood,5000);
+    else setChatMotion('idle');
     if (row && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
   } catch (err) {
     if (g !== generation) return;
@@ -828,13 +841,29 @@ function loadAnim(slug) {
 }
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
+const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
+function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
+function replyMood(reply,serverEmotion){
+ const declared={feliz:'happy',alegre:'happy',happy:'happy',triste:'sad',sad:'sad',surpreso:'surprised',surpresa:'surprised',surprised:'surprised',celebracao:'milestone',celebrating:'milestone',neutral:'reply',neutro:'reply'};
+ const emotion=typeof serverEmotion==='string'?serverEmotion.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim():'';
+ if(Object.hasOwn(declared,emotion))return declared[emotion];
+ const said=String(reply).replace(/```[\s\S]*?```|`[^`]*`|^>.*$/gm,'');
+ if(/🎉|🥳|\bparabéns\b|\bdeu certo[!.]/iu.test(said))return 'milestone';
+ if(/😢|😔|😞|\bsinto muito\b|\bfiquei triste\b/iu.test(said))return 'sad';
+ if(/😲|😮|\bfiquei surpres[oa]\b/iu.test(said))return 'surprised';
+ if(/😄|😊|😁|\bfico feliz\b|\bque alegria\b/iu.test(said))return 'happy';
+ return 'reply';
+}
 const chatMotion={
  idle:['avatar-idle','Pronto'],
  working:['avatar-working','Processando…'],
  reply:['avatar-making','Respondeu'],
+ happy:['tamagotchi-feliz','Alegre'],
+ sad:['tamagotchi-triste','Triste'],
+ surprised:['avatar-waking','Surpresa'],
  milestone:['avatar-milestone','Comemorando'],
  waking:['avatar-waking','Bem-vindo'],
- error:['avatar-idle','Sem resposta']
+ error:['tamagotchi-triste','Sem resposta']
 };
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
 const galleryCards=new Map();
@@ -861,11 +890,11 @@ function setChatMotion(state,resetMs){
 }
 async function syncGalleryClip(record){
  const {video,slug}=record,token=++record.generation;
- if(!gallery.open||!motionAllowed()||!record.visible){video.pause();return;}
+ if(!galleryActive()||!motionAllowed()||!record.visible){video.pause();return;}
  try{
   if(!video.src){
    const source=await loadAnim(slug);
-   if(token!==record.generation||!gallery.open||!motionAllowed()||!record.visible)return;
+   if(token!==record.generation||!galleryActive()||!motionAllowed()||!record.visible)return;
    video.src=source;
   }
   await video.play().catch(()=>{});
@@ -884,14 +913,15 @@ function prepareGallery(){
   for(const e of entries){
    const record=galleryCards.get(e.target);record.visible=e.isIntersecting;syncGalleryClip(record);
   }
- },{root:$('babyGalleryScroll'),threshold:.15});
+ },{threshold:.15});
  for(const tile of galleryCards.keys())galleryObserver.observe(tile);
 }
 $('openBabyGallery').addEventListener('click',()=>{
- prepareGallery();gallery.showModal();syncMotionEnvironment();
+ prepareGallery();$('babyGalleryModalMount').append(galleryScroll);gallery.showModal();syncMotionEnvironment();
 });
 $('babyGalleryClose').addEventListener('click',()=>gallery.close());
 gallery.addEventListener('close',()=>{
+ galleryHome.append(galleryScroll);
  for(const state of galleryCards.values())syncGalleryClip(state);
  drawChatMotion();chatMenuButton.focus();
 });
@@ -904,6 +934,8 @@ function syncMotionEnvironment(){
 }
 document.addEventListener('visibilitychange',syncMotionEnvironment);
 motionPreference.addEventListener('change',syncMotionEnvironment);
+new MutationObserver(syncMotionEnvironment).observe($('babySettingsDialog'),{attributes:true,attributeFilter:['open']});
+prepareGallery();
 setChatMotion('idle');
 
 
@@ -960,6 +992,6 @@ $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } 
 api('/api/member/session').then(info => { display(info); remoteLoad(); }).catch(() => { display(null); remoteLoad(); });
 })();
 </script>
-<script defer src="/assets/crypy-regedit-menu-runtime.js"></script>
+<!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
 </body>
 </html>
