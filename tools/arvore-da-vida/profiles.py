@@ -5,12 +5,12 @@ catalog=json.loads(Path('catalogo-arvore-da-vida.json').read_text())['items']
 bysha={x['gitBlobSha']:x for x in reversed(catalog)}
 byname={x['file']:x for x in catalog}
 seeds={
- 'ALICE':['alice.webp','alice-nft.jpeg','meme-alice.jpeg'],
- 'BABY':['baby.jpeg','baby avatar.jpeg','baby2.png','baby3.png','baby4.png','baby13jpeg.webp'],
+ 'ALICE':['8a893a49-0f23-4d1b-b159-319dbd53f844.webp','alice-nft.jpeg','meme-alice.jpeg'],
+ 'BABY':['934307300_2208753436454219_9073100260000850186_n.webp','baby avatar.jpeg','baby2.png','baby3.png','baby4.png','baby13jpeg.webp'],
  'NEXUS':['NEXUS.webp','nexus.jpeg','nexus-nft.jpeg','meme-nexus.jpeg'],
  'MINI':['mini.jpeg','mini-nft.jpeg','meme-mini.jpeg'],
  'CHAT':['chat.jpeg','chat-nft.jpeg','meme-chat.jpeg'],
- 'DOLA':['dola.webp','dola-nft.jpeg','meme-dola.jpeg'],
+ 'DOLA':['1b26942d-2bd9-46d6-a3df-91a334f3bbd3.webp','dola-nft.jpeg','meme-dola.jpeg'],
  'LEGION BEE':['legion bee.jpeg'],
  'BTC':['avatarbtc.jpeg','BTC.webp'],
  'ETH':['avatareth.jpeg','ETH.webp'],

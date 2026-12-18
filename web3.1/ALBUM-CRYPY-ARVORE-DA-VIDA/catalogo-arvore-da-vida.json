@@ -3,17 +3,122 @@
   "title": "CRYPY — Árvore da Vida",
   "sourceDirectory": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/",
   "generatedAt": "2026-12-12",
-  "totalImages": 543,
+  "totalImages": 518,
   "uniqueBinaryFiles": 518,
-  "duplicateEntries": 25,
+  "duplicateEntries": 0,
   "policy": {
     "preserveOriginalFiles": true,
-    "preserveDuplicateFiles": true,
+    "preserveDuplicateFiles": false,
     "uniqueCatalogIds": true,
     "visualIdentification": "Não atribuída automaticamente; requer análise visual confirmada.",
-    "display": "Mostra uma vez por conteúdo; nomes de todas as cópias continuam pesquisáveis."
+    "display": "Mostra uma vez por conteúdo. A leitura viva inclui novas imagens."
   },
-  "retiradas": [{"file":"2011-04-26-cityville2.webp","gitBlobSha":"70789f381fa598222841efe4d2f8e8e50ac46fd7"}],
+  "retiradas": [
+    {
+      "file": "2011-04-26-cityville2.webp",
+      "gitBlobSha": "70789f381fa598222841efe4d2f8e8e50ac46fd7"
+    },
+    {
+      "file": "1000035820.jpg",
+      "substituidaPor": "1000029175.jpg"
+    },
+    {
+      "file": "1000035821.jpg",
+      "substituidaPor": "1000029177.jpg"
+    },
+    {
+      "file": "1000035889.jpg",
+      "substituidaPor": "1000029236.jpg"
+    },
+    {
+      "file": "1000035890.jpg",
+      "substituidaPor": "1000029237.jpg"
+    },
+    {
+      "file": "1000035906.jpg",
+      "substituidaPor": "1000029255.jpg"
+    },
+    {
+      "file": "1000035907.jpg",
+      "substituidaPor": "1000029269.jpg"
+    },
+    {
+      "file": "1000035908.jpg",
+      "substituidaPor": "1000029270.jpg"
+    },
+    {
+      "file": "1000035822.jpg",
+      "substituidaPor": "1000029603.jpg"
+    },
+    {
+      "file": "1000035909.jpg",
+      "substituidaPor": "1000029611.jpg"
+    },
+    {
+      "file": "1000035910.jpg",
+      "substituidaPor": "1000029612.jpg"
+    },
+    {
+      "file": "1000035650.jpg",
+      "substituidaPor": "1000035648.jpg"
+    },
+    {
+      "file": "1000035708.jpg",
+      "substituidaPor": "1000035707.jpg"
+    },
+    {
+      "file": "1000035710.jpg",
+      "substituidaPor": "1000035709.jpg"
+    },
+    {
+      "file": "1000035749.jpg",
+      "substituidaPor": "1000035747.jpg"
+    },
+    {
+      "file": "1000035775.jpg",
+      "substituidaPor": "1000035773.jpg"
+    },
+    {
+      "file": "1000035827.jpg",
+      "substituidaPor": "1000035825.jpg"
+    },
+    {
+      "file": "1000035845.jpg",
+      "substituidaPor": "1000035844.jpg"
+    },
+    {
+      "file": "1000035903.jpg",
+      "substituidaPor": "1000035902.jpg"
+    },
+    {
+      "file": "1794511142228.jpg",
+      "substituidaPor": "1794511113340.jpg"
+    },
+    {
+      "file": "dola.webp",
+      "substituidaPor": "1b26942d-2bd9-46d6-a3df-91a334f3bbd3.webp"
+    },
+    {
+      "file": "alice.webp",
+      "substituidaPor": "8a893a49-0f23-4d1b-b159-319dbd53f844.webp"
+    },
+    {
+      "file": "baby.jpeg",
+      "substituidaPor": "934307300_2208753436454219_9073100260000850186_n.webp"
+    },
+    {
+      "file": "Picsart_26-11-26_17-52-02-051.jpg",
+      "substituidaPor": "CCG.jpg"
+    },
+    {
+      "file": "IMG-20261102-WA0008(1).jpg",
+      "substituidaPor": "IMG-20261102-WA0008.jpg"
+    },
+    {
+      "file": "bee12.jpeg",
+      "substituidaPor": "bee12 (2).jpeg"
+    }
+  ],
   "items": [
     {
       "id": "arvore-vida-0001",
@@ -758,17 +863,6 @@
       "gitBlobSha": "44c3230965267480fd7139c3476186b6e95140d5"
     },
     {
-      "id": "arvore-vida-0067",
-      "file": "1000035650.jpg",
-      "src": "1000035650.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0065",
-      "gitBlobSha": "fb8971fa24e79f63beaeeb26f84fd364aadeb31e"
-    },
-    {
       "id": "arvore-vida-0068",
       "file": "1000035651.jpg",
       "src": "1000035651.jpg",
@@ -1319,17 +1413,6 @@
       "gitBlobSha": "b72c8d343e0fd808def7e0e505e9aeb70bd5c62c"
     },
     {
-      "id": "arvore-vida-0118",
-      "file": "1000035708.jpg",
-      "src": "1000035708.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0117",
-      "gitBlobSha": "b72c8d343e0fd808def7e0e505e9aeb70bd5c62c"
-    },
-    {
       "id": "arvore-vida-0119",
       "file": "1000035709.jpg",
       "src": "1000035709.jpg",
@@ -1338,17 +1421,6 @@
       "visualIdentification": "pendente",
       "confidence": 0,
       "duplicateOf": null,
-      "gitBlobSha": "b3afb8dcaae6c52ca58eba7ab5bead0318ee1cd1"
-    },
-    {
-      "id": "arvore-vida-0120",
-      "file": "1000035710.jpg",
-      "src": "1000035710.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0119",
       "gitBlobSha": "b3afb8dcaae6c52ca58eba7ab5bead0318ee1cd1"
     },
     {
@@ -1759,17 +1831,6 @@
       "gitBlobSha": "0d0b5f4a199f2c9fef9f4f3d8ceaf7a4c02dc07f"
     },
     {
-      "id": "arvore-vida-0158",
-      "file": "1000035749.jpg",
-      "src": "1000035749.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0156",
-      "gitBlobSha": "935baf7b1112558363dd029728655a647906b220"
-    },
-    {
       "id": "arvore-vida-0159",
       "file": "1000035750.jpg",
       "src": "1000035750.jpg",
@@ -1999,17 +2060,6 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "19505e4fbab0c328e2e75aa5abb82f9d746bc325"
-    },
-    {
-      "id": "arvore-vida-0180",
-      "file": "1000035775.jpg",
-      "src": "1000035775.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0178",
-      "gitBlobSha": "9233997cd4d6077cb160282f2f47f32aee2842ba"
     },
     {
       "id": "arvore-vida-0181",
@@ -2485,39 +2535,6 @@
       "gitBlobSha": "665df8be3defc26c35b7dd8e4a3cac7b47191f0d"
     },
     {
-      "id": "arvore-vida-0224",
-      "file": "1000035820.jpg",
-      "src": "1000035820.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0029",
-      "gitBlobSha": "e54ce4360357e55524cbec53ff74797c188665a3"
-    },
-    {
-      "id": "arvore-vida-0225",
-      "file": "1000035821.jpg",
-      "src": "1000035821.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0030",
-      "gitBlobSha": "e13c84630d6669e43740d3397a59ae736ae60da8"
-    },
-    {
-      "id": "arvore-vida-0226",
-      "file": "1000035822.jpg",
-      "src": "1000035822.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0043",
-      "gitBlobSha": "7d92996bac45e907e33d5e9f479c895be475945c"
-    },
-    {
       "id": "arvore-vida-0227",
       "file": "1000035823.jpg",
       "src": "1000035823.jpg",
@@ -2560,17 +2577,6 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "6ca5872a717a0f7d789b2b59fdab719b5c6acaeb"
-    },
-    {
-      "id": "arvore-vida-0231",
-      "file": "1000035827.jpg",
-      "src": "1000035827.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0229",
-      "gitBlobSha": "923449bfaf3c3b54ab5c01f8ca74f78bf9859954"
     },
     {
       "id": "arvore-vida-0232",
@@ -2757,17 +2763,6 @@
       "visualIdentification": "pendente",
       "confidence": 0,
       "duplicateOf": null,
-      "gitBlobSha": "56519c1a718320c473a433cc6da464177c8f1ae8"
-    },
-    {
-      "id": "arvore-vida-0249",
-      "file": "1000035845.jpg",
-      "src": "1000035845.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0248",
       "gitBlobSha": "56519c1a718320c473a433cc6da464177c8f1ae8"
     },
     {
@@ -3200,28 +3195,6 @@
       "gitBlobSha": "75fc46ecfc6a33c0470f12e8d8673f7a7d5b2911"
     },
     {
-      "id": "arvore-vida-0289",
-      "file": "1000035889.jpg",
-      "src": "1000035889.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0031",
-      "gitBlobSha": "e7c5e99c670d2d23309851b6f3921534ab39598a"
-    },
-    {
-      "id": "arvore-vida-0290",
-      "file": "1000035890.jpg",
-      "src": "1000035890.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0032",
-      "gitBlobSha": "384cc87da32f2813518d147913014f0ed9b7705f"
-    },
-    {
       "id": "arvore-vida-0291",
       "file": "1000035891.jpg",
       "src": "1000035891.jpg",
@@ -3354,17 +3327,6 @@
       "gitBlobSha": "3c1463df86ae61daa7ed1eee78a6ba324acc2cfc"
     },
     {
-      "id": "arvore-vida-0303",
-      "file": "1000035903.jpg",
-      "src": "1000035903.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0302",
-      "gitBlobSha": "3c1463df86ae61daa7ed1eee78a6ba324acc2cfc"
-    },
-    {
       "id": "arvore-vida-0304",
       "file": "1000035904.jpg",
       "src": "1000035904.jpg",
@@ -3385,61 +3347,6 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "a27460ddb07fb51cef570baff46102c45a9afcd6"
-    },
-    {
-      "id": "arvore-vida-0306",
-      "file": "1000035906.jpg",
-      "src": "1000035906.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0033",
-      "gitBlobSha": "386799c907b50690a40a28b38299880282edef1d"
-    },
-    {
-      "id": "arvore-vida-0307",
-      "file": "1000035907.jpg",
-      "src": "1000035907.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0034",
-      "gitBlobSha": "b2e2bc28c4b6ccb5753e42a36c9454acaf774806"
-    },
-    {
-      "id": "arvore-vida-0308",
-      "file": "1000035908.jpg",
-      "src": "1000035908.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0035",
-      "gitBlobSha": "d8b9eeaf8549c1e0d7150dced9148b3d29bfb821"
-    },
-    {
-      "id": "arvore-vida-0309",
-      "file": "1000035909.jpg",
-      "src": "1000035909.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0044",
-      "gitBlobSha": "968b84db083e9f6af5c4355f419f980cf7731b04"
-    },
-    {
-      "id": "arvore-vida-0310",
-      "file": "1000035910.jpg",
-      "src": "1000035910.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0045",
-      "gitBlobSha": "b4fa98305ac77dda4e635072b13333a460848d1c"
     },
     {
       "id": "arvore-vida-0311",
@@ -4092,17 +3999,6 @@
       "gitBlobSha": "1a5d0b6cf94e3e8e8902b5f780fb4fb2d26edc7a"
     },
     {
-      "id": "arvore-vida-0370",
-      "file": "1794511142228.jpg",
-      "src": "1794511142228.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0368",
-      "gitBlobSha": "31e1e9c98390cb85f9c962cf439b792c8f0b9072"
-    },
-    {
       "id": "arvore-vida-0371",
       "file": "1794517533993.jpg",
       "src": "1794517533993.jpg",
@@ -4606,17 +4502,6 @@
       "gitBlobSha": "d6f9ee1a0ec1f2a4ce9dbba3a06aff8982eb5134"
     },
     {
-      "id": "arvore-vida-0417",
-      "file": "alice.webp",
-      "src": "alice.webp",
-      "format": "webp",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0389",
-      "gitBlobSha": "be83aba138a2b68b6ca1426928ebf34e7573df43"
-    },
-    {
       "id": "arvore-vida-0418",
       "file": "avatarbnb.jpeg",
       "src": "avatarbnb.jpeg",
@@ -4716,17 +4601,6 @@
       "gitBlobSha": "a921531a1099f624a991d4bbc66de2ed867364be"
     },
     {
-      "id": "arvore-vida-0427",
-      "file": "baby.jpeg",
-      "src": "baby.jpeg",
-      "format": "jpeg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0411",
-      "gitBlobSha": "a4367ddda008ede2339865b20234c73603d699a3"
-    },
-    {
       "id": "arvore-vida-0428",
       "file": "baby2.png",
       "src": "baby2.png",
@@ -4801,17 +4675,6 @@
       "visualIdentification": "pendente",
       "confidence": 0,
       "duplicateOf": null,
-      "gitBlobSha": "cf61a77adb96e36725272add91d825830718267c"
-    },
-    {
-      "id": "arvore-vida-0435",
-      "file": "bee12.jpeg",
-      "src": "bee12.jpeg",
-      "format": "jpeg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0434",
       "gitBlobSha": "cf61a77adb96e36725272add91d825830718267c"
     },
     {
@@ -4977,7 +4840,8 @@
       "visualIdentification": "pendente",
       "confidence": 0,
       "duplicateOf": null,
-      "gitBlobSha": "35c207ab40bb92baa7c21bd770d23d855594483c"
+      "gitBlobSha": "35c207ab40bb92baa7c21bd770d23d855594483c",
+      "tituloExibicao": "CRYPY Coin — medalhão CCG"
     },
     {
       "id": "arvore-vida-0451",
@@ -5088,17 +4952,6 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "dc34d27ce0a939356c262271970e69f6c3dfcdee"
-    },
-    {
-      "id": "arvore-vida-0461",
-      "file": "dola.webp",
-      "src": "dola.webp",
-      "format": "webp",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0376",
-      "gitBlobSha": "567eecf47f93f8fdff5f14fdf1a4c639f285ade9"
     },
     {
       "id": "arvore-vida-0462",
@@ -5439,17 +5292,6 @@
       "visualIdentification": "pendente",
       "confidence": 0,
       "duplicateOf": null,
-      "gitBlobSha": "9de543e95eec75acedb30642e3474e85eb5858a0"
-    },
-    {
-      "id": "arvore-vida-0493",
-      "file": "IMG-20261102-WA0008(1).jpg",
-      "src": "IMG-20261102-WA0008(1).jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0492",
       "gitBlobSha": "9de543e95eec75acedb30642e3474e85eb5858a0"
     },
     {
@@ -5943,18 +5785,6 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "fd7119d93085dff9b9524c137c388bc4292b4598"
-    },
-    {
-      "id": "arvore-vida-0537",
-      "file": "Picsart_26-11-26_17-52-02-051.jpg",
-      "tituloExibicao": "CRYPY Coin — medalhão CCG",
-      "src": "Picsart_26-11-26_17-52-02-051.jpg",
-      "format": "jpg",
-      "status": "catalogado",
-      "visualIdentification": "pendente",
-      "confidence": 0,
-      "duplicateOf": "arvore-vida-0450",
-      "gitBlobSha": "35c207ab40bb92baa7c21bd770d23d855594483c"
     },
     {
       "id": "arvore-vida-0538",
