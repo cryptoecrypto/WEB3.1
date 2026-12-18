@@ -189,10 +189,11 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
             <summary>Voz do BABY <span aria-hidden="true">›</span></summary>
-            <div role="group" aria-label="Três estilos de voz">
+            <div role="group" aria-label="Estilos de voz">
               <button data-baby-voice="doce" type="button" aria-pressed="false">Doce</button>
               <button data-baby-voice="alegre" type="button" aria-pressed="false">Alegre</button>
               <button data-baby-voice="calmo" type="button" aria-pressed="false">Calmo</button>
+              <button data-baby-voice="bebe" type="button" aria-pressed="false">Bebê</button>
               <button id="babyVoiceOriginalMenu" type="button">Ouvir áudio original</button>
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
@@ -271,7 +272,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
   <details id="babyVoiceSettings">
               <summary>Voz do BABY</summary>
               <div class="options">
-                <label for="babyVoiceProfile">Estilo <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option></select></label>
+                <label for="babyVoiceProfile">Estilo <select id="babyVoiceProfile"><option value="doce">Doce</option><option value="alegre">Alegre</option><option value="calmo">Calmo</option><option value="bebe">Bebê</option></select></label>
                 <div class="baby-tone-tune">
                   <label for="babyVoicePitch">Tom <output id="babyVoicePitchValue" for="babyVoicePitch">0</output></label>
                   <input id="babyVoicePitch" type="range" min="-35" max="35" step="5" value="0" aria-label="Ajuste de tom">
@@ -535,13 +536,18 @@ const BABY_VOICE_PROFILES = Object.freeze({
     "rate": 0.82,
     "sample": "Oi, Sensei. Um bloquinho de cada vez. Conhecimento que protege."
   },
+  "bebe": {
+    "pitch": 2.0,
+    "rate": 0.86,
+    "sample": "Oi, Sensei! Vamos brincar de aprender?"
+  },
 });
 const babySynth = window.speechSynthesis;
 const voiceSupported = !!babySynth && typeof window.SpeechSynthesisUtterance === 'function';
 let voiceRun = 0, currentUtterance = null, speakingRow = null;
 // Trecho original: BABY-apresentando.mp3, carregado somente por ação do usuário.
 // A análise encontrou componentes periódicos em 251–503 Hz (p10–p90,
-// mediana 398 Hz). Não são uma medição isolada da fala; os três valores
+// mediana 398 Hz). Não são uma medição isolada da fala; os valores
 // de pitch são aproximações perceptivas, não uma conversão de Hz.
 const referenceAudio = typeof window.Audio==='function' ? new window.Audio() : null;
 let referenceSource = null;
