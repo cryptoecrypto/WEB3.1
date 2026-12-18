@@ -142,8 +142,13 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 .baby-chat-dock .baby-stage{isolation:isolate}
 .baby-chat-dock .baby-video{position:absolute;inset:0;z-index:1}
 .baby-chat-dock .baby-gallery-shortcut{grid-column:3;grid-row:1;justify-self:end;min-height:44px;font-size:clamp(10px,3vw,13px);padding:4px 7px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--panel2)}
-#babyGalleryHome{margin:18px 0;text-align:left}#babyGalleryHome h2{font-size:16px;margin:0 0 8px}
-#babyGalleryHome #babyGalleryScroll{max-height:none;overflow:visible}
+#babyGalleryHome{flex:none;min-width:0;padding:4px 8px 6px;background:var(--panel);border-bottom:1px solid var(--line);text-align:left}
+#babyGalleryHome h2{font-size:10px;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
+#babyGalleryHome #babyGalleryScroll{max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}
+#babyGalleryHome #babyGalleryGrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:58px;gap:5px}
+#babyGalleryHome .baby-clip video{height:40px;aspect-ratio:auto}
+#babyGalleryHome .baby-clip figcaption{padding:1px 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:8px}
+@media(max-height:440px){#babyGalleryHome h2,#babyGalleryHome figcaption{display:none}#babyGalleryHome .baby-clip video{height:30px}}
 .baby-chat-menu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-width:60px;min-height:44px;padding:0 10px;border-radius:10px;color:#111;font-size:11px;font-weight:900;letter-spacing:.09em;border:1px solid #ffe56a;background:#f5c400}
 .baby-chat-menu>summary::-webkit-details-marker{display:none}
 .baby-chat-menu>nav{position:absolute;left:0;top:calc(100% + 6px);z-index:10;display:grid;gap:2px;width:min(218px,calc(100vw - 36px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 30px #0008}
@@ -212,11 +217,11 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
       <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
       <div id="babyGalleryModalMount"></div>
     </dialog>
+    <section id="babyGalleryHome" aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
           <h1>Oi, eu sou o BABY! 👶💚</h1>
-          <section id="babyGalleryHome" aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
           <div class="chips" id="chips">
@@ -293,7 +298,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
               </div>
             </details>
   <p class="hint" id="babySettingsVoiceStatus" role="status" hidden></p>
-  <details><summary>Aparência e animações</summary><div class="options">
+  <details><summary>Aparência</summary><div class="options">
     <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
     <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
   </div></details>
@@ -512,8 +517,10 @@ async function send(text) {
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     typing(false); const row = activeId === c.id ? add('assistant', reply) : null; c.messages.push({role:'assistant', content:reply});
-    if (/🎉|parabéns|consegui|deu certo/i.test(reply)) { celebrate(); setChatMotion('milestone',5000); }
-    else setChatMotion('reply',5000);
+    const mood=replyMood(reply,r.emotion);
+    if(mood==='milestone')celebrate();
+    if(row)setChatMotion(mood,5000);
+    else setChatMotion('idle');
     if (row && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
   } catch (err) {
     if (g !== generation) return;
@@ -835,14 +842,28 @@ function loadAnim(slug) {
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
-function galleryActive(){return gallery.open||!$('hero').hidden;}
+function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
+function replyMood(reply,serverEmotion){
+ const declared={feliz:'happy',alegre:'happy',happy:'happy',triste:'sad',sad:'sad',surpreso:'surprised',surpresa:'surprised',surprised:'surprised',celebracao:'milestone',celebrating:'milestone',neutral:'reply',neutro:'reply'};
+ const emotion=typeof serverEmotion==='string'?serverEmotion.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim():'';
+ if(Object.hasOwn(declared,emotion))return declared[emotion];
+ const said=String(reply).replace(/```[\s\S]*?```|`[^`]*`|^>.*$/gm,'');
+ if(/🎉|🥳|\bparabéns\b|\bdeu certo[!.]/iu.test(said))return 'milestone';
+ if(/😢|😔|😞|\bsinto muito\b|\bfiquei triste\b/iu.test(said))return 'sad';
+ if(/😲|😮|\bfiquei surpres[oa]\b/iu.test(said))return 'surprised';
+ if(/😄|😊|😁|\bfico feliz\b|\bque alegria\b/iu.test(said))return 'happy';
+ return 'reply';
+}
 const chatMotion={
  idle:['avatar-idle','Pronto'],
  working:['avatar-working','Processando…'],
  reply:['avatar-making','Respondeu'],
+ happy:['tamagotchi-feliz','Alegre'],
+ sad:['tamagotchi-triste','Triste'],
+ surprised:['avatar-waking','Surpresa'],
  milestone:['avatar-milestone','Comemorando'],
  waking:['avatar-waking','Bem-vindo'],
- error:['avatar-idle','Sem resposta']
+ error:['tamagotchi-triste','Sem resposta']
 };
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
 const galleryCards=new Map();
@@ -913,6 +934,7 @@ function syncMotionEnvironment(){
 }
 document.addEventListener('visibilitychange',syncMotionEnvironment);
 motionPreference.addEventListener('change',syncMotionEnvironment);
+new MutationObserver(syncMotionEnvironment).observe($('babySettingsDialog'),{attributes:true,attributeFilter:['open']});
 prepareGallery();
 setChatMotion('idle');
 
