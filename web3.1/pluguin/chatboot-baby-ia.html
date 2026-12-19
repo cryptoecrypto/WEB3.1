@@ -296,7 +296,7 @@ PHD: layout flex/grid, tipografia 16px, 6 cores, teclado visualViewport trava 55
   window.babyExportarTXT = function(){
     try{
       var msgs = document.querySelectorAll("#msgs div, #chatMsgs div");
-      var txt = "BABY I.A. - Conversa - 18/11/2026\n\n";
+      var txt = "BABY I.A. - Conversa - " + new Date().toLocaleDateString("pt-BR") + "\n\n";
       msgs.forEach(function(m){ txt += m.textContent + "\n"; });
       var blob = new Blob([txt], {type:"text/plain;charset=utf-8"});
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "baby-ia-conversa.txt"; a.click();
