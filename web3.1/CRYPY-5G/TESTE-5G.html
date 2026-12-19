@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY-5G · TESTE REAL BABY</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080a0a;color:#f4f2dc}*{box-sizing:border-box}body{margin:0}main{max-width:40rem;margin:auto;padding:1rem}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #65591c;padding-bottom:.8rem}a{color:#ffe178}h1{font-size:1.55rem;color:#ffe178;margin:1.3rem 0 .5rem}p{line-height:1.5;color:#ddd9c8}section{border:1px solid #5c542c;border-radius:1rem;background:#11140f;padding:1rem;margin:1rem 0}button{width:100%;background:#ffe178;color:#181300;border:0;border-radius:.75rem;font:700 1rem system-ui;padding:1rem;cursor:pointer}button:disabled{opacity:.55;cursor:wait}label{display:flex;align-items:flex-start;gap:.8rem;line-height:1.4;margin:1rem 0}input{accent-color:#ffdb57;width:1.3rem;height:1.3rem;flex-shrink:0}dl{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}dt{color:#bdbcae}dd{margin:0;font-weight:700;word-break:break-word}#state{font-weight:800;color:#ffe178}#state[data-ok="true"]{color:#91e5a5}#state[data-ok="false"]{color:#ffab9c}small{display:block;color:#bdbcae;line-height:1.5}#receipt{overflow-wrap:anywhere;font-family:monospace;font-weight:400}
+</style>
+<script src="/web3.1/CRYPY-5G/crypy-5g-client.js?v=2" defer></script>
+</head>
+<body><main>
+<header><strong>COLMEIA WEB3.1</strong><a href="/home.html">HOME</a></header>
+<h1>CRYPY-5G · BABY</h1>
+<p>Desative o Wi-Fi e verifique o indicador 5G da operadora. Envie um pequeno pacote de teste ao BABY; a resposta comprovará a comunicação de ida e volta pela conexão atual.</p>
+<section>
+<label><input id="mobile" type="checkbox">Confirmei que o Wi-Fi está desligado e meu aparelho mostra 5G.</label>
+<button id="test" type="button">TESTAR ENVIO E RECEBIMENTO</button>
+<p id="state" role="status" aria-live="polite">Aguardando teste.</p>
+<dl><dt>Rede do navegador</dt><dd id="network">—</dd><dt>Dados enviados</dt><dd id="sent">—</dd><dt>Resposta recebida</dt><dd id="received">—</dd><dt>Ida e volta</dt><dd id="latency">—</dd><dt>Horário do BABY</dt><dd id="server">—</dd><dt>Identificador da prova</dt><dd id="receipt">—</dd></dl>
+<small id="radio">O navegador não certifica o rádio 5G. A confirmação do indicador é feita por você.</small>
+</section>
+<small>Teste sem mensagens, credenciais, identificação pessoal ou chamadas de inteligência artificial. O resultado pode ser recebido por outros painéis da Colmeia abertos neste mesmo navegador por até 60 segundos.</small>
+</main>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id),button=$('test');
+ let last=null,confirmedAtTest=false,running=false;
+ function updateNetwork(s){$('network').textContent=s.online?'Online'+(s.effectiveType!=='unknown'?' · estimativa '+s.effectiveType:''):'Offline'; if(!s.online) $('radio').textContent='Sem conexão de rede.';}
+ function result(r){
+  last=r; $('state').dataset.ok=String(r.ok);
+  $('state').textContent=r.ok?'BABY RECEBEU E RESPONDEU':'TESTE NÃO CONFIRMADO · '+(r.code||'ERRO');
+  $('sent').textContent=r.ok?r.payloadBytes+' bytes de teste':'—';
+  $('received').textContent=r.ok?r.responseBytes+' bytes de JSON':'—';
+  $('latency').textContent=r.ok?r.roundTripMs+' ms':'—';
+  $('server').textContent=r.ok?new Date(r.serverTimeMs).toLocaleString('pt-BR'):'—';
+  $('receipt').textContent=r.ok?r.nonce:'—';
+  $('radio').textContent=r.ok&&confirmedAtTest?'5G informado pelo usuário no momento do teste; recebimento HTTPS confirmado. O rádio não é certificado pelo navegador.':'O teste confirma HTTPS, não identifica o rádio 5G.';
+ }
+ if(!window.Crpy5G?.testBaby){$('state').textContent='Módulo indisponível. Atualize a página.';button.disabled=true;return;}
+ window.Crpy5G.subscribe(s=>{updateNetwork(s);if(!running&&!s.probe&&last&&last.ok){$('state').textContent='Rede alterada; faça um novo teste.';$('state').removeAttribute('data-ok');last=null;}});
+ button.addEventListener('click',async()=>{
+  confirmedAtTest=$('mobile').checked; running=true; button.disabled=true;$('mobile').disabled=true;
+  $('state').removeAttribute('data-ok');$('state').textContent='Enviando pacote de teste…';
+  try{result(await window.Crpy5G.testBaby());}
+  catch{$('state').textContent='Falha de comunicação.';}
+  finally{running=false;button.disabled=false;$('mobile').disabled=false;}
+ });
+});
+</script></body></html>
