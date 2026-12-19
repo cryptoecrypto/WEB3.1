@@ -800,8 +800,21 @@ async function playBabyReference() {
     return false;
   }
 }
+/* Voz lê só a conversa: emoji continua visível no texto, mas nunca é
+   falado pelo nome. Remove pictogramas, sequências ZWJ, seletores de
+   variação, tons de pele, bandeiras (indicadores regionais) e keycaps. */
+function babySpokenText(text) {
+  return String(text || '')
+    .replace(/https?:\/\/\S+/g,'link')
+    .replace(/[*_`#]/g,'')
+    .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0E\uFE0F\u200D\u20E3\u{E0020}-\u{E007F}]/gu,' ')
+    .replace(/\s+/g,' ')
+    .replace(/\s+([.,!?;:…])/g,'$1')
+    .trim()
+    .replace(/^[.,!?;:…\s]+$/,'');
+}
 function babyVoiceChunks(text) {
-  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
+  const words = babySpokenText(text).match(/\S+/g) || [];
   const chunks = [];
   let chunk = '';
   for (const word of words) {
@@ -818,7 +831,7 @@ function speakBaby(text,row=null) {
   if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
   const selectedVoice = localPortugueseVoice();
   if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
-  const chunks = babyVoiceChunks(text); if (!chunks.length) return false;
+  const chunks = babyVoiceChunks(text); if (!chunks.length) { voiceStatus('Nada para falar: a mensagem é só emoji.'); return false; }
   const run = voiceRun, profile = voiceProfile();
   function play(i) {
     if (run !== voiceRun) return;
