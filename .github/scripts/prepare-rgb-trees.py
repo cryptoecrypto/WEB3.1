@@ -216,15 +216,16 @@ def social_content(root):
                     "\" data-social-route>" + escape(label) + "</button>")
         note = node["note"]
         cards = node.get("editorial", [])
-        if label in (*SOCIAL_LABELS, "CRYPY-LEGENDS") and len(cards) != 2:
+        if label in (*SOCIAL_LABELS, "CRYPY-LEGENDS") and len(cards) != 3:
             raise SystemExit("Conteúdo editorial incompleto para " + label)
         editorial = "".join(
             '<p><strong>' + escape(card["title"]) + '</strong><br>' +
             escape(card["body"]) + '</p>' for card in cards
         )
         if editorial:
+            heading = "OBSERVAR CRYPY-CONECT" if label == "CRYPY-CONECT" else "GUIA E DESAFIOS"
             editorial = ('<details class="rgb-content-tree" data-social-editorial>'
-                         '<summary>GUIA E DESAFIOS</summary>'
+                         '<summary>' + heading + '</summary>'
                          '<div class="rgb-social-branch">' + editorial + '</div></details>')
         return ("<details class=\"rgb-content-tree\" data-social-folder><summary>" + escape(label) +
                 "</summary><div class=\"rgb-social-branch\">" +
