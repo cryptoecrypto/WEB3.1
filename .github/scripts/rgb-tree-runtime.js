@@ -79,6 +79,21 @@ function mountRgbAdditional(blue, redPages, blueSettings) {
     #green-folder-tree .rgb-content-tree>summary{background:#12230f;border-radius:5px;border:1px solid #386235}
     .layout>aside:not(.mirror-right) .rgb-content-tree>summary{background:#2a0e15;border:1px solid #9e384a;border-radius:6px}
     :is(#green-folder-tree,.layout>aside) .rgb-content-tree>summary:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+    /* MUSE: same unobtrusive cards and rounded controls as BABY chat.
+       RGB identity stays separate; no navigation or expanded-state rules change. */
+    #green-folder-tree{--muse-rgb-line:#386235;--muse-rgb-accent:#b4ffad;--muse-rgb-panel:#101b12}
+    .layout>aside:not(.mirror-right){--muse-rgb-line:#71333d;--muse-rgb-accent:#ffbfc5;--muse-rgb-panel:#1b1114}
+    .layout>aside.mirror-right{--muse-rgb-line:#315978;--muse-rgb-accent:#a9dcff;--muse-rgb-panel:#111b24}
+    #green-folder-tree :is(summary,button,a),body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,.blue-tree button,.blue-tree a,#red-configuration summary){
+      border-radius:12px; border-color:var(--muse-rgb-line);background-color:var(--muse-rgb-panel);
+      color:var(--muse-rgb-accent);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+      font-weight:650;text-transform:uppercase;letter-spacing:.015em;overflow-wrap:anywhere;
+      background-image:linear-gradient(125deg,var(--hud-tint,transparent),transparent 75%)!important;
+      box-shadow:none;padding-block:9px;
+    }
+    #green-folder-tree :is(summary,button,a):focus-visible,body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,.blue-tree button,#red-configuration summary):focus-visible{outline:2px solid var(--muse-rgb-accent)!important;outline-offset:1px!important}
+    @media(pointer:coarse){#green-folder-tree :is(summary,button,a),body>.layout>aside :is(.box-head,.box-body button,.blue-tree summary,.blue-tree button,#red-configuration summary){min-height:44px}}
+
   `;
   document.head.append(style);
   const generatedSettings = new Map();
