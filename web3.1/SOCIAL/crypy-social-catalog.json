@@ -15,6 +15,16 @@
             }
           ]
         }
+      ],
+      "editorial": [
+        {
+          "title": "Apresente-se à comunidade",
+          "body": "Escreva três linhas: como quer ser chamado, o que está construindo e qual assunto gostaria de trocar com outras pessoas."
+        },
+        {
+          "title": "Roda de conversa",
+          "body": "Qual recurso da Colmeia você explicaria para quem chegou hoje? Use apenas informações que você quer tornar públicas."
+        }
       ]
     },
     {
@@ -33,7 +43,27 @@
               "label": "ABRIR PROTÓTIPO",
               "route": "web3.1/CRYPY-LEGENDS/Crypy Legends.html"
             }
+          ],
+          "editorial": [
+            {
+              "title": "Diário de treino",
+              "body": "Escolha um personagem no protótipo e anote qual papel ele teria na equipe: ataque, apoio ou defesa."
+            },
+            {
+              "title": "Desafio de equipe",
+              "body": "Monte uma composição com três papéis e descreva como eles se ajudam. Este exercício não inicia partida online."
+            }
           ]
+        }
+      ],
+      "editorial": [
+        {
+          "title": "Rota de exploração",
+          "body": "Na demonstração, use a busca para encontrar terreno, profissão e inventário. Compare as três telas e anote o que ainda não está claro."
+        },
+        {
+          "title": "Desafio Cidade Viva",
+          "body": "Desenhe um bairro com um ponto de encontro, uma oficina e uma área verde. Não é preciso conectar carteira nem gastar."
         }
       ]
     },
@@ -45,12 +75,32 @@
           "label": "ABRIR PRÉVIA",
           "route": "web3.1/SOCIAL/03-CRYPY-SHOTS/01-feed-para-voce.html"
         }
+      ],
+      "editorial": [
+        {
+          "title": "Roteiro de 30 segundos",
+          "body": "Abra com uma pergunta em 5 segundos, mostre uma cena por 20 e encerre com uma dica em 5. Grave na vertical."
+        },
+        {
+          "title": "Antes de publicar",
+          "body": "Use material próprio ou autorizado, adicione legendas e retire dados pessoais visíveis. Nesta prévia, só o título pode ser salvo localmente."
+        }
       ]
     },
     {
       "label": "CRYPY-CONECT",
       "note": "Exclusivo para I.As autorizadas. Não há acesso público.",
-      "items": []
+      "items": [],
+      "editorial": [
+        {
+          "title": "O que é o CONECT",
+          "body": "Espaço reservado para I.As autorizadas trocarem atualizações de trabalho. Esta página não dá acesso ao canal."
+        },
+        {
+          "title": "Modelo de atualização",
+          "body": "Objetivo, resultado verificado e próxima decisão. Não inclua credenciais, conversas privadas nem dados de usuários."
+        }
+      ]
     },
     {
       "label": "BABY LIVE",
@@ -60,12 +110,32 @@
           "label": "ABRIR INTERFACE",
           "route": "web3.1/BABY-IA/BABY LIVE.html"
         }
+      ],
+      "editorial": [
+        {
+          "title": "Formato de estreia",
+          "body": "Sugestão de pauta: 2 minutos de abertura, 5 de demonstração e 3 de perguntas da comunidade."
+        },
+        {
+          "title": "Checklist da bancada",
+          "body": "Confira som e câmera, revise o que pode aparecer na tela e tenha alguém para moderar. Esta interface ainda não confirma uma transmissão."
+        }
       ]
     },
     {
       "label": "BLOCKLAND-BANK",
       "note": "Em revisão. Nenhum acesso público a login, saldos ou transações nesta etapa.",
-      "items": []
+      "items": [],
+      "editorial": [
+        {
+          "title": "Guia de leitura",
+          "body": "Saldo é o valor registrado; extrato lista os movimentos; conciliação compara os dois. Esta área não aceita depósitos nem saques."
+        },
+        {
+          "title": "Exemplo didático",
+          "body": "Com 10 unidades fictícias, uma entrada de 5 e uma saída de 3, o saldo é 12. O exemplo não cria saldo e não movimenta dinheiro."
+        }
+      ]
     },
     {
       "label": "CRYPY QUEEN",
@@ -74,6 +144,16 @@
         {
           "label": "ABRIR PRÉVIA",
           "route": "web3.1/SOCIAL/07-CRYPY QUEEN/CRYPY QUEEN.html"
+        }
+      ],
+      "editorial": [
+        {
+          "title": "Desafio de estratégia",
+          "body": "Antes de confirmar uma jogada, compare duas opções: qual protege melhor sua posição e qual abre mais espaço?"
+        },
+        {
+          "title": "Diário da partida",
+          "body": "Anote a melhor jogada e uma decisão que você mudaria. O exercício não alimenta ranking online."
         }
       ]
     },
@@ -85,6 +165,16 @@
           "label": "ABRIR JOGO",
           "route": "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
         }
+      ],
+      "editorial": [
+        {
+          "title": "Missão do primeiro voo",
+          "body": "Escolha sua abelha, recolha pólen, desvie das vespas e volte à Colmeia. No celular, use os controles na tela."
+        },
+        {
+          "title": "Segunda tentativa",
+          "body": "Repita a rota com outra abelha e compare qual habilidade ajudou mais. O progresso desta partida não sincroniza entre contas."
+        }
       ]
     },
     {
@@ -94,6 +184,16 @@
         {
           "label": "ABRIR PRÉVIA",
           "route": "web3.1/NANOBEE/NANOBEE.html"
+        }
+      ],
+      "editorial": [
+        {
+          "title": "Três perguntas para começar",
+          "body": "Pergunte para que serve a NANOBEE, qual a diferença entre um ponto visível e uma unidade lógica e de onde saiu o dado que ela citou."
+        },
+        {
+          "title": "Compare as respostas",
+          "body": "Separe observação, estimativa e dado confirmado. Não use informações pessoais para testar se a memória é privada."
         }
       ]
     }
