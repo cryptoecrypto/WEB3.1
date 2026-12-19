@@ -316,7 +316,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
     <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
     <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
   </div></details>
-  <details><summary>Conectividade CRYPY 5G</summary><div class="options"><p id="babyNetworkStatus" class="hint" role="status">Verificando rede…</p><p class="hint">Usa a conexão disponível do aparelho. Métricas são estimativas; não confirmam o rádio 5G.</p></div></details>
+  <details><summary>Conectividade CRYPY 5G</summary><div class="options"><p id="babyNetworkStatus" class="hint" role="status">Verificando rede…</p><button id="babyNetworkTest" type="button">TESTAR DADOS BABY</button><a class="hint" href="/web3.1/CRYPY-5G/TESTE-5G.html">ABRIR TESTE 5G</a><p class="hint">Usa a conexão disponível do aparelho. O teste confirma a resposta do servidor, não o rádio 5G.</p></div></details>
   <details><summary>Navegação da Colmeia</summary><div class="options">
     <a href="/home.html">Home e menus da Colmeia</a>
   </div></details>
@@ -330,7 +330,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
   <button class="action" id="memberOut" hidden type="button">Sair</button>
 </dialog>
 
-<script src="/web3.1/CRYPY-5G/crypy-5g-client.js"></script>
+<script src="/web3.1/CRYPY-5G/crypy-5g-client.js?v=2"></script>
 <script>
 (() => {
 'use strict';
@@ -348,6 +348,8 @@ function networkText(){
  if(n.online && Number.isFinite(n.rttMs))parts.push('RTT estimado '+n.rttMs+' ms');
  if(n.online && Number.isFinite(n.downlinkMbps))parts.push(n.downlinkMbps+' Mbps estimados');
  if(n.saveData)parts.push('Economia de dados');
+ if(n.probe?.ok)parts.push((n.probe.source==='direct'?'BABY: RECEBIDO':'BABY: TESTE COMPARTILHADO')+' · '+n.probe.roundTripMs+' ms');
+ else if(n.probe?.ok===false)parts.push('Teste BABY: '+n.probe.code);
  if(latestResponseMs!==null)parts.push('Última resposta BABY: '+latestResponseMs+' ms');
  return parts.join(' · ');
 }
@@ -974,6 +976,7 @@ motionPreference.addEventListener('change',syncMotionEnvironment);
 new MutationObserver(syncMotionEnvironment).observe($('babySettingsDialog'),{attributes:true,attributeFilter:['open']});
 prepareGallery();
 setChatMotion('idle');
+$('babyNetworkTest').addEventListener('click',async()=>{const btn=$('babyNetworkTest');btn.disabled=true;try{if(window.Crpy5G?.testBaby){$('babyNetworkStatus').textContent='Enviando dados de teste ao BABY…';await window.Crpy5G.testBaby();}else $('babyNetworkStatus').textContent='Módulo de teste indisponível. Atualize a página.';}finally{btn.disabled=false;}});
 if(window.Crpy5G?.subscribe)window.Crpy5G.subscribe(()=>{updateNetwork();syncMotionEnvironment();});
 else{window.addEventListener('online',()=>{updateNetwork();syncMotionEnvironment();});window.addEventListener('offline',()=>{updateNetwork();syncMotionEnvironment();});updateNetwork();}
 
