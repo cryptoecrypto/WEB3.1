@@ -208,9 +208,12 @@ body #crypy-regedit-panel-v2,body #crypy-main-menu-panel-v2{top:calc(64px + env(
 .bubble a{color:var(--accent2)}
 body.rgb-off .spark,body.rgb-off .baby-stage::before{display:none}
 body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
+/* galeria de animações só na página do chatbot; embutida na HOME fica oculta (Sensei, 2026-12-19) */
+html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.baby-embedded #babyGallery{display:none!important}
 </style>
 </head>
 <body>
+<script>try{if(window.parent!==window)document.documentElement.classList.add('baby-embedded')}catch(e){document.documentElement.classList.add('baby-embedded')}</script>
 <div class="app">
   <aside class="left" aria-label="Conversas">
     <div class="brand"><img data-baby-img alt="BABY"><div><b>BABY 👶💚</b><small>Chat da Colmeia</small></div></div>
@@ -1151,6 +1154,7 @@ function loadAnim(slug) {
   return promise;
 }
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const babyEmbedded=document.documentElement.classList.contains('baby-embedded');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
@@ -1177,8 +1181,12 @@ const chatMotion={
  error:['tamagotchi-triste','Sem resposta']
 };
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
+/* abertura manual da galeria = intenção explícita: toca mesmo com
+   prefers-reduced-motion no aparelho (Sensei, 2026-12-19) */
+let galleryMotionOptIn=false;
 const galleryCards=new Map();
 function motionAllowed(){const n=networkSnapshot();return !document.hidden&&!motionPreference.matches&&n.online&&(!n.saveData||gallery.open);}
+function galleryMotionAllowed(){const n=networkSnapshot();return !document.hidden&&n.online&&(galleryMotionOptIn||!motionPreference.matches)&&(!n.saveData||gallery.open||galleryMotionOptIn);}
 async function drawChatMotion(){
  const token=++motionGen;
  if(!motionAllowed()||gallery.open){chatVideo.pause();chatVideo.hidden=true;return;}
@@ -1231,24 +1239,46 @@ if (!motionPreference.matches) {
 }
 async function syncGalleryClip(record){
  const {video,slug}=record,token=++record.generation;
- if(!galleryActive()||!motionAllowed()||!record.visible){video.pause();return;}
+ if(!galleryActive()||!galleryMotionAllowed()||!record.visible||record.userPaused){video.pause();return;}
  try{
   if(!video.src){
    const source=await loadAnim(slug);
-   if(token!==record.generation||!galleryActive()||!motionAllowed()||!record.visible)return;
+   if(token!==record.generation||!galleryActive()||!galleryMotionAllowed()||!record.visible||record.userPaused)return;
    video.src=source;
   }
   await video.play().catch(()=>{});
  }catch{ /* poster remains visible */ }
 }
+async function toggleGalleryClip(record){
+ galleryMotionOptIn=true;
+ const {video,slug}=record;
+ if(!video.paused&&video.muted){video.muted=false;syncMotionEnvironment();return;}
+ if(!video.paused){record.userPaused=true;video.pause();return;}
+ record.userPaused=false;
+ try{
+  if(!video.src)video.src=await loadAnim(slug);
+  video.muted=false;
+  await video.play();
+ }catch{
+  video.muted=true;
+  await video.play().catch(()=>{});
+ }
+ syncMotionEnvironment();
+}
 function prepareGallery(){
- if(galleryCards.size)return;
+ if(babyEmbedded||galleryCards.size)return;
  for(const {slug,label} of ANIMS){
   const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
   tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
-  video.setAttribute('aria-hidden','true');caption.textContent=label;
+  caption.textContent=label;
+  tile.title='Toque para tocar com som ou pausar: '+label;
+  tile.setAttribute('role','button');tile.tabIndex=0;
+  tile.setAttribute('aria-label','Animação '+label+'. Toque para tocar com som ou pausar.');
   tile.append(video,caption);$('babyGalleryGrid').append(tile);
-  galleryCards.set(tile,{video,slug,visible:false,generation:0});
+  const record={video,slug,visible:false,generation:0,userPaused:false};
+  galleryCards.set(tile,record);
+  tile.addEventListener('click',()=>toggleGalleryClip(record));
+  tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleGalleryClip(record);}});
  }
  galleryObserver=new IntersectionObserver(entries=>{
   for(const e of entries){
@@ -1258,19 +1288,24 @@ function prepareGallery(){
  for(const tile of galleryCards.keys())galleryObserver.observe(tile);
 }
 $('openBabyGallery').addEventListener('click',()=>{
+ if(babyEmbedded)return;
+ galleryMotionOptIn=true;
  prepareGallery();$('babyGalleryModalMount').append(galleryScroll);gallery.showModal();syncMotionEnvironment();
 });
 $('babyGalleryClose').addEventListener('click',()=>gallery.close());
 gallery.addEventListener('close',()=>{
+ galleryMotionOptIn=false;
+ for(const state of galleryCards.values()){state.userPaused=false;state.video.muted=true;}
  galleryHome.append(galleryScroll);
  for(const state of galleryCards.values())syncGalleryClip(state);
  drawChatMotion();chatMenuButton.focus();
 });
 function syncMotionEnvironment(){
- $('babyGalleryNote').textContent=motionPreference.matches
-   ?'Movimento reduzido: todos os clipes aparecem em prévia estática.'
-   :networkSnapshot().saveData?'Economia de dados: reprodução somente ao abrir a galeria.':!onlineNow()?'Sem rede. As prévias estáticas continuam disponíveis.':
-   'Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.';
+ $('babyGalleryNote').textContent=motionPreference.matches&&galleryMotionOptIn
+   ?'Animações tocando a seu pedido, mesmo com movimento reduzido no aparelho. Toque num clipe para som ou pausa.'
+   :motionPreference.matches?'Movimento reduzido no aparelho: abra a galeria ou toque num clipe para tocar as animações.'
+   :networkSnapshot().saveData&&!galleryMotionOptIn?'Economia de dados: reprodução somente ao abrir a galeria.':!onlineNow()?'Sem rede. As prévias estáticas continuam disponíveis.':
+   'Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som. Toque num clipe para som ou pausa.';
  drawChatMotion();
  for(const state of galleryCards.values())syncGalleryClip(state);
 }
