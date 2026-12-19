@@ -222,10 +222,12 @@ def social_content(root):
             '<p><strong>' + escape(card["title"]) + '</strong><br>' +
             escape(card["body"]) + '</p>' for card in cards
         )
-        if editorial:
-            heading = "OBSERVAR CRYPY-CONECT" if label == "CRYPY-CONECT" else "GUIA E DESAFIOS"
+        if editorial and label == "CRYPY-CONECT":
+            editorial = ('<section data-social-editorial aria-label="Observação pública">'
+                         '<h4>OBSERVAÇÃO PÚBLICA</h4>' + editorial + '</section>')
+        elif editorial:
             editorial = ('<details class="rgb-content-tree" data-social-editorial>'
-                         '<summary>' + heading + '</summary>'
+                         '<summary>GUIA E DESAFIOS</summary>'
                          '<div class="rgb-social-branch">' + editorial + '</div></details>')
         return ("<details class=\"rgb-content-tree\" data-social-folder><summary>" + escape(label) +
                 "</summary><div class=\"rgb-social-branch\">" +
