@@ -224,6 +224,42 @@ def social_content(root):
             raise SystemExit("Área restrita não pode ter atalho público.")
     return "".join(map(render, groups)), routes
 
+def collapse_rgb_defaults(src, newline):
+    src = once(src, "  greenHeader.append(tree);", ("""  const greenDock=document.createElement('details');
+  greenDock.id='green-menu-dock';
+  const greenToggle=document.createElement('summary');
+  greenToggle.textContent='MENU G';
+  greenToggle.setAttribute('aria-label','Menu verde');
+  greenDock.append(greenToggle,tree);
+  greenHeader.append(greenDock);
+  greenDock.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&greenDock.open&&!tree.querySelector('details[open]')){
+      e.preventDefault();greenDock.open=false;greenToggle.focus();
+    }
+  },true);
+  const greenDockStyle=document.createElement('style');
+  greenDockStyle.textContent=`
+    #green-menu-dock{text-align:center}
+    #green-menu-dock>summary{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:4px 14px;color:#b4ffad;background:#0b180b;border:1px solid #36a02b;border-radius:10px;cursor:pointer;font-weight:700}
+    #green-menu-dock>summary::-webkit-details-marker{display:none}
+    #green-menu-dock>summary::after{content:'+'}
+    #green-menu-dock[open]>summary::after{content:'−'}
+    #green-menu-dock:not([open]) #green-folder-tree{display:none}
+    #green-menu-dock>summary:focus-visible{outline:2px solid #84ff75;outline-offset:2px}
+    @media(pointer:coarse){#green-menu-dock>summary{min-height:44px}}
+  `;
+  document.head.append(greenDockStyle);
+""").rstrip().replace("\n",newline))
+    src = once(src, "    openInside(route);", ("""    greenDock.open=false;
+    greenToggle.focus({preventScroll:true});
+    syncGreenHeight();
+    openInside(route);""").replace("\n",newline))
+    src = once(src, ("    if(!panel) return;\n    panel.classList.add('mobile-collapsed');").replace("\n",newline), ("""    if(!panel) return;
+    panel.querySelectorAll('.box.open').forEach(box=>box.classList.remove('open'));
+    panel.querySelectorAll('details[open]').forEach(branch=>branch.open=false);
+    panel.classList.add('mobile-collapsed');""").replace("\n",newline))
+    return src
+
 def prepare(root, home):
     with home.open(encoding="utf-8", newline="") as f:
         source = f.read()
@@ -279,7 +315,8 @@ const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261218-social")
+               "crypy-temas.js?v=arvores-rgb-20261218-recolhidos")
+    src = collapse_rgb_defaults(src, newline)
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}

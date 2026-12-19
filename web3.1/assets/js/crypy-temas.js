@@ -119,7 +119,7 @@
   var indexButtons=Array.from(red.querySelectorAll(":scope > button[data-src]"));
   if(indexButtons.length===9){
    var indexFolder=document.createElement("details"),indexTitle=document.createElement("summary"),indexBody=document.createElement("div");
-   indexFolder.open=true;indexTitle.textContent="9 INDEX";indexBody.className="rgb-red-index";
+   indexFolder.open=false;indexTitle.textContent="9 INDEX";indexBody.className="rgb-red-index";
    indexButtons.forEach(function(button){indexBody.append(button);});
    indexFolder.append(indexTitle,indexBody);red.append(indexFolder);
   }
