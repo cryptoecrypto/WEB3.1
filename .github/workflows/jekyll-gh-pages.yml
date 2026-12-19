@@ -426,6 +426,32 @@ jobs:
           PY
       - name: Prepare RGB navigation trees
         run: python3 .github/scripts/prepare-rgb-trees.py prepare .
+      - name: Connect ART FIGURE originals to the Colmeia vitrine
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import re
+
+          assets = "web3.1/ART-FIGURE-MARKETPLACE/assets/"
+          by_version = {"V1":"cdd70046d8c65bd5-img-u7532825912495758040-2.webp","V2":"7f917dc3ab8b185b-img-u7532825912495758040-6.webp","V3":"70ad8c3279793fce-img-u7532825912495758040-4.webp","V4":"822217fdc7621cb0-img-u7532824841956440186-7.webp","V5":"b68201ab0380ba9e-img-u7532824841956440186-6.webp","V6":"8875a97ca0fc64db-img-u7532824841956440186-1.webp","V7":"a71cb99f63ba5c98-img-u7532824841956440186-8.webp","V8":"2e0b005dd06c267d-img-u7532824841956440186-4.webp","V12":"5abe7a73e5235d14-img-u7532825912495758040-7.webp"}
+          pages = ["web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2-G.html","web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO2.html"]
+          for name in by_version.values():
+              if not (Path(assets) / name).is_file():
+                  raise SystemExit("Foto original de ART FIGURE ausente: " + name)
+          images = json.dumps({version: "/" + assets + name for version, name in by_version.items()}, separators=(",", ":"))
+          marker = 'vl=Array.from({length:12},(t,l)=>({v:`V${l+1}`,'
+          insert = marker + 'artImage:(' + images + ')[`V${l+1}`],'
+          original = r'children:k.v==="V12"?"\uD83D\uDC51":k.v==="V5"?"\uD83D\uDFE1":"\uD83D\uDFE2"'
+          photo = 'children:k.artImage?S("img",{src:k.artImage,alt:k.v+" — "+k.name,loading:"lazy",decoding:"async",className:"w-full h-full min-h-0 object-contain rounded-xl",onError:(event)=>{const img=event.currentTarget;img.hidden=true;img.parentElement.setAttribute("aria-label","Foto original temporariamente indisponível");}}):S("span",{className:"text-xs text-center px-2 text-[var(--muted)]",children:"Foto original não confirmada"})'
+          for filename in pages:
+              page = Path(filename)
+              text = page.read_bytes().decode("utf-8")
+              if text.count(marker) != 1 or text.count(original) != 2:
+                  raise SystemExit("Vitrine ART FIGURE mudou: " + filename)
+              text = text.replace(marker, insert, 1).replace(original, photo)
+              page.write_bytes(text.encode("utf-8"))
+          PY
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
