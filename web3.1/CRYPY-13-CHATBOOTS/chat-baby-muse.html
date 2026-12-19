@@ -254,6 +254,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
         <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
       </form>
+      <p class="hint" id="babyNetworkWarning" role="status" hidden></p>
       <p class="hint" id="babyVoiceStatus" role="status" hidden></p>
       <p class="hint" id="hint">Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha</p>
     </div>
@@ -315,6 +316,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
     <label><input type="checkbox" id="babyContrast"> Alto contraste</label>
     <label><input type="checkbox" id="babyLargeText"> Texto maior</label>
   </div></details>
+  <details><summary>Conectividade CRYPY 5G</summary><div class="options"><p id="babyNetworkStatus" class="hint" role="status">Verificando rede…</p><p class="hint">Usa a conexão disponível do aparelho. Métricas são estimativas; não confirmam o rádio 5G.</p></div></details>
   <details><summary>Navegação da Colmeia</summary><div class="options">
     <a href="/home.html">Home e menus da Colmeia</a>
   </div></details>
@@ -328,6 +330,7 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
   <button class="action" id="memberOut" hidden type="button">Sair</button>
 </dialog>
 
+<script src="/web3.1/CRYPY-5G/crypy-5g-client.js"></script>
 <script>
 (() => {
 'use strict';
@@ -337,8 +340,25 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll('[data-baby-img]').forEach(el=>{el.src=BABY_IMG;});
 let member = null, sid = '', assistantId = null, busy = false, sdk = null;
 let conversations = [], activeId = null;
+function networkSnapshot(){return window.Crpy5G?.snapshot?.() || {online:navigator.onLine!==false,effectiveType:'unknown',rttMs:null,downlinkMbps:null,saveData:false};}
+function onlineNow(){return networkSnapshot().online;}
+let latestResponseMs=null;
+function networkText(){
+ const n=networkSnapshot(), parts=[n.online?'Rede do dispositivo: online':'Sem conexão de rede'];
+ if(n.online && Number.isFinite(n.rttMs))parts.push('RTT estimado '+n.rttMs+' ms');
+ if(n.online && Number.isFinite(n.downlinkMbps))parts.push(n.downlinkMbps+' Mbps estimados');
+ if(n.saveData)parts.push('Economia de dados');
+ if(latestResponseMs!==null)parts.push('Última resposta BABY: '+latestResponseMs+' ms');
+ return parts.join(' · ');
+}
+function updateNetwork(){
+ $('babyNetworkStatus').textContent=networkText();
+ const alert=$('babyNetworkWarning');alert.hidden=onlineNow();alert.textContent=onlineNow()?'':'Sem conexão. Seu rascunho não será enviado até você tocar em Enviar novamente.';
+}
+
 
 async function api(path, data = {}) {
+  if(!onlineNow())throw new Error('Rede offline; nenhuma nova requisição foi enviada.');
   const headers = {'Content-Type':'application/json'};
   if (sid) headers['X-Portal-Session'] = sid;
   const res = await fetch(API + path, {method:'POST', credentials:'include', cache:'no-store', headers, body:JSON.stringify(data), signal:AbortSignal.timeout(60000)});
@@ -507,6 +527,7 @@ async function privateTool(text) {
 }
 async function send(text) {
   if (busy || !text) return;
+  if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
   if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) {
     busy=true;
@@ -526,9 +547,11 @@ async function send(text) {
   try {
     const id = await ensureAssistant();
     if (g !== generation) return;
+    const began=performance.now();
     const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
+    latestResponseMs=Math.round(performance.now()-began);updateNetwork();
     typing(false); const row = activeId === c.id ? add('assistant', reply) : null; c.messages.push({role:'assistant', content:reply});
     const mood=replyMood(reply,r.emotion);
     if(mood==='milestone')celebrate();
@@ -541,7 +564,7 @@ async function send(text) {
     add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
   } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); else setChatMotion('idle'); $('message').focus(); }
 }
-$('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); $('message').value = ''; $('message').style.height = 'auto'; send(t); });
+$('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); if(busy||!t)return; if(!onlineNow()||!member||!loaded){void send(t);return;} $('message').value = ''; $('message').style.height = 'auto'; void send(t); });
 $('message').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 180) + 'px'; });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
 $('newChat').onclick = () => newConv(true);
@@ -880,7 +903,7 @@ const chatMotion={
 };
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
 const galleryCards=new Map();
-function motionAllowed(){return !document.hidden&&!motionPreference.matches;}
+function motionAllowed(){const n=networkSnapshot();return !document.hidden&&!motionPreference.matches&&n.online&&(!n.saveData||gallery.open);}
 async function drawChatMotion(){
  const token=++motionGen;
  if(!motionAllowed()||gallery.open){chatVideo.pause();chatVideo.hidden=true;return;}
@@ -941,7 +964,8 @@ gallery.addEventListener('close',()=>{
 function syncMotionEnvironment(){
  $('babyGalleryNote').textContent=motionPreference.matches
    ?'Movimento reduzido: todos os clipes aparecem em prévia estática.'
-   :'Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.';
+   :networkSnapshot().saveData?'Economia de dados: reprodução somente ao abrir a galeria.':!onlineNow()?'Sem rede. As prévias estáticas continuam disponíveis.':
+   'Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.';
  drawChatMotion();
  for(const state of galleryCards.values())syncGalleryClip(state);
 }
@@ -950,7 +974,8 @@ motionPreference.addEventListener('change',syncMotionEnvironment);
 new MutationObserver(syncMotionEnvironment).observe($('babySettingsDialog'),{attributes:true,attributeFilter:['open']});
 prepareGallery();
 setChatMotion('idle');
-
+if(window.Crpy5G?.subscribe)window.Crpy5G.subscribe(()=>{updateNetwork();syncMotionEnvironment();});
+else{window.addEventListener('online',()=>{updateNetwork();syncMotionEnvironment();});window.addEventListener('offline',()=>{updateNetwork();syncMotionEnvironment();});updateNetwork();}
 
 /* status real da IA */
 fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
