@@ -247,6 +247,24 @@ def collapse_rgb_defaults(src, newline):
     #green-menu-dock:not([open]) #green-folder-tree{display:none}
     #green-menu-dock>summary:focus-visible{outline:2px solid #84ff75;outline-offset:2px}
     @media(pointer:coarse){#green-menu-dock>summary{min-height:44px}}
+    @media (max-width:900px), (pointer:coarse) and (max-width:1100px){
+      /* Leave the fixed 42px R/B rails clear, including the focus outline. */
+      #green-menu-dock[open] #green-folder-tree{
+        box-sizing:border-box;display:grid;align-items:stretch;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr));
+        inline-size:100%;padding-inline:38px;gap:5px;
+      }
+      #green-menu-dock #green-folder-tree>details>summary{
+        box-sizing:border-box;min-block-size:44px;white-space:normal;
+        overflow-wrap:anywhere;word-break:normal;padding:5px 6px;
+        font-size:11px;line-height:1.2;
+      }
+      #green-menu-dock #green-folder-tree>details>summary::after{flex:none}
+      #green-menu-dock #green-folder-tree .green-folder-branch{
+        box-sizing:border-box;inline-size:min(440px,calc(100vw - 96px));
+        max-block-size:min(52dvh,max(96px,calc(100dvh - var(--green-menu-offset) - 8px)));
+      }
+    }
   `;
   document.head.append(greenDockStyle);
 """).rstrip().replace("\n",newline))
