@@ -121,7 +121,7 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
 </script>
 
 <section class="card" aria-label="Chat da NANO-BEE">
-<div class="controls" style="border-top:0;border-bottom:1px solid var(--line)"><p id="bee-connection" class="note" role="status">Verificando sessão da Colmeia…</p><p id="bee-network" class="note" role="status"></p><button id="bee-connect" type="button">Conectar ao BABY</button><div id="bee-google"></div></div>
+<div class="controls" style="border-top:0;border-bottom:1px solid var(--line)"><p id="bee-connection" class="note" role="status">Verificando sessão da Colmeia…</p><p id="bee-network" class="note" role="status"></p><button id="bee-network-test" type="button">TESTAR DADOS BABY</button> <a href="/web3.1/CRYPY-5G/TESTE-5G.html">TESTE 5G</a><button id="bee-connect" type="button">Conectar ao BABY</button><div id="bee-google"></div></div>
 <div id="log" role="log" aria-live="polite" aria-label="Conversas" tabindex="0"></div>
 <div class="controls">
 <div class="chips" aria-label="Perguntas rápidas">
@@ -148,7 +148,7 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
 <noscript>Ative JavaScript para conversar com a NANO-BEE.</noscript>
 </main>
 <script type="application/json" id="bee-knowledge">{"schema":1,"records":[{"id":"clock","title":"Relógio e sincronização","text":"O NANO-CLOCK define 72 BPM. A ponte usa BroadcastChannel dentro da mesma origem; o código registra cloudConnected: false. Isso não comprova sincronização em nuvem.","repo":"LOGO-OFICIAL","path":"CLOCK.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"e339e066321ab09e969dbb5d469d0b90bcbd85d9","keywords":["pulso","relógio","clock","bpm","frequência","sincronização","batimento"]},{"id":"beev13","title":"BEEV13, enxame do WEB3.1","text":"O BEEV13 define 13 bilhões de IDs lógicos no WEB3.1. Isso não significa 13 bilhões de instâncias executando ou partículas desenhadas.","repo":"WEB3.1","path":"web3.1/CRYPY-BEE/BEEV13.html","commit":"f018cd465feb928d06c9dcb0437acf833f5c7d32","blob":"62d1922423441151602031073507d90e7efcdce4","keywords":["beev13","enxame","web3.1","cursor"]},{"id":"comeia-bee","title":"COMEIA-BEE, abelha gigante","text":"A abelha gigante V169 representa 169 bilhões de nanoboots lógicos em 23.000 pontos gráficos. É um escopo diferente dos IDs do BEEV13 da HOME. O HTML não confirma processos remotos em execução.","repo":"LOGO-OFICIAL","path":"COMEIA-BEE.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"8b0430fa2fdc66b33b3093de2db5799eafef11d8","keywords":["colmeia","comeia-bee","abelha gigante","mascote","logo-oficial"]}]}</script>
-<script src="/web3.1/CRYPY-5G/crypy-5g-client.js"></script>
+<script src="/web3.1/CRYPY-5G/crypy-5g-client.js?v=2"></script>
 <script>
 (() => {
   'use strict';
@@ -177,10 +177,13 @@ function networkText(){
  if(n.online && Number.isFinite(n.rttMs))parts.push('RTT estimado '+n.rttMs+' ms');
  if(n.online && Number.isFinite(n.downlinkMbps))parts.push(n.downlinkMbps+' Mbps estimados');
  if(n.saveData)parts.push('Economia de dados');
+ if(n.probe?.ok)parts.push((n.probe.source==='direct'?'BABY: RECEBIDO':'BABY: TESTE COMPARTILHADO')+' · '+n.probe.roundTripMs+' ms');
+ else if(n.probe?.ok===false)parts.push('Teste BABY: '+n.probe.code);
  if(latestResponseMs!==null)parts.push('Última resposta BABY: '+latestResponseMs+' ms');
  return parts.join(' · ');
 }
   function updateNetwork(){document.getElementById('bee-network').textContent=networkText();}
+  document.getElementById('bee-network-test').addEventListener('click',async()=>{const btn=document.getElementById('bee-network-test');btn.disabled=true;try{if(window.Crpy5G?.testBaby){document.getElementById('bee-network').textContent='Enviando dados de teste ao BABY…';await window.Crpy5G.testBaby();}else document.getElementById('bee-network').textContent='Módulo de teste indisponível. Atualize a página.';}finally{btn.disabled=false;}});
   if(window.Crpy5G?.subscribe)window.Crpy5G.subscribe(updateNetwork);
   else{window.addEventListener('online',updateNetwork);window.addEventListener('offline',updateNetwork);updateNetwork();}
 
