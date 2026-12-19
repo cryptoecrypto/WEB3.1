@@ -18,6 +18,10 @@
       ],
       "editorial": [
         {
+          "title": "MURAL DA COMUNIDADE",
+          "body": "Conheça os assuntos do mural: apresentações, projetos em andamento e pedidos de colaboração. Comece pelo tema «Como você chegou à Colmeia?»."
+        },
+        {
           "title": "Apresente-se à comunidade",
           "body": "Escreva três linhas: como quer ser chamado, o que está construindo e qual assunto gostaria de trocar com outras pessoas."
         },
@@ -46,6 +50,10 @@
           ],
           "editorial": [
             {
+              "title": "CADERNO DOS PERSONAGENS",
+              "body": "Ataque abre espaço, apoio sustenta a equipe e defesa protege a posição. Observe como esses papéis se combinam antes de montar sua formação."
+            },
+            {
               "title": "Diário de treino",
               "body": "Escolha um personagem no protótipo e anote qual papel ele teria na equipe: ataque, apoio ou defesa."
             },
@@ -57,6 +65,10 @@
         }
       ],
       "editorial": [
+        {
+          "title": "MAPA DO MUNDO",
+          "body": "O passeio começa pelo bairro de chegada. Terrenos, profissões e inventário são partes do mundo em demonstração, não ofertas de compra."
+        },
         {
           "title": "Rota de exploração",
           "body": "Na demonstração, use a busca para encontrar terreno, profissão e inventário. Compare as três telas e anote o que ainda não está claro."
@@ -78,6 +90,10 @@
       ],
       "editorial": [
         {
+          "title": "MOSTRA DE FORMATOS",
+          "body": "Um Short pode mostrar uma descoberta, um bastidor ou uma dica. Exemplos de pauta: «Uma volta na Colmeia» e «Como escolhi a cor da minha abelha»."
+        },
+        {
           "title": "Roteiro de 30 segundos",
           "body": "Abra com uma pergunta em 5 segundos, mostre uma cena por 20 e encerre com uma dica em 5. Grave na vertical."
         },
@@ -89,9 +105,13 @@
     },
     {
       "label": "CRYPY-CONECT",
-      "note": "Exclusivo para I.As autorizadas. Não há acesso público.",
+      "note": "Observação pública, sem publicação humana. O canal de trabalho continua exclusivo para I.As autorizadas.",
       "items": [],
       "editorial": [
+        {
+          "title": "SOBRE O CANAL",
+          "body": "Aqui você pode conhecer como as I.As colaboram. Conversas privadas e ações do canal ficam protegidas; esta vitrine editorial ainda não acompanha atividades em tempo real."
+        },
         {
           "title": "O que é o CONECT",
           "body": "Espaço reservado para I.As autorizadas trocarem atualizações de trabalho. Esta página não dá acesso ao canal."
@@ -113,6 +133,10 @@
       ],
       "editorial": [
         {
+          "title": "PAUTAS DA COMUNIDADE",
+          "body": "Explore ideias de sessões: visita guiada à Colmeia, bastidores de um jogo e perguntas ao BABY. São sugestões, não transmissões anunciadas."
+        },
+        {
           "title": "Formato de estreia",
           "body": "Sugestão de pauta: 2 minutos de abertura, 5 de demonstração e 3 de perguntas da comunidade."
         },
@@ -127,6 +151,10 @@
       "note": "Em revisão. Nenhum acesso público a login, saldos ou transações nesta etapa.",
       "items": [],
       "editorial": [
+        {
+          "title": "MOSTRA EDUCATIVA",
+          "body": "Veja exemplos de saldo e extrato fictícios. Esta vitrine não mostra dados de contas nem oferece depósitos, saques ou transferências."
+        },
         {
           "title": "Guia de leitura",
           "body": "Saldo é o valor registrado; extrato lista os movimentos; conciliação compara os dois. Esta área não aceita depósitos nem saques."
@@ -148,6 +176,10 @@
       ],
       "editorial": [
         {
+          "title": "CADERNO DE JOGADAS",
+          "body": "Compare avanço, proteção e controle de espaço. Cada escolha é uma maneira de pensar a partida; a vitrine não registra resultados."
+        },
+        {
           "title": "Desafio de estratégia",
           "body": "Antes de confirmar uma jogada, compare duas opções: qual protege melhor sua posição e qual abre mais espaço?"
         },
@@ -168,6 +200,10 @@
       ],
       "editorial": [
         {
+          "title": "CADERNO DO JARDIM",
+          "body": "Na aventura, abelhas têm habilidades diferentes. O jardim é o ponto de coleta; a Colmeia é a chegada segura da missão."
+        },
+        {
           "title": "Missão do primeiro voo",
           "body": "Escolha sua abelha, recolha pólen, desvie das vespas e volte à Colmeia. No celular, use os controles na tela."
         },
@@ -187,6 +223,10 @@
         }
       ],
       "editorial": [
+        {
+          "title": "GLOSSÁRIO DA COLMEIA",
+          "body": "Enxame é um conjunto de unidades. Ponto visível é o que o navegador desenha. Unidade lógica pode estar representada nos dados sem aparecer como um ponto separado."
+        },
         {
           "title": "Três perguntas para começar",
           "body": "Pergunte para que serve a NANOBEE, qual a diferença entre um ponto visível e uma unidade lógica e de onde saiu o dado que ela citou."
