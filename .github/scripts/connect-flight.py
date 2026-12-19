@@ -46,10 +46,17 @@ rules = {
 for path in base.rglob('*.html'):
     if path.is_symlink() or not path.is_file(): continue
     rel = path.relative_to(base)
-    if not ('BEE-GRUPOS' in rel.parts or 'CRYPY-BEE' in rel.parts or
-            re.fullmatch(r'GRUPO[0-9].*\.html',path.name) or str(rel)=='home.html'): continue
+    flight_target = ('BEE-GRUPOS' in rel.parts or 'CRYPY-BEE' in rel.parts or
+                     re.fullmatch(r'GRUPO[0-9].*\.html', path.name) or str(rel) == 'home.html')
+    connectivity_target = flight_target or any('CHATBOOT' in part.upper() or 'CHATBOT' in part.upper() for part in rel.parts[:-1])
+    if not connectivity_target: continue
     raw = path.read_bytes()
-    if b'data-crypy-flight=' in raw or b'</head>' not in raw: continue
+    if b'</head>' not in raw: continue
+    if b'/CRYPY-5G/crypy-5g-client.js' not in raw:
+        raw = raw.replace(b'</head>', b'<script defer src="/web3.1/CRYPY-5G/crypy-5g-client.js?v=2" data-crypy-connectivity="1"></script></head>', 1)
+        path.write_bytes(raw)
+        print('connectivity', rel)
+    if not flight_target or b'data-crypy-flight=' in raw: continue
     mode = 'receive'
     if path.name in rules:
         old, new = (v.encode() for v in rules[path.name])

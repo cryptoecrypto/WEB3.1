@@ -14,6 +14,84 @@
   var stopped = false;
   var listeners = [];
 
+  // A small real HTTPS round trip to the existing central clock. No credentials,
+  // no user data, no AI inference and no background probes.
+  var BABY_PULSE = 'https://baby-site-auth-production.up.railway.app/api/neural/v1/pulse';
+  var PROBE_TTL = 60000;
+  var lastProbe = null, activeProbe = null, sharedChannel = null;
+  try { if (typeof global.BroadcastChannel === 'function') sharedChannel = new global.BroadcastChannel('crypy-connectivity-v1'); } catch (_) {}
+  function recentProbe() {
+    return lastProbe && Date.now() - lastProbe.checkedAt <= PROBE_TTL && navigator.onLine !== false ? Object.assign({}, lastProbe) : null;
+  }
+  function nonce16() {
+    var bytes = new Uint8Array(16);
+    global.crypto.getRandomValues(bytes);
+    return Array.from(bytes, function (byte) { return byte.toString(16).padStart(2, '0'); }).join('');
+  }
+  function publishProbe(result) {
+    lastProbe = result;
+    publish();
+    if (result.ok && sharedChannel) {
+      try { sharedChannel.postMessage({ type: 'receipt', result: result }); } catch (_) {}
+    }
+    return result;
+  }
+  if (sharedChannel) {
+    sharedChannel.onmessage = function (event) {
+      var message = event.data, r = message && message.result;
+      if (message && message.type === 'request') {
+        var current = recentProbe();
+        if (current && current.ok && current.source === 'direct') {
+          try { sharedChannel.postMessage({ type: 'receipt', result: current }); } catch (_) {}
+        }
+        return;
+      }
+      if (!message || message.type !== 'receipt' || !r || r.ok !== true || r.source !== 'direct' ||
+          !/^[0-9a-f]{32}$/.test(r.nonce) || r.payloadBytes !== 16 || !Number.isFinite(r.roundTripMs) ||
+          r.roundTripMs < 0 || r.roundTripMs > 30000 || !Number.isFinite(r.serverTimeMs) ||
+          !Number.isFinite(r.checkedAt) || Math.abs(Date.now() - r.checkedAt) > PROBE_TTL ||
+          (lastProbe && lastProbe.checkedAt >= r.checkedAt) || navigator.onLine === false) return;
+      lastProbe = { ok:true, source:'shared-tab', nonce:r.nonce, payloadBytes:16,
+        responseBytes:Number.isSafeInteger(r.responseBytes) && r.responseBytes >= 0 ? Math.min(r.responseBytes,4096) : null,
+        roundTripMs:r.roundTripMs, serverTimeMs:r.serverTimeMs, checkedAt:r.checkedAt, radioVerified:false };
+      publish();
+    };
+    try { sharedChannel.postMessage({ type:'request' }); } catch (_) {}
+  }
+  function testBaby() {
+    if (activeProbe) return activeProbe;
+    activeProbe = (async function () {
+      var abort = null, timer = null;
+      try {
+        if (navigator.onLine === false) throw new Error('OFFLINE');
+        if (!global.crypto || !global.crypto.getRandomValues) throw new Error('SECURE_CONTEXT_REQUIRED');
+        var nonce = nonce16();
+        var started = global.performance.now();
+        abort = new AbortController();
+        timer = setTimeout(function () { abort.abort(); }, 10000);
+        var response = await global.fetch(BABY_PULSE + '?probe=' + nonce, {
+          method:'GET', credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:abort.signal
+        });
+        if (!response.ok) throw new Error('HTTP_' + response.status);
+        var raw = await response.text();
+        var data = JSON.parse(raw), receipt = data && data.probe;
+        if (data.schema !== 'crypy.neural.pulse.v1' || !Number.isFinite(data.serverTimeMs) || data.bpm !== 72 ||
+            !receipt || receipt.schema !== 'crypy.connectivity.v1' || receipt.nonce !== nonce ||
+            receipt.received !== true || receipt.payloadBytes !== 16 || receipt.transport !== 'https' || receipt.radioVerified !== false) throw new Error('INVALID_RECEIPT');
+        if (navigator.onLine === false) throw new Error('OFFLINE');
+        return publishProbe({ ok:true, source:'direct', nonce:nonce, payloadBytes:16,
+          responseBytes:new TextEncoder().encode(raw).length, roundTripMs:Math.round(global.performance.now()-started),
+          serverTimeMs:data.serverTimeMs, checkedAt:Date.now(), radioVerified:false });
+      } catch (error) {
+        var code = error && error.message;
+        if (!/^(OFFLINE|SECURE_CONTEXT_REQUIRED|HTTP_\d{3}|INVALID_RECEIPT)$/.test(code || '')) code = abort && abort.signal.aborted ? 'TIMEOUT' : 'NETWORK_ERROR';
+        return publishProbe({ ok:false, source:'direct', code:code, checkedAt:Date.now(), radioVerified:false });
+      } finally { clearTimeout(timer); }
+    })();
+    activeProbe.finally(function () { activeProbe = null; });
+    return activeProbe;
+  }
+
   function snapshot() {
     var online = navigator.onLine !== false;
     return {
@@ -23,7 +101,9 @@
       rttMs: connection && Number.isFinite(connection.rtt) ? connection.rtt : null,
       saveData: !!(connection && connection.saveData),
       transport: socket && socket.readyState === WebSocket.OPEN ? "edge-websocket" : "browser-network",
-      observedAt: new Date().toISOString()
+      observedAt: new Date().toISOString(),
+      probe: recentProbe(),
+      radioVerified: false
     };
   }
 
@@ -87,14 +167,16 @@
     return function () { listeners = listeners.filter(function (item) { return item !== fn; }); };
   }
 
-  global.addEventListener("online", publish);
-  global.addEventListener("offline", publish);
-  if (connection && connection.addEventListener) connection.addEventListener("change", publish);
+  function networkChanged() { lastProbe = null; publish(); }
+  global.addEventListener("online", networkChanged);
+  global.addEventListener("offline", networkChanged);
+  if (connection && connection.addEventListener) connection.addEventListener("change", networkChanged);
 
   global.Crpy5G = Object.freeze({
     start: start,
     stop: stop,
     snapshot: snapshot,
+    testBaby: testBaby,
     subscribe: subscribe,
     send: function (payload) {
       if (!socket || socket.readyState !== WebSocket.OPEN) return false;
