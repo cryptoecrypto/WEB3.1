@@ -260,7 +260,95 @@ def collapse_rgb_defaults(src, newline):
     panel.classList.add('mobile-collapsed');""").replace("\n",newline))
     return src
 
+
+# Only the purple ♾️ CRYPY menu inside the public Esquadrão page.
+ESQUADRAO_SHORTCUTS = {
+    "HOME": "home.html",
+    "CRYPY INFINYT": "index5.html",
+    "NFT-COLLECTION": "index4.html",
+    "ESQUADRÃO DAS CORES": "web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+    "CRYPY ACADEMY-WEB3.1": "web3.1/CRYPY-ACADEMY/academia.html",
+    "BIOGRAFIA": "web3.1/BIOGRAFIA/BIOGRAFIA.html",
+    "MUSEU DIGITAL": "web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+    "ART-FIGURE / MARKETPLACE": "web3.1/ART-FIGURE-MARKETPLACE/ART -FIGURE-ESQUADÃO SENTINELA.html",
+    "CRYPY GAMES-DESAFIO": "web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+    "SOCIAL-CRYPYKUT": "web3.1/SOCIAL/01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html",
+    "BABY I.A.": "web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html",
+    "CRYPY COIN": "web3.1/CRYPY-COIN/Crypy-Coin.html",
+    "WHITE PAPER": "web3.1/WHITEPAPER/WHITEPAPER.html",
+    "CONTATO": "web3.1/CONTATO/CONTATO.html"
+}
+
+def keyword(value):
+    return "".join(c for c in unicodedata.normalize("NFKD", value.casefold())
+                   if c.isascii() and c.isalnum())
+
+def rewrite_esquadrao_menu(source):
+    by_keyword = {keyword(label): "/" + quote(route, safe="/")
+                  for label, route in ESQUADRAO_SHORTCUTS.items()}
+    expected = set(by_keyword)
+
+    def nav(match):
+        seen = set()
+        def anchor(link):
+            attrs, label = link.groups()
+            key = keyword(label)
+            if key not in by_keyword or key in seen:
+                raise SystemExit("Botão inesperado ou repetido no menu roxo: " + label)
+            seen.add(key)
+            attrs, count = re.subn(r'\bhref="[^"]*"', 'href="' + by_keyword[key] + '"', attrs)
+            if count != 1:
+                raise SystemExit("Link estático ausente no menu roxo: " + label)
+            if key == "home":
+                attrs += ' target="_top"'
+            return '<a' + attrs + '>' + label + '</a>'
+        body = re.sub(r'<a( [^>]*?)>([^<]+)</a>', anchor, match[2])
+        if seen != expected:
+            raise SystemExit("Lista de botões do menu roxo mudou.")
+        return match[1] + body + '</nav>'
+
+    source, count = re.subn(r'(<nav class="crypy-menu-novo (?:superior|inferior)">)(.*?)</nav>',
+                            nav, source, flags=re.S)
+    if count != 2:
+        raise SystemExit("Menus roxos superior e inferior não encontrados.")
+
+    def generated(match):
+        seen = set()
+        def entry(item):
+            label, href, css = item.groups()
+            key = keyword(label)
+            if key not in by_keyword or key in seen:
+                raise SystemExit("Atalho inesperado no gerador do menu roxo: " + label)
+            seen.add(key)
+            return "['" + label + "','" + by_keyword[key] + "','" + css + "']"
+        block = re.sub(r"\['([^']+)','([^']+)','([^']*)'\]", entry, match[2])
+        if seen != expected:
+            raise SystemExit("Lista de atalhos do gerador do menu roxo mudou.")
+        tail = once(match[3], "a.href = corrige2(href); a.textContent = txt; if(cls) a.className = cls;",
+                    "a.href = corrige2(href); a.textContent = txt; if(cls) a.className = cls; if(cls==='home') a.target='_top';")
+        return match[1] + block + tail
+
+    source, count = re.subn(r'(<script id="crypy-integracao-total">\s*\(\(\)=>\{\s*[^\n]*\n\s*const MENU = \[)(.*?)(\];.*?</script>)',
+                            generated, source, flags=re.S)
+    if count != 1:
+        raise SystemExit("Gerador do menu roxo não encontrado.")
+    return source
+
+def prepare_esquadrao_menu(page):
+    with page.open(encoding="utf-8", newline="") as handle:
+        source = handle.read()
+    page.write_bytes(rewrite_esquadrao_menu(source).encode("utf-8"))
+
+def verify_esquadrao_routes(site):
+    # At this step the workflow has not copied the generated index to /home.html yet.
+    for route in ESQUADRAO_SHORTCUTS.values():
+        path = site / ("index.html" if route == "home.html" else route)
+        if not path.is_file() or not path.stat().st_size:
+            raise SystemExit("Destino público ausente no menu roxo: " + route)
+
+
 def prepare(root, home):
+    prepare_esquadrao_menu(root / "index2.html")
     with home.open(encoding="utf-8", newline="") as f:
         source = f.read()
     if '\r\n' in source:
@@ -338,6 +426,7 @@ mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
     print("Rotas RGB únicas:", len(data["routes"]))
 
 def verify(site):
+    verify_esquadrao_routes(site)
     source = (site / "index.html").read_text()
     data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
     if data["items"]["green"]["baby"] != [[[], label, route] for route, label in BABY_LINKS.items()]:
