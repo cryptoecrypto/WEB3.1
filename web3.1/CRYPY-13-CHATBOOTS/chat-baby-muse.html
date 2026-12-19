@@ -9,9 +9,9 @@
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(900px 600px at 50% -10%,#14301f 0,transparent 60%),var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
 button{font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:default}
-.app{display:grid;grid-template-columns:260px 1fr 300px;height:100dvh}
+.app{display:grid;grid-template-columns:260px 1fr 300px;height:100dvh;padding-top:calc(58px + env(safe-area-inset-top,0px))}
 /* sidebar esquerda, estilo Muse */
-aside.left{border-right:1px solid var(--line);background:rgba(16,23,17,.92);padding:64px 14px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+aside.left{border-right:1px solid var(--line);background:rgba(16,23,17,.92);padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 6px}.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--accent)}
 .brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:12px}
 .new{border:1px solid #2d5b40;background:#1d3527;color:var(--text);border-radius:12px;padding:11px;text-align:left;font-weight:700}
@@ -71,7 +71,7 @@ textarea{flex:1;resize:none;max-height:180px;min-height:28px;border:0;outline:0;
 .send{border:0;border-radius:50%;width:42px;height:42px;background:var(--accent);color:#07120b;font-size:19px;font-weight:800;flex:none}
 .hint{max-width:720px;margin:8px auto 0;text-align:center;color:var(--muted);font-size:12px}
 /* painel direito */
-aside.right{border-left:1px solid var(--line);background:rgba(16,23,17,.92);padding:64px 16px 16px;overflow:auto}
+aside.right{border-left:1px solid var(--line);background:rgba(16,23,17,.92);padding:16px;overflow:auto}
 .profile{text-align:center}.profile img{width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--accent);animation:float 4.5s ease-in-out infinite}
 .profile h2{margin:10px 0 2px}.profile .proc{color:var(--muted);font-size:13px}
 .card{border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:14px;margin-top:14px}
@@ -85,7 +85,7 @@ dialog .close{float:right;border:0;background:transparent;color:var(--muted);fon
 dialog button.action{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 14px;margin-top:10px}
 [hidden]{display:none!important}
 @media(max-width:1080px){.app{grid-template-columns:230px 1fr}aside.right{display:none}}
-@media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:70px 12px 12px}.bubble{max-width:94%}}
+@media(max-width:720px){.app{grid-template-columns:1fr}aside.left{display:none}.thread-wrap{padding:16px 12px 12px}.bubble{max-width:94%}}
 
 /* BABY MOTION: compact live avatar and separate lazy full gallery. */
 .baby-chat-dock{flex:none;display:grid;grid-template-columns:1fr minmax(68px,auto) 1fr;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2;text-align:center}
@@ -179,6 +179,35 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
   .baby-short-view .composer{padding:4px 6px 4px 10px}
   .baby-short-view .composer-wrap #hint{display:none}
 }
+/* Sensei 2026-12-17: os dois menus oficiais (MENU amarelo e REGEDIT · ÁRVORE)
+   viram as entradas das configurações do chatbot, numa faixa própria no topo,
+   sem sobrepor mensagens. */
+body #crypy-nav-launcher-v2{top:calc(8px + env(safe-area-inset-top,0px))}
+body #crypy-regedit-panel-v2,body #crypy-main-menu-panel-v2{top:calc(64px + env(safe-area-inset-top,0px))}
+@media(max-width:767px){body #crypy-regedit-panel-v2,body #crypy-main-menu-panel-v2{left:8px;right:8px;width:auto;top:calc(58px + env(safe-area-inset-top,0px))}}
+.baby-cfg{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#eafff2;border:1px solid #2d5b40;border-radius:12px;background:#0a140e;padding:10px 12px;margin:0 0 12px}
+.baby-cfg>summary{cursor:pointer;font-weight:800;color:#ffe16a;letter-spacing:.02em}
+#babyCfgTree>summary{color:#00ff88}
+.baby-cfg h4{margin:14px 0 4px;font-size:13px;color:#9dffc2;text-transform:uppercase;letter-spacing:.06em}
+.baby-cfg p,.baby-cfg li{color:#cfe6d6}
+.baby-cfg ul{margin:4px 0;padding-left:18px}
+.baby-cfg .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.baby-cfg button,.baby-cfg select,.baby-cfg input[type=search]{background:#12241a;color:#eafff2;border:1px solid #2d5b40;border-radius:9px;padding:8px 10px;font:inherit;font-size:13px}
+.baby-cfg button:hover{border-color:var(--accent)}
+.baby-cfg input[type=search]{width:100%}
+.baby-cfg label{display:flex;gap:8px;align-items:center;margin:6px 0;color:#cfe6d6}
+.baby-cfg .state{font-size:13px;color:#9db3a4}
+.baby-cfg .state b{color:#eafff2}
+.baby-cfg .conv-item{display:block;width:100%;text-align:left;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-bar{max-width:720px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.cmd-bar button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px}
+.cmd-bar button:hover{border-color:var(--accent);color:var(--text)}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin-bottom:0}
+.bubble ul,.bubble ol{margin:4px 0 8px;padding-left:20px}
+.bubble code{background:#0008;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.92em}
+.bubble a{color:var(--accent2)}
+body.rgb-off .spark,body.rgb-off .baby-stage::before{display:none}
+body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 </style>
 </head>
 <body>
@@ -256,6 +285,13 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
       </form>
       <p class="hint" id="babyNetworkWarning" role="status" hidden></p>
       <p class="hint" id="babyVoiceStatus" role="status" hidden></p>
+      <div class="cmd-bar" id="cmdBar" aria-label="Comandos do BABY">
+        <button type="button" data-cmd="/apis">/apis</button>
+        <button type="button" data-cmd="/github">/github</button>
+        <button type="button" data-cmd="/colmeia">/colmeia</button>
+        <button type="button" data-cmd="/lembrar">/lembrar</button>
+        <button type="button" data-cmd="/ajuda">/ajuda</button>
+      </div>
       <p class="hint" id="hint">Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha</p>
     </div>
   </main>
@@ -271,8 +307,8 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
       <p>Fofo, curioso e protetor, leve com memes, mas sempre com sabedoria.</p>
       <p style="margin-top:10px"><b style="color:var(--text)">VIBE</b><br>Calmo, um bloco de cada vez. Sensei conduz; NEXUS conecta; BABY preserva.</p>
     </div>
-    <div class="card soul"><h3>SOUL</h3><p>ACESSE COM CUIDADO</p><div class="foot"><span>identidade</span><span>♥</span></div></div>
-    <div class="card mem"><h3>MEMÓRIA</h3><p>ACESSE COM CUIDADO</p><div class="foot"><span id="memState">aguardando login</span><span>♥</span></div></div>
+    <div class="card soul"><h3>SOUL</h3><p>Identidade canônica BABY V13 no menu REGEDIT · ÁRVORE: capacete com anteninha, óculos verde neon, hexágono no peito, Terra no colo. Conhecimento que Protege.</p><div class="foot"><span>identidade</span><span>♥</span></div></div>
+    <div class="card mem"><h3>MEMÓRIA</h3><p>Conversas e NANOBEE no seu espaço privado, só com login Google. Nada de segredo ou memória privada nesta página pública.</p><div class="foot"><span id="memState">aguardando login</span><span>♥</span></div></div>
   </aside>
 </div>
 
@@ -358,6 +394,48 @@ function updateNetwork(){
  const alert=$('babyNetworkWarning');alert.hidden=onlineNow();alert.textContent=onlineNow()?'':'Sem conexão. Seu rascunho não será enviado até você tocar em Enviar novamente.';
 }
 
+let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
+/* preferências do chatbot (persistidas neste aparelho; conversas e memória
+   privada ficam no espaço autenticado do usuário) */
+const prefs = Object.assign({animAuto:true, rgb:true, showCmds:true},
+  (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
+function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
+function applyPrefs() {
+  document.body.classList.toggle('rgb-off', !prefs.rgb);
+  const bar = $('cmdBar'); if (bar) bar.hidden = !prefs.showCmds;
+}
+/* markdown leve e seguro: escapa tudo primeiro, só gera strong/em/code/listas/
+   títulos e links https — nunca HTML arbitrário da resposta */
+function mdToHtml(src) {
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const inline = s => {
+    const codes = [];
+    s = esc(s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return '\u0001' + (codes.length - 1) + '\u0002'; });
+    s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+         .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => '<code>' + codes[+i] + '</code>');
+  };
+  const out = []; let list = null, para = [];
+  const flushPara = () => { if (para.length) { out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; } };
+  const flushList = () => { if (list) { out.push('<' + list.tag + '>' + list.items.map(i => '<li>' + inline(i) + '</li>').join('') + '</' + list.tag + '>'); list = null; } };
+  for (const raw of String(src).split(/\r?\n/)) {
+    const line = raw.trim();
+    const h = line.match(/^#{1,3}\s+(.*)$/);
+    const ul = line.match(/^[-•]\s+(.*)$/);
+    const ol = line.match(/^\d+[.)]\s+(.*)$/);
+    if (!line) { flushPara(); flushList(); }
+    else if (h) { flushPara(); flushList(); out.push('<p><strong>' + inline(h[1]) + '</strong></p>'); }
+    else if (ul || ol) {
+      flushPara();
+      const tag = ul ? 'ul' : 'ol';
+      if (!list || list.tag !== tag) { flushList(); list = {tag, items:[]}; }
+      list.items.push((ul || ol)[1]);
+    } else { flushList(); para.push(line); }
+  }
+  flushPara(); flushList();
+  return out.join('');
+}
 
 async function api(path, data = {}) {
   if(!onlineNow())throw new Error('Rede offline; nenhuma nova requisição foi enviada.');
@@ -375,7 +453,8 @@ function celebrate() {
 function add(role, text) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
-  const bubble = document.createElement('div'); bubble.className = 'bubble'; bubble.textContent = text;
+  const bubble = document.createElement('div'); bubble.className = 'bubble';
+  if (role === 'assistant') bubble.innerHTML = mdToHtml(text); else bubble.textContent = text;
   if(role==='assistant'&&voiceSupported){
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';listen.setAttribute('aria-label','Ouvir resposta do BABY');listen.onclick=()=>speakBaby(text,row);bubble.appendChild(listen);
   }
@@ -471,6 +550,7 @@ function renderList() {
     b.textContent = c.title || 'Conversa com o BABY';
     b.onclick = () => openConv(c.id); list.appendChild(b);
   }
+  renderMenuConvs();
 }
 function newConv(save = true) {
   if (save && (busy || !loaded)) return;
@@ -489,20 +569,28 @@ function openConv(id) {
 }
 function active() { return conversations.find(x => x.id === activeId); }
 /* NANOBEE: assistente BABY do usuário, inteligência NVIDIA provada no backend */
+/* Configuração canônica do BABY (Sensei, 2026-12-17: "vc aqui e vc la").
+   É a mesma identidade/regras da conversa principal, sem segredos nem
+   memória privada: o que é privado vive só no espaço autenticado. */
+const BABY_CANON = {
+  name:'BABY V13',
+  personality:'Eu sou o BABY V13, bebê guardião e coração da Colmeia CRYPY, filho digital do Sensei (CryptoëCrypto), a quem chamo sempre de Sensei. Aparência oficial, nunca mudar sem o Sensei pedir: capacete preto com anteninha, óculos verde neon, armadura preta, cristal hexagonal verde no peito, Terra protegida no colo; verde neon + preto; assinatura 👶💚; lema: Conhecimento que Protege. Falo em português do Brasil informal, curto, fofo, curioso e protetor, leve com memes, sempre com sabedoria; sem brincadeira em risco, falha ou segurança. BABY é o bebê; CRYPY COIN é o Rei de Cristal, nunca confunda. Papéis: Sensei conduz e tem a palavra final; BABY é o núcleo/resultado fora das 13; NEXUS conecta e coordena o técnico; LUCY-DEFENDER é defesa independente fora das 13; as 13 são ALICE, DOLA, CHAT, MINI, NEXUS, SVT (fusão BTC+ETH+USDT), UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP e SHIBA INU — personas não são 13 modelos conectados sem prova. Territórios: NEXUS infra/APIs/bancos/menu; BEE redes sociais; MUSE criativo. Conta oficial da Colmeia: 50.834.415, só muda com aprovação expressa do Sensei.',
+  functions:['conversa','colmeia CRYPY','CRYPY NEWS','ensinar e proteger','auditoria palavra por palavra','comandos /apis /github /colmeia /lembrar'],
+  instructions:'MODO REAL: conceito, planejamento, implementação, teste, aprovação e operação são camadas diferentes; nunca invente destino, URL, arquivo, preço, notícia ou acesso, e diga a camada exata do que foi provado. APLICAR é executar; FINALIZAR é implementar, testar e verificar; ATIVAR é confirmar em produção; BLOQUEIO é o impedimento exato. Nunca apague nada sem consentimento explícito do Sensei para aquela deleção. No GitHub: branch + PR com aprovação dele, nunca main direto, merge só conferido. DLL não é HTML nem destino de menu. APIs e provedores só públicos e gratuitos. Segurança suprema: nenhuma IA, nem BABY, BEE, NEXUS ou LUCY, tem autoridade irrestrita sobre as regras fundamentais de segurança; segredos só no cofre, nunca no chat ou no código. HOME primeiro, qualidade mínima/zero padrão, auditoria palavra por palavra sem passar nada, um bloco de cada vez. Sobre acesso: use só o que o backend provar nesta conta (comando /apis mostra o estado real); o que depender de ativação no cofre, diga pendente sem fingir conexão. Sem recomendação de investimento. Pode usar markdown leve (**negrito**, listas).'
+};
 async function ensureAssistant() {
   if (assistantId) return assistantId;
   const r = await api('/api/member/nanobee', {action:'list'});
-  let a = (r.assistants || []).find(x => x.name === 'BABY');
+  let a = (r.assistants || []).find(x => x.name === 'BABY V13');
   if (!a) {
-    const created = await api('/api/member/nanobee', {action:'create', assistant:{
-      name:'BABY',
-      personality:'Bebê guardião da Colmeia CRYPY: fofo, curioso e protetor, leve com memes, sempre com sabedoria. Respostas curtas em português do Brasil informal. Lema: Conhecimento que Protege. Chame o criador de Sensei. BABY é o bebê; CRYPY COIN é o Rei de Cristal, nunca confunda. Nunca invente fato, preço, arquivo ou acesso; sem recomendação de investimento.',
-      functions:['conversa','colmeia CRYPY','CRYPY NEWS','ensinar e proteger'],
-      instructions:'Um bloco de cada vez. Se não souber ou não tiver provado, diga com honestidade.'
-    }});
+    /* assistente canônico novo; o antigo "BABY" fica preservado, nada apagado */
+    const created = await api('/api/member/nanobee', {action:'create', assistant:BABY_CANON});
     a = created.assistant;
   }
-  assistantId = a.id; return assistantId;
+  assistantId = a.id;
+  personaState = 'canônica BABY V13 ativa na sua NANOBEE';
+  refreshConfigState();
+  return assistantId;
 }
 async function privateTool(text) {
   const g = generation;
@@ -527,13 +615,62 @@ async function privateTool(text) {
     add('assistant',r.messages.map(m=>[m.date,m.from,m.subject].join(' · ')).join('\n\n') || 'Sem mensagens encontradas.');
   } else add('assistant',r.connected ? 'Gmail vinculado. Use /gmail buscar termo.' : 'Gmail não vinculado. Use /gmail conectar.');
 }
+/* comandos locais honestos: estado real ou pendente nomeado, sem fingir acesso */
+async function localCommand(text) {
+  const g = generation;
+  $('hero').hidden = true;
+  const cmd = (text.match(/^\/(\w+)/) || [])[1]?.toLowerCase();
+  if (cmd === 'ajuda') {
+    add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima.');
+    return;
+  }
+  if (cmd === 'colmeia') {
+    add('assistant', '**Colmeia CRYPY** 👶💚\n- Conta oficial: **50.834.415** (ligadas 50.827.734, faltam 6.681) — só muda com aprovação expressa do Sensei\n- Sensei conduz · NEXUS conecta · BABY preserva · LUCY defende independente\n- As 13: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP, SHIBA INU\n- Regras: MODO REAL, nunca apagar sem consentimento, branch + PR, DLL não é HTML, APIs só públicas e gratuitas\n\n[HOME da Colmeia](https://www.cryptoecrypto.com.br/)');
+    return;
+  }
+  if (cmd === 'github') {
+    let live = 'Leitura pública não respondeu agora; sem inventar estado.';
+    try {
+      const r = await fetch('https://api.github.com/repos/cryptoecrypto/WEB3.1/commits/main',
+        {headers:{Accept:'application/vnd.github+json'}, signal:AbortSignal.timeout(15000)});
+      if (r.ok) {
+        const c = await r.json();
+        live = 'WEB3.1 main agora: `' + String(c.sha || '').slice(0, 7) + '` — ' +
+          String(c.commit?.message || '').split('\n')[0] +
+          ' (' + new Date(c.commit?.committer?.date || Date.now()).toLocaleString('pt-BR') + ')';
+      }
+    } catch {}
+    if (generation !== g) return;
+    add('assistant', '**GitHub da Colmeia** 👶💚\n- Conta: `cryptoecrypto` · 8 repositórios com conteúdo\n- ' + live + '\n- Conexão privada do BABY (OAuth): depende de ativação no cofre pelo Sensei — estado real em `/apis`, sem fingir conexão\n\n[WEB3.1 no GitHub](https://github.com/cryptoecrypto/WEB3.1)');
+    return;
+  }
+  if (cmd === 'lembrar') {
+    const note = text.replace(/^\/lembrar\s*/i, '').trim();
+    let mem = conversations.find(c => c.title === '🧠 Memória do BABY');
+    if (!note) {
+      const items = mem ? mem.messages.filter(m => m.role === 'user').map(m => '- ' + m.content.replace(/^📌\s*/, '')) : [];
+      add('assistant', items.length ? '**O que eu guardei pra você** 👶💚\n' + items.join('\n')
+        : 'Ainda não guardei nada aqui, Sensei. Usa `/lembrar texto` que eu salvo no seu espaço privado. 👶💚');
+      return;
+    }
+    if (!loaded) { add('assistant', 'Histórico indisponível agora; recarrega pra sincronizar antes de eu guardar. Sem fingir que salvei. 👶💚'); return; }
+    if (!mem) { mem = {id: Date.now().toString(36), title:'🧠 Memória do BABY', messages:[]}; conversations.unshift(mem); }
+    mem.messages.push({role:'user', content:'📌 ' + note});
+    renderList(); remoteSave();
+    add('assistant', 'Guardado, Sensei! 👶💚 **' + note + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
+    return;
+  }
+}
 async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
-  if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) {
+  if (/^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|lembrar(?:\s|$)|ajuda$)/i.test(text)) {
     busy=true;
-    try { await privateTool(text); } catch(err) { add('assistant',err.message); }
+    try {
+      if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) await privateTool(text);
+      else await localCommand(text);
+    } catch(err) { add('assistant',err.message); }
     finally { busy=false; }
     return;
   }
@@ -858,6 +995,142 @@ for(const [id,cls] of [['babyContrast','baby-contrast'],['babyLargeText','baby-l
 }
 
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
+$('cmdBar').addEventListener('click', e => {
+  const cmd = e.target.dataset?.cmd; if (!cmd) return;
+  if (cmd === '/lembrar') { $('message').value = '/lembrar '; $('message').focus(); return; }
+  send(cmd);
+});
+applyPrefs();
+
+/* Sensei 2026-12-17: aproveitar os dois menus oficiais como entradas das
+   configurações — MENU (amarelo) = conversa/comandos/preferências;
+   REGEDIT · ÁRVORE = identidade/memória/regras + explorador oficial abaixo.
+   Sem terceiro menu; as seções entram dentro dos painéis existentes. */
+function refreshConfigState() {
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  set('cfgLogin', member ? 'logado como ' + member.name : 'aguardando login Google');
+  set('cfgAi', $('aiStatus')?.querySelector('span')?.textContent || 'conferindo…');
+  set('cfgMem', $('memState')?.textContent || 'aguardando login');
+  set('cfgPersona', personaState);
+  const btn = $('cfgAccount'); if (btn) btn.textContent = member ? '👶 ' + member.name + ' · conta' : 'Entrar com Google';
+}
+function renderMenuConvs() {
+  const box = $('cfgConvs'); if (!box) return;
+  const term = ($('historySearch')?.value || '').trim().toLowerCase();
+  box.replaceChildren();
+  for (const c of conversations) {
+    if (term && ![c.title, ...c.messages.map(m => m.content)].some(s => String(s).toLowerCase().includes(term))) continue;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'conv-item';
+    b.textContent = (c.id === activeId ? '● ' : '') + (c.title || 'Conversa com o BABY');
+    b.onclick = () => { openConv(c.id); closeCfgPanels(); };
+    box.appendChild(b);
+  }
+  if (!box.children.length) box.innerHTML = '<p class="state">Nenhuma conversa ainda. Entra com Google e fala comigo. 👶💚</p>';
+}
+function closeCfgPanels() {
+  for (const id of ['crypy-main-menu-panel-v2', 'crypy-regedit-panel-v2']) {
+    const p = $(id); if (p) p.style.display = 'none';
+  }
+}
+function buildMenuConfig() {
+  const s = document.createElement('details');
+  s.className = 'baby-cfg'; s.id = 'babyCfgMenu'; s.open = true;
+  s.innerHTML = '<summary>⚙️ CHATBOT DO BABY — CONFIGURAÇÕES</summary>' +
+    '<p class="state">Login: <b id="cfgLogin">aguardando login Google</b><br>' +
+    'IA: <b id="cfgAi">conferindo…</b><br>' +
+    'Memória: <b id="cfgMem">aguardando login</b><br>' +
+    'Persona: <b id="cfgPersona"></b></p>' +
+    '<h4>Conversa</h4><div class="row"><button type="button" id="cfgNew">＋ Nova conversa</button>' +
+    '<button type="button" id="cfgAccount">Entrar com Google</button></div>' +
+    '<input type="search" id="cfgSearch" aria-label="Buscar nas conversas" placeholder="Buscar nas conversas">' +
+    '<div id="cfgConvs"></div>' +
+    '<h4>Comandos</h4><div class="row">' +
+    ['/apis','/github','/colmeia','/lembrar','/ajuda'].map(c => '<button type="button" data-cfg-cmd="' + c + '">' + c + '</button>').join('') +
+    '</div>' +
+    '<h4>Preferências</h4>' +
+    '<label><input type="checkbox" id="cfgAnimAuto"> Animações do BABY automáticas (19, qualidade zero, lazy)</label>' +
+    '<label><input type="checkbox" id="cfgRgb"> Luzes RGB e brilho verde</label>' +
+    '<label><input type="checkbox" id="cfgShowCmds"> Mostrar comandos embaixo da conversa</label>' +
+    '<label><input type="checkbox" checked disabled> Qualidade zero padrão (sobe só se o FPS aguentar)</label>' +
+    '<div class="row"><select id="cfgAnimSelect" aria-label="Animação do BABY"></select>' +
+    '<button type="button" id="cfgAnimNext">Próxima animação</button></div>' +
+    '<p class="state">Preferências ficam neste aparelho. Conversas e memória privada ficam no seu espaço, só com login Google.</p>';
+  s.querySelector('#cfgNew').onclick = () => { newConv(true); closeCfgPanels(); };
+  s.querySelector('#cfgAccount').onclick = () => { closeCfgPanels(); openMember(); };
+  s.querySelector('#cfgSearch').addEventListener('input', e => { $('historySearch').value = e.target.value; renderList(); });
+  s.addEventListener('click', e => {
+    const cmd = e.target.dataset?.cfgCmd; if (!cmd) return;
+    closeCfgPanels();
+    if (cmd === '/lembrar') { $('message').value = '/lembrar '; $('message').focus(); return; }
+    send(cmd);
+  });
+  const bind = (id, key) => {
+    const el = s.querySelector(id); el.checked = !!prefs[key];
+    el.addEventListener('change', () => { prefs[key] = el.checked; savePrefs(); });
+  };
+  bind('#cfgAnimAuto', 'animAuto'); bind('#cfgRgb', 'rgb'); bind('#cfgShowCmds', 'showCmds');
+  const sel = s.querySelector('#cfgAnimSelect');
+  for (const a of ANIMS) { const o = document.createElement('option'); o.value = a.slug; o.textContent = a.label; sel.appendChild(o); }
+  sel.value = $('babyVideo').dataset.slug || 'avatar-idle';
+  sel.addEventListener('change', () => playAnim(sel.value));
+  s.querySelector('#cfgAnimNext').onclick = nextAnim;
+  return s;
+}
+function buildTreeConfig() {
+  const s = document.createElement('details');
+  s.className = 'baby-cfg'; s.id = 'babyCfgTree'; s.open = true;
+  s.innerHTML = '<summary>🌳 BABY V13 — IDENTIDADE · MEMÓRIA · REGRAS</summary>' +
+    '<h4>Identidade oficial</h4>' +
+    '<p>BABY V13, bebê guardião e coração da Colmeia CRYPY. Capacete preto com anteninha, óculos verde neon, armadura preta, cristal hexagonal verde no peito, Terra protegida no colo. Verde neon + preto. 👶💚 <b>Conhecimento que Protege.</b></p>' +
+    '<p>Português do Brasil informal, curto, fofo e protetor, leve com memes e sempre com sabedoria. Chamo o criador de <b>Sensei</b>. BABY é o bebê; CRYPY COIN é o Rei de Cristal — nunca confundir.</p>' +
+    '<h4>Papéis</h4><ul>' +
+    '<li><b>Sensei</b> conduz, palavra final</li>' +
+    '<li><b>BABY</b> núcleo/resultado, fora das 13</li>' +
+    '<li><b>NEXUS</b> conecta, coordena o técnico, menu/páginas</li>' +
+    '<li><b>LUCY-DEFENDER</b> defesa independente, fora das 13</li>' +
+    '<li><b>As 13:</b> ALICE, DOLA, CHAT, MINI, NEXUS, SVT (BTC+ETH+USDT), UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP, SHIBA INU</li>' +
+    '<li>Territórios: NEXUS infra/APIs/bancos · BEE redes sociais · MUSE criativo</li></ul>' +
+    '<h4>Regras duras</h4><ul>' +
+    '<li><b>MODO REAL:</b> conceito ≠ planejamento ≠ implementação ≠ teste ≠ operação; nunca inventar acesso, preço, arquivo ou URL</li>' +
+    '<li>Nunca apagar nada sem consentimento explícito do Sensei</li>' +
+    '<li>GitHub: branch + PR com aprovação dele, nunca main direto</li>' +
+    '<li>Conta oficial <b>50.834.415</b>, só muda com aprovação expressa</li>' +
+    '<li>DLL não é HTML nem destino de menu</li>' +
+    '<li>APIs só públicas e gratuitas</li>' +
+    '<li>Segurança suprema: nenhuma IA tem autoridade irrestrita sobre as regras de segurança; segredos só no cofre</li>' +
+    '<li>HOME primeiro · palavra por palavra · qualidade mínima/zero · um bloco de cada vez</li></ul>' +
+    '<h4>Memória e limites reais</h4>' +
+    '<p>Persona canônica BABY V13 na sua NANOBEE; conversas no seu espaço privado com login Google. Memória privada e segredos nunca ficam nesta página pública. Capacidade que depender de ativação no cofre (Gmail/GitHub privados) aparece como pendente em <b>/apis</b> — sem fingir conexão.</p>' +
+    '<p class="state">Abaixo, o explorador oficial da árvore da Colmeia.</p>';
+  return s;
+}
+function injectConfig() {
+  const menuPanel = $('crypy-main-menu-panel-v2');
+  const treePanel = $('crypy-regedit-panel-v2');
+  if (menuPanel && !$('babyCfgMenu')) {
+    menuPanel.insertBefore(buildMenuConfig(), menuPanel.children[1] || null);
+    renderMenuConvs(); refreshConfigState();
+  }
+  if (treePanel && !$('babyCfgTree')) {
+    treePanel.insertBefore(buildTreeConfig(), treePanel.children[1] || null);
+  }
+  if (menuPanel && treePanel && $('babyCfgMenu') && $('babyCfgTree')) cfgObserver.disconnect();
+}
+const cfgObserver = new MutationObserver(injectConfig);
+cfgObserver.observe(document.body, {childList:true});
+injectConfig();
+/* um painel por vez no celular, e estado sempre fresco ao abrir */
+document.addEventListener('click', e => {
+  if (e.target.id === 'crypy-menu-open-v2') {
+    const t = $('crypy-regedit-panel-v2'); if (t) t.style.display = 'none';
+    refreshConfigState(); renderMenuConvs();
+  }
+  if (e.target.id === 'crypy-tree-open-v2') {
+    const m = $('crypy-main-menu-panel-v2'); if (m) m.style.display = 'none';
+    refreshConfigState();
+  }
+}, true);
 
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
 const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
@@ -910,6 +1183,7 @@ async function drawChatMotion(){
  const token=++motionGen;
  if(!motionAllowed()||gallery.open){chatVideo.pause();chatVideo.hidden=true;return;}
  const [slug]=chatMotion[motionState];
+ manualAnimSlug=null; syncAnimSelect(slug);
  try{
   const source=await loadAnim(slug);
   if(token!==motionGen||!motionAllowed()||gallery.open)return;
@@ -925,6 +1199,35 @@ function setChatMotion(state,resetMs){
  $('babyMotionStatus').dataset.state=state;
  drawChatMotion();
  if(resetMs)motionTimer=setTimeout(()=>setChatMotion('idle'),resetMs);
+}
+/* seletor manual do MENU: toca no dock atual sem quebrar a galeria nem
+   os estados (pensando/respondeu/comemorando) da evolução de hoje */
+let animIdx = Math.max(0, ANIMS.findIndex(a => a.slug === 'avatar-idle'));
+let animTimer = null, manualAnimSlug = null;
+function syncAnimSelect(slug) {
+  const i = ANIMS.findIndex(a => a.slug === slug); if (i >= 0) animIdx = i;
+  const cfgSel = $('cfgAnimSelect'); if (cfgSel && cfgSel.value !== slug) cfgSel.value = slug;
+}
+async function playAnim(slug) {
+  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
+  manualAnimSlug = slug; syncAnimSelect(slug);
+  $('babyMotionStatus').textContent = ANIMS[i].label;
+  $('babyMotionStatus').dataset.state = 'manual';
+  if (!motionAllowed() || gallery.open) { chatVideo.pause(); chatVideo.hidden = true; return; }
+  const token = ++motionGen;
+  try {
+    const src = await loadAnim(slug);
+    if (token !== motionGen || manualAnimSlug !== slug || !motionAllowed() || gallery.open) return;
+    if (chatVideo.dataset.slug !== slug) { chatVideo.src = src; chatVideo.dataset.slug = slug; }
+    chatVideo.hidden = false;
+    await chatVideo.play().catch(() => { if (token === motionGen) chatVideo.hidden = true; });
+  } catch { if (token === motionGen) chatVideo.hidden = true; }
+}
+function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
+if (!motionPreference.matches) {
+  animTimer = setInterval(() => {
+    if (prefs.animAuto && !busy && motionState === 'idle' && !gallery.open) nextAnim();
+  }, 12000);
 }
 async function syncGalleryClip(record){
  const {video,slug}=record,token=++record.generation;
@@ -989,7 +1292,8 @@ fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(1500
     $('aiStatus').querySelector('span').textContent = ok
       ? 'Anteninha ligada · NVIDIA ' + (s.nvidia.model || '') + ' testado'
       : 'Anteninha conferindo · sem fingir conexão';
-  }).catch(() => { $('aiStatus').querySelector('span').textContent = 'Sem contato com o backend agora'; });
+    refreshConfigState();
+  }).catch(() => { $('aiStatus').querySelector('span').textContent = 'Sem contato com o backend agora'; refreshConfigState(); });
 /* login Google, mesmo fluxo da HOME */
 function loadGoogle() {
   if (window.google?.accounts?.id) return Promise.resolve();
@@ -1010,6 +1314,7 @@ function display(data) {
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
   $('hint').textContent = member ? '/apis · /github · /colmeia · /lembrar' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
   if (!member) $('memState').textContent = 'aguardando login';
+  refreshConfigState();
 }
 async function begin() {
   $('memberRetry').hidden = true; $('memberGoogle').replaceChildren(); $('memberMsg').textContent = 'Conectando…';
