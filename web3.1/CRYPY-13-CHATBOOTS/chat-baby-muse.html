@@ -925,7 +925,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopB
 
 
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null, recognitionApproved = false;
+let recognition = null, recognitionApproved = false, recognitionOnlineApprovedFor = null;
 let recognitionRequest=0;
 function stopBabyMic() {
   recognitionRequest++; const r=recognition; recognition=null;
@@ -934,39 +934,51 @@ function stopBabyMic() {
 }
 $('babyMic').onclick=async()=>{
   if(recognition){stopBabyMic();voiceStatus('Microfone parado.');return;}
-  if(!Recognition){voiceStatus('Ditado local indisponível neste navegador. Nenhum áudio será enviado para fora.');return;}
+  if(!Recognition){voiceStatus('Ditado indisponível neste navegador. Abra o chat completo no Chrome atualizado.');return;}
+  try{if((document.permissionsPolicy||document.featurePolicy)?.allowsFeature('microphone')===false){voiceStatus('Microfone bloqueado no painel. No MENU, abra o chat completo e permita o microfone.');return;}}catch{}
   if(!member){voiceStatus('Entre com Google para conversar por voz.');openMember();return;}
   if(busy){voiceStatus('Aguarde o BABY terminar a resposta.');return;}
-  if(!recognitionApproved){
-    if(!window.confirm('Ativar o ditado exclusivamente local? O BABY não grava nem envia o áudio a outros serviços. O texto reconhecido fica no chat e só segue para a inteligência do BABY quando enviado.'))return;
-    recognitionApproved=true;
-  }
   stopBabyVoice();
   const r=new Recognition();
-  // Se o navegador não permite exigir processamento local, não inicia o microfone.
-  if(!('processLocally' in r)||typeof Recognition.available!=='function'){
-    voiceStatus('O navegador não confirma ditado offline. Microfone bloqueado para proteger sua privacidade.');return;
-  }
-  r.processLocally=true;
-  if(r.processLocally!==true){voiceStatus('Ditado local não confirmado.');return;}
   const startOwner=member.id,startConversation=activeId,request=++recognitionRequest;
-  try {
-    let availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
-    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
-    if(availability==='downloadable'&&typeof Recognition.install==='function'){
-      if(!window.confirm('Baixar o pacote de reconhecimento offline de português? Nenhuma gravação será compartilhada.'))return;
-      if(!await Recognition.install({langs:['pt-BR'],processLocally:true})){voiceStatus('Pacote offline não instalado.');return;}
-      availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+  const current=()=>request===recognitionRequest&&member?.id===startOwner&&activeId===startConversation&&!document.hidden;
+  let local=false;
+  if('processLocally' in r&&typeof Recognition.available==='function'){
+    try{
+      r.processLocally=true;
+      let availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+      if(!current())return;
+      if(availability==='downloadable'&&typeof Recognition.install==='function'){
+        if(window.confirm('Baixar o pacote de reconhecimento offline de português? Nenhuma gravação será compartilhada.')){
+          if(await Recognition.install({langs:['pt-BR'],processLocally:true}))availability=await Recognition.available({langs:['pt-BR'],processLocally:true});
+        }
+      }
+      if(!current())return;
+      local=availability==='available'&&r.processLocally===true;
+    }catch{local=false;}
+  }
+  if(!current())return;
+  if(local){
+    if(!recognitionApproved){
+      if(!window.confirm('Ativar o ditado offline? O texto reconhecido fica no rascunho e só segue ao BABY quando enviado.'))return;
+      recognitionApproved=true;
     }
-    if(request!==recognitionRequest||member?.id!==startOwner||activeId!==startConversation||document.hidden)return;
-    if(availability!=='available'){voiceStatus('Pacote de ditado offline indisponível. Nenhum áudio foi enviado.');return;}
-  }catch{voiceStatus('Não foi possível confirmar ditado offline.');return;}
+  }else{
+    // Android Chrome pode oferecer apenas reconhecimento do sistema via rede.
+    // Não iniciar nem compartilhar áudio sem autorização explícita nesta sessão.
+    if(recognitionOnlineApprovedFor!==startOwner){
+      if(!window.confirm('O ditado offline não está disponível. Autoriza o reconhecimento de fala do próprio navegador? Ele pode enviar seu áudio ao serviço de voz do navegador (por exemplo, Google) para transcrever. O BABY não grava nem envia o áudio; só recebe o texto que você revisar e enviar.')){voiceStatus('Ditado online não autorizado.');return;}
+      recognitionOnlineApprovedFor=startOwner;
+    }
+    if('processLocally' in r)r.processLocally=false;
+  }
+  if(!current())return;
   recognition=r;
   r.lang='pt-BR';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;
   let transcript='';
-  r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■';$('babyMic').setAttribute('aria-label','Parar microfone');voiceStatus('Ouvindo…');}};
+  r.onstart=()=>{if(recognition===r){$('babyMic').setAttribute('aria-pressed','true');$('babyMic').textContent='■';$('babyMic').setAttribute('aria-label','Parar microfone');voiceStatus(local?'Ouvindo no aparelho…':'Ouvindo pelo serviço de voz do navegador…');}};
   r.onresult=e=>{if(recognition===r){for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=(transcript?' ':'')+e.results[i][0].transcript;}};
-  r.onerror=e=>{if(recognition===r){stopBabyMic();voiceStatus(e.error==='not-allowed'?'Permissão do microfone não concedida.':'Não consegui reconhecer a fala. Tente novamente.');}};
+  r.onerror=e=>{if(recognition===r){stopBabyMic();const messages={'not-allowed':'Permita o microfone nas configurações do navegador.','service-not-allowed':'Serviço de reconhecimento de fala indisponível.','network':'Serviço de voz sem conexão. Tente novamente.','audio-capture':'Microfone não encontrado ou ocupado.','no-speech':'Nenhuma fala reconhecida. Toque no microfone e fale.'};voiceStatus(messages[e.error]||'Não consegui reconhecer a fala. Tente novamente.');}};
   r.onend=()=>{
     if(recognition!==r)return;
     stopBabyMic();
@@ -1023,24 +1035,88 @@ let babyMediaFrame=null,babyMediaReady=null;
 const mediaFileInput=$('babyMediaFile'),mediaButton=$('babyAttachMedia');
 function mediaFrameRunner(){
   'use strict';
-  let detector=null,pdfModule=null;
-  function loadScript(src,integrity){
+  let detector=null,pdfModule=null,visionWorker=null;
+  const visualLibraries=[
+    ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js','sha384-ZVckeGw84RpbmPMzx1s9LFUqIaeIsG46rmlH/HynDuJikkmGLnTDnEmT0CrKI6Yi'],
+    ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js','sha384-sTQbAoegStaraHP3ijlE4F66mBcvLpX2zRxhhZqVsfVTGLsKLw6X3AMEyo18XygJ'],
+    ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-cpu@4.22.0/dist/tf-backend-cpu.min.js','sha384-gZf8Y2Jsk28VIIkZjV2+JG6Gi+OiYGFalXGsYGOyyFabJ0GwWEc2FguAPIal3tvJ'],
+    ['https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js','sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl']
+  ];
+  // O bundle completo não inicializa em alguns Androids dentro de iframe
+  // isolado. Core, converter e CPU independentes evitam WebGL e armazenamento.
+  function visualRuntime(libraries){
+    let model=null;
+    async function initialize(){
+      if(!model)model=(async()=>{
+        for(const [src,integrity] of libraries){
+          if(typeof importScripts==='function'){
+            const response=await fetch(src,{integrity,credentials:'omit',mode:'cors',cache:'force-cache'});
+            if(!response.ok)throw new Error('Não foi possível baixar o motor visual.');
+            const url=URL.createObjectURL(new Blob([await response.arrayBuffer()],{type:'application/javascript'}));
+            try{importScripts(url);}finally{URL.revokeObjectURL(url);}
+          }else{
+            await new Promise((resolve,reject)=>{
+              const script=document.createElement('script');script.src=src;script.crossOrigin='anonymous';script.integrity=integrity;
+              script.onload=resolve;script.onerror=()=>reject(new Error('Biblioteca visual indisponível.'));document.head.appendChild(script);
+            });
+          }
+        }
+        const runtime=self.tf,ssd=self.cocoSsd;
+        if(typeof runtime?.setBackend!=='function'||typeof runtime?.tensor3d!=='function'||typeof runtime?.loadGraphModel!=='function'||typeof ssd?.load!=='function')throw new Error('Motor visual incompleto neste navegador.');
+        if(!await runtime.setBackend('cpu'))throw new Error('Motor CPU indisponível.');
+        if(typeof runtime.ready==='function')await runtime.ready();
+        return {runtime,detector:await ssd.load({base:'lite_mobilenet_v2'})};
+      })().catch(error=>{model=null;throw error;});
+      return model;
+    }
+    async function detect(data){
+      const {runtime,detector}=await initialize();
+      const rgba=new Uint8ClampedArray(data.pixels),rgb=new Int32Array(data.width*data.height*3);
+      for(let i=0,j=0;i<rgba.length;i+=4){rgb[j++]=rgba[i];rgb[j++]=rgba[i+1];rgb[j++]=rgba[i+2];}
+      const tensor=runtime.tensor3d(rgb,[data.height,data.width,3],'int32');
+      try{return (await detector.detect(tensor,15,.45)).map(item=>({class:item.class,score:item.score}));}
+      finally{tensor.dispose();}
+    }
+    return {detect};
+  }
+  function workerMain(libraries,factory){
+    const engine=factory(libraries);
+    self.onmessage=async event=>{
+      try{self.postMessage({ok:true,result:await engine.detect(event.data)});}
+      catch(error){self.postMessage({ok:false,error:String(error?.message||'Motor visual indisponível.').slice(0,200)});}
+    };
+  }
+  function closeVisionWorker(){if(visionWorker){visionWorker.terminate();visionWorker=null;}}
+  function detectInWorker(data){
     return new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src=src;script.crossOrigin='anonymous';script.integrity=integrity;
-      script.onload=resolve;script.onerror=()=>reject(new Error('Biblioteca visual indisponível.'));
-      document.head.appendChild(script);
+      if(!visionWorker){
+        try{
+          const source='('+workerMain.toString()+')('+JSON.stringify(visualLibraries)+','+visualRuntime.toString()+');';
+          const url=URL.createObjectURL(new Blob([source],{type:'application/javascript'}));
+          try{visionWorker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+        }catch(error){reject(error);return;}
+      }
+      const worker=visionWorker;
+      const timer=setTimeout(()=>{closeVisionWorker();reject(new Error('Motor visual demorou para iniciar.'));},55000);
+      const clean=()=>{clearTimeout(timer);worker.onmessage=null;worker.onerror=null;};
+      worker.onmessage=event=>{clean();if(event.data?.ok)resolve(event.data.result);else{closeVisionWorker();reject(new Error(event.data?.error||'Falha no motor visual.'));}};
+      worker.onerror=event=>{clean();closeVisionWorker();reject(new Error(event.message||'Worker visual indisponível.'));};
+      // Sem transferir o buffer original: se o Worker não for permitido, a
+      // mesma amostra pode ser analisada pelo CPU do iframe isolado.
+      try{worker.postMessage(data);}catch(error){clean();closeVisionWorker();reject(error);}
     });
   }
-  async function getDetector(){
+  async function detectVisual(data){
+    try{if(typeof Worker==='function')return await detectInWorker(data);}
+    catch(error){console.warn('BABY_VISION_WORKER',String(error?.message||'falha').slice(0,120));}
     if(!detector){
-      detector=(async()=>{
-        await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js','sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre');
-        await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js','sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl');
-        await tf.ready();
-        return cocoSsd.load({base:'lite_mobilenet_v2'});
-      })().catch(error=>{detector=null;throw error;});
+      // O iframe opaco não precisa de armazenamento, apenas RAM temporária.
+      for(const key of ['localStorage','sessionStorage','indexedDB']){
+        try{void window[key];}catch{try{Object.defineProperty(window,key,{value:undefined,configurable:true});}catch{}}
+      }
+      detector=visualRuntime(visualLibraries);
     }
-    return detector;
+    return detector.detect(data);
   }
   async function pdfText(buffer){
     if(!pdfModule)pdfModule=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/legacy/build/pdf.min.mjs').catch(error=>{pdfModule=null;throw error;});
@@ -1070,12 +1146,8 @@ function mediaFrameRunner(){
       if(data?.type==='pdf'){
         port.postMessage({ok:true,result:await pdfText(data.buffer)});
       }else if(data?.type==='detect'){
-        const canvas=document.createElement('canvas');canvas.width=data.width;canvas.height=data.height;
-        canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.pixels),data.width,data.height),0,0);
-        const model=await getDetector();
-        const found=await model.detect(canvas,15,.45);
-        port.postMessage({ok:true,result:found.map(item=>({class:item.class,score:item.score}))});
-        canvas.width=canvas.height=1;
+        if(!Number.isInteger(data.width)||!Number.isInteger(data.height)||data.width<1||data.height<1||data.width>480||data.height>480||data.pixels?.byteLength!==data.width*data.height*4)throw new Error('Quadro visual inválido.');
+        port.postMessage({ok:true,result:await detectVisual(data)});
       }else throw new Error('Tipo não reconhecido.');
     }catch(error){port.postMessage({ok:false,error:String(error?.message||'Análise indisponível.').slice(0,200)});}
     finally{port.close();}
@@ -1088,7 +1160,7 @@ function mediaFrame(){
   if(!babyMediaReady){
     const frame=document.createElement('iframe');
     frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');frame.referrerPolicy='no-referrer';
-    const csp="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src blob: https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; base-uri 'none'; form-action 'none'";
+    const csp="default-src 'none'; script-src 'unsafe-inline' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src blob: https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; base-uri 'none'; form-action 'none'";
     babyMediaFrame=frame;
     babyMediaReady=new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(new Error('Não foi possível iniciar a leitura local.')),10000);
