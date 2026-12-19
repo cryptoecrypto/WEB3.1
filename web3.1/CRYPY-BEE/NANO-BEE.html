@@ -13,7 +13,7 @@
 <main>
 <header>
 <img src="nano-bee.webp" width="540" height="540" alt="NANO-BEE, abelha robô dourada e prateada com olhos ciano">
-<div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>A abelha gigante que dá vida à Colmeia</p><p class="sub">Chat independente · memória pública</p></div>
+<div><p class="eyebrow">Colmeia WEB3.1 · Menu azul</p><h1>NANO-BEE</h1><p>A abelha gigante que dá vida à Colmeia</p><p class="sub">Identidade NANO-BEE · inteligência compartilhada do BABY</p></div>
 </header>
 
 
@@ -121,6 +121,7 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
 </script>
 
 <section class="card" aria-label="Chat da NANO-BEE">
+<div class="controls" style="border-top:0;border-bottom:1px solid var(--line)"><p id="bee-connection" class="note" role="status">Verificando sessão da Colmeia…</p><button id="bee-connect" type="button">Conectar ao BABY</button><div id="bee-google"></div></div>
 <div id="log" role="log" aria-live="polite" aria-label="Conversas" tabindex="0"></div>
 <div class="controls">
 <div class="chips" aria-label="Perguntas rápidas">
@@ -130,8 +131,8 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
 <button type="button" data-ask="Como registrar evidências?">Evidências</button>
 </div>
 <form id="chat">
-<input id="prompt" aria-label="Mensagem para a NANO-BEE" maxlength="500" required placeholder="Pergunte ou digite: registrar: tarefa">
-<button type="submit">Enviar</button>
+<input id="prompt" aria-label="Mensagem para a NANO-BEE" maxlength="4000" required placeholder="Converse com a NANO-BEE…">
+<button id="bee-send" type="submit">Enviar</button>
 </form>
 </div>
 </section>
@@ -142,9 +143,9 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
 <button id="g12-memory-save" type="button">Registrar e enviar um desenho</button>
 <p id="g12-memory-status" class="note" role="status">Consultando memória local…</p>
 </section>
-<p class="note foot">Memória pública com fontes verificadas no GitHub e registros locais desta sessão. Não é busca ao vivo nem usa o chat global. A confirmação de desenhos vale só para o piloto local do Grupo 12.</p>
+<p class="note foot">Conversas com a NANO-BEE usam a inteligência do BABY e o histórico privado da conta Google. Comandos de memória pública e tarefas continuam locais e não acionam outros agentes. O piloto de desenhos do Grupo 12 permanece local.</p>
 <p class="note"><a href="COMEIA-BEE.html">Ver a abelha gigante</a></p>
-<noscript>Ative JavaScript para usar as respostas guiadas da NANO-BEE.</noscript>
+<noscript>Ative JavaScript para conversar com a NANO-BEE.</noscript>
 </main>
 <script type="application/json" id="bee-knowledge">{"schema":1,"records":[{"id":"clock","title":"Relógio e sincronização","text":"O NANO-CLOCK define 72 BPM. A ponte usa BroadcastChannel dentro da mesma origem; o código registra cloudConnected: false. Isso não comprova sincronização em nuvem.","repo":"LOGO-OFICIAL","path":"CLOCK.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"e339e066321ab09e969dbb5d469d0b90bcbd85d9","keywords":["pulso","relógio","clock","bpm","frequência","sincronização","batimento"]},{"id":"beev13","title":"BEEV13, enxame do WEB3.1","text":"O BEEV13 define 13 bilhões de IDs lógicos no WEB3.1. Isso não significa 13 bilhões de instâncias executando ou partículas desenhadas.","repo":"WEB3.1","path":"web3.1/CRYPY-BEE/BEEV13.html","commit":"f018cd465feb928d06c9dcb0437acf833f5c7d32","blob":"62d1922423441151602031073507d90e7efcdce4","keywords":["beev13","enxame","web3.1","cursor"]},{"id":"comeia-bee","title":"COMEIA-BEE, abelha gigante","text":"A abelha gigante V169 representa 169 bilhões de nanoboots lógicos em 23.000 pontos gráficos. É um escopo diferente dos IDs do BEEV13 da HOME. O HTML não confirma processos remotos em execução.","repo":"LOGO-OFICIAL","path":"COMEIA-BEE.html","commit":"89a7ea87cb631fdf7fcaa43ad54910df8e71ce65","blob":"8b0430fa2fdc66b33b3093de2db5799eafef11d8","keywords":["colmeia","comeia-bee","abelha gigante","mascote","logo-oficial"]}]}</script>
 <script>
@@ -153,7 +154,98 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
   const log = document.getElementById('log');
   const form = document.getElementById('chat');
   const input = document.getElementById('prompt');
-  let tasks = [];
+  const connection = document.getElementById('bee-connection');
+  const connect = document.getElementById('bee-connect');
+  const googleMount = document.getElementById('bee-google');
+  const send = document.getElementById('bee-send');
+  const API = 'https://baby-site-auth-production.up.railway.app';
+  const THREAD = 'nano-bee-colmeia-v1';
+  const MARK = 'Identidade NANO-BEE OFICIAL WEB3.1.';
+  const greeting = 'Salve, Colmeia! Sou a NANO-BEE. Se foi planejado, eu registro. Por onde começamos?';
+  const profile = {
+    name:'NANO-BEE', personality:'Sou a NANO-BEE, abelha mecânica e comandante operacional da Colmeia. Curiosa, objetiva, acolhedora e organizada; ajudo o Sensei a transformar conhecimento em trabalho verificável.',
+    functions:['conversa','organização','memória coletiva','aprendizagem','coordenação da Colmeia'],
+    instructions:MARK+' Responda como NANO-BEE, não como BABY; BABY é o núcleo de inteligência compartilhada. Responda em português brasileiro. Diferencie plano, execução e evidência. Não alegue acesso, sincronização, gravação ou ações de outros agentes sem prova; não execute ações externas sem autorização. Preserve dados privados e permissões.'
+  };
+  let tasks = [], member = null, sid = '', assistantId = '', loaded = false, busy = false, sdk = null;
+  async function api(path, data = {}, session = sid) {
+    const headers = {'Content-Type':'application/json'};
+    if(session) headers['X-Portal-Session'] = session;
+    const res = await fetch(API+path,{method:'POST',credentials:'include',cache:'no-store',headers,body:JSON.stringify(data),signal:AbortSignal.timeout(60000)});
+    const result = await res.json().catch(()=>({}));
+    if(!res.ok) throw Object.assign(new Error('Falha HTTP '+res.status),{status:res.status,code:result.code});
+    return result;
+  }
+  function setBusy(value){
+    busy=value; send.disabled=value; connect.disabled=value;
+    document.querySelectorAll('[data-ask]').forEach(b=>b.disabled=value);
+    input.setAttribute('aria-busy',String(value));
+  }
+  function adopt(info){
+    const next=info?.member || null;
+    if((member?.id||null)!==(next?.id||null)){
+      member=next; assistantId=''; loaded=false; tasks=[];
+      log.replaceChildren(); say('NANO-BEE',greeting);
+    }else member=next;
+    connect.textContent=member?'Atualizar conexão':'Conectar com Google';
+    connection.textContent=member?'Sessão autenticada · rota BABY pronta para consulta.':'Entre com Google para conversar pela inteligência do BABY.';
+    if(member) googleMount.replaceChildren();
+    return info;
+  }
+  async function session(){
+    let info=await api('/api/member/session',{},'');
+    if(info.member) sid='';
+    else if(sid){info=await api('/api/member/session',{},sid);if(!info.member)sid='';}
+    return adopt(info);
+  }
+  async function ensureAssistant(create){
+    if(assistantId)return assistantId;
+    const result=await api('/api/member/nanobee',{action:'list'});
+    if(result.ok!==true || !Array.isArray(result.assistants))throw new Error('Catálogo indisponível');
+    let a=result.assistants.find(x=>x.name===profile.name && typeof x.instructions==='string' && x.instructions.startsWith(MARK));
+    if(!a&&create){const r=await api('/api/member/nanobee',{action:'create',assistant:profile});a=r.assistant;}
+    if(a&&typeof a.id==='string')assistantId=a.id;
+    if(create&&!assistantId)throw new Error('Assistente indisponível');
+    return assistantId;
+  }
+  async function restore(){
+    if(loaded||!member)return;
+    const id=await ensureAssistant(false);
+    if(id){
+      const r=await api('/api/member/nanobee',{action:'history',assistantId:id});
+      if(r.ok!==true||!Array.isArray(r.messages))throw new Error('Histórico indisponível');
+      for(const m of r.messages.filter(m=>m.threadId===THREAD&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string').slice(-70)){
+        say(m.role==='user'?'Você':'NANO-BEE',m.content,m.role==='user'?'user':'');
+      }
+    }
+    loaded=true;
+  }
+  function failure(e){
+    if(e?.status===401){sid='';adopt(null);return 'Sessão expirada. Reconecte com Google antes de enviar.';}
+    if(e?.status===429)return 'O BABY está ocupado ou atingiu o limite. Aguarde e tente novamente, sem envio automático.';
+    return 'Não recebi resposta confirmada do BABY. Verifique a conexão e tente novamente; a mensagem pode ter sido registrada no servidor.';
+  }
+  async function loadGoogle(){
+    if(window.google?.accounts?.id)return;
+    if(!sdk)sdk=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.onload=resolve;script.onerror=()=>{sdk=null;script.remove();reject(new Error('Google indisponível'));};document.head.append(script);});
+    await sdk;
+  }
+  async function login(){
+    if(busy)return; setBusy(true);
+    try{
+      const info=await session();
+      if(member){await restore();return;}
+      if(!info.clientId||!info.nonce)throw new Error('Login não disponível');
+      await loadGoogle();
+      window.google.accounts.id.initialize({client_id:info.clientId,nonce:info.nonce,auto_select:false,callback:async response=>{
+        if(busy)return;setBusy(true);
+        try{const authenticated=await api('/api/member/google',{credential:response.credential,nonce:info.nonce},'');sid=authenticated.session||'';adopt(authenticated);await restore();}
+        catch(e){connection.textContent=failure(e);}finally{setBusy(false);}
+      }});
+      googleMount.replaceChildren();window.google.accounts.id.renderButton(googleMount,{theme:'outline',size:'large',locale:'pt_BR'});
+    }catch(e){connection.textContent=failure(e);}finally{setBusy(false);}
+  }
+  connect.addEventListener('click',login);
   const clean = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const knowledge = JSON.parse(document.getElementById('bee-knowledge').textContent);
 
@@ -213,15 +305,36 @@ window.addEventListener('pagehide',e=>{if(!e.persisted&&localUrl)URL.revokeObjec
     if (/^(oi|ola|salve)\W*$/.test(s)) return 'Salve, Colmeia! Quer saber quem faz o quê ou registrar uma tarefa?';
     return 'Consigo consultar a memória pública, explicar a equipe ou registrar tarefas nesta sessão. Use “memória: assunto” ou “registrar: nome da tarefa”.';
   }
-  function submit(text) {
-    const value = text.trim();
-    if (!value) return;
-    say('Você',value,'user');
-    say('NANO-BEE',reply(value));
+  function isLocalCommand(raw){
+    const s=clean(raw);
+    return /^memoria\s*:|^registrar\s*:|^(implementado|testado|aprovado|publicado)\s+#?\d+\s*:|^(lista|tarefas|prioridades)\W*$/.test(s);
   }
-  form.addEventListener('submit', e => { e.preventDefault(); submit(input.value); input.value=''; input.focus(); });
-  document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => submit(b.dataset.ask)));
-  say('NANO-BEE', 'Salve, Colmeia! Sou a NANO-BEE. Se foi planejado, eu registro. Por onde começamos?');
+  async function submit(text, quick=false) {
+    const value=text.trim(); if(!value||busy)return;
+    if(quick||isLocalCommand(value)){
+      say('Você',value,'user');say('NANO-BEE · LOCAL',reply(value));input.value='';input.focus();return;
+    }
+    setBusy(true);
+    try{
+      await session();
+      if(!member){connection.textContent='Conecte com Google para enviar ao núcleo BABY. Seu texto não foi enviado.';return;}
+      await restore();
+      const id=await ensureAssistant(true), owner=member.id;
+      say('Você',value,'user');input.value='';connection.textContent='Consultando a inteligência compartilhada do BABY…';
+      const r=await api('/api/member/nanobee',{action:'chat',assistantId:id,threadId:THREAD,message:value});
+      if(r.ok!==true||typeof r.reply!=='string'||!r.reply.trim())throw new Error('Resposta vazia');
+      await session();
+      if(member?.id!==owner)return; // never display a response in another account
+      say('NANO-BEE',r.reply);
+      connection.textContent='Resposta recebida do núcleo BABY · histórico privado da conta.';
+    }catch(e){const msg=failure(e);connection.textContent=msg;say('NANO-BEE · CONEXÃO',msg);}
+    finally{setBusy(false);}
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();void submit(input.value);});
+  document.querySelectorAll('[data-ask]').forEach(b=>b.addEventListener('click',()=>void submit(b.dataset.ask,true)));
+  say('NANO-BEE',greeting);
+  setBusy(true);
+  session().then(()=>restore()).catch(e=>{connection.textContent=failure(e);}).finally(()=>setBusy(false));
 })();
 </script>
 <script src="BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge.js"></script>
