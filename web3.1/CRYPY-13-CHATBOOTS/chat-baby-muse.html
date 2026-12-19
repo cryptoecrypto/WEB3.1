@@ -208,8 +208,20 @@ body #crypy-regedit-panel-v2,body #crypy-main-menu-panel-v2{top:calc(64px + env(
 .bubble a{color:var(--accent2)}
 body.rgb-off .spark,body.rgb-off .baby-stage::before{display:none}
 body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
-/* galeria de animações só na página do chatbot; embutida na HOME fica oculta (Sensei, 2026-12-19) */
-html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.baby-embedded #babyGallery{display:none!important}
+/* Sensei: somente o vídeo central do BABY; a galeria e os nomes de estados
+   permanecem preservados no código, mas não aparecem nem carregam no chat. */
+#openBabyGallery,#babyGalleryHome,#babyGallery,#babyMotionStatus{display:none!important}
+/* O quadro central fica fixo: só os frames do vídeo se animam.
+   Neutraliza float/talk/celebrate inclusive durante voz e respostas. */
+#babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video),
+#babyDockAvatar .baby-stage::before{animation:none!important;transform:none!important;transition:none!important}
+#babyDockAvatar .spark{display:none!important}
+/* Avatar central maior no chat; ajuste em altura curta preserva a digitação. */
+.baby-chat-dock{--baby-dock-size:clamp(72px,11dvh,96px)}
+.baby-chat-dock #babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video){
+ width:var(--baby-dock-size);height:var(--baby-dock-size)
+}
+.baby-short-view .baby-chat-dock{--baby-dock-size:64px}
 /* MUSE: central avatar on welcome, compact dock while chatting.
    The local menu is the only launcher; preserve the HOME viewport and current gallery rules. */
 .app{padding-top:env(safe-area-inset-top,0px)}
@@ -267,7 +279,7 @@ html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.bab
           <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
           <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
-        <span id="babyMotionStatus">Pronto</span>
+        <span id="babyMotionStatus" hidden aria-hidden="true">Pronto</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
@@ -290,15 +302,15 @@ html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.bab
           <a href="/home.html" target="_top">HOME da COLMEIA</a>
         </nav>
       </details>
-      <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
+      <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
-    <dialog id="babyGallery" aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
+    <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
       <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
       <div id="babyGalleryModalMount"></div>
     </dialog>
-    <section id="babyGalleryHome" aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
+    <section id="babyGalleryHome" hidden aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
@@ -1210,6 +1222,8 @@ function loadAnim(slug) {
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const babyEmbedded=document.documentElement.classList.contains('baby-embedded');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
+// Keep all 19 source clips for the central player; never mount gallery players.
+const galleryEnabled=false;
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
 function replyMood(reply,serverEmotion){
@@ -1320,7 +1334,7 @@ async function toggleGalleryClip(record){
  syncMotionEnvironment();
 }
 function prepareGallery(){
- if(babyEmbedded||galleryCards.size)return;
+ if(!galleryEnabled||babyEmbedded||galleryCards.size)return;
  for(const {slug,label} of ANIMS){
   const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
   tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
@@ -1342,7 +1356,7 @@ function prepareGallery(){
  for(const tile of galleryCards.keys())galleryObserver.observe(tile);
 }
 $('openBabyGallery').addEventListener('click',()=>{
- if(babyEmbedded)return;
+ if(!galleryEnabled||babyEmbedded)return;
  galleryMotionOptIn=true;
  prepareGallery();$('babyGalleryModalMount').append(galleryScroll);gallery.showModal();syncMotionEnvironment();
 });
