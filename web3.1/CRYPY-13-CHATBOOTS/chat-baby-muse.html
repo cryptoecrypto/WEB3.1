@@ -216,6 +216,12 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 #babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video),
 #babyDockAvatar .baby-stage::before{animation:none!important;transform:none!important;transition:none!important}
 #babyDockAvatar .spark{display:none!important}
+/* Avatar central maior no chat; ajuste em altura curta preserva a digitação. */
+.baby-chat-dock{--baby-dock-size:clamp(72px,11dvh,96px)}
+.baby-chat-dock #babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video){
+ width:var(--baby-dock-size);height:var(--baby-dock-size)
+}
+.baby-short-view .baby-chat-dock{--baby-dock-size:64px}
 /* MUSE: central avatar on welcome, compact dock while chatting.
    The local menu is the only launcher; preserve the HOME viewport and current gallery rules. */
 .app{padding-top:env(safe-area-inset-top,0px)}
