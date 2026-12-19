@@ -210,6 +210,36 @@ body.rgb-off .spark,body.rgb-off .baby-stage::before{display:none}
 body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 /* galeria de animações só na página do chatbot; embutida na HOME fica oculta (Sensei, 2026-12-19) */
 html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.baby-embedded #babyGallery{display:none!important}
+/* MUSE: central avatar on welcome, compact dock while chatting.
+   The local menu is the only launcher; preserve the HOME viewport and current gallery rules. */
+.app{padding-top:env(safe-area-inset-top,0px)}
+.baby-chat-dock{grid-template-columns:minmax(70px,1fr) minmax(68px,auto) minmax(70px,1fr);padding:8px 12px}
+.baby-dock-title{grid-column:2;grid-row:1;font-size:14px;font-weight:800;letter-spacing:.03em;color:var(--text);display:none}
+.muse-welcome .baby-dock-title{display:block}
+#babyWelcomeAvatar{display:flex;justify-content:center}
+#babyWelcomeAvatar .baby-stage{width:clamp(110px,20dvh,220px)}
+#babyWelcomeAvatar .baby-stage::before{inset:4% -10%;animation:glow 3.2s ease-in-out infinite}
+#babyWelcomeAvatar .baby-hero,#babyWelcomeAvatar .baby-video{aspect-ratio:2/3;border-radius:23px}
+#babyWelcomeAvatar #babyMotionStatus{max-width:none;margin-top:8px;font-size:12px}
+#babyWelcomeAvatar .baby-stage{isolation:isolate}
+#babyWelcomeAvatar .baby-video{z-index:1}
+.baby-chat-menu>nav>a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--text);text-decoration:none;font:inherit}
+.baby-chat-menu>nav>a:is(:hover,:focus-visible){background:var(--panel2)}
+.baby-chat-menu>nav{width:min(260px,calc(100vw - 24px))}
+.baby-gallery-shortcut{font-weight:700}
+.baby-chat-dock .spark{display:none}
+#babyWelcomeAvatar .spark{z-index:2;pointer-events:none}
+@media(max-width:720px){
+ #babyWelcomeAvatar .baby-stage{width:clamp(96px,19dvh,176px)}
+ .hero{padding:10px 0 4px}.hero h1{font-size:clamp(24px,6vw,34px);margin:9px 0 4px}
+ .hero p{font-size:14px}.chips{margin-top:12px}
+ .baby-chat-dock{padding:5px 8px}
+ .baby-chat-menu>nav{max-height:min(65dvh,360px)}
+}
+.baby-short-view #babyWelcomeAvatar .baby-stage{width:70px}
+.baby-short-view .hero p,.baby-short-view .chips{display:none}
+.baby-short-view .hero h1{font-size:18px}
+@media(prefers-reduced-motion:reduce){#babyWelcomeAvatar .baby-stage::before,#babyWelcomeAvatar .baby-hero,#babyWelcomeAvatar .baby-video{animation:none}}
 </style>
 </head>
 <body>
@@ -230,16 +260,19 @@ html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.bab
 
   <main>
     <div class="baby-chat-dock" aria-label="Avatar do BABY durante a conversa">
-      <div class="baby-dock-avatar">
+      <span class="baby-dock-title" aria-hidden="true">BABY · CHAT</span>
+      <div class="baby-dock-avatar" id="babyDockAvatar">
         <div class="baby-stage">
           <img class="baby-hero" id="babyHero" data-baby-img alt="BABY">
           <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
+          <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
         <span id="babyMotionStatus">Pronto</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
+          <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
@@ -252,6 +285,9 @@ html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.bab
             </div>
           </details>
           <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
+          <button id="babyAccountMenu" type="button">Minha conta</button>
+          <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">Abrir chat completo</a>
+          <a href="/home.html" target="_top">HOME da COLMEIA</a>
         </nav>
       </details>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
@@ -266,6 +302,7 @@ html.baby-embedded #openBabyGallery,html.baby-embedded #babyGalleryHome,html.bab
     <div class="thread-wrap" id="threadWrap">
       <div class="thread">
         <section class="hero" id="hero">
+          <div id="babyWelcomeAvatar"></div>
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
@@ -560,7 +597,7 @@ function newConv(save = true) {
   stopBabyVoice();stopBabyMic();
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
-  renderList(); if (save) remoteSave(); $('message').focus();
+  renderList(); if (save) { remoteSave(); $('message').focus(); }
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
@@ -934,6 +971,23 @@ for(const id of ['babyHistoryDialog','babySettingsDialog','babyGallery']){
   $(id).addEventListener('close',()=>{if(!document.querySelector('dialog[open]')&&!document.activeElement?.matches('#message'))chatMenuButton.focus();});
 }
 const quickToggle=$('babyOpenTalks');
+$('babyNewFromMenu').onclick=()=>{if(!member){openMember();return;}if(loaded&&!busy)newConv(true);};
+$('babyAccountMenu').onclick=()=>openMember();
+$('babyFullChat').hidden=window.parent===window;
+/* One video/one animated avatar: move it, never duplicate the player. */
+const avatarDock=document.querySelector('.baby-chat-dock'),avatar=$('babyDockAvatar'),avatarHome=$('babyWelcomeAvatar');
+function syncMuseAvatar(){
+ const welcome=!$('hero').hidden;
+ document.body.classList.toggle('muse-welcome',welcome);
+ const mount=welcome?avatarHome:avatarDock;
+ if(avatar.parentNode!==mount){
+  const video=$('babyVideo'),wasPlaying=!video.paused&&!video.hidden;
+  mount.appendChild(avatar);
+  if(wasPlaying)queueMicrotask(()=>{if(!video.hidden)video.play().catch(()=>{});});
+ }
+}
+new MutationObserver(syncMuseAvatar).observe($('hero'),{attributes:true,attributeFilter:['hidden']});
+syncMuseAvatar();
 const settingsDialog=$('babySettingsDialog'), settingsToggle=$('babyOpenSettings');
 const historyDialog=$('babyHistoryDialog'), historySearch=$('historySearch'), historyList=$('convList');
 const originalHistoryParent=historyList.parentNode, historyNext=historyList.nextSibling;
