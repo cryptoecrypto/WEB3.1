@@ -1305,7 +1305,7 @@ async function send(text) {
   if (c.title === 'Nova conversa') c.title = (mode === 'personal' ? '🐝 ' : '') + text.slice(0, 42);
   renderList(); remoteSave();
   busy = true; workingThread=c.id; $('send').disabled = true; typing(true, mode);
-  if (mode === 'baby'){setChatMotion('working');if(typeof bumpFeeling==='function')bumpFeeling({happiness:2,xp:1});}
+  setChatMotion('working');if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:2,xp:1});
   try {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
@@ -1320,15 +1320,15 @@ async function send(text) {
     const mood=replyMood(reply,r.emotion);
     c.messages.push({role:'assistant',content:reply,emotion:mood,who:mode,...(mode === 'personal' ? {name:personalName()} : {})});
     const row = activeId === c.id ? add('assistant', reply, mode, mode === 'personal' ? personalName() : undefined, {typed:true}) : null;
-    if(row && mode === 'baby') setChatMotion('talking'); /* Falando: RGB acende enquanto digita */
+    if(row) setChatMotion('talking'); /* Falando: RGB acende enquanto digita, BABY ou NANOBEE */
     if(row) await typeReply(row, reply);
-    if(row && mode === 'baby'){setChatMotion(mood,7000);if(typeof bumpFeeling==='function')bumpFeeling({happiness:mood==='sad'||mood==='error'?-3:4,xp:1});}
+    if(row){setChatMotion(mood,7000);if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:mood==='sad'||mood==='error'?-3:4,xp:1});}
     if (row && mode === 'baby' && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
   } catch (err) {
     if (g !== generation) return;
     typing(false);
     if(activeId!==c.id)return;
-    if (mode === 'baby') setChatMotion('error',7000);
+    setChatMotion('error',7000);
     add('assistant', mode === 'personal'
       ? 'Opa, ' + personalName() + ' falhou agora 🐝 ' + err.message + ' Tenta de novo em um pouquinho.'
       : 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.', mode, mode === 'personal' ? personalName() : undefined);
@@ -2117,11 +2117,21 @@ const babyRgbByState={working:'pulsa',listening:'pulsa',talking:'acende',reply:'
    Sensei: "E com o sentimento do baby" — fome, sono, felicidade, saúde e
    evolução influenciam a animação; alimentar/dormir/brincar/conversar
    mudam o sentimento e a animação na hora. */
-const FEELING_KEY='baby-feeling-v1';
-let babyFeeling=(()=>{try{const f=JSON.parse(localStorage.getItem(FEELING_KEY)||'null');
- if(f&&typeof f==='object')return Object.assign({hunger:30,energy:80,happiness:70,health:90,xp:0,updatedAt:Date.now()},f);}catch{}
- return {hunger:30,energy:80,happiness:70,health:90,xp:0,updatedAt:Date.now()};})();
-function saveFeeling(){babyFeeling.updatedAt=Date.now();try{localStorage.setItem(FEELING_KEY,JSON.stringify(babyFeeling));}catch{}}
+/* Sentimento isolado por usuario: cada conta tem o seu BABY (fome/sono/
+   felicidade/XP proprios); visitante tem o dele; trocar de conta troca o
+   estado na hora, sem vazar sentimento nem memoria de outro usuario. */
+const feelingKeyFor=id=>'baby-feeling-v1:'+(id?String(id):'guest');
+let feelingOwner=null;
+const freshFeeling=()=>({hunger:30,energy:80,happiness:70,health:90,xp:0,updatedAt:Date.now()});
+function loadFeelingFor(id){
+ feelingOwner=id||null;
+ try{const f=JSON.parse(localStorage.getItem(feelingKeyFor(id))||'null');
+  babyFeeling=(f&&typeof f==='object')?Object.assign(freshFeeling(),f):freshFeeling();
+ }catch{babyFeeling=freshFeeling();}
+ const n=$('babyFeelingNote'); if(n)n.textContent=feelingNote();
+}
+let babyFeeling=freshFeeling();
+function saveFeeling(){babyFeeling.updatedAt=Date.now();try{localStorage.setItem(feelingKeyFor(feelingOwner),JSON.stringify(babyFeeling));}catch{}}
 function decayFeeling(){const h=Math.min(48,Math.max(0,(Date.now()-babyFeeling.updatedAt)/3600000));
  if(h>0){babyFeeling.hunger=Math.min(100,babyFeeling.hunger+h*4);
   babyFeeling.energy=Math.max(0,babyFeeling.energy-h*3);
@@ -2370,6 +2380,10 @@ function display(data) {
   if (member?.id !== data?.member?.id) { assistantId = null; resetPersonalForMember(); }
   member = data?.member || null; if (data?.session) sid = data.session;
   if (member && typeof shownNotices !== 'undefined') shownNotices.clear();
+  if (typeof loadFeelingFor === 'function' && feelingOwner !== (member?.id || null)) {
+    loadFeelingFor(member?.id || null);
+    if (typeof setChatMotion === 'function' && !busy) setChatMotion('idle');
+  }
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();
