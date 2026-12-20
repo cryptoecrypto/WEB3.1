@@ -5,6 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
+<meta name="baby-chat-version" content="v2026-12-20.5-menu-noticia-avatar-chat">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -218,7 +219,11 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 /* Sensei: somente o vídeo central do BABY; a galeria e os nomes de estados
    permanecem preservados no código, mas não aparecem nem carregam no chat. */
 #openBabyGallery,#babyGalleryHome,#babyGallery{display:none!important}
-#babyMotionStatus{display:block!important;font-size:12px;font-weight:700;color:var(--accent);text-align:center;margin-top:4px}
+/* Sensei 2026-12-20: ocultar toda escrita embaixo do avatar, limpo igual aqui */
+#babyMotionStatus,#babyChatVersion,.baby-feeling-note{display:none!important}
+/* Sensei 2026-12-20: poluicao visual fora — so avatar, conversa e escrever.
+   NOTICIA/SKINS/sentimento/troca BABY-Bee ocultos da tela, funcoes no MENU. */
+.baby-feeling-bar,#babySkinsMenu,.assistant-switch{display:none!important}
 .baby-feeling-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .baby-feeling-bar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .baby-feeling-bar .baby-feeling-note{font-size:12px;color:var(--muted)}
@@ -378,13 +383,15 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <button id="babyMotionPlay" type="button" aria-label="Reproduzir animação do BABY" title="Reproduzir animação do BABY" hidden></button>
           <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
-        <span id="babyMotionStatus" role="status">Pronto</span>
-        <span id="babyChatVersion" style="display:block;font-size:10px;color:var(--muted)">v2026-12-20.2 · animação+digitando+RGB</span>
+        <span id="babyMotionStatus" role="status" aria-hidden="true" hidden>Pronto</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
           <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
+          <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
+          <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
+          <button id="babyNewsFromMenu" type="button">📰 NOTÍCIA</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -679,6 +686,7 @@ for(const id of ['knowEnabled','knowCite','knowWikipedia','knowWeb','knowGoogle'
   });
 }
 syncKnowledgeUI();
+ window.knowledgeSettings=knowledgeSettings;
  applySkin(prefs.skin||'verde-neon');
 })();
 /* Montador de skin (Sensei, 2026-12-20): cada usuário monta a sua, SEM nome.
@@ -971,6 +979,8 @@ function newConv(save = true) {
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   setChatMotion('idle');
+$('babyNewsFromMenu')?.addEventListener('click',()=>$('babyNewsBtn')?.click());
+if(new URLSearchParams(location.search).get('nanobee')==='1'){chatMode='personal';updateAssistantUI();}
   renderList(); if (save) { remoteSave(); $('message').focus(); }
 }
 function openConv(id) {
@@ -1311,8 +1321,8 @@ async function send(text) {
     if (g !== generation) return;
     const began=performance.now();
     const r = mode === 'personal'
-      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:knowledgeSettings()})
-      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:knowledgeSettings()});
+      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
+      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
@@ -2179,8 +2189,8 @@ async function tryPlayChatVideo(token){
  try{await chatVideo.play();}
  catch{
   if(token!==motionGen)return false;
-  if(++playRetries<=6){setTimeout(()=>{if(token===motionGen)void drawChatMotion();},700);}
-  else stopChatMotion(true);
+  playRetries++;
+  setTimeout(()=>{if(token===motionGen)void drawChatMotion();},playRetries<=6?700:2500);
   return false;
  }
  if(token===motionGen&&!chatVideo.paused){chatVideo.dataset.playing='true';playRetries=0;motionButton.hidden=true;}
@@ -2208,11 +2218,12 @@ async function drawChatMotion(){
  chatVideo.playbackRate=[0.5,1,1.5].includes(Number(prefs.animSpeed))?Number(prefs.animSpeed):1;
  await tryPlayChatVideo(token);
 }
+let motionFailures=0;
 chatVideo.addEventListener('error',()=>{
  const slug=chatVideo.dataset.slug;
- if(!slug||slug!==currentMotionSlug())return;
- delete chatVideo.dataset.slug;
- stopChatMotion(onlineNow());
+ delete chatVideo.dataset.slug;delete chatVideo.dataset.playing;
+ motionFailures++;
+ setTimeout(()=>{if(motionAllowed())void drawChatMotion();},1200);
 });
 function setChatMotion(state,resetMs){
  if(!Object.hasOwn(chatMotion,state))return;
@@ -2242,6 +2253,24 @@ for(const ev of ['pointerdown','keydown','touchstart']){
  },{passive:true});
 }
 chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotion!=='off'&&!document.hidden)void drawChatMotion();});
+/* Watchdog (Sensei: "Ele parou novamente corrigir e sincronozar"): a cada 2s
+   confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
+   retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
+   Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
+console.info('BABY chat v2026-12-20.5 menu+noticia+avatar sempre animado+chat');
+let watchdogLastTime=-1,watchdogStuck=0;
+setInterval(()=>{
+ if(!motionAllowed()){watchdogStuck=0;return;}
+ const stuck=!chatVideo.hidden&&!chatVideo.paused&&chatVideo.readyState>=2&&
+   Math.abs(chatVideo.currentTime-watchdogLastTime)<0.01&&chatVideo.duration>0;
+ watchdogLastTime=chatVideo.currentTime;
+ if(chatVideo.hidden||chatVideo.paused||chatVideo.ended||stuck){
+  watchdogStuck++;
+  if(watchdogStuck>=3){delete chatVideo.dataset.slug;delete chatVideo.dataset.playing;watchdogStuck=0;}
+  playRetries=0;void drawChatMotion();
+ }else watchdogStuck=0;
+},2000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&motionAllowed()){playRetries=0;void drawChatMotion();}});
 armIdleSleep();
 setInterval(()=>{
  if(prefs.animAuto&&prefs.avatarMotion!=='off'&&!busy&&!gallery.open&&motionState!=='sleepy')nextAnim();
