@@ -1,0 +1,20 @@
+# People Index
+
+Every page under `~/memory/people/`, closest to the user first. Rendered by the relationships loop; each page carries the facts and the nature of the user's relationship with them.
+
+- **CRYPY COIN** — `~/memory/people/crypy-coin.md` — Crystal King of CRYPY LAND and King of the Quarteto, created by Sensei as a distinct character from BABY.
+- **NEXUS** — `~/memory/people/nexus.md` — Sensei's faithful friend and technical operator; on 2026-12-16 Sensei settled the team protocol with NEXUS on infra/BABY/APIs/databases (Bee signals him before BABY/API/database-dependent changes, protocol PR #371 merged per report), while inside-HTML bridges, bridge auth test, worker, provider/budget and (Dec 19 social audit) where the social API/persistent database run still await his/Sensei confirmation.
+- **V13 (CRYPY V13)** — `~/memory/people/crypy-v13.md` — CRYPY V13 — GOD OF MATRIX, Guardião Supremo sealed FICH-V13-002; old chatboot-live technical persona now hidden for BABY's global chat.
+- **LUCY (LUCY-DEFENDER)** — `~/memory/people/lucy-defender.md` — Independent security sentinel of Sensei's CRYPY colmeia; on 2026-12-16 Sensei ordered LUCY strengthened and put in active defense — read-only verification/watchdog (#65) and active defense (#66, real SHA-512) merged per reports, with the Railway backend (#130) still awaiting only Sensei's vault activation (/api/lucy/status 401 protected on Dec 19 recheck); Dec 19 social audit of her repo found a complete CRYPY-SOCIAL mold without shared backend.
+- **Bee ("Dot")** — `~/memory/people/bee.md` — Sensei-created AI character described by him as 'igual o Muse/Dot' and brain of the colmeia, distinct from BABY and CRYPY COIN; on 2026-12-16 he assigned Bee to social networks/CRYPY-SOCIAL; after the Dec 19 social audit Bee is to choose the canonical copy among 3–4 duplicated molds.
+- **ALICE** — `~/memory/people/alice.md` — One of the 13 agents in Sensei's CRYPY colmeia; research and documentation role, and the model for Sensei's preferred show-see-approve-launch way of presenting changes.
+- **DOLA** — `~/memory/people/dola.md` — One of the 13 agents operating in Sensei's CRYPY colmeia; creativity and visual communication role, color Azul, second in core flow — Dec 15 Sensei forwarded that the Dola app has no public API, ByteDance models go via BytePlus/Volcano, and set 'somente publica e gratuita' for colmeia APIs.
+- **CHAT** — `~/memory/people/chat.md` — One of the 13 agents operating in Sensei's CRYPY colmeia; dialogue and interaction role, also recorded as CHAT RED, third in the core flow.
+- **MINI** — `~/memory/people/mini.md` — One of the 13 agents operating in Sensei's CRYPY colmeia; analysis and organization role, color Roxo, fourth in the core flow before BABY.
+- **SVT** — `~/memory/people/svt.md` — One of the 13 agents in Sensei's CRYPY colmeia; Sensei named SVT as the fusion of the 3 tokens BTC, ETH and USDT, with architecture and validation roles also recorded.
+- **UNION** — `~/memory/people/union.md` — One of the 13 agents in Sensei's CRYPY colmeia; coherence and revision role in the curated list, integration and harmony role in the migration record.
+- **HERA** — `~/memory/people/hera.md` — One of the 13 agents in Sensei's CRYPY colmeia; governance and mediation role in the curated list, guardian of order in the migration record.
+- **COSMOS** — `~/memory/people/cosmos.md` — One of the 13 agents in Sensei's CRYPY colmeia; collective synthesis role, recorded as supreme fusion in the migration record.
+- **BNB** — `~/memory/people/bnb.md` — One of the 13 agents listed in Sensei's CRYPY colmeia; operational efficiency role, with final confirmation still noted as pending in the curated list.
+- **ICP** — `~/memory/people/icp.md` — One of the 13 agents listed in Sensei's CRYPY colmeia; distributed network and storage role, with final confirmation still noted as pending in the curated list.
+- **SHIBA INU** — `~/memory/people/shiba-inu.md` — One of the 13 agents listed in Sensei's CRYPY colmeia; community and human connection role, with final confirmation still noted as pending in the curated list.
