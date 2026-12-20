@@ -651,7 +651,9 @@ async function privateTool(text) {
   $('hero').hidden = true;
   if (/^\/apis$/i.test(text)) {
     const result = await api('/api/member/baby-connections');
-    if (generation === g) add('assistant',result.reply);
+    const v=await api('/api/member/vision',{action:'status'}).catch(()=>null);
+    const state=!v?'rota ainda não disponível':!v.enabled?'gratuidade/modelo não homologados':!v.quotaAvailable?'habilitada, cota esgotada':v.lastSuccess?'habilitada; última resposta '+v.lastSuccess:'habilitada, inferência ainda não confirmada';
+    if (generation === g) add('assistant',result.reply+'\n\n**Visão Gemini:** '+state+'. OCR local em português e inglês: disponível no botão de anexo, sujeito ao suporte do navegador.');
     return;
   }
   const query = text.replace(/^\/gmail\s+buscar\s*/i,'');
@@ -1010,8 +1012,7 @@ composerStatus.className='hint';composerStatus.setAttribute('role','status');com
 $('chatForm').before(composerStatus);
 function noteTool(text){composerStatus.hidden=!text;composerStatus.textContent=text;}
 
-/* Leitura de anexos no aparelho. Bibliotecas isoladas da sessão, sem enviar o
-   arquivo original. Somente o texto que o usuário revisa segue no chat. */
+/* Anexos: leitura local isolada ou visão Gemini com consentimento por arquivo. Somente o texto revisado segue no chat. */
 let mediaProcessing=false;
 let babyMediaFrame=null,babyMediaReady=null;
 const mediaFileInput=$('babyMediaFile'),mediaButton=$('babyAttachMedia');
@@ -1100,6 +1101,23 @@ function mediaFrameRunner(){
     }
     return detector.detect(data);
   }
+  let ocrLibrary=null,ocrWorker=null;
+  async function ocrCanvas(canvas){
+    if(!ocrLibrary)ocrLibrary=new Promise((resolve,reject)=>{
+      const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.crossOrigin='anonymous';
+      s.onload=resolve;s.onerror=()=>reject(new Error('Biblioteca OCR indisponível.'));document.head.appendChild(s);
+    }).catch(e=>{ocrLibrary=null;throw e;});
+    await ocrLibrary;
+    if(!ocrWorker)ocrWorker=self.Tesseract.createWorker(['por','eng'],1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',cacheMethod:'none'}).catch(e=>{ocrWorker=null;throw e;});
+    const worker=await ocrWorker;
+    let best=(await worker.recognize(canvas)).data;
+    if(!best.text.trim()||best.confidence<65){
+      const ctx=canvas.getContext('2d'),p=ctx.getImageData(0,0,canvas.width,canvas.height);
+      for(let i=0;i<p.data.length;i+=4){const g=Math.max(0,Math.min(255,(.299*p.data[i]+.587*p.data[i+1]+.114*p.data[i+2]-128)*1.6+128));p.data[i]=p.data[i+1]=p.data[i+2]=g;p.data[i+3]=255;}
+      ctx.putImageData(p,0,0);const retry=(await worker.recognize(canvas)).data;if(retry.text.trim()&&(!best.text.trim()||retry.confidence>best.confidence))best=retry;
+    }
+    return {text:String(best.text||'').trim().slice(0,3500),confidence:Math.round(best.confidence||0)};
+  }
   async function pdfText(buffer){
     if(!pdfModule)pdfModule=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/legacy/build/pdf.min.mjs').catch(error=>{pdfModule=null;throw error;});
     const pdfjs=await pdfModule;
@@ -1107,18 +1125,20 @@ function mediaFrameRunner(){
     const task=pdfjs.getDocument({data:new Uint8Array(buffer),isEvalSupported:false,disableFontFace:true,enableXfa:false,stopAtErrors:true});
     try{
       const doc=await task.promise, parts=[];
-      let chars=0,pages=0;
+      let chars=0,pages=0,scanned=0,partial=false;
       for(let i=1;i<=Math.min(doc.numPages,20)&&chars<6000;i++){
         const page=await doc.getPage(i);
         try{
           const content=await page.getTextContent();
           const text=content.items.map(item=>typeof item.str==='string'?item.str+(item.hasEOL?'\n':' '):'').join('').trim();
           if(text){const part='[Página '+i+']\n'+text;parts.push(part);chars+=part.length;}
+          else if(scanned<2){scanned++;const base=page.getViewport({scale:1}),view=page.getViewport({scale:Math.min(2,1600/Math.max(base.width,base.height))});const canvas=document.createElement('canvas');canvas.width=Math.ceil(view.width);canvas.height=Math.ceil(view.height);try{await page.render({canvasContext:canvas.getContext('2d'),viewport:view}).promise;const ocr=await ocrCanvas(canvas);if(ocr.text){const part='[Página '+i+' — OCR aproximado]\n'+ocr.text;parts.push(part);chars+=part.length;}else partial=true;}catch{partial=true;}finally{canvas.width=canvas.height=1;}}
+          else partial=true;
           pages=i;
         }finally{page.cleanup();}
       }
       const joined=parts.join('\n\n');
-      return {text:joined.slice(0,6000),pages,total:doc.numPages,truncated:joined.length>6000||pages<doc.numPages};
+      return {text:joined.slice(0,6000),pages,total:doc.numPages,truncated:partial||joined.length>6000||pages<doc.numPages};
     }finally{await task.destroy();}
   }
   addEventListener('message',async event=>{
@@ -1127,6 +1147,10 @@ function mediaFrameRunner(){
     try{
       if(data?.type==='pdf'){
         port.postMessage({ok:true,result:await pdfText(data.buffer)});
+      }else if(data?.type==='ocr'){
+        if(!Number.isInteger(data.width)||!Number.isInteger(data.height)||data.width<1||data.height<1||data.width>1600||data.height>1600||data.pixels?.byteLength!==data.width*data.height*4)throw new Error('Quadro OCR inválido.');
+        const canvas=document.createElement('canvas');canvas.width=data.width;canvas.height=data.height;
+        try{canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.pixels),data.width,data.height),0,0);port.postMessage({ok:true,result:await ocrCanvas(canvas)});}finally{canvas.width=canvas.height=1;}
       }else if(data?.type==='detect'){
         if(!Number.isInteger(data.width)||!Number.isInteger(data.height)||data.width<1||data.height<1||data.width>480||data.height>480||data.pixels?.byteLength!==data.width*data.height*4)throw new Error('Quadro visual inválido.');
         port.postMessage({ok:true,result:await detectVisual(data)});
@@ -1142,7 +1166,7 @@ function mediaFrame(){
   if(!babyMediaReady){
     const frame=document.createElement('iframe');
     frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');frame.referrerPolicy='no-referrer';
-    const csp="default-src 'none'; script-src 'unsafe-inline' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src blob: https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; base-uri 'none'; form-action 'none'";
+    const csp="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net https://storage.googleapis.com; worker-src blob: https://cdn.jsdelivr.net; img-src blob: data:; style-src 'unsafe-inline'; font-src data: blob:; base-uri 'none'; form-action 'none'";
     babyMediaFrame=frame;
     babyMediaReady=new Promise((resolve,reject)=>{
       const timeout=setTimeout(()=>reject(new Error('Não foi possível iniciar a leitura local.')),10000);
@@ -1203,6 +1227,30 @@ function describeObjects(samples){
   const items=Array.from(totals).sort((a,b)=>b[1].score-a[1].score).slice(0,15);
   return items.length?items.map(([name,item])=>'- '+(objectNames[name]||name)+' (confiança aproximada '+Math.round(item.score*100)+'%'+(samples.length>1?', visto em '+item.count+'/'+samples.length+' quadros':'')+')').join('\n'):'Nenhum objeto do catálogo foi detectado com confiança suficiente; isso não significa que a mídia esteja vazia.';
 }
+async function ocrFrame(source,width,height){
+  const canvas=document.createElement('canvas'),scale=Math.min(2,1600/Math.max(width,height));
+  canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+  try{const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;return await mediaRequest({type:'ocr',width:canvas.width,height:canvas.height,pixels:pixels.buffer},[pixels.buffer]);}finally{canvas.width=canvas.height=1;}
+}
+function visionJpeg(source,width,height){
+  const canvas=document.createElement('canvas'),scale=Math.min(1,1280/Math.max(width,height));
+  canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+  try{for(const q of [.82,.65,.45,.3]){const b=canvas.toDataURL('image/jpeg',q).split(',')[1];if(b&&b.length<=850000)return b;}}finally{canvas.width=canvas.height=1;}return null;
+}
+async function cloudVision(kind,makePayload,stillCurrent){
+  if(!member||!stillCurrent())return null;
+  try{
+    const status=await api('/api/member/vision',{action:'status'});
+    if(!status.enabled||!status.quotaAvailable||!stillCurrent())return null;
+    if(!window.confirm('Enviar '+kind+' ao Google Gemini para análise? O Google poderá processar o conteúdo conforme seus termos. Não envie dados sensíveis. Cancelar mantém a leitura local.')||!stillCurrent())return null;
+    const payload=await makePayload();if(!payload?.base64||!stillCurrent())return null;
+    noteTool('BABY consultando visão Gemini…');
+    const result=await api('/api/member/vision',{action:'analyze',consent:true,...payload});
+    return result.ok&&typeof result.reply==='string'&&result.reply.trim()&&stillCurrent()?result.reply:null;
+  }catch{if(stillCurrent())noteTool('Visão externa indisponível; usando leitura local.');return null;}
+}
 async function analyzeMedia(file,stillCurrent){
   const name=file.name.replace(/[\r\n]/g,' ').slice(0,120), ext=name.toLowerCase().split('.').pop();
   if(['txt','md'].includes(ext)){
@@ -1214,8 +1262,9 @@ async function analyzeMedia(file,stillCurrent){
   if(ext==='pdf'){
     if(file.size>12*1024*1024)throw new Error('PDF: limite de 12 MB.');
     const buffer=await file.arrayBuffer();
+    if(file.size<=630000){const cloud=await cloudVision('o PDF',async()=>{const bytes=new Uint8Array(buffer);let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return {mimeType:'application/pdf',base64:btoa(raw)};},stillCurrent);if(cloud)return 'Arquivo '+name+' — visão Gemini (pode conter erros):\n'+cloud;}
     const pdf=await mediaRequest({type:'pdf',buffer},[buffer]);
-    if(!pdf.text?.trim())throw new Error('PDF sem texto selecionável; PDF escaneado precisa de OCR.');
+    if(!pdf.text?.trim())throw new Error('Nenhum texto legível extraído, inclusive após tentativa de OCR nas primeiras páginas sem texto.');
     return 'Arquivo '+name+' (texto de '+pdf.pages+'/'+pdf.total+' páginas'+(pdf.truncated?', leitura parcial':'')+'):\n'+pdf.text+(pdf.truncated?'\n[Parte do documento não foi incluída.]':'');
   }
   const isImage=['jpg','jpeg','png','webp','gif','bmp'].includes(ext);
@@ -1227,22 +1276,33 @@ async function analyzeMedia(file,stillCurrent){
     if(isImage){
       const img=new Image(),ready=mediaEvent(img,'load');img.src=url;await ready;
       if(!stillCurrent())throw new Error('Análise cancelada.');
-      const found=await detectMediaFrame(img,img.naturalWidth,img.naturalHeight);
-      return 'Arquivo '+name+' — detecção visual local (objetos, não OCR):\n'+describeObjects([found]);
+      const cloud=await cloudVision('a imagem reduzida',async()=>({mimeType:'image/jpeg',base64:visionJpeg(img,img.naturalWidth,img.naturalHeight)}),stillCurrent);
+      if(cloud)return 'Arquivo '+name+' — visão Gemini (pode conter erros):\n'+cloud;
+      let found=null,ocr=null;try{ocr=await ocrFrame(img,img.naturalWidth,img.naturalHeight);}catch{}
+      if(!stillCurrent())throw new Error('Análise cancelada.');
+      try{found=await detectMediaFrame(img,img.naturalWidth,img.naturalHeight);}catch{}
+      if(!found&&!ocr)throw new Error('OCR e detecção local indisponíveis.');
+      return 'Arquivo '+name+' — análise local limitada:\n'+(found?describeObjects([found]):'Detecção indisponível.')+'\n'+(ocr?.text?'OCR aproximado (confiança '+ocr.confidence+'%):\n'+ocr.text:ocr?'OCR sem texto legível.':'OCR indisponível.');
     }
     const video=document.createElement('video');video.preload='auto';video.muted=true;video.playsInline=true;
     const ready=mediaEvent(video,'loadeddata');video.src=url;
     try{
       if(video.readyState<2)await ready;else await ready.catch(()=>{});
       if(!Number.isFinite(video.duration)||video.duration<=0)throw new Error('Não foi possível determinar a duração do vídeo.');
-      const samples=[];
+      const samples=[],sheet=document.createElement('canvas');sheet.width=1280;sheet.height=960;const ctx=sheet.getContext('2d');ctx.fillStyle='#111';ctx.fillRect(0,0,1280,960);let index=0;
       for(const fraction of [.1,.35,.65,.9]){
         if(!stillCurrent())throw new Error('Análise cancelada.');
         const time=Math.max(0,Math.min(video.duration-.01,video.duration*fraction));
         if(Math.abs(video.currentTime-time)>.01){const seeked=mediaEvent(video,'seeked');video.currentTime=time;await seeked;}
-        samples.push(await detectMediaFrame(video,video.videoWidth,video.videoHeight));
+        const scale=Math.min(640/video.videoWidth,455/video.videoHeight),w=video.videoWidth*scale,h=video.videoHeight*scale,x=index%2*640,y=Math.floor(index/2)*480;ctx.drawImage(video,x+(640-w)/2,y+(455-h)/2,w,h);ctx.fillStyle='#fff';ctx.font='18px sans-serif';ctx.fillText(time.toFixed(1)+' s',x+10,y+475);index++;
       }
-      return 'Arquivo '+name+' — detecção visual local em '+samples.length+' quadros de um vídeo de '+Math.round(video.duration)+' s (sem áudio ou OCR):\n'+describeObjects(samples);
+      const cloud=await cloudVision('quatro quadros do vídeo, sem áudio',async()=>({mimeType:'image/jpeg',base64:visionJpeg(sheet,sheet.width,sheet.height)}),stillCurrent);
+      if(cloud)return 'Arquivo '+name+' — visão Gemini em 4 quadros, sem áudio (não é análise integral):\n'+cloud;
+      let ocr=null;try{ocr=await ocrFrame(sheet,sheet.width,sheet.height);}catch{}
+      if(!stillCurrent())throw new Error('Análise cancelada.');
+      try{samples.push(await detectMediaFrame(sheet,sheet.width,sheet.height));}catch{}sheet.width=sheet.height=1;
+      if(!samples.length&&!ocr)throw new Error('Leitura dos quadros indisponível.');
+      return 'Arquivo '+name+' — leitura local de 4 quadros, sem áudio:\n'+(samples.length?describeObjects(samples):'Detecção indisponível.')+'\n'+(ocr?.text?'OCR aproximado:\n'+ocr.text:'OCR sem resultado legível.');
     }finally{video.pause();video.removeAttribute('src');video.load();}
   }finally{URL.revokeObjectURL(url);}
 }
@@ -1259,7 +1319,7 @@ mediaFileInput.addEventListener('change',async event=>{
     const field=$('message'),prefix=field.value?(field.value+'\n\n'):'';
     if(prefix.length+summary.length>field.maxLength)throw new Error('Não cabe no rascunho. Envie ou reduza o texto atual e tente novamente.');
     field.value=prefix+summary;field.dispatchEvent(new Event('input'));field.focus();
-    noteTool('Anexo lido. Revise o resultado e toque em Enviar. O arquivo original não foi enviado.');
+    noteTool('Anexo analisado. Revise o resultado e toque em Enviar. Somente o texto revisado entra na conversa.');
   }catch(error){if(stillCurrent())noteTool('Anexo não incluído: '+String(error?.message||'falha de leitura').slice(0,200));}
   finally{mediaProcessing=false;mediaButton.disabled=false;$('send').disabled=busy;if(!stillCurrent())noteTool('');}
 });
