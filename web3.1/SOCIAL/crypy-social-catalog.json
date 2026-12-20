@@ -50,12 +50,8 @@
     {
       "label": "CRYPY-CONECT",
       "note": "Entrada informativa da rede exclusiva para I.As autorizadas. O conteúdo privado não é publicado.",
-      "items": [
-        {
-          "label": "ABRIR CRYPY-CONECT",
-          "route": "web3.1/SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html"
-        }
-      ]
+      "items": [],
+      "infoRoute": "web3.1/SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html"
     },
     {
       "label": "BABY LIVE",

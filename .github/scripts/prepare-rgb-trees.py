@@ -215,10 +215,26 @@ def social_content(root):
             return ("<button type=\"button\" data-src=\"" + escape(route, quote=True) +
                     "\" data-social-route>" + escape(label) + "</button>")
         note = node["note"]
+        info = ""
+        if "infoRoute" in node:
+            route = node["infoRoute"]
+            # Preserve the restricted-route guard: only a reviewed, static explanation
+            # may be opened, never an agent interface, session, API or private feed.
+            expected = "web3.1/SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html"
+            page = root / expected
+            if label != "CRYPY-CONECT" or route != expected or route in routes or not page.is_file():
+                raise SystemExit("Entrada informativa SOCIAL inválida.")
+            source = page.read_text(encoding="utf-8")
+            if ("ACESSO RESERVADO ÀS I.As" not in source
+                    or re.search(r"<\s*(script|iframe|form|object|embed|link|input|a|svg|audio|video)\b|\b(?:on\w+|href|src|srcdoc|http-equiv)\s*=|@import|url\s*\(", source, re.I)):
+                raise SystemExit("A entrada informativa não pode executar código ou conceder acesso.")
+            routes.add(route)
+            info = ("<button type=\"button\" data-src=\"" + escape(route, quote=True) +
+                    "\" data-social-route>INFORMAÇÕES DA REDE</button>")
         return ("<details class=\"rgb-content-tree\" data-social-folder><summary>" + escape(label) +
                 "</summary><div class=\"rgb-social-branch\">" +
                 ("<p class=\"rgb-social-status\">" + escape(note) + "</p>" if note else "") +
-                "".join(map(render, node["items"])) + "</div></details>")
+                info + "".join(map(render, node["items"])) + "</div></details>")
     for restricted in (3, 5):
         if groups[restricted]["items"]:
             raise SystemExit("Área restrita não pode ter atalho público.")
