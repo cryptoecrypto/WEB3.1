@@ -5,18 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="description" content="Converse com o BABY, bebê guardião da Colmeia CRYPY: respostas curtinhas, com carinho e sabedoria. Conhecimento que Protege.">
-<link rel="canonical" href="https://www.cryptoecrypto.com.br/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CRYPY · Colmeia WEB3.1">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="BABY · Chat da Colmeia CRYPY">
-<meta property="og:description" content="Oi, eu sou o BABY! Bebê guardião da Colmeia CRYPY. Fala comigo: Conhecimento que Protege.">
-<meta property="og:url" content="https://www.cryptoecrypto.com.br/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="BABY · Chat da Colmeia CRYPY">
-<meta name="twitter:description" content="Converse com o BABY, bebê guardião da Colmeia CRYPY. Conhecimento que Protege.">
-<meta name="baby-chat-version" content="v2026-12-20.7-baby-voz-oficial-sem-emoji">
+<meta name="baby-chat-version" content="v2026-12-20.8-todas-animacoes-parado-sem-choro">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -229,9 +218,11 @@ body #crypy-regedit-panel-v2,body #crypy-main-menu-panel-v2{top:calc(64px + env(
 .bubble a{color:var(--accent2)}
 body.rgb-off .spark,body.rgb-off .baby-stage::before{display:none}
 body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
-/* Sensei: somente o vídeo central do BABY; a galeria e os nomes de estados
-   permanecem preservados no código, mas não aparecem nem carregam no chat. */
-#openBabyGallery,#babyGalleryHome,#babyGallery{display:none!important}
+/* Sensei 2026-12-20 13:38: "libera tudo" — galeria com as 19 animações
+   liberada dentro do MENU; tela principal segue limpa (MENU/NOTÍCIA/
+   avatar/chat), atalho e faixa da galeria continuam ocultos. */
+#openBabyGallery,#babyGalleryHome{display:none!important}
+#babyGallery[open]{display:block}
 /* Sensei 2026-12-20: ocultar toda escrita embaixo do avatar, limpo igual aqui */
 #babyMotionStatus,#babyChatVersion,.baby-feeling-note{display:none!important}
 /* Sensei 2026-12-20: poluicao visual fora — so avatar, conversa e escrever.
@@ -441,6 +432,7 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
           <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
           <button id="babyNewsFromMenu" type="button">📰 NOTÍCIA</button>
+          <button id="openBabyGalleryMenu" type="button" aria-haspopup="dialog" aria-controls="babyGallery">🎬 Todas as animações (19)</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -679,7 +671,7 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animAutoV2:true, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
@@ -1426,7 +1418,7 @@ async function send(text) {
     typing(false);
     if(activeId!==c.id)return;
     clearTimeout(thinkVoiceTimer);
-    setChatMotion('error',7000);
+    setChatMotion(/\b5\d\d\b|erro grave/i.test(err.message||'')?'crying':'error',7000); // chorando só em erro grave
     add('assistant', mode === 'personal'
       ? 'Opa, ' + personalName() + ' falhou agora 🐝 ' + err.message + ' Tenta de novo em um pouquinho.'
       : 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.', mode, mode === 'personal' ? personalName() : undefined);
@@ -2157,7 +2149,7 @@ function buildMenuConfig() {
        '<label><input type="checkbox" id="cfgRgb"> Luzes RGB e brilho verde</label>' +
     '<label><input type="checkbox" id="cfgShowCmds"> Mostrar comandos embaixo da conversa</label>' +
     '<label><input type="checkbox" checked disabled> Qualidade zero padrão (sobe só se o FPS aguentar)</label>' +
-    '<label><input type="checkbox" id="cfgAnimAuto"> Trocar animação sozinho quando parado</label>' +
+    '<label><input type="checkbox" id="cfgAnimAuto"> Mostrar todas as animações quando parado</label>' +
     '<label>Velocidade da animação <select id="cfgAnimSpeed" aria-label="Velocidade da animação">' +
     '<option value="0.5">Devagar</option><option value="1">Normal</option><option value="1.5">Rápida</option></select></label>' +
     '<div class="row"><select id="cfgAnimSelect" aria-label="Animação do BABY"></select>' +
@@ -2176,7 +2168,7 @@ function buildMenuConfig() {
     const el = s.querySelector(id); el.checked = !!prefs[key];
     el.addEventListener('change', () => { prefs[key] = el.checked; savePrefs(); });
   };
-  bind('#cfgRgb', 'rgb'); bind('#cfgShowCmds', 'showCmds'); bind('#cfgAnimAuto', 'animAuto');
+  bind('#cfgRgb', 'rgb'); bind('#cfgShowCmds', 'showCmds'); bind('#cfgAnimAuto', 'animAutoV2');
   const spd = s.querySelector('#cfgAnimSpeed');
   spd.value = String([0.5,1,1.5].includes(Number(prefs.animSpeed)) ? Number(prefs.animSpeed) : 1);
   spd.addEventListener('change', () => { prefs.animSpeed = Number(spd.value); savePrefs(); void drawChatMotion(); });
@@ -2265,7 +2257,7 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const babyEmbedded=document.documentElement.classList.contains('baby-embedded');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
 // Keep all 19 source clips for the central player; never mount gallery players.
-const galleryEnabled=false;
+const galleryEnabled=true; // Sensei: libera tudo (galeria no MENU)
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
 // Only known states/clips. A reply can express a tone; it does not prove that an AI feels it.
@@ -2277,10 +2269,10 @@ const chatMotion={
  hungry:['tamagotchi-com-fome','Com fome'], eating:['tamagotchi-comendo','Comendo'],
  sleepy:['tamagotchi-dormindo','Sonolento'], sick:['tamagotchi-doente','Doente'],
  evolving:['tamagotchi-evoluindo','Evoluindo'], dancing:['dancando','Dançando'],
- error:['tamagotchi-triste','Sem resposta'], talking:['avatar-making','Falando…']
+ error:['avatar-waking','Sem resposta'], crying:['tamagotchi-triste','Chorando'], talking:['avatar-making','Falando…'], greeting:['nova-1','Oi!']
 };
 const declaredMood=Object.freeze({
- happy:'happy',feliz:'happy',alegre:'happy',sad:'sad',triste:'sad',
+ happy:'happy',feliz:'happy',alegre:'happy',sad:'reply',triste:'reply',chorando:'sad',choro:'sad',crying:'sad',
  surprised:'surprised',surpreso:'surprised',surpresa:'surprised',
  milestone:'milestone',celebracao:'milestone',comemorando:'milestone',
  celebrating:'milestone',neutral:'reply',neutro:'reply',reply:'reply',
@@ -2294,8 +2286,9 @@ function replyMood(reply,serverEmotion){
  if(Object.hasOwn(declaredMood,emotion))return declaredMood[emotion];
  // Never use the user's question, code/quotes, or merely mentioning the name of an emotion.
  const said=String(reply).slice(0,400).replace(/```[\s\S]*?```|`[^`]*`|^>.*$/gm,'').trim();
+ if(/^(?:oi\b|olá\b|bem-vind[oa]\b|que bom te ver\b)/iu.test(said))return 'greeting';
  if(/^(?:🎉|🥳|parabéns\b|(?:oba[!,]\s*)?deu certo[!.])/iu.test(said))return 'milestone';
- if(/^(?:😢|😔|😞|sinto muito\b|fiquei triste\b)/iu.test(said))return 'sad';
+ if(/^(?:😭|estou chorando\b|chorei\b|tristeza forte\b)/iu.test(said))return 'sad'; // choro só tristeza forte de verdade
  if(/^(?:😲|😮|fiquei surpres[oa]\b|que surpresa[!.])/iu.test(said))return 'surprised';
  if(/^(?:😄|😊|😁|fico feliz\b|que alegria[!.])/iu.test(said))return 'happy';
  if(/^(?:estou|tô|fiquei) com fome\b/iu.test(said))return 'hungry';
@@ -2307,13 +2300,16 @@ function replyMood(reply,serverEmotion){
  return 'reply';
 }
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
+let lastUserActivity=Date.now(), lastMotionChange=Date.now(), idleCycleActive=false, idleCycleIndex=-1, idleCycleLast=0, contextSlug=null;
+const NOVA_CLIPS=['nova-1','nova-2','nova-3','nova-4','nova-5','nova-6'];
+function nextNovaClip(){babyFeeling.novaIndex=((babyFeeling.novaIndex||0)+1)%NOVA_CLIPS.length;saveFeeling();return NOVA_CLIPS[babyFeeling.novaIndex];}
 /* Luzes RGB da roupa/palco sincronizadas (Sensei: "As luzes RGB tambem"):
    pensando pulsa, falando acende, feliz/comemorando festa, triste/erro
    apaga suave, dormindo bem fraquinho. Skin e rgb-off continuam vencendo. */
 const babyRgbByState={working:'pulsa',listening:'pulsa',talking:'acende',reply:'acende',
  happy:'festa',milestone:'festa',dancing:'festa',evolving:'festa',surprised:'acende',
  waking:'acende',eating:'acende',sad:'apaga',error:'apaga',sick:'apaga',
- sleepy:'fraquinho',hungry:'apaga',idle:'acende'};
+ sleepy:'fraquinho',hungry:'apaga',crying:'apaga',idle:'acende'};
 /* ===== Sentimento interno do BABY (Tamagotchi), persistido no aparelho =====
    Sensei: "E com o sentimento do baby" — fome, sono, felicidade, saúde e
    evolução influenciam a animação; alimentar/dormir/brincar/conversar
@@ -2340,7 +2336,7 @@ function decayFeeling(){const h=Math.min(48,Math.max(0,(Date.now()-babyFeeling.u
   if(babyFeeling.hunger>90)babyFeeling.health=Math.max(0,babyFeeling.health-h*2);}}
 function feelingState(){decayFeeling();const f=babyFeeling;
  if(f.health<35)return 'sick'; if(f.hunger>75)return 'hungry';
- if(f.energy<25)return 'sleepy'; if(f.happiness<30)return 'sad';
+ if(f.energy<25)return 'sleepy'; if(f.happiness<12)return 'sad'; // choro só em tristeza forte, nunca por padrão
  if(f.happiness>78)return 'happy'; return 'idle';}
 function feelingNote(){decayFeeling();const f=babyFeeling;
  return '🍎 fome '+Math.round(f.hunger)+'% · ⚡ energia '+Math.round(f.energy)+
@@ -2366,7 +2362,7 @@ function motionAllowed(){
    (n.online||!!window.__BABY_ANIM__?.[currentMotionSlug()]);
 }
 function galleryMotionAllowed(){const n=networkSnapshot();return !document.hidden&&n.online&&(galleryMotionOptIn||!motionPreference.matches)&&(!n.saveData||gallery.open||galleryMotionOptIn);}
-function currentMotionSlug(){return manualAnimSlug||chatMotion[motionState][0];}
+function currentMotionSlug(){return manualAnimSlug||contextSlug||chatMotion[motionState][0];}
 function stopChatMotion(canPlay=false){
  chatVideo.pause();chatVideo.hidden=true;delete chatVideo.dataset.playing;
  $('babyDockAvatar').classList.add('motion-off');
@@ -2418,6 +2414,8 @@ chatVideo.addEventListener('error',()=>{
 });
 function setChatMotion(state,resetMs){
  if(!Object.hasOwn(chatMotion,state))return;
+ idleCycleActive=false; lastMotionChange=Date.now();
+ contextSlug=(state==='greeting'||state==='reply')?nextNovaClip():null;
  if(state==='idle')state=feelingState(); // parado mostra o sentimento interno
  clearTimeout(motionTimer);motionState=state;manualAnimSlug=null;motionPreview.value='';
  const [slug,label]=chatMotion[state];
@@ -2438,7 +2436,9 @@ function armIdleSleep(){
 }
 for(const ev of ['pointerdown','keydown','touchstart']){
  document.addEventListener(ev,()=>{
-  if(motionState==='sleepy'&&!busy){setChatMotion('waking',4000);maybeStateVoice('bem-vindo');}
+  lastUserActivity=Date.now();
+  if(idleCycleActive&&!busy){idleCycleActive=false;setChatMotion('idle');}
+  else if(motionState==='sleepy'&&!busy){setChatMotion('waking',4000);maybeStateVoice('bem-vindo');}
   else if(chatVideo.paused&&prefs.avatarMotion!=='off')void drawChatMotion();
   armIdleSleep();
  },{passive:true});
@@ -2448,7 +2448,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.7 baby voz oficial sem emoji');
+console.info('BABY chat v2026-12-20.8 todas as animacoes quando parado, choro so de verdade');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -2463,11 +2463,34 @@ setInterval(()=>{
 },2000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&motionAllowed()){playRetries=0;void drawChatMotion();}});
 armIdleSleep();
+/* Sensei 2026-12-20 13:38: "eu nao estou vendo todas as animacoes...
+   quando chat esta parado libera tudo". Parado (sem digitar/enviar/
+   responder e sem toque por 6s), o avatar grande passa por TODOS os
+   19 clipes em ciclo visivel, um a cada 4s. Conversar (digitar,
+   enviar, resposta/sentimento) interrompe na hora e volta a sincronia
+   conversa+sentimento+digitando+RGB. Desligamento manual continua
+   vencendo; galeria/dialogo aberto pausam o ciclo. */
+const idleCycleStates=new Set(['idle','happy','hungry','sleepy','sick']);
+const IDLE_CYCLE_ANIMS=ANIMS.filter(a=>['nova-1','nova-2','nova-3','nova-4','nova-5','nova-6','dancando','tamagotchi-feliz','avatar-idle','avatar-waking','avatar-milestone'].includes(a.slug)); // parado: so alegres/neutras, choro nunca
 setInterval(()=>{
- if(prefs.animAuto&&prefs.avatarMotion!=='off'&&!busy&&!gallery.open&&motionState!=='sleepy')nextAnim();
-},12000);
+ const now=Date.now();
+ if(prefs.animAutoV2===false||prefs.avatarMotion==='off'||busy||gallery.open||document.hidden||
+    document.querySelector('dialog[open]')){idleCycleActive=false;return;}
+ if(!idleCycleActive&&!idleCycleStates.has(motionState))return;
+ if(now-lastUserActivity<6000||now-lastMotionChange<6000)return;
+ if(idleCycleActive&&now-idleCycleLast<4000)return;
+ idleCycleActive=true;idleCycleLast=now;
+ idleCycleIndex=((babyFeeling.cycleIndex??idleCycleIndex)+1)%IDLE_CYCLE_ANIMS.length;babyFeeling.cycleIndex=idleCycleIndex;saveFeeling();
+ const slug=IDLE_CYCLE_ANIMS[idleCycleIndex].slug;
+ manualAnimSlug=slug;motionPreview.value=slug;syncAnimSelect(slug);
+ $('babyMotionStatus').textContent=IDLE_CYCLE_ANIMS[idleCycleIndex].label;
+ $('babyMotionStatus').dataset.state='idle-cycle';
+ document.body.dataset.babyRgb=(slug.includes('dancando')||slug.includes('feliz')||slug.includes('milestone')||slug.includes('evoluindo'))?'festa':slug.includes('dormindo')?'fraquinho':'acende';
+ void drawChatMotion();
+},1000);
 function playAnim(slug){
  if(!allowedAnims.has(slug))return;
+ idleCycleActive=false;contextSlug=null;lastUserActivity=Date.now();lastMotionChange=Date.now();
  clearTimeout(motionTimer);manualAnimSlug=slug;motionOptIn=true;
  motionPreview.value=slug;syncAnimSelect(slug);
  $('babyMotionStatus').textContent=ANIMS.find(a=>a.slug===slug).label;
@@ -2518,7 +2541,7 @@ async function toggleGalleryClip(record){
  syncMotionEnvironment();
 }
 function prepareGallery(){
- if(!galleryEnabled||babyEmbedded||galleryCards.size)return;
+ if(!galleryEnabled||galleryCards.size)return;
  for(const {slug,label} of ANIMS){
   const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
   tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
@@ -2539,11 +2562,13 @@ function prepareGallery(){
  },{threshold:.15});
  for(const tile of galleryCards.keys())galleryObserver.observe(tile);
 }
-$('openBabyGallery').addEventListener('click',()=>{
- if(!galleryEnabled||babyEmbedded)return;
+function openBabyGalleryAll(){
+ if(!galleryEnabled)return;
  galleryMotionOptIn=true;
- prepareGallery();$('babyGalleryModalMount').append(galleryScroll);gallery.showModal();syncMotionEnvironment();
-});
+ prepareGallery();$('babyGalleryModalMount').append(galleryScroll);gallery.hidden=false;gallery.showModal();syncMotionEnvironment();
+}
+$('openBabyGallery').addEventListener('click',openBabyGalleryAll);
+$('openBabyGalleryMenu')?.addEventListener('click',()=>{const m=$('babyChatMenu');if(m)m.open=false;openBabyGalleryAll();});
 $('babyGalleryClose').addEventListener('click',()=>gallery.close());
 gallery.addEventListener('close',()=>{
  galleryMotionOptIn=false;
