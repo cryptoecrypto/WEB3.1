@@ -71,10 +71,112 @@ def swarm(page):
 # Curated paths are committed HOME assets. Build fails if the original cursor
 # source or the HOME bundle drifts, rather than silently changing the swarm.
 GROUP1 = "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"
+CURSOR_DRAWINGS = r"""
+// Catálogo de geometrias estáticas extraídas dos HTMLs originais.
+// Nenhum modo de voo, canvas, temporizador, página ou componente dos grupos é importado.
+function createCursorDrawings(patternOffset){
+ const tau=2*Math.PI, presets=[], max=420;
+ const add=(name,make,color='#ffe08b',count=72)=>presets.push({name,make,color,count});
+ const group12Params={arms:5,twist:.38,phase:.61,rotation:0,scale:.8};
+ const ring=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+ // G1 newShape(): os três desenhos reais; os nomes aleatórios não são silhuetas.
+ add('BIG BANG · CÍRCULOS',(i,u)=>ring(u*tau,40+(i%5)*45));
+ add('BIG BANG · RAIOS',(i)=>ring(i%12/12*tau,30+(Math.floor(i/12)%6)*40));
+ add('BIG BANG · ESPIRAL',(i)=>ring(i*.618,20+(i%80)*3));
+ // G3 offsetPadrao(), função já presente na HOME: contornos determinísticos, sem voar.
+ for(const type of [0,1,2,3,4,5,6,7,9,10,11,19]){
+    add('CURVA RGB · '+(type+1),(i,u)=>{
+       const a=patternOffset(0,u*tau,0,{tipo:type,amp:1,freq:.41,rot:0,fase:0});
+       return [a.x,a.y];
+    });
+ }
+ // G5 Anel Acelerador original, com posições igualmente distribuídas.
+ add('ANEL ACELERADOR',(i,u)=>[42*Math.cos(u*tau),44*Math.sin(u*tau)]);
+ // G6 NANO-CLOCK: geometria estática de disco e anéis, não o relógio.
+ add('DISCO PLANETÁRIO',(i,u)=>ring(i*2.399963,Math.sqrt(u)*.94));
+ add('SATURNO',(i,u)=>i<36?ring(i*2.399963,Math.sqrt(u*2)*.67):[1.1*Math.cos(u*2*tau),.32*Math.sin(u*2*tau)]);
+ add('ANÉIS CENTRAIS',(i)=>ring((i%24)*tau/24,[.07,.13,.19][Math.floor(i/24)]));
+ // G7/G8 silhuetas (mesma receita com a LUCY maior) e G10/G11 corpo, asas, cabeça.
+ const bee=(cfg,i)=>{
+    const a=i*2.399963, r=Math.sqrt(((i*37)%max+.5)/max);
+    return i<34?[Math.cos(a)*cfg[0]*r,Math.sin(a)*cfg[1]*r]:
+      i<62?[(i<48?-1:1)*cfg[2]+Math.cos(a)*cfg[3]*r,-cfg[4]+Math.sin(a)*cfg[5]*r]:
+      [cfg[6]+Math.cos(a)*cfg[7]*r,cfg[8]+Math.sin(a)*cfg[9]*r];
+ };
+ for(const [name,cfg] of [['ABELHA CAMALEÃO',[.9,.6,.6,.4,.7,.2,.85,.25,0,.25]],
+   ['MINI ABELHA',[.8,.55,.6,.4,.7,.2,.85,.25,0,.25]],
+   ['NANO RENDER',[.045,.032,.032,.022,.038,.012,.048,.012,-.006,.012]]]){
+    add(name,i=>bee(cfg,i));
+ }
+ // G9: sementes esféricas do original e posições do shader em t=0, sem força e sem WebGL.
+ function renderSeed(seed){return()=>{seed|=0;seed=seed+1831565813|0;let n=Math.imul(seed^seed>>>15,1|seed);return n=n+Math.imul(n^n>>>7,61|n)^n,((n^n>>>14)>>>0)/4294967296}}
+ const rg=renderSeed(1000), sphere=Array.from({length:72},()=>{
+    const j=rg()*2-1,a=rg()*tau,m=Math.cbrt(rg()),g=Math.sqrt(1-j*j);rg();rg();
+    return [m*g*Math.cos(a),m*g*Math.sin(a),j*m];
+ });
+ for(const [index,name] of ['ESFERA','ANEL','ONDA','TORNADO','PLANO'].entries()){
+    add('RENDER · '+name,i=>{
+       const [x,y,z]=sphere[i],a=Math.atan2(y,x),r=.72+z*.28;
+       if(index===1)return [Math.cos(a)*r,Math.sin(a)*r];
+       if(index===2)return [x*.92,Math.sin(x*4)*.26+y*.16];
+       if(index===3)return [Math.cos(x*6.283)*(.45+Math.abs(y)*.55),y*.92];
+       // Plano usa a projeção levemente inclinada para preservar o relevo z.
+       if(index===4)return [x,y*Math.cos(.32)-Math.sin(x*3+y*3)*.20*Math.sin(.32)];
+       return [x,y];
+    });
+ }
+ // G12: shape() é copiada do bridge original na compilação, sem a rotina que aciona rede/memória.
+ for(let i=0;i<12;i++){
+    add('NANOGRAMA · '+(i+1),(_,u)=>{
+       const p=originalG12Geometry(i,u,group12Params);return [p.x,p.y];
+    });
+ }
+ // G12 bridge: malhas originais em XYZ, projetadas congeladas no mesmo plano de câmera.
+ for(let model=0;model<13;model++){
+    add('HOLOGRAMA · '+(model+1),i=>{
+      const [x,y,z]=originalG12Mesh(model)[i];
+      const ct=Math.cos(.32),st=Math.sin(.32),Y=y*ct-z*st,D=y*st+z*ct,p=3.8/(3.8-D);
+      return [x*p,-Y*p];
+    });
+ }
+ // G12 gerar() — GALÁXIA, ONDA e COLMEIA. Sem texto ou botões desenhados.
+ const seed=renderSeed(12),g12Seeds=Array.from({length:max},()=>[seed()*6.28,Math.sqrt(seed())]);
+ add('CAMALEÃO · GALÁXIA',i=>{const [a,r]=g12Seeds[i];return [Math.cos(a)*r*380,Math.sin(a)*r*260]},'#00FFFF',max);
+ add('CAMALEÃO · ONDA',i=>{const [a,r]=g12Seeds[i];return [Math.cos(a+1)*r*380,Math.sin(a*2)*r*200]},'#39AFFF',max);
+ add('CAMALEÃO · COLMEIA',i=>{const [a,r]=g12Seeds[i];return [Math.cos(a)*r*300,Math.sin(a)*r*300]},'#00FFAA',max);
+ // G13: só os 13 centros do desenho de fundo; nenhuma expressão ou histórico da calculadora.
+ add('HARMONIA · 13 CENTROS',(i)=>ring(i%13/13*6.28,.38));
+ let current=-1, path=null, ink='#ffe08b';
+ function prepare(index){
+    if(current===index)return;
+    current=index;
+    const p=new Path2D(),shape=presets[index],n=shape.name==='HARMONIA · 13 CENTROS'?13:shape.count;ink=shape.color;
+    const points=Array.from({length:n},(_,i)=>shape.make(i,(i+.5)/n));
+    let bound=0;
+    for(const [x,y] of points)bound=Math.max(bound,Math.abs(x),Math.abs(y));
+    const scale=1/(bound||1);
+    for(const [x,y] of points)if(Number.isFinite(x+y)){const d=n>100?.012:.019;p.rect(x*scale-d/2,y*scale-d/2,d,d);}
+    path=p;
+ }
+ function draw(ctx,x,y,radius,index){
+    if(typeof Path2D==='undefined')return '';
+    const n=(index%presets.length+presets.length)%presets.length;
+    prepare(n);
+    ctx.save();ctx.translate(x,y);ctx.scale(radius,radius);
+    ctx.globalAlpha=.97;ctx.fillStyle=ink;ctx.fill(path);ctx.restore();
+    return presets[n].name;
+ }
+ return {draw,length:presets.length};
+}
+"""
+
 HOME_SHOW = r"""
 function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffset){
  const source='/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/';
  const pick=(rows,previous,rng=Math.random)=>{const rest=rows.filter(x=>x!==previous);return (rest.length?rest:rows)[Math.floor(rng()*(rest.length||rows.length))]};
+ const art=createCursorDrawings(patternOffset);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let dismissAt=-Infinity,shield=null,artRoot=null,artOrder=[],lastArt=null,shieldPointer=false;
  const agents=group1Colors.map((color,k)=>({x:0,y:0,vx:0,vy:0,g:1,color,size:k>=11?3:1.5,slot:k}));
  let moving=false,wasMoving=false, knowledge=[],revision=-1,goodUntil=0,startedAt=0,nextFetch=0,loading=false,patternStopped=false,slot=-1,current=null,previousPhoto=null, photos=null,photoJob=null,catalogJob=null, photoStopped=false, status=null,lastStatus='',save=null;
  function valid(d){
@@ -143,12 +245,59 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
      scene.picture=out;
    }catch{if(current===scene)scene.error=true}
  }
- document.addEventListener('visibilitychange',()=>{if(document.hidden){current=null;slot=-1;wasMoving=false}});
+ function dismissArt(){
+   if(artRoot)delete artRoot.dataset.crypyArtOnly;
+   if(shield&&!shieldPointer)shield.hidden=true;
+ }
+ function ensureArt(ctx){
+   if(!shield){
+     const css=document.createElement('style');
+     css.textContent='#root-beev13[data-crypy-art-only]{z-index:2147482998!important}#root-beev13[data-crypy-art-only] .bee-holo-wrap{visibility:hidden!important}';
+     document.head.append(css);
+     shield=document.createElement('div');
+     shield.hidden=true;shield.setAttribute('aria-hidden','true');
+     shield.style.cssText='position:fixed;inset:0;z-index:2147482999;pointer-events:auto;touch-action:manipulation';
+     const leave=()=>{dismissAt=performance.now();dismissArt()};
+     shield.addEventListener('pointerdown',e=>{
+       shieldPointer=true;
+       try{shield.setPointerCapture(e.pointerId)}catch{}
+       leave();e.stopPropagation();e.preventDefault();
+     });
+     const finish=e=>{
+       if(!shieldPointer)return;
+       e.stopPropagation();e.preventDefault();
+       setTimeout(()=>{shieldPointer=false;dismissArt()},0);
+     };
+     shield.addEventListener('pointerup',finish);
+     shield.addEventListener('pointercancel',finish);
+     shield.addEventListener('lostpointercapture',()=>{shieldPointer=false;dismissArt()});
+     shield.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();shieldPointer=false;dismissArt()});
+     shield.addEventListener('pointermove',leave,{passive:true});
+     shield.addEventListener('wheel',leave,{passive:true});
+     document.addEventListener('keydown',e=>{if(!shield.hidden){dismissAt=performance.now();dismissArt()}},true);
+     document.body.append(shield);
+   }
+   artRoot=ctx.canvas.closest('#root-beev13');if(artRoot)artRoot.dataset.crypyArtOnly='';
+   if(shield.hidden)shield.hidden=false;
+ }
+ function onHomePortal(){
+   const view=document.getElementById('view'),src=view?.getAttribute('src');
+   return !document.querySelector('dialog[open]')&&(!view||!src||view.hasAttribute('srcdoc')||src==='about:blank');
+ }
+ function nextArt(){
+   if(!artOrder.length)artOrder=Array.from({length:art.length},(_,i)=>i);
+   const n=pick(artOrder,lastArt);artOrder=artOrder.filter(x=>x!==n);lastArt=n;
+   return n;
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){shieldPointer=false;dismissArt();current=null;slot=-1;wasMoving=false}});
  function frame(ctx,now,t,x,y,w,h,seen,age){
-   if(!seen)return false;
+   if(!seen){dismissArt();return false}
+   age=Math.min(age,now-dismissAt);
    moving=age<3000;
    if(moving){
      if(!wasMoving){startedAt=now;slot=-1;current=null;for(const a of agents){a.x=x;a.y=y;a.vx=a.vy=0}}
+     dismissArt();
+     if(ctx.canvas.dataset.crypyArtDrawing)delete ctx.canvas.dataset.crypyArtDrawing;
      if(now>=nextFetch)void refresh(now);
      const cycle=Math.floor((now-startedAt)/4500);
      const item=now<goodUntil&&knowledge.length?knowledge[cycle%knowledge.length]:null;
@@ -170,18 +319,21 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
      label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO');
    }else{
      if(ctx.canvas.dataset.crypyGroup1Pattern)ctx.canvas.dataset.crypyGroup1Pattern='';
+     if(!onHomePortal()||reduced.matches){dismissArt();return true}
+     ensureArt(ctx);
      const turn=Math.floor(Math.max(0,age-3000)/13000);
      if(slot!==turn){
        slot=turn;
-       current={};
-       if(!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}else current.error=true;
+       current={art:nextArt(),photo:turn%2===1};
+       if(current.photo&&!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}
      }
-     const pic=current?.picture;
-     if(pic){
-       const z=Math.min(w*.69,h*.57,430);
-       ctx.save();ctx.globalAlpha=.94;ctx.drawImage(pic,(w-z)/2,(h-z)/2,z,z);ctx.restore();
-     }
-     label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':current?.error?'ÁRVORE DA VIDA · FOTO INDISPONÍVEL':'ÁRVORE DA VIDA · CARREGANDO FOTO');
+     ctx.save();ctx.globalAlpha=1;ctx.fillStyle='#05070a';ctx.fillRect(0,0,w,h);
+     const pic=current?.picture, radius=Math.min(w*.39,h*.37,370);
+     if(pic)ctx.drawImage(pic,w/2-radius,h/2-radius,radius*2,radius*2);
+     const visible=pic?'ÁRVORE DA VIDA':art.draw(ctx,w/2,h/2,radius,current?.art??0);
+     ctx.restore();
+     if(ctx.canvas.dataset.crypyArtDrawing!==visible)ctx.canvas.dataset.crypyArtDrawing=visible;
+     label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':'DESENHO HOLOGRÁFICO');
    }
    wasMoving=moving;
    return true;
@@ -200,7 +352,14 @@ def home_show(page, root):
         raise ValueError("Expected the original GRUPO 1 draw, movement and BEEV13 pattern function")
     renderer = draw.group().replace("function drawBee(a){","function drawGroup1(ctx,a){const sizeMul=1;")
     adapter = "function steerGroup1(a,mx,my,W,H){const speedMul=1;"+flight.group()+"if(a.x<10||a.x>W-10)a.vx*=-1;if(a.y<10||a.y>H-10)a.vy*=-1;}"
-    page = HOME_SHOW + renderer + "\n" + adapter + "\n" + offset.group().replace("function offsetPadrao(", "function group1PatternOffset(", 1) + "\nconst homeSwarmShow=createHomeSwarmShow(drawGroup1," + colors.group(1) + ".map(x=>x.c),steerGroup1,group1PatternOffset);\n" + page
+    bridge = (root / Path(GROUP1).parent / "grupo12-desenhos-bridge.js").read_text(encoding="utf-8")
+    geometry = re.search(r"function shape\(type,t,params\)\{[\s\S]*?\n \}(?=\n function create\(options)", bridge)
+    mesh = re.search(r"function mesh\(model\)\{[\s\S]*?\n \}(?=\n function hologram\(elapsed)", bridge)
+    if not geometry or not mesh:
+        raise ValueError("Expected original GRUPO 12 drawing geometry")
+    frozen = "const originalG12Geometry=(()=>{const TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));"+geometry.group()+";return shape})();\n"
+    frozen += "const originalG12Mesh=(()=>{const meshCache=new Map();"+mesh.group().replace("6000", "72")+";return mesh})();\n"
+    page = frozen + CURSOR_DRAWINGS + HOME_SHOW + renderer + "\n" + adapter + "\n" + offset.group().replace("function offsetPadrao(", "function group1PatternOffset(", 1) + "\nconst homeSwarmShow=createHomeSwarmShow(drawGroup1," + colors.group(1) + ".map(x=>x.c),steerGroup1,group1PatternOffset);\n" + page
     return swap(page, """if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
 beeSkills.radar(I,vu,Yu,v);atlas.project(I,pA,Z,kA,vu,Yu,v,R.current);""", """if(!homeSwarmShow.frame(I,PA,Z,c.current.x,c.current.y,r,i,c.current.seen,PA-c.current.lastMove)){
  if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
