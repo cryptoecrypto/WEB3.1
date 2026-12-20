@@ -220,7 +220,7 @@ def social_content(root):
             route = node["infoRoute"]
             # Preserve the restricted-route guard: only a reviewed, static explanation
             # may be opened, never an agent interface, session, API or private feed.
-            expected = "web3.1/SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html"
+            expected = "web3.1/SOCIAL/INFORMACOES-REDE-IA.html"
             page = root / expected
             if label != "CRYPY-CONECT" or route != expected or route in routes or not page.is_file():
                 raise SystemExit("Entrada informativa SOCIAL inválida.")
