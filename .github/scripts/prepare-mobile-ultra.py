@@ -72,7 +72,7 @@ def swarm(page):
 # source or the HOME bundle drifts, rather than silently changing the swarm.
 GROUP1 = "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html"
 HOME_SHOW = r"""
-function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1){
+function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffset){
  const source='/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/';
  const groups='/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/';
  const swarms=['CURSOR MÍNIMO','PORTAL','OVERLAY RGB','FICHAS AB','QUÂNTICO V13','NANO-CLOCK','CAMALEÃO','DEFESA','REACT','ENXAME BÁSICO','VANILLA','IMAGENS','CALCULADORA'];
@@ -173,7 +173,7 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1){
      for(const a of agents){
        steerGroup1(a,x,y,w,h);
        if(item){
-         const offset=offsetPadrao(a.slot,a.slot*.37,t,{tipo:item.pattern,amp:4,freq:.41,rot:0,fase:0});
+         const offset=patternOffset(a.slot,a.slot*.37,t,{tipo:item.pattern,amp:4,freq:.41,rot:0,fase:0});
          if(Number.isFinite(offset.x+offset.y)){
            drawGroup1(ctx,{...a,x:a.x+offset.x,y:a.y+offset.y});applied=true;continue;
          }
@@ -181,8 +181,11 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1){
        drawGroup1(ctx,a);
      }
      ctx.restore();
+     const proof=applied?item.sourceGroup+':'+item.pattern+':'+revision:'';
+     if(ctx.canvas.dataset.crypyGroup1Pattern!==proof)ctx.canvas.dataset.crypyGroup1Pattern=proof;
      label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO',null);
    }else{
+     if(ctx.canvas.dataset.crypyGroup1Pattern)ctx.canvas.dataset.crypyGroup1Pattern='';
      const turn=Math.floor(Math.max(0,age-3000)/13000);
      if(slot!==turn){
         if(slot===-1)firstIsPhoto=Math.random()<.5;
@@ -218,11 +221,12 @@ def home_show(page, root):
     colors = re.search(r"var OFF=(\[[^\n]+\]);", original)
     draw = re.search(r"function drawBee\(a\)\{\n[\s\S]*?\n\}", original)
     flight = re.search(r"var sp2=a.g===1\?0.25:a.g===2\?1:3;[\s\S]*?a.y\+=a.vy\*sp2\*speedMul;", original)
-    if not (colors and draw and flight):
-        raise ValueError("Expected the original GRUPO 1 draw and movement")
+    offset = re.search(r"function offsetPadrao\(slot,fase,t,p\)\{[\s\S]*?\n  \}(?=\nvar AMBIENTES=)", page)
+    if not (colors and draw and flight and offset):
+        raise ValueError("Expected the original GRUPO 1 draw, movement and BEEV13 pattern function")
     renderer = draw.group().replace("function drawBee(a){","function drawGroup1(ctx,a){const sizeMul=1;")
     adapter = "function steerGroup1(a,mx,my,W,H){const speedMul=1;"+flight.group()+"if(a.x<10||a.x>W-10)a.vx*=-1;if(a.y<10||a.y>H-10)a.vy*=-1;}"
-    page = HOME_SHOW + renderer + "\n" + adapter + "\nconst homeSwarmShow=createHomeSwarmShow(drawGroup1," + colors.group(1) + ".map(x=>x.c),steerGroup1);\n" + page
+    page = HOME_SHOW + renderer + "\n" + adapter + "\n" + offset.group().replace("function offsetPadrao(", "function group1PatternOffset(", 1) + "\nconst homeSwarmShow=createHomeSwarmShow(drawGroup1," + colors.group(1) + ".map(x=>x.c),steerGroup1,group1PatternOffset);\n" + page
     return swap(page, """if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
 beeSkills.radar(I,vu,Yu,v);atlas.project(I,pA,Z,kA,vu,Yu,v,R.current);""", """if(!homeSwarmShow.frame(I,PA,Z,c.current.x,c.current.y,r,i,c.current.seen,PA-c.current.lastMove)){
  if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
