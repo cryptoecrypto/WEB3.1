@@ -176,7 +176,7 @@ function createHomeSwarmShow(realCursor, patternOffset){
  const pick=(rows,previous,rng=Math.random)=>{const rest=rows.filter(x=>x!==previous);return (rest.length?rest:rows)[Math.floor(rng()*(rest.length||rows.length))]};
  const art=createCursorDrawings(patternOffset);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let dismissAt=-Infinity,shield=null,artRoot=null,artOrder=[],lastArt=null,shieldPointer=false,paintKey=null;
+ let resumePointer=null,dismissAt=-Infinity,shield=null,artRoot=null,artOrder=[],lastArt=null,shieldPointer=false,paintKey=null;
  let moving=false,wasMoving=false, knowledge=[],revision=-1,goodUntil=0,startedAt=0,nextFetch=0,loading=false,patternStopped=false,slot=-1,current=null,previousPhoto=null, photos=null,photoJob=null,catalogJob=null, photoStopped=false, status=null,lastStatus='',save=null;
  function valid(d){
   return d?.schema==='crypy.swarm-patterns.v1'&&d.baby===true&&d.lucy==='ok'&&d.r2===true&&Number.isSafeInteger(d.revision)&&d.revision>=revision&&Array.isArray(d.patterns)&&d.patterns.length<=260&&
@@ -258,7 +258,7 @@ function createHomeSwarmShow(realCursor, patternOffset){
      shield=document.createElement('div');
      shield.hidden=true;shield.setAttribute('aria-hidden','true');
      shield.style.cssText='position:fixed;inset:0;z-index:2147482999;pointer-events:auto;touch-action:manipulation';
-     const leave=()=>{dismissAt=performance.now();dismissArt()};
+     const leave=e=>{dismissAt=performance.now();if(Number.isFinite(e?.clientX+e?.clientY))resumePointer={x:e.clientX,y:e.clientY,time:dismissAt};dismissArt()};
      shield.addEventListener('pointerdown',e=>{
        shieldPointer=true;
        try{shield.setPointerCapture(e.pointerId)}catch{}
@@ -292,41 +292,23 @@ function createHomeSwarmShow(realCursor, patternOffset){
    return n;
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden){shieldPointer=false;dismissArt();current=null;slot=-1;wasMoving=false}});
- function frame(ctx,now,t,x,y,w,h,seen,age,prefs){
-   if(!seen){dismissArt();return false}
+ function frame(ctx,flight,now,t,x,y,w,h,seen,age,prefs){
    age=Math.min(age,now-dismissAt);
-   const idleMs=prefs.idleSeconds*1000;
-   moving=age<idleMs;
-   if(moving){
-     if(!wasMoving){startedAt=now;slot=-1;current=null;realCursor.reset(x,y,now)}
-     dismissArt();
-     ctx.clearRect(0,0,w,h);
-     if(ctx.canvas.dataset.crypyArtDrawing)delete ctx.canvas.dataset.crypyArtDrawing;
-     if(!prefs.cursor){wasMoving=false;return false}
-     if(now>=nextFetch)void refresh(now);
-     const cycle=Math.floor((now-startedAt)/4500);
-     const item=now<goodUntil&&knowledge.length?knowledge[cycle%knowledge.length]:null;
-     let applied=false;
-     const shared=item?(a)=>{
-       const v=patternOffset(a.slot,a.slot*.37,t,{tipo:item.pattern,amp:4,freq:.41,rot:0,fase:0});
-       if(Number.isFinite(v.x+v.y)){applied=true;return v;}
-       return {x:0,y:0};
-     }:null;
-     realCursor.draw(ctx,now,t,x,y,w,h,prefs,shared);
-     const proof=applied?item.sourceGroup+':'+item.pattern+':'+revision:'';
-     if(ctx.canvas.dataset.crypyGroup1Pattern!==proof)ctx.canvas.dataset.crypyGroup1Pattern=proof;
-     label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO');
-   }else{
-     if(ctx.canvas.dataset.crypyGroup1Pattern)ctx.canvas.dataset.crypyGroup1Pattern='';
-     if(!onHomePortal()||reduced.matches){dismissArt();return false}
+   if(!seen){x=w/2;y=h/2}
+   moving=!seen||age<prefs.idleSeconds*1000;
+   if(moving&&!wasMoving)startedAt=now;
+   if(seen&&prefs.cursor&&now>=nextFetch)void refresh(now);
+   const prevArt=ctx.canvas.dataset.crypyArtDrawing;
+   const idle=!moving&&!reduced.matches;
+   if(idle&&onHomePortal()){
      ensureArt(ctx);
-     const turn=Math.floor(Math.max(0,age-idleMs)/13000);
-     if(slot!==turn){
+     const turn=Math.floor(Math.max(0,age-prefs.idleSeconds*1000)/13000);
+     if(slot!==turn||!current){
        slot=turn;
        current={art:nextArt(),photo:turn%2===1};
        if(current.photo&&!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}
      }
-     const pic=current?.picture, radius=Math.min(w*.39,h*.37,370);
+     const pic=current?.picture,radius=Math.min(w*.39,h*.37,370);
      const key=turn+':'+w+':'+h+':'+ctx.canvas.width+':'+ctx.canvas.height+':'+Boolean(pic);
      if(paintKey!==key){
        ctx.save();ctx.globalAlpha=1;ctx.fillStyle='#05070a';ctx.fillRect(0,0,w,h);
@@ -337,98 +319,32 @@ function createHomeSwarmShow(realCursor, patternOffset){
        paintKey=key;
      }
      label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':'DESENHO HOLOGRÁFICO');
+   }else{
+     if(prevArt){ctx.clearRect(0,0,w,h);delete ctx.canvas.dataset.crypyArtDrawing}
+     dismissArt();
+     if(moving){slot=-1;current=null}
    }
+
+   // The old still-art canvas retains its render cache. The 13 bees and
+   // their returning units use a separate transparent layer, on the same tick.
+   flight.clearRect(0,0,w,h);
+   const cycle=Math.floor(Math.max(0,now-startedAt)/4500);
+   const item=seen&&now<goodUntil&&knowledge.length?knowledge[cycle%knowledge.length]:null;
+   let applied=false;
+   const shared=item?(a)=>{
+     const v=patternOffset(a.slot,a.slot*.37,t,{tipo:item.pattern,amp:4,freq:.41,rot:0,fase:0});
+     if(Number.isFinite(v.x+v.y)){applied=true;return v;}
+     return {x:0,y:0};
+   }:null;
+   if(prefs.cursor)realCursor.draw(flight,now,t,x,y,w,h,prefs,shared,idle);
+   else realCursor.suspend(flight);
+   const proof=applied?item.sourceGroup+':'+item.pattern+':'+revision:'';
+   if(ctx.canvas.dataset.crypyGroup1Pattern!==proof)ctx.canvas.dataset.crypyGroup1Pattern=proof;
+   if(!prevArt&&moving)label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · 13 ABELHAS');
    wasMoving=moving;
    return true;
  }
- function mountBluePreview(){
-   const element=document.querySelector('[data-home-tree-preview]');
-   const panel=element?.closest('.mirror-right');
-   const preview=element?.querySelector('canvas'),ctx=preview?.getContext('2d');
-   if(!panel||!ctx||typeof IntersectionObserver!=='function')return;
-   const status=element.querySelector('output');
-   const toggle=panel.querySelector('.mobile-menu-toggle');
-   let visible=false,enabled=false,scene=null,timer=0,anim=0,shown=null;
-   const open=()=>panel.classList.contains('mobile-expanded')||
-     (toggle&&getComputedStyle(toggle).display==='none'&&!panel.classList.contains('mobile-collapsed'));
-   const active=()=>!document.hidden&&visible&&open();
-   function fill(){
-     ctx.fillStyle='#050b15';ctx.fillRect(0,0,preview.width,preview.height);
-   }
-   const extent=Math.min(preview.width,preview.height)-10;
-   const x0=(preview.width-extent)/2,y0=(preview.height-extent)/2;
-   function raster(photo,alpha=1){
-     if(!photo)return;
-     ctx.globalAlpha=alpha;ctx.drawImage(photo.picture,x0,y0,extent,extent);ctx.globalAlpha=1;
-   }
-   function cloud(photo,scatter,opacity){
-     if(!photo?.dots)return;
-     ctx.globalAlpha=opacity;
-     let i=0;
-     for(const [x,y,d,color] of photo.dots){
-       const a=(++i)*2.399963;
-       ctx.fillStyle=color;
-       ctx.fillRect(x0+(x+Math.cos(a)*scatter*.39)*extent,y0+(y+Math.sin(a)*scatter*.33)*extent,
-         Math.max(.55,d*extent),Math.max(.55,d*extent));
-     }
-     ctx.globalAlpha=1;
-   }
-   function transition(next){
-     cancelAnimationFrame(anim);
-     const prev=shown;
-     if(reduced.matches){fill();raster(next);shown=next;return}
-     const start=performance.now();
-     let last=-Infinity;
-     function step(now){
-       if(!active()||scene!==next)return;
-       const p=Math.min(1,(now-start)/850);
-       if(p<1)anim=requestAnimationFrame(step);
-       if(p<1&&now-last<1000/24-1)return;
-       last=now;fill();
-       if(p<.5&&prev){
-         const k=p*2;
-         raster(prev,Math.max(0,1-k*3));
-         cloud(prev,k*k,1-k*.8);
-       }else{
-         const k=prev?Math.max(0,p*2-1):p;
-         cloud(next,(1-k)*(1-k),Math.min(1,.28+k*1.2));
-         if(k>.68)raster(next,(k-.68)/.32);
-       }
-       if(p===1)shown=next;
-     }
-     anim=requestAnimationFrame(step);
-   }
-   async function show(){
-     timer=0;
-     if(!active())return;
-     if(photoJob){timer=setTimeout(show,500);return}
-     const next={preview:true};scene=next;
-     status.textContent='Montando a foto…';
-     photoJob=loadPhoto(next,()=>scene===next&&active()).finally(()=>{photoJob=null});
-     await photoJob;
-     if(scene!==next||!active())return;
-     if(next.picture){
-       transition(next);
-       status.textContent='Foto do álbum em partículas';
-     }else status.textContent='Foto indisponível no momento.';
-     if(!reduced.matches&&!photoStopped)timer=setTimeout(show,13000);
-   }
-   function sync(){
-     const next=active();
-     if(next===enabled)return;
-     enabled=next;
-     if(next){element.dataset.active='';void show();return}
-     delete element.dataset.active;
-     clearTimeout(timer);cancelAnimationFrame(anim);timer=0;anim=0;scene=null;
-   }
-   new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting===true;sync()},
-     {root:panel,threshold:.1}).observe(element);
-   new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class']});
-   document.addEventListener('visibilitychange',sync);
-   window.addEventListener('resize',sync,{passive:true});
- }
- mountBluePreview();
- return {frame,invalidate(){paintKey=null},dismissArt};
+ return {frame,invalidate(){paintKey=null},dismissArt,takePointer(){const p=resumePointer;resumePointer=null;return p}};
 }
 """
 # Atlas copies of the 13 original PAINEL REAL photos, rasterized at the
@@ -443,21 +359,21 @@ function realPanelCursor(offsetDoPadrao,spriteUrl){
    const raster=document.createElement('canvas');raster.width=raster.height=D;
    const layer=raster.getContext('2d'), pixels=layer.createImageData(D,D);
    const xy=()=>new Float32Array(N);
-   const speed=xy(), sx=xy(),sy=xy(),angle=xy(), bin=new Uint8Array(N);
+   const speed=xy(), sx=xy(),sy=xy(), bin=new Uint8Array(N);
    const leaders=Array.from({length:HOT},(_,slot)=>({slot,fase:Math.random()*Math.PI*2}));
    for(let j=0;j<N;j++){
      const bee=j<BEE,i=bee?j:j-BEE, group=bee?Math.floor(i/182):i%3;
      const a=Math.random()*Math.PI*2,r=(bee?60:40)+Math.random()*(bee?220:300);
      speed[j]=[.25,1,3][group]; sx[j]=Math.cos(a)*r*.4;sy[j]=Math.sin(a)*r*.4;
-     angle[j]=a; const phase=(j*.37+a)%(Math.PI*2);bin[j]=Math.floor(phase/(Math.PI*2)*BINS);
+     const phase=(j*.37+a)%(Math.PI*2);bin[j]=Math.floor(phase/(Math.PI*2)*BINS);
    }
-   return {raster,layer,pixels,leaders,speed,sx,sy,angle,bin,x:xy(),y:xy(),vx:xy(),vy:xy(),
-     ox:new Float32Array(BINS),oy:new Float32Array(BINS),hx:0,hy:0,first:true};
+   return {raster,layer,pixels,leaders,speed,sx,sy,bin,x:xy(),y:xy(),vx:xy(),vy:xy(),fromX:xy(),fromY:xy(),
+     ox:new Float32Array(BINS),oy:new Float32Array(BINS),hx:0,hy:0,phase:"held",phaseStart:0};
  };
  function reset(x,y){
    if(!state)state=create();
    if(!artImage){artImage=new Image();artImage.decoding='async';artImage.src=spriteUrl;}
-   const q=state;q.hx=x;q.hy=y;q.x.fill(x);q.y.fill(y);q.vx.fill(0);q.vy.fill(0);q.first=true;
+   const q=state;q.hx=x;q.hy=y;q.x.fill(x);q.y.fill(y);q.vx.fill(0);q.vy.fill(0);q.phase="held";
  }
  function shape(t){
    const bucket=Math.floor(t);
@@ -470,56 +386,84 @@ function realPanelCursor(offsetDoPadrao,spriteUrl){
    }
    return pattern;
  }
- function draw(ctx,now,t,tx,ty,w,h,prefs,shared){
+ function draw(ctx,now,t,tx,ty,w,h,prefs,shared,released){
+   if(!state)reset(tx,ty);
    const q=state,p=shape(t),scale=Math.min(1,Math.min(w,h)/690);
    const gain=Math.min(.34,.08*prefs.speed), pull=Math.min(.5,.18*prefs.speed);
    q.hx+=(tx-q.hx)*gain;q.hy+=(ty-q.hy)*gain;
-   for(let k=0;k<BINS;k++){
-     const v=offsetDoPadrao({slot:0,fase:k/BINS*Math.PI*2},t,p);
-     q.ox[k]=v.x;q.oy[k]=v.y;
-   }
-   const x0=q.hx-D/2,y0=q.hy-D/2,dt=.55*prefs.speed;
-   const img=q.pixels.data;img.fill(0);
-   let dotCount=0;
-   for(let j=HOT;j<N;j++){
-     const k=q.bin[j],dx=q.hx+(q.ox[k]+q.sx[j])*scale,dy=q.hy+(q.oy[k]+q.sy[j])*scale;
-     const u=q.speed[j];
-     q.vx[j]=(q.vx[j]+(dx-q.x[j])*.01)*.88;
-     q.vy[j]=(q.vy[j]+(dy-q.y[j])*.01)*.88;
-     q.x[j]+=q.vx[j]*u*dt;q.y[j]+=q.vy[j]*u*dt;
-     if(j<BEE)continue;
-     const i=Math.floor(q.x[j]-x0),z=Math.floor(q.y[j]-y0);
-     if(i>=0&&i<D&&z>=0&&z<D){const k=(z*D+i)*4;img[k]=136;img[k+1]=136;img[k+2]=136;img[k+3]=255;dotCount++}
-   }
-   q.layer.putImageData(q.pixels,0,0);
-   ctx.save();ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;ctx.drawImage(q.raster,x0,y0);
-   ctx.imageSmoothingEnabled=true;
    const loaded=artImage?.complete&&artImage.naturalWidth===13*32;
    const icon=(x,y,i,s,alpha)=>{
      ctx.globalAlpha=alpha;
      if(loaded)ctx.drawImage(artImage,i*32,0,32,28,x-s/2,y-s*.44,s,s*.88);
      else{ctx.fillStyle='#b0aa7e';ctx.fillRect(x-s/4,y-s/5,s/2,s*.4)}
    };
-   const release=q.first?0:Math.min(1,(now-releaseStart)/480);q.first=false;
-   if(release>0)for(let j=HOT;j<BEE;j++){
-     icon(q.x[j],q.y[j],j%13,(j%13>=11?13:10)*prefs.size*scale,.37*release);
-   }
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';
    for(let j=0;j<HOT;j++){
      const a=q.leaders[j],o=offsetDoPadrao(a,t,p),shift=shared?.(a)||{x:0,y:0};
      const x=q.hx+o.x*.08+Math.sin(t*2.1+a.fase)*4+shift.x;
      const y=q.hy+o.y*.08+Math.cos(t*2.6+a.fase)*3+shift.y;
      q.x[j]+=(x-q.x[j])*pull;q.y[j]+=(y-q.y[j])*pull;
+   }
+   if(released&&q.phase!=='released'){
+     if(q.phase==='held')for(let j=HOT;j<N;j++){q.x[j]=q.x[j%HOT];q.y[j]=q.y[j%HOT]}
+     q.vx.fill(0);q.vy.fill(0);q.phase='released';q.phaseStart=now;
+   }else if(!released&&q.phase==='released'){
+     q.fromX.set(q.x);q.fromY.set(q.y);q.phase='absorbing';q.phaseStart=now;
+   }
+
+   const returning=q.phase==='absorbing';
+   const step=returning?Math.min(1,(now-q.phaseStart)/720):0;
+   const gathered=returning?1-Math.pow(1-step,2):0;
+   const opacity=returning?1-step:Math.min(1,(now-q.phaseStart+40)/460);
+   const diffuse=q.phase!=='held';
+   if(diffuse){
+     const x0=q.hx-D/2,y0=q.hy-D/2,dt=.55*prefs.speed;
+     const img=q.pixels.data;img.fill(0);
+     if(!returning)for(let k=0;k<BINS;k++){
+       const v=offsetDoPadrao({slot:0,fase:k/BINS*Math.PI*2},t,p);
+       q.ox[k]=v.x;q.oy[k]=v.y;
+     }
+     for(let j=HOT;j<N;j++){
+       const h=j%HOT;
+       if(returning){
+         q.x[j]=q.fromX[j]+(q.x[h]-q.fromX[j])*gathered;
+         q.y[j]=q.fromY[j]+(q.y[h]-q.fromY[j])*gathered;
+       }else{
+         const k=q.bin[j],x=q.x[h]+(q.ox[k]+q.sx[j])*scale,y=q.y[h]+(q.oy[k]+q.sy[j])*scale;
+         const u=q.speed[j];
+         q.vx[j]=(q.vx[j]+(x-q.x[j])*.01)*.88;
+         q.vy[j]=(q.vy[j]+(y-q.y[j])*.01)*.88;
+         q.x[j]+=q.vx[j]*u*dt;q.y[j]+=q.vy[j]*u*dt;
+       }
+       if(j<BEE||opacity<=0)continue;
+       const x=Math.floor(q.x[j]-x0),y=Math.floor(q.y[j]-y0);
+       if(x>=0&&x<D&&y>=0&&y<D){const k=(y*D+x)*4;img[k]=136;img[k+1]=136;img[k+2]=136;img[k+3]=255}
+     }
+     if(step===1)q.phase='held';
+     if(opacity>0){
+       q.layer.putImageData(q.pixels,0,0);
+       ctx.save();ctx.globalAlpha=opacity;ctx.imageSmoothingEnabled=false;ctx.drawImage(q.raster,x0,y0);ctx.restore();
+       ctx.save();ctx.imageSmoothingEnabled=true;
+       for(let j=HOT;j<BEE;j++)icon(q.x[j],q.y[j],j%13,(j%13>=11?13:10)*prefs.size*scale,.37*opacity);
+       ctx.restore();
+     }
+   }
+   ctx.save();ctx.imageSmoothingEnabled=true;ctx.textAlign='center';ctx.textBaseline='middle';
+   for(let j=0;j<HOT;j++){
      const s=(j>=11?12:9)*prefs.size;
      icon(q.x[j],q.y[j],j,s,1);
      ctx.fillStyle='#fff';ctx.font='bold '+Math.max(4,Math.floor(s*.45))+'px Arial';ctx.fillText('∞',q.x[j],q.y[j]+1);
    }
    ctx.restore();
-   if(ctx.canvas.dataset.crypyRealSwarm!=='546:13182')ctx.canvas.dataset.crypyRealSwarm='546:13182';
-   return dotCount;
+   const data=ctx.canvas.dataset;
+   if(data.crypyRealSwarm!=='546:13182')data.crypyRealSwarm='546:13182';
+   if(data.crypyRealSwarmPhase!==q.phase)data.crypyRealSwarmPhase=q.phase;
+   if(data.crypyRealSwarmHosts!=='13')data.crypyRealSwarmHosts='13';
  }
- let releaseStart=0;
- return {reset(x,y,now){reset(x,y);releaseStart=now},draw};
+ return {draw,suspend(ctx){
+   state=null;
+   delete ctx.canvas.dataset.crypyRealSwarmPhase;
+   delete ctx.canvas.dataset.crypyRealSwarmHosts;
+ }};
 }
 """
 def home_show(page, root):
@@ -561,6 +505,12 @@ MINIMAL_LOOP = r"""
 HA.useEffect(()=>{
  const canvas=A.current, ctx=canvas?.getContext('2d',{alpha:true});
  if(!ctx)return;
+ const spriteLayer=document.createElement('canvas'), flight=spriteLayer.getContext('2d',{alpha:true});
+ if(!flight)return;
+ spriteLayer.dataset.crypyGroup1Flight='';
+ spriteLayer.setAttribute('aria-hidden','true');
+ spriteLayer.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none;display:block';
+ canvas.after(spriteLayer);
  canvas.dataset.crypyGroup1Mode='minimo';
  let w=0,h=0,raf=0,last=-Infinity,painted=false;
  const read=()=>typeof readHomeBeeConfig==='function'?readHomeBeeConfig():{speed:1,size:1,idleSeconds:3,cursor:true};
@@ -574,13 +524,13 @@ HA.useEffect(()=>{
  };
  function clear(){
    homeSwarmShow.dismissArt();
-   if(painted){ctx.clearRect(0,0,w,h);painted=false}
+   if(painted){ctx.clearRect(0,0,w,h);flight.clearRect(0,0,w,h);painted=false}
    delete canvas.dataset.crypyArtDrawing;
  }
  function resize(){
    w=window.innerWidth;h=window.innerHeight;
    canvas.style.width=w+'px';canvas.style.height=h+'px';
-   canvas.width=w;canvas.height=h;
+   canvas.width=w;canvas.height=h;spriteLayer.width=w;spriteLayer.height=h;
    homeSwarmShow.invalidate();
  }
  function render(now){
@@ -590,8 +540,9 @@ HA.useEffect(()=>{
    if(now-last<1000/30-1)return;
    last=now;
    if(beeSkills.state.paused){clear();return}
-   const p=c.current;
-   const draw=homeSwarmShow.frame(ctx,now,now/1000,p.x,p.y,w,h,p.seen,now-p.lastMove,prefs);
+   const p=c.current,handoff=homeSwarmShow.takePointer();
+   if(handoff&&handoff.time>=p.lastMove){p.x=handoff.x;p.y=handoff.y;p.seen=true;p.lastMove=handoff.time}
+   const draw=homeSwarmShow.frame(ctx,flight,now,now/1000,p.x,p.y,w,h,p.seen,now-p.lastMove,prefs);
    if(!draw){clear();return}
    painted=true;
  }
@@ -605,7 +556,7 @@ HA.useEffect(()=>{
  window.addEventListener('resize',resize);
  document.addEventListener('visibilitychange',visible);
  window.addEventListener('crypy:home-group1-config',change);
- return()=>{cancelAnimationFrame(raf);clear();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visible);window.removeEventListener('crypy:home-group1-config',change)};
+ return()=>{cancelAnimationFrame(raf);clear();spriteLayer.remove();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visible);window.removeEventListener('crypy:home-group1-config',change)};
 },[])
 """
 
