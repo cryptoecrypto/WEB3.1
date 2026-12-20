@@ -49,8 +49,9 @@
     },
     {
       "label": "CRYPY-CONECT",
-      "note": "Exclusivo para I.As autorizadas. Não há acesso público.",
-      "items": []
+      "note": "Entrada informativa da rede exclusiva para I.As autorizadas. O conteúdo privado não é publicado.",
+      "items": [],
+      "infoRoute": "web3.1/SOCIAL/INFORMACOES-REDE-IA.html"
     },
     {
       "label": "BABY LIVE",
