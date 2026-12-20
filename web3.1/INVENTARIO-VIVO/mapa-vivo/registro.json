@@ -1,7 +1,7 @@
 {
   "schema": "crypy.mapa-vivo.v1",
-  "version": "2026-12-20.1",
-  "updatedAt": "2026-12-20T14:20:00-03:00",
+  "version": "2026-12-20.2",
+  "updatedAt": "2026-12-20T15:52:00-03:00",
   "coordinator": "NEXUS",
   "rule": "recurso novo entra aqui antes de declarar sincronizado; estado provado só com evidência",
   "officialCount": 50834415,
@@ -36,15 +36,18 @@
     },
     {
       "id": "crypy-news",
-      "name": "CRYPY NEWS notícias+preços",
+      "name": "CRYPY NEWS notícias+preços+gráficos (fonte única)",
       "owner": "BABY",
-      "place": "aba NOTÍCIA + /api/crypy-news",
-      "state": "provado",
-      "evidence": "4 fontes ok 17:20Z; painel #479",
+      "place": "MENU>NOTÍCIA chatbot + /api/crypy-news + CoinGecko",
+      "state": "provado-main-deploy-pendente",
+      "evidence": "painel corrigido+gráficos 24h/7d/30d PR #493 merge d8920a7e; manchetes /api/crypy-news; preços/gráficos CoinGecko cache honesto",
       "syncedWith": [
-        "chatbot",
-        "posts",
-        "TRADER"
+        "chatbot painel",
+        "chatbot resposta mercado",
+        "posts diários",
+        "TRADER/CCG",
+        "quadros históricos datados",
+        "mapa vivo"
       ]
     },
     {

@@ -1,0 +1,38 @@
+{
+  "schema": "crypy.crypy-news-sync.v1",
+  "updatedAt": "2026-12-20T15:52:00-03:00",
+  "singleSource": {
+    "headlines": "backend /api/crypy-news (CoinDesk, Cointelegraph, Decrypt, Bitcoin Magazine)",
+    "prices": "CoinGecko público BTC ETH USDT BNB ICP SHIB BRL/USD",
+    "charts": "CoinGecko market_chart 24h/7d/30d + sparkline 7d, cache honesto com horário"
+  },
+  "copies": [
+    {
+      "place": "chatbot MENU>NOTÍCIA painel",
+      "state": "fundido PR #493, deploy/cache pendente",
+      "source": "singleSource"
+    },
+    {
+      "place": "chatbot resposta de mercado/notícia",
+      "state": "mesma fonte do painel, cita fonte/horário",
+      "source": "singleSource"
+    },
+    {
+      "place": "post diário todas as redes 09:23",
+      "state": "preços verificados do dia + confere NOTÍCIA/CRYPY NEWS vivos",
+      "source": "singleSource"
+    },
+    {
+      "place": "BABY TRADER/CCG",
+      "state": "simulação com dados reais, sem ordem real",
+      "source": "preços reais públicos"
+    },
+    {
+      "place": "quadros diários CRYPY NEWS",
+      "state": "foto histórica datada do dia, não é preço ao vivo",
+      "source": "snapshot com data/fonte"
+    }
+  ],
+  "rule": "nenhuma cópia inventa preço/notícia; divergência resolve pela fonte única e horário exibido; cache sempre nomeado",
+  "disclaimer": "informativo e educativo, nunca recomendação de investimento"
+}
