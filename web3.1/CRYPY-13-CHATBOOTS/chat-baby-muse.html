@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.3-avatar-limpo-watchdog">
+<meta name="baby-chat-version" content="v2026-12-20.4-chat-limpo-nanobee-azul">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -221,6 +221,9 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 #openBabyGallery,#babyGalleryHome,#babyGallery{display:none!important}
 /* Sensei 2026-12-20: ocultar toda escrita embaixo do avatar, limpo igual aqui */
 #babyMotionStatus,#babyChatVersion,.baby-feeling-note{display:none!important}
+/* Sensei 2026-12-20: poluicao visual fora — so avatar, conversa e escrever.
+   NOTICIA/SKINS/sentimento/troca BABY-Bee ocultos da tela, funcoes no MENU. */
+.baby-feeling-bar,#babyNewsBtn,#babySkinsMenu,.assistant-switch{display:none!important}
 .baby-feeling-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .baby-feeling-bar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .baby-feeling-bar .baby-feeling-note{font-size:12px;color:var(--muted)}
@@ -386,6 +389,9 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
           <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
+          <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
+          <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
+          <button id="babyNewsFromMenu" type="button">📰 NOTÍCIA</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -680,6 +686,7 @@ for(const id of ['knowEnabled','knowCite','knowWikipedia','knowWeb','knowGoogle'
   });
 }
 syncKnowledgeUI();
+ window.knowledgeSettings=knowledgeSettings;
  applySkin(prefs.skin||'verde-neon');
 })();
 /* Montador de skin (Sensei, 2026-12-20): cada usuário monta a sua, SEM nome.
@@ -972,6 +979,8 @@ function newConv(save = true) {
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   setChatMotion('idle');
+$('babyNewsFromMenu')?.addEventListener('click',()=>$('babyNewsBtn')?.click());
+if(new URLSearchParams(location.search).get('nanobee')==='1'){chatMode='personal';updateAssistantUI();}
   renderList(); if (save) { remoteSave(); $('message').focus(); }
 }
 function openConv(id) {
@@ -1312,8 +1321,8 @@ async function send(text) {
     if (g !== generation) return;
     const began=performance.now();
     const r = mode === 'personal'
-      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:knowledgeSettings()})
-      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:knowledgeSettings()});
+      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
+      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
@@ -2248,7 +2257,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.3 avatar limpo + watchdog');
+console.info('BABY chat v2026-12-20.4 chat limpo + NANOBEE azul + watchdog');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
