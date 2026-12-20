@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.9-so-chatbot-e-avatar-noticia-no-menu">
+<meta name="baby-chat-version" content="v2026-12-20.10-crypy-news-quadro-certo-graficos">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -398,6 +398,46 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
 .mkt-val span{font-size:13px}
 .mkt-val .pos{color:#2ee66b}.mkt-val .neg{color:#ff5d5d}
 .mkt-note{font-size:12px;color:#9db8a8;margin:4px 0 10px}
+
+/* Sensei, 2026-12-20 15:49: quadro CRYPY NEWS certo no celular +
+   graficos profissionais interativos. Causa do defeito: a grade antiga
+   de precos espremia cada bloco do painel numa coluna estreita. */
+#babyNewsDialog{box-sizing:border-box;width:min(96vw,760px);max-width:96vw;overflow:hidden}
+#babyNewsDialog *{box-sizing:border-box}
+#babyNewsDialog .news-head{flex-wrap:wrap}
+#babyNewsDialog h2{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+#babyNewsDialog .news-actions{flex:none;margin-left:auto}
+#babyNewsPrices{display:block;width:100%;min-width:0}
+#babyNewsScroll{width:100%;min-width:0;overflow-x:hidden}
+.mkt-hero,.mkt-row,.mkt-chart{width:100%;min-width:0}
+.mkt-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;text-align:left;font:inherit;cursor:pointer}
+.mkt-row .grow{min-width:0}
+.mkt-row .mkt-name{display:block;overflow-wrap:anywhere}
+.mkt-row .mkt-desc{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-val{min-width:96px}
+.mkt-val b{overflow-wrap:anywhere}
+.mkt-spark{display:block;width:100%;max-width:150px;height:28px;margin-top:5px}
+.mkt-chart{border:1.5px solid #2ee66b;border-radius:18px;padding:14px;background:#07130b;margin:0 0 18px}
+.mkt-chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mkt-chart-title{font-size:18px;font-weight:900;color:#fff}
+.mkt-chart-read{font-size:13px;color:#cfe8d8;overflow-wrap:anywhere}
+.mkt-coins,.mkt-ranges{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.mkt-coins button,.mkt-ranges button{min-height:44px;padding:7px 13px;border:1px solid #315942;border-radius:999px;background:#0b120d;color:#cfe8d8;font:inherit;font-weight:800;cursor:pointer}
+.mkt-coins button[aria-pressed="true"],.mkt-ranges button[aria-pressed="true"]{background:#2ee66b;color:#04140a}
+.mkt-ranges{margin-left:auto}
+.mkt-chart-tools{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.mkt-svg{display:block;width:100%;height:auto;touch-action:pan-y;background:#050805;border:1px solid #1e3327;border-radius:12px}
+.mkt-chart-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#9db8a8;margin-top:9px}
+.mkt-chart-stats b{color:#fff}.mkt-chart-stats .pos{color:#2ee66b}.mkt-chart-stats .neg{color:#ff5d5d}
+@media(max-width:430px){
+ #babyNewsDialog{width:98vw;max-width:98vw;padding:10px;border-radius:14px}
+ #babyNewsDialog .news-actions button{padding:8px 9px}
+ .mkt-title{font-size:27px}.mkt-hero{padding:14px}.mkt-big{font-size:34px}
+ .mkt-row{grid-template-columns:42px minmax(0,1fr);padding:12px}
+ .mkt-val{grid-column:2;text-align:left;min-width:0;display:flex;gap:10px;align-items:baseline}
+ .mkt-ico.sm{width:42px;height:42px}
+ .mkt-chart{padding:11px}
+}
 </style>
 </head>
 <body>
@@ -434,7 +474,6 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
           <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
           <button id="babyNewsFromMenu" type="button">📰 NOTÍCIA</button>
-          <button id="openBabyGalleryMenu" type="button" aria-haspopup="dialog" aria-controls="babyGallery">🎬 Todas as animações (19)</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -490,6 +529,17 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
             <button class="mkt-refresh" id="mktRefresh" type="button">↻ Atualizar preços</button>
           </div>
           <div id="mktHero"></div>
+          <section class="mkt-chart" aria-label="Gráfico interativo da moeda">
+            <div class="mkt-chart-head"><span class="mkt-chart-title" id="mktChartTitle">Gráfico · Bitcoin</span><span class="mkt-chart-read" id="mktChartRead">Toque ou passe o dedo no gráfico.</span></div>
+            <div class="mkt-chart-tools"><div class="mkt-coins" id="mktChartCoins" role="group" aria-label="Moeda do gráfico"></div>
+            <div class="mkt-ranges" role="group" aria-label="Período do gráfico">
+              <button type="button" data-range="1" aria-pressed="true">24h</button>
+              <button type="button" data-range="7" aria-pressed="false">7d</button>
+              <button type="button" data-range="30" aria-pressed="false">30d</button>
+            </div></div>
+            <svg class="mkt-svg" id="mktChartSvg" viewBox="0 0 640 260" role="img" aria-label="Gráfico de preço interativo"></svg>
+            <div class="mkt-chart-stats" id="mktChartStats">Carregando gráfico com dados reais…</div>
+          </section>
           <h4 class="mkt-all">Todas as moedas</h4>
           <div id="mktRows"></div>
           <p class="mkt-note" id="mktNote">Relógio a cada segundo; preço novo busca no ritmo que a API gratuita aguenta, sem inventar número.</p>
@@ -2631,7 +2681,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.9 so chatbot e avatar, noticia dentro do MENU');
+console.info('BABY chat v2026-12-20.10 CRYPY NEWS quadro certo + graficos interativos');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -2920,6 +2970,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     {sym:'ICP',id:'internet-computer',name:'Internet Computer',desc:'A blockchain que quer hospedar a internet inteira',long:'A blockchain que quer hospedar a internet inteira',ico:'∞',bg:'#29abe2'},
     {sym:'SHIB',id:'shiba-inu',name:'Shiba Inu',desc:'A moeda da comunidade',long:'A moeda da comunidade — o cachorrinho do mundo cripto',ico:'🐕',bg:'#ffa409'}];
   let mktCur='brl',mktData=null,mktAt=0,mktBusy=false,mktTimer=0,mktClock=0;
+  let chartCoin='bitcoin',chartRange=1,chartPts=[],chartAt=0,chartBusy=false;const chartCache={};
   const $=id=>document.getElementById(id);
   const fmtMoney=(v,cur,sym)=>{
     if(v==null||!isFinite(v))return'—';
@@ -2932,6 +2983,13 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     const tri=v/1e12,bi=v/1e9;
     return (cur==='brl'?'R$ ':'US$ ')+(tri>=1?tri.toFixed(2).replace('.',',')+' tri':bi.toFixed(1).replace('.',',')+' bi');
   };
+
+  function sparkSvg(prices,up){
+    if(!prices||prices.length<2)return'';
+    const min=Math.min(...prices),max=Math.max(...prices),rg=(max-min)||1;
+    const pts=prices.filter((_,i)=>i%Math.max(1,Math.floor(prices.length/48))===0).map((v,i,a)=>((i/(a.length-1))*148+1).toFixed(1)+','+(26-((v-min)/rg)*24).toFixed(1)).join(' ');
+    return '<svg class="mkt-spark" viewBox="0 0 150 28" aria-hidden="true"><polyline fill="none" stroke="'+(up?'#2ee66b':'#ff5d5d')+'" stroke-width="2" points="'+pts+'"/></svg>';
+  }
   function renderMarket(){
     if(!mktData)return;
     const cur=mktCur,btc=mktData.bitcoin||{};
@@ -2948,13 +3006,75 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
       '<div class="mkt-more">Toque para ver TUDO sobre o Bitcoin →</div></div>';
     $('mktRows').innerHTML=COINS.map(c=>{
       const d=mktData[c.id]||{},ch=d[cur+'_24h_change'];
-      return '<div class="mkt-row"><span class="mkt-ico sm" style="background:'+c.bg+'" aria-hidden="true">'+c.ico+'</span>'+
+      return '<button type="button" class="mkt-row" data-chart-coin="'+c.id+'" aria-label="Ver gráfico de '+esc(c.name)+'"><span class="mkt-ico sm" style="background:'+c.bg+'" aria-hidden="true">'+c.ico+'</span>'+
       '<span class="grow"><span class="mkt-name">'+esc(c.name)+' <small>'+c.sym+(d.rank?' · #'+esc(d.rank):'')+'</small></span>'+
-      '<span class="mkt-desc" style="display:block">'+esc(c.long)+'</span></span>'+
+      '<span class="mkt-desc">'+esc(c.long)+'</span>'+sparkSvg(d.spark,ch>=0)+'</span>'+
       '<span class="mkt-val"><b>'+esc(fmtMoney(d[cur],cur,c.sym))+'</b>'+
-      '<span class="'+(ch>=0?'pos':'neg')+'">'+esc(fmtPct(ch))+'</span></span></div>';
+      '<span class="'+(ch>=0?'pos':'neg')+'">'+esc(fmtPct(ch))+'</span></span></button>';
     }).join('');
   }
+
+  function coinOf(id){return COINS.find(c=>c.id===id)||COINS[0]}
+  function drawChart(){
+    const svg=$('mktChartSvg'),stats=$('mktChartStats'),c=coinOf(chartCoin);
+    $('mktChartTitle').textContent='Gráfico · '+c.name+' ('+c.sym+')';
+    document.querySelectorAll('#mktChartCoins button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coin===chartCoin)));
+    document.querySelectorAll('.mkt-ranges button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.range)===chartRange)));
+    if(!chartPts.length){svg.innerHTML='';stats.textContent='Gráfico indisponível agora — sem inventar dado. Tenta atualizar.';return}
+    const vals=chartPts.map(p=>p[1]),min=Math.min(...vals),max=Math.max(...vals),rg=(max-min)||1;
+    const X=i=>24+(i/(chartPts.length-1))*592,Y=v=>18+(1-(v-min)/rg)*204;
+    const line=chartPts.map((p,i)=>X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+    const up=vals[vals.length-1]>=vals[0],col=up?'#2ee66b':'#ff5d5d';
+    let grid='';
+    for(let g=0;g<=4;g++){const y=18+g*51;grid+='<line x1="24" x2="616" y1="'+y+'" y2="'+y+'" stroke="#1e3327" stroke-width="1"/>'}
+    svg.innerHTML=grid+'<polygon fill="'+col+'" opacity="0.14" points="24,222 '+line+' 616,222"/>'+
+      '<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" points="'+line+'"/>'+
+      '<circle id="mktChartDot" r="6" fill="#fff" stroke="'+col+'" stroke-width="3" cx="'+X(chartPts.length-1)+'" cy="'+Y(vals[vals.length-1])+'"/>';
+    const chg=vals[0]?((vals[vals.length-1]/vals[0])-1)*100:0;
+    stats.innerHTML='<span>Atual <b>'+esc(fmtMoney(vals[vals.length-1],mktCur,c.sym))+'</b></span>'+
+      '<span>Mín <b>'+esc(fmtMoney(min,mktCur,c.sym))+'</b></span><span>Máx <b>'+esc(fmtMoney(max,mktCur,c.sym))+'</b></span>'+
+      '<span>Variação <b class="'+(chg>=0?'pos':'neg')+'">'+esc(fmtPct(chg))+'</b></span>'+
+      '<span>Fonte CoinGecko · '+esc(new Date(chartAt||Date.now()).toLocaleTimeString('pt-BR'))+'</span>';
+    const last=chartPts[chartPts.length-1];
+    $('mktChartRead').textContent=new Date(last[0]).toLocaleString('pt-BR')+' · '+fmtMoney(last[1],mktCur,c.sym);
+  }
+  async function loadChart(force){
+    if(chartBusy)return;
+    const key=chartCoin+'|'+mktCur+'|'+chartRange,cached=chartCache[key];
+    if(!force&&cached&&Date.now()-cached.at<300000){chartPts=cached.pts;chartAt=cached.at;drawChart();return}
+    chartBusy=true;$('mktChartStats').textContent='Carregando gráfico com dados reais…';
+    try{
+      const r=await fetch('https://api.coingecko.com/api/v3/coins/'+chartCoin+'/market_chart?vs_currency='+mktCur+'&days='+chartRange,{signal:AbortSignal.timeout(12000)});
+      if(!r.ok)throw 0;const data=await r.json();
+      let pts=(data.prices||[]).filter(p=>p&&isFinite(p[1]));
+      if(pts.length>160){const step=Math.ceil(pts.length/160);pts=pts.filter((_,i)=>i%step===0||i===pts.length-1)}
+      if(pts.length<2)throw 0;
+      chartPts=pts;chartAt=Date.now();chartCache[key]={at:chartAt,pts};
+      try{localStorage.setItem('crypy-chart-'+key,JSON.stringify(chartCache[key]))}catch(e){}
+    }catch(e){
+      let old=cached;
+      if(!old){try{old=JSON.parse(localStorage.getItem('crypy-chart-'+key)||'null')}catch(_){}}
+      if(old&&old.pts&&old.pts.length>1){chartPts=old.pts;chartAt=old.at}
+      else chartPts=[];
+    }
+    chartBusy=false;drawChart();
+    if(chartPts.length&&Date.now()-chartAt>300000)$('mktChartStats').innerHTML+='<span>API ocupada — último gráfico real em cache, sem inventar.</span>';
+  }
+  function selectChart(id){chartCoin=id;loadChart();const el=document.querySelector('.mkt-chart');if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  $('mktChartCoins').innerHTML=COINS.map(c=>'<button type="button" data-coin="'+c.id+'" aria-pressed="'+String(c.id===chartCoin)+'">'+c.sym+'</button>').join('');
+  $('mktChartCoins').addEventListener('click',e=>{const b=e.target.closest('button[data-coin]');if(b)selectChart(b.dataset.coin)});
+  document.querySelector('.mkt-ranges').addEventListener('click',e=>{const b=e.target.closest('button[data-range]');if(b){chartRange=Number(b.dataset.range);loadChart()}});
+  $('mktRows').addEventListener('click',e=>{const b=e.target.closest('[data-chart-coin]');if(b)selectChart(b.dataset.chartCoin)});
+  $('mktHero').addEventListener('click',()=>selectChart('bitcoin'));
+  $('mktChartSvg').addEventListener('pointermove',e=>{
+    if(!chartPts.length)return;
+    const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+    const i=Math.max(0,Math.min(chartPts.length-1,Math.round(((x*640)-24)/592*(chartPts.length-1))));
+    const p=chartPts[i],vals=chartPts.map(q=>q[1]),min=Math.min(...vals),max=Math.max(...vals),rg=(max-min)||1;
+    const dot=document.getElementById('mktChartDot');
+    if(dot){dot.setAttribute('cx',24+(i/(chartPts.length-1))*592);dot.setAttribute('cy',18+(1-(p[1]-min)/rg)*204)}
+    $('mktChartRead').textContent=new Date(p[0]).toLocaleString('pt-BR')+' · '+fmtMoney(p[1],mktCur,coinOf(chartCoin).sym);
+  });
   function tickClock(){
     const el=$('mktUpdated');if(!el)return;
     const now=new Date();
@@ -2969,12 +3089,12 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     try{
       const ids=COINS.map(c=>c.id).join(',');
       const get=async cur=>{
-        const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&ids='+ids+'&price_change_percentage=24h,7d',{signal:AbortSignal.timeout(10000)});
+        const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&ids='+ids+'&price_change_percentage=24h,7d&sparkline=true',{signal:AbortSignal.timeout(10000)});
         if(!r.ok)throw 0;return r.json();
       };
       const [brl,usd]=await Promise.all([get('brl'),get('usd')]);
       const out={};
-      for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank};
+      for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank,spark:(row.sparkline_in_7d&&row.sparkline_in_7d.price)||[]};
       for(const row of usd)Object.assign(out[row.id]||(out[row.id]={}),{usd:row.current_price,usd_24h_change:row.price_change_percentage_24h_in_currency,usd_7d_change:row.price_change_percentage_7d_in_currency,usd_market_cap:row.market_cap,rank:row.market_cap_rank});
       mktData=out;mktAt=Date.now();
       try{localStorage.setItem('crypy-mkt-cache',JSON.stringify({at:mktAt,data:out}))}catch(e){}
@@ -2993,13 +3113,13 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     mktCur=cur;
     $('mktBrl').setAttribute('aria-pressed',String(cur==='brl'));
     $('mktUsd').setAttribute('aria-pressed',String(cur==='usd'));
-    renderMarket();
+    renderMarket();loadChart();
   }
   $('mktBrl').addEventListener('click',()=>setCur('brl'));
   $('mktUsd').addEventListener('click',()=>setCur('usd'));
   $('mktRefresh').addEventListener('click',()=>loadPrices(true));
   function startMarket(){
-    loadPrices();tickClock();
+    loadPrices();loadChart();tickClock();
     clearInterval(mktTimer);clearInterval(mktClock);
     mktClock=setInterval(tickClock,1000);
     mktTimer=setInterval(()=>{if(dlg.open&&!document.hidden)loadPrices()},20000);
@@ -3050,7 +3170,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel da aba NOTÍCIA. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
     return out;
   };
-  function refresh(){loadPrices(true);loadNews()}
+  function refresh(){loadPrices(true);loadChart(true);loadNews()}
   btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket()});
   const menuBtn=document.getElementById('babyNewsFromMenu');
   if(menuBtn)menuBtn.addEventListener('click',()=>setTimeout(startMarket,0));
