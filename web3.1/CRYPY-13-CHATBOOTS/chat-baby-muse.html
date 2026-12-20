@@ -818,7 +818,20 @@ async function remoteLoad() {
     let local;
     try { local = JSON.parse(localStorage.getItem(localKey(id))); } catch {}
     try {
-      const r = await api('/api/member/storage', {action:'get', key:'baby-chat-muse'});
+      /* falha transitória (restart/deploy do backend) não pode travar o chat:
+         tenta de novo com espera curta antes de desistir */
+      let r, lastErr;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try { r = await api('/api/member/storage', {action:'get', key:'baby-chat-muse'}); break; }
+        catch (e) {
+          lastErr = e;
+          if (e.status === 401 || g !== generation) throw e;
+          $('memState').textContent = 'sincronizando histórico…';
+          await new Promise(res => setTimeout(res, 1500 * (attempt + 1)));
+          if (g !== generation) return;
+        }
+      }
+      if (!r) throw lastErr || Error();
       if (g !== generation) return;
       if (!r.ok) throw Error();
       conversations = Array.isArray(r.item?.value) ? r.item.value : [];
@@ -837,10 +850,19 @@ async function remoteLoad() {
       loaded = true;
       $('memState').textContent = 'histórico carregado';
       if (local?.pending) remoteSave();
-    } catch {
+    } catch (e) {
       if (g !== generation) return;
       conversations = Array.isArray(local?.value) ? local.value : [];
-      $('memState').textContent = 'sem sincronização · recarregue';
+      if (e.status === 401) {
+        /* sessão caiu no servidor (restart sem disco persistente): a página
+           ainda mostrava o membro, mas o servidor não conhece mais a sessão.
+           Estado honesto: deslogado, pedindo login de novo — sem travar. */
+        sid = ''; display(null);
+        $('memState').textContent = 'sessão expirada · entre de novo';
+        add('assistant', 'Sua sessão caiu no servidor, Sensei 👶💚 Entra com Google de novo ali no botão que eu recupero seu histórico e a gente continua. Sem fingir que salvei nada.');
+      } else {
+        $('memState').textContent = 'sem sincronização · ' + (e.message || 'tente enviar de novo');
+      }
     }
   }
   renderList();
@@ -1180,7 +1202,15 @@ async function send(text) {
     finally { busy=false; }
     return;
   }
-  if (!loaded) { add('assistant','Histórico indisponível. Recarregue para sincronizar antes de enviar.'); $('message').value=text; return; }
+  if (!loaded) {
+    /* não trava: tenta sincronizar agora; se a sessão caiu, remoteLoad já
+       avisa e pede login; se sincronizar, segue o envio normalmente */
+    $('message').value = text;
+    await remoteLoad();
+    if (!member) { openMember(); return; }
+    if (!loaded) { add('assistant','Ainda sem sincronização com o servidor 👶💚 Seu texto ficou guardado aqui — toca enviar de novo em um pouquinho.'); return; }
+    $('message').value = '';
+  }
   stopBabyVoice();stopBabyMic();
   const g = generation;
   const c = active() || (newConv(false), active());
