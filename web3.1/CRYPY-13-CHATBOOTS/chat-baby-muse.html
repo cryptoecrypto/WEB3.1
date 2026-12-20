@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.11-noticia-direita-menu-esquerda">
+<meta name="baby-chat-version" content="v2026-12-20.12-noticia-direita-tokens-foto">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -394,7 +394,9 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
 .mkt-stats .pos{color:#2ee66b}
 .mkt-more{color:#2ee66b;font-size:14px;margin-top:12px;font-weight:700}
 .mkt-all{font-size:20px;font-weight:900;color:#fff;margin:0 0 10px}
-.mkt-row{display:flex;align-items:center;gap:13px;border:1px solid #1e3327;border-radius:16px;padding:13px 14px;background:#070d09;margin:0 0 10px}
+.mkt-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font:inherit;cursor:pointer;border:1px solid #1e3327;border-radius:16px;padding:13px 14px;background:#070d09;margin:0 0 10px}
+.mkt-ico img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mkt-row .mkt-desc{display:block}
 .mkt-row .grow{flex:1;min-width:0}
 .mkt-row .mkt-name{font-size:16px}
 .mkt-row .mkt-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -533,6 +535,8 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
             <button class="mkt-refresh" id="mktRefresh" type="button">↻ Atualizar preços</button>
           </div>
           <div id="mktHero"></div>
+          <h4 class="mkt-all">Todas as moedas</h4>
+          <div id="mktRows"></div>
           <section class="mkt-chart" aria-label="Gráfico interativo da moeda">
             <div class="mkt-chart-head"><span class="mkt-chart-title" id="mktChartTitle">Gráfico · Bitcoin</span><span class="mkt-chart-read" id="mktChartRead">Toque ou passe o dedo no gráfico.</span></div>
             <div class="mkt-chart-tools"><div class="mkt-coins" id="mktChartCoins" role="group" aria-label="Moeda do gráfico"></div>
@@ -544,8 +548,6 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
             <svg class="mkt-svg" id="mktChartSvg" viewBox="0 0 640 260" role="img" aria-label="Gráfico de preço interativo"></svg>
             <div class="mkt-chart-stats" id="mktChartStats">Carregando gráfico com dados reais…</div>
           </section>
-          <h4 class="mkt-all">Todas as moedas</h4>
-          <div id="mktRows"></div>
           <p class="mkt-note" id="mktNote">Relógio a cada segundo; preço novo busca no ritmo que a API gratuita aguenta, sem inventar número.</p>
         </section>
         <div id="babyNewsList"></div>
@@ -2684,7 +2686,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.11 MENU esquerda + NOTICIA direita + avatar/chat');
+console.info('BABY chat v2026-12-20.12 MENU esquerda + NOTICIA direita + tokens igual foto');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -2971,13 +2973,13 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     {sym:'USDT',id:'tether',name:'Tether',desc:'A stablecoin',long:'A stablecoin — o dólar do mundo cripto',ico:'₮',bg:'#26a17b'},
     {sym:'BNB',id:'binancecoin',name:'BNB',desc:'A moeda do ecossistema Binance',long:'A moeda do ecossistema Binance e da BNB Chain',ico:'◆',bg:'#f0b90b'},
     {sym:'ICP',id:'internet-computer',name:'Internet Computer',desc:'A blockchain que quer hospedar a internet inteira',long:'A blockchain que quer hospedar a internet inteira',ico:'∞',bg:'#29abe2'},
-    {sym:'SHIB',id:'shiba-inu',name:'Shiba Inu',desc:'A moeda da comunidade',long:'A moeda da comunidade — o cachorrinho do mundo cripto',ico:'🐕',bg:'#ffa409'}];
+    {sym:'SHIB',id:'shiba-inu',name:'Shiba Inu',desc:'A moeda da comunidade',long:'A memecoin que virou ecossistema — o exército SHIB Army',ico:'🐕',bg:'#ffa409'}];
   let mktCur='brl',mktData=null,mktAt=0,mktBusy=false,mktTimer=0,mktClock=0;
   let chartCoin='bitcoin',chartRange=1,chartPts=[],chartAt=0,chartBusy=false;const chartCache={};
   const $=id=>document.getElementById(id);
   const fmtMoney=(v,cur,sym)=>{
     if(v==null||!isFinite(v))return'—';
-    const dec=sym==='SHIB'?(cur==='brl'?8:10):2;
+    const dec=sym==='SHIB'?(cur==='brl'?7:8):2;
     return (cur==='brl'?'R$ ':'US$ ')+Number(v).toLocaleString(cur==='brl'?'pt-BR':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
   };
   const fmtPct=v=>(v==null||!isFinite(v))?'—':(v>=0?'▲ +':'▼ -')+Math.abs(v).toFixed(2).replace('.',',')+'%';
@@ -2999,7 +3001,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     const chg=btc[cur+'_24h_change'],chg7=btc[cur+'_7d_change'];
     $('mktHero').innerHTML=
       '<div class="mkt-hero"><div class="mkt-hero-top">'+
-      '<span class="mkt-ico" style="background:#f7931a" aria-hidden="true">₿</span>'+
+       '<span class="mkt-ico" style="background:#f7931a" aria-hidden="true">'+(btc.image?'<img src="'+esc(btc.image)+'" alt="">':'₿')+'</span>'+
       '<span><span class="mkt-name">Bitcoin <small>BTC · #'+esc(btc.rank||1)+' do mundo</small></span>'+
       '<span class="mkt-desc" style="display:block">O ouro digital</span></span></div>'+
       '<div class="mkt-big">'+esc(fmtMoney(btc[cur],cur,'BTC'))+'</div>'+
@@ -3009,9 +3011,9 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
       '<div class="mkt-more">Toque para ver TUDO sobre o Bitcoin →</div></div>';
     $('mktRows').innerHTML=COINS.map(c=>{
       const d=mktData[c.id]||{},ch=d[cur+'_24h_change'];
-      return '<button type="button" class="mkt-row" data-chart-coin="'+c.id+'" aria-label="Ver gráfico de '+esc(c.name)+'"><span class="mkt-ico sm" style="background:'+c.bg+'" aria-hidden="true">'+c.ico+'</span>'+
+      return '<button type="button" class="mkt-row" data-chart-coin="'+c.id+'" aria-label="Ver gráfico de '+esc(c.name)+'"><span class="mkt-ico sm" style="background:'+c.bg+'" aria-hidden="true">'+(d.image?'<img src="'+esc(d.image)+'" alt="">':c.ico)+'</span>'+
       '<span class="grow"><span class="mkt-name">'+esc(c.name)+' <small>'+c.sym+(d.rank?' · #'+esc(d.rank):'')+'</small></span>'+
-      '<span class="mkt-desc">'+esc(c.long)+'</span>'+sparkSvg(d.spark,ch>=0)+'</span>'+
+       '<span class="mkt-desc">'+esc(c.long)+'</span></span>'+
       '<span class="mkt-val"><b>'+esc(fmtMoney(d[cur],cur,c.sym))+'</b>'+
       '<span class="'+(ch>=0?'pos':'neg')+'">'+esc(fmtPct(ch))+'</span></span></button>';
     }).join('');
@@ -3097,7 +3099,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
       };
       const [brl,usd]=await Promise.all([get('brl'),get('usd')]);
       const out={};
-      for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank,spark:(row.sparkline_in_7d&&row.sparkline_in_7d.price)||[]};
+      for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank,image:row.image,spark:(row.sparkline_in_7d&&row.sparkline_in_7d.price)||[]};
       for(const row of usd)Object.assign(out[row.id]||(out[row.id]={}),{usd:row.current_price,usd_24h_change:row.price_change_percentage_24h_in_currency,usd_7d_change:row.price_change_percentage_7d_in_currency,usd_market_cap:row.market_cap,rank:row.market_cap_rank});
       mktData=out;mktAt=Date.now();
       try{localStorage.setItem('crypy-mkt-cache',JSON.stringify({at:mktAt,data:out}))}catch(e){}
