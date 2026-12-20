@@ -1,0 +1,134 @@
+{
+  "schema": "crypy.fusion.receipt.v1",
+  "date": "2026-12-20",
+  "files": {
+    "LAB-DADOS/CMS-ZMUMU-2011-AMOSTRA.csv": {
+      "bytes": 51264,
+      "sha256": "5f008f0eb7b82ef9edfe7158905736bee03e124c694ab8f5664e660946910d85",
+      "verified": true,
+      "elapsedMs": 11.689350000000019,
+      "MiBps": 4.1823677241463315,
+      "mode": "13 partições lógicas, execução local sequencial com pausas"
+    },
+    "LAB-DADOS/INVENTARIO-COLMEIA.json": {
+      "bytes": 4852,
+      "sha256": "2458a242fffdfdbbc267be9ac80f5d89a0808888c22b983a6c6f994e8b3322a9",
+      "verified": true,
+      "elapsedMs": 3.828442000000024,
+      "MiBps": 1.2086451311533768,
+      "mode": "13 partições lógicas, execução local sequencial com pausas"
+    },
+    "LAB-DADOS/TRADER-CURSO.json": {
+      "bytes": 10003,
+      "sha256": "a64495d978175f1297134b02b869f8fe091cd5e2113b6948af786d3618f779df",
+      "verified": true,
+      "elapsedMs": 3.7569859999999835,
+      "MiBps": 2.539164156324181,
+      "mode": "13 partições lógicas, execução local sequencial com pausas"
+    },
+    "QUANTUM-SCIENCE-DOSSIERS.json": {
+      "bytes": 561818,
+      "sha256": "f20d054d05fa99cf7edbc21130699b24dcc9d4f26189b3c850f365228eac40da",
+      "verified": true,
+      "elapsedMs": 9.779996000000011,
+      "MiBps": 54.784418837668845,
+      "mode": "13 partições lógicas, execução local sequencial com pausas"
+    }
+  },
+  "cms": {
+    "events": 500,
+    "meanGeV": 88.50174879652538,
+    "minGeV": 60.04964604826415,
+    "maxGeV": 119.95762899759083,
+    "bins": [
+      {
+        "from": 60,
+        "to": 65,
+        "count": 21
+      },
+      {
+        "from": 65,
+        "to": 70,
+        "count": 13
+      },
+      {
+        "from": 70,
+        "to": 75,
+        "count": 8
+      },
+      {
+        "from": 75,
+        "to": 80,
+        "count": 13
+      },
+      {
+        "from": 80,
+        "to": 85,
+        "count": 25
+      },
+      {
+        "from": 85,
+        "to": 90,
+        "count": 131
+      },
+      {
+        "from": 90,
+        "to": 95,
+        "count": 251
+      },
+      {
+        "from": 95,
+        "to": 100,
+        "count": 26
+      },
+      {
+        "from": 100,
+        "to": 105,
+        "count": 6
+      },
+      {
+        "from": 105,
+        "to": 110,
+        "count": 5
+      },
+      {
+        "from": 110,
+        "to": 115,
+        "count": 0
+      },
+      {
+        "from": 115,
+        "to": 120,
+        "count": 1
+      }
+    ],
+    "outside": 0,
+    "mode": "dados registrados; aproximação de massa invariante de dois múons sem massa de repouso"
+  },
+  "inventory": {
+    "repositories": 8,
+    "paths": 278572,
+    "duplicatePathsWithinRepos": 274068,
+    "note": "Metadados Git, não leitura de todos os conteúdos; duplicidade entre repositórios não eliminada."
+  },
+  "catalog": {
+    "expected": "f20d054d05fa99cf7edbc21130699b24dcc9d4f26189b3c850f365228eac40da",
+    "verified": true,
+    "declaredDossiers": 800,
+    "stage": "catálogo planejado, não 800 estudos concluídos"
+  },
+  "bell": [
+    0.4999999999999999,
+    0,
+    0,
+    0.4999999999999999
+  ],
+  "paper": {
+    "gross": 20,
+    "fees": 2.02,
+    "net": 17.98,
+    "returnPct": 1.798,
+    "mode": "simulação longa, sem ordens reais"
+  },
+  "scope": "execução local; não é rede Railway/Render, nem hardware quântico, nem operação financeira"
+}
