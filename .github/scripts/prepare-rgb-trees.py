@@ -261,6 +261,40 @@ def collapse_rgb_defaults(src, newline):
     #green-menu-dock:not([open]) #green-folder-tree{display:none}
     #green-menu-dock>summary:focus-visible{outline:2px solid #84ff75;outline-offset:2px}
     @media(pointer:coarse){#green-menu-dock>summary{min-height:44px}}
+    /* A consistent HUD edge in each lane, without changing its colors or routes. */
+    #green-menu-dock>summary,.layout>aside>.mobile-menu-toggle{
+      letter-spacing:.04em;border-radius:10px;
+      box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 3px 10px rgb(0 0 0 / .45);
+    }
+    .layout>aside>.mobile-menu-toggle{font-weight:750}
+    #green-menu-dock #green-folder-tree>details>summary{align-items:center;line-height:1.25}
+    #green-menu-dock #green-folder-tree .green-folder-branch{
+      grid-template-columns:minmax(0,1fr);border-radius:10px;
+      box-shadow:0 8px 22px rgb(0 0 0 / .55);
+    }
+    #green-menu-dock #green-folder-tree .green-folder-branch :is(button,summary,a){
+      min-inline-size:0;max-inline-size:100%;box-sizing:border-box;
+      white-space:normal;overflow-wrap:anywhere;line-height:1.3;
+    }
+    @media(max-width:900px),(pointer:coarse) and (max-width:1100px){
+      #green-menu-dock{--rgb-rail-gap:clamp(39px,10vw,48px)}
+      #green-menu-dock[open] #green-folder-tree{
+        box-sizing:border-box;display:grid;align-items:stretch;
+        grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));
+        inline-size:100%;padding-inline:var(--rgb-rail-gap);gap:5px;
+      }
+      #green-menu-dock #green-folder-tree>details>summary{
+        box-sizing:border-box;block-size:100%;min-block-size:44px;min-inline-size:0;
+        padding:6px 7px;white-space:normal;overflow-wrap:anywhere;
+        word-break:normal;font-size:11px;
+      }
+      #green-menu-dock #green-folder-tree>details>summary::after{flex:0 0 auto}
+      #green-menu-dock #green-folder-tree .green-folder-branch{
+        box-sizing:border-box;width:min(440px,calc(100vw - 2 * var(--rgb-rail-gap)));
+        max-height:min(52dvh,max(72px,calc(100dvh - var(--green-menu-offset) - 8px)));
+        overscroll-behavior:contain;
+      }
+    }
   `;
   document.head.append(greenDockStyle);
 """).rstrip().replace("\n",newline))
