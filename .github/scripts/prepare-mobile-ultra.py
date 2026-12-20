@@ -176,7 +176,7 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
  const pick=(rows,previous,rng=Math.random)=>{const rest=rows.filter(x=>x!==previous);return (rest.length?rest:rows)[Math.floor(rng()*(rest.length||rows.length))]};
  const art=createCursorDrawings(patternOffset);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let dismissAt=-Infinity,shield=null,artRoot=null,artOrder=[],lastArt=null,shieldPointer=false;
+ let dismissAt=-Infinity,shield=null,artRoot=null,artOrder=[],lastArt=null,shieldPointer=false,paintKey=null;
  const agents=group1Colors.map((color,k)=>({x:0,y:0,vx:0,vy:0,g:1,color,size:k>=11?3:1.5,slot:k}));
  let moving=false,wasMoving=false, knowledge=[],revision=-1,goodUntil=0,startedAt=0,nextFetch=0,loading=false,patternStopped=false,slot=-1,current=null,previousPhoto=null, photos=null,photoJob=null,catalogJob=null, photoStopped=false, status=null,lastStatus='',save=null;
  function valid(d){
@@ -246,6 +246,7 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
    }catch{if(current===scene)scene.error=true}
  }
  function dismissArt(){
+   paintKey=null;
    if(artRoot)delete artRoot.dataset.crypyArtOnly;
    if(shield&&!shieldPointer)shield.hidden=true;
  }
@@ -297,6 +298,7 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
    if(moving){
      if(!wasMoving){startedAt=now;slot=-1;current=null;for(const a of agents){a.x=x;a.y=y;a.vx=a.vy=0}}
      dismissArt();
+     ctx.clearRect(0,0,w,h);
      if(ctx.canvas.dataset.crypyArtDrawing)delete ctx.canvas.dataset.crypyArtDrawing;
      if(now>=nextFetch)void refresh(now);
      const cycle=Math.floor((now-startedAt)/4500);
@@ -319,7 +321,7 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
      label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO');
    }else{
      if(ctx.canvas.dataset.crypyGroup1Pattern)ctx.canvas.dataset.crypyGroup1Pattern='';
-     if(!onHomePortal()||reduced.matches){dismissArt();return true}
+     if(!onHomePortal()||reduced.matches){dismissArt();return false}
      ensureArt(ctx);
      const turn=Math.floor(Math.max(0,age-3000)/13000);
      if(slot!==turn){
@@ -327,18 +329,22 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
        current={art:nextArt(),photo:turn%2===1};
        if(current.photo&&!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}
      }
-     ctx.save();ctx.globalAlpha=1;ctx.fillStyle='#05070a';ctx.fillRect(0,0,w,h);
      const pic=current?.picture, radius=Math.min(w*.39,h*.37,370);
-     if(pic)ctx.drawImage(pic,w/2-radius,h/2-radius,radius*2,radius*2);
-     const visible=pic?'ÁRVORE DA VIDA':art.draw(ctx,w/2,h/2,radius,current?.art??0);
-     ctx.restore();
-     if(ctx.canvas.dataset.crypyArtDrawing!==visible)ctx.canvas.dataset.crypyArtDrawing=visible;
+     const key=turn+':'+w+':'+h+':'+ctx.canvas.width+':'+ctx.canvas.height+':'+Boolean(pic);
+     if(paintKey!==key){
+       ctx.save();ctx.globalAlpha=1;ctx.fillStyle='#05070a';ctx.fillRect(0,0,w,h);
+       if(pic)ctx.drawImage(pic,w/2-radius,h/2-radius,radius*2,radius*2);
+       const visible=pic?'ÁRVORE DA VIDA':art.draw(ctx,w/2,h/2,radius,current?.art??0);
+       ctx.restore();
+       ctx.canvas.dataset.crypyArtDrawing=visible;
+       paintKey=key;
+     }
      label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':'DESENHO HOLOGRÁFICO');
    }
    wasMoving=moving;
    return true;
  }
- return {frame};
+ return {frame,invalidate(){paintKey=null},dismissArt};
 }
 """
 def home_show(page, root):
@@ -360,12 +366,101 @@ def home_show(page, root):
     frozen = "const originalG12Geometry=(()=>{const TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));"+geometry.group()+";return shape})();\n"
     frozen += "const originalG12Mesh=(()=>{const meshCache=new Map();"+mesh.group().replace("6000", "72")+";return mesh})();\n"
     page = frozen + CURSOR_DRAWINGS + HOME_SHOW + renderer + "\n" + adapter + "\n" + offset.group().replace("function offsetPadrao(", "function group1PatternOffset(", 1) + "\nconst homeSwarmShow=createHomeSwarmShow(drawGroup1," + colors.group(1) + ".map(x=>x.c),steerGroup1,group1PatternOffset);\n" + page
-    return swap(page, """if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
-beeSkills.radar(I,vu,Yu,v);atlas.project(I,pA,Z,kA,vu,Yu,v,R.current);""", """if(!homeSwarmShow.frame(I,PA,Z,c.current.x,c.current.y,r,i,c.current.seen,PA-c.current.lastMove)){
- if(pA!==0){nanoLayer(1,.45+.22*skill.beat);nanoLayer(0,1)}
- atlas.project(I,pA,Z,kA,vu,Yu,v,R.current);
-}
-beeSkills.radar(I,vu,Yu,v);""")
+    return minimal_home(page)
+
+# Use the original Group 1 primitive and the existing art controller, without
+# starting the independent swarm solver or mounting the legacy sprite layers.
+MINIMAL_LOOP = r"""
+HA.useEffect(()=>{
+ const canvas=A.current, ctx=canvas?.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ canvas.dataset.crypyGroup1Mode='minimo';
+ let w=0,h=0,raf=0,last=-Infinity,painted=false;
+ function clear(){
+   homeSwarmShow.dismissArt();
+   if(painted){ctx.clearRect(0,0,w,h);painted=false}
+   delete canvas.dataset.crypyArtDrawing;
+ }
+ function resize(){
+   w=window.innerWidth;h=window.innerHeight;
+   canvas.style.width=w+'px';canvas.style.height=h+'px';
+   canvas.width=w;canvas.height=h;
+   homeSwarmShow.invalidate();
+ }
+ function render(now){
+   raf=0;
+   if(document.hidden)return;
+   raf=requestAnimationFrame(render);
+   if(now-last<1000/30-1)return;
+   last=now;
+   if(beeSkills.state.paused){clear();return}
+   const p=c.current;
+   const draw=homeSwarmShow.frame(ctx,now,now/1000,p.x,p.y,w,h,p.seen,now-p.lastMove);
+   if(!draw){clear();return}
+   painted=true;
+ }
+ function visible(){
+   cancelAnimationFrame(raf);raf=0;
+   if(document.hidden){clear();return}
+   last=-Infinity;
+   raf=requestAnimationFrame(render);
+ }
+ resize();visible();
+ window.addEventListener('resize',resize);
+ document.addEventListener('visibilitychange',visible);
+ return()=>{cancelAnimationFrame(raf);clear();window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',visible)};
+},[])
+"""
+
+def minimal_home(page):
+    # Both markers are tied to the published HOME bundle; fail closed on drift.
+    start = "HA.useEffect(()=>{R.current=ca(cA)},[]),HA.useEffect(()=>{let S=A.current;"
+    end = '},[]),bp("div",{"data-safe-area-inset-root"'
+    if page.count(start) != 1 or page.count(end) != 1:
+        raise ValueError("Expected one legacy HOME animation lifecycle")
+    left = page.index(start)
+    right = page.index(end, left) + len("},[])")
+    page = page[:left] + MINIMAL_LOOP + page[right:]
+    sprites = ',Ll.map((S,I)=>dj("div",'
+    tail = ']})}N2.createRoot(document.getElementById("root-beev13"))'
+    if page.count(sprites) != 1 or page.count(tail) != 1:
+        raise ValueError("Expected one legacy HOME sprite layer")
+    left = page.index(sprites)
+    right = page.index(tail, left)
+    page = page[:left] + page[right:]
+    # The old solver rasterized ten embedded references on mount. Only the
+    # Group 1 art controller now requests the current Tree of Life image.
+    return swap(page, "HA.useEffect(()=>{qr()},[]),", "")
+
+def externalize_home_images(page, assets):
+    """Keep large original bitmaps reachable, but out of the initial script."""
+    import base64
+    import re
+    from hashlib import sha256
+    pattern = re.compile(r'(?<=")data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]{32768,})(?=")')
+    def asset(match):
+        payload = base64.b64decode(match[2], validate=True)
+        ext = "jpg" if match[1] == "jpeg" else match[1]
+        name = "home-bee-" + sha256(payload).hexdigest()[:20] + "." + ext
+        (assets / name).write_bytes(payload)
+        return "./assets/" + name
+    return pattern.sub(asset, page)
+
+
+def minimize_home_html(page):
+    import re
+    # The drawings are compiled into the Group 1 controller. The older
+    # bridge stays in the repo and on its own pages, but not on the HOME.
+    atlas = re.compile(
+        r'<!-- crypy-grupo12-home-bridge-v1 -->\s*<script src="'
+        r'web3\.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/grupo12-desenhos-bridge\.js'
+        r'\?v=home-vidro-1"></script>'
+    )
+    page, count = atlas.subn("", page)
+    if count != 1:
+        raise ValueError("Expected one legacy HOME drawing bridge")
+    return page
+
 
 def game(page):
     page = swap(page,"const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});",f'const crypyUltra=matchMedia("{MOBILE}").matches;let lastRender=-Infinity;const renderer=new THREE.WebGLRenderer({{antialias:!crypyUltra,alpha:false}});')
@@ -399,10 +494,10 @@ def apply(root):
     # Content-addressed output: don't mutate a URL already cached by visitors.
     from hashlib import sha256
     mod = modules[0]
-    raw = home_show(swarm(mod.read_bytes().decode("utf-8")), root).encode("utf-8")
+    raw = externalize_home_images(home_show(mod.read_bytes().decode("utf-8"), root), mod.parent).encode("utf-8")
     new = mod.with_name("home-mobile-" + sha256(raw).hexdigest()[:16] + ".js")
     new.write_bytes(raw)
-    update(root/"home.html", lambda s: swap(s, mod.name, new.name))
+    update(root/"home.html", lambda s: minimize_home_html(swap(s, mod.name, new.name)))
     mod.unlink()  # Only the generated duplicate; source HTML stays untouched.
     update(root/GAME,game)
     update(root/QUANTUM,quantum)
