@@ -284,6 +284,7 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
         <nav aria-label="Opções do chat BABY">
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
+          <button id="babyTranslatorOpen" type="button" aria-haspopup="dialog" aria-controls="babyTranslatorDialog">Traduzir texto</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
             <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
@@ -373,6 +374,35 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
   <div id="babyHistoryMount"></div>
   <p class="hint" id="babyHistoryStatus" role="status"></p>
 </dialog>
+
+<dialog class="baby-pane" id="babyTranslatorDialog" aria-labelledby="babyTranslatorTitle" aria-describedby="babyTranslatorNote">
+  <h2 id="babyTranslatorTitle">Tradutor do BABY</h2>
+  <button id="babyTranslatorClose" type="button" aria-label="Fechar tradutor">Fechar</button>
+  <p id="babyTranslatorNote">Cole apenas um trecho que queira enviar à NVIDIA do BABY. O original e a tradução não entram no histórico. A referência não é enviada nem aberta.</p>
+  <form id="babyTranslatorForm">
+    <label for="babyTranslatorText">Texto original</label>
+    <textarea id="babyTranslatorText" rows="5" maxlength="1600" required style="display:block;width:100%;min-height:7em" placeholder="Cole até 1.600 caracteres"></textarea>
+    <label for="babyTranslatorRef">Fonte ou link (opcional, fica nesta tela)</label>
+    <input id="babyTranslatorRef" maxlength="500" style="display:block;width:100%">
+    <label for="babyTranslatorFrom">Idioma original (opcional; vazio = reconhecer)</label>
+    <input id="babyTranslatorFrom" list="babyTranslatorLanguages" maxlength="16" placeholder="Ex.: en" autocapitalize="off" spellcheck="false" style="display:block;width:100%">
+    <label for="babyTranslatorTo">Traduzir para (código do idioma)</label>
+    <input id="babyTranslatorTo" list="babyTranslatorLanguages" maxlength="16" value="pt-BR" required autocapitalize="off" spellcheck="false" style="display:block;width:100%">
+    <datalist id="babyTranslatorLanguages">
+      <option value="pt-BR">Português do Brasil</option><option value="en">Inglês</option><option value="es">Espanhol</option>
+      <option value="fr">Francês</option><option value="de">Alemão</option><option value="it">Italiano</option>
+      <option value="ja">Japonês</option><option value="ko">Coreano</option><option value="zh-Hans">Chinês simplificado</option>
+      <option value="ar">Árabe</option><option value="hi">Hindi</option><option value="ru">Russo</option>
+    </datalist>
+    <button id="babyTranslate" type="submit">Traduzir trecho</button>
+  </form>
+  <p id="babyTranslationState" role="status" aria-live="polite"></p>
+  <section id="babyTranslationResult" aria-label="Tradução" hidden>
+    <h3>Tradução</h3>
+    <p id="babyTranslationText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+  </section>
+</dialog>
+
 <dialog class="baby-pane" id="babySettingsDialog" aria-labelledby="babySettingsTitle">
   <form method="dialog"><button class="close" aria-label="Fechar configurações">×</button></form>
   <h2 id="babySettingsTitle">Configurações do BABY</h2>
@@ -491,6 +521,55 @@ function mdToHtml(src) {
   flushPara(); flushList();
   return out.join('');
 }
+
+
+function bindBabyTranslator(){
+  const dialog = $('babyTranslatorDialog'), state = $('babyTranslationState'), preview = $('babyTranslationResult');
+  const submit = $('babyTranslate'), sourceText = $('babyTranslatorText'), reference = $('babyTranslatorRef');
+  const origin = $('babyTranslatorFrom'), target = $('babyTranslatorTo'), output = $('babyTranslationText');
+  const languages = new Intl.DisplayNames('pt-BR', { type:'language', fallback:'none' });
+  let revision = 0;
+  const describe = code => {
+    if (code === 'und') return 'não identificado';
+    try { return languages.of(code) || code; } catch { return 'não identificado'; }
+  };
+  function clearResult(){ preview.hidden=true; output.textContent=''; state.textContent=''; }
+  $('babyTranslatorOpen').onclick = () => { $('babyChatMenu').open = false; dialog.showModal(); sourceText.focus(); };
+  $('babyTranslatorClose').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => {
+    revision++;
+    submit.disabled=false;
+    sourceText.value=reference.value=origin.value='';
+    target.value='pt-BR';clearResult();
+  });
+  $('babyTranslatorForm').addEventListener('input',clearResult);
+  $('babyTranslatorForm').addEventListener('submit',async e => {
+    e.preventDefault();
+    if(submit.disabled) return;
+    clearResult();
+    if(!member) { state.textContent='Entre com o Google no BABY antes de traduzir.'; return; }
+    const text = sourceText.value, from = origin.value.trim(), to = target.value.trim();
+    if(!text.trim()) { state.textContent='Cole um trecho para traduzir.'; return; }
+    if(!to) { state.textContent='Informe o idioma de destino, como pt-BR.'; return; }
+    const owner=member, generation=++revision;
+    const current = () => dialog.open && revision===generation && member===owner;
+    submit.disabled=true;state.textContent='Traduzindo o trecho…';
+    try {
+      const r=await api('/api/member/nanobee',{ action:'translate', text, sourceLanguage:from, targetLanguage:to });
+      if(!current()||sourceText.value!==text||origin.value.trim()!==from||target.value.trim()!==to)return;
+      if(r.ok!==true || typeof r.translation!=='string' || !r.translation.trim()) throw new Error('Não recebi uma tradução utilizável.');
+      output.textContent=r.translation;
+      output.lang=r.targetLanguage;
+      output.dir='auto';
+      preview.hidden=false;
+      const originLabel = r.sourceLanguage==='und' ? 'Origem não identificada' : (from?'Origem informada: ':'Origem reconhecida: ')+describe(r.sourceLanguage);
+      state.textContent=originLabel+' · Destino: '+describe(r.targetLanguage)+'.';
+    } catch(error) {
+      if(current()) state.textContent=String(error.message||'Não foi possível traduzir agora.').slice(0,320);
+    } finally { if(revision===generation) submit.disabled=false; }
+  });
+}
+bindBabyTranslator();
 
 async function api(path, data = {}) {
   if(!onlineNow())throw new Error('Rede offline; nenhuma nova requisição foi enviada.');
