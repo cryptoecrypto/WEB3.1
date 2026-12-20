@@ -298,6 +298,30 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
 #nanobeeMsg{min-height:1.4em}
 .msg-badge{flex:none;width:34px;height:44px;border-radius:12px;border:1px solid var(--accent);background:#1d3527;display:grid;place-items:center;font-size:19px}
 .msg-who{display:block;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:3px;overflow-wrap:anywhere}
+
+/* Sensei, 2026-12-20: aba NOTÍCIA — espelho do CRYPY NEWS ao vivo
+   (/api/crypy-news) e preços vivos; qualidade zero, sem sobrepor. */
+#babyNewsBtn{justify-self:end;align-self:center;min-width:60px;min-height:44px;padding:0 10px;border-radius:10px;color:#eafff2;font-size:11px;font-weight:900;letter-spacing:.09em;border:1px solid var(--accent);background:var(--panel2);cursor:pointer}
+#babyNewsDialog{width:min(96vw,760px);max-width:none;max-height:88dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px}
+#babyNewsDialog::backdrop{background:#000a}
+#babyNewsDialog .news-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#babyNewsDialog h2{margin:4px 0;font-size:16px}
+#babyNewsDialog .news-actions{display:flex;gap:6px}
+#babyNewsDialog .news-actions button{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+#babyNewsScroll{max-height:70dvh;overflow:auto;overscroll-behavior:contain}
+#babyNewsPrices{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin:8px 0}
+#babyNewsPrices .price{border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:var(--panel2)}
+#babyNewsPrices .price b{display:block;font-size:12px}
+#babyNewsPrices .price span{font-size:12px;color:var(--muted)}
+#babyNewsPrices .up{color:#55d98b}#babyNewsPrices .down{color:#ff7b7b}
+#babyNewsList{display:grid;gap:8px;margin:8px 0}
+#babyNewsList article{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2)}
+#babyNewsList h3{margin:0 0 4px;font-size:14px;line-height:1.35}
+#babyNewsList h3 a{color:var(--text);text-decoration:none}
+#babyNewsList .meta{font-size:11px;color:var(--muted);margin-bottom:4px}
+#babyNewsList p{margin:0;font-size:13px;color:var(--muted)}
+#babyNewsNote{font-size:12px;color:var(--muted)}
+#babyNewsDialog .disclaimer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 </style>
 </head>
 <body>
@@ -353,6 +377,7 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
         <summary aria-label="Skins do BABY" title="Skins do BABY">SKINS</summary>
         <nav id="babySkinsList" aria-label="Skins do BABY"></nav>
       </details>
+      <button id="babyNewsBtn" type="button" aria-haspopup="dialog" aria-controls="babyNewsDialog">NOTÍCIA</button>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
     <div class="assistant-switch" role="group" aria-label="Assistente ativo">
@@ -361,6 +386,16 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
       <button id="modeNanobee" type="button" aria-pressed="false">🐝 Minha NANOBEE</button>
       <button id="nanobeeEdit" type="button" hidden aria-haspopup="dialog" aria-controls="nanobeeDialog">Editar nome</button>
     </div>
+    <dialog id="babyNewsDialog" aria-labelledby="babyNewsTitle">
+      <div class="news-head"><h2 id="babyNewsTitle">📰 CRYPY NEWS · AO VIVO</h2>
+      <div class="news-actions"><button id="babyNewsRefresh" type="button">Atualizar</button><button id="babyNewsClose" type="button">Fechar</button></div></div>
+      <p id="babyNewsNote">Manchetes ao vivo do CRYPY NEWS, com fonte e link. Toque numa manchete para ler na fonte.</p>
+      <div id="babyNewsScroll">
+        <div id="babyNewsPrices" aria-label="Preços ao vivo"></div>
+        <div id="babyNewsList"></div>
+        <p class="disclaimer">Informativo e educativo — nunca recomendação de investimento. Preços variam a todo momento; confira na fonte. Conhecimento que protege! 👶💚</p>
+      </div>
+    </dialog>
     <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
@@ -2244,6 +2279,53 @@ $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } 
 })();
 
 api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowledgeSettings(); }).catch(() => { display(null); remoteLoad(); });
+})();
+</script>
+<script>
+/* Aba NOTÍCIA (Sensei, 2026-12-20): espelho do CRYPY NEWS ao vivo
+   (/api/crypy-news) + preços vivos (CoinGecko público). Sem fonte nova,
+   resumo próprio da rota, manchete sempre com fonte e link. */
+(function(){
+  const API='https://baby-site-auth-production.up.railway.app';
+  const dlg=document.getElementById('babyNewsDialog'),btn=document.getElementById('babyNewsBtn');
+  const list=document.getElementById('babyNewsList'),prices=document.getElementById('babyNewsPrices'),note=document.getElementById('babyNewsNote');
+  if(!dlg||!btn)return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}};
+  const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  let loading=false;
+  async function loadPrices(){
+    const coins=[['BTC','bitcoin'],['ETH','ethereum'],['USDT','tether'],['BNB','binancecoin'],['ICP','internet-computer'],['SHIB','shiba-inu']];
+    try{
+      const ids=coins.map(c=>c[1]).join(',');
+      const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd,brl&include_24hr_change=true',{signal:AbortSignal.timeout(10000)});
+      if(!r.ok)throw 0;const data=await r.json();
+      prices.innerHTML=coins.map(([name,id])=>{const d=data[id];if(!d)return'';
+        const chg=d.usd_24h_change||0;
+        const usdTxt=name==='SHIB'?Number(d.usd).toFixed(8):Number(d.usd).toLocaleString('en-US',{maximumFractionDigits:2});
+        const brlTxt=' · R$ '+Number(d.brl).toLocaleString('pt-BR',{maximumFractionDigits:name==='SHIB'?6:2});
+        return `<div class="price"><b>${name}</b><span>US$ ${usdTxt}${brlTxt}</span><br><span class="${chg>=0?'up':'down'}">${chg>=0?'▲':'▼'} ${Math.abs(chg).toFixed(2)}% 24h</span></div>`}).join('');
+    }catch{prices.innerHTML='<div class="price"><b>Preços</b><span>indisponíveis agora</span></div>'}
+  }
+  async function loadNews(){
+    if(loading)return;loading=true;note.textContent='Carregando manchetes ao vivo…';
+    try{
+      const r=await fetch(API+'/api/crypy-news',{signal:AbortSignal.timeout(15000)});
+      if(!r.ok)throw 0;const data=await r.json();
+      const items=(data.items||[]).slice(0,20);
+      list.innerHTML=items.map(it=>{const url=safeUrl(it.link);
+        const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`:esc(it.title);
+        return `<article><h3>${title}</h3><div class="meta">${esc(it.source||'')} · ${esc(fmtDate(it.publishedAt))}</div><p>${esc(it.summary||'')}</p></article>`}).join('')
+        ||'<article><p>Sem manchetes agora. Tenta atualizar daqui a pouco.</p></article>';
+      const srcs=(data.sources||[]).filter(s=>s.ok).map(s=>s.name).join(' · ');
+      note.textContent='Ao vivo'+(srcs?' · fontes: '+srcs:'')+' · atualizado '+fmtDate(data.generatedAt||Date.now());
+    }catch{note.textContent='Não consegui carregar as manchetes agora. Tenta atualizar.'}
+    loading=false;
+  }
+  function refresh(){loadPrices();loadNews()}
+  btn.addEventListener('click',()=>{dlg.showModal();refresh()});
+  document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
+  document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
 })();
 </script>
 <!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
