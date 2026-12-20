@@ -42,33 +42,63 @@ function filterBlueRoutes(folders, seen = new Set(), allowed = new Set(rgbCatalo
     }
   }
 }
-function isBlueSetting(route) {
-  return /(?:^|\/)(?:grupo-config|grupo\d+-[^/]*config[^/]*|quantum-bee-control|painel-rgb-quantum|rgb-quantum|processor-quantum|cpu-baby-quantum|comeia-quantum-ia)\.html?$/i.test(route);
+// A configuração visual pertence ao navegador. Nenhum dado vai para o servidor.
+const homeBeeConfigKey = 'crypy-home-group1-settings-v1';
+const homeBeeDefaults = Object.freeze({ speed: 1, size: 1, idleSeconds: 3, cursor: true });
+function readHomeBeeConfig() {
+  let raw;
+  try { raw = JSON.parse(localStorage.getItem(homeBeeConfigKey)); } catch {}
+  const bounded = (name, low, high, step) => {
+    const value = raw?.[name];
+    return typeof value === 'number' && Number.isFinite(value)
+      ? Math.round(Math.min(high, Math.max(low, value)) * step) / step : homeBeeDefaults[name];
+  };
+  return { speed: bounded('speed', .2, 3, 10), size: bounded('size', .5, 3, 10),
+    idleSeconds: bounded('idleSeconds', 1, 10, 1), cursor: raw?.cursor !== false };
 }
-function collectBlueSettings(folders) {
-  const settings = new Map();
-  for (const [group, entries] of folders) {
-    const selected = [];
-    function pick(list, target) {
-      const rest = [];
-      for (const [label, value] of list) {
-        if (label === 'Configurações' && Array.isArray(value)) target.push(...value);
-        else if ((label === 'Ajustes da página aberta' && typeof value === 'function') ||
-                 (typeof value === 'string' && isBlueSetting(value))) target.push([label,value]);
-        else if (Array.isArray(value)) {
-          const children = [], keep = pick(value, children);
-          if (children.length) target.push([label,children]);
-          if (keep.length) rest.push([label,keep]);
-        } else rest.push([label,value]);
+function mountHomeBeeSettings(mount) {
+  mount.classList.add('home-bee-settings');
+  mount.innerHTML = `
+     <p>GRUPO 1 · MODO MÍNIMO<br><small>Vale nesta HOME e fica salvo neste navegador.</small></p>
+     <label>VELOCIDADE <output data-value="speed"></output>
+       <input name="speed" type="range" min="0.2" max="3" step="0.1"></label>
+     <label>TAMANHO <output data-value="size"></output>
+       <input name="size" type="range" min="0.5" max="3" step="0.1"></label>
+     <label>PAUSA ANTES DOS DESENHOS <output data-value="idleSeconds"></output>
+       <input name="idleSeconds" type="range" min="1" max="10" step="1"></label>
+     <label><input name="cursor" type="checkbox"> MOSTRAR CURSOR</label>
+     <button type="button" data-bee-reset>RESTAURAR PADRÃO</button>`;
+  let prefs = readHomeBeeConfig();
+  const fields = [...mount.querySelectorAll('input')];
+  const labels = {speed:'×',size:'×',idleSeconds:' s'};
+  const paint = () => {
+    for (const field of fields) {
+      if (field.type === 'checkbox') field.checked = prefs.cursor;
+      else {
+        field.value = prefs[field.name];
+        mount.querySelector('[data-value="'+field.name+'"]').value =
+          prefs[field.name].toLocaleString('pt-BR') + labels[field.name];
       }
-      return rest;
     }
-    entries.splice(0, entries.length, ...pick(entries, selected));
-    if (selected.length) settings.set(group, selected);
-  }
-  return settings;
+  };
+  const announce = () => window.dispatchEvent(new CustomEvent('crypy:home-group1-config',{detail:{...prefs}}));
+  const save = () => { try {localStorage.setItem(homeBeeConfigKey, JSON.stringify(prefs));} catch {} };
+  mount.addEventListener('input', event => {
+    const field=event.target;if(!fields.includes(field))return;
+    prefs[field.name]=field.type==='checkbox'?field.checked:field.valueAsNumber;
+    paint();announce();
+  });
+  mount.addEventListener('change', save);
+  mount.querySelector('[data-bee-reset]').addEventListener('click', () => {
+    prefs={...homeBeeDefaults};paint();save();announce();
+  });
+  window.addEventListener('storage', event => {
+    if(event.key===homeBeeConfigKey||event.key===null){prefs=readHomeBeeConfig();paint();announce();}
+  });
+  paint();
 }
-function mountRgbAdditional(blue, redPages, blueSettings) {
+
+function mountRgbAdditional(blue, redPages) {
   const style = document.createElement('style');
   style.textContent = `
     #green-folder-tree .green-folder-branch:not([data-loaded]){min-height:2rem}
@@ -94,17 +124,26 @@ function mountRgbAdditional(blue, redPages, blueSettings) {
     #green-folder-tree :is(summary,button,a):focus-visible,body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,.blue-tree button,#red-configuration summary):focus-visible{outline:2px solid var(--muse-rgb-accent)!important;outline-offset:1px!important}
     @media(pointer:coarse){#green-folder-tree :is(summary,button,a),body>.layout>aside :is(.box-head,.box-body button,.blue-tree summary,.blue-tree button,#red-configuration summary){min-height:44px}}
 
+    .mirror-right .blue-tree details[open] > .blue-branch{display:block}
+    .mirror-right .blue-tree details:not([open]) > .blue-branch{display:none}
+    .mirror-right .blue-tree .home-bee-settings{min-width:0;color:#dceeff}
+    .home-bee-settings p,.home-bee-settings label{font:650 12px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+    .home-bee-settings label{display:block;margin:9px 0}
+    .home-bee-settings :is(input,output){accent-color:#69bfff}
+    .home-bee-settings input[type=range]{display:block;width:100%;margin:5px 0}
+    .blue-tree [data-home-tree-preview]{margin:8px 0;padding:8px;border:1px solid #315978;border-radius:9px;background:#071321;color:#c4e7ff;text-align:center;font:650 11px/1.45 system-ui,sans-serif}
+    .blue-tree [data-home-tree-preview] canvas{display:block;width:100%;height:auto;background:#050b15;margin:5px auto;border-radius:5px}
+    .home-bee-settings output{font-variant-numeric:tabular-nums;color:#8dd2ff}
   `;
   document.head.append(style);
-  const generatedSettings = new Map();
   for (const folder of blue.querySelectorAll(':scope > details')) {
     const name = folder.querySelector(':scope > summary').textContent;
+    const nameLabel=folder.querySelector(':scope > summary');
+    nameLabel.setAttribute('translate','no');
+    nameLabel.textContent=name.toUpperCase();
     const rows = rgbCatalogue.items.blue[name] || [];
-    const pages = rows.filter(([, , route]) => !isBlueSetting(route));
-    const settings = rows.filter(([, , route]) => isBlueSetting(route));
-    if (pages.length) renderRgbTree(pages.map(([parts,title,path])=>[['Pastas e páginas',...parts],title,path]),
+    if (rows.length) renderRgbTree(rows.map(([parts,title,path])=>[['Pastas e páginas',...parts],title,path]),
       folder.querySelector(':scope > .blue-branch'), rgbSideButton, 'blue');
-    if (settings.length) generatedSettings.set(name, settings);
   }
   const config = document.createElement('details');
   config.dataset.blueConfiguration = '1';
@@ -112,22 +151,22 @@ function mountRgbAdditional(blue, redPages, blueSettings) {
   head.textContent = 'CONFIGURAÇÃO';
   const body = document.createElement('div');
   body.className = 'box-body blue-branch';
-  for (const group of ['Bee', 'Quantum']) {
-    const known = blueSettings.get(group) || [];
-    const generated = generatedSettings.get(group) || [];
-    if (!known.length && !generated.length) continue;
-    const section = document.createElement('details');
-    const title = document.createElement('summary');
-    title.textContent = group.toUpperCase();
-    const mount = document.createElement('div');
-    mount.className = 'box-body blue-branch';
-    if (known.length) addBlueBranches(known, mount, 2);
-    if (generated.length) renderRgbTree(generated,mount,rgbSideButton,'blue');
-    section.append(title,mount);
-    body.append(section);
-  }
+  const section = document.createElement('details');
+  const title = document.createElement('summary');
+  title.textContent = 'BEE';
+  title.setAttribute('translate','no');
+  const mount = document.createElement('div');
+  mount.className = 'box-body blue-branch';
+  mountHomeBeeSettings(mount);
+  section.append(title,mount);
+  body.append(section);
   config.append(head,body);
-  blue.append(config);
+  const preview=document.createElement('figure');
+  preview.dataset.homeTreePreview='';
+  preview.innerHTML=`<figcaption>ÁRVORE DA VIDA</figcaption>
+    <canvas width="272" height="150" aria-label="Foto da Árvore da Vida formada por partículas" role="img"></canvas>
+    <output role="status">Prévia do álbum</output>`;
+  blue.append(config,preview);
   document.querySelector('#red-general-settings [data-rgb-group-config]')?.remove();
   const rows = rgbCatalogue.items.red.more;
   if (rows?.length) renderRgbTree(rows.map(([parts,title,path])=>[['Mais páginas',...parts],title,path]),
