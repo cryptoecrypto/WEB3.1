@@ -74,12 +74,9 @@ GROUP1 = "web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO1-cursor-config-minimo.html
 HOME_SHOW = r"""
 function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffset){
  const source='/web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/';
- const groups='/web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/';
- const swarms=['CURSOR MÍNIMO','PORTAL','OVERLAY RGB','FICHAS AB','QUÂNTICO V13','NANO-CLOCK','CAMALEÃO','DEFESA','REACT','ENXAME BÁSICO','VANILLA','IMAGENS','CALCULADORA'];
- const files=['GRUPO1-cursor-config-minimo.html','GRUPO2-G.html','GRUPO3-B.html','GRUPO4-config.html','GRUPO5-quantum.html',...Array.from({length:8},(_,i)=>'GRUPO'+(i+6)+'.html')];
  const pick=(rows,previous,rng=Math.random)=>{const rest=rows.filter(x=>x!==previous);return (rest.length?rest:rows)[Math.floor(rng()*(rest.length||rows.length))]};
  const agents=group1Colors.map((color,k)=>({x:0,y:0,vx:0,vy:0,g:1,color,size:k>=11?3:1.5,slot:k}));
- let moving=false,wasMoving=false, knowledge=[],revision=-1,goodUntil=0,startedAt=0,nextFetch=0,loading=false,patternStopped=false,slot=-1,current=null,previousGroup=null,previousPhoto=null,groupBag=[], firstIsPhoto=true, photos=null,photoJob=null,catalogJob=null, photoStopped=false, status=null,lastStatus='',link=null,save=null,originalFrame=null;
+ let moving=false,wasMoving=false, knowledge=[],revision=-1,goodUntil=0,startedAt=0,nextFetch=0,loading=false,patternStopped=false,slot=-1,current=null,previousPhoto=null, photos=null,photoJob=null,catalogJob=null, photoStopped=false, status=null,lastStatus='',save=null;
  function valid(d){
   return d?.schema==='crypy.swarm-patterns.v1'&&d.baby===true&&d.lucy==='ok'&&d.r2===true&&Number.isSafeInteger(d.revision)&&d.revision>=revision&&Array.isArray(d.patterns)&&d.patterns.length<=260&&
    new Set(d.patterns.map(p=>p?.sourceGroup+':'+p?.pattern)).size===d.patterns.length&&d.patterns.every(p=>Number.isInteger(p?.sourceGroup)&&p.sourceGroup>=1&&p.sourceGroup<=13&&Number.isInteger(p.pattern)&&p.pattern>=0&&p.pattern<20);
@@ -106,19 +103,18 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
    photos=[...new Set(d.items.filter(p=>p&&p.duplicateOf==null&&typeof p.src==='string'&&p.src.length<=220&&/^[^/%?#\\]+\.(jpe?g|png|webp|avif)$/i.test(p.src)&&!/[\x00-\x1f]/.test(p.src)).map(p=>p.src))];
    return photos;
  }
- function label(text,group){
+ function label(text){
    if(!status){
      const shell=document.getElementById('bee-skills'),output=document.createElement('output');
      if(!shell)return;
      const d=document.createElement('details'), summary=document.createElement('summary');
      summary.textContent='GRUPO 1 · APRESENTAÇÕES';
-     d.append(summary,output);status=output;link=document.createElement('a');link.textContent='Abrir enxame original';link.hidden=true;
+     d.append(summary,output);status=output;
      save=document.createElement('button');save.type='button';save.textContent='Salvar foto holográfica';save.hidden=true;
      save.onclick=()=>{if(!current?.picture)return;const picture=current.picture;picture.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arvore-da-vida-holograma.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)},'image/png')};
-     d.append(link,save);shell.prepend(d);
+     d.append(save);shell.prepend(d);
    }
    if(text!==lastStatus){lastStatus=text;status.textContent=text;}
-   link.hidden=!group; if(group)link.href=groups+files[group-1];
    save.hidden=!current?.picture;
  }
  async function loadPhoto(scene){
@@ -147,24 +143,12 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
      scene.picture=out;
    }catch{if(current===scene)scene.error=true}
  }
- function closeOriginal(){if(originalFrame){originalFrame.remove();originalFrame=null}}
- function openOriginal(scene){
-   closeOriginal();
-   const el=document.createElement('iframe');
-   el.id='crypy-swarm-presentation';el.title='Apresentação original do enxame '+scene.group;
-   el.referrerPolicy='no-referrer';
-   el.setAttribute('sandbox','allow-scripts allow-same-origin');
-   el.tabIndex=-1;
-   el.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(78vw,900px);height:min(62dvh,640px);border:1px solid #ffc400;box-shadow:0 0 26px #0009;border-radius:14px;background:#07070f;z-index:20;pointer-events:none';
-   el.src=groups+files[scene.group-1];
-   document.body.append(el);originalFrame=el;
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden){closeOriginal();current=null;slot=-1;wasMoving=false}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){current=null;slot=-1;wasMoving=false}});
  function frame(ctx,now,t,x,y,w,h,seen,age){
    if(!seen)return false;
    moving=age<3000;
    if(moving){
-     if(!wasMoving){closeOriginal();startedAt=now;slot=-1;current=null;for(const a of agents){a.x=x;a.y=y;a.vx=a.vy=0}}
+     if(!wasMoving){startedAt=now;slot=-1;current=null;for(const a of agents){a.x=x;a.y=y;a.vx=a.vy=0}}
      if(now>=nextFetch)void refresh(now);
      const cycle=Math.floor((now-startedAt)/4500);
      const item=now<goodUntil&&knowledge.length?knowledge[cycle%knowledge.length]:null;
@@ -183,31 +167,21 @@ function createHomeSwarmShow(drawGroup1, group1Colors, steerGroup1, patternOffse
      ctx.restore();
      const proof=applied?item.sourceGroup+':'+item.pattern+':'+revision:'';
      if(ctx.canvas.dataset.crypyGroup1Pattern!==proof)ctx.canvas.dataset.crypyGroup1Pattern=proof;
-     label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO',null);
+     label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · SEM PADRÃO COMPARTILHADO APLICADO');
    }else{
      if(ctx.canvas.dataset.crypyGroup1Pattern)ctx.canvas.dataset.crypyGroup1Pattern='';
      const turn=Math.floor(Math.max(0,age-3000)/13000);
      if(slot!==turn){
-        if(slot===-1)firstIsPhoto=Math.random()<.5;
-        slot=turn;
-        if((slot%2===0)===firstIsPhoto){closeOriginal();current={type:'photo'};if(!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}else current.error=true}
-        else{
-          if(!groupBag.length)groupBag=swarms.map((_,i)=>i+1);
-          const group=pick(groupBag,previousGroup);
-          groupBag=groupBag.filter(n=>n!==group);previousGroup=group;current={type:'swarm',group};openOriginal(current);
-        }
+       slot=turn;
+       current={};
+       if(!photoJob){photoJob=loadPhoto(current).finally(()=>{photoJob=null})}else current.error=true;
      }
-     const s=current;
-     if(s?.type==='photo'){
-       const pic=s.picture;
-       if(pic){
-         const z=Math.min(w*.69,h*.57,430);
-         ctx.save();ctx.globalAlpha=.94;ctx.drawImage(pic,(w-z)/2,(h-z)/2,z,z);ctx.restore();
-       }
-       label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':s.error?'ÁRVORE DA VIDA · FOTO INDISPONÍVEL':'ÁRVORE DA VIDA · CARREGANDO FOTO',null);
-     }else if(s?.type==='swarm'){
-       label('ENXAME '+s.group+' · '+swarms[s.group-1],s.group);
+     const pic=current?.picture;
+     if(pic){
+       const z=Math.min(w*.69,h*.57,430);
+       ctx.save();ctx.globalAlpha=.94;ctx.drawImage(pic,(w-z)/2,(h-z)/2,z,z);ctx.restore();
      }
+     label(pic?'ÁRVORE DA VIDA · FOTO HOLOGRÁFICA':current?.error?'ÁRVORE DA VIDA · FOTO INDISPONÍVEL':'ÁRVORE DA VIDA · CARREGANDO FOTO');
    }
    wasMoving=moving;
    return true;
