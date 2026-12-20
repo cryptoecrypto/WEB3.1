@@ -79,6 +79,16 @@ jobs:
       run:
         working-directory: web3.1
     steps:
+      - name: Preparar espaço no executor GitHub para a auditoria completa
+        if: runner.environment == 'github-hosted'
+        working-directory: ${{ github.workspace }}
+        run: |
+          df -h "$PWD"
+          df -i "$PWD"
+          # Esta validação usa Node, não compila Android, .NET ou Haskell.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h "$PWD"
+          df -i "$PWD"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
