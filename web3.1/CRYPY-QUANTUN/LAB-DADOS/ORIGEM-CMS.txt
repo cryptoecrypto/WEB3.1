@@ -1,0 +1,7 @@
+# Origem da amostra CMS
+
+CERN Open Data, [Z to two muons from 2011](https://opendata.cern.ch/record/cms-5208). Dataset educacional CC0, seleção de eventos DoubleMu de 2011.
+
+Cópia dos primeiros 500 registros (e cabeçalho) de [Zmumu_Run2011A.csv](https://github.com/cms-opendata-education/cms-jupyter-materials-english/blob/fd23734a71b863d944d44f7dbe9c0d0261c5302b/Data/Zmumu_Run2011A.csv), blob Git 581004b3358d3f2c20511f0dfb4be13843bb2626. Linhas normalizadas em LF, sem alteração dos campos. SHA-256: 5f008f0eb7b82ef9edfe7158905736bee03e124c694ab8f5664e660946910d85.
+
+O motor calcula a aproximação de massa invariante de dois múons usando momento transversal, pseudorrapidez e ângulo azimutal. Esta amostra não representa todas as colisões do LHC e não é adequada para resultados de precisão. Nenhum acesso a aceleradores, hardware quântico ou rede CERN em tempo real.

@@ -48,6 +48,7 @@ jobs:
             /.github/scripts/collective-flight.py
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
+            /.github/scripts/prepare-quantum-fusion.py
             /.github/scripts/rename-public-baby.py
             /.github/scripts/prepare-market-banner.py
             /.github/scripts/rgb-tree-runtime.js
@@ -151,6 +152,13 @@ jobs:
             /web3.1/CRYPY-QUANTUN/QUANTUM-COLISOR-SEAL.json
             /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-ACADEMY.json
             /web3.1/CRYPY-QUANTUN/QUANTUM-SCIENCE-DOSSIERS.json
+            /web3.1/CRYPY-QUANTUN/LABORATORIO-QUANTICO.html
+            /web3.1/CRYPY-QUANTUN/LAB-DADOS/CMS-ZMUMU-2011-AMOSTRA.csv
+            /web3.1/CRYPY-QUANTUN/LAB-DADOS/ORIGEM-CMS.txt
+            /web3.1/CRYPY-ACADEMY/TRADER-PROFISSIONAL.html
+            /web3.1/CRYPY-QUANTUN/LAB-DADOS/INVENTARIO-COLMEIA.json
+            /web3.1/CRYPY-QUANTUN/LAB-DADOS/TRADER-CURSO.json
+            /web3.1/CRYPY-QUANTUN/LAB-DADOS/RESULTADO-VERIFICADO.json
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANO-SOND/GRUPO9.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-13-MINI-ABELHAS-INTERATIVO.html
             /web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANOBOOTS-APRENDIZADO-INFINITO.html
@@ -426,11 +434,19 @@ jobs:
           PY
       - name: Prepare RGB navigation trees
         run: python3 .github/scripts/prepare-rgb-trees.py prepare .
+      - name: Connect quantum fusion to unsealed colliders
+        run: python3 .github/scripts/prepare-quantum-fusion.py .
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
+      - name: Verify quantum fusion assets
+        run: |
+          for file in LABORATORIO-QUANTICO.html MOTOR-FUSAO.js FUSAO-PORTAL.js LAB-DADOS/CMS-ZMUMU-2011-AMOSTRA.csv LAB-DADOS/INVENTARIO-COLMEIA.json LAB-DADOS/TRADER-CURSO.json LAB-DADOS/RESULTADO-VERIFICADO.json; do test -s "_site/web3.1/CRYPY-QUANTUN/$file" || exit 1; done
+          test -s _site/web3.1/CRYPY-QUANTUN/LAB-DADOS/ORIGEM-CMS.txt
+          test -s _site/web3.1/CRYPY-ACADEMY/TRADER-PROFISSIONAL.html
+          grep -Fq 'data-crypy-fusion-bridge' _site/web3.1/QUANTUM-COLIDER.html
       - name: Verify original HOME
         run: |
           test -s _site/index.html
