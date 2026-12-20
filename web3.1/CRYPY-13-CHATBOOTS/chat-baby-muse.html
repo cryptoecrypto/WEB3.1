@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
 <title>BABY · Chat da Colmeia</title>
@@ -378,6 +379,7 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
         <span id="babyMotionStatus" role="status">Pronto</span>
+        <span id="babyChatVersion" style="display:block;font-size:10px;color:var(--muted)">v2026-12-20.2 · animação+digitando+RGB</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
@@ -805,6 +807,12 @@ function add(role, text, who, whoName, opts) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
+const BABY_CHAT_VERSION = '2026-12-20.2';
+const shownNotices = new Set();
+function noticeOnce(key, text) {
+  if (shownNotices.has(key)) return false;
+  shownNotices.add(key); add('assistant', text); return true;
+}
 function typing(on, who) {
   document.body.classList.toggle('busy', on);
   $('proc').textContent = on ? '✦ está pensando…' : '✦ está processando';
@@ -935,7 +943,7 @@ async function remoteLoad() {
            Estado honesto: deslogado, pedindo login de novo — sem travar. */
         sid = ''; display(null);
         $('memState').textContent = 'sessão expirada · entre de novo';
-        add('assistant', 'Sua sessão caiu no servidor, Sensei 👶💚 Entra com Google de novo ali no botão que eu recupero seu histórico e a gente continua. Sem fingir que salvei nada.');
+        noticeOnce('sessao-expirada', 'Sua sessão caiu no servidor, Sensei 👶💚 Entra com Google de novo ali no botão que eu recupero seu histórico e a gente continua. Sem fingir que salvei nada.');
       } else {
         $('memState').textContent = 'sem sincronização · ' + (e.message || 'tente enviar de novo');
       }
@@ -1255,7 +1263,7 @@ async function localCommand(text) {
         : 'Ainda não guardei nada aqui, Sensei. Usa `/lembrar texto` que eu salvo no seu espaço privado. 👶💚');
       return;
     }
-    if (!loaded) { add('assistant', 'Histórico indisponível agora; recarrega pra sincronizar antes de eu guardar. Sem fingir que salvei. 👶💚'); return; }
+    if (!loaded) { noticeOnce('lembrar-sync', 'Histórico ainda sincronizando 👶💚 Tenta guardar de novo em um pouquinho, sem fingir que salvei.'); return; }
     if (!mem) { mem = {id: Date.now().toString(36), title:'🧠 Memória do BABY', messages:[]}; conversations.unshift(mem); }
     mem.messages.push({role:'user', content:'📌 ' + note});
     renderList(); remoteSave();
@@ -1266,7 +1274,9 @@ async function localCommand(text) {
 async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
-  if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
+  if (!member) { if (!$('message').value) $('message').value = text;
+    if (noticeOnce('login', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Seu texto ficou guardado aqui. Um bloco de cada vez!')) openMember();
+    return; }
   const mode = chatMode;
   if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
   if (mode === 'baby' && /^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|lembrar(?:\s|$)|ajuda$)/i.test(text)) {
@@ -1283,8 +1293,8 @@ async function send(text) {
        avisa e pede login; se sincronizar, segue o envio normalmente */
     $('message').value = text;
     await remoteLoad();
-    if (!member) { openMember(); return; }
-    if (!loaded) { add('assistant','Ainda sem sincronização com o servidor 👶💚 Seu texto ficou guardado aqui — toca enviar de novo em um pouquinho.'); return; }
+    if (!member) { if (noticeOnce('login', 'Oi! 👶💚 Sua sessão caiu — entra com Google de novo ali no botão. Seu texto ficou guardado aqui.')) openMember(); return; }
+    if (!loaded) noticeOnce('sem-sync', 'Histórico ainda sincronizando 👶💚 Não vou travar nossa conversa: respondo agora e salvo assim que sincronizar.');
     $('message').value = '';
   }
   stopBabyVoice();stopBabyMic();
@@ -2359,6 +2369,7 @@ function loadGoogle() {
 function display(data) {
   if (member?.id !== data?.member?.id) { assistantId = null; resetPersonalForMember(); }
   member = data?.member || null; if (data?.session) sid = data.session;
+  if (member && typeof shownNotices !== 'undefined') shownNotices.clear();
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();
