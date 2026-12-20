@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.10-crypy-news-quadro-certo-graficos">
+<meta name="baby-chat-version" content="v2026-12-20.11-noticia-direita-menu-esquerda">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -229,7 +229,12 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
    NOTICIA/SKINS/sentimento/troca BABY-Bee ocultos da tela, funcoes no MENU. */
 /* Sensei 2026-12-20: ocultar tudo, deixar so chatbot e avatar;
    restante tudo dentro do MENU, inclusive NOTICIA fora da tela principal. */
-.baby-feeling-bar,#babySkinsMenu,.assistant-switch,#babyNewsBtn{display:none!important}
+.baby-feeling-bar,#babySkinsMenu,.assistant-switch{display:none!important}
+/* Sensei 2026-12-20 16:06: NOTICIA fora do MENU, no lado direito;
+   MENU esquerdo, avatar animado no centro e chat. */
+#babyChatMenu{grid-column:1;grid-row:1;justify-self:start}
+#babyDockAvatar{grid-column:2;grid-row:1;justify-self:center}
+#babyNewsBtn{display:grid!important;place-items:center;grid-column:3;grid-row:1;justify-self:end;align-self:center}
 .baby-feeling-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .baby-feeling-bar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .baby-feeling-bar .baby-feeling-note{font-size:12px;color:var(--muted)}
@@ -473,7 +478,6 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
           <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
           <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
-          <button id="babyNewsFromMenu" type="button">📰 NOTÍCIA</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -1099,7 +1103,6 @@ function newConv(save = true) {
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
   conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
   setChatMotion('idle');
-$('babyNewsFromMenu')?.addEventListener('click',()=>$('babyNewsBtn')?.click());
 if(new URLSearchParams(location.search).get('nanobee')==='1'){chatMode='personal';updateAssistantUI();}
   renderList(); if (save) { remoteSave(); $('message').focus(); maybeStateVoice(member ? 'saudacao' : 'bem-vindo'); }
 }
@@ -2681,7 +2684,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.10 CRYPY NEWS quadro certo + graficos interativos');
+console.info('BABY chat v2026-12-20.11 MENU esquerda + NOTICIA direita + avatar/chat');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -3172,8 +3175,6 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
   };
   function refresh(){loadPrices(true);loadChart(true);loadNews()}
   btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket()});
-  const menuBtn=document.getElementById('babyNewsFromMenu');
-  if(menuBtn)menuBtn.addEventListener('click',()=>setTimeout(startMarket,0));
   dlg.addEventListener('close',stopMarket);
   document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
   document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
