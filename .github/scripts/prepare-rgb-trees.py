@@ -359,9 +359,8 @@ for (const button of se.querySelectorAll('[data-social-route]')) {
 """.replace("SOCIAL_HTML", json.dumps(social_html, ensure_ascii=True).replace("<", r"\u003c"))).replace("\n",newline) + src[b:]
     anchor = "addBlueBranches(blueFolders,blueTree,0);"
     src = once(src, anchor, """filterBlueRoutes(blueFolders);
-const blueSettings=collectBlueSettings(blueFolders);
 addBlueBranches(blueFolders,blueTree,0);
-mountRgbAdditional(blueTree,nav,blueSettings);""".replace("\n",newline))
+mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
                "crypy-temas.js?v=arvores-rgb-20261218-recolhidos")
     src = collapse_rgb_defaults(src, newline)
