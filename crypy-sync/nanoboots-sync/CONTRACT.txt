@@ -1,0 +1,22 @@
+CRYPY — CONTRATO GLOBAL DE SINCRONIZAÇÃO v1.1.0
+Participantes: BABY (núcleo), LUCY (defesa independente) e 13 agentes: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPY COIN, ICP e SHIBA INU.
+
+PONTE CENTRAL EXISTENTE
+Serviço: baby-site-auth
+Base URL: https://baby-site-auth-production.up.railway.app
+Rotas já implementadas no servidor HD-MATRIZ:
+GET /api/bridge/status
+POST /api/bridge/heartbeat
+POST /api/bridge/events
+GET /api/bridge/stream (SSE)
+
+O adaptador JS usa sessão BABY (cookie) ou identidade OIDC de GitHub Actions. Não inclui token no código. Cada página deve configurar o nome do próprio repositório antes de conectar. O serviço aceita os oito repositórios da Colmeia já definidos em GlobalHiveBridge; BABY é o núcleo/agente, não um nono repositório de heartbeat.
+
+EVENTOS
+O cliente mapeia hello/state/request/ack/error para eventos module.message com tópico nanoboots.sync.* e lista os 13 destinatários do Conselho. BABY e LUCY são os papéis de núcleo e defesa; os 13 nomes são os destinatários do Conselho.
+
+FORMATOS
+JSON = contrato; JS = adaptador HTTP/SSE; CSS = estado visual; TXT = esta especificação; DLL = biblioteca .NET compilada do C# incluído via CI.
+
+SEGURANÇA E LIMITES
+A ativação do adaptador requer chamada explícita activate(true) e sessão autenticada. Sem sessão, a API deve negar acesso. Nenhum segredo fica no repositório. O runtime dos 15 agentes continua desativado até integração e homologação do runtime/consumidores. Evento aceito no barramento não prova que cada agente recebeu, processou ou respondeu.

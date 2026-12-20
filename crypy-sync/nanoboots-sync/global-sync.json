@@ -1,0 +1,91 @@
+{
+  "schema": "crypy.nanoboots.sync",
+  "schemaVersion": "1.1.0",
+  "authority": "cryptoecrypto/HD-MATRIZ",
+  "status": "transport-adapter-prepared-runtime-not-activated",
+  "participants": [
+    "BABY",
+    "LUCY",
+    "ALICE",
+    "DOLA",
+    "CHAT",
+    "MINI",
+    "NEXUS",
+    "SVT",
+    "UNION",
+    "HERA",
+    "COSMOS",
+    "BNB",
+    "CRYPY COIN",
+    "ICP",
+    "SHIBA INU"
+  ],
+  "roster": {
+    "core": "BABY",
+    "independentDefense": "LUCY",
+    "council13": [
+      "ALICE",
+      "DOLA",
+      "CHAT",
+      "MINI",
+      "NEXUS",
+      "SVT",
+      "UNION",
+      "HERA",
+      "COSMOS",
+      "BNB",
+      "CRYPY COIN",
+      "ICP",
+      "SHIBA INU"
+    ]
+  },
+  "nanoboots": {
+    "runtime": "CRYPY-13-CHATBOOTS/nanoboots/runtime.mjs",
+    "runtimeEnabled": false,
+    "adapter": "global-sync.js"
+  },
+  "transport": {
+    "service": "baby-site-auth",
+    "baseUrl": "https://baby-site-auth-production.up.railway.app",
+    "authentication": "BABY session cookie or GitHub Actions OIDC; no client-side token",
+    "credentials": "include",
+    "networkDefault": false
+  },
+  "routes": {
+    "heartbeat": "/api/bridge/heartbeat",
+    "publish": "/api/bridge/events",
+    "stream": "/api/bridge/stream",
+    "status": "/api/bridge/status"
+  },
+  "bridgeEventType": "module.message",
+  "topicPrefix": "nanoboots.sync.",
+  "eventKinds": [
+    "hello",
+    "state",
+    "request",
+    "ack",
+    "error"
+  ],
+  "councilRecipients": [
+    "ALICE",
+    "DOLA",
+    "CHAT",
+    "MINI",
+    "NEXUS",
+    "SVT",
+    "UNION",
+    "HERA",
+    "COSMOS",
+    "BNB",
+    "CRYPY COIN",
+    "ICP",
+    "SHIBA INU"
+  ],
+  "policy": {
+    "explicitActivation": true,
+    "leastPrivilege": true,
+    "failClosed": true,
+    "humanApprovalForExternalActions": true,
+    "noSecretsInRepository": true
+  }
+}
