@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>CRYPY-LAND — CONSOLIDADO OFICIAL | Cidade Viva Completa</title>
+<style>
+:root {
+  --bg: #050d0a;
+  --panel: #0c1f16;
+  --card: #122a1b;
+  --border: #1e4d32;
+  --gold: #ffd700;
+  --green: #2ecc71;
+  --text: #e8fff0;
+  --muted: #8fbc9a;
+  --danger: #e74c3c;
+  --blue: #3498db;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #0a1a12 0%, #07120c 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 10px 14px;
+}
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pill b { color: var(--gold); }
+nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px 0 4px;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  flex-shrink: 0;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+  border: 1px solid transparent;
+}
+nav button:hover { border-color: var(--border); }
+nav button.active {
+  background: var(--gold);
+  color: #111;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 12px 80px;
+}
+section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+section.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+.card h3 {
+  font-size: 15px;
+  margin: 12px 0 6px;
+  color: var(--green);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  transition: 0.15s;
+}
+.item:hover { border-color: var(--gold); }
+.item h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.item p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0;
+}
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.15s;
+  text-align: center;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-green {
+  background: #1e7a4a;
+  color: #fff;
+}
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+}
+.btn-full { width: 100%; margin-top: 8px; }
+.badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.progress {
+  height: 10px;
+  background: #1a2e22;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+.lot-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  max-width: 520px;
+  margin: 12px auto;
+}
+.lot {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 1px solid #1a3324;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  transition: 0.15s;
+  position: relative;
+}
+.lot:hover { transform: scale(1.08); z-index: 2; }
+.lot.empty { background: #0d1f15; }
+.lot.owned { background: #1a4d2e; border-color: #2ecc71; }
+.lot.house { background: #2a5a1e; }
+.lot.building { background: #1e4a6e; }
+.lot.tower { background: #5c3d00; border-color: var(--gold); }
+.lot.selected { outline: 2px solid var(--gold); }
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.stat-box {
+  flex: 1;
+  min-width: 120px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.stat-box .val {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+}
+.stat-box .lbl {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.log-box {
+  background: #0a1810;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.log-box div {
+  padding: 3px 0;
+  border-bottom: 1px solid #122218;
+}
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-bg.show { display: flex; }
+.modal {
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0a1810;
+  border-top: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 90;
+  font-size: 11px;
+  color: var(--muted);
+}
+.notice {
+  background: #1a2e1a;
+  border-left: 4px solid var(--gold);
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  margin: 10px 0;
+  font-size: 13px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th { color: var(--gold); }
+@media (max-width: 600px) {
+  .lot-grid { max-width: 100%; }
+  .pill { font-size: 12px; padding: 5px 9px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="logo">CRYPY-LAND</div>
+    <div class="pills">
+      <div class="pill">CCG <b id="bal">10.000</b></div>
+      <div class="pill">Materiais <b id="mat">500</b></div>
+      <div class="pill">Pop <b id="pop">0</b></div>
+      <div class="pill">Renda <b id="renda">0</b>/s</div>
+      <div class="pill">Nv <b id="nivel">1</b></div>
+    </div>
+  </div>
+  <nav id="nav">
+    <button data-page="inicio" class="active">Início</button>
+    <button data-page="mapa">Mapa 100</button>
+    <button data-page="construir">Construir</button>
+    <button data-page="recursos">Recursos</button>
+    <button data-page="missoes">Missões</button>
+    <button data-page="banco">Banco</button>
+    <button data-page="cla">Clã</button>
+    <button data-page="skins">Skins</button>
+    <button data-page="diario">Diário</button>
+    <button data-page="config">Config</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- INÍCIO -->
+<section id="inicio" class="active">
+  <div class="card">
+    <h2>Bem-vindo ao CRYPY-LAND Consolidado</h2>
+    <p style="margin-bottom:12px;color:var(--muted);font-size:14px;">
+      Versão oficial unificada. 100 lotes • 5 distritos • Construção real • Economia viva • Sem promessas financeiras.
+    </p>
+    <div class="notice">
+      MODO REAL ativo. CCG é moeda fictícia de jogo. Não existe blockchain, NFT real ou valor monetário neste protótipo.
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="val" id="s-lotes">0</div><div class="lbl">Lotes Possuídos</div></div>
+      <div class="stat-box"><div class="val" id="s-const">0</div><div class="lbl">Construções</div></div>
+      <div class="stat-box"><div class="val" id="s-torres">0</div><div class="lbl">Torres</div></div>
+      <div class="stat-box"><div class="val" id="s-missoes">0/4</div><div class="lbl">Missões</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ações Rápidas</h2>
+    <div class="grid">
+      <div class="item">
+        <h4>Comprar Terreno</h4>
+        <p>Adquira lotes nos 5 distritos</p>
+        <button class="btn btn-full" onclick="go('mapa')">Abrir Mapa</button>
+      </div>
+      <div class="item">
+        <h4>Construir</h4>
+        <p>Casa → Prédio → Torre</p>
+        <button class="btn btn-full" onclick="go('construir')">Construir</button>
+      </div>
+      <div class="item">
+        <h4>Missões</h4>
+        <p>Complete e ganhe recompensas</p>
+        <button class="btn btn-full" onclick="go('missoes')">Ver Missões</button>
+      </div>
+      <div class="item">
+        <h4>Recompensa Diária</h4>
+        <p>+300 CCG + 30 Materiais</p>
+        <button class="btn btn-full btn-green" id="btnDaily" onclick="coletarDiaria()">Coletar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Distritos</h2>
+    <div class="grid" id="distritos-info"></div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section id="mapa">
+  <div class="card">
+    <h2>Mapa da Cidade — 100 Lotes (10×10)</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+      Clique em um lote para selecionar. Cores: Vazio • Possuído • Casa • Prédio • Torre
+    </p>
+    <div class="lot-grid" id="lotGrid"></div>
+    <div id="lotInfo" style="margin-top:14px;"></div>
+  </div>
+</section>
+
+<!-- CONSTRUIR -->
+<section id="construir">
+  <div class="card">
+    <h2>Construção e Melhoria</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+      Selecione um lote no Mapa primeiro. Depois escolha a melhoria aqui.
+    </p>
+    <div id="buildPanel">
+      <p style="color:var(--muted);">Nenhum lote selecionado.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Custos Oficiais</h2>
+    <table>
+      <tr><th>Nível</th><th>CCG</th><th>Materiais</th><th>Renda Mult.</th></tr>
+      <tr><td>Casa</td><td>400</td><td>20</td><td>×0.6</td></tr>
+      <tr><td>Prédio</td><td>1.000</td><td>50</td><td>×2.0</td></tr>
+      <tr><td>Torre</td><td>2.500</td><td>100</td><td>×5.0</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos">
+  <div class="card">
+    <h2>Recursos da Cidade</h2>
+    <div class="stats-row">
+      <div class="stat-box"><div class="val" id="r-ccg">10.000</div><div class="lbl">CCG</div></div>
+      <div class="stat-box"><div class="val" id="r-mat">500</div><div class="lbl">Materiais</div></div>
+      <div class="stat-box"><div class="val" id="r-pop">0</div><div class="lbl">População</div></div>
+      <div class="stat-box"><div class="val" id="r-renda">0</div><div class="lbl">Renda /s</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Geração Passiva</h2>
+    <p style="font-size:13px;color:var(--muted);">
+      Cada construção gera materiais (0.05/s por nível) e renda baseada no distrito e multiplicador do nível.
+    </p>
+    <div class="progress"><i id="genBar" style="width:0%"></i></div>
+    <p style="font-size:12px;margin-top:4px;">Ciclo de geração a cada segundo</p>
+  </div>
+</section>
+
+<!-- MISSÕES -->
+<section id="missoes">
+  <div class="card">
+    <h2>Missões Principais</h2>
+    <div id="missoesLista"></div>
+  </div>
+  <div class="card">
+    <h2>Missões Diárias</h2>
+    <div id="missoesDiarias"></div>
+  </div>
+</section>
+
+<!-- BANCO -->
+<section id="banco">
+  <div class="card">
+    <h2>Banco Central da Cidade</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+      Reserva oficial do jogo (fictícia). Não possui valor real.
+    </p>
+    <div class="stat-box" style="margin-bottom:14px;">
+      <div class="val">1.000.000.000.000</div>
+      <div class="lbl">Reserva Total CCG</div>
+    </div>
+    <div class="notice">
+      Esta seção existe apenas para imersão. Não há saque, depósito real ou conversão.
+    </div>
+  </div>
+</section>
+
+<!-- CLÃ -->
+<section id="cla">
+  <div class="card">
+    <h2>Clã / Guilda</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:12px;">
+      Sistema de clã em desenvolvimento. Em breve: criar clã, convidar membros, bônus coletivos.
+    </p>
+    <button class="btn" disabled>Criar Clã (em breve)</button>
+  </div>
+</section>
+
+<!-- SKINS -->
+<section id="skins">
+  <div class="card">
+    <h2>Skins e Visual</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:12px;">
+      Personalização visual da cidade e construções. Em expansão.
+    </p>
+    <div class="grid">
+      <div class="item"><h4>Tema Padrão</h4><p>Verde Cosmético</p><span class="badge">Ativo</span></div>
+      <div class="item"><h4>Tema Neon</h4><p>Bloqueado</p><button class="btn btn-full" disabled>Em breve</button></div>
+      <div class="item"><h4>Tema Sentinela</h4><p>Esquadrão</p><button class="btn btn-full" disabled>Em breve</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIÁRIO -->
+<section id="diario">
+  <div class="card">
+    <h2>Diário da Cidade</h2>
+    <div class="log-box" id="logBox"></div>
+    <button class="btn btn-full" style="margin-top:10px;" onclick="limparLog()">Limpar Diário</button>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="config">
+  <div class="card">
+    <h2>Configurações e Dados</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+      Progresso salvo automaticamente no navegador (localStorage).
+    </p>
+    <button class="btn btn-full btn-green" onclick="salvarAgora()">Salvar Agora</button>
+    <button class="btn btn-full" style="margin-top:8px;background:#555;" onclick="resetarJogo()">Resetar Progresso</button>
+  </div>
+  <div class="card">
+    <h2>Sobre esta Versão</h2>
+    <p style="font-size:13px;line-height:1.6;color:var(--muted);">
+      CRYPY-LAND Consolidado Oficial<br>
+      Baseado em todas as versões extraídas + parâmetros oficiais dos backups de 28/11/2026.<br>
+      100 lotes • 5 distritos • Economia completa • Missões • Persistência local.<br>
+      MODO REAL: protótipo de navegador. Sem blockchain, sem valor real.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<div class="footer-bar">
+  <span>CRYPY-LAND</span>
+  <span>CCG Fictício</span>
+  <span>Protótipo Local</span>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ===================== DADOS OFICIAIS =====================
+const DISTRICTS = [
+  { id: 0, name: 'Centro',     basePrice: 2500, baseIncome: 14, color: '#ffd700' },
+  { id: 1, name: 'Residencial', basePrice: 900,  baseIncome: 5,  color: '#2ecc71' },
+  { id: 2, name: 'Praia',      basePrice: 1600, baseIncome: 9,  color: '#3498db' },
+  { id: 3, name: 'Indústria',  basePrice: 1200, baseIncome: 8,  color: '#e67e22' },
+  { id: 4, name: 'Tech',       basePrice: 2000, baseIncome: 12, color: '#9b59b6' }
+];
+
+const LEVELS = [
+  { id: 0, name: 'Terreno', costCCG: 0,    costMat: 0,   mult: 0,   class: 'owned' },
+  { id: 1, name: 'Casa',    costCCG: 400,  costMat: 20,  mult: 0.6, class: 'house' },
+  { id: 2, name: 'Prédio',  costCCG: 1000, costMat: 50,  mult: 2.0, class: 'building' },
+  { id: 3, name: 'Torre',   costCCG: 2500, costMat: 100, mult: 5.0, class: 'tower' }
+];
+
+const MAIN_MISSIONS = [
+  { id: 'm1', text: 'Comprar 1 terreno', check: s => s.lots.filter(l => l.owner).length >= 1, reward: 500, done: false },
+  { id: 'm2', text: 'Construir 3 imóveis', check: s => s.lots.filter(l => l.level >= 1).length >= 3, reward: 500, done: false },
+  { id: 'm3', text: 'Ter 6 terrenos', check: s => s.lots.filter(l => l.owner).length >= 6, reward: 500, done: false },
+  { id: 'm4', text: 'Ter 1 Torre', check: s => s.lots.some(l => l.level >= 3), reward: 500, done: false }
+];
+
+const DAILY_MISSIONS = [
+  { id: 'd1', text: 'Comprar 1 terreno hoje', check: s => s.daily.bought >= 1, rewardCCG: 100, rewardMat: 0, done: false },
+  { id: 'd2', text: 'Construir 1 casa hoje', check: s => s.daily.built >= 1, rewardCCG: 0, rewardMat: 50, done: false },
+  { id: 'd3', text: 'Melhorar 1 imóvel hoje', check: s => s.daily.upgraded >= 1, rewardCCG: 75, rewardMat: 0, done: false }
+];
+
+// ===================== ESTADO =====================
+let state = {
+  ccg: 10000,
+  mat: 500,
+  lots: [],
+  selected: null,
+  log: [],
+  daily: { bought: 0, built: 0, upgraded: 0, collected: false, day: null },
+  missions: JSON.parse(JSON.stringify(MAIN_MISSIONS)),
+  dailyMissions: JSON.parse(JSON.stringify(DAILY_MISSIONS)),
+  lastTick: Date.now()
+};
+
+// Inicializa 100 lotes (10x10) distribuídos nos 5 distritos (2 fileiras cada)
+function initLots() {
+  state.lots = [];
+  for (let i = 0; i < 100; i++) {
+    const row = Math.floor(i / 10);
+    const districtId = Math.floor(row / 2); // 0-1 Centro, 2-3 Residencial, etc.
+    const dist = DISTRICTS[Math.min(districtId, 4)];
+    const variation = 0.85 + (Math.random() * 0.39); // 0.85 a 1.24
+    state.lots.push({
+      id: i,
+      owner: false,
+      level: 0,
+      district: dist.id,
+      price: Math.round(dist.basePrice * variation),
+      income: 0
+    });
+  }
+}
+
+// ===================== UTIL =====================
+function fmt(n) {
+  return n.toLocaleString('pt-BR');
+}
+function log(msg) {
+  const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  state.log.unshift(`[${time}] ${msg}`);
+  if (state.log.length > 80) state.log.pop();
+  renderLog();
+}
+function go(page) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById(page);
+  if (sec) sec.classList.add('active');
+  const btn = document.querySelector(`nav button[data-page="${page}"]`);
+  if (btn) btn.classList.add('active');
+}
+function showModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalBg').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('show');
+}
+document.getElementById('modalBg').addEventListener('click', e => {
+  if (e.target.id === 'modalBg') closeModal();
+});
+
+// ===================== RENDER =====================
+function renderHeader() {
+  document.getElementById('bal').textContent = fmt(Math.floor(state.ccg));
+  document.getElementById('mat').textContent = fmt(Math.floor(state.mat));
+  document.getElementById('pop').textContent = calcPop();
+  document.getElementById('renda').textContent = calcIncome().toFixed(1);
+  document.getElementById('nivel').textContent = calcCityLevel();
+}
+
+function renderInicio() {
+  const owned = state.lots.filter(l => l.owner).length;
+  const built = state.lots.filter(l => l.level >= 1).length;
+  const towers = state.lots.filter(l => l.level >= 3).length;
+  const missionsDone = state.missions.filter(m => m.done).length;
+  document.getElementById('s-lotes').textContent = owned;
+  document.getElementById('s-const').textContent = built;
+  document.getElementById('s-torres').textContent = towers;
+  document.getElementById('s-missoes').textContent = missionsDone + '/4';
+
+  const distInfo = document.getElementById('distritos-info');
+  distInfo.innerHTML = DISTRICTS.map(d => {
+    const count = state.lots.filter(l => l.district === d.id && l.owner).length;
+    return `<div class="item">
+      <h4 style="color:${d.color}">${d.name}</h4>
+      <p>Preço base: ${fmt(d.basePrice)} CCG</p>
+      <p>Renda base: ${d.baseIncome}/s</p>
+      <p>Seus lotes: ${count}</p>
+    </div>`;
+  }).join('');
+}
+
+function renderMapa() {
+  const grid = document.getElementById('lotGrid');
+  grid.innerHTML = '';
+  state.lots.forEach(lot => {
+    const el = document.createElement('div');
+    el.className = 'lot';
+    if (!lot.owner) el.classList.add('empty');
+    else el.classList.add(LEVELS[lot.level].class);
+    if (state.selected === lot.id) el.classList.add('selected');
+    el.title = `Lote #${lot.id} — ${DISTRICTS[lot.district].name}`;
+    el.onclick = () => selectLot(lot.id);
+    if (lot.owner && lot.level > 0) {
+      el.textContent = lot.level;
+    }
+    grid.appendChild(el);
+  });
+
+  const info = document.getElementById('lotInfo');
+  if (state.selected === null) {
+    info.innerHTML = '<p style="color:var(--muted);font-size:13px;">Selecione um lote no mapa.</p>';
+    return;
+  }
+  const lot = state.lots[state.selected];
+  const dist = DISTRICTS[lot.district];
+  let html = `<div class="card" style="margin:0;">
+    <h3>Lote #${lot.id} — ${dist.name}</h3>
+    <p>Status: ${lot.owner ? LEVELS[lot.level].name : 'Disponível'}</p>
+    <p>Preço: ${fmt(lot.price)} CCG</p>`;
+  if (!lot.owner) {
+    html += `<button class="btn btn-full" onclick="comprarLote(${lot.id})">Comprar por ${fmt(lot.price)} CCG</button>`;
+  } else {
+    html += `<p>Renda atual: ${(dist.baseIncome * LEVELS[lot.level].mult).toFixed(1)}/s</p>`;
+    if (lot.level < 3) {
+      const next = LEVELS[lot.level + 1];
+      html += `<button class="btn btn-full btn-green" onclick="melhorarLote(${lot.id})">Melhorar para ${next.name} (${fmt(next.costCCG)} CCG + ${next.costMat} Mat)</button>`;
+    } else {
+      html += `<p style="color:var(--gold);">Nível máximo atingido.</p>`;
+    }
+  }
+  html += `</div>`;
+  info.innerHTML = html;
+}
+
+function renderConstruir() {
+  const panel = document.getElementById('buildPanel');
+  if (state.selected === null) {
+    panel.innerHTML = '<p style="color:var(--muted);">Selecione um lote no Mapa primeiro.</p>';
+    return;
+  }
+  const lot = state.lots[state.selected];
+  const dist = DISTRICTS[lot.district];
+  let html = `<p><b>Lote #${lot.id}</b> — ${dist.name} — ${lot.owner ? LEVELS[lot.level].name : 'Vazio'}</p>`;
+  if (!lot.owner) {
+    html += `<button class="btn btn-full" onclick="comprarLote(${lot.id})">Comprar por ${fmt(lot.price)} CCG</button>`;
+  } else if (lot.level < 3) {
+    const next = LEVELS[lot.level + 1];
+    html += `<p>Próximo nível: <b>${next.name}</b></p>
+      <p>Custo: ${fmt(next.costCCG)} CCG + ${next.costMat} Materiais</p>
+      <button class="btn btn-full btn-green" onclick="melhorarLote(${lot.id})">Melhorar Agora</button>`;
+  } else {
+    html += `<p style="color:var(--gold);">Torre máxima. Parabéns!</p>`;
+  }
+  panel.innerHTML = html;
+}
+
+function renderRecursos() {
+  document.getElementById('r-ccg').textContent = fmt(Math.floor(state.ccg));
+  document.getElementById('r-mat').textContent = fmt(Math.floor(state.mat));
+  document.getElementById('r-pop').textContent = calcPop();
+  document.getElementById('r-renda').textContent = calcIncome().toFixed(1);
+}
+
+function renderMissoes() {
+  const lista = document.getElementById('missoesLista');
+  lista.innerHTML = state.missions.map(m => {
+    const done = m.done || m.check(state);
+    if (done && !m.done) {
+      m.done = true;
+      state.ccg += m.reward;
+      log(`Missão concluída: ${m.text} (+${m.reward} CCG)`);
+    }
+    return `<div class="item" style="margin-bottom:8px;">
+      <h4>${m.text}</h4>
+      <p>Recompensa: ${m.reward} CCG</p>
+      <span class="badge">${done ? 'CONCLUÍDA' : 'EM ANDAMENTO'}</span>
+    </div>`;
+  }).join('');
+
+  const diarias = document.getElementById('missoesDiarias');
+  diarias.innerHTML = state.dailyMissions.map(m => {
+    const done = m.done || m.check(state);
+    if (done && !m.done) {
+      m.done = true;
+      state.ccg += m.rewardCCG;
+      state.mat += m.rewardMat;
+      log(`Missão diária: ${m.text}`);
+    }
+    return `<div class="item" style="margin-bottom:8px;">
+      <h4>${m.text}</h4>
+      <p>Recompensa: ${m.rewardCCG ? m.rewardCCG + ' CCG' : ''} ${m.rewardMat ? m.rewardMat + ' Mat' : ''}</p>
+      <span class="badge">${done ? 'CONCLUÍDA' : 'PENDENTE'}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderLog() {
+  const box = document.getElementById('logBox');
+  if (!box) return;
+  box.innerHTML = state.log.length ? state.log.map(l => `<div>${l}</div>`).join('') : '<div style="color:var(--muted);">Nenhum evento ainda.</div>';
+}
+
+function renderAll() {
+  renderHeader();
+  renderInicio();
+  renderMapa();
+  renderConstruir();
+  renderRecursos();
+  renderMissoes();
+  renderLog();
+  checkDailyReset();
+}
+
+// ===================== LÓGICA =====================
+function selectLot(id) {
+  state.selected = id;
+  renderMapa();
+  renderConstruir();
+}
+
+function comprarLote(id) {
+  const lot = state.lots[id];
+  if (lot.owner) return;
+  if (state.ccg < lot.price) {
+    log('CCG insuficiente para comprar o lote.');
+    return;
+  }
+  state.ccg -= lot.price;
+  lot.owner = true;
+  lot.level = 0;
+  state.daily.bought++;
+  log(`Lote #${id} (${DISTRICTS[lot.district].name}) comprado por ${fmt(lot.price)} CCG.`);
+  renderAll();
+  salvar();
+}
+
+function melhorarLote(id) {
+  const lot = state.lots[id];
+  if (!lot.owner || lot.level >= 3) return;
+  const next = LEVELS[lot.level + 1];
+  if (state.ccg < next.costCCG || state.mat < next.costMat) {
+    log('Recursos insuficientes para melhorar.');
+    return;
+  }
+  state.ccg -= next.costCCG;
+  state.mat -= next.costMat;
+  lot.level++;
+  if (lot.level === 1) state.daily.built++;
+  state.daily.upgraded++;
+  log(`Lote #${id} melhorado para ${next.name}.`);
+  renderAll();
+  salvar();
+}
+
+function calcIncome() {
+  let total = 0;
+  state.lots.forEach(lot => {
+    if (lot.owner && lot.level > 0) {
+      total += DISTRICTS[lot.district].baseIncome * LEVELS[lot.level].mult;
+    }
+  });
+  return total;
+}
+
+function calcPop() {
+  return state.lots.reduce((acc, lot) => acc + (lot.owner ? (lot.level + 1) * 4 : 0), 0);
+}
+
+function calcCityLevel() {
+  const sum = state.lots.reduce((acc, lot) => acc + (lot.owner ? lot.level : 0), 0);
+  return 1 + Math.floor(sum / 5);
+}
+
+function coletarDiaria() {
+  checkDailyReset();
+  if (state.daily.collected) {
+    log('Recompensa diária já coletada hoje.');
+    return;
+  }
+  state.ccg += 300;
+  state.mat += 30;
+  state.daily.collected = true;
+  log('Recompensa diária coletada: +300 CCG + 30 Materiais.');
+  renderAll();
+  salvar();
+}
+
+function checkDailyReset() {
+  const today = new Date().toDateString();
+  if (state.daily.day !== today) {
+    state.daily = { bought: 0, built: 0, upgraded: 0, collected: false, day: today };
+    state.dailyMissions.forEach(m => m.done = false);
+  }
+}
+
+function limparLog() {
+  state.log = [];
+  renderLog();
+}
+
+// ===================== TICK ECONÔMICO =====================
+function tick() {
+  const now = Date.now();
+  const dt = (now - state.lastTick) / 1000;
+  state.lastTick = now;
+
+  const income = calcIncome();
+  state.ccg += income * dt;
+
+  // Materiais: 0.05 por segundo por nível de cada imóvel
+  let matGen = 0;
+  state.lots.forEach(lot => {
+    if (lot.owner && lot.level > 0) matGen += 0.05 * lot.level;
+  });
+  state.mat += matGen * dt;
+
+  renderHeader();
+  // Atualiza barra de geração
+  const bar = document.getElementById('genBar');
+  if (bar) bar.style.width = ((now % 1000) / 10) + '%';
+}
+
+// ===================== SAVE / LOAD =====================
+function salvar() {
+  try {
+    localStorage.setItem('crypy_land_consolidado_v1', JSON.stringify(state));
+  } catch (e) {}
+}
+function salvarAgora() {
+  salvar();
+  log('Progresso salvo manualmente.');
+}
+function carregar() {
+  try {
+    const raw = localStorage.getItem('crypy_land_consolidado_v1');
+    if (raw) {
+      const loaded = JSON.parse(raw);
+      // Mescla com defaults para evitar quebra
+      state = Object.assign(state, loaded);
+      if (!state.lots || state.lots.length !== 100) initLots();
+      log('Progresso carregado.');
+    } else {
+      initLots();
+      log('Novo jogo iniciado. 10.000 CCG e 500 Materiais.');
+    }
+  } catch (e) {
+    initLots();
+  }
+}
+function resetarJogo() {
+  if (!confirm('Tem certeza que deseja apagar todo o progresso?')) return;
+  localStorage.removeItem('crypy_land_consolidado_v1');
+  state = {
+    ccg: 10000,
+    mat: 500,
+    lots: [],
+    selected: null,
+    log: [],
+    daily: { bought: 0, built: 0, upgraded: 0, collected: false, day: null },
+    missions: JSON.parse(JSON.stringify(MAIN_MISSIONS)),
+    dailyMissions: JSON.parse(JSON.stringify(DAILY_MISSIONS)),
+    lastTick: Date.now()
+  };
+  initLots();
+  log('Jogo resetado.');
+  renderAll();
+}
+
+// ===================== NAV =====================
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => go(btn.dataset.page));
+});
+
+// ===================== START =====================
+carregar();
+renderAll();
+setInterval(tick, 250);
+setInterval(salvar, 5000);
+
+// Offline progress (simples)
+window.addEventListener('beforeunload', salvar);
+</script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRYPY TAP-CITY</title>
+<style>
+:root{--bg:#eef7f0;--pn:#fff;--tx:#10301a;--mu:#52705c;--ac:#12a150;--ax:#fff;--bd:rgba(18,161,80,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#050f09;--pn:#0b1f13;--tx:#d8ffe4;--mu:#8dbd9b;--ac:#39ff14;--ax:#03110a;--bd:rgba(57,255,20,.35)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#050f09;--pn:#0b1f13;--tx:#d8ffe4;--mu:#8dbd9b;--ac:#39ff14;--ax:#03110a;--bd:rgba(57,255,20,.35)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+#hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--bd);font-size:12px;color:var(--mu);text-align:center}
+#hud b{display:block;font-size:16px;color:var(--tx);font-variant-numeric:tabular-nums}
+#pg{flex:1;overflow:auto;padding:12px}
+#nav{display:grid;grid-template-columns:repeat(7,1fr);background:var(--pn);border-top:1px solid var(--bd)}
+#nav button{border:0;background:none;color:var(--mu);font:inherit;font-size:10px;padding:7px 0;min-height:48px;cursor:pointer}
+#nav button span{display:block;font-size:19px}
+#nav button.on{color:var(--ac);font-weight:700}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2{margin:0 0 8px;font-size:17px;color:var(--ac)}h3{margin:0 0 4px;font-size:14px}
+small,.mu{color:var(--mu);font-size:12px}
+button.b{background:var(--ac);color:var(--ax);border:0;border-radius:10px;font:inherit;font-weight:700;padding:9px 12px;min-height:40px;cursor:pointer}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+button.g{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:10px;font:inherit;padding:7px 10px;min-height:36px;cursor:pointer}
+button.g.on{background:var(--ac);color:var(--ax)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bar{height:10px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+#mas{display:block;margin:6px auto;width:min(62vw,260px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}
+#mas:active{transform:scale(.94)}
+.fl{position:fixed;pointer-events:none;font-weight:800;color:var(--ac);animation:up .8s forwards;font-size:20px}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.grid{display:grid;gap:6px}
+.cell{aspect-ratio:1;border:2px dashed var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px;overflow:hidden}
+.cell span{font-size:22px}.cell.f{border-style:solid;background:var(--pn)}.cell.s{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+@media (prefers-reduced-motion:reduce){#mas,.fl{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud"><div>Saldo CCG<b id="h1">0</b></div><div>Lucro por hora<b id="h2">0</b></div><div>Cidade<b id="h3">Nv. 1</b></div></div>
+  <div id="pg"></div>
+  <div id="nav"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>{n=Math.floor(n);return n>=1e12?(n/1e12).toFixed(2)+' T':n>=1e9?(n/1e9).toFixed(2)+' B':n>=1e6?(n/1e6).toFixed(2)+' M':n.toLocaleString('pt-BR')};
+const BN=('Casa Simples|Casa do Gato|Sobrado|Apartamento|Condomínio|Residência Luxo|Vila CRYPY|Prédio Verde|Torre Residencial|Mansão|Kitnet|Chalé|Casa na Árvore|Loft|Cobertura|Edifício Sol|Edifício Lua|Casa Gêmea|Vila das Cores|Residencial Dourado|Casa Flutuante|Casa do Lago|Apart Hotel|Moradia Pop|Casa Inteligente|Prefeitura CRYPY|Praça Central|Monumento Gato|Parque|Biblioteca|Escola|Hospital|Delegacia|Bombeiros|Correios|Museu|Teatro|Cinema|Estádio|Arena|Igreja|Templo|Farol|Ponte|Estação|Lojinha|Mercearia|Padaria|Lanchonete|Restaurante|Café|Sorveteria|Loja de Roupa|Farmácia|Pet Shop|Livraria|Papelaria|Florista|Joalheria|Ótica|Eletrônicos|Supermercado|Shopping|Feira|Quiosque|Fazenda Mineração CCG|Fábrica|Usina Solar|Usina Eólica|Serralheria|Marcenaria|Gráfica|Fábrica de Brinquedo|Fábrica de Roupa|Mineradora|Refinaria|Estufa|Fazenda Vertical|Armazém|Porto|Aeroporto|Ferrovia|Garagem|Oficina|Laboratório|Casa do Lucky CRYPY|Casa SENSEI|Torre CRYPY|Castelo|Banco Central CCG|Torre do Relógio|Observatório|Aquário|Zoológico|Jardim Botânico|Palácio|Pirâmide|Vulcão|Ilha|Nave|Portal CRYPYVERSE|Templo Dourado|Arena Master|Hall da Fama|Estátua Gigante').split('|');
+for(let i=106;i<=125;i++)BN.push('Prédio CRYPY '+i);
+const BZ='Táxi CRYPY|Frota Táxi|Mineração CCG|Imobiliária|Barbearia do Gato|Mercearia|Gráfica|Yoga|Lanchonete|Café|Padaria|Restaurante|Hotel|Pousada|Cinema|Teatro|Academia|Salão|Pet Shop|Farmácia|Loja Roupa|Eletrônicos|Supermercado|Feira|Delivery|App Entrega|Streaming|Rádio|TV|Jornal|Agência|Banco|Seguros|Advocacia|Consultoria|Design|Marketing|Fotografia|Música|Games|Brinquedos|Flores|Joias|Ótica|Livraria|Papelaria|Construção|Reforma|Limpeza|Segurança|Transporte|Logística|Armazém|Fazenda|Pesca|Sorveteria|Doceria|Churrascaria|Pizzaria|Hamburgueria|Sushi|Vegano|Orgânicos|Cosméticos|Perfume|Esportes|Bikes|Carros|Motos|Avião|Barco|Turismo|Viagem|Festas|Casamento|Aniversário|Escola|Curso|Idiomas|Programação|Robótica|IA|Crypto|NFT|Metaverso|Podcast|Influencer|E-commerce|Marketplace|Leilão|Reciclagem|Energia Solar|Água|Jardim|Paisagismo|Veterinário|Clínica|Dentista|Spa'.split('|');
+const CATS=['Residencial','Urbano','Comercial','Industrial','Especial'],CE=['🏠','🏛️','🏪','🏭','⭐'],CS=[0,25,45,65,85,125],EF=[[5,0],[3,40],[0,120],[2,90],[8,60]];
+const SK=[['Padrão','#39ff14','🤖',1],['Rockstar','#ff4d4d','🎸',5],['DJ','#b36bff','🎧',10],['Chef','#ffd34d','👨‍🍳',15],['Esportista','#4da3ff','🎾',20],['Motoqueiro','#ff8a3d','🏍️',25],['Cosmos','#7c5cff','🌌',30],['Dourado','#ffd700','👑',35],['Mestre','#e8ffe8','🧙',40]];
+const LG=[['🥉 Bronze',0],['🥈 Prata',1e4],['🥇 Ouro',5e4],['💎 Platina',15e4],['💚 Esmeralda',4e5],['💎 Diamante',1e6],['👑 Master',3e6]];
+const CL=[0,40,200,800,3000,10000];
+const cat=i=>i<25?0:i<45?1:i<65?2:i<85?3:4;
+const bzc=(i,l)=>Math.ceil(50*Math.pow(1.12,i)*Math.pow(1.15,l));
+const bzh=(i,l)=>l?50*Math.pow(1.12,i)*3*l*Math.pow(2,Math.floor(l/25)):0;
+const bdc=(i,l)=>Math.ceil(300*Math.pow(1.07,i)*Math.pow(1.6,l));
+const bb=i=>1+i/12,bpop=(i,l)=>EF[cat(i)][0]*bb(i)*l,binc=(i,l)=>EF[cat(i)][1]*bb(i)*l;
+const stars=l=>l>=60?'★★★':l>=30?'★★☆':l>=1?'★☆☆':'☆☆☆';
+const today=()=>new Date().toDateString();
+
+let st={s:1000,en:500,me:500,pt:1,lt:0,le:0,lr:0,taps:0,biz:{},bld:Array(25).fill(null),life:0,sk:0,streak:0,dd:'',cb:{d:'',x:{}},tk:{},fr:0,code:'',last:0};
+try{const r=localStorage.getItem('crypy_tap_v1');if(r){const p=JSON.parse(r);if(p&&typeof p.s==='number')st=Object.assign(st,p)}}catch(e){}
+if(!st.code)st.code='CRYPY-'+Math.random().toString(36).slice(2,8).toUpperCase();
+const save=()=>{try{localStorage.setItem('crypy_tap_v1',JSON.stringify(st))}catch(e){}};
+
+const hourly=()=>{let h=st.fr*30;for(const i in st.biz)h+=bzh(+i,st.biz[i]);st.bld.forEach(c=>{if(c)h+=binc(c.b,c.l)});return h};
+const pop=()=>st.bld.reduce((a,c)=>a+(c?bpop(c.b,c.l):0),0);
+const cityLv=()=>{const p=pop();let n=1;CL.forEach((t,i)=>{if(p>=t)n=i+1});return n};
+const gsz=()=>Math.min(5,2+cityLv());
+const mLv=()=>1+Math.floor(Math.log(st.life/500+1)/Math.log(1.8));
+const nB=()=>Object.keys(st.biz).length,nBd=()=>st.bld.filter(Boolean).length;
+const combo=()=>{const d=new Date(),k=d.getDate()+d.getMonth()*31,a=[];let n=k;while(a.length<3){const i=(n*7+3)%10;if(!a.includes(i))a.push(i);n++}return a};
+const TK=[['Tocar 100 vezes',()=>st.taps>=100,500],['Tocar 1.000 vezes',()=>st.taps>=1000,3000],['Abrir 3 negócios',()=>nB()>=3,2000],['Construir 3 prédios',()=>nBd()>=3,2000],['Cidade nível 2',()=>cityLv()>=2,5000],['Cidade nível 3',()=>cityLv()>=3,10000],['Ganhar 100.000 CCG',()=>st.life>=1e5,10000],['Adicionar 1 amigo de teste',()=>st.fr>=1,1000],['Abrir 10 negócios',()=>nB()>=10,20000],['Mascote nível 10',()=>mLv()>=10,50000]];
+
+let tab='tap',selC=-1,selCat=0,msg='';
+const TABS=[['tap','🐾','Toque'],['city','🏙️','Cidade'],['biz','💼','Negócios'],['fr','🤝','Amigos'],['tk','🎯','Tarefas'],['ch','😺','Mascote'],['pf','👤','Perfil']];
+$('nav').innerHTML=TABS.map(t=>'<button data-t="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('');
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;msg='';render(true)}};
+
+function robot(){const s=SK[st.sk];return '<svg id="mas" viewBox="0 0 200 220" role="img" aria-label="Mascote BABY: toque para ganhar CCG"><circle cx="100" cy="190" r="22" fill="#1b1f24"/><rect x="60" y="150" width="80" height="46" rx="22" fill="#1b1f24"/><circle cx="100" cy="85" r="68" fill="#1b1f24"/><rect x="50" y="68" width="100" height="34" rx="14" fill="'+s[1]+'"/><rect x="98" y="8" width="4" height="26" fill="#1b1f24"/><circle cx="100" cy="8" r="7" fill="'+s[1]+'"/><text x="100" y="205" text-anchor="middle" font-size="26">'+s[2]+'</text></svg>'}
+function buyBoost(k){const l=st[k],c=k==='lt'?Math.ceil(100*Math.pow(1.8,l)):k==='le'?Math.ceil(150*Math.pow(1.7,l)):Math.ceil(200*Math.pow(1.8,l));return c}
+
+function render(keep){
+  const sc=$('pg').scrollTop;$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  let h='';
+  if(tab==='tap'){h='<div class="card"><div class="row"><small>⚡ Energia</small><b id="enT">'+Math.floor(st.en)+' / '+st.me+'</b></div><div class="bar"><i id="enB" style="width:'+st.en/st.me*100+'%"></i></div>'+robot()+'<div class="row"><small>Ganho por toque: <b>+'+st.pt+'</b></small><small>Mascote nível <b>'+mLv()+'</b></small></div></div><div class="card" id="msg">'+(msg||'Toque na BABY para ganhar CCG. Cada toque gasta 1 de energia.')+'</div>'}
+  if(tab==='city'){const z=gsz(),L=cityLv();h='<div class="card"><h2>Cidade nível '+L+'</h2><div class="row"><small>População: <b>'+fmt(pop())+'</b></small><small>Zona '+z+'×'+z+'</small></div><small>A zona cresce com a população: 4×4 com 40 moradores e 5×5 com 200.</small></div><div class="card"><div class="grid" style="grid-template-columns:repeat('+z+',1fr)">';
+    for(let r=0;r<z;r++)for(let c=0;c<z;c++){const i=r*5+c,b=st.bld[i];h+='<button class="cell'+(b?' f':'')+(i===selC?' s':'')+'" onclick="selCell('+i+')" aria-label="Lote '+(i+1)+'">'+(b?'<span>'+CE[cat(b.b)]+'</span>Nv.'+b.l:'<span>＋</span>vazio')+'</button>'}
+    h+='</div></div>';
+    if(selC>=0){const b=st.bld[selC];if(b){const i=b.b,c=cat(i);h+='<div class="card"><h3>'+BN[i]+' · '+CATS[c]+' · Nv.'+b.l+'/10</h3><small>+'+Math.round(binc(i,b.l))+' CCG/h · +'+Math.round(bpop(i,b.l))+' moradores</small><div style="margin-top:8px">'+(b.l<10?'<button class="b" onclick="upBld()" '+(st.s<bdc(i,b.l)?'disabled':'')+'>Melhorar por '+fmt(bdc(i,b.l))+' CCG</button>':'<small>Nível máximo.</small>')+'</div></div>'}
+      else{h+='<div class="card"><h3>Construir no lote '+(selC+1)+'</h3><div class="chips">'+CATS.map((n,k)=>'<button class="g'+(k===selCat?' on':'')+'" onclick="selCat='+k+';render(1)">'+CE[k]+' '+n+'</button>').join('')+'</div>';
+        const lim=4+3*L;for(let i=CS[selCat];i<CS[selCat+1];i++){const k=i-CS[selCat],lock=k>=lim||(selCat===4&&pop()<100*(i-84));if(lock){if(k===lim||selCat===4&&k===0){}continue}
+          h+='<div class="row" style="padding:5px 0;border-top:1px solid var(--bd)"><span>'+BN[i]+'<br><small>+'+Math.round(binc(i,1))+' CCG/h · +'+Math.round(bpop(i,1))+' pop</small></span><button class="b" onclick="bld('+i+')" '+(st.s<bdc(i,0)?'disabled':'')+'>'+fmt(bdc(i,0))+'</button></div>'}
+        h+='<small>Mais tipos liberam com o nível da cidade. Especiais pedem população (100 por tipo).</small></div>'}}}
+  if(tab==='biz'){h='<div class="card"><h2>Negócios</h2><small>Renda passiva por hora. A cada 25 níveis o negócio dobra a renda. O próximo negócio abre quando o anterior chega ao nível 3. Máximo: nível 80.</small></div>';
+    const cb=combo();h+='<div class="card"><h3>Combo do dia</h3><small>Melhore hoje: '+cb.map(i=>(st.cb.d===today()&&st.cb.x[i]?'✅ ':'⬜ ')+BZ[i]).join(' · ')+'. Recompensa: 5.000 CCG.</small></div>';
+    for(let i=0;i<99;i++){const l=st.biz[i]||0,open=i===0||(st.biz[i-1]||0)>=3;if(!open){h+='<div class="card mu">🔒 '+BZ[i]+' abre com '+BZ[i-1]+' no nível 3</div>';break}
+      h+='<div class="card row"><span><b>'+BZ[i]+'</b> '+stars(l)+'<br><small>Nv.'+l+' · '+fmt(bzh(i,l))+'/h → '+fmt(bzh(i,l+1))+'/h</small></span>'+(l>=80?'<small>Máx.</small>':'<button class="b" onclick="buyBz('+i+')" '+(st.s<bzc(i,l)?'disabled':'')+'>'+fmt(bzc(i,l))+'</button>')+'</div>'}}
+  if(tab==='fr'){h='<div class="card"><h2>Amigos</h2><small>No jogo completo, convites exigem um servidor. Aqui é uma demonstração local: amigos de teste são simulados e rendem 30 CCG/h cada (30% da renda de 100 CCG/h).</small></div><div class="card"><div class="row"><span>Seu código: <b>'+st.code+'</b></span></div><div class="row" style="margin-top:8px"><span>Amigos de teste: <b>'+st.fr+'/5</b></span><button class="b" onclick="addFr()" '+(st.fr>=5?'disabled':'')+'>Adicionar</button></div></div>'}
+  if(tab==='tk'){const n=new Date(),y=new Date(Date.now()-864e5).toDateString(),ok=st.dd===today(),nx=(st.dd===y?st.streak:0)+1;h='<div class="card"><h2>Recompensa diária</h2><div class="row"><span>Sequência: <b>'+st.streak+'</b> dia(s)<br><small>Hoje: '+fmt(500*Math.min(nx,10))+' CCG</small></span><button class="b" onclick="daily()" '+(ok?'disabled':'')+'>'+(ok?'Coletada':'Coletar')+'</button></div></div><div class="card"><h2>Tarefas</h2>';
+    TK.forEach((t,i)=>{const d=t[1](),c=st.tk[i];h+='<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span>'+(d?'✅ ':'⬜ ')+t[0]+'<br><small>+'+fmt(t[2])+' CCG</small></span><button class="b" onclick="claim('+i+')" '+(!d||c?'disabled':'')+'>'+(c?'Feita':'Resgatar')+'</button></div>'});h+='</div>'}
+  if(tab==='ch'){h='<div class="card"><h2>Boosters</h2>';[['lt','Ganho por toque','+1 por nível',st.lt],['le','Energia máxima','+100 por nível',st.le],['lr','Recuperação de energia','+1/s por nível',st.lr]].forEach(b=>{h+='<div class="row" style="padding:6px 0"><span>'+b[1]+' · Nv.'+b[3]+'<br><small>'+b[2]+'</small></span><button class="b" onclick="boost(\''+b[0]+'\')" '+(st.s<buyBoost(b[0])?'disabled':'')+'>'+fmt(buyBoost(b[0]))+'</button></div>'});
+    h+='</div><div class="card"><h2>Skins (nível do mascote: '+mLv()+')</h2>';SK.forEach((s,i)=>{h+='<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span>'+s[2]+' '+s[0]+(st.sk===i?' (em uso)':'')+'<br><small>Libera no nível '+s[3]+'</small></span><button class="g" onclick="skin('+i+')" '+(mLv()<s[3]?'disabled':'')+'>Usar</button></div>'});h+='</div>'}
+  if(tab==='pf'){const lg=LG.filter(x=>st.life>=x[1]).pop()[0];h='<div class="card"><h2>Perfil</h2><div class="row"><span>Liga</span><b>'+lg+'</b></div><div class="row"><span>Total ganho</span><b>'+fmt(st.life)+' CCG</b></div><div class="row"><span>Toques</span><b>'+fmt(st.taps)+'</b></div><div class="row"><span>Negócios abertos</span><b>'+nB()+'/99</b></div><div class="row"><span>Prédios</span><b>'+nBd()+'</b></div></div><div class="card"><small>CRYPY TAP-CITY é uma simulação local. CCG é uma moeda fictícia, sem valor real, sem blockchain e sem relação com apostas. O progresso fica salvo neste navegador.</small></div><button class="g" id="rs" onclick="reset()">Reiniciar jogo</button>'}
+  $('pg').innerHTML=h;if(keep)$('pg').scrollTop=0;else $('pg').scrollTop=sc;hud();
+}
+function hud(){$('h1').textContent=fmt(st.s);$('h2').textContent=fmt(hourly());$('h3').textContent='Nv. '+cityLv()}
+function selCell(i){selC=i;render(1)}
+function bld(i){if(st.s<bdc(i,0))return;st.s-=bdc(i,0);st.bld[selC]={b:i,l:1};save();render()}
+function upBld(){const b=st.bld[selC];if(b&&b.l<10&&st.s>=bdc(b.b,b.l)){st.s-=bdc(b.b,b.l);b.l++;save();render()}}
+function buyBz(i){const l=st.biz[i]||0,c=bzc(i,l);if(l>=80||st.s<c)return;st.s-=c;st.biz[i]=l+1;if(st.cb.d!==today())st.cb={d:today(),x:{}};st.cb.x[i]=1;const cb=combo();if(cb.every(k=>st.cb.x[k])&&!st.cb.paid){st.cb.paid=1;st.s+=5000;st.life+=5000}save();render()}
+function boost(k){const c=buyBoost(k);if(st.s<c)return;st.s-=c;st[k]++;if(k==='lt')st.pt++;if(k==='le'){st.me+=100;st.en=st.me}save();render()}
+function skin(i){if(mLv()>=SK[i][3]){st.sk=i;save();render()}}
+function addFr(){if(st.fr<5){st.fr++;save();render()}}
+function daily(){const y=new Date(Date.now()-864e5).toDateString();if(st.dd===today())return;st.streak=(st.dd===y?st.streak:0)+1;st.dd=today();const g=500*Math.min(st.streak,10);st.s+=g;st.life+=g;save();render()}
+function claim(i){if(TK[i][1]()&&!st.tk[i]){st.tk[i]=1;st.s+=TK[i][2];st.life+=TK[i][2];save();render()}}
+let arm=0;function reset(){const b=$('rs');if(!arm){arm=1;b.textContent='Tem certeza? Toque de novo';setTimeout(()=>{arm=0;const x=$('rs');if(x)x.textContent='Reiniciar jogo'},3000);return}try{localStorage.removeItem('crypy_tap_v1')}catch(e){}location.reload()}
+
+document.addEventListener('pointerdown',e=>{
+  if(tab!=='tap'||!e.target.closest||!e.target.closest('#mas'))return;
+  if(st.en<1){msg='Sem energia. Aguarde recuperar ou melhore a recuperação em Mascote.';const m=$('msg');if(m)m.textContent=msg;return}
+  st.en--;st.s+=st.pt;st.life+=st.pt;st.taps++;
+  const f=document.createElement('div');f.className='fl';f.textContent='+'+st.pt;f.style.left=(e.clientX-10)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),800);
+  $('enT').textContent=Math.floor(st.en)+' / '+st.me;$('enB').style.width=st.en/st.me*100+'%';hud();
+});
+{const off=Math.min(Date.now()-(st.last||Date.now()),3*3600e3)/1000;if(off>60){const g=hourly()*off/3600;st.s+=g;st.life+=g;st.en=Math.min(st.me,st.en+off*(1+st.lr));msg='Você ficou fora '+Math.round(off/60)+' min. Renda offline (máx. 3 h): +'+fmt(g)+' CCG.'}st.last=Date.now()}
+let sv=0,rr=0;
+setInterval(()=>{const h=hourly()/3600;st.s+=h;st.life+=h;st.en=Math.min(st.me,st.en+1+st.lr);sv++;rr++;
+  if(tab==='tap'){const t=$('enT');if(t){t.textContent=Math.floor(st.en)+' / '+st.me;$('enB').style.width=st.en/st.me*100+'%'}}
+  hud();if(rr>=6&&tab!=='tap'){rr=0;render()}
+  if(sv>=5){sv=0;st.last=Date.now();save()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){st.last=Date.now();save()}});
+render(1);
+</script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body>
+</html>

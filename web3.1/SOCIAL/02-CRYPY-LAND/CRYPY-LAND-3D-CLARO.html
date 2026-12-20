@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.css" data-crypy-nanobee-style="true"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRYPY-LAND 3D CLARO • GAME</title><style>*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#87CEEB;color:#fff;overflow:hidden}header{position:fixed;top:0;left:0;right:0;z-index:30;background:#000;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:3px solid #FFD700}.logo{font-weight:900}.logo span{color:#FFD700}.badge{background:#222;border:1px solid #FFD700;padding:6px 10px;border-radius:999px;font-size:12px}.badge b{color:#FFD700}.btn{background:#FFD700;border:0;color:#000;font-weight:800;padding:9px 13px;border-radius:999px;cursor:pointer}.btn2{background:#333;color:#fff;border:1px solid #555;padding:9px 13px;border-radius:999px;cursor:pointer}#game{position:fixed;inset:0;background:#87CEEB}#game canvas{display:block}.hud{position:fixed;left:12px;bottom:12px;z-index:20;background:rgba(0,0,0,.85);border:2px solid #FFD700;border-radius:14px;padding:12px;max-width:330px;line-height:1.6;font-size:13px}.hud b{color:#FFD700}.joy{position:fixed;right:12px;bottom:12px;z-index:20;display:grid;grid-template-columns:repeat(3,56px);gap:6px}.joy button{background:#000;border:2px solid #FFD700;color:#FFD700;font-size:22px;padding:12px;border-radius:12px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.modal .box{background:#fff;color:#000;border:3px solid #FFD700;border-radius:18px;padding:16px;max-width:460px;width:100%;line-height:1.6}.modal .box h2{color:#000}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#FFD700;color:#000;padding:10px 16px;border-radius:999px;font-weight:900;z-index:40;display:none}.loading{position:fixed;inset:0;background:#87CEEB;color:#000;display:flex;align-items:center;justify-content:center;z-index:100;font-size:22px;font-weight:900;text-align:center;padding:20px}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script></head><body>
+<div class="loading" id="loading">🌆 CARREGANDO CIDADE 3D...<br>Se ficar escuro, o mapa colorido abre sozinho!</div>
+<header><div class="logo">CRYPYVERSE <span>CRYPY-LAND 3D CLARO</span></div><div class="badge">🪙 <b id="saldoTopo">10.000 CCG</b></div><div class="badge">🏦 Banco: <b>1 QUADRILHÃO CCG</b></div><div class="badge">🏙️ Meus: <b id="topLots">0/100</b></div><button class="btn" onclick="salvarJogo(true)">💾 SALVAR</button><button class="btn2" onclick="passarMes()">⏩ Mês</button><button class="btn" onclick="toggleOwner()" id="ownerBtn">👑 DONO: OFF</button><button class="btn2" onclick="toggleView()">🔄 Trocar: 3D / 2D</button></header>
+<div id="game"></div>
+<div class="hud"><b>🎮 COMO JOGAR — AGORA CLARO!</b><br>☀️ Céu azul, cidade iluminada<br>🖱️ <b>Arrasta o mouse</b> pra girar<br>⌨️ <b>WASD</b> pra andar<br>👆 <b>Clique no quadrado colorido</b> pra comprar<br><span id="hudInfo">📍 Clique em um terreno colorido!</span><br><span id="viewInfo">Modo: 3D</span></div>
+<div class="joy"><div></div><button onclick="moveKey('w')">▲</button><div></div><button onclick="moveKey('a')">◀</button><button onclick="moveKey('s')">▼</button><button onclick="moveKey('d')">▶</button></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h2 id="mTitle"></h2><p id="mText"></p><p id="mPrice" style="color:#B8860B;font-weight:900"></p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="mBuy" style="flex:1">🛒 COMPRAR</button><button class="btn2" id="mBuild" style="flex:1">🏠 CONSTRUIR</button></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" id="mSell" style="flex:1">💰 VENDER</button><button class="btn2" onclick="fechar()">Fechar</button></div><p id="mNft" style="color:#008000;font-weight:800"></p></div></div>
+<script>
+let DISTRICTS=[{name:"Centro",price:2500,rent:180,emoji:"🏢",color:"#8B5CF6"},{name:"Residencial",price:900,rent:65,emoji:"🏠",color:"#00AA44"},{name:"Praia Premium",price:4800,rent:320,emoji:"🏖️",color:"#FFB800"},{name:"Cyberpunk Tower",price:7200,rent:520,emoji:"🌃",color:"#FF2D78"},{name:"Eternity",price:1200,rent:90,emoji:"♾️",color:"#FFD700"},{name:"Floresta CRYY",price:650,rent:45,emoji:"🌳",color:"#0088FF"},{name:"Deserto Ouro",price:1800,rent:130,emoji:"🏜️",color:"#FF8C00"},{name:"Ilha Cosmos",price:9500,rent:700,emoji:"🌌",color:"#A855F7"},{name:"Bairro SENSEI",price:1500,rent:110,emoji:"🧑‍🏫",color:"#00AA88"},{name:"Porto HERA",price:3400,rent:240,emoji:"⚓",color:"#FF6EC7"}];
+let saldo=10000,banco=0,mes=1,meus={},isOwnerTest=false,testSaldo=1000000,realSaldo=10000,realBanco=0,realMeus={};
+let lots=[]; for(let i=0;i<100;i++){let d=DISTRICTS[i%10]; lots.push({id:i+1,dist:i%10,price:Math.round(d.price*(0.85+Math.random()*0.4)),owner:false,built:0});}
+function fmt(n){return Math.round(n).toLocaleString('pt-BR')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2600)}
+function updateTop(){document.getElementById('saldoTopo').textContent=fmt(saldo)+' CCG';document.getElementById('topLots').textContent=Object.keys(meus).length+'/100';}
+// --- 2D FALLBACK - SEMPRE FUNCIONA, COLORIDO ---
+let view='3d';
+let canvas2d=null, ctx2d=null;
+function draw2D(){
+  if(!canvas2d){ canvas2d=document.createElement('canvas'); canvas2d.width=innerWidth; canvas2d.height=innerHeight; canvas2d.style.position='absolute'; canvas2d.style.top='0'; canvas2d.style.left='0'; document.getElementById('game').appendChild(canvas2d); ctx2d=canvas2d.getContext('2d'); canvas2d.addEventListener('click',e=>{ let rect=canvas2d.getBoundingClientRect(); let x=e.clientX-rect.left, y=e.clientY-rect.top; let col=Math.floor(x/(rect.width/10)), row=Math.floor((y-80)/( (rect.height-100)/10)); if(col>=0&&col<10&&row>=0&&row<10) openLot(row*10+col); }); }
+  canvas2d.style.display = view==='2d' ? 'block' : 'none';
+  if(view!=='2d') return;
+  ctx2d.fillStyle='#87CEEB'; ctx2d.fillRect(0,0,canvas2d.width,canvas2d.height);
+  ctx2d.fillStyle='#000'; ctx2d.font='bold 20px Arial'; ctx2d.fillText('🌆 CRYPY-LAND 2D - CLIQUE NO TERRENO COLORIDO PARA COMPRAR', 20, 70);
+  let cw=canvas2d.width/10, ch=(canvas2d.height-100)/10;
+  lots.forEach((l,i)=>{ let col=i%10,row=Math.floor(i/10); let d=DISTRICTS[l.dist]; ctx2d.fillStyle=l.owner?'#FFD700':d.color; ctx2d.fillRect(col*cw+3, 80+row*ch+3, cw-6, ch-6); ctx2d.fillStyle=l.owner?'#000':'#fff'; ctx2d.font='bold 11px Arial'; ctx2d.fillText(d.emoji+' #'+l.id, col*cw+8, 80+row*ch+20); ctx2d.fillText(fmt(l.price)+' CCG', col*cw+8, 80+row*ch+38); if(l.built) ctx2d.fillText('🏠 Nv.'+l.built, col*cw+8, 80+row*ch+54); if(l.owner) ctx2d.fillText('SEU ✓', col*cw+8, 80+row*ch+70); });
+  // player
+  ctx2d.fillStyle='#000'; ctx2d.beginPath(); ctx2d.arc(playerX, playerY, 14, 0, Math.PI*2); ctx2d.fill(); ctx2d.fillStyle='#00FF88'; ctx2d.font='20px Arial'; ctx2d.fillText('🧑‍🏫', playerX-10, playerY+7);
+}
+let playerX=200, playerY=300;
+function toggleView(){ view = view==='3d' ? '2d' : '3d'; document.getElementById('viewInfo').textContent='Modo: '+view.toUpperCase(); draw2D(); toast('Modo '+view.toUpperCase()+' ativado!'); }
+// --- 3D ---
+let scene=null, camera=null, renderer=null, meshes=[], player=null;
+let yaw=0;
+try{
+  if(typeof THREE==='undefined') throw new Error('THREE falhou');
+  scene=new THREE.Scene(); scene.background=new THREE.Color(0x87CEEB); // CÉU AZUL CLARO, SEM NEBLINA ESCURA
+  camera=new THREE.PerspectiveCamera(55, innerWidth/innerHeight, 0.1, 500); camera.position.set(0,45,55);
+  renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth, innerHeight); renderer.setClearColor(0x87CEEB); document.getElementById('game').appendChild(renderer.domElement);
+  // LUZ FORTE - 3 luzes
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x88ff88, 1.6));
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  let sun=new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(20,60,20); scene.add(sun);
+  let ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.MeshBasicMaterial({color:0x7ED957})); ground.rotation.x=-Math.PI/2; scene.add(ground);
+  // ruas claras
+  for(let i=-5;i<=5;i++){ let r1=new THREE.Mesh(new THREE.BoxGeometry(115,0.3,3), new THREE.MeshBasicMaterial({color:0x333333})); r1.position.set(0,0.2,i*11); scene.add(r1); let r2=new THREE.Mesh(new THREE.BoxGeometry(3,0.3,115), new THREE.MeshBasicMaterial({color:0x333333})); r2.position.set(i*11,0.2,0); scene.add(r2); }
+  lots.forEach((l,i)=>{
+    let d=DISTRICTS[l.dist];
+    let x=(i%10-4.5)*11, z=(Math.floor(i/10)-4.5)*11;
+    // MeshBasicMaterial = SEMPRE BRILHANTE, não depende de luz!
+    let m=new THREE.Mesh(new THREE.BoxGeometry(8,1,8), new THREE.MeshBasicMaterial({color:new THREE.Color(d.color)}));
+    m.position.set(x,0.5,z); m.userData.lot=i; scene.add(m); meshes.push(m);
+    // borda branca
+    let edge=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({color:0xffffff})); edge.position.copy(m.position); scene.add(edge);
+  });
+  // SENSEI - cubo gigante brilhante
+  player=new THREE.Group();
+  let body=new THREE.Mesh(new THREE.BoxGeometry(2,2.5,1.5), new THREE.MeshBasicMaterial({color:0x00FF88})); body.position.y=1.2; player.add(body);
+  let head=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,1.4), new THREE.MeshBasicMaterial({color:0xFFD700})); head.position.y=3.2; player.add(head);
+  player.position.set(0,0,55); scene.add(player);
+  let keys={}; addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true); addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+  window._keys=keys;
+  let dragging=false,lastX=0;
+  renderer.domElement.addEventListener('mousedown',e=>{dragging=true;lastX=e.clientX});
+  addEventListener('mousemove',e=>{if(!dragging)return; yaw-=(e.clientX-lastX)*0.005; lastX=e.clientX});
+  addEventListener('mouseup',()=>dragging=false);
+  let ray=new THREE.Raycaster(), mouse=new THREE.Vector2();
+  renderer.domElement.addEventListener('click',e=>{ mouse.x=(e.clientX/innerWidth)*2-1; mouse.y=-(e.clientY/innerHeight)*2+1; ray.setFromCamera(mouse,camera); let hits=ray.intersectObjects(meshes); if(hits.length) openLot(hits[0].object.userData.lot); });
+  function animate(){
+    requestAnimationFrame(animate);
+    if(view!=='3d'){ renderer.domElement.style.display='none'; draw2D(); return; } else renderer.domElement.style.display='block';
+    let sp=0.4, dx=0, dz=0;
+    if(keys['w']||keys['arrowup']) dz-=sp; if(keys['s']||keys['arrowdown']) dz+=sp; if(keys['a']||keys['arrowleft']) dx-=sp; if(keys['d']||keys['arrowright']) dx+=sp;
+    let sin=Math.sin(yaw), cos=Math.cos(yaw);
+    player.position.x+=dx*cos - dz*sin; player.position.z+=dx*sin + dz*cos;
+    player.position.x=Math.max(-60,Math.min(60,player.position.x)); player.position.z=Math.max(-60,Math.min(60,player.position.z));
+    player.rotation.y=yaw;
+    camera.position.set(player.position.x+Math.sin(yaw)*22, 22, player.position.z+Math.cos(yaw)*22);
+    camera.lookAt(player.position.x,0,player.position.z);
+    meshes.forEach((m,i)=>{ let l=lots[i]; let target=1 + l.built*2.5; m.scale.y += (target - m.scale.y)*0.08; if(l.owner){ m.material.color.set(0xFFD700); } else { m.material.color.set(DISTRICTS[l.dist].color); } });
+    renderer.render(scene,camera);
+    draw2D();
+  }
+  animate();
+  document.getElementById('loading').style.display='none';
+  setTimeout(()=>toast('☀️ CIDADE 3D CLARA CARREGADA! Ande com WASD!'),600);
+} catch(err){
+  console.log('3D falhou, usando 2D', err);
+  view='2d'; document.getElementById('viewInfo').textContent='Modo: 2D (3D falhou, mas o game funciona!)'; document.getElementById('loading').style.display='none';
+  // loop 2D
+  setInterval(draw2D, 300);
+  setTimeout(()=>toast('🌈 Modo 2D ativado - clique no terreno colorido!'),600);
+}
+function moveKey(k){ if(window._keys) window._keys[k]=true; if(k==='w') playerY-=20; if(k==='s') playerY+=20; if(k==='a') playerX-=20; if(k==='d') playerX+=20; setTimeout(()=>{if(window._keys) window._keys[k]=false},200); draw2D(); }
+addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') playerX-=15; if(e.key==='ArrowRight') playerX+=15; if(e.key==='ArrowUp') playerY-=15; if(e.key==='ArrowDown') playerY+=15; draw2D(); });
+addEventListener('resize',()=>{ if(renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)} if(canvas2d){canvas2d.width=innerWidth;canvas2d.height=innerHeight} draw2D(); });
+// --- LOGIC ---
+function openLot(i){ let l=lots[i], d=DISTRICTS[l.dist]; document.getElementById('mTitle').textContent=`${d.emoji} CRYPY-LAND #${String(l.id).padStart(4,'0')} • ${d.name}`; document.getElementById('mText').textContent=`Terreno colorido no mapa • Distrito ${d.name} • Nv.${l.built} • ${l.owner?'SEU TERRENO ✓':'À venda'}`; document.getElementById('mPrice').textContent=`Preço: ${fmt(l.price)} CCG • Renda Nv.1: ${fmt(d.rent)}/mês • Construir: 300 CCG`; document.getElementById('mNft').textContent=l.owner?`🎉 NFT CRYPY-LAND #${l.id}`:''; document.getElementById('mBuy').onclick=()=>comprarLote(i); document.getElementById('mBuild').onclick=()=>construir(i); document.getElementById('mSell').onclick=()=>vender(i); document.getElementById('modal').style.display='flex'; document.getElementById('hudInfo').textContent=`📍 Lote #${l.id} • ${d.name} • ${fmt(l.price)} CCG`; }
+function fechar(){document.getElementById('modal').style.display='none'}
+function comprarLote(i){let l=lots[i];if(l.owner){alert('Já é seu!');return}if(saldo<l.price){alert('Saldo insuficiente! Você tem '+fmt(saldo)+' CCG');return}saldo-=l.price;l.owner=true;meus[i]=true;toast(`✅ COMPROU! CRYPY-LAND #${l.id} • ${fmt(l.price)} CCG`);updateTop();fechar();draw2D();}
+function construir(i){let l=lots[i];if(!l.owner){alert('Compre primeiro!');return}if(saldo<300){alert('Falta CCG!');return}saldo-=300;l.built++;toast(`🏠 CONSTRUÍDO Nv.${l.built} • Prédio subiu!`);updateTop();fechar();draw2D();}
+function vender(i){let l=lots[i];if(!l.owner){alert('Não é seu!');return}let valor=Math.round(l.price*1.12+l.built*200);saldo+=valor;delete meus[i];l.owner=false;l.built=0;toast(`💰 VENDEU #${l.id} por ${fmt(valor)} CCG`);updateTop();fechar();draw2D();}
+function passarMes(){mes++;let r=Object.keys(meus).reduce((a,k)=>a+lots[k].built*DISTRICTS[lots[k].dist].rent,0);saldo+=r;lots.forEach(l=>{if(!l.owner)l.price=Math.round(l.price*(0.95+Math.random()*0.12))});toast(`📅 Mês ${mes} • Renda +${fmt(r)} CCG`);updateTop();draw2D();}
+function toggleOwner(){isOwnerTest=!isOwnerTest;if(isOwnerTest){realSaldo=saldo;realBanco=banco;realMeus={...meus};saldo=testSaldo;banco=0;meus={};document.getElementById('ownerBtn').textContent='👑 DONO: ON';alert('👑 MODO DONO ON — Teste, não joga real. 1.000.000 CCG fictício.')}else{testSaldo=saldo;saldo=realSaldo;banco=realBanco;meus=realMeus;document.getElementById('ownerBtn').textContent='👑 DONO: OFF';alert('Voltou ao normal. Saldo real: '+fmt(saldo)+' CCG')}updateTop()}
+function salvarJogo(mostrar=true){try{let dados={saldo:isOwnerTest?realSaldo:saldo,banco:isOwnerTest?realBanco:banco,mes:mes,meus:meus,lots:lots.map(l=>({owner:l.owner,built:l.built,price:l.price}))};localStorage.setItem('crypyland_3d_save2',JSON.stringify(dados));if(mostrar)alert('💾 SALVO! Saldo '+fmt(dados.saldo)+' CCG • Terrenos '+Object.keys(dados.meus).length)}catch(e){}}
+function carregarJogo(){try{let raw=localStorage.getItem('crypyland_3d_save2');if(!raw)return false;let d=JSON.parse(raw);saldo=d.saldo;banco=d.banco;mes=d.mes;meus=d.meus||{};if(d.lots)d.lots.forEach((s,i)=>{if(lots[i]){lots[i].owner=s.owner;lots[i].built=s.built;lots[i].price=s.price}});realSaldo=saldo;realBanco=banco;realMeus={...meus};return true}catch(e){return false}}
+let _c=carregarJogo();updateTop();draw2D();if(_c)setTimeout(()=>toast('💾 SAVE CARREGADO!'),800);else setTimeout(()=>toast('☀️ BEM-VINDO! 10.000 CCG • Clique no terreno colorido!'),1000);
+setInterval(()=>{try{salvarJogo(false)}catch(e){}},10000);
+</script><script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobots.js" defer data-crypy-nanobee-runtime="true"></script>
+<script src="https://cdn.jsdelivr.net/gh/cryptoecrypto/WEB3.1@e9d968d07336bf0a011d8817ba32823b7cd1f8e7/assets/crypy-nanobee-swarm-runtime.v1.js" defer data-crypy-nanobee-topology="true"></script>
+</body></html>
