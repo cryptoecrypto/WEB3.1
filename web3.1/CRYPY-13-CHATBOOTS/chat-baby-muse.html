@@ -466,6 +466,17 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
     </select></label>
     <label>Prévia dos clipes originais <select id="babyMotionPreview"><option value="">Nenhuma prévia</option></select></label>
   </div></details>
+  <details id="babyKnowledgeSettings"><summary>Conhecimento e fontes</summary><div class="options">
+    <label><input type="checkbox" id="knowEnabled"> Acesso ao conhecimento ligado</label>
+    <p class="hint">Fontes públicas e gratuitas que eu posso consultar pra responder, sempre citando a fonte. Desligou, eu não pesquiso.</p>
+    <label><input type="checkbox" id="knowWikipedia"> Wikipedia — busca e leitura com citação</label>
+    <label><input type="checkbox" id="knowWeb"> Busca web pública gratuita — DuckDuckGo e lane gratuita</label>
+    <label><input type="checkbox" id="knowGoogle"> Google — entrego o link da pesquisa pra você abrir (resultado do Google eu não raspo nem invento)</label>
+    <label><input type="checkbox" id="knowCrypy"> CRYPY NEWS e preços vivos — notícias com fonte e data</label>
+    <label><input type="checkbox" id="knowColmeia"> Conhecimento da colmeia/NANOBEE — registro coletivo limpo; sua memória pessoal fica isolada na sua conta</label>
+    <label><input type="checkbox" id="knowCite"> Citar a fonte nas respostas</label>
+    <p class="hint" id="knowStatus" role="status"></p>
+  </div></details>
   <details><summary>Conectividade CRYPY 5G</summary><div class="options"><p id="babyNetworkStatus" class="hint" role="status">Verificando rede…</p><button id="babyNetworkTest" type="button">TESTAR DADOS BABY</button><a class="hint" href="/web3.1/CRYPY-5G/TESTE-5G.html">ABRIR TESTE 5G</a><p class="hint">Usa a conexão disponível do aparelho. O teste confirma a resposta do servidor, não o rádio 5G.</p></div></details>
   <details><summary>Navegação da Colmeia</summary><div class="options">
     <a href="/home.html">Home e menus da Colmeia</a>
@@ -518,7 +529,7 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
@@ -557,6 +568,46 @@ function applySkin(id){
  const note=document.createElement('p');note.className='skin-note';
  note.textContent='Outros 8 temas da colmeia ainda sem nome/cor definidos pelo Sensei.';
  nav.append(note);
+
+/* Conhecimento e fontes (Sensei, 2026-12-20): configurações por usuário,
+   persistidas neste aparelho e, logado, no espaço privado dele. */
+function knowledgeSettings(){
+  const k=prefs.knowledge||{};
+  const src=k.sources||{};
+  return {enabled:k.enabled!==false,citeSources:k.citeSources!==false,
+    sources:{wikipedia:src.wikipedia!==false,web:src.web!==false,google:src.google!==false,crypy:src.crypy!==false,colmeia:src.colmeia!==false}};
+}
+function syncKnowledgeUI(){
+  const k=knowledgeSettings();
+  const map={knowEnabled:k.enabled,knowCite:k.citeSources,knowWikipedia:k.sources.wikipedia,knowWeb:k.sources.web,knowGoogle:k.sources.google,knowCrypy:k.sources.crypy,knowColmeia:k.sources.colmeia};
+  for(const [id,v] of Object.entries(map)){const el=$(id);if(el)el.checked=!!v;}
+  const st=$('knowStatus');
+  if(st)st.textContent=!k.enabled?'Conhecimento desligado: respondo sem pesquisar.'
+    :'Fontes ligadas: '+Object.entries(k.sources).filter(([,v])=>v).map(([id])=>({wikipedia:'Wikipedia',web:'busca web gratuita',google:'link do Google',crypy:'CRYPY NEWS',colmeia:'colmeia/NANOBEE'})[id]).join(', ')+(k.citeSources?' · citando fonte.':' · sem citar fonte.');
+}
+async function saveKnowledgeSettings(){
+  prefs.knowledge=knowledgeSettings(); savePrefs(); syncKnowledgeUI();
+  if(member?.id){try{await api('/api/member/storage',{action:'set',key:'baby-knowledge-settings',value:prefs.knowledge,owner:member.id});}catch{}}
+}
+async function loadKnowledgeSettings(){
+  if(!member?.id)return;
+  try{const r=await api('/api/member/storage',{action:'get',key:'baby-knowledge-settings'});
+    const v=r?.item?.value||r?.value;
+    if(v&&typeof v==='object'){prefs.knowledge=v;savePrefs();}
+  }catch{}
+  syncKnowledgeUI();
+}
+for(const id of ['knowEnabled','knowCite','knowWikipedia','knowWeb','knowGoogle','knowCrypy','knowColmeia']){
+  const el=$(id); if(!el)continue;
+  el.addEventListener('change',()=>{
+    const k=knowledgeSettings();
+    if(id==='knowEnabled')k.enabled=el.checked;
+    else if(id==='knowCite')k.citeSources=el.checked;
+    else k.sources[{knowWikipedia:'wikipedia',knowWeb:'web',knowGoogle:'google',knowCrypy:'crypy',knowColmeia:'colmeia'}[id]]=el.checked;
+    prefs.knowledge=k; saveKnowledgeSettings();
+  });
+}
+syncKnowledgeUI();
  applySkin(prefs.skin||'verde-neon');
 })();
 /* Montador de skin (Sensei, 2026-12-20): cada usuário monta a sua, SEM nome.
@@ -1039,7 +1090,7 @@ async function localCommand(text) {
   $('hero').hidden = true;
   const cmd = (text.match(/^\/(\w+)/) || [])[1]?.toLowerCase();
   if (cmd === 'ajuda') {
-    add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
+    add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** “pesquise sobre…”, pergunta de hoje/preço/notícia ou cole uma URL pública — busco de verdade e cito a fonte\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
     return;
   }
   if (cmd === 'colmeia') {
@@ -1109,8 +1160,8 @@ async function send(text) {
     if (g !== generation) return;
     const began=performance.now();
     const r = mode === 'personal'
-      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text})
-      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true});
+      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:knowledgeSettings()})
+      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:knowledgeSettings()});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
@@ -1804,6 +1855,7 @@ function buildTreeConfig() {
     '<li>HOME primeiro · palavra por palavra · qualidade mínima/zero · um bloco de cada vez</li></ul>' +
     '<h4>Memória e limites reais</h4>' +
     '<p>Persona canônica BABY V13 na sua NANOBEE; conversas no seu espaço privado com login Google. Memória privada e segredos nunca ficam nesta página pública. Capacidade que depender de ativação no cofre (Gmail/GitHub privados) aparece como pendente em <b>/apis</b> — sem fingir conexão.</p>' +
+    '<p><b>Conhecimento e fontes:</b> pesquiso na Wikipedia e na busca web pública gratuita, leio URL pública, consulto CRYPY NEWS/preços vivos e o conhecimento da colmeia/NANOBEE, citando a fonte. Do Google entrego o link da pesquisa pra você abrir — resultado do Google não é raspado nem inventado. Liga e desliga cada fonte em MENU → Configurações → Conhecimento e fontes. Sem navegador visual nem login em sites de terceiros.</p>' +
     '<p class="state">Abaixo, o explorador oficial da árvore da Colmeia.</p>';
   return s;
 }
@@ -2191,7 +2243,7 @@ $('memberOut').onclick = async () => { try { await api('/api/member/logout'); } 
   measure();
 })();
 
-api('/api/member/session').then(info => { display(info); remoteLoad(); }).catch(() => { display(null); remoteLoad(); });
+api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowledgeSettings(); }).catch(() => { display(null); remoteLoad(); });
 })();
 </script>
 <!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
