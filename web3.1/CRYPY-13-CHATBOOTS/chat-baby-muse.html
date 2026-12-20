@@ -1528,9 +1528,14 @@ motionSetting.value=['on','off'].includes(prefs.avatarMotion)?prefs.avatarMotion
 for(const clip of ANIMS)motionPreview.add(new Option(clip.label,clip.slug));
 function motionAllowed(){
  const n=networkSnapshot();
+ // Sensei, 2026-12-20: abrir o chatbot direto é intenção explícita — o BABY
+ // do chat se mexe mesmo com movimento reduzido do aparelho, igual aqui.
+ // Embutido na HOME (iframe) continua respeitoso; desligar manual vence sempre.
+ const reducedOk=motionOptIn||!babyEmbedded||!motionPreference.matches;
+ const dataOk=!n.saveData||prefs.avatarMotion==='on'||motionOptIn;
  return !document.hidden&&!gallery.open&&prefs.avatarMotion!=='off'&&
    (n.online||!!window.__BABY_ANIM__?.[currentMotionSlug()])&&
-   (motionOptIn||(!motionPreference.matches&&(!n.saveData||prefs.avatarMotion==='on')));
+   reducedOk&&dataOk;
 }
 function galleryMotionAllowed(){const n=networkSnapshot();return !document.hidden&&n.online&&(galleryMotionOptIn||!motionPreference.matches)&&(!n.saveData||gallery.open||galleryMotionOptIn);}
 function currentMotionSlug(){return manualAnimSlug||chatMotion[motionState][0];}
@@ -1576,6 +1581,23 @@ function setChatMotion(state,resetMs){
  syncAnimSelect(slug);void drawChatMotion();
  if(resetMs)motionTimer=setTimeout(()=>setChatMotion('idle'),resetMs);
 }
+/* Sensei, 2026-12-20: todos os estados do avatar daqui também lá —
+   parado, pensando, respondendo, comemorando, acordando, feliz, triste,
+   erro e dormindo após inatividade longa (clipe tamagotchi-dormindo). */
+let idleSleepTimer=null;
+function armIdleSleep(){
+ clearTimeout(idleSleepTimer);
+ idleSleepTimer=setTimeout(()=>{
+  if(motionState==='idle'&&!busy&&!manualAnimSlug&&!gallery.open)setChatMotion('sleepy');
+ },180000);
+}
+for(const ev of ['pointerdown','keydown','touchstart']){
+ document.addEventListener(ev,()=>{
+  if(motionState==='sleepy'&&!busy)setChatMotion('waking',4000);
+  armIdleSleep();
+ },{passive:true});
+}
+armIdleSleep();
 function playAnim(slug){
  if(!allowedAnims.has(slug))return;
  clearTimeout(motionTimer);manualAnimSlug=slug;motionOptIn=true;
