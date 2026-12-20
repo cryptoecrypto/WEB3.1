@@ -215,10 +215,24 @@ def social_content(root):
             return ("<button type=\"button\" data-src=\"" + escape(route, quote=True) +
                     "\" data-social-route>" + escape(label) + "</button>")
         note = node["note"]
+        cards = node.get("editorial", [])
+        if label in (*SOCIAL_LABELS, "CRYPY-LEGENDS") and len(cards) != 3:
+            raise SystemExit("Conteúdo editorial incompleto para " + label)
+        editorial = "".join(
+            '<p><strong>' + escape(card["title"]) + '</strong><br>' +
+            escape(card["body"]) + '</p>' for card in cards
+        )
+        if editorial and label == "CRYPY-CONECT":
+            editorial = ('<section data-social-editorial aria-label="Observação pública">'
+                         '<h4>OBSERVAÇÃO PÚBLICA</h4>' + editorial + '</section>')
+        elif editorial:
+            editorial = ('<details class="rgb-content-tree" data-social-editorial>'
+                         '<summary>GUIA E DESAFIOS</summary>'
+                         '<div class="rgb-social-branch">' + editorial + '</div></details>')
         return ("<details class=\"rgb-content-tree\" data-social-folder><summary>" + escape(label) +
                 "</summary><div class=\"rgb-social-branch\">" +
                 ("<p class=\"rgb-social-status\">" + escape(note) + "</p>" if note else "") +
-                "".join(map(render, node["items"])) + "</div></details>")
+                "".join(map(render, node["items"])) + editorial + "</div></details>")
     for restricted in (3, 5):
         if groups[restricted]["items"]:
             raise SystemExit("Área restrita não pode ter atalho público.")
