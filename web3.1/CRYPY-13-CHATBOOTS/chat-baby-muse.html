@@ -275,6 +275,29 @@ body[data-skin="yellow-cat"] #babyDockAvatar :is(.baby-hero,.baby-video){filter:
 body[data-skin="custom"] #babyDockAvatar .baby-stage::before{background:radial-gradient(closest-side,var(--skin-palco,#55d98b),transparent 70%)!important;display:block!important}
 body[data-skin="custom"] #babyDockAvatar :is(.baby-hero,.baby-video){border-color:var(--skin-roupa,#55d98b);box-shadow:0 24px 60px #000a,0 0 0 6px var(--skin-luzes,#00ff88)}
 body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.baby-video){animation:babySkinRgb 6s linear infinite!important}
+/* Sensei, 2026-12-20: Minha NANOBEE — quem quiser bot vai na NANOBEE, igual
+   o Muse aqui; usuário cria o dele, nome opcional, limite 1 por usuário.
+   Faixa própria abaixo do dock (não sobrepõe no celular): alterna o
+   assistente ativo entre o BABY canônico e a NANOBEE pessoal. */
+.assistant-switch{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.assistant-switch-label{font-size:12px;color:var(--muted);font-weight:700}
+.assistant-switch button{flex:1 1 auto;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:inherit;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assistant-switch button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#07120b}
+.assistant-switch #nanobeeEdit{flex:0 1 auto;font-weight:400}
+.assistant-switch :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.baby-chat-menu>nav>button.nanobee-menu-entry{background:#1d3527;border:1px solid var(--accent);font-weight:800;margin-bottom:4px}
+#nanobeeDialog{width:min(450px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+#nanobeeDialog h2{margin:4px 0 8px}
+#nanobeeDialog p{color:var(--muted)}
+#nanobeeDialog label{display:block;margin:12px 0 4px;font-weight:700}
+#nanobeeDialog input[type=text]{width:100%;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit}
+#nanobeeDialog .nanobee-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#nanobeeDialog .nanobee-actions button{flex:1 1 auto;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;font-weight:700}
+#nanobeeDialog .nanobee-actions button.primary{background:var(--accent);border-color:var(--accent);color:#07120b}
+#nanobeeDialog .nanobee-name{font-size:20px;font-weight:900;color:var(--text);overflow-wrap:anywhere}
+#nanobeeMsg{min-height:1.4em}
+.msg-badge{flex:none;width:34px;height:44px;border-radius:12px;border:1px solid var(--accent);background:#1d3527;display:grid;place-items:center;font-size:19px}
+.msg-who{display:block;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:3px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -307,6 +330,7 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
+          <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
@@ -330,6 +354,12 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
         <nav id="babySkinsList" aria-label="Skins do BABY"></nav>
       </details>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
+    </div>
+    <div class="assistant-switch" role="group" aria-label="Assistente ativo">
+      <span class="assistant-switch-label">Conversar com:</span>
+      <button id="modeBaby" type="button" aria-pressed="true">👶 BABY</button>
+      <button id="modeNanobee" type="button" aria-pressed="false">🐝 Minha NANOBEE</button>
+      <button id="nanobeeEdit" type="button" hidden aria-haspopup="dialog" aria-controls="nanobeeDialog">Editar nome</button>
     </div>
     <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 19 ANIMAÇÕES</h2>
@@ -448,6 +478,13 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
   <div id="memberGoogle"></div>
   <button class="action" id="memberRetry" hidden type="button">Tentar novamente</button>
   <button class="action" id="memberOut" hidden type="button">Sair</button>
+</dialog>
+<dialog id="nanobeeDialog" aria-labelledby="nanobeeTitle">
+  <form method="dialog"><button class="close" aria-label="Fechar Minha NANOBEE">×</button></form>
+  <h2 id="nanobeeTitle">🐝 Minha NANOBEE</h2>
+  <p>Quer um bot só seu, igual o Muse aqui? Cria a sua NANOBEE: <b>1 por usuário</b>, nome opcional (sem nome, ela se chama NANOBEE). Ela vive no seu espaço privado, só com seu login Google. O BABY continua sendo o BABY, no botão ao lado. 👶💚</p>
+  <div id="nanobeeBody"></div>
+  <p id="nanobeeMsg" role="status"></p>
 </dialog>
 
 <script src="/web3.1/CRYPY-5G/crypy-5g-client.js?v=2"></script>
@@ -623,29 +660,37 @@ async function api(path, data = {}) {
   if (sid) headers['X-Portal-Session'] = sid;
   const res = await fetch(API + path, {method:'POST', credentials:'include', cache:'no-store', headers, body:JSON.stringify(data), signal:AbortSignal.timeout(60000)});
   const result = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(result.error || ('Falha HTTP ' + res.status));
+  if (!res.ok) {
+    const err = new Error(result.error || result.code || ('Falha HTTP ' + res.status));
+    err.status = res.status; err.code = result.code || result.error || ''; err.result = result;
+    throw err;
+  }
   return result;
 }
-function add(role, text) {
+function add(role, text, who, whoName) {
+  const personal = role === 'assistant' && who === 'personal';
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
-  if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
+  if (personal) { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.appendChild(badge); }
+  else if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble';
-  if (role === 'assistant') bubble.innerHTML = mdToHtml(text); else bubble.textContent = text;
-  if(role==='assistant'&&voiceSupported){
+  if (personal) { const tag = document.createElement('span'); tag.className = 'msg-who'; tag.textContent = '🐝 ' + (whoName || 'NANOBEE'); bubble.appendChild(tag); }
+  if (role === 'assistant') { const body = document.createElement('div'); body.innerHTML = mdToHtml(text); bubble.appendChild(body); }
+  else bubble.textContent = text;
+  if(role==='assistant'&&!personal&&voiceSupported){
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';listen.setAttribute('aria-label','Ouvir resposta do BABY');listen.onclick=()=>speakBaby(text,row);bubble.appendChild(listen);
   }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-function typing(on) {
+function typing(on, who) {
   document.body.classList.toggle('busy', on);
   $('proc').textContent = on ? '✦ está pensando…' : '✦ está processando';
   const old = $('typing'); if (old) old.remove();
   if (!on) return;
   const row = document.createElement('div'); row.className = 'typing'; row.id = 'typing';
-  const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY';
   const dots = document.createElement('div'); dots.className = 'dots'; dots.innerHTML = '<i></i><i></i><i></i>';
-  row.append(img, dots); $('thread').appendChild(row); $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
+  if (who === 'personal') { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.append(badge, dots); }
+  else { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.append(img, dots); } $('thread').appendChild(row); $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
 }
 /* conversas: espaço privado do usuário logado; sem login, só neste aparelho */
 let saveQueue = Promise.resolve(), loaded = false, version = null, generation = 0;
@@ -741,7 +786,7 @@ function openConv(id) {
   stopBabyVoice();stopBabyMic();
   activeId = id; $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
-  for (const m of c.messages) add(m.role, m.content);
+  for (const m of c.messages) add(m.role, m.content, m.who, m.name);
   const last=c.messages.findLast(m=>m.role==='assistant');
   setChatMotion(c.id===workingThread?'working':last?replyMood(last.content,last.emotion):'idle');
   renderList();
@@ -771,6 +816,200 @@ async function ensureAssistant() {
   refreshConfigState();
   return assistantId;
 }
+/* MINHA NANOBEE: início — Sensei, 2026-12-20: quem quiser bot vai na
+   NANOBEE, igual o Muse aqui; usuário cria o dele, nome opcional, limite
+   1 por usuário. Contrato backend: POST /api/member/nanobee
+   {action:'mine'} -> {ok, assistant|null, limit:1};
+   {action:'create', assistant:{kind:'personal', name}} (vazio vira
+   NANOBEE; segundo create -> 409 NANOBEE_PERSONAL_LIMIT);
+   {action:'update', assistantId, assistant:{name}} (vazio volta NANOBEE);
+   conversa pelo chat existente {action:'chat', assistantId, message}.
+   Memória só no espaço autenticado; nenhum segredo nesta página. O BABY
+   canônico (ensureAssistant) não muda: alternar de assistente não toca nele. */
+let chatMode = 'baby';            // 'baby' | 'personal'
+let personalAssistant = null;     // {id, name} da NANOBEE do usuário, ou null
+let personalKnown = false;        // 'mine' já respondeu para este usuário
+let personalOwner = null;         // member.id a quem o estado acima pertence
+let personalLoading = false, nanobeeBusy = false, nanobeeError = '';
+const personalName = () => personalAssistant?.name || 'NANOBEE';
+function nanobeeMsg(text) { const el = $('nanobeeMsg'); if (el) el.textContent = text || ''; }
+function updateAssistantUI() {
+  const babyBtn = $('modeBaby'), beeBtn = $('modeNanobee'), editBtn = $('nanobeeEdit');
+  if (!babyBtn || !beeBtn) return;
+  babyBtn.setAttribute('aria-pressed', String(chatMode === 'baby'));
+  beeBtn.setAttribute('aria-pressed', String(chatMode === 'personal'));
+  beeBtn.textContent = '🐝 ' + (personalAssistant ? personalName() : 'Minha NANOBEE');
+  if (editBtn) editBtn.hidden = !personalAssistant;
+  document.body.dataset.assistant = chatMode;
+  const input = $('message');
+  if (input) input.placeholder = chatMode === 'personal' ? 'Fala com ' + personalName() + '…' : 'Fala com o BABY…';
+  const h1 = document.querySelector('#hero h1'), hp = document.querySelector('#hero p'), chips = $('chips');
+  if (h1 && hp) {
+    if (chatMode === 'personal') {
+      h1.textContent = 'Oi, eu sou ' + personalName() + '! 🐝';
+      hp.textContent = 'Sua NANOBEE pessoal da Colmeia CRYPY — 1 por usuário, só sua, no seu espaço privado. O BABY continua no botão 👶 BABY aqui em cima.';
+    } else {
+      h1.textContent = 'Oi, eu sou o BABY! 👶💚';
+      hp.textContent = 'Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.';
+    }
+  }
+  if (chips) chips.hidden = chatMode === 'personal';
+}
+function setChatMode(mode) {
+  if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
+  chatMode = mode; updateAssistantUI();
+}
+function adoptPersonal(a) {
+  if (!a) { personalAssistant = null; }
+  else personalAssistant = {id: a.id || a.assistantId, name: a.name || 'NANOBEE'};
+  personalKnown = true; personalOwner = member?.id || null; nanobeeError = '';
+  if (!personalAssistant && chatMode === 'personal') chatMode = 'baby';
+  updateAssistantUI();
+}
+async function loadMine() {
+  if (!member || personalLoading) return personalKnown;
+  const owner = member.id;
+  personalLoading = true;
+  try {
+    const r = await api('/api/member/nanobee', {action:'mine'});
+    if (member?.id !== owner) return false; /* trocou de conta no caminho */
+    adoptPersonal(r.assistant || null);
+    return true;
+  } catch (err) {
+    /* erro não prova que não tem bot: estado fica desconhecido, com retry */
+    nanobeeError = err.message; return false;
+  } finally { personalLoading = false; }
+}
+function nanobeeButton(label, primary, onclick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = label;
+  if (primary) b.className = 'primary';
+  b.addEventListener('click', onclick);
+  return b;
+}
+function nanobeeNameField(labelText, value) {
+  const label = document.createElement('label');
+  label.textContent = labelText;
+  const input = document.createElement('input');
+  input.type = 'text'; input.maxLength = 40; input.value = value || '';
+  input.placeholder = 'NANOBEE (nome opcional)';
+  input.setAttribute('aria-label', labelText);
+  label.appendChild(input);
+  return {label, input};
+}
+function renderNanobee() {
+  const body = $('nanobeeBody'); if (!body) return;
+  body.replaceChildren();
+  const actions = document.createElement('div'); actions.className = 'nanobee-actions';
+  if (!member) {
+    const p = document.createElement('p');
+    p.textContent = 'Pra criar e conversar com a sua NANOBEE, entra com Google primeiro. Ela fica guardada no seu espaço privado, só sua.';
+    actions.append(nanobeeButton('Entrar com Google', true, () => { $('nanobeeDialog').close(); openMember(); }));
+    body.append(p, actions); return;
+  }
+  if (!personalKnown && personalLoading) {
+    const p = document.createElement('p'); p.textContent = 'Conferindo sua NANOBEE… 🐝';
+    body.append(p); return;
+  }
+  if (!personalKnown) {
+    const p = document.createElement('p');
+    p.textContent = 'Não consegui conferir sua NANOBEE agora' + (nanobeeError ? ' (' + nanobeeError + ')' : '') + '. Sem fingir: tenta de novo.';
+    actions.append(nanobeeButton('Tentar de novo', true, async () => { nanobeeMsg(''); renderNanobeeLoading(); await loadMine(); renderNanobee(); }));
+    body.append(p, actions); return;
+  }
+  if (!personalAssistant) {
+    const p = document.createElement('p');
+    p.textContent = 'Você ainda não tem a sua. É 1 NANOBEE por usuário: escolhe um nome se quiser, ou deixa vazio que ela se chama NANOBEE.';
+    const {label, input} = nanobeeNameField('Nome da sua NANOBEE (opcional)', '');
+    const create = nanobeeButton('Criar minha NANOBEE', true, () => createPersonal(input.value, create));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); create.click(); } });
+    actions.append(create);
+    body.append(p, label, actions); return;
+  }
+  const name = document.createElement('p'); name.className = 'nanobee-name';
+  name.textContent = '🐝 ' + personalName();
+  const p = document.createElement('p');
+  p.textContent = chatMode === 'personal'
+    ? 'Você está conversando com ela agora. Pra voltar, toca em 👶 BABY na faixa acima da conversa.'
+    : 'Essa é a sua NANOBEE (limite de 1 por usuário). Conversa com ela ou edita o nome — deixar vazio volta pra NANOBEE.';
+  const {label, input} = nanobeeNameField('Editar nome', personalName() === 'NANOBEE' ? '' : personalName());
+  const save = nanobeeButton('Salvar nome', false, () => updatePersonal(input.value, save));
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save.click(); } });
+  actions.append(
+    nanobeeButton('Conversar com ' + personalName(), true, () => { setChatMode('personal'); $('nanobeeDialog').close(); $('message').focus(); }),
+    save,
+    nanobeeButton('Voltar pro BABY', false, () => { setChatMode('baby'); $('nanobeeDialog').close(); $('message').focus(); })
+  );
+  body.append(name, p, label, actions);
+}
+function renderNanobeeLoading() {
+  const body = $('nanobeeBody'); if (!body) return;
+  const p = document.createElement('p'); p.textContent = 'Conferindo sua NANOBEE… 🐝';
+  body.replaceChildren(p);
+}
+async function createPersonal(rawName, btn) {
+  if (nanobeeBusy || !member) return;
+  nanobeeBusy = true; if (btn) btn.disabled = true; nanobeeMsg('Criando sua NANOBEE… 🐝');
+  try {
+    const r = await api('/api/member/nanobee', {action:'create', assistant:{kind:'personal', name:String(rawName || '').trim()}});
+    if (r.assistant) adoptPersonal(r.assistant); else await loadMine();
+    if (!personalAssistant) throw new Error('o servidor não confirmou a criação');
+    chatMode = 'personal'; updateAssistantUI(); renderNanobee();
+    nanobeeMsg('Pronto! 🐝 ' + personalName() + ' é sua. Toca em “Conversar com ' + personalName() + '” e fala com ela.');
+  } catch (err) {
+    if (err.status === 409 || String(err.code || err.message).includes('NANOBEE_PERSONAL_LIMIT')) {
+      /* já tem uma: mostra a existente, nunca cria outra */
+      if (err.result?.assistant) adoptPersonal(err.result.assistant);
+      else { personalKnown = false; await loadMine(); }
+      renderNanobee();
+      nanobeeMsg(personalAssistant
+        ? 'Você já tem a sua NANOBEE: 🐝 ' + personalName() + '. Limite de 1 por usuário — não criei outra. Pode conversar com ela ou editar o nome.'
+        : 'Você já tem uma NANOBEE (limite de 1 por usuário), mas não consegui carregá-la agora. Tenta de novo.');
+    } else {
+      nanobeeMsg('Não consegui criar agora: ' + err.message + ' Tenta de novo em um pouquinho.');
+      if (btn) btn.disabled = false;
+    }
+  } finally { nanobeeBusy = false; }
+}
+async function updatePersonal(rawName, btn) {
+  if (nanobeeBusy || !member || !personalAssistant) return;
+  nanobeeBusy = true; if (btn) btn.disabled = true; nanobeeMsg('Salvando nome…');
+  try {
+    const r = await api('/api/member/nanobee', {action:'update', assistantId:personalAssistant.id, assistant:{name:String(rawName || '').trim()}});
+    if (r.assistant) adoptPersonal(r.assistant);
+    else adoptPersonal({id:personalAssistant.id, name:String(rawName || '').trim() || 'NANOBEE'});
+    renderNanobee();
+    nanobeeMsg('Nome salvo: 🐝 ' + personalName() + '.');
+  } catch (err) {
+    nanobeeMsg('Não consegui salvar o nome: ' + err.message);
+    if (btn) btn.disabled = false;
+  } finally { nanobeeBusy = false; }
+}
+async function openNanobee() {
+  const dlg = $('nanobeeDialog');
+  nanobeeMsg('');
+  if (dlg && !dlg.open) dlg.showModal();
+  renderNanobee();
+  if (member && (!personalKnown || personalOwner !== member.id)) {
+    renderNanobeeLoading();
+    await loadMine();
+    if (dlg?.open) renderNanobee();
+  }
+}
+function resetPersonalForMember() {
+  /* troca de conta/logout: nada da NANOBEE de um usuário vaza pro outro */
+  personalAssistant = null; personalKnown = false; personalOwner = null;
+  nanobeeError = ''; chatMode = 'baby'; updateAssistantUI();
+}
+$('modeBaby').addEventListener('click', () => setChatMode('baby'));
+$('modeNanobee').addEventListener('click', () => {
+  if (personalAssistant) setChatMode('personal'); else openNanobee();
+});
+$('nanobeeEdit').addEventListener('click', openNanobee);
+$('babyOpenNanobee').addEventListener('click', openNanobee);
+updateAssistantUI();
+/* MINHA NANOBEE: fim */
+
 async function privateTool(text) {
   const g = generation;
   $('hero').hidden = true;
@@ -800,7 +1039,7 @@ async function localCommand(text) {
   $('hero').hidden = true;
   const cmd = (text.match(/^\/(\w+)/) || [])[1]?.toLowerCase();
   if (cmd === 'ajuda') {
-    add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima.');
+    add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
     return;
   }
   if (cmd === 'colmeia') {
@@ -844,7 +1083,9 @@ async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   if (!member) { add('assistant', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Um bloco de cada vez!'); openMember(); return; }
-  if (/^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|lembrar(?:\s|$)|ajuda$)/i.test(text)) {
+  const mode = chatMode;
+  if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
+  if (mode === 'baby' && /^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|lembrar(?:\s|$)|ajuda$)/i.test(text)) {
     busy=true;
     try {
       if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) await privateTool(text);
@@ -858,30 +1099,35 @@ async function send(text) {
   const g = generation;
   const c = active() || (newConv(false), active());
   $('hero').hidden = true;
-  add('user', text); c.messages.push({role:'user', content:text});
-  if (c.title === 'Nova conversa') c.title = text.slice(0, 42);
+  add('user', text); c.messages.push({role:'user', content:text, who:mode});
+  if (c.title === 'Nova conversa') c.title = (mode === 'personal' ? '🐝 ' : '') + text.slice(0, 42);
   renderList(); remoteSave();
-  busy = true; workingThread=c.id; $('send').disabled = true; typing(true); setChatMotion('working');
+  busy = true; workingThread=c.id; $('send').disabled = true; typing(true, mode);
+  if (mode === 'baby') setChatMotion('working');
   try {
-    const id = await ensureAssistant();
+    const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
     const began=performance.now();
-    const r = await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true});
+    const r = mode === 'personal'
+      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text})
+      : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
     typing(false);
-    const row = activeId === c.id ? add('assistant', reply) : null;
+    const row = activeId === c.id ? add('assistant', reply, mode, mode === 'personal' ? personalName() : undefined) : null;
     const mood=replyMood(reply,r.emotion);
-    c.messages.push({role:'assistant',content:reply,emotion:mood});
-    if(row)setChatMotion(mood);
-    if (row && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
+    c.messages.push({role:'assistant',content:reply,emotion:mood,who:mode,...(mode === 'personal' ? {name:personalName()} : {})});
+    if(row && mode === 'baby')setChatMotion(mood);
+    if (row && mode === 'baby' && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
   } catch (err) {
     if (g !== generation) return;
     typing(false);
     if(activeId!==c.id)return;
-    setChatMotion('error');
-    add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
+    if (mode === 'baby') setChatMotion('error');
+    add('assistant', mode === 'personal'
+      ? 'Opa, ' + personalName() + ' falhou agora 🐝 ' + err.message + ' Tenta de novo em um pouquinho.'
+      : 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.', mode, mode === 'personal' ? personalName() : undefined);
   } finally { busy = false; workingThread=null; $('send').disabled = false; if (g === generation) remoteSave(); else setChatMotion('idle'); $('message').focus(); }
 }
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); if(busy||mediaProcessing||!t)return; if(!onlineNow()||!member||!loaded){void send(t);return;} $('message').value = ''; $('message').style.height = 'auto'; void send(t); });
@@ -1860,7 +2106,7 @@ function loadGoogle() {
   return sdk;
 }
 function display(data) {
-  if (member?.id !== data?.member?.id) assistantId = null;
+  if (member?.id !== data?.member?.id) { assistantId = null; resetPersonalForMember(); }
   member = data?.member || null; if (data?.session) sid = data.session;
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
@@ -1868,6 +2114,8 @@ function display(data) {
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
   $('hint').textContent = member ? '/apis · /github · /colmeia · /lembrar' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
   if (!member) $('memState').textContent = 'aguardando login';
+  /* nome da NANOBEE pessoal na faixa, sem travar o chat se falhar */
+  if (member && personalOwner !== member.id && !personalLoading) void loadMine();
   refreshConfigState();
 }
 async function begin() {
