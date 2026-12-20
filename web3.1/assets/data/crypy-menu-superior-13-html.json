@@ -2,7 +2,7 @@
   "version": "3.1",
   "generated_at": "2026-12-09",
   "categoryCount": 13,
-  "total": 102,
+  "total": 103,
   "groups": [
     {
       "id": "m01",
@@ -176,8 +176,13 @@
       "id": "m02",
       "name": "CRYPY NEWS",
       "folder": "CRYPY-NEWS",
-      "count": 5,
+      "count": 6,
       "pages": [
+        {
+          "path": "CRYPY-NEWS/NOTICIAS-AO-VIVO.html",
+          "label": "NOTÍCIAS AO VIVO",
+          "section": "CRYPY-NEWS"
+        },
         {
           "path": "CRYPY-NEWS/CRYPY NEWS MARKET LIVE.html",
           "label": "CRYPY NEWS MARKET LIVE",
