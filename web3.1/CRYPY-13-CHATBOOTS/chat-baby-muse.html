@@ -1371,7 +1371,9 @@ async function send(text) {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
     const began=performance.now();
-    const r = mode === 'personal'
+    const marketReply = mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null;
+    if (g !== generation) return;
+    const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
       ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:text, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
@@ -2562,7 +2564,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}};
   const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
-  let loading=false;
+  let loading=false,newsItems=[],newsAt=0;
   const COINS=[
     {sym:'BTC',id:'bitcoin',name:'Bitcoin',desc:'O ouro digital',long:'O ouro digital — a primeira criptomoeda do mundo',ico:'₿',bg:'#f7931a'},
     {sym:'ETH',id:'ethereum',name:'Ethereum',desc:'O computador mundial',long:'O computador mundial — contratos inteligentes e aplicativos descentralizados',ico:'Ξ',bg:'#627eea'},
@@ -2661,7 +2663,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     try{
       const r=await fetch(API+'/api/crypy-news',{signal:AbortSignal.timeout(15000)});
       if(!r.ok)throw 0;const data=await r.json();
-      const items=(data.items||[]).slice(0,20);
+      const items=(data.items||[]).slice(0,20);newsItems=items;newsAt=Date.parse(data.generatedAt)||Date.now();
       list.innerHTML=items.map(it=>{const url=safeUrl(it.link);
         const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`:esc(it.title);
         return `<article><h3>${title}</h3><div class="meta">${esc(it.source||'')} · ${esc(fmtDate(it.publishedAt))}</div><p>${esc(it.summary||'')}</p></article>`}).join('')
@@ -2671,6 +2673,36 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     }catch{note.textContent='Não consegui carregar as manchetes agora. Tenta atualizar.'}
     loading=false;
   }
+
+  /* Painel sincronizado com o BABY (Sensei, 2026-12-20): pergunta de
+     mercado/noticia responde da MESMA fonte do painel (CoinGecko +
+     /api/crypy-news), com fonte e horario, sem inventar, sem recomendacao. */
+  const MARKET_RE=/(pre[çc]o|cota[çc][ãa]o|mercado|bitcoin|\bbtc\b|ethereum|\beth\b|tether|\busdt\b|\bbnb\b|internet computer|\bicp\b|shiba|\bshib\b|criptomoeda|not[íi]cia|manchete|crypy news)/i;
+  window.crypyMarketSnapshot=()=>({at:mktAt,data:mktData,newsAt,news:newsItems.slice(0,5)});
+  window.crypyMarketAnswer=async text=>{
+    if(!MARKET_RE.test(String(text||'')))return null;
+    const ks=window.knowledgeSettings?window.knowledgeSettings():null;
+    if(ks&&(!ks.enabled||ks.sources.crypy===false))return null;
+    await loadPrices();
+    const wantNews=/(not[íi]cia|manchete|crypy news|mercado)/i.test(text);
+    if(wantNews&&(!newsItems.length||Date.now()-newsAt>180000))await loadNews();
+    if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre a aba NOTÍCIA.';
+    const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
+    let out='**Mercado ao vivo** 👶💚📰\n';
+    if(mktData){
+      out+=COINS.map(c=>{const d=mktData[c.id]||{};
+        return '- **'+c.sym+'** '+fmtMoney(d.brl,'brl',c.sym)+' · '+fmtMoney(d.usd,'usd',c.sym)+' · 24h '+fmtPct(d.brl_24h_change);
+      }).join('\n')+'\n';
+    }
+    if(wantNews&&newsItems.length){
+      out+='\n**Manchetes CRYPY NEWS**\n'+newsItems.slice(0,5).map(it=>{
+        const url=safeUrl(it.link);
+        return '- '+(url?'['+String(it.title||'').replace(/[\[\]]/g,'')+']('+url+')':String(it.title||''))+' ('+(it.source||'fonte')+', '+fmtDate(it.publishedAt)+')';
+      }).join('\n')+'\n';
+    }
+    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel da aba NOTÍCIA. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
+    return out;
+  };
   function refresh(){loadPrices(true);loadNews()}
   btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket()});
   const menuBtn=document.getElementById('babyNewsFromMenu');
