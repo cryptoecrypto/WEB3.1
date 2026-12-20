@@ -222,6 +222,9 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 #babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video),
 #babyDockAvatar .baby-stage::before{animation:none!important;transform:none!important;transition:none!important}
 #babyDockAvatar .spark{display:none!important}
+#babyDockAvatar .baby-video[hidden]{display:none!important}
+#babyMotionTouch{cursor:pointer;touch-action:manipulation}
+#babyMotionTouch:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:50%}
 /* Avatar central maior no chat; ajuste em altura curta preserva a digitação. */
 .baby-chat-dock{--baby-dock-size:clamp(72px,11dvh,96px)}
 .baby-chat-dock #babyDockAvatar :is(.baby-stage,.baby-hero,.baby-video){
@@ -280,9 +283,9 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
     <div class="baby-chat-dock" aria-label="Avatar do BABY durante a conversa">
       <span class="baby-dock-title" aria-hidden="true">BABY · CHAT</span>
       <div class="baby-dock-avatar" id="babyDockAvatar">
-        <div class="baby-stage">
+        <div class="baby-stage" id="babyMotionTouch" role="button" tabindex="0" aria-label="Ativar ou recuperar a animação do BABY" title="Toque para reativar a animação">
           <img class="baby-hero" id="babyHero" data-baby-img alt="BABY">
-          <video class="baby-video" id="babyVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
+          <video class="baby-video" id="babyVideo" muted autoplay loop playsinline webkit-playsinline preload="none" hidden aria-hidden="true"></video>
           <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
         <span id="babyMotionStatus" hidden aria-hidden="true">Pronto</span>
@@ -303,6 +306,7 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
             </div>
           </details>
           <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
+          <button id="babyMotionControl" type="button">Ativar animações</button>
           <button id="babyAccountMenu" type="button">Minha conta</button>
           <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">Abrir chat completo</a>
           <a href="/home.html" target="_top">HOME da COLMEIA</a>
@@ -510,16 +514,18 @@ function celebrate() {
   const img = $('babyHero'); img.classList.remove('celebrate'); void img.offsetWidth;
   img.classList.add('celebrate'); setTimeout(() => img.classList.remove('celebrate'), 2000);
 }
-function add(role, text) {
+function add(role, text, mood=null, historical=false) {
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
-  if (role === 'assistant') { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
+  if (role === 'assistant') { row.dataset.babyMood=mood||replyMood(text); const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.appendChild(img); }
   const bubble = document.createElement('div'); bubble.className = 'bubble';
   if (role === 'assistant') bubble.innerHTML = mdToHtml(text); else bubble.textContent = text;
   if(role==='assistant'&&voiceSupported){
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';listen.setAttribute('aria-label','Ouvir resposta do BABY');listen.onclick=()=>speakBaby(text,row);bubble.appendChild(listen);
   }
   row.appendChild(bubble); $('thread').appendChild(row);
-  $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
+  $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
+  if(role==='assistant'&&!historical)setChatMotion(row.dataset.babyMood,10000);
+  return row;
 }
 function typing(on) {
   document.body.classList.toggle('busy', on);
@@ -616,7 +622,7 @@ function newConv(save = true) {
   if (save && (busy || !loaded)) return;
   stopBabyVoice();stopBabyMic();
   const c = {id: Date.now().toString(36), title:'Nova conversa', messages:[]};
-  conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false;
+  conversations.unshift(c); activeId = c.id; $('thread').replaceChildren(); $('hero').hidden = false; setChatMotion('idle');
   renderList(); if (save) { remoteSave(); $('message').focus(); }
 }
 function openConv(id) {
@@ -624,7 +630,8 @@ function openConv(id) {
   stopBabyVoice();stopBabyMic();
   activeId = id; $('thread').replaceChildren();
   $('hero').hidden = c.messages.length > 0;
-  for (const m of c.messages) add(m.role, m.content);
+  setChatMotion('idle');
+  for (const m of c.messages) add(m.role, m.content, null, true);
   renderList();
 }
 function active() { return conversations.find(x => x.id === activeId); }
@@ -751,16 +758,15 @@ async function send(text) {
     const reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
-    typing(false); const row = activeId === c.id ? add('assistant', reply) : null; c.messages.push({role:'assistant', content:reply});
     const mood=replyMood(reply,r.emotion);
-    if(mood==='milestone')celebrate();
-    if(row)setChatMotion(mood,5000);
-    else setChatMotion('idle');
+    typing(false); const row = activeId === c.id ? add('assistant', reply, mood) : null; c.messages.push({role:'assistant', content:reply});
+    if(!row)setChatMotion('idle');
     if (row && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
   } catch (err) {
     if (g !== generation) return;
-    typing(false); setChatMotion('error',4000);
-    add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.');
+    typing(false);
+    if(activeId===c.id)add('assistant', 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.', 'error');
+    else setChatMotion('idle');
   } finally { busy = false; $('send').disabled = false; if (g === generation) remoteSave(); else setChatMotion('idle'); $('message').focus(); }
 }
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); if(busy||mediaProcessing||!t)return; if(!onlineNow()||!member||!loaded){void send(t);return;} $('message').value = ''; $('message').style.height = 'auto'; void send(t); });
@@ -793,7 +799,7 @@ let voiceRun = 0, currentUtterance = null, speakingRow = null;
 // de pitch são aproximações perceptivas, não uma conversão de Hz.
 const referenceAudio = typeof window.Audio==='function' ? new window.Audio() : null;
 let referenceSource = null;
-function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
+function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');syncVoiceMotion(on,row);}
 function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
 function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
 const babyVoiceToneKey='crypy-baby-voice-tone-v1';
@@ -884,7 +890,7 @@ function speakBaby(text,row=null) {
     u.voice = selectedVoice; u.lang = selectedVoice.lang;
     u.pitch = Math.min(2, Math.max(0.5, profile.pitch + validBabyTone($('babyVoicePitch').value)/100)); u.rate = profile.rate; u.volume = 1;
     currentUtterance = u;
-    u.onstart = () => { if (run === voiceRun) { if (row && !busy && motionState==='idle') setChatMotion('reply',5000); animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
+    u.onstart = () => { if (run === voiceRun) { animateVoice(true,row); voiceStatus('Reproduzindo voz…'); } };
     u.onend = () => { if (run === voiceRun) play(i+1); };
     u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } };
     try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); } }
@@ -1013,9 +1019,8 @@ function syncMuseAvatar(){
  document.body.classList.toggle('muse-welcome',welcome);
  const mount=welcome?avatarHome:avatarDock;
  if(avatar.parentNode!==mount){
-  const video=$('babyVideo'),wasPlaying=!video.paused&&!video.hidden;
   mount.appendChild(avatar);
-  if(wasPlaying)queueMicrotask(()=>{if(!video.hidden)video.play().catch(()=>{});});
+  queueMicrotask(()=>drawChatMotion(true));
  }
 }
 new MutationObserver(syncMuseAvatar).observe($('hero'),{attributes:true,attributeFilter:['hidden']});
@@ -1479,15 +1484,18 @@ document.addEventListener('click', e => {
 /* animações do BABY: 19 no total, qualidade zero, carregam lazy uma por vez */
 const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}];
 const allowedAnims = new Set(ANIMS.map(a=>a.slug)), clipSources = new Map();
+const clipBase='/web3.1/CRYPY-13-CHATBOOTS/baby-anim/';
 function loadAnim(slug) {
   if (!allowedAnims.has(slug)) return Promise.reject(Error('Clipe indisponível'));
   const loaded=window.__BABY_ANIM__?.[slug];
   if (loaded) return Promise.resolve(loaded);
   if (clipSources.has(slug)) return clipSources.get(slug);
+  if(!onlineNow())return Promise.reject(Error('Clipe ainda não carregado e rede offline'));
   const promise=new Promise((resolve,reject)=>{
-    const s=document.createElement('script'); s.src='baby-anim/'+slug+'.js';
-    s.onload=()=>{s.remove();const source=window.__BABY_ANIM__?.[slug];if(source)resolve(source);else reject(Error('Clipe vazio'));};
-    s.onerror=()=>{s.remove();reject(Error('Clipe não carregou'));};
+    const s=document.createElement('script'); s.src=clipBase+slug+'.js';
+    const finish=(error)=>{clearTimeout(timeout);s.onload=s.onerror=null;s.remove();const source=window.__BABY_ANIM__?.[slug];if(!error&&typeof source==='string'&&source.startsWith('data:video/mp4;base64,'))resolve(source);else reject(error||Error('Clipe vazio'));};
+    const timeout=setTimeout(()=>finish(Error('Tempo de carregamento excedido')),12000);
+    s.onload=()=>finish();s.onerror=()=>finish(Error('Clipe não carregou'));
     document.head.appendChild(s);
   });
   clipSources.set(slug,promise);
@@ -1502,84 +1510,146 @@ const galleryEnabled=false;
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
 function replyMood(reply,serverEmotion){
- const declared={feliz:'happy',alegre:'happy',happy:'happy',triste:'sad',sad:'sad',surpreso:'surprised',surpresa:'surprised',surprised:'surprised',celebracao:'milestone',celebrating:'milestone',neutral:'reply',neutro:'reply'};
- const emotion=typeof serverEmotion==='string'?serverEmotion.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim():'';
- if(Object.hasOwn(declared,emotion))return declared[emotion];
- const said=String(reply).replace(/```[\s\S]*?```|`[^`]*`|^>.*$/gm,'');
- if(/🎉|🥳|\bparabéns\b|\bdeu certo[!.]/iu.test(said))return 'milestone';
- if(/😢|😔|😞|\bsinto muito\b|\bfiquei triste\b/iu.test(said))return 'sad';
- if(/😲|😮|\bfiquei surpres[oa]\b/iu.test(said))return 'surprised';
- if(/😄|😊|😁|\bfico feliz\b|\bque alegria\b/iu.test(said))return 'happy';
+ const declared={feliz:'happy',alegre:'happy',happy:'happy',joy:'happy',animado:'energetic',excited:'energetic',energetic:'energetic',triste:'sad',sad:'sad',surpreso:'surprised',surpresa:'surprised',surprised:'surprised',celebracao:'milestone',celebrating:'milestone',celebrate:'milestone',fome:'hungry',hungry:'hungry',comendo:'eating',eating:'eating',doente:'sick',sick:'sick',cansado:'sleeping',sono:'sleeping',sleepy:'sleeping',sleeping:'sleeping',evoluindo:'evolving',evolving:'evolving',dancando:'dance',dancing:'dance',dance:'dance',saudacao:'greeting',greeting:'greeting',calmo:'calm',calm:'calm',falando:'reply',speaking:'reply',neutral:'reply',neutro:'reply',error:'error'};
+ const normalized=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+ const emotion=normalized(serverEmotion);
+ if(Object.hasOwn(declared,emotion)&&!['neutral','neutro'].includes(emotion))return declared[emotion];
+ const said=normalized(String(reply).replace(/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60]*\x60|^>.*$/gm,''));
+ if(/😢|😔|😞|\bsinto muito\b|\bfiquei triste\b|\bestou triste\b/u.test(said))return 'sad';
+ if(/🤒|\bestou doente\b|\bnao estou me sentindo bem\b/u.test(said))return 'sick';
+ if(/😴|\bboa noite\b|\bvou dormir\b|\bestou com sono\b/u.test(said))return 'sleeping';
+ if(/😋|\bestou comendo\b|\bnham\b|\bque delicia\b/u.test(said))return 'eating';
+ if(/🍴|\bestou com fome\b|\bminha barriguinha\b/u.test(said))return 'hungry';
+ if(/💃|🕺|\bvamos dancar\b|\bestou dancando\b|\bbora dancar\b/u.test(said))return 'dance';
+ if(/🌟|\bestou evoluindo\b|\bevolui\b|\bnovo nivel\b|\bproximo salto\b/u.test(said))return 'evolving';
+ if(/🎉|🥳|\bparabens\b|\bdeu certo\b|\bconseguimos\b/u.test(said))return 'milestone';
+ if(/😲|😮|\bfiquei surpres[oa]\b|\bnossa!|\buau\b/u.test(said))return 'surprised';
+ if(/💪|🚀|\bbora\b|\bto pronto\b|\bestou pronto\b|\bpartiu\b/u.test(said))return 'energetic';
+ if(/😄|😊|😁|\bfico feliz\b|\bfiquei feliz\b|\bque alegria\b|\bestou feliz\b|\beba\b/u.test(said))return 'happy';
+ if(/^(?:oi|ola|bom dia|boa tarde|bem-vindo)\b/u.test(said))return 'greeting';
+ if(/\bcom calma\b|\bum bloquinho de cada vez\b/u.test(said))return 'calm';
  return 'reply';
 }
+// 19 clipes originais; as seis variantes Nova foram conferidas por quadros:
+// 1 saúda/interage, 2 comemora, 3 evolução RGB, 4 observa, 5 saúda/sorri, 6 dança.
 const chatMotion={
- idle:['avatar-idle','Pronto'],
- working:['avatar-working','Processando…'],
- reply:['avatar-making','Respondeu'],
- happy:['tamagotchi-feliz','Alegre'],
- sad:['tamagotchi-triste','Triste'],
- surprised:['avatar-waking','Surpresa'],
- milestone:['avatar-milestone','Comemorando'],
- waking:['avatar-waking','Bem-vindo'],
- error:['tamagotchi-triste','Sem resposta']
+ idle:[['avatar-idle','nova-4'],'Pronto'],
+ working:[['avatar-working'],'Processando…'],
+ reply:[['avatar-making','nova-1'],'Respondendo'],
+ happy:[['tamagotchi-feliz','nova-5'],'Alegre'],
+ sad:[['tamagotchi-triste'],'Triste'],
+ surprised:[['avatar-waking'],'Surpresa'],
+ milestone:[['avatar-milestone','nova-2'],'Comemorando'],
+ waking:[['avatar-waking','nova-5'],'Bem-vindo'],
+ greeting:[['nova-1','nova-5'],'Saudação'],
+ energetic:[['nova-2','tamagotchi-feliz'],'Animado'],
+ calm:[['nova-4','avatar-idle'],'Calmo'],
+ hungry:[['tamagotchi-com-fome'],'Com fome'],
+ eating:[['tamagotchi-comendo'],'Comendo'],
+ sick:[['tamagotchi-doente'],'Doente'],
+ sleeping:[['tamagotchi-dormindo'],'Dormindo'],
+ evolving:[['tamagotchi-evoluindo','nova-3'],'Evoluindo'],
+ dance:[['dancando','nova-6'],'Dançando'],
+ error:[['tamagotchi-triste'],'Sem resposta']
 };
 let motionState='idle', motionGen=0, motionTimer=null, galleryObserver=null;
-/* abertura manual da galeria = intenção explícita: toca mesmo com
-   prefers-reduced-motion no aparelho (Sensei, 2026-12-19) */
+let motionClip='avatar-idle', pendingSlug=null, retryAt=0, retrySlug='', voiceMotionActive=false, motionHoldMs=0;
+const moodTurns=new Map([['idle',1]]);
 let galleryMotionOptIn=false;
 const galleryCards=new Map();
-function motionAllowed(){const n=networkSnapshot();return !document.hidden&&!motionPreference.matches&&n.online&&(!n.saveData||gallery.open);}
+let animIdx=Math.max(0,ANIMS.findIndex(a=>a.slug==='avatar-idle')), animTimer=null, manualAnimSlug=null;
+chatVideo.defaultMuted=true;chatVideo.muted=true;chatVideo.playsInline=true;chatVideo.loop=true;chatVideo.autoplay=true;
+function motionAllowed(){return !document.hidden&&!prefs.animMotionPaused&&(!motionPreference.matches||prefs.animMotionOptIn===true);}
 function galleryMotionAllowed(){const n=networkSnapshot();return !document.hidden&&n.online&&(galleryMotionOptIn||!motionPreference.matches)&&(!n.saveData||gallery.open||galleryMotionOptIn);}
-async function drawChatMotion(){
- const token=++motionGen;
- if(!motionAllowed()||gallery.open){chatVideo.pause();chatVideo.hidden=true;return;}
- const [slug]=chatMotion[motionState];
- manualAnimSlug=null; syncAnimSelect(slug);
+function updateMotionControl(){
+ const button=$('babyMotionControl');if(!button)return;
+ button.textContent=motionAllowed()?'Pausar animações':'Ativar animações';
+}
+function armMotionReset(){
+ if(!motionHoldMs||voiceMotionActive||motionTimer)return;
+ motionTimer=setTimeout(()=>{motionTimer=null;if(!voiceMotionActive)setChatMotion(busy?'working':'idle');},motionHoldMs);
+}
+function syncAnimSelect(slug){
+ const i=ANIMS.findIndex(a=>a.slug===slug);if(i>=0)animIdx=i;
+ const cfgSel=$('cfgAnimSelect');if(cfgSel&&cfgSel.value!==slug)cfgSel.value=slug;
+}
+async function drawChatMotion(force=false){
+ const slug=manualAnimSlug||motionClip, status=$('babyMotionStatus');
+ updateMotionControl();
+ if(!motionAllowed()||gallery.open){
+   ++motionGen;pendingSlug=null;chatVideo.pause();chatVideo.hidden=true;
+   clearTimeout(motionTimer);motionTimer=null;
+   status.dataset.playback='paused';return;
+ }
+ if(pendingSlug===slug)return;
+ if(!force&&chatVideo.dataset.slug===slug&&!chatVideo.paused&&!chatVideo.hidden&&!chatVideo.error){armMotionReset();return;}
+ if(!force&&retrySlug===slug&&Date.now()<retryAt)return;
+ const token=++motionGen;pendingSlug=slug;syncAnimSelect(slug);
+ status.dataset.playback='loading';
  try{
-  const source=await loadAnim(slug);
-  if(token!==motionGen||!motionAllowed()||gallery.open)return;
-  if(chatVideo.dataset.slug!==slug){chatVideo.src=source;chatVideo.dataset.slug=slug;}
-  chatVideo.hidden=false;
-  await chatVideo.play().catch(()=>{if(token===motionGen)chatVideo.hidden=true;});
- }catch{if(token===motionGen)chatVideo.hidden=true;}
+   const source=await loadAnim(slug);
+   if(token!==motionGen||!motionAllowed()||gallery.open)return;
+   chatVideo.muted=true;chatVideo.defaultMuted=true;chatVideo.playsInline=true;
+   if(chatVideo.dataset.slug!==slug||chatVideo.error){chatVideo.pause();chatVideo.src=source;chatVideo.dataset.slug=slug;}
+   chatVideo.hidden=false;
+   await chatVideo.play();
+   if(token===motionGen){status.dataset.playback='playing';retryAt=0;armMotionReset();}
+ }catch{
+   if(token===motionGen){chatVideo.pause();chatVideo.hidden=true;status.dataset.playback='retry';retrySlug=slug;retryAt=Date.now()+4000;}
+ }finally{
+   if(token===motionGen)pendingSlug=null;
+ }
 }
-function setChatMotion(state,resetMs){
+function setChatMotion(state,resetMs=0,advance=false){
  if(!Object.hasOwn(chatMotion,state))return;
- clearTimeout(motionTimer);motionState=state;
- $('babyMotionStatus').textContent=chatMotion[state][1];
- $('babyMotionStatus').dataset.state=state;
+ clearTimeout(motionTimer);motionTimer=null;motionHoldMs=resetMs;
+ const changed=motionState!==state;
+ if(changed||advance||manualAnimSlug){
+   const choices=chatMotion[state][0];const i=moodTurns.get(state)||0;
+   motionClip=choices[i%choices.length];moodTurns.set(state,i+1);
+ }
+ motionState=state;manualAnimSlug=null;
+ const status=$('babyMotionStatus');status.textContent=chatMotion[state][1];status.dataset.state=state;
  drawChatMotion();
- if(resetMs)motionTimer=setTimeout(()=>setChatMotion('idle'),resetMs);
 }
-/* seletor manual do MENU: toca no dock atual sem quebrar a galeria nem
-   os estados (pensando/respondeu/comemorando) da evolução de hoje */
-let animIdx = Math.max(0, ANIMS.findIndex(a => a.slug === 'avatar-idle'));
-let animTimer = null, manualAnimSlug = null;
-function syncAnimSelect(slug) {
-  const i = ANIMS.findIndex(a => a.slug === slug); if (i >= 0) animIdx = i;
-  const cfgSel = $('cfgAnimSelect'); if (cfgSel && cfgSel.value !== slug) cfgSel.value = slug;
+function syncVoiceMotion(on,row){
+ if(on){
+   if(voiceMotionActive)return;
+   voiceMotionActive=true;clearTimeout(motionTimer);motionTimer=null;
+   const mood=row?.dataset?.babyMood||'reply';
+   setChatMotion(Object.hasOwn(chatMotion,mood)?mood:'reply');
+ } else if(voiceMotionActive){
+   voiceMotionActive=false;clearTimeout(motionTimer);
+   if(busy)setChatMotion('working');
+   else motionTimer=setTimeout(()=>{motionTimer=null;setChatMotion('idle');},1200);
+ }
 }
-async function playAnim(slug) {
-  const i = ANIMS.findIndex(a => a.slug === slug); if (i < 0) return;
-  manualAnimSlug = slug; syncAnimSelect(slug);
-  $('babyMotionStatus').textContent = ANIMS[i].label;
-  $('babyMotionStatus').dataset.state = 'manual';
-  if (!motionAllowed() || gallery.open) { chatVideo.pause(); chatVideo.hidden = true; return; }
-  const token = ++motionGen;
-  try {
-    const src = await loadAnim(slug);
-    if (token !== motionGen || manualAnimSlug !== slug || !motionAllowed() || gallery.open) return;
-    if (chatVideo.dataset.slug !== slug) { chatVideo.src = src; chatVideo.dataset.slug = slug; }
-    chatVideo.hidden = false;
-    await chatVideo.play().catch(() => { if (token === motionGen) chatVideo.hidden = true; });
-  } catch { if (token === motionGen) chatVideo.hidden = true; }
+function playAnim(slug){
+ const i=ANIMS.findIndex(a=>a.slug===slug);if(i<0)return;
+ clearTimeout(motionTimer);motionTimer=null;motionHoldMs=0;manualAnimSlug=slug;syncAnimSelect(slug);
+ const status=$('babyMotionStatus');status.textContent=ANIMS[i].label;status.dataset.state='manual';
+ drawChatMotion(true);
 }
-function nextAnim() { playAnim(ANIMS[(animIdx + 1) % ANIMS.length].slug); }
-if (!motionPreference.matches) {
-  animTimer = setInterval(() => {
-    if (prefs.animAuto && !busy && motionState === 'idle' && !gallery.open) nextAnim();
-  }, 12000);
+function nextAnim(){playAnim(ANIMS[(animIdx+1)%ANIMS.length].slug);}
+function enableMotion(){
+ prefs.animMotionPaused=false;prefs.animMotionOptIn=true;savePrefs();
+ retryAt=0;drawChatMotion(true);
 }
+$('babyMotionControl').onclick=()=>{
+ if(!motionAllowed())enableMotion();
+ else {prefs.animMotionPaused=true;savePrefs();drawChatMotion();}
+};
+$('babyMotionTouch').addEventListener('click',enableMotion);
+$('babyMotionTouch').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enableMotion();}});
+chatVideo.addEventListener('error',()=>{if(chatVideo.error&&motionAllowed()){chatVideo.hidden=true;$('babyMotionStatus').dataset.playback='retry';retrySlug=manualAnimSlug||motionClip;retryAt=Date.now()+4000;}});
+document.addEventListener('pointerdown',()=>{
+ if(motionAllowed()&&(chatVideo.paused||chatVideo.hidden))drawChatMotion(true);
+},{passive:true});
+animTimer=setInterval(()=>{
+ if(!motionAllowed()||gallery.open)return;
+ if(chatVideo.paused||chatVideo.hidden){drawChatMotion();return;}
+ if(prefs.animAuto&&!busy&&!voiceMotionActive&&motionState==='idle'&&!manualAnimSlug&&!networkSnapshot().saveData)setChatMotion('idle',0,true);
+},12000);
 async function syncGalleryClip(record){
  const {video,slug}=record,token=++record.generation;
  if(!galleryActive()||!galleryMotionAllowed()||!record.visible||record.userPaused){video.pause();return;}
@@ -1654,6 +1724,7 @@ function syncMotionEnvironment(){
 }
 document.addEventListener('visibilitychange',syncMotionEnvironment);
 motionPreference.addEventListener('change',syncMotionEnvironment);
+window.addEventListener('pageshow',syncMotionEnvironment);
 new MutationObserver(syncMotionEnvironment).observe($('babySettingsDialog'),{attributes:true,attributeFilter:['open']});
 prepareGallery();
 setChatMotion('idle');
