@@ -44,11 +44,11 @@ let audioAtual={graves:.3,medios:.3,agudos:.3,batida:0};
 function pensarLider(g,a){const d={forma:a.graves>.7?"onda":a.agudos>.7?"jorro":"fita",estado:lerBinario(GRUPOS.indexOf(g)),dir:Math.random()*Math.PI*2}; aprender(d); return d;}
 const BABY={nome:"BABY",piscar(){GRUPOS.forEach(g=>pensarLider(g,audioAtual));}};
 // 5) CANVAS / PARTÍCULAS — física coletiva, identidade individual
-const cv=document.getElementById("cv"),ctx=cv.getContext("2d"); let W,H; function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;} addEventListener("resize",resize); resize();
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"); let W,H; function resize(){W=innerWidth;H=innerHeight;if(cv.width!==W)cv.width=W;if(cv.height!==H)cv.height=H;} addEventListener("resize",resize); resize();
 let nivel="eco"; const Q={eco:2600,adv:6500,ext:12000}[nivel]||2600; let QUANT=2600;
 let pts=[]; for(let i=0;i<12000;i++){const g=GRUPOS[i%13]; pts.push({g:g.nome,cor:g.cor,x:Math.random(),y:Math.random(),vx:0,vy:0,vida:Math.random(),s:Math.random()});}
 let mx=.5,my=.5,pausado=false; let concentrado=true, concT=1; let segueX=.5, segueY=.5; const ABELHAS=[]; function alvosAbelhas(){ABELHAS.length=0; for(let i=0;i<13;i++){ABELHAS.push({cx:segueX-0.38+(i%5)*0.19, cy:segueY-0.22+Math.floor(i/5)*0.22});}} alvosAbelhas(); addEventListener('pointermove',e=>{mx=e.clientX/W; my=e.clientY/H;}); addEventListener('touchmove',e=>{const tt=e.touches[0]; mx=tt.clientX/W; my=tt.clientY/H;},{passive:true}); addEventListener("pointermove",e=>{mx=e.clientX/W;my=e.clientY/H;});
-let t=0; function frame(){requestAnimationFrame(frame); if(pausado) return; t+=0.008;
+let t=0; function frame(){requestAnimationFrame(frame); if(document.hidden) return; if(pausado) return; t+=0.008;
 ctx.fillStyle="rgba(0,0,0,0.28)"; ctx.fillRect(0,0,W,H);
 // binário de fundo
 ctx.font="10px monospace"; ctx.fillStyle="rgba(0,255,65,0.18)"; ctx.fillText(binario.slice(0,80),10,H-70);

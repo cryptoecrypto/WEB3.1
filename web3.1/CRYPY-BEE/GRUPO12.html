@@ -83,7 +83,7 @@ function gerar(){
   wrap.appendChild(img); wrap.appendChild(sp); document.getElementById("gal").prepend(wrap);
 }
 document.getElementById("gerar").onclick=gerar;
-document.getElementById("auto").onclick=function(){ auto=!auto; this.textContent=auto?"AUTO: LIGADO":"AUTO: DESLIGADO"; if(auto) timer=setInterval(gerar,3000); else clearInterval(timer); };
+document.getElementById("auto").onclick=function(){ auto=!auto; this.textContent=auto?"AUTO: LIGADO":"AUTO: DESLIGADO"; if(auto) timer=setInterval(function(){if(!document.hidden)gerar();},3000); else clearInterval(timer); };
 document.getElementById("verCod").onclick=function(){
   var el=document.getElementById("codigo");
   if(el.style.display==="block"){ el.style.display="none"; return; }
@@ -91,5 +91,5 @@ document.getElementById("verCod").onclick=function(){
   el.textContent=document.documentElement.outerHTML.slice(0,12000)+"\n\n... CODIGO COMPLETO NESTE ARQUIVO - COPIA TUDO E COLA COMO index.html ...";
   window.scrollTo(0,document.body.scrollHeight);
 };
-gerar(); timer=setInterval(gerar,3000);
+gerar(); timer=setInterval(function(){if(!document.hidden)gerar();},3000);
 </script></body></html>

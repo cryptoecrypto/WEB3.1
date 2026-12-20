@@ -17,7 +17,7 @@ button{position:fixed;left:50%;transform:translateX(-50%);background:#111;color:
 <button id="aud">AUDITORIA ULTRA</button>
 <script>
 var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-function rs(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rs);rs();
+function rs(){if(cv.width!==innerWidth)cv.width=innerWidth;if(cv.height!==innerHeight)cv.height=innerHeight;}addEventListener("resize",rs);rs();
 // AMBIENTES - cada um tem sua cor predominante, igual camaleao muda conforme o lugar
 var AMBIENTES=[
 {n:"FLORESTA",fundo:"#0A3D0A",cor:"#00FF41",txt:"FLORESTA - VERDE"},
@@ -53,7 +53,7 @@ function adaptaCor(corOrig, corAmb, forca){
   return rgbHex(Math.max(0,Math.min(255,r)),Math.max(0,Math.min(255,g)),Math.max(0,Math.min(255,bl)));
 }
 function frame(){
-  requestAnimationFrame(frame); t+=0.015;
+  requestAnimationFrame(frame); if(document.hidden) return; t+=0.015;
   sx+=(mx-sx)*0.04; sy+=(my-sy)*0.04;
   var A=AMBIENTES[amb];
   // fundo = ambiente - polvo se camufla

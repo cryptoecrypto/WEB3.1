@@ -19,7 +19,7 @@ button{position:fixed;left:50%;transform:translateX(-50%);background:#00FF41;col
 <button id="aud">AUDITORIA ULTRA</button>
 <script>
 var cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-function rs(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",rs);rs();
+function rs(){if(cv.width!==innerWidth)cv.width=innerWidth;if(cv.height!==innerHeight)cv.height=innerHeight;}addEventListener("resize",rs);rs();
 var AB=[
 {n:"MEL",c:"#FFD700"},{n:"VIVA",c:"#FF2D2D"},{n:"LUA",c:"#FFFFFF"},
 {n:"FLOR",c:"#FF69B4"},{n:"FAISCA",c:"#FF8C00"},{n:"ECO",c:"#00FF7F"},
@@ -43,7 +43,7 @@ function simularAtaque(){
   setTimeout(function(){ ataque=null; document.getElementById("alerta").style.display="none"; document.getElementById("lucy").textContent="🛡️ LUCY - AMEACA BLOQUEADA - VOLTANDO A SENTINELA"; document.getElementById("status").textContent="🟢 SISTEMA VIVO E INTELIGENTE - TODOS ATIVOS - SENTINELA: LIGADA - AMEACA NEUTRALIZADA"; }, 5000);
 }
 function frame(){
-  requestAnimationFrame(frame); t+=0.015;
+  requestAnimationFrame(frame); if(document.hidden) return; t+=0.015;
   sx+=(mx-sx)*0.04; sy+=(my-sy)*0.04;
   if(ataque){ ataqueTempo++; if(ataqueTempo>300) ataque=null; }
   ctx.fillStyle="rgba(0,0,0,0.25)"; ctx.fillRect(0,0,cv.width,cv.height);
