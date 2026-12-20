@@ -452,7 +452,7 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', rgb:true, showCmds:true},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, rgb:true, showCmds:true},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
@@ -1378,6 +1378,9 @@ function buildMenuConfig() {
        '<label><input type="checkbox" id="cfgRgb"> Luzes RGB e brilho verde</label>' +
     '<label><input type="checkbox" id="cfgShowCmds"> Mostrar comandos embaixo da conversa</label>' +
     '<label><input type="checkbox" checked disabled> Qualidade zero padrão (sobe só se o FPS aguentar)</label>' +
+    '<label><input type="checkbox" id="cfgAnimAuto"> Trocar animação sozinho quando parado</label>' +
+    '<label>Velocidade da animação <select id="cfgAnimSpeed" aria-label="Velocidade da animação">' +
+    '<option value="0.5">Devagar</option><option value="1">Normal</option><option value="1.5">Rápida</option></select></label>' +
     '<div class="row"><select id="cfgAnimSelect" aria-label="Animação do BABY"></select>' +
     '<button type="button" id="cfgAnimNext">Próxima animação</button></div>' +
     '<p class="state">Preferências ficam neste aparelho. Conversas e memória privada ficam no seu espaço, só com login Google.</p>';
@@ -1394,7 +1397,10 @@ function buildMenuConfig() {
     const el = s.querySelector(id); el.checked = !!prefs[key];
     el.addEventListener('change', () => { prefs[key] = el.checked; savePrefs(); });
   };
-  bind('#cfgRgb', 'rgb'); bind('#cfgShowCmds', 'showCmds');
+  bind('#cfgRgb', 'rgb'); bind('#cfgShowCmds', 'showCmds'); bind('#cfgAnimAuto', 'animAuto');
+  const spd = s.querySelector('#cfgAnimSpeed');
+  spd.value = String([0.5,1,1.5].includes(Number(prefs.animSpeed)) ? Number(prefs.animSpeed) : 1);
+  spd.addEventListener('change', () => { prefs.animSpeed = Number(spd.value); savePrefs(); void drawChatMotion(); });
   const sel = s.querySelector('#cfgAnimSelect');
   for (const a of ANIMS) { const o = document.createElement('option'); o.value = a.slug; o.textContent = a.label; sel.appendChild(o); }
   sel.value = $('babyVideo').dataset.slug || 'avatar-idle';
@@ -1562,6 +1568,7 @@ async function drawChatMotion(){
   }catch{if(token===motionGen)stopChatMotion(true);return;}
  }
  chatVideo.defaultMuted=true;chatVideo.muted=true;chatVideo.loop=true;chatVideo.playsInline=true;
+ chatVideo.playbackRate=[0.5,1,1.5].includes(Number(prefs.animSpeed))?Number(prefs.animSpeed):1;
  chatVideo.hidden=false;motionButton.hidden=true;
  try{await chatVideo.play();}
  catch{if(token===motionGen)stopChatMotion(true);return;}
@@ -1598,6 +1605,9 @@ for(const ev of ['pointerdown','keydown','touchstart']){
  },{passive:true});
 }
 armIdleSleep();
+setInterval(()=>{
+ if(prefs.animAuto&&prefs.avatarMotion!=='off'&&!busy&&!gallery.open&&motionState!=='sleepy')nextAnim();
+},12000);
 function playAnim(slug){
  if(!allowedAnims.has(slug))return;
  clearTimeout(motionTimer);manualAnimSlug=slug;motionOptIn=true;
