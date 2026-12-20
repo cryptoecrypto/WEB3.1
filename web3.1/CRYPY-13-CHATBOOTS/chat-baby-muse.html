@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.6-crypy-news-criptomoedas-ao-vivo">
+<meta name="baby-chat-version" content="v2026-12-20.7-baby-voz-oficial-sem-emoji">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -135,6 +135,8 @@ body.baby-contrast{--bg:#000;--panel:#080808;--panel2:#191919;--line:#81998a;--t
 #message{min-width:0}
 .voice-read{display:block;margin-top:8px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font:inherit}
 .voice-playing .voice-read{border-color:var(--accent)}
+#babyHeroVoice{margin-top:10px;min-height:44px}
+body[data-assistant="personal"] #babyHeroVoice{display:none}
 
 #babyMic{flex:none;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel2);font:inherit}
 @media(prefers-reduced-motion:no-preference){.voice-speaking .baby-chat-dock .baby-stage{animation:talk .7s ease-in-out infinite}}
@@ -440,6 +442,7 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
           </details>
+          <button id="babyOfficialMenu" type="button">🔊 Ouvir boas-vindas do BABY</button>
           <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
           <button id="babyAccountMenu" type="button">Minha conta</button>
           <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">Abrir chat completo</a>
@@ -503,6 +506,7 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
           <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
+          <button class="chip" id="babyHeroVoice" type="button">🔊 Ouvir boas-vindas do BABY</button>
           <div class="chips" id="chips">
             <button class="chip" type="button">Quem é você, BABY?</button>
             <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
@@ -580,6 +584,11 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
                 <button type="button" id="babyVoiceReset">Restaurar tom</button>
                 <p class="hint">Tom ajustado com referência nas animações. A fala nova usa a voz local do aparelho; compare com o áudio original.</p>
                 <button type="button" id="babyVoiceOriginal">Ouvir áudio original do BABY</button>
+                <details class="baby-voice-choices" id="babyOfficialVoices">
+                  <summary>Falas oficiais do BABY</summary>
+                  <div id="babyOfficialVoiceList" role="group" aria-label="Falas oficiais do BABY"></div>
+                </details>
+                <p class="hint">Voz oficial pré-gerada do BABY (12 falas). O áudio só carrega quando você toca numa fala — nada é baixado ao abrir o chat. Texto livre usa a voz do aparelho, sem falar emoji.</p>
                 <button type="button" id="babyVoicePreview">Testar a voz</button>
                 <label><input type="checkbox" id="babyVoiceAuto"> Falar respostas</label>
                 <button type="button" id="babyVoiceStop">Parar voz</button>
@@ -636,6 +645,7 @@ const BABY_IMG = 'data:image/webp;base64,UklGRuK3AABXRUJQVlA4INa3AACQGgOdASqAAsA
 const $ = id => document.getElementById(id);
 document.querySelectorAll('[data-baby-img]').forEach(el=>{el.src=BABY_IMG;});
 let member = null, sid = '', assistantId = null, busy = false, sdk = null, workingThread = null;
+let thinkVoiceTimer = null; /* fala oficial 'pensando', cancelada se a resposta chegar antes */
 let conversations = [], activeId = null;
 function networkSnapshot(){return window.Crpy5G?.snapshot?.() || {online:navigator.onLine!==false,effectiveType:'unknown',rttMs:null,downlinkMbps:null,saveData:false};}
 function onlineNow(){return networkSnapshot().online;}
@@ -848,7 +858,7 @@ async function api(path, data = {}) {
   }
   return result;
 }
-function add(role, text, who, whoName, opts) {
+function add(role, text, who, whoName, opts, phrase) {
   const personal = role === 'assistant' && who === 'personal';
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (personal) { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.appendChild(badge); }
@@ -860,8 +870,12 @@ function add(role, text, who, whoName, opts) {
     else body.innerHTML = mdToHtml(text);
     bubble.appendChild(body); }
   else bubble.textContent = text;
-  if(role==='assistant'&&!personal&&voiceSupported){
-    const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';listen.setAttribute('aria-label','Ouvir resposta do BABY');listen.onclick=()=>speakBaby(text,row);bubble.appendChild(listen);
+  const phraseSlug = phrase || (typeof opts!=='undefined' && (typeof opts==='string' ? opts : (opts && opts.phrase)));
+  const officialPhrase = role==='assistant' && !personal ? officialPhraseFor(text, phraseSlug) : null;
+  if(role==='assistant'&&!personal&&(voiceSupported||(officialPhrase&&referenceAudio))){
+    const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';
+    listen.setAttribute('aria-label', officialPhrase ? 'Ouvir fala oficial do BABY' : 'Ouvir resposta do BABY');
+    listen.onclick=()=>speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
   }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
@@ -1032,7 +1046,7 @@ function newConv(save = true) {
   setChatMotion('idle');
 $('babyNewsFromMenu')?.addEventListener('click',()=>$('babyNewsBtn')?.click());
 if(new URLSearchParams(location.search).get('nanobee')==='1'){chatMode='personal';updateAssistantUI();}
-  renderList(); if (save) { remoteSave(); $('message').focus(); }
+  renderList(); if (save) { remoteSave(); $('message').focus(); maybeStateVoice(member ? 'saudacao' : 'bem-vindo'); }
 }
 function openConv(id) {
   const c = conversations.find(x => x.id === id); if (!c) return;
@@ -1293,10 +1307,12 @@ async function localCommand(text) {
   const cmd = (text.match(/^\/(\w+)/) || [])[1]?.toLowerCase();
   if (cmd === 'ajuda') {
     add('assistant', '**Comandos do BABY** 👶💚\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** “pesquise sobre…”, pergunta de hoje/preço/notícia ou cole uma URL pública — busco de verdade e cito a fonte\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **REGEDIT · ÁRVORE** (identidade, memória e regras), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
+    maybeStateVoice('aprender');
     return;
   }
   if (cmd === 'colmeia') {
     add('assistant', '**Colmeia CRYPY** 👶💚\n- Conta oficial: **50.834.415** (ligadas 50.827.734, faltam 6.681) — só muda com aprovação expressa do Sensei\n- Sensei conduz · NEXUS conecta · BABY preserva · LUCY defende independente\n- As 13: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP, SHIBA INU\n- Regras: MODO REAL, nunca apagar sem consentimento, branch + PR, DLL não é HTML, APIs só públicas e gratuitas\n\n[HOME da Colmeia](https://www.cryptoecrypto.com.br/)');
+    maybeStateVoice('lema');
     return;
   }
   if (cmd === 'github') {
@@ -1329,6 +1345,7 @@ async function localCommand(text) {
     mem.messages.push({role:'user', content:'📌 ' + note});
     renderList(); remoteSave();
     add('assistant', 'Guardado, Sensei! 👶💚 **' + note + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
+    maybeStateVoice('consegui');
     return;
   }
 }
@@ -1337,6 +1354,7 @@ async function send(text) {
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   if (!member) { if (!$('message').value) $('message').value = text;
     if (noticeOnce('login', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Seu texto ficou guardado aqui. Um bloco de cada vez!')) openMember();
+    maybeStateVoice('bloco');
     return; }
   const mode = chatMode;
   if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
@@ -1345,7 +1363,7 @@ async function send(text) {
     try {
       if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) await privateTool(text);
       else await localCommand(text);
-    } catch(err) { add('assistant',err.message); }
+    } catch(err) { add('assistant',err.message); maybeStateVoice('erro'); }
     finally { busy=false; }
     return;
   }
@@ -1367,6 +1385,8 @@ async function send(text) {
   renderList(); remoteSave();
   busy = true; workingThread=c.id; $('send').disabled = true; typing(true, mode);
   setChatMotion('working');if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:2,xp:1});
+  clearTimeout(thinkVoiceTimer);
+  if (mode === 'baby') thinkVoiceTimer = setTimeout(() => { if (busy && !(referenceAudio && !referenceAudio.paused && !referenceAudio.ended)) maybeStateVoice('pensando'); }, 1200);
   try {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
@@ -1386,15 +1406,20 @@ async function send(text) {
     if(row) setChatMotion('talking'); /* Falando: RGB acende enquanto digita, BABY ou NANOBEE */
     if(row) await typeReply(row, reply);
     if(row){setChatMotion(mood,7000);if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:mood==='sad'||mood==='error'?-3:4,xp:1});}
-    if (row && mode === 'baby' && $('babyVoiceAuto').checked && !document.hidden) speakBaby(reply,row);
+    clearTimeout(thinkVoiceTimer);
+    if (row && mode === 'baby' && $('babyVoiceAuto').checked && !document.hidden) {
+      if (!(mood === 'milestone' && maybeStateVoice('consegui', row, () => speakBaby(reply,row)))) speakBaby(reply,row);
+    }
   } catch (err) {
     if (g !== generation) return;
     typing(false);
     if(activeId!==c.id)return;
+    clearTimeout(thinkVoiceTimer);
     setChatMotion('error',7000);
     add('assistant', mode === 'personal'
       ? 'Opa, ' + personalName() + ' falhou agora 🐝 ' + err.message + ' Tenta de novo em um pouquinho.'
       : 'Opa, minha anteninha falhou agora 👶💚 ' + err.message + ' Tenta de novo em um pouquinho.', mode, mode === 'personal' ? personalName() : undefined);
+    if (mode === 'baby') maybeStateVoice('erro');
   } finally { busy = false; workingThread=null; $('send').disabled = false; if (g === generation) remoteSave(); else setChatMotion('idle'); $('message').focus(); }
 }
 $('chatForm').addEventListener('submit', e => { e.preventDefault(); const t = $('message').value.trim(); if(busy||mediaProcessing||!t)return; if(!onlineNow()||!member||!loaded){void send(t);return;} $('message').value = ''; $('message').style.height = 'auto'; void send(t); });
@@ -1430,7 +1455,86 @@ let voiceRun = 0, currentUtterance = null, speakingRow = null;
 // de pitch são aproximações perceptivas, não uma conversão de Hz.
 const referenceAudio = typeof window.Audio==='function' ? new window.Audio() : null;
 let referenceSource = null;
-function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on);if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
+if (referenceAudio) referenceAudio.preload = 'none'; /* qualidade zero: nenhum áudio carrega ao abrir */
+/* Banco de falas oficiais do BABY (Sensei, 2026-12-19/20): 12 MP3 pré-gerados
+   com a voz das animações, em baby-voice/oficial/ ao lado desta página.
+   Lazy de verdade: o src só é atribuído no toque/estado autorizado —
+   abrir o chat não baixa nenhum dos 12 arquivos (30–83 KB cada). */
+const BABY_OFFICIAL_VOICE = Object.freeze({
+  'saudacao': {label:'Saudação', text:'Olá, Sensei! Eu sou o BABY, o bebê guardião da colmeia CRYPY.'},
+  'bem-vindo': {label:'Bem-vindo', text:'Bem-vindo à colmeia CRYPY!'},
+  'lema': {label:'Lema', text:'Conhecimento que protege.'},
+  'bloco': {label:'Um bloco de cada vez', text:'Um bloco de cada vez, Sensei!'},
+  'aprender': {label:'Vamos aprender juntos?', text:'Vamos aprender juntos?'},
+  'pensando': {label:'Pensando', text:'Deixa eu pensar um pouquinho, Sensei.'},
+  'consegui': {label:'Consegui!', text:'Consegui, Sensei! Deu certo!'},
+  'erro': {label:'Algo deu errado', text:'Ops, algo deu errado. Mas eu vou tentar de novo.'},
+  'protegendo': {label:'Protegendo a colmeia', text:'Não se preocupe, eu estou protegendo a colmeia.'},
+  'boa-noite': {label:'Boa noite', text:'Boa noite, Sensei. Dorme bem, eu fico de guarda.'},
+  'crypy-news-abertura': {label:'CRYPY NEWS — abertura', text:'Olá! Eu sou o BABY e este é o CRYPY NEWS.'},
+  'crypy-news-fechamento': {label:'CRYPY NEWS — fechamento', text:'Isso é tudo por hoje. Conhecimento que protege!'}
+});
+function babyModeNow(){ return typeof chatMode==='undefined' || chatMode==='baby'; }
+function normalizeVoiceText(text){
+  return String(text || '').toLowerCase()
+    .replace(/[\p{Extended_Pictographic}\p{So}\uFE0F\u200D]/gu,' ')
+    .replace(/[*_`#]/g,' ').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+}
+/* Fala oficial só quando existe de verdade: slug anexado à mensagem ou
+   texto da resposta igual à frase (emoji/pontuação ignorados). Texto
+   livre nunca é trocado por uma fala parecida. */
+function officialPhraseFor(text, phrase){
+  if (phrase && Object.hasOwn(BABY_OFFICIAL_VOICE, phrase)) return phrase;
+  const said = normalizeVoiceText(text);
+  if (!said) return null;
+  for (const [slug, item] of Object.entries(BABY_OFFICIAL_VOICE))
+    if (normalizeVoiceText(item.text) === said) return slug;
+  return null;
+}
+let officialVoiceDataPromise=null;
+function loadOfficialVoiceData(){
+  if(window.BABY_OFFICIAL_VOICE_DATA) return Promise.resolve(window.BABY_OFFICIAL_VOICE_DATA);
+  if(!officialVoiceDataPromise) officialVoiceDataPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script'); s.src='baby-voice/oficial-data.js'; s.onload=()=>resolve(window.BABY_OFFICIAL_VOICE_DATA||null); s.onerror=reject; document.head.appendChild(s);
+  });
+  return officialVoiceDataPromise;
+}
+function playOfficialVoice(slug, row = null, onEnded = null, quiet = false) {
+  const item = BABY_OFFICIAL_VOICE[slug];
+  if (!item) return false;
+  if (!referenceAudio) { if (!quiet) voiceStatus('Reprodução de áudio indisponível neste navegador.'); return false; }
+  stopBabyMic(); stopBabyVoice(); const run = voiceRun;
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || run !== voiceRun) return; fellBack = true; animateVoice(false);
+    /* arquivo ainda não publicado/sem rede: a frase sai na voz do aparelho */
+    if (!speakBabyTTS(item.text, row) && !quiet) voiceStatus('Não foi possível reproduzir a fala oficial. Toque novamente para tentar.');
+  };
+  loadOfficialVoiceData().then(data=>{
+    if(run!==voiceRun) return;
+    const b64=data&&data[slug]; if(!b64){fallback();return;}
+    const bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    if(referenceAudio.dataset.blobUrl) URL.revokeObjectURL(referenceAudio.dataset.blobUrl);
+    referenceAudio.dataset.blobUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+    referenceAudio.src=referenceAudio.dataset.blobUrl;
+    referenceAudio.play().catch(err=>{ if(run!==voiceRun)return; if(err&&err.name==='NotAllowedError'){animateVoice(false); if(!quiet)voiceStatus('Toque em Ouvir para liberar o áudio.'); return;} fallback(); });
+  }).catch(()=>{ if(run===voiceRun) fallback(); });
+  referenceAudio.onplaying = () => { if (run === voiceRun) { animateVoice(true,row); voiceStatus('Voz oficial do BABY: ' + item.label + '.'); } };
+  referenceAudio.onended = () => { if (run === voiceRun) { animateVoice(false); voiceStatus('Voz oficial concluída.'); if (onEnded) onEnded(); } };
+  referenceAudio.onerror = fallback;
+  return true;
+}
+/* Fala de estado automática: só com "Falar respostas" ligado (desligar a
+   voz desliga tudo), página visível, modo BABY, online e sem economia
+   de dados. Manual (botões) sempre pode: é toque explícito do usuário. */
+function maybeStateVoice(slug, row = null, onEnded = null) {
+  if (document.hidden || !babyModeNow()) return false;
+  if (!$('babyVoiceAuto').checked) return false;
+  if (!onlineNow() || networkSnapshot().saveData) return false;
+  return playOfficialVoice(slug, row, onEnded, true);
+}
+function animateVoice(on,row=null){document.body.classList.toggle('voice-speaking',on&&prefs.avatarMotion!=='off');if(speakingRow)speakingRow.classList.remove('voice-playing');speakingRow=on?row:null;if(speakingRow)speakingRow.classList.add('voice-playing');}
 function voiceStatus(text) { for(const id of ['babyVoiceStatus','babySettingsVoiceStatus']){const status=$(id);status.textContent=text;status.hidden=!text;} }
 function voiceProfile() { const id=$('babyVoiceProfile').value; return BABY_VOICE_PROFILES[id] || BABY_VOICE_PROFILES.doce; }
 const babyVoiceToneKey='crypy-baby-voice-tone-v1';
@@ -1495,7 +1599,9 @@ async function playBabyReference() {
   }
 }
 function babyVoiceChunks(text) {
-  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'').trim().match(/\S+/g) || [];
+  /* Sensei, 2026-12-19: a voz não fala nome de emoji — emoji só na escrita */
+  const words = String(text || '').replace(/https?:\/\/\S+/g,'link').replace(/[*_`#]/g,'')
+    .replace(/[\p{Extended_Pictographic}\p{So}\uFE0F\u200D]/gu,' ').trim().match(/\S+/g) || [];
   const chunks = [];
   let chunk = '';
   for (const word of words) {
@@ -1507,7 +1613,12 @@ function babyVoiceChunks(text) {
   if (chunk) chunks.push(chunk);
   return chunks;
 }
-function speakBaby(text,row=null) {
+function speakBaby(text,row=null,phrase=null) {
+  const slug = officialPhraseFor(text, phrase);
+  if (slug && referenceAudio) return playOfficialVoice(slug, row);
+  return speakBabyTTS(text,row);
+}
+function speakBabyTTS(text,row=null) {
   stopBabyVoice();
   if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
   const selectedVoice = localPortugueseVoice();
@@ -1533,6 +1644,22 @@ $('babyVoiceOriginal').onclick = playBabyReference;
 $('babyVoiceOriginalMenu').onclick = playBabyReference;
 if(!referenceAudio){$('babyVoiceOriginal').disabled=true;$('babyVoiceOriginalMenu').disabled=true;}
 $('babyVoiceStop').onclick = () => stopBabyVoice(true);
+/* abrir o chat: logado ouve a saudação, sem login as boas-vindas;
+   sem autoplay — áudio só depois do toque (regra do navegador) */
+for (const id of ['babyHeroVoice','babyOfficialMenu']) {
+  const b = $(id);
+  if (b) { b.disabled = !referenceAudio; b.onclick = () => playOfficialVoice(member ? 'saudacao' : 'bem-vindo'); }
+}
+(function buildOfficialVoiceList(){
+  const list = $('babyOfficialVoiceList'); if (!list) return;
+  for (const [slug, item] of Object.entries(BABY_OFFICIAL_VOICE)) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = '🔊 ' + item.label; b.disabled = !referenceAudio;
+    b.setAttribute('aria-label', 'Ouvir fala oficial: ' + item.label);
+    b.onclick = () => playOfficialVoice(slug);
+    list.appendChild(b);
+  }
+})();
 $('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
 $('babyVoiceAuto').onchange = () => { if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
 try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
@@ -2295,12 +2422,12 @@ let idleSleepTimer=null;
 function armIdleSleep(){
  clearTimeout(idleSleepTimer);
  idleSleepTimer=setTimeout(()=>{
-  if(motionState==='idle'&&!busy&&!manualAnimSlug&&!gallery.open)setChatMotion('sleepy');
+  if(motionState==='idle'&&!busy&&!manualAnimSlug&&!gallery.open){setChatMotion('sleepy');maybeStateVoice('boa-noite');}
  },180000);
 }
 for(const ev of ['pointerdown','keydown','touchstart']){
  document.addEventListener(ev,()=>{
-  if(motionState==='sleepy'&&!busy)setChatMotion('waking',4000);
+  if(motionState==='sleepy'&&!busy){setChatMotion('waking',4000);maybeStateVoice('bem-vindo');}
   else if(chatVideo.paused&&prefs.avatarMotion!=='off')void drawChatMotion();
   armIdleSleep();
  },{passive:true});
@@ -2310,7 +2437,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.6 crypy-news criptomoedas ao vivo');
+console.info('BABY chat v2026-12-20.7 baby voz oficial sem emoji');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -2472,6 +2599,7 @@ function display(data) {
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
   $('hint').textContent = member ? '/apis · /github · /colmeia · /lembrar' : 'Entre com Google para conversar e salvar no seu espaço. Enter envia · Shift+Enter quebra linha';
   if (!member) $('memState').textContent = 'aguardando login';
+  for (const id of ['babyHeroVoice','babyOfficialMenu']) { const b = $(id); if (b) b.textContent = member ? '🔊 Ouvir saudação do BABY' : '🔊 Ouvir boas-vindas do BABY'; }
   /* nome da NANOBEE pessoal na faixa, sem travar o chat se falhar */
   if (member && personalOwner !== member.id && !personalLoading) void loadMine();
   refreshConfigState();
@@ -2484,7 +2612,7 @@ async function begin() {
       await loadGoogle();
       const id = window.google.accounts.id;
       id.initialize({client_id:info.clientId, nonce:info.nonce, auto_select:false, callback: async response => {
-        try { display(await api('/api/member/google', {credential:response.credential, nonce:info.nonce})); $('memberBox').close(); await remoteLoad(); if(!active()?.messages.length)setChatMotion('waking',5000); }
+        try { display(await api('/api/member/google', {credential:response.credential, nonce:info.nonce})); $('memberBox').close(); await remoteLoad(); if(!active()?.messages.length)setChatMotion('waking',5000); maybeStateVoice('saudacao'); }
         catch (err) { $('memberMsg').textContent = err.message; $('memberRetry').hidden = false; }
       }});
       id.renderButton($('memberGoogle'), {theme:'outline', size:'large', text:'signin_with', locale:'pt_BR'});
@@ -2494,7 +2622,7 @@ async function begin() {
 function openMember() { if (!$('memberBox').open) $('memberBox').showModal(); begin(); }
 $('memberBtn').onclick = openMember;
 $('memberRetry').onclick = begin;
-$('memberOut').onclick = async () => { try { await api('/api/member/logout'); } catch {} sid = ''; assistantId = null; display(null); $('memberBox').close(); remoteLoad(); };
+$('memberOut').onclick = async () => { try { await api('/api/member/logout'); } catch {} sid = ''; assistantId = null; display(null); $('memberBox').close(); maybeStateVoice('protegendo'); remoteLoad(); };
 /* The chat uses the visible portion of the HOME frame, not its full layout height. */
 (() => {
   const root=document.documentElement;
