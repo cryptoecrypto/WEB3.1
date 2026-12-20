@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.8-todas-animacoes-parado-sem-choro-espelho-ligado">
+<meta name="baby-chat-version" content="v2026-12-20.9-so-chatbot-e-avatar-noticia-no-menu">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -227,7 +227,9 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 #babyMotionStatus,#babyChatVersion,.baby-feeling-note{display:none!important}
 /* Sensei 2026-12-20: poluicao visual fora — so avatar, conversa e escrever.
    NOTICIA/SKINS/sentimento/troca BABY-Bee ocultos da tela, funcoes no MENU. */
-.baby-feeling-bar,#babySkinsMenu,.assistant-switch{display:none!important}
+/* Sensei 2026-12-20: ocultar tudo, deixar so chatbot e avatar;
+   restante tudo dentro do MENU, inclusive NOTICIA fora da tela principal. */
+.baby-feeling-bar,#babySkinsMenu,.assistant-switch,#babyNewsBtn{display:none!important}
 .baby-feeling-bar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
 .baby-feeling-bar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .baby-feeling-bar .baby-feeling-note{font-size:12px;color:var(--muted)}
@@ -2629,7 +2631,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.8 todas as animacoes quando parado, choro so de verdade + espelho ligado');
+console.info('BABY chat v2026-12-20.9 so chatbot e avatar, noticia dentro do MENU');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
