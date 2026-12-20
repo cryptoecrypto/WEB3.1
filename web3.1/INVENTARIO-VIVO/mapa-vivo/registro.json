@@ -1,0 +1,252 @@
+{
+  "schema": "crypy.mapa-vivo.v1",
+  "version": "2026-12-20.1",
+  "updatedAt": "2026-12-20T14:20:00-03:00",
+  "coordinator": "NEXUS",
+  "rule": "recurso novo entra aqui antes de declarar sincronizado; estado provado só com evidência",
+  "officialCount": 50834415,
+  "resources": [
+    {
+      "id": "backend",
+      "name": "Backend Railway",
+      "owner": "NEXUS",
+      "place": "baby-site-auth-production.up.railway.app",
+      "state": "provado",
+      "evidence": "health 200 14:20",
+      "syncedWith": [
+        "BABY",
+        "chatbot",
+        "NANOBEE",
+        "CRYPY NEWS",
+        "LUCY"
+      ]
+    },
+    {
+      "id": "ia-baby",
+      "name": "IA do BABY (NVIDIA qwen/qwen4-35b-a3b)",
+      "owner": "BABY",
+      "place": "backend /api/ai/status",
+      "state": "provado",
+      "evidence": "configurada/testada; publicChat=false, login",
+      "syncedWith": [
+        "chatbot",
+        "13",
+        "NANOBEE"
+      ]
+    },
+    {
+      "id": "crypy-news",
+      "name": "CRYPY NEWS notícias+preços",
+      "owner": "BABY",
+      "place": "aba NOTÍCIA + /api/crypy-news",
+      "state": "provado",
+      "evidence": "4 fontes ok 17:20Z; painel #479",
+      "syncedWith": [
+        "chatbot",
+        "posts",
+        "TRADER"
+      ]
+    },
+    {
+      "id": "fontes",
+      "name": "Internet/fontes",
+      "owner": "BABY",
+      "place": "MENU Conhecimento e fontes",
+      "state": "provado",
+      "evidence": "/api/web/sources ok",
+      "syncedWith": [
+        "chatbot",
+        "NANOBEE"
+      ]
+    },
+    {
+      "id": "evolucao",
+      "name": "Evolução abelhas/nanoboots",
+      "owner": "Colmeia",
+      "place": "/api/hive/evolution",
+      "state": "provado-parcial",
+      "evidence": "rota viva; conta 50.834.415",
+      "syncedWith": [
+        "painel",
+        "HOME"
+      ]
+    },
+    {
+      "id": "lucy",
+      "name": "LUCY defesa",
+      "owner": "LUCY",
+      "place": "LUCY-DEFENDER + /api/lucy/*",
+      "state": "provado-parcial",
+      "evidence": "401 sem token = protegida",
+      "syncedWith": [
+        "backend",
+        "colmeia"
+      ]
+    },
+    {
+      "id": "nanobee",
+      "name": "NANOBEE pessoal 1/usuário",
+      "owner": "NANOBEE",
+      "place": "menu azul web3.1/NANOBEE/",
+      "state": "pendente-prova",
+      "evidence": "fundida; página nova 404 deploy; prova logada pendente",
+      "syncedWith": [
+        "BABY",
+        "usuários"
+      ]
+    },
+    {
+      "id": "elenco",
+      "name": "Elenco 18 identidades",
+      "owner": "BABY",
+      "place": "espelho/personas.json",
+      "state": "preparado-fila",
+      "evidence": "validado, aguarda publicação",
+      "syncedWith": [
+        "chatbot",
+        "13",
+        "LUCY",
+        "Bee",
+        "Rei"
+      ]
+    },
+    {
+      "id": "md",
+      "name": "80 arquivos .MD + ligação",
+      "owner": "BABY",
+      "place": "espelho/arquivos-md/",
+      "state": "preparado-fila",
+      "evidence": "índice+fetch sob demanda testado 14/14",
+      "syncedWith": [
+        "chatbot"
+      ]
+    },
+    {
+      "id": "animacoes",
+      "name": "Animações/digitando/RGB/sentimento",
+      "owner": "BABY",
+      "place": "chatbot dock",
+      "state": "provado-parcial",
+      "evidence": "servido v2026-12-20.7; ciclo parado v.8 na fila",
+      "syncedWith": [
+        "chatbot",
+        "usuários"
+      ]
+    },
+    {
+      "id": "voz",
+      "name": "Voz oficial+sem emoji",
+      "owner": "BABY",
+      "place": "chatbot estados",
+      "state": "fundido",
+      "evidence": "#480 main 1780492f",
+      "syncedWith": [
+        "chatbot"
+      ]
+    },
+    {
+      "id": "trader",
+      "name": "BABY TRADER curso+simulação",
+      "owner": "BABY+13",
+      "place": "web3.1/BABY-TRADER/",
+      "state": "fundido-nao-visivel",
+      "evidence": "#475 main; site 404 deploy",
+      "syncedWith": [
+        "13",
+        "nanoboots",
+        "CCG"
+      ]
+    },
+    {
+      "id": "ccg",
+      "name": "CCG moeda interna fictícia",
+      "owner": "Colmeia",
+      "place": "baby-trader/ccg",
+      "state": "preparado-fila",
+      "evidence": "ledger auditável testado",
+      "syncedWith": [
+        "TRADER",
+        "usuários"
+      ]
+    },
+    {
+      "id": "posts",
+      "name": "Post diário automático+foto oficial",
+      "owner": "BABY",
+      "place": "IG/FB/X 09:23",
+      "state": "provado",
+      "evidence": "20/12 publicado 3 redes",
+      "syncedWith": [
+        "CRYPY NEWS"
+      ]
+    },
+    {
+      "id": "museus",
+      "name": "Museus fotos",
+      "owner": "BABY",
+      "place": "HOME museus",
+      "state": "pendente-prova",
+      "evidence": "#400 fundida; prova visual pendente",
+      "syncedWith": [
+        "HOME"
+      ]
+    },
+    {
+      "id": "paineis",
+      "name": "Painéis NVIDIA/evolução",
+      "owner": "NEXUS",
+      "place": "configuração vermelha",
+      "state": "pendente-prova",
+      "evidence": "fundidos; 404 deploy em checagens",
+      "syncedWith": [
+        "HOME"
+      ]
+    },
+    {
+      "id": "skins",
+      "name": "SKINS+montador",
+      "owner": "BABY",
+      "place": "chatbot MENU",
+      "state": "fundido",
+      "evidence": "#468; Women aguarda cor Sensei",
+      "syncedWith": [
+        "chatbot",
+        "usuários"
+      ]
+    },
+    {
+      "id": "historico",
+      "name": "Histórico sincroniza",
+      "owner": "BABY",
+      "place": "chatbot",
+      "state": "fundido",
+      "evidence": "#472; cache aparelho pode atrasar",
+      "syncedWith": [
+        "chatbot",
+        "usuários"
+      ]
+    },
+    {
+      "id": "terabox",
+      "name": "TeraBox memória/API",
+      "owner": "Sensei",
+      "place": "conta logada",
+      "state": "pendente-externo",
+      "evidence": "pedido API enviado 20/12, aguarda resposta",
+      "syncedWith": [
+        "backup"
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle migração",
+      "owner": "NEXUS",
+      "place": "plano local",
+      "state": "pendente-sensei",
+      "evidence": "conta/região dele",
+      "syncedWith": [
+        "backend"
+      ]
+    }
+  ]
+}
