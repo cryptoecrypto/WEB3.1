@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b08">
-<meta name="baby-chat-version" content="v2026-12-20.5-menu-noticia-avatar-chat">
+<meta name="baby-chat-version" content="v2026-12-20.6-crypy-news-criptomoedas-ao-vivo">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -356,6 +356,42 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
 @media(prefers-reduced-motion:reduce){
  #babyDockAvatar .baby-stage::before,.bubble .type-caret,.typing .dots i{animation:none!important}
 }
+
+/* Sensei, 2026-12-20: painel Criptomoedas identico ao espaco, no CRYPY NEWS.
+   Verde neon/preto, qualidade zero celular, sem biblioteca nem imagem pesada. */
+#babyNewsDialog{background:#050805}
+.mkt-live{display:flex;align-items:center;gap:7px;font-size:12px;color:#9db8a8;margin:2px 0 6px}
+.mkt-live i{width:9px;height:9px;border-radius:50%;background:#2ee66b;flex:none}
+.mkt-live b{color:#cfe8d8;font-weight:700}
+.mkt-title{font-size:30px;font-weight:900;margin:0 0 4px;color:#fff;letter-spacing:-.02em}
+.mkt-sub{font-size:14px;color:#9db8a8;margin:0 0 14px;line-height:1.45}
+.mkt-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mkt-toggle{display:flex;border:1px solid #315942;border-radius:999px;overflow:hidden}
+.mkt-toggle button{min-height:44px;padding:8px 18px;border:0;background:#0b120d;color:#cfe8d8;font:inherit;font-weight:800;cursor:pointer}
+.mkt-toggle button[aria-pressed="true"]{background:#2ee66b;color:#04140a}
+.mkt-refresh{min-height:44px;padding:8px 18px;border:1px solid #315942;border-radius:999px;background:#0b120d;color:#cfe8d8;font:inherit;font-weight:800;cursor:pointer}
+.mkt-hero{border:1.5px solid #2ee66b;border-radius:18px;padding:18px;background:#07130b;margin:0 0 18px}
+.mkt-hero-top{display:flex;align-items:center;gap:14px}
+.mkt-ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;flex:none}
+.mkt-ico.sm{width:46px;height:46px;font-size:22px}
+.mkt-name{font-size:19px;font-weight:900;color:#fff}
+.mkt-name small{font-size:14px;color:#9db8a8;font-weight:700}
+.mkt-desc{font-size:13px;color:#9db8a8;margin-top:2px}
+.mkt-big{font-size:clamp(34px,9vw,46px);font-weight:900;color:#fff;margin:14px 0 8px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mkt-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#9db8a8}
+.mkt-stats .up{color:#ff5d5d}.mkt-stats .down{color:#ff5d5d}
+.mkt-stats .pos{color:#2ee66b}
+.mkt-more{color:#2ee66b;font-size:14px;margin-top:12px;font-weight:700}
+.mkt-all{font-size:20px;font-weight:900;color:#fff;margin:0 0 10px}
+.mkt-row{display:flex;align-items:center;gap:13px;border:1px solid #1e3327;border-radius:16px;padding:13px 14px;background:#070d09;margin:0 0 10px}
+.mkt-row .grow{flex:1;min-width:0}
+.mkt-row .mkt-name{font-size:16px}
+.mkt-row .mkt-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mkt-val{text-align:right;flex:none}
+.mkt-val b{display:block;font-size:16px;color:#fff}
+.mkt-val span{font-size:13px}
+.mkt-val .pos{color:#2ee66b}.mkt-val .neg{color:#ff5d5d}
+.mkt-note{font-size:12px;color:#9db8a8;margin:4px 0 10px}
 </style>
 </head>
 <body>
@@ -434,7 +470,22 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
       <div class="news-actions"><button id="babyNewsRefresh" type="button">Atualizar</button><button id="babyNewsClose" type="button">Fechar</button></div></div>
       <p id="babyNewsNote">Manchetes ao vivo do CRYPY NEWS, com fonte e link. Toque numa manchete para ler na fonte.</p>
       <div id="babyNewsScroll">
-        <div id="babyNewsPrices" aria-label="Preços ao vivo"></div>
+        <section id="babyNewsPrices" aria-label="Criptomoedas ao vivo">
+          <p class="mkt-live"><i aria-hidden="true"></i><span>Mercado ao vivo · <b>CoinGecko</b> · <span id="mktUpdated">carregando…</span></span></p>
+          <h3 class="mkt-title">Criptomoedas</h3>
+          <p class="mkt-sub">BTC, ETH, USDT, BNB, ICP e SHIB com preço ao vivo — e o Rei do CRYPY LAND no trono.</p>
+          <div class="mkt-tools">
+            <div class="mkt-toggle" role="group" aria-label="Moeda dos preços">
+              <button id="mktBrl" type="button" aria-pressed="true">R$ Real</button>
+              <button id="mktUsd" type="button" aria-pressed="false">US$ Dólar</button>
+            </div>
+            <button class="mkt-refresh" id="mktRefresh" type="button">↻ Atualizar preços</button>
+          </div>
+          <div id="mktHero"></div>
+          <h4 class="mkt-all">Todas as moedas</h4>
+          <div id="mktRows"></div>
+          <p class="mkt-note" id="mktNote">Relógio a cada segundo; preço novo busca no ritmo que a API gratuita aguenta, sem inventar número.</p>
+        </section>
         <div id="babyNewsList"></div>
         <p class="disclaimer">Informativo e educativo — nunca recomendação de investimento. Preços variam a todo momento; confira na fonte. Conhecimento que protege! 👶💚</p>
       </div>
@@ -2257,7 +2308,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.5 menu+noticia+avatar sempre animado+chat');
+console.info('BABY chat v2026-12-20.6 crypy-news criptomoedas ao vivo');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -2512,19 +2563,99 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
   const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}};
   const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
   let loading=false;
-  async function loadPrices(){
-    const coins=[['BTC','bitcoin'],['ETH','ethereum'],['USDT','tether'],['BNB','binancecoin'],['ICP','internet-computer'],['SHIB','shiba-inu']];
-    try{
-      const ids=coins.map(c=>c[1]).join(',');
-      const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd,brl&include_24hr_change=true',{signal:AbortSignal.timeout(10000)});
-      if(!r.ok)throw 0;const data=await r.json();
-      prices.innerHTML=coins.map(([name,id])=>{const d=data[id];if(!d)return'';
-        const chg=d.usd_24h_change||0;
-        const usdTxt=name==='SHIB'?Number(d.usd).toFixed(8):Number(d.usd).toLocaleString('en-US',{maximumFractionDigits:2});
-        const brlTxt=' · R$ '+Number(d.brl).toLocaleString('pt-BR',{maximumFractionDigits:name==='SHIB'?6:2});
-        return `<div class="price"><b>${name}</b><span>US$ ${usdTxt}${brlTxt}</span><br><span class="${chg>=0?'up':'down'}">${chg>=0?'▲':'▼'} ${Math.abs(chg).toFixed(2)}% 24h</span></div>`}).join('');
-    }catch{prices.innerHTML='<div class="price"><b>Preços</b><span>indisponíveis agora</span></div>'}
+  const COINS=[
+    {sym:'BTC',id:'bitcoin',name:'Bitcoin',desc:'O ouro digital',long:'O ouro digital — a primeira criptomoeda do mundo',ico:'₿',bg:'#f7931a'},
+    {sym:'ETH',id:'ethereum',name:'Ethereum',desc:'O computador mundial',long:'O computador mundial — contratos inteligentes e aplicativos descentralizados',ico:'Ξ',bg:'#627eea'},
+    {sym:'USDT',id:'tether',name:'Tether',desc:'A stablecoin',long:'A stablecoin — o dólar do mundo cripto',ico:'₮',bg:'#26a17b'},
+    {sym:'BNB',id:'binancecoin',name:'BNB',desc:'A moeda do ecossistema Binance',long:'A moeda do ecossistema Binance e da BNB Chain',ico:'◆',bg:'#f0b90b'},
+    {sym:'ICP',id:'internet-computer',name:'Internet Computer',desc:'A blockchain que quer hospedar a internet inteira',long:'A blockchain que quer hospedar a internet inteira',ico:'∞',bg:'#29abe2'},
+    {sym:'SHIB',id:'shiba-inu',name:'Shiba Inu',desc:'A moeda da comunidade',long:'A moeda da comunidade — o cachorrinho do mundo cripto',ico:'🐕',bg:'#ffa409'}];
+  let mktCur='brl',mktData=null,mktAt=0,mktBusy=false,mktTimer=0,mktClock=0;
+  const $=id=>document.getElementById(id);
+  const fmtMoney=(v,cur,sym)=>{
+    if(v==null||!isFinite(v))return'—';
+    const dec=sym==='SHIB'?(cur==='brl'?8:10):2;
+    return (cur==='brl'?'R$ ':'US$ ')+Number(v).toLocaleString(cur==='brl'?'pt-BR':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  };
+  const fmtPct=v=>(v==null||!isFinite(v))?'—':(v>=0?'▲ +':'▼ -')+Math.abs(v).toFixed(2).replace('.',',')+'%';
+  const fmtCap=(v,cur)=>{
+    if(v==null||!isFinite(v))return'—';
+    const tri=v/1e12,bi=v/1e9;
+    return (cur==='brl'?'R$ ':'US$ ')+(tri>=1?tri.toFixed(2).replace('.',',')+' tri':bi.toFixed(1).replace('.',',')+' bi');
+  };
+  function renderMarket(){
+    if(!mktData)return;
+    const cur=mktCur,btc=mktData.bitcoin||{};
+    const chg=btc[cur+'_24h_change'],chg7=btc[cur+'_7d_change'];
+    $('mktHero').innerHTML=
+      '<div class="mkt-hero"><div class="mkt-hero-top">'+
+      '<span class="mkt-ico" style="background:#f7931a" aria-hidden="true">₿</span>'+
+      '<span><span class="mkt-name">Bitcoin <small>BTC · #'+esc(btc.rank||1)+' do mundo</small></span>'+
+      '<span class="mkt-desc" style="display:block">O ouro digital</span></span></div>'+
+      '<div class="mkt-big">'+esc(fmtMoney(btc[cur],cur,'BTC'))+'</div>'+
+      '<div class="mkt-stats"><span>24h <b class="'+(chg>=0?'pos':'down')+'">'+esc(fmtPct(chg))+'</b></span>'+
+      (chg7!=null?'<span>7d <b class="'+(chg7>=0?'pos':'down')+'">'+esc(fmtPct(chg7))+'</b></span>':'')+
+      '<span>Mercado <b>'+esc(fmtCap(btc[cur+'_market_cap'],cur))+'</b></span></div>'+
+      '<div class="mkt-more">Toque para ver TUDO sobre o Bitcoin →</div></div>';
+    $('mktRows').innerHTML=COINS.map(c=>{
+      const d=mktData[c.id]||{},ch=d[cur+'_24h_change'];
+      return '<div class="mkt-row"><span class="mkt-ico sm" style="background:'+c.bg+'" aria-hidden="true">'+c.ico+'</span>'+
+      '<span class="grow"><span class="mkt-name">'+esc(c.name)+' <small>'+c.sym+(d.rank?' · #'+esc(d.rank):'')+'</small></span>'+
+      '<span class="mkt-desc" style="display:block">'+esc(c.long)+'</span></span>'+
+      '<span class="mkt-val"><b>'+esc(fmtMoney(d[cur],cur,c.sym))+'</b>'+
+      '<span class="'+(ch>=0?'pos':'neg')+'">'+esc(fmtPct(ch))+'</span></span></div>';
+    }).join('');
   }
+  function tickClock(){
+    const el=$('mktUpdated');if(!el)return;
+    const now=new Date();
+    const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),ss=String(now.getSeconds()).padStart(2,'0');
+    const age=mktAt?Math.max(0,Math.round((Date.now()-mktAt)/1000)):null;
+    el.textContent='relógio '+hh+':'+mm+':'+ss+(age==null?' · buscando preço…':' · preço de '+age+'s atrás');
+  }
+  async function loadPrices(force){
+    if(mktBusy)return;
+    if(!force&&mktAt&&Date.now()-mktAt<15000)return;
+    mktBusy=true;
+    try{
+      const ids=COINS.map(c=>c.id).join(',');
+      const get=async cur=>{
+        const r=await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency='+cur+'&ids='+ids+'&price_change_percentage=24h,7d',{signal:AbortSignal.timeout(10000)});
+        if(!r.ok)throw 0;return r.json();
+      };
+      const [brl,usd]=await Promise.all([get('brl'),get('usd')]);
+      const out={};
+      for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank};
+      for(const row of usd)Object.assign(out[row.id]||(out[row.id]={}),{usd:row.current_price,usd_24h_change:row.price_change_percentage_24h_in_currency,usd_7d_change:row.price_change_percentage_7d_in_currency,usd_market_cap:row.market_cap,rank:row.market_cap_rank});
+      mktData=out;mktAt=Date.now();
+      try{localStorage.setItem('crypy-mkt-cache',JSON.stringify({at:mktAt,data:out}))}catch(e){}
+      renderMarket();tickClock();
+      $('mktNote').textContent='Preço vivo da CoinGecko; busca nova a cada 20s para não bloquear a API gratuita. Relógio anda a cada segundo.';
+    }catch(e){
+      if(!mktData){
+        try{const c=JSON.parse(localStorage.getItem('crypy-mkt-cache')||'null');if(c&&c.data){mktData=c.data;mktAt=c.at;renderMarket()}}catch(_){}
+      }
+      $('mktNote').textContent=mktData?'API ocupada agora — mostrando o último preço real buscado, sem inventar.':'Preços indisponíveis agora — tenta atualizar daqui a pouco.';
+      tickClock();
+    }
+    mktBusy=false;
+  }
+  function setCur(cur){
+    mktCur=cur;
+    $('mktBrl').setAttribute('aria-pressed',String(cur==='brl'));
+    $('mktUsd').setAttribute('aria-pressed',String(cur==='usd'));
+    renderMarket();
+  }
+  $('mktBrl').addEventListener('click',()=>setCur('brl'));
+  $('mktUsd').addEventListener('click',()=>setCur('usd'));
+  $('mktRefresh').addEventListener('click',()=>loadPrices(true));
+  function startMarket(){
+    loadPrices();tickClock();
+    clearInterval(mktTimer);clearInterval(mktClock);
+    mktClock=setInterval(tickClock,1000);
+    mktTimer=setInterval(()=>{if(dlg.open&&!document.hidden)loadPrices()},20000);
+  }
+  function stopMarket(){clearInterval(mktTimer);clearInterval(mktClock);mktTimer=0;mktClock=0}
   async function loadNews(){
     if(loading)return;loading=true;note.textContent='Carregando manchetes ao vivo…';
     try{
@@ -2540,8 +2671,11 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
     }catch{note.textContent='Não consegui carregar as manchetes agora. Tenta atualizar.'}
     loading=false;
   }
-  function refresh(){loadPrices();loadNews()}
-  btn.addEventListener('click',()=>{dlg.showModal();refresh()});
+  function refresh(){loadPrices(true);loadNews()}
+  btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket()});
+  const menuBtn=document.getElementById('babyNewsFromMenu');
+  if(menuBtn)menuBtn.addEventListener('click',()=>setTimeout(startMarket,0));
+  dlg.addEventListener('close',stopMarket);
   document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
   document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
 })();
