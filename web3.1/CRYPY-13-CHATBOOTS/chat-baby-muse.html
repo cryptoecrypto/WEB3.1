@@ -250,6 +250,31 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 }
 .baby-short-view .hero p,.baby-short-view .chips{display:none}
 .baby-short-view .hero h1{font-size:18px}
+/* Sensei, 2026-12-20: menu dedicado SKINS — variações de cor/luz da roupa
+   e do palco; identidade oficial preservada, qualidade zero. */
+#babySkinsMenu{position:relative;justify-self:end;align-self:center;grid-column:3;grid-row:1}
+#babySkinsMenu>summary{list-style:none;cursor:pointer;display:grid;place-items:center;min-width:60px;min-height:44px;padding:0 10px;border-radius:10px;color:#eafff2;font-size:11px;font-weight:900;letter-spacing:.09em;border:1px solid var(--accent);background:var(--panel2)}
+#babySkinsMenu>summary::-webkit-details-marker{display:none}
+#babySkinsMenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:10;display:grid;gap:2px;width:min(260px,calc(100vw - 24px));max-height:65dvh;overflow:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 30px #0008}
+#babySkinsMenu:not([open])>nav{display:none}
+#babySkinsMenu>nav>button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;padding:8px 12px;border-radius:10px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer}
+#babySkinsMenu>nav>button:is(:hover,:focus-visible){background:var(--panel2)}
+#babySkinsMenu>nav>button[aria-pressed="true"]{background:var(--panel2);outline:1px solid var(--accent)}
+#babySkinsMenu>nav>button:disabled{opacity:.55;cursor:default}
+#babySkinsMenu .skin-dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #0009}
+#babySkinsMenu .skin-note{margin:6px 8px;font-size:12px;color:var(--muted)}
+body[data-skin="roupa-rgb"] #babyDockAvatar :is(.baby-hero,.baby-video){animation:babySkinRgb 6s linear infinite!important}
+@keyframes babySkinRgb{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+body[data-skin="esmeralda"] #babyDockAvatar :is(.baby-hero,.baby-video){filter:saturate(1.35) hue-rotate(-12deg)}
+body[data-skin="purple-black"] #babyDockAvatar :is(.baby-hero,.baby-video){filter:hue-rotate(105deg) saturate(1.15)}
+body[data-skin="yellow-cat"] #babyDockAvatar :is(.baby-hero,.baby-video){filter:hue-rotate(-72deg) saturate(1.25)}
+#babySkinsMenu .skin-builder{display:grid;gap:6px;margin-top:8px;padding:8px;border-top:1px solid var(--line)}
+#babySkinsMenu .skin-builder label{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;color:var(--text);font-size:13px}
+#babySkinsMenu .skin-builder input[type=color]{width:52px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:2px}
+#babySkinsMenu .skin-builder button{min-height:44px;border-radius:10px;border:1px solid var(--accent);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+body[data-skin="custom"] #babyDockAvatar .baby-stage::before{background:radial-gradient(closest-side,var(--skin-palco,#55d98b),transparent 70%)!important;display:block!important}
+body[data-skin="custom"] #babyDockAvatar :is(.baby-hero,.baby-video){border-color:var(--skin-roupa,#55d98b);box-shadow:0 24px 60px #000a,0 0 0 6px var(--skin-luzes,#00ff88)}
+body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.baby-video){animation:babySkinRgb 6s linear infinite!important}
 </style>
 </head>
 <body>
@@ -299,6 +324,10 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
           <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">Abrir chat completo</a>
           <a href="/home.html" target="_top">HOME da COLMEIA</a>
         </nav>
+      </details>
+      <details id="babySkinsMenu">
+        <summary aria-label="Skins do BABY" title="Skins do BABY">SKINS</summary>
+        <nav id="babySkinsList" aria-label="Skins do BABY"></nav>
       </details>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
@@ -452,13 +481,109 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, rgb:true, showCmds:true},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
   document.body.classList.toggle('rgb-off', !prefs.rgb);
   const bar = $('cmdBar'); if (bar) bar.hidden = !prefs.showCmds;
 }
+/* SKINS do BABY (Sensei, 2026-12-20): todas as existentes de verdade.
+   Women e os outros 8 temas ainda não têm nome/cor definidos por ele:
+   ficam nomeados como pendentes, sem cor inventada. */
+const BABY_SKINS=[
+ {id:'verde-neon',label:'Verde neon original',dot:'#55d98b',accent:'#55d98b',accent2:'#00ff88'},
+ {id:'roupa-rgb',label:'Roupa RGB',dot:'linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f)',accent:'#55d98b',accent2:'#00ff88'},
+ {id:'esmeralda',label:'Esmeralda',dot:'#17b978',accent:'#17b978',accent2:'#35e0a1'},
+ {id:'purple-black',label:'Purple and Black',dot:'#8b5cf6',accent:'#8b5cf6',accent2:'#c4b5fd'},
+ {id:'yellow-cat',label:'Yellow Cat',dot:'#f5c400',accent:'#f5c400',accent2:'#ffe16a'},
+ {id:'women',label:'Women — cor a definir pelo Sensei',dot:'#26362a',disabled:true}
+];
+function applySkin(id){
+ const skin=BABY_SKINS.find(s=>s.id===id&&!s.disabled)||BABY_SKINS[0];
+ prefs.skin=skin.id;document.body.dataset.skin=skin.id;
+ document.documentElement.style.setProperty('--accent',skin.accent);
+ document.documentElement.style.setProperty('--accent2',skin.accent2);
+ for(const b of document.querySelectorAll('#babySkinsList>button[data-skin]'))
+  b.setAttribute('aria-pressed',String(b.dataset.skin===skin.id));
+}
+(function buildSkins(){
+ const nav=$('babySkinsList');if(!nav)return;
+ for(const skin of BABY_SKINS){
+  const b=document.createElement('button');b.type='button';b.dataset.skin=skin.id;
+  b.disabled=!!skin.disabled;b.setAttribute('aria-pressed','false');
+  const dot=document.createElement('i');dot.className='skin-dot';dot.style.background=skin.dot;
+  b.append(dot,document.createTextNode(skin.label));
+  b.addEventListener('click',()=>{applySkin(skin.id);savePrefs();});
+  nav.append(b);
+ }
+ const note=document.createElement('p');note.className='skin-note';
+ note.textContent='Outros 8 temas da colmeia ainda sem nome/cor definidos pelo Sensei.';
+ nav.append(note);
+ applySkin(prefs.skin||'verde-neon');
+})();
+/* Montador de skin (Sensei, 2026-12-20): cada usuário monta a sua, SEM nome.
+   Uma skin personalizada por usuário, reaplicada automaticamente. Logado,
+   guarda no espaço privado dele; sem login, só neste aparelho. */
+function applyCustomSkin(c){
+ if(!c)return;
+ const root=document.documentElement.style;
+ root.setProperty('--skin-roupa',c.roupa);root.setProperty('--skin-luzes',c.luzes);
+ root.setProperty('--skin-palco',c.palco);
+ root.setProperty('--accent',c.luzes);root.setProperty('--accent2',c.luzes);
+ document.body.dataset.skin='custom';document.body.dataset.skinRgb=c.rgb?'on':'off';
+ prefs.skin='custom';prefs.customSkin=c;
+ for(const b of document.querySelectorAll('#babySkinsList>button[data-skin]'))
+  b.setAttribute('aria-pressed',String(b.dataset.skin==='custom'));
+}
+(function buildSkinBuilder(){
+ const nav=$('babySkinsList');if(!nav)return;
+ const mine=document.createElement('button');mine.type='button';mine.dataset.skin='custom';
+ mine.setAttribute('aria-pressed','false');
+ const dot=document.createElement('i');dot.className='skin-dot';
+ dot.style.background='conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)';
+ mine.append(dot,document.createTextNode('Minha skin'));
+ mine.addEventListener('click',()=>{if(prefs.customSkin){applyCustomSkin(prefs.customSkin);savePrefs();}});
+ nav.insertBefore(mine,nav.querySelector('.skin-note'));
+ const box=document.createElement('div');box.className='skin-builder';
+ const fields=[['roupa','Roupa / armadura','#101711'],['luzes','Luzes / hexágono','#00ff88'],['palco','Palco / fundo','#55d98b']];
+ const inputs={};
+ for(const [key,label,def] of fields){
+  const l=document.createElement('label');l.textContent=label;
+  const i=document.createElement('input');i.type='color';
+  i.value=prefs.customSkin?.[key]||def;i.setAttribute('aria-label',label);
+  inputs[key]=i;l.append(i);box.append(l);
+ }
+ const rgbLabel=document.createElement('label');rgbLabel.textContent='Brilho RGB';
+ const rgb=document.createElement('input');rgb.type='checkbox';rgb.checked=!!prefs.customSkin?.rgb;
+ rgbLabel.append(rgb);box.append(rgbLabel);
+ const current=()=>({roupa:inputs.roupa.value,luzes:inputs.luzes.value,palco:inputs.palco.value,rgb:rgb.checked});
+ for(const i of [...Object.values(inputs),rgb])
+  i.addEventListener('input',()=>applyCustomSkin(current()));
+ const save=document.createElement('button');save.type='button';save.textContent='Salvar minha skin';
+ save.addEventListener('click',async()=>{
+  const c=current();applyCustomSkin(c);savePrefs();
+  save.textContent='Skin salva ✓';
+  try{
+   if(member?.id)await api('/api/member/storage',{action:'set',key:'baby-skin',value:c,owner:member.id});
+  }catch{save.textContent='Salva neste aparelho';}
+  setTimeout(()=>{save.textContent='Salvar minha skin';},2500);
+ });
+ box.append(save);nav.append(box);
+ if(prefs.skin==='custom'&&prefs.customSkin)applyCustomSkin(prefs.customSkin);
+ $('babySkinsMenu')?.addEventListener('toggle',async e=>{
+  if(!e.target.open||!member?.id)return;
+  try{
+   const r=await api('/api/member/storage',{action:'get',key:'baby-skin'});
+   const c=r?.item?.value;
+   if(c&&JSON.stringify(c)!==JSON.stringify(prefs.customSkin)){
+    inputs.roupa.value=c.roupa;inputs.luzes.value=c.luzes;inputs.palco.value=c.palco;rgb.checked=!!c.rgb;
+    if(prefs.skin==='custom'){applyCustomSkin(c);savePrefs();}
+    else prefs.customSkin=c;
+   }
+  }catch{}
+ });
+})();
 /* markdown leve e seguro: escapa tudo primeiro, só gera strong/em/code/listas/
    títulos e links https — nunca HTML arbitrário da resposta */
 function mdToHtml(src) {
