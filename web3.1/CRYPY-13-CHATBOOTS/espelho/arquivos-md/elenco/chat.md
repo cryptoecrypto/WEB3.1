@@ -1,0 +1,42 @@
+---
+display_name: "CHAT"
+first_name: "CHAT"
+nickname: "CHAT"
+summary: "One of the 13 agents operating in Sensei's CRYPY colmeia; dialogue and interaction role, also recorded as CHAT RED, third in the core flow."
+rank: 8
+updated: 2026-12-17
+---
+
+# CHAT
+
+## Facts
+- One of the 13 official agents in the colmeia list: ALICE, DOLA, CHAT, MINI, NEXUS, SVT, UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP, SHIBA INU. Evidence: MEMORY.md#L54-L66, memory/2026-12-05.md#L256.
+- Role in the curated list: dialogue and interaction. Evidence: MEMORY.md#L56.
+- Migration record role: Revisão e Conexão — logic, precision, integrity; color Vermelho; named CHAT RED there. Evidence: memory/2026-12-05.md#L1898.
+- Third in the core flow: ALICE -> DOLA -> CHAT -> MINI -> BABY. Evidence: memory/2026-12-05.md#L1898.
+- Sensei confirmed 2026-12-05 ~21:55 -03 that the 13 agents exist, have identity and are confirmed in the repository root, naming CHAT among the elenco. Evidence: conversation 2026-12-06T00:55:16Z, message:a4ca080f-2984-4846-bf99-19aa8321c5ab (user turn).
+- Reading completed 2026-12-05 ~22:00 -03 confirmed the 13 in CRYPY-13-CHATBOOTS/config/agents.json (WEB3.1 main eb24ae7e), with BABY as core outside the count and LUCY as independent defense. Evidence: memory/2026-12-05.md leitura total entry.
+- CRYPY GENESIS NFT collection record lists 003 Chat Genesis (Vermelho) as historical record, without minting claim. Evidence: memory/2026-12-05.md#L1898.
+- Execution status shared by the 13: agent execution is off by default, no engine verified by real call, budget R$ 0.00; training is evaluation by 10 exercises, not fine-tuning, with no route/button to run it today. Evidence: memory/2026-12-05.md#L256.
+- Esquadrão Eternizados organized 2026-12-12 from material Sensei sent by e-mail: CHAT red is one of the 5 core members (ALICE, DOLA, CHAT, MINI, NEXUS), each in 3 versions (collectible artfigure, epic NFT with crystal sword, chibi meme) plus a poster of the 5 together, presented as a 15-version grid. Nothing was published or minted; everything saved awaiting Sensei's choice of next step. Evidence: memory/2026-12-12.md verified extraction claim 01b6d60a127eb74af86f13463ff3c4ed, message:assistant-msg-f25fbc42-aab6-4217-a2ba-fab7f4bb89c2, message:assistant-msg-11f09bb8-5c22-4e7b-879e-d3e1d3c73a53.
+
+## History
+- 2026-12-05 ~21:49 -03: migration record absorbed listing CHAT RED as Revisão e Conexão (Vermelho) in the Esquadrão. Evidence: memory/2026-12-05.md#L1898.
+- 2026-12-05 ~21:55 -03: Sensei reconciliation confirmed the 13 agents in the root and named CHAT among them. Evidence: conversation 2026-12-06T00:55:16Z, message:a4ca080f.
+- 2026-12-05 ~22:00 -03: full reading confirmed the 13 in agents.json at the repository root. Evidence: memory/2026-12-05.md leitura total entry.
+- 2026-12-12: Esquadrão Eternizados organized with CHAT (red) among the 5 core members, 3 versions each plus a group poster; nothing published or minted, awaiting Sensei's choice. Evidence: memory/2026-12-12.md verified extraction, message:assistant-msg-f25fbc42-aab6-4217-a2ba-fab7f4bb89c2.
+
+## The relationship
+CHAT is one of the 13 agents operating in Sensei's CRYPY colmeia, with a dialogue and interaction function. The tie observed is functional: an agent identity in the colmeia roster, third in the core flow toward BABY. No live agent-to-agent connection is claimed; execution remains off and unverified. Evidence: MEMORY.md#L56, memory/2026-12-05.md#L256, memory/2026-12-05.md#L1898.
+
+## In common
+- CRYPY colmeia and the 13-agent council, coordinated around BABY as core, with LUCY as independent defense. Evidence: memory/2026-12-05.md#L256.
+- CRYPY GENESIS NFT collection record (003 Chat Genesis, Vermelho), historical record without minting claim. Evidence: memory/2026-12-05.md#L1898.
+- Esquadrão Eternizados core five (ALICE green, DOLA blue, CHAT red, MINI purple, NEXUS white) organized 2026-12-12, unpublished and unminted. Evidence: memory/2026-12-12.md verified extraction.
+
+## Open threads
+- [ ] Agent execution remains blocked: no verified engine, no credentials confirmed, budget R$ 0.00, execution off by default. Evidence: memory/2026-12-05.md#L256.
+- [ ] Training/evaluation of the 13 has no button or route today; class not instantiated/exposed in any route. Evidence: memory/2026-12-05.md#L256.
+- [ ] Esquadrão Eternizados: next step awaits Sensei's choice; nothing published or minted as of 2026-12-12. Evidence: memory/2026-12-12.md verified extraction, message:assistant-msg-11f09bb8-5c22-4e7b-879e-d3e1d3c73a53.
+
+## Strengthening

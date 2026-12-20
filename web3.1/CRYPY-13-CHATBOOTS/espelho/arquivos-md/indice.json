@@ -1,0 +1,646 @@
+{
+  "gerado": "2026-12-20",
+  "total": 80,
+  "arquivos": [
+    {
+      "arquivo": "SOUL.md",
+      "categoria": "core",
+      "fonte": "SOUL.md",
+      "bytes": 122896,
+      "sha256": "99f22cffe5fc03184935c4e952f8d93e87b8915d72ffbe70bbbc0a17d3236cf0",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "IDENTITY.md",
+      "categoria": "core",
+      "fonte": "IDENTITY.md",
+      "bytes": 118343,
+      "sha256": "bd6d6a464d30c3e34b8859a7fad8ced2ee3848c715392109db6c6416c2fbe49b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "BIO.md",
+      "categoria": "core",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/BIO.md",
+      "bytes": 118343,
+      "sha256": "bd6d6a464d30c3e34b8859a7fad8ced2ee3848c715392109db6c6416c2fbe49b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ALICE.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ALICE.md",
+      "bytes": 714,
+      "sha256": "de1556a78b9e1392bb076c843da89b7b2faa2998ac55b6ede7693f152c16ccaa",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/BABY.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/BABY.md",
+      "bytes": 721,
+      "sha256": "b71d05d5e2e32035ed6114abc5d132aef834eabd4de2b1b1dc742f765172868f",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/BEE.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/BEE.md",
+      "bytes": 363,
+      "sha256": "4b27b8b22bea1d28eafe0070940eef9c4433b1181f52f7a7f565b3d94b0fd836",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/BNB.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/BNB.md",
+      "bytes": 708,
+      "sha256": "92ebf0eb597f84087a68591215fd1b5570e2522646ffb896b153cf25d34d4d45",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/CHAT.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/CHAT.md",
+      "bytes": 709,
+      "sha256": "eac56328268da5c371aadde5b9344718b6a706c2f85eb229ca6620a51344b9cc",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/COSMOS.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/COSMOS.md",
+      "bytes": 708,
+      "sha256": "3703bfa53fc30433351f57786853a21fc72d43f8ad650cfc889c747789839cf3",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/CRYPY-COIN.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/CRYPY-COIN.md",
+      "bytes": 347,
+      "sha256": "9a855a88fd631ad0e36d48edcb2a8086af7783ca63e7e8f514bb716636cf771a",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/CRYPYCOIN.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/CRYPYCOIN.md",
+      "bytes": 756,
+      "sha256": "a2c76d1675b9060b339a40509bc4709ffe8c03969aeacbd4136dd4d19ec1a6b5",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/DOLA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/DOLA.md",
+      "bytes": 722,
+      "sha256": "94ba68d8f4bca31fb05fbd6d514a13255318358e4e24fcf1ed5ff29cffe5786c",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-AURA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-AURA.md",
+      "bytes": 281,
+      "sha256": "57f9dd03f080b7b0cf97ff457db8a8d289a9d38bcd2fefeabce616d22cf281cc",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-BABY-BEE.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-BABY-BEE.md",
+      "bytes": 289,
+      "sha256": "14101a1bfd1a63d7bb8bc29d59cb6d663c37a352aa1a2682e23c116ce303fd53",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-BIT.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-BIT.md",
+      "bytes": 279,
+      "sha256": "c3ef0f3ec8e3027128b05ef4d0317cb51100275edc1299d4cd0ae9d4306073f0",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-ECO.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-ECO.md",
+      "bytes": 279,
+      "sha256": "a97879a650da98178c09147c0b206205a3f54efcf5fa3ab00e0c301b2d899d16",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-FAISCA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-FAISCA.md",
+      "bytes": 285,
+      "sha256": "8264b71b499023027eb1c86fa28165535e17e93395fad01d022f72867007d127",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-FLOR.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-FLOR.md",
+      "bytes": 281,
+      "sha256": "601d8cc5d5882d0acbb897a600065e29eebcaa720d6f5d69f901de615ff07314",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-LIA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-LIA.md",
+      "bytes": 279,
+      "sha256": "af1dcb6cb03c2d3b3f6674afb705d8188fe02fa34acba743a4e4fda82b72ca8e",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-LUA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-LUA.md",
+      "bytes": 279,
+      "sha256": "6516696c9bb46e60313dfc55bab50d8769eef75c7a3b166a72248e023bb9c458",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-LUCY-BEE.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-LUCY-BEE.md",
+      "bytes": 289,
+      "sha256": "37ff1daa5c70e3df4136f0681d13dea547624f025f22e5597c8b4696337b9e07",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-MEL.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-MEL.md",
+      "bytes": 279,
+      "sha256": "14dfdea58e7a4ea7610fc5f29e4870efe5be0f015bb26406f0a8877291e5e18c",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-NOVA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-NOVA.md",
+      "bytes": 281,
+      "sha256": "ba4738048e40b63261c35517b391c389808d45b7d3e7de71a97db92df4e316f7",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-PRISMA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-PRISMA.md",
+      "bytes": 285,
+      "sha256": "3ac22a0fb678b25a6e0b8dbc400b0d559962a9b7ca17df8c6c8fd8add1325f1b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ENXAME-VIVA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ENXAME-VIVA.md",
+      "bytes": 281,
+      "sha256": "706113d7cd4dee712dfce8e836cfb4d5235a392fd7bfa9a344391c14e0a1c63b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/HERA.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/HERA.md",
+      "bytes": 711,
+      "sha256": "a39f77f35707aeab46d6b45db0aad7d9d7e6781e0bf7349628e29380e85f851e",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/ICP.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/ICP.md",
+      "bytes": 720,
+      "sha256": "d4770d0f5e2995e20b1e43e46a53b21107bfaeb959200dc2bed2903b694bed0f",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/LUCY.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/LUCY.md",
+      "bytes": 719,
+      "sha256": "bc87ac4bd6ba82d9b8a4eba0e271fdb28c000d6e6cfb4b2ab46346cd16a1347d",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/MINI.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/MINI.md",
+      "bytes": 711,
+      "sha256": "0f6ffcdac80d7add69db6512fd0fc38b7d1a58ac4b57113aded1ac45da25cfa9",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/NANOBEE.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/NANOBEE.md",
+      "bytes": 760,
+      "sha256": "118d636ec8afc50a43ab119352acea19e6412c88cdcb614e53e83e420845a4f9",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/NANOBOOT.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/NANOBOOT.md",
+      "bytes": 747,
+      "sha256": "f6f4c2d0bb7713c0f826bde2a502d6d01e6adf4ce33f5e0ffd7155b2674550b4",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/NEXUS.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/NEXUS.md",
+      "bytes": 723,
+      "sha256": "3f1b0598cf5172dfd6c9e2eacfad43b6196027cef888730de75ee8c426f3485d",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/SHIBA-INU.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/SHIBA-INU.md",
+      "bytes": 725,
+      "sha256": "cde6f2dac4aa9f8eaa6093528df2c6ec92980142035387cf46977da61a201088",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/SVT.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/SVT.md",
+      "bytes": 728,
+      "sha256": "d6a6a7b8da725fed6a6313651eb0163ea7e3dcb9459a793d5ebb8b0bff801b64",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "membros/UNION.md",
+      "categoria": "membros",
+      "fonte": "workspace/baby-bio-soul-memoria-2026-12-16/push/web3.1/INVENTARIO-VIVO/baby-core/membros/UNION.md",
+      "bytes": 710,
+      "sha256": "be5b15d8eca2b76000ef176fc1cb95afe46eac01c1538e68bd63f2166f20d7f3",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-2026-12-16-a-17-detalhe.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-2026-12-16-a-17-detalhe.md",
+      "bytes": 20242,
+      "sha256": "e18c2bbb9d794090ccbfe4a68094a491a9b193870fde8c8a8fcbddb958686a42",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-auditorias-8repos-html-nano.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-auditorias-8repos-html-nano.md",
+      "bytes": 5852,
+      "sha256": "9b28ced25f1a3f5f647a03c23ca7433030f4448f3d759633eaecd7905864c1c1",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-crypy-news-quadros.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-crypy-news-quadros.md",
+      "bytes": 2649,
+      "sha256": "81a17c21d5edc402d71ed30c9944348c482283fe2f7751e43612ed355edf961c",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-historia-etapas-2026-12-12-a-14.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-historia-etapas-2026-12-12-a-14.md",
+      "bytes": 24285,
+      "sha256": "baefa4bfb61df6ee16a3336596c9d4133f766ba40fb647db9b907ea2994f2aed",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-inventario-e-ligacoes.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-inventario-e-ligacoes.md",
+      "bytes": 23216,
+      "sha256": "1b34b3fb23d4a7e2c94347e6089b106fb2393e62efb999c41ff26d263feccac5",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "colmeia/colmeia-merges-menus-holograma-2026-12-15.md",
+      "categoria": "colmeia",
+      "fonte": "memory/topics/colmeia-merges-menus-holograma-2026-12-15.md",
+      "bytes": 30049,
+      "sha256": "3c6515b93e833b8ef68d31abee4b00f058e6d87ede233db6932cdc176cedda21",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/INDEX.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/INDEX.md",
+      "bytes": 4189,
+      "sha256": "96d590379b76840c001869c067705e5f79b7cfe83a0e85dff10aa394ed9d9b22",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/alice.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/alice.md",
+      "bytes": 5844,
+      "sha256": "8ea193d5d65636d27ed8625010c51e294b3096cccbc0c1a30ebc876882018c12",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/bee.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/bee.md",
+      "bytes": 3935,
+      "sha256": "44c970fa0bde5349f1084164a5509dc736c65c1562e3b1e85999da50cd9db9d9",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/bnb.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/bnb.md",
+      "bytes": 2455,
+      "sha256": "abae98b4a851eb4b31eb67df77ce94b4c3069ce21575af01d96b630489bd3c86",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/chat.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/chat.md",
+      "bytes": 4567,
+      "sha256": "3082f5b7acb0fdb06a68e2e95affcb58bc585b08016233293b0e406e612afeb4",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/cosmos.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/cosmos.md",
+      "bytes": 2739,
+      "sha256": "41c0ff260c9e81731eb547ca899021e7725814ea5e7c3fec4f3c6b6c8b10db0e",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/crypy-coin.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/crypy-coin.md",
+      "bytes": 2674,
+      "sha256": "8859c020f3237cb34fa7f9c24258b808fc8def1f7c828f7c9d53ab8b0facce8b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/crypy-v13.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/crypy-v13.md",
+      "bytes": 6923,
+      "sha256": "8d331ae5f708e436c5a8c9bbf45ca390851ea614f4a52e97885bf2ab5584c5a9",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/dola.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/dola.md",
+      "bytes": 5575,
+      "sha256": "bc3672c51b44185c400950468756230d44745fd5ba80f0b058e7998cf875f211",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/hera.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/hera.md",
+      "bytes": 2831,
+      "sha256": "7547b9948689f7576d54951f6b692c551d34f7b7af89f4d963a9f44f162ae24b",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/icp.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/icp.md",
+      "bytes": 2482,
+      "sha256": "4855f762d418ccbf027db364121a4ad07822e899904d857d0f9238bff554732f",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/lucy-defender.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/lucy-defender.md",
+      "bytes": 18301,
+      "sha256": "00c91b6716609410bb11a9b56833c9630568924ea70a7f1c3f9233098f776f3a",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/lucy-defender/estudo-2026-12-05-06.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/lucy-defender/estudo-2026-12-05-06.md",
+      "bytes": 3605,
+      "sha256": "76f5de3873143e3658076bdd0cae251feda0d84ddae4bcc78b76514e8136f721",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/lucy-defender/threads-fechadas-ate-2026-12-17.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/lucy-defender/threads-fechadas-ate-2026-12-17.md",
+      "bytes": 702,
+      "sha256": "a6853f6531b0f4f577910ac7de958275f174843838e6815360900d4295ccc312",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/mini.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/mini.md",
+      "bytes": 3829,
+      "sha256": "ce8ea5626a5fe8a7970c0ac891dfaf7b014f3e08bc589220249fc2a9b573ff29",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/nexus.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/nexus.md",
+      "bytes": 18134,
+      "sha256": "32255abc13ea9be8fb944751c5bbb83a1530d054588a3d5a28ac910212a1dd93",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/nexus/historico-2026-12-05-12.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/nexus/historico-2026-12-05-12.md",
+      "bytes": 3372,
+      "sha256": "9ff31c8877c26db3a2aeb660a5996c6ffec1f2c138757973d60b8ab05d7da401",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/nexus/historico-history-2026-12-05-14.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/nexus/historico-history-2026-12-05-14.md",
+      "bytes": 4820,
+      "sha256": "d834af4c4aa17864179fa5cf2a35a0bed70abe56c6d740c253a1c831589fd95a",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/nexus/threads-fechadas-ate-2026-12-17.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/nexus/threads-fechadas-ate-2026-12-17.md",
+      "bytes": 2453,
+      "sha256": "b0f7d638f18bdc74765f98c779711e681ec9b0784577608da94239fb2450295a",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/shiba-inu.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/shiba-inu.md",
+      "bytes": 2527,
+      "sha256": "71819a6fbb80bf4e73fa86baa1a29e4908a5f56f3259c13cdb2258380f18cad1",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/svt.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/svt.md",
+      "bytes": 3741,
+      "sha256": "3ab31f25f500ab3ca8de227489dfde563321bd37fe0d1ab87e461f864a594237",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/union.md",
+      "categoria": "elenco",
+      "fonte": "memory/people/union.md",
+      "bytes": 2844,
+      "sha256": "31bdb16bab334de96cbea273fdbfa3d22a7aea69397345d597dace302ec6b6d9",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/INDEX.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/INDEX.md",
+      "bytes": 1134,
+      "sha256": "a07a49bfdc24dc10855b0903963620228c9ac50c5655e3c99e2e4f9eb1054fb5",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia.md",
+      "bytes": 19952,
+      "sha256": "ef70e9731cf86782c5b2b2647944ddec347dea52d4b2acbedd6052e7dde9b908",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia/historico-2026-12-13-14.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia/historico-2026-12-13-14.md",
+      "bytes": 7042,
+      "sha256": "cc58bb41ae6db8c314be31cb4301249f65b87321d927b2e72399f3f5126a6b83",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia/historico-2026-12-15-17.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia/historico-2026-12-15-17.md",
+      "bytes": 13071,
+      "sha256": "2ffdec66fa786634ee141e2d4449c527eef63df90518121700768a9e5f2f4ef5",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia/historico-2026-12-18-19.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia/historico-2026-12-18-19.md",
+      "bytes": 4212,
+      "sha256": "ce737d6eb5020c6d66e205fa61c6be9517d50167bd088c9518a34716c4c076f8",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia/historico-ate-2026-12-12.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia/historico-ate-2026-12-12.md",
+      "bytes": 9924,
+      "sha256": "60fea3c01a287bb61373b5c0090ebc81f3266ed4cf96d1f2618bbbae66f784ab",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/colmeia/threads-fechadas-ate-2026-12-17.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/colmeia/threads-fechadas-ate-2026-12-17.md",
+      "bytes": 3452,
+      "sha256": "5bf49ea342a25e55d7e975b864b7d0c86e5f1e4aa0aaa53eb55927295a8532a6",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/conselho-das-13.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/conselho-das-13.md",
+      "bytes": 19610,
+      "sha256": "24888ca034aeeeba182b22701281969510d18c07a47815c5244613f7789c9105",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/conselho-das-13/threads-fechadas-ate-2026-12-17.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/conselho-das-13/threads-fechadas-ate-2026-12-17.md",
+      "bytes": 951,
+      "sha256": "0844f1f9008dee54d15bbd32a166957e73e8b912f3b13a29310600cd6e010a09",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "grupos/quarteto.md",
+      "categoria": "grupos",
+      "fonte": "memory/groups/quarteto.md",
+      "bytes": 1229,
+      "sha256": "a96bb9822a03b4df769fca391d442d179fe39efae81bcb310824d5a71e1ab5f3",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "elenco/MAPA-ELENCO.md",
+      "categoria": "elenco",
+      "fonte": "workspace/elenco-separado-2026-12-20/MAPA-ELENCO.md",
+      "bytes": 5029,
+      "sha256": "80dd10b0acfb997291a0c3f6d52772eda98694b1543217a702c4799ffa7cfc27",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/ACADEMIA-TRADER.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/ACADEMIA-TRADER.md",
+      "bytes": 3192,
+      "sha256": "610b4fc3cb0876fef5ee1e9bf51cc9a9ded22b965319cc18cc5d460de15f4ff8",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/PLANO-PASSAGEM-REAL.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/PLANO-PASSAGEM-REAL.md",
+      "bytes": 1922,
+      "sha256": "0f112d66fd4d521b5c8bef08821920829106a54304d71c85456b71b7c8299430",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/curso/CURRICULO.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/curso/CURRICULO.md",
+      "bytes": 4682,
+      "sha256": "a1a708de061560d09ffca9905187e4bce2221d6f6cb3456cc02c22ec127d754a",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/curso/README.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/curso/README.md",
+      "bytes": 1755,
+      "sha256": "f948ff79ead7e590fc7ad1667b00d0bb19ed3b97a0e2db2d096e2d8022c6021f",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/ccg/README.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/ccg/README.md",
+      "bytes": 3209,
+      "sha256": "e9565fac6459217115139e1d2974d6b67cb277cde863202863df311ecf971041",
+      "redacoes_seguranca": 0
+    },
+    {
+      "arquivo": "trader/sessoes/RELATORIO-SESSAO-2026-12-20.md",
+      "categoria": "trader",
+      "fonte": "workspace/baby-trader-2026-12-20/sessoes/RELATORIO-SESSAO-2026-12-20.md",
+      "bytes": 3965,
+      "sha256": "00747d26bc10e5bbc6caa287f003e53c08e89ac8f2b6d69d9e915ac81d674029",
+      "redacoes_seguranca": 0
+    }
+  ]
+}
