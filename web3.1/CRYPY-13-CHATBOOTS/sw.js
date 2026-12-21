@@ -1,6 +1,6 @@
 // BABY app (PWA) — cache honesto: só a casca do app.
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
-const CACHE = 'baby-app-v2026-12-21.18';
+const CACHE = 'baby-app-v2026-12-21.19-calibracao';
 const SHELL = [
   './chat-baby-muse.html',
   './app/manifest.webmanifest',
