@@ -132,7 +132,9 @@
   /* ---------- animações do BABY, qualidade mínima ---------- */
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
-  if (reduced || saveData) return; /* fica o 👶 parado, sem baixar clipe */
+  // A HOME móvel já mantém os enxames e o painel; não some decodificação de vídeo.
+  var mobile = !!(window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches);
+  if (reduced || saveData || mobile) return; /* ícone clicável e arrastável, sem baixar clipe */
 
   var video = document.createElement('video');
   video.muted = true; video.loop = true; video.autoplay = true;
