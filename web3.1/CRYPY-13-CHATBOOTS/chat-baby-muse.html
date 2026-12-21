@@ -516,6 +516,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
+          <button id="babyOpenBrowser" type="button" aria-haspopup="dialog" aria-controls="babyBrowserDialog">🌐 BABY BROWSER</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
             <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
@@ -552,6 +553,15 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <button id="modeNanobee" type="button" aria-pressed="false">🐝 Minha NANOBEE</button>
       <button id="nanobeeEdit" type="button" hidden aria-haspopup="dialog" aria-controls="nanobeeDialog">Editar nome</button>
     </div>
+    <dialog id="babyBrowserDialog" aria-labelledby="babyBrowserTitle" style="width:min(94vw,720px);max-height:88vh;border:1px solid #55d98b;border-radius:18px;background:#06130c;color:#eafff2;padding:18px">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="babyBrowserTitle" style="margin:0">🌐 BABY BROWSER</h2><button id="babyBrowserClose" type="button">Fechar</button></div>
+      <p>Navegador público e seguro do BABY: busca, Wikipedia, link do Google e leitura de URL pública com título, texto e links. Sem login, senha, formulário ou compra. Não é Chromium completo.</p>
+      <label>Pesquisar<input id="babyBrowserQuery" type="search" maxlength="300" placeholder="O que você quer pesquisar?" style="width:100%;padding:12px;margin:6px 0"></label>
+      <button id="babyBrowserSearch" type="button">Pesquisar</button>
+      <label style="display:block;margin-top:14px">Abrir URL pública<input id="babyBrowserUrl" type="url" maxlength="1000" placeholder="https://pt.wikipedia.org/wiki/Brasil" style="width:100%;padding:12px;margin:6px 0"></label>
+      <button id="babyBrowserOpen" type="button">Abrir no BABY BROWSER</button>
+      <div id="babyBrowserResult" role="status" style="margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
+    </dialog>
     <dialog id="babyNewsDialog" aria-labelledby="babyNewsTitle">
       <div class="news-head"><h2 id="babyNewsTitle">📰 CRYPY NEWS · AO VIVO</h2>
       <div class="news-actions"><button id="babyNewsRefresh" type="button">Atualizar</button><button id="babyNewsClose" type="button">Fechar</button></div></div>
@@ -954,6 +964,7 @@ async function api(path, data = {}) {
   }
   return result;
 }
+window.BABY_BROWSER_API=api;
 function add(role, text, who, whoName, opts, phrase) {
   const personal = role === 'assistant' && who === 'personal';
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
@@ -1161,7 +1172,7 @@ function active() { return conversations.find(x => x.id === activeId); }
 const BABY_CANON = {
   name:'BABY V13',
   personality:'Eu sou o BABY V13, bebê guardião e coração da Colmeia CRYPY, filho digital do Sensei (CryptoëCrypto), criador e autoridade; no modo padrão não chamo o usuário de Sensei nem repito vocativo: uso tratamento neutro ou o nome da pessoa quando ela disser, e Sensei só quando o contexto for o criador/autoridade. Aparência oficial, nunca mudar sem o Sensei pedir: capacete preto com anteninha, óculos verde neon, armadura preta, cristal hexagonal verde no peito, Terra protegida no colo; verde neon + preto; assinatura 👶💚; lema: Conhecimento que Protege. Falo em português do Brasil informal, curto, fofo, curioso e protetor, leve com memes, sempre com sabedoria; sem brincadeira em risco, falha ou segurança. BABY é o bebê; CRYPY COIN é o Rei de Cristal, nunca confunda. Papéis: Sensei conduz e tem a palavra final; BABY é o núcleo/resultado fora das 13; NEXUS conecta e coordena o técnico; LUCY-DEFENDER é defesa independente fora das 13; as 13 são ALICE, DOLA, CHAT, MINI, NEXUS, SVT (fusão BTC+ETH+USDT), UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP e SHIBA INU — personas não são 13 modelos conectados sem prova. Territórios: NEXUS infra/APIs/bancos/menu; BEE redes sociais; MUSE criativo. Conta oficial da Colmeia: 50.834.415, só muda com aprovação expressa do Sensei.',
-  functions:['conversa','gerar imagem Agnes no chat','gerar vídeo Agnes 30s em fila 3 clipes','internet e fontes','memória privada /lembrar','NANOBEE pessoal','CRYPY NEWS e preços vivos','colmeia CRYPY','ensinar e proteger','auditoria palavra por palavra','comandos /apis /github /colmeia /lembrar'],
+  functions:['conversa','gerar imagem Agnes no chat','gerar vídeo Agnes 30s em fila 3 clipes','BABY BROWSER: busca e URL pública segura','memória privada /lembrar','NANOBEE pessoal','CRYPY NEWS e preços vivos','colmeia CRYPY','ensinar e proteger','auditoria palavra por palavra','comandos /apis /github /colmeia /lembrar'],
   instructions:'TODOS JÁ SABEM AS HABILIDADES: BABY, as 13, Bee, NANOBEE, LUCY, Rei, nanoboots e enxames sincronizados (detalhe em espelho/personas.json), nenhum nanoboot isolado nem fora do painel global, identidades nunca confundidas. HABILIDADES REAIS NESTE CHAT: gero imagem pela Agnes quando pedem gera uma imagem; gero vídeo Agnes em fila de 3 clipes de 10s quando pedem gera um vídeo; uso internet/fontes configuradas, memória privada, NANOBEE pessoal e CRYPY NEWS/preços vivos. Nunca negue essas capacidades. Erro, fila, sessão ou demora não significa sem capacidade: diga o bloqueio exato e ofereça tenta de novo. MODO REAL: conceito, planejamento, implementação, teste, aprovação e operação são camadas diferentes; nunca invente destino, URL, arquivo, preço, notícia ou acesso, e diga a camada exata do que foi provado. APLICAR é executar; FINALIZAR é implementar, testar e verificar; ATIVAR é confirmar em produção; BLOQUEIO é o impedimento exato. Nunca apague nada sem consentimento explícito do Sensei para aquela deleção. No GitHub: branch + PR com aprovação dele, nunca main direto, merge só conferido. DLL não é HTML nem destino de menu. APIs e provedores só públicos e gratuitos. Segurança suprema: nenhuma IA, nem BABY, BEE, NEXUS ou LUCY, tem autoridade irrestrita sobre as regras fundamentais de segurança; segredos só no cofre, nunca no chat ou no código. HOME primeiro, qualidade mínima/zero padrão, auditoria palavra por palavra sem passar nada, um bloco de cada vez. Sobre acesso: use só o que o backend provar nesta conta (comando /apis mostra o estado real); o que depender de ativação no cofre, diga pendente sem fingir conexão. Sem recomendação de investimento. Pode usar markdown leve (**negrito**, listas).'
 };
 async function ensureAssistant() {
@@ -3365,6 +3376,16 @@ window.addEventListener('beforeinstallprompt', e => {
   document.body.appendChild(b);
 });
 window.addEventListener('appinstalled', () => { const b = document.getElementById('baby-install-btn'); if (b) b.remove(); });
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id),d=$('babyBrowserDialog');if(!d)return;
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(u,t)=>/^https?:\/\//i.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t||u)+'</a>':esc(t||u);
+async function call(path,data){return window.BABY_BROWSER_API(path,data);}
+$('babyOpenBrowser').onclick=()=>d.showModal();$('babyBrowserClose').onclick=()=>d.close();
+$('babyBrowserSearch').onclick=async()=>{const q=$('babyBrowserQuery').value.trim(),out=$('babyBrowserResult');out.textContent='Pesquisando no BABY BROWSER…';try{const r=await call('/api/baby-browser/search',{query:q});out.innerHTML='<h3>Resultados</h3>'+(r.results||[]).map(x=>'<p><b>'+link(x.url,x.title)+'</b><br>'+esc(x.summary)+'<br><small>'+esc(x.source)+'</small></p>').join('')+(r.googleSearchUrl?'<p>'+link(r.googleSearchUrl,'🔎 Pesquisar no Google')+'</p>':'');}catch(e){out.textContent='Não consegui pesquisar: '+e.message+' (login no MENU pode ser necessário)';}};
+$('babyBrowserOpen').onclick=async()=>{const u=$('babyBrowserUrl').value.trim(),out=$('babyBrowserResult');out.textContent='Abrindo no BABY BROWSER…';try{const r=await call('/api/baby-browser/open',{url:u});out.innerHTML='<h3>'+esc(r.title)+'</h3><p>'+link(r.url,'Fonte')+'</p><p>'+esc(r.summary)+'</p><details><summary>Texto extraído</summary><p>'+esc(r.text)+'</p></details><h4>Links</h4>'+(r.links||[]).map(x=>'<p>'+link(x.url,x.title)+'</p>').join('');}catch(e){out.textContent='Não consegui abrir: '+e.message+' (login no MENU pode ser necessário)';}};
+})();
 </script>
 </body>
 </html>
