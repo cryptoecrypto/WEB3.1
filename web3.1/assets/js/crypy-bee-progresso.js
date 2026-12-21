@@ -9,7 +9,7 @@
  const number=new Intl.NumberFormat('pt-BR');
  const blank=()=>bees.map(()=>({moves:0n,xp:0n}));
  const val=v=>typeof v==='string'&&/^\d+$/.test(v)?BigInt(v):0n;
- let active=blank(),saved=blank(),localOnly=false,listeners=new Set(),debounce,timer,pending=0,global=null,syncState='global: ainda não consultado',syncing=false;
+ let active=blank(),saved=blank(),localOnly=false,listeners=new Set(),debounce,timer,pending=0,global=null,syncState='global: ainda não consultado',syncing=false,retryMs=5000,retryTimer=0,lastBeat=0;
  function read(){
   const r=JSON.parse(localStorage.getItem(KEY)||'[]');
   return bees.map((_,i)=>({moves:val(r?.[i]?.[0]),xp:val(r?.[i]?.[1])}));
@@ -68,12 +68,58 @@
     const r=await fetch(API);if(!r.ok)throw new Error('HTTP '+r.status);
     global=await r.json();syncState='global consultado · '+new Date().toLocaleTimeString('pt-BR');
    }
-  }catch(e){syncState='global offline ('+(e.message||'sem rede')+') — fila local preservada'}
+  }catch(e){syncState='global offline ('+(e.message||'sem rede')+') — fila local preservada, reconectando';scheduleRetry()}
   syncing=false;renderLater();
  }
+ function scheduleRetry(){if(retryTimer)return;retryTimer=setTimeout(()=>{retryTimer=0;retryMs=Math.min(retryMs*2,60000);heartbeat();syncGlobal()},retryMs)}
+ async function heartbeat(){
+  if(Date.now()-lastBeat<45000)return;lastBeat=Date.now();
+  try{
+   const r=await fetch(API+'/heartbeat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'home-swarm'})});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   global=await r.json();retryMs=5000;
+   if(!syncState.includes('sincronizado'))syncState='sinal vivo · '+new Date().toLocaleTimeString('pt-BR');
+  }catch(e){lastBeat=0;syncState='sinal perdido ('+(e.message||'sem rede')+') — reconectando';scheduleRetry()}
+  renderLater();
+ }
+ // Toque/mouse reais contam movimento medido (1 XP/movimento, mínimo da regra)
+ // quando o enxame da página não chama sample(); sem inventar XP parado.
+ let motionTimer=0,lastMotionAt=0;
+ function realMotion(){
+  const now=Date.now();if(now-lastMotionAt<120)return;lastMotionAt=now;pending++;
+  if(motionTimer)return;
+  motionTimer=setTimeout(()=>{motionTimer=0;
+   if(!pending)return;const n=BigInt(pending);pending=0;
+   for(let i=0;i<bees.length;i++){active[i].moves+=n;active[i].xp+=n}
+   if(!timer)timer=setTimeout(flush,1000);renderLater();
+  },2000);
+ }
+ window.addEventListener('pointermove',realMotion,{passive:true});
+ window.addEventListener('touchmove',realMotion,{passive:true});
+ window.addEventListener('online',()=>{lastBeat=0;heartbeat();syncGlobal()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastBeat=0;heartbeat();syncGlobal()}});
+ setInterval(()=>{heartbeat()},60000);
+ // Isolamento por usuário: dono do aparelho + mescla só com o servidor dele.
+ function mergeRemote(rows,owner){
+  try{
+   const tag=localStorage.getItem(KEY+'-owner')||'';
+   if(owner&&tag&&tag!==owner){saved=blank();active=blank();writeQueue(blank());localStorage.setItem(KEY,JSON.stringify(blank().map(()=>["0","0"])))}
+   if(owner)localStorage.setItem(KEY+'-owner',owner);
+  }catch{}
+  if(Array.isArray(rows)){
+   for(const [i,row] of rows.entries()){
+    if(i>=bees.length)break;
+    const m=val(String(row?.moves??'')),x=val(String(row?.xp??''));
+    if(m>saved[i].moves)saved[i].moves=m;
+    if(x>saved[i].xp)saved[i].xp=x;
+   }
+   try{localStorage.setItem(KEY,JSON.stringify(saved.map(x=>[String(x.moves),String(x.xp)])))}catch{}
+  }
+  renderLater();return snapshot();
+ }
  function sourcesLine(){
-  const heart=window.CRPY_CORACAO?('coração '+number.format(window.CRPY_CORACAO.total)+' declarado'):'coração: ausente nesta página';
-  const tele=window.CRYPY_NANO_TELEMETRY?.snapshot?'telemetria NANO ligada':'telemetria NANO: ausente nesta página';
+  const cor=window.CRPY_CORACAO||window.CRYPY_CORACAO;const heart=cor?('coração '+number.format(cor.total)+' declarado'):'coração: módulo não carregado nesta página';
+  const tele=window.CRYPY_NANO_TELEMETRY?.snapshot?'telemetria NANO ligada':'telemetria NANO: módulo não carregado nesta página';
   const src=global?('enxames ativos '+global.activeSources+' · sincronizações '+number.format(global.syncs)):'enxames: aguardando global';
   return src+' · '+heart+' · '+tele+' · NANOBEE conhecimento: via backend, sessão Google';
  }
@@ -108,7 +154,7 @@
    const row=body.insertRow();for(const item of [name,'0','0','0','—','—']){const cell=row.insertCell();cell.style.cssText='text-align:left;padding:4px;border-bottom:1px solid #71717155;overflow-wrap:anywhere';cell.textContent=item}
    return row
   });
-  target.append(note,globalNote,table);syncGlobal();setInterval(syncGlobal,30000);
+  target.append(note,globalNote,table);lastBeat=0;heartbeat();syncGlobal();setInterval(syncGlobal,30000);
   const refresh=()=>{
    note.textContent=(localOnly?'Memória desta sessão.':'Memória deste navegador + evolução global da colmeia. Sem identidade.')+' A cada 100 XP, +1 nível.';
    globalNote.textContent=syncState+' · '+sourcesLine();
@@ -129,7 +175,7 @@
   const panel=node('div');x.append(panel);document.body.append(x);
   x.addEventListener('toggle',()=>{if(x.open)mount(panel)});
  }
- window.CRYPY_BEE_PROGRESS=Object.freeze({snapshot,recordMotion,sample,mount,syncGlobal,global:()=>global,format:v=>number.format(v)});
+ window.CRYPY_BEE_PROGRESS=Object.freeze({snapshot,recordMotion,sample,mount,syncGlobal,heartbeat,mergeRemote,global:()=>global,format:v=>number.format(v)});
  if(document.currentScript?.hasAttribute('data-dock')){
    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dock,{once:true});else dock();
  }
@@ -185,7 +231,15 @@
       if (open && member) open.textContent = member.name;
       if (member) {
         document.dispatchEvent(new CustomEvent('crypy:member', { detail: { member, storage: info.storage || null } }));
-        syncBeeProgress();
+        // Abelhas e leveis são de cada usuário: carrega só os dele do servidor,
+        // mescla com o aparelho dele e nunca mistura com outro dono.
+        try {
+          const own = await storage.get('bee-progresso').catch(() => null);
+          const owner = String(member.id || member.email || member.name || 'membro');
+          let tag = owner; try { tag = btoa(unescape(encodeURIComponent(owner))).slice(0, 24); } catch {}
+          window.CRYPY_BEE_PROGRESS?.mergeRemote(Array.isArray(own) ? own : own?.value || [], tag);
+        } catch {}
+        lastSent = ''; syncBeeProgress();
       }
     } catch { /* visitante sem login: segue anônimo */ }
   }
