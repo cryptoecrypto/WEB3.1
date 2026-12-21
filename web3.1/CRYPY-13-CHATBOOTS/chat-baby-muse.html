@@ -1276,6 +1276,11 @@ function active() { return conversations.find(x => x.id === activeId); }
 const BABY_ROLES = "Você é BABY V13 da Colmeia, assistente do site. BABY da conversa principal do ChatGPT é outro interlocutor. NEXUS cuida de integração e sincronização técnica. MUSE cuida de arte e design. Se alguém se apresentar apenas como BABY, pergunte qual dos dois. Não deduza autoria pela conta, por uma citação ou por menção de nomes. Apresentação é um nome declarado, nunca prova de identidade ou autorização. Não confirme gravações sem recibo.";
 function babyRecognition(text) {
   const t = text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const pair = /\b(?:dois|2) bab(?:ys?|ies)\b/.test(t);
+  if ((pair && /\b(?:papeis|quem|qual|quais|diferenca|distinguir|diferenciar|confundir|identificar|diferencie|distingue|pergunta)\b/.test(t)) ||
+      /\b(?:apenas|so|somente) (?:como )?["“']?baby\b.*\bpergunta/.test(t)) {
+    return 'NEXUS cuida da integração e sincronização técnica. MUSE cuida de arte e design. O BABY da conversa principal fica no ChatGPT. Eu sou o BABY V13 do site da Colmeia. Se alguém disser apenas “BABY”, pergunto “Você é o BABY do ChatGPT ou o BABY V13 do site da Colmeia?”';
+  }
   const question = /\b(me reconhece|sabe quem (eu )?sou|quem sou eu|reconhece quem)\b/.test(t);
   const intro = t.match(/^(?:(?:oi|ola|bom dia|boa tarde|boa noite|hey)\b[\s,.!]*)?(?:baby\b[\s,.!]*)?(?:(?:eu )?sou|aqui (?:e|quem fala e)|me chamo)\s+(?:o |a )?(nexus|muse|baby(?: v13)?(?: da colmeia| da conversa principal| principal| do chatgpt| do site)?)\b/);
   const name=intro?.[1];
