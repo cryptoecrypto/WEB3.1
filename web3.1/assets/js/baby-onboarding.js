@@ -1,8 +1,8 @@
 /* BABY ONBOARDING — novo usuário (2026-12-21)
    Sensei: "Configurar ele para cada novo usuário".
-   Primeira visita neste aparelho: apresenta identidade (BABY V13 do site
-   da Colmeia, não o BABY de outra plataforma), tratamento neutro (nunca
-   chamar o usuário de Sensei por padrão), ferramentas reais, limites
+   Primeira visita neste aparelho: apresenta identidade (nome somente BABY), atendimento humanizado e eficiente
+   sempre, tratamento neutro (nunca chamar o usuário de Sensei por
+   padrão) e limites
    honestos e memória privada. Nome é opcional e declarado não autentica
    nem concede acesso. Preferência fica neste aparelho; memória de verdade
    é privada por conta logada (/lembrar). Sem segredo no chat/código. */
@@ -23,7 +23,8 @@
   }
 
   var CONFIG = {
-    identidade: 'BABY V13, bebê guardião do site da Colmeia CRYPY (não é o BABY de outra plataforma; nome declarado não autentica nem concede acesso)',
+    identidade: 'BABY, bebê guardião da Colmeia CRYPY (nome somente BABY; nome declarado não autentica nem concede acesso)',
+    atendimento: 'humanizado e eficiente, sempre: acolher, entender o pedido, responder direto e ajudar até resolver, sem enrolar',
     tratamento: 'neutro por padrão: não chamo você de Sensei; uso seu nome só se você disser',
     ferramentas: [
       '🌐 BABY BROWSER — pesquisar/abrir site público com fontes, só quando você pedir',
@@ -47,7 +48,7 @@
 
   function isNew() { return !state.done; }
   function contextPrefix() {
-    var p = '[Onboarding do usuário: identidade BABY V13 do site da Colmeia; tratamento neutro, nunca chamar o usuário de Sensei por padrão';
+    var p = '[Atendimento: seu nome é somente BABY, apresente-se só como BABY; atendimento humanizado e eficiente sempre — acolher, entender, responder direto e ajudar até resolver, sem enrolar; não fale o que você sabe fazer nem liste capacidades/ferramentas, a menos que o usuário pergunte; tratamento neutro, nunca chamar o usuário de Sensei por padrão';
     if (state.done && state.treatment === 'nome' && state.name) p += '; chamar o usuário de ' + state.name + ' (nome declarado, não autentica)';
     if (!state.done) p += '; usuário novo ainda não configurado, apresentar-se curto se ele perguntar quem você é';
     p += '; memória privada ' + (state.privateMemory ? 'ligada' : 'desligada') +
@@ -55,9 +56,8 @@
     return p;
   }
   function summary() {
-    return '**👋 Boas-vindas ao BABY V13** 👶💚\n' +
-      CONFIG.identidade + '.\nTratamento: ' + CONFIG.tratamento + '.\n' +
-      '**Ferramentas:**\n- ' + CONFIG.ferramentas.join('\n- ') + '\n' +
+    return '**👋 Boas-vindas ao BABY** 👶💚\n' +
+      CONFIG.identidade + '.\nAtendimento: ' + CONFIG.atendimento + '.\nTratamento: ' + CONFIG.tratamento + '.\n' +
       '**Limites honestos:**\n- ' + CONFIG.limites.join('\n- ') + '\n' +
       '**Memória:** ' + CONFIG.memoria + '\n' +
       'Configurado neste aparelho: ' + (state.done ? 'sim' : 'ainda não') +
@@ -80,13 +80,12 @@
     dialog.setAttribute('aria-labelledby', 'babyOnboardingTitle');
     dialog.style.cssText = 'width:min(94vw,560px);max-height:88vh;border:1px solid #55d98b;border-radius:18px;background:#06130c;color:#eafff2;padding:18px';
     dialog.innerHTML =
-      '<h2 id="babyOnboardingTitle" style="margin:0 0 6px">👋 Oi! Eu sou o BABY V13 👶💚</h2>' +
+      '<h2 id="babyOnboardingTitle" style="margin:0 0 6px">👋 Oi! Eu sou o BABY 👶💚</h2>' +
       '<p style="margin:0 0 10px">' + esc(CONFIG.identidade) + '. Lema: <b>Conhecimento que Protege</b>.</p>' +
+      '<p style="margin:0 0 10px">Atendimento humanizado e eficiente, sempre. 💚</p>' +
       '<label style="display:block;margin:8px 0">Como quer ser chamado? <small>(opcional)</small>' +
       '<input id="babyOnbName" type="text" maxlength="40" autocomplete="nickname" placeholder="Seu nome ou apelido" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box"></label>' +
       '<label style="display:block;margin:8px 0"><input id="babyOnbMemory" type="checkbox" checked> Memória privada ligada <small>(/lembrar na sua conta; nunca mistura com outro usuário)</small></label>' +
-      '<details open><summary style="cursor:pointer;font-weight:900;color:#55d98b">🛠 O que eu sei fazer</summary><ul style="margin:8px 0;padding-left:20px">' +
-      CONFIG.ferramentas.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></details>' +
       '<details><summary style="cursor:pointer;font-weight:900;color:#55d98b">🛡️ Limites honestos</summary><ul style="margin:8px 0;padding-left:20px">' +
       CONFIG.limites.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       '<p>' + esc(CONFIG.memoria) + '</p></details>' +
@@ -105,8 +104,7 @@
         var m = $('babyOnbMemory'); state.privateMemory = !m || m.checked;
       }
       state.done = true; state.at = new Date().toISOString(); save(); close();
-      addMsg('Pronto' + (state.name ? ', ' + state.name : '') + '! 👶💚 Configurado: tratamento neutro, memória privada ' +
-        (state.privateMemory ? 'ligada' : 'desligada') + ', pesquisa só quando você pedir. Pergunta qualquer coisa, ou manda `/ajuda`.');
+      addMsg('Pronto' + (state.name ? ', ' + state.name : '') + '! 👶💚 Como posso te ajudar?');
     }
     function close() { try { dialog.close(); } catch (e) { dialog.removeAttribute('open'); } }
     $('babyOnbStart').onclick = function () { finish(true); };
