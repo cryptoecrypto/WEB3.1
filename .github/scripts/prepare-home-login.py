@@ -455,6 +455,7 @@ if '--standalone' in sys.argv[3:]:
                 'data-anim-base="/web3.1/CRYPY-13-CHATBOOTS/baby-anim/" '
                 'data-chat-url="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" defer></script>')
     natal = '<script src="/web3.1/assets/js/crypy-natal.js?v=20261221-v40" defer></script>'
+    installer = '<script src="/web3.1/assets/js/baby-app-installer.js?v=20261221-v44" defer></script>'
     # Sensei 2026-12-21: Natal sem frase — cache novo fura o script antigo.
     data = data.replace('/web3.1/assets/js/crypy-natal.js"', '/web3.1/assets/js/crypy-natal.js?v=20261221-v40"')
     # Ícone flutuante sem fome (v37+) também precisa furar o cache antigo da HOME.
@@ -465,6 +466,12 @@ if '--standalone' in sys.argv[3:]:
         if '</body>' not in data:
             raise SystemExit('HOME sem </body> para o ícone flutuante do BABY.')
         data = data.replace('</body>', floating + '\n</body>', 1)
+    # Instalador do app dentro dos menus da HOME (Android/iPhone).
+    data = data.replace('/web3.1/assets/js/baby-app-installer.js"', '/web3.1/assets/js/baby-app-installer.js?v=20261221-v44"')
+    if 'baby-app-installer.js' not in data:
+        if '</body>' not in data:
+            raise SystemExit('HOME sem </body> para o instalador do app do BABY.')
+        data = data.replace('</body>', installer + '\n</body>', 1)
     ROOT.write_bytes(data.encode('utf-8'))
     print('Entrada simples publicada sem bloquear a abertura da HOME original.')
     sys.exit(0)
