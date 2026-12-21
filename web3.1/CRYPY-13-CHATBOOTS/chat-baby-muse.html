@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.41-contexto-oculto">
+<meta name="baby-chat-version" content="2026-12-21.42-nanobee-igual-muse">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1092,6 +1092,9 @@ function cleanVisibleUserText(text) {
 }
 function add(role, text, who, whoName, opts, phrase) {
   if (role === 'user') text = cleanVisibleUserText(text);
+  if (role === 'assistant' && who === undefined && typeof chatMode !== 'undefined' && chatMode === 'personal') {
+    who = 'personal'; if (!whoName && typeof personalName === 'function') whoName = personalName();
+  }
   const personal = role === 'assistant' && who === 'personal';
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (personal) { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.appendChild(badge); }
@@ -1105,10 +1108,10 @@ function add(role, text, who, whoName, opts, phrase) {
   else bubble.textContent = text;
   const phraseSlug = phrase || (typeof opts!=='undefined' && (typeof opts==='string' ? opts : (opts && opts.phrase)));
   const officialPhrase = role==='assistant' && !personal ? officialPhraseFor(text, phraseSlug) : null;
-  if(role==='assistant'&&!personal&&(voiceSupported||(officialPhrase&&referenceAudio))){
+  if(role==='assistant'&&(voiceSupported||(officialPhrase&&referenceAudio))){
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';
-    listen.setAttribute('aria-label', officialPhrase ? 'Ouvir fala oficial do BABY' : 'Ouvir resposta do BABY');
-    listen.onclick=()=>speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
+    listen.setAttribute('aria-label', officialPhrase ? 'Ouvir fala oficial do BABY' : (personal ? 'Ouvir resposta da NANOBEE' : 'Ouvir resposta do BABY'));
+    listen.onclick=()=>personal?speakBabyTTS(text,row):speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
   }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
@@ -1890,7 +1893,9 @@ function agnesToolContext(conv) {
   return '[Eventos reais recentes desta conversa (ferramentas do BABY):\n' + lines.join('\n') +
     '\nReconheça esses resultados/erros como seus; nunca negue imagem/vídeo/pesquisa já feita nem trate erro/fila/sessão/deploy como falta de capacidade.]\n';
 }
-async function agnesMediaReply(text, conv) {
+async function agnesMediaReply(text, conv, mode) {
+  const bee = mode === 'personal';
+  const sig = bee ? '🐝' : '👶💚';
   let t = String(text || '').trim();
   if (/^(?:baby[, ]*)?(?:tenta|tentar|tente)(?:\s+de\s+novo|\s+novamente|\s+outra\s+vez)?[.! ]*$/i.test(t)) {
     t = lastAgnesRequest || lastAgnesFromHistory(conv) || t;
@@ -1900,7 +1905,7 @@ async function agnesMediaReply(text, conv) {
   if (!img && !vid) return null;
   lastAgnesRequest = t;
   if (img) {
-    const prompt = (img[1] || '').trim() || 'BABY, bebê guardião de capacete preto com anteninha, óculos verde neon, armadura preta com hexágono de cristal verde no peito, segurando a Terra no colo, universo CRYPY';
+    const prompt = (img[1] || '').trim() || (bee ? 'NANOBEE, abelhinha bebê guardiã da Colmeia CRYPY, asas hexagonais iridescentes, favo de cristal verde brilhante' : 'BABY, bebê guardião de capacete preto com anteninha, óculos verde neon, armadura preta com hexágono de cristal verde no peito, segurando a Terra no colo, universo CRYPY');
     let r;
     try { r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '1:1' }); }
     catch (err) {
@@ -1910,9 +1915,9 @@ async function agnesMediaReply(text, conv) {
     }
     if (!r.url) throw new Error('Agnes não devolveu a imagem');
     return {tool:'agnes-image', prompt, urls:[r.url],
-      text:'Pronto! 👶💚🖼️ Gerei pra você (imagem gerada por IA, Agnes):\n\n![imagem gerada pelo BABY](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')'};
+      text:'Pronto! ' + sig + '🖼️ Gerei pra você (imagem gerada por IA, Agnes):\n\n![imagem gerada](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')'};
   }
-  const prompt = (vid[1] || '').trim() || 'BABY, bebê guardião de capacete preto e óculos verde neon segurando a Terra, colmeia CRYPY brilhando, câmera lenta';
+  const prompt = (vid[1] || '').trim() || (bee ? 'NANOBEE, abelhinha bebê da Colmeia CRYPY voando entre favos de cristal verde, câmera lenta' : 'BABY, bebê guardião de capacete preto e óculos verde neon segurando a Terra, colmeia CRYPY brilhando, câmera lenta');
   const job = await api('/api/media/agnes/video', { prompt, aspectRatio: '9:16' });
   // Fila Agnes cheia: o servidor repete com espera (até 8x); aqui espera junto.
   const deadline = Date.now() + 30 * 60 * 1000;
@@ -1925,16 +1930,16 @@ async function agnesMediaReply(text, conv) {
       const urls = (st.clips || []).map(c => c.url).filter(Boolean);
       const links = urls.map((u, i) => '- [Clipe ' + (i + 1) + ' de 10s](' + u + ')').join('\n');
       if (st.state === 'partial') return {tool:'agnes-video', prompt, urls,
-        text:'Fila Agnes encheu no meio 👶💚🎬 mas não perdi o que já gerou — clipe(s) real(is) de 10s:\n' + links + '\n\nDiz “tenta de novo” que eu completo os 30s quando a fila liberar.'};
+        text:'Fila Agnes encheu no meio ' + sig + '🎬 mas não perdi o que já gerou — clipe(s) real(is) de 10s:\n' + links + '\n\nDiz “tenta de novo” que eu completo os 30s quando a fila liberar.'};
       return {tool:'agnes-video', prompt, urls,
-        text:'Pronto! 👶💚🎬 Vídeo de 30s gerado por IA (Agnes, 3 clipes de 10s):\n' + links + (st.stitched ? '' : '\n\nJunção num MP4 único ainda não roda neste servidor — os 3 clipes reais estão aí, em ordem.')};
+        text:'Pronto! ' + sig + '🎬 Vídeo de 30s gerado por IA (Agnes, 3 clipes de 10s):\n' + links + (st.stitched ? '' : '\n\nJunção num MP4 único ainda não roda neste servidor — os 3 clipes reais estão aí, em ordem.')};
     }
     if (st.state === 'failed') {
       // Reserva grátis honesta: imagem Agnes da mesma cena, nomeada como reserva.
       try {
         const r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '9:16' });
         if (r.url) return {tool:'agnes-video-fallback-image', prompt, urls:[r.url],
-          text:'Fila de vídeo Agnes cheia mesmo tentando de novo 👶💚 Não fingi vídeo: gerei a imagem grátis da mesma cena como reserva (imagem gerada por IA, Agnes):\n\n![reserva da cena](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')\n\nDiz “tenta de novo” em alguns minutos que eu tento o vídeo outra vez.'};
+          text:'Fila de vídeo Agnes cheia mesmo tentando de novo ' + sig + ' Não fingi vídeo: gerei a imagem grátis da mesma cena como reserva (imagem gerada por IA, Agnes):\n\n![reserva da cena](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')\n\nDiz “tenta de novo” em alguns minutos que eu tento o vídeo outra vez.'};
       } catch {}
       throw new Error(st.error || 'vídeo falhou');
     }
@@ -1948,8 +1953,8 @@ async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   /* público final: /config e /ajuda funcionam sem login (preferências do aparelho) */
-  if (chatMode === 'baby' && /^\/velocidade(?:\s|$)/i.test(text)) { add('assistant', window.BABY_SPEED ? window.BABY_SPEED.report() : 'Velocidade ainda carregando 👶💚 tenta de novo em um instante.'); return; }
-  if (chatMode === 'baby' && /^\/(?:config|ajuda|13|agente|modo|exportar|resumir|raciocinio)(?:\s|$)/i.test(text)) {
+  if (/^\/velocidade(?:\s|$)/i.test(text)) { add('assistant', window.BABY_SPEED ? window.BABY_SPEED.report() : 'Velocidade ainda carregando 👶💚 tenta de novo em um instante.'); return; }
+  if (/^\/(?:config|ajuda|13|agente|modo|exportar|resumir|raciocinio)(?:\s|$)/i.test(text)) {
     try { if (window.BABY_RACIOCINIO && window.BABY_RACIOCINIO.command(text)) return; if (window.BABY_13_MIX && window.BABY_13_MIX.command(text)) return; if (/^\/config/i.test(text)) babyConfigCommand(text); else await localCommand(text); }
     catch(err) { add('assistant','Opa 👶💚 '+friendlyErr(err)+'.'); }
     return; }
@@ -1960,7 +1965,7 @@ async function send(text) {
     return; }
   const mode = chatMode;
   if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
-  if (mode === 'baby' && /^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|(?:lembrar|mem[oó]ria)(?:\s|$)|ajuda$|config(?:\s|$))/i.test(text)) {
+  if (/^\/(?:apis$|gmail(?:\s|$)|github$|colmeia$|(?:lembrar|mem[oó]ria)(?:\s|$)|ajuda$|config(?:\s|$))/i.test(text)) {
     busy=true;
     try {
       if (/^\/(?:apis$|gmail(?:\s|$))/i.test(text)) await privateTool(text);
@@ -1997,10 +2002,10 @@ async function send(text) {
        Erro de mercado/espelho vira fallback; erro de mídia só aparece
        se ela for a resposta escolhida. */
     const idPromise = mode === 'personal' ? Promise.resolve(personalAssistant.id) : ensureAssistant();
-    const mediaPromise = mode === 'baby' ? agnesMediaReply(text, c) : Promise.resolve(null);
-    const marketPromise = (mode === 'baby' && window.crypyMarketAnswer)
+    const mediaPromise = agnesMediaReply(text, c, mode);
+    const marketPromise = window.crypyMarketAnswer
       ? Promise.resolve().then(() => window.crypyMarketAnswer(text)).catch(() => null) : Promise.resolve(null);
-    const espelhoPromise = (mode === 'baby' && window.BABY_ESPELHO)
+    const espelhoPromise = window.BABY_ESPELHO
       ? Promise.resolve().then(() => window.BABY_ESPELHO.messageFor(text)).catch(() => text) : Promise.resolve(text);
     const [id, mediaSettled, marketCandidate, espelhoCandidate] = await Promise.all([
       idPromise, mediaPromise.then(v => ({v}), e => ({e})), marketPromise, espelhoPromise]);
@@ -2008,15 +2013,29 @@ async function send(text) {
     if (g !== generation) return;
     if (mediaSettled.e) throw mediaSettled.e;
     const mediaResult = mediaSettled.v;
-    const capabilityReply = !mediaResult && mode === 'baby' && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text)) ? 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, gerencio o Feed CRYPY com posts/imagens/vídeos/notícias com fonte e aprovação, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.' : null;
+    const capabilityReply = !mediaResult && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text))
+      ? (mode === 'personal'
+        ? 'Sei sim — e sei que sei! 🐝 Sou sua NANOBEE pessoal, com as mesmas ferramentas do BABY: gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER quando você pedir, memória privada e permanente, arquivos, voz, CRYPY NEWS/preços quando pedir, 13 MIX, Academy e comandos (/ajuda lista tudo). Pesquisa só quando você solicitar — conversa normal eu respondo conversando. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.'
+        : 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, gerencio o Feed CRYPY com posts/imagens/vídeos/notícias com fonte e aprovação, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.')
+      : null;
     const recognitionReply = (!mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply;
     if (g !== generation) return;
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
     const marketReply = mediaReply || marketCandidate;
     if (g !== generation) return;
-    let espelhoText = agnesToolContext(c) + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + (mode === 'baby' && !marketReply ? espelhoCandidate : text);
-    const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
-      ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
+    const baseText = !marketReply ? espelhoCandidate : text;
+    let espelhoText;
+    if (mode === 'personal') {
+      const ctx = '[Você é a NANOBEE pessoal deste usuário, bot dele na Colmeia CRYPY, inteligência compartilhada com o BABY e as mesmas ferramentas: imagem/vídeo Agnes, BABY BROWSER, memória, arquivos, voz, CRYPY NEWS/preços, 13 MIX, Academy. Você NÃO é o BABY nem o Sensei; nunca se apresente como eles nem assine 👶. Pesquisa/notícia/preço só quando o usuário solicitar; conversa normal responda conversando. MODO REAL: nunca invente fato, preço, URL ou acesso; erro/fila/sessão é bloqueio exato, nunca falta de habilidade.]\n'
+        + agnesToolContext(c)
+        + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '')
+        + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
+        + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
+      espelhoText = ctx.slice(0, Math.max(0, 7600 - baseText.length)) + baseText;
+    } else {
+      espelhoText = agnesToolContext(c) + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
+    }
+    const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     let reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
     if (!marketReply && !mediaReply && window.BABY_RACIOCINIO) reply = window.BABY_RACIOCINIO.verify(reply, text);
@@ -2030,8 +2049,9 @@ async function send(text) {
     if(row) await typeReply(row, reply);
     if(row){setChatMotion(mood,7000);if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:mood==='sad'||mood==='error'?-3:4,xp:1});}
     clearTimeout(thinkVoiceTimer);
-    if (row && mode === 'baby' && $('babyVoiceAuto').checked && !document.hidden) {
-      if (!(mood === 'milestone' && maybeStateVoice('consegui', row, () => speakBaby(reply,row)))) speakBaby(reply,row);
+    if (row && $('babyVoiceAuto').checked && !document.hidden) {
+      if (mode === 'personal') speakBabyTTS(reply,row);
+      else if (!(mood === 'milestone' && maybeStateVoice('consegui', row, () => speakBaby(reply,row)))) speakBaby(reply,row);
     }
   } catch (err) {
     if (g !== generation) return;
@@ -2042,7 +2062,7 @@ async function send(text) {
     const errText = mode === 'personal'
       ? 'Opa, ' + personalName() + ' falhou agora 🐝 ' + friendlyErr(err) + '.'
       : 'Opa, minha anteninha falhou agora 👶💚 ' + friendlyErr(err) + '. Confirme o status do histórico antes de reenviar.';
-    const agnesKind = mode === 'baby' ? (agnesRequestKind(text) || (/^(?:baby[, ]*)?(?:tenta|tentar|tente)/i.test(text) ? agnesRequestKind(lastAgnesRequest || lastAgnesFromHistory(c)) : null)) : null;
+    const agnesKind = agnesRequestKind(text) || (/^(?:baby[, ]*)?(?:tenta|tentar|tente)/i.test(text) ? agnesRequestKind(lastAgnesRequest || lastAgnesFromHistory(c)) : null);
     c.messages.push({role:'assistant',content:errText,emotion:'error',who:mode,...(agnesKind ? {tool:'agnes-error',request:agnesKind} : {}),...(mode === 'personal' ? {name:personalName()} : {})});
     add('assistant', errText, mode, mode === 'personal' ? personalName() : undefined);
     if (mode === 'baby') maybeStateVoice('erro');
@@ -3712,7 +3732,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     if(wantNews&&(!newsItems.length||Date.now()-newsAt>120000))await loadNews();
     if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre o CRYPY NEWS.';
     const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
-    let out='**Mercado ao vivo** 👶💚📰\n';
+    let out='**Mercado ao vivo** '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚')+'📰\n';
     if(mktData){
       out+=COINS.map(c=>{const d=mktData[c.id]||{};
         return '- **'+c.sym+'** '+fmtMoney(d.brl,'brl',c.sym)+' · '+fmtMoney(d.usd,'usd',c.sym)+' · 24h '+fmtPct(d.brl_24h_change);
@@ -3724,7 +3744,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
         return '- '+(url?'['+String(it.title||'').replace(/[\[\]]/g,'')+']('+url+')':String(it.title||''))+' ('+(it.source||'fonte')+', '+fmtDate(it.publishedAt)+')';
       }).join('\n')+'\n';
     }
-    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
+    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚');
     return out;
   };
   function refresh(){loadPrices(true);loadChart(true);loadNews(true)}
@@ -3795,7 +3815,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20261221-v40" defer></script>
-<script src="../assets/js/baby-ia-real.js?v=20261221-v41-oculto" defer></script>
+<script src="../assets/js/baby-ia-real.js?v=20261221-v42-nanobee" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-raciocinio.js?v=20261221-v37" defer></script>
