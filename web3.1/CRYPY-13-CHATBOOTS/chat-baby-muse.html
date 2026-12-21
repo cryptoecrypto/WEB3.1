@@ -723,7 +723,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
     <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 37 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
-      <p id="babyGalleryNote">37 animações numeradas de 1 a 37. O avatar é sincronizado com a conversa, o sentimento e a digitação — nada aleatório. Toque num clipe para tocar com som ou pausar.</p>
+      <p id="babyGalleryNote">36 animações numeradas de 1 a 36, todas ativas. Sem doente e sem fome. O avatar é sincronizado com a conversa: cada sentimento tem sua animação, e processando é só digitando. Toque num clipe para tocar com som ou pausar.</p>
       <div id="babyGalleryModalMount"></div>
     </dialog>
     <section id="babyGalleryHome" hidden aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
@@ -1139,7 +1139,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.51-avatar-sincronizado';
+const BABY_CHAT_VERSION = '2026-12-21.52-sem-doente-fome';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -2994,7 +2994,7 @@ document.addEventListener('click', e => {
 }, true);
 
 /* animações do BABY: 32 no total, qualidade zero, carregam lazy uma por vez */
-const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}, {"slug": "apresentador", "label": "Apresentador CRYPY NEWS", "bytes": 47875}, {"slug": "radio", "label": "Rádio do BABY", "bytes": 26117}, {"slug": "noticias", "label": "Notícias ao vivo", "bytes": 28470}, {"slug": "enxame", "label": "Enxame no estúdio", "bytes": 85709}, {"slug": "enxame-mecanico", "label": "Enxame mecânico", "bytes": 63523}, {"slug": "estudio", "label": "Estúdio CRYPY NEWS", "bytes": 57882}, {"slug": "guardiao", "label": "Guardião", "bytes": 43237}, {"slug": "natal-apresentador", "label": "Natal apresentador 🎄", "bytes": 110511}, {"slug": "natal-guardiao", "label": "Natal guardião 🎄", "bytes": 81844}, {"slug": "natal-enxame", "label": "Natal enxame 🎄", "bytes": 140673}, {"slug": "natal-radio", "label": "Natal rádio 🎄", "bytes": 59525}, {"slug": "baby-mecanico", "label": "BABY mecânico 🔧", "bytes": 96417}, {"slug": "baby-terra", "label": "BABY Terra 🌍", "bytes": 103984}, {"slug": "home-orbita", "label": "Órbita 🪐", "bytes": 124871}, {"slug": "home-pulso", "label": "Pulso 💚", "bytes": 74713}, {"slug": "home-onda", "label": "Onda 🌊", "bytes": 82089}, {"slug": "home-estrela", "label": "Estrela ⭐", "bytes": 66316}, {"slug": "home-luz", "label": "Luz ✨", "bytes": 99122}, {"slug": "home-zoom", "label": "Zoom 🔍", "bytes": 51263}]; /* Sensei 2026-12-21: todas as animações do avatar também no chat — galeria manual e avatar sincronizado com conversa, sentimento e digitação, sem aleatória. Bee continua só na NANOBEE, fora daqui. */
+const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}, {"slug": "apresentador", "label": "Apresentador CRYPY NEWS", "bytes": 47875}, {"slug": "radio", "label": "Rádio do BABY", "bytes": 26117}, {"slug": "noticias", "label": "Notícias ao vivo", "bytes": 28470}, {"slug": "enxame", "label": "Enxame no estúdio", "bytes": 85709}, {"slug": "enxame-mecanico", "label": "Enxame mecânico", "bytes": 63523}, {"slug": "estudio", "label": "Estúdio CRYPY NEWS", "bytes": 57882}, {"slug": "guardiao", "label": "Guardião", "bytes": 43237}, {"slug": "natal-apresentador", "label": "Natal apresentador 🎄", "bytes": 110511}, {"slug": "natal-guardiao", "label": "Natal guardião 🎄", "bytes": 81844}, {"slug": "natal-enxame", "label": "Natal enxame 🎄", "bytes": 140673}, {"slug": "natal-radio", "label": "Natal rádio 🎄", "bytes": 59525}, {"slug": "baby-mecanico", "label": "BABY mecânico 🔧", "bytes": 96417}, {"slug": "baby-terra", "label": "BABY Terra 🌍", "bytes": 103984}, {"slug": "home-orbita", "label": "Órbita 🪐", "bytes": 124871}, {"slug": "home-pulso", "label": "Pulso 💚", "bytes": 74713}, {"slug": "home-onda", "label": "Onda 🌊", "bytes": 82089}, {"slug": "home-estrela", "label": "Estrela ⭐", "bytes": 66316}, {"slug": "home-luz", "label": "Luz ✨", "bytes": 99122}, {"slug": "home-zoom", "label": "Zoom 🔍", "bytes": 51263}]; /* Sensei 2026-12-21: todas as animações do avatar também no chat — galeria manual e avatar sincronizado com a conversa: cada sentimento tem sua animação, processando só digitando, sem aleatória. Doente e fome fora do uso por ordem do Sensei (arquivos preservados). Bee continua só na NANOBEE, fora daqui. */
 const allowedAnims = new Set([...ANIMS.map(a=>a.slug),'bee-nanobee']) /* Bee só na NANOBEE (Sensei 2026-12-21): fora da galeria e do avatar do BABY */, clipSources = new Map();
 function loadAnim(slug) {
   if (!allowedAnims.has(slug)) return Promise.reject(Error('Clipe indisponível'));
@@ -3020,18 +3020,21 @@ const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
 // Only known states/clips. A reply can express a tone; it does not prove that an AI feels it.
 const chatMotion={
- idle:['avatar-idle','Pronto'], listening:['avatar-waking','Ouvindo… 👂'], working:['avatar-working','Pensando…'],
+ idle:['avatar-idle','Pronto'], listening:['avatar-waking','Ouvindo… 👂'], working:['avatar-working','Digitando…'],
  reply:['avatar-making','Respondeu'], happy:['tamagotchi-feliz','Alegre'],
  sad:['tamagotchi-triste','Triste'], surprised:['avatar-waking','Surpresa'],
  milestone:['avatar-milestone','Comemorando'], waking:['avatar-waking','Bem-vindo'],
  eating:['tamagotchi-comendo','Comendo'],
- sleepy:['tamagotchi-dormindo','Sonolento'], sick:['tamagotchi-doente','Doente'],
+ sleepy:['tamagotchi-dormindo','Sonolento'],
  evolving:['tamagotchi-evoluindo','Evoluindo'], dancing:['dancando','Dançando'],
  error:['avatar-waking','Sem resposta'], crying:['tamagotchi-triste','Chorando'], talking:['avatar-making','Falando…'], greeting:['nova-1','Oi!'],
  apresentador:['apresentador','Apresentando 🎙️'], radio:['radio','Rádio 📻'],
  noticias:['noticias','Notícias 📰'], enxame:['enxame','Enxame 🐝'], guardiao:['guardiao','Guardião 💚'], natal:['natal-apresentador','Natal apresentador 🎄'],
  natalGuardiao:['natal-guardiao','Natal guardião 🎄'], natalEnxame:['natal-enxame','Natal enxame 🎄'], natalRadio:['natal-radio','Natal rádio 🎄'],
  orbita:['home-orbita','Em órbita 🪐'], pulso:['home-pulso','Pulsando 💚'], onda:['home-onda','Na onda 🌊'],
+ mecanico:['baby-mecanico','Mecânico 🔧'], terra:['baby-terra','Terra 🌍'], estudio:['estudio','Estúdio 🎬'],
+ enxameMecanico:['enxame-mecanico','Enxame mecânico 🐝'], carinho:['nova-2','Carinho 💚'], curioso:['nova-3','Curioso 👀'],
+ orgulho:['nova-4','Orgulho ✨'], calma:['nova-5','Calma 🌿'], foco:['nova-6','Foco 🎯'],
  estrela:['home-estrela','Estrela ⭐'], luz:['home-luz','Luz ✨'], zoom:['home-zoom','Zoom 🔍']
 };
 const declaredMood=Object.freeze({
@@ -3040,7 +3043,7 @@ const declaredMood=Object.freeze({
  milestone:'milestone',celebracao:'milestone',comemorando:'milestone',
  celebrating:'milestone',neutral:'reply',neutro:'reply',reply:'reply',
  hungry:'eating',fome:'eating',eating:'eating',comendo:'eating',
- sleepy:'sleepy',sono:'sleepy',dormindo:'sleepy',sick:'sick',doente:'sick',
+ sleepy:'sleepy',sono:'sleepy',dormindo:'sleepy',sick:'sleepy',doente:'sleepy',
  evolving:'evolving',evoluindo:'evolving',dancing:'dancing',dancando:'dancing'
 });
 function replyMood(reply,serverEmotion){
@@ -3051,7 +3054,16 @@ function replyMood(reply,serverEmotion){
  const said=String(reply).slice(0,400).replace(/```[\s\S]*?```|`[^`]*`|^>.*$/gm,'').trim();
  if(/crypy news|manchete|notícia|noticias|preço do|mercado hoje/iu.test(said))return 'noticias';
  if(/rádio|musica tocando|música tocando|ouvindo música/iu.test(said))return 'radio';
+ if(/enxame mecânico|enxame mecanico/iu.test(said))return 'enxameMecanico';
  if(/enxame|nanoboot/iu.test(said))return 'enxame';
+ if(/mecânico|mecanico|consertando|construindo|montando/iu.test(said))return 'mecanico';
+ if(/planeta terra|segurando a terra|protegendo a terra/iu.test(said))return 'terra';
+ if(/estúdio|estudio|gravando|ao vivo no estúdio/iu.test(said))return 'estudio';
+ if(/carinho|abraço|abraco|te amo/iu.test(said))return 'carinho';
+ if(/curioso|curiosidade|quero saber|descobri/iu.test(said))return 'curioso';
+ if(/orgulho|orgulhoso|conseguimos|evoluímos/iu.test(said))return 'orgulho';
+ if(/calma|calminho|respira|tranquilo/iu.test(said))return 'calma';
+ if(/foco|concentrado|um bloco de cada vez/iu.test(said))return 'foco';
  if(/órbita|orbitando|planeta|espaço/iu.test(said))return 'orbita';
  if(/coração|pulsando|batendo/iu.test(said))return 'pulso';
  if(/onda|maré|surfando/iu.test(said))return 'onda';
@@ -3066,7 +3078,7 @@ function replyMood(reply,serverEmotion){
  if(/^(?:estou|tô|fiquei) com fome\b/iu.test(said))return 'eating';
  if(/^(?:estou|tô) comendo\b/iu.test(said))return 'eating';
  if(/^(?:estou|tô) (?:com sono|sonolent[oa])\b/iu.test(said))return 'sleepy';
- if(/^(?:estou|tô) (?:doente|me sentindo mal)\b/iu.test(said))return 'sick';
+ if(/^(?:estou|tô) (?:doente|me sentindo mal)\b/iu.test(said))return 'sleepy'; // sem animação de doente: descansa
  if(/^(?:estou|tô) evoluindo\b/iu.test(said))return 'evolving';
  if(/^(?:estou|tô) dançando\b/iu.test(said))return 'dancing';
  return 'reply';
@@ -3078,7 +3090,8 @@ let lastUserActivity=Date.now(); /* Sensei: sem aleatória — estado determiní
    apaga suave, dormindo bem fraquinho. Skin e rgb-off continuam vencendo. */
 const babyRgbByState={working:'pulsa',listening:'pulsa',talking:'acende',reply:'acende',
  happy:'festa',milestone:'festa',dancing:'festa',evolving:'festa',surprised:'acende',apresentador:'acende',radio:'pulsa',noticias:'acende',enxame:'festa',guardiao:'acende',natal:'festa',natalGuardiao:'festa',natalEnxame:'festa',natalRadio:'festa',orbita:'acende',pulso:'pulsa',onda:'pulsa',estrela:'festa',luz:'acende',zoom:'acende',
- waking:'acende',eating:'acende',sad:'apaga',error:'apaga',sick:'apaga',
+ mecanico:'pulsa',terra:'acende',estudio:'acende',enxameMecanico:'festa',carinho:'acende',curioso:'pulsa',orgulho:'festa',calma:'fraquinho',foco:'pulsa',
+ waking:'acende',eating:'acende',sad:'apaga',error:'apaga',
  sleepy:'fraquinho',crying:'apaga',idle:'acende'};
 /* ===== Sentimento interno do BABY (Tamagotchi), persistido no aparelho =====
    Sensei: "E com o sentimento do baby" — fome, sono, felicidade, saúde e
@@ -3105,7 +3118,8 @@ function decayFeeling(){const h=Math.min(48,Math.max(0,(Date.now()-babyFeeling.u
   babyFeeling.happiness=Math.max(0,babyFeeling.happiness-h*1.5);
   if(babyFeeling.hunger>90)babyFeeling.health=Math.max(0,babyFeeling.health-h*2);}}
 function feelingState(){decayFeeling();const f=babyFeeling;
- if(f.health<35)return 'sick'; if(f.hunger>75)return 'eating'; // animação de fome removida pelo Sensei: mostra comendo
+ if(f.health<35)return 'sleepy'; // sem animação de doente (Sensei): descansa
+ if(f.hunger>75)return 'eating'; // animação de fome removida pelo Sensei: mostra comendo
  if(f.energy<25)return 'sleepy'; if(f.happiness<12)return 'sad'; // choro só em tristeza forte, nunca por padrão
  if(f.happiness>78)return 'happy'; return 'idle';}
 function feelingNote(){decayFeeling();const f=babyFeeling;
@@ -3231,8 +3245,9 @@ setInterval(()=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&motionAllowed()){playRetries=0;void drawChatMotion();}});
 armIdleSleep();
 /* Sensei 2026-12-21: esquecer a aleatória. Parado, o avatar mostra o
-   sentimento interno (feelingState); digitando = ouvindo; enviando =
-   pensando; respondendo = falando + sentimento da resposta. As 37
+   sentimento interno (feelingState); usuário digitando = ouvindo;
+   processando = só digitando; respondendo = falando + sentimento da
+   resposta. Sem doente e sem fome. As 36
    continuam na galeria manual do MENU. */
 function playAnim(slug){
  if(!allowedAnims.has(slug))return;
