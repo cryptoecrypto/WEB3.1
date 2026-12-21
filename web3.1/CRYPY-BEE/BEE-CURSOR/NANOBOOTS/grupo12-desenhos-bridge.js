@@ -81,7 +81,7 @@
   try{
    const base=new URL("../../../ALBUM-CRYPY-ARVORE-DA-VIDA/",scriptUrl);
    if(!albumFiles.length){
-    const catalog=await fetchBounded(new URL("catalogo-arvore-da-vida.json",base),{asJSON:true,cache:"force-cache"});
+    const catalog=await fetchBounded(new URL("catalogo-arvore-da-vida.json",base),{asJSON:true,cache:"no-cache"});
     albumFiles=Array.from(new Set(catalog.items.filter(v=>v&&!v.duplicateOf&&typeof v.file==="string"&&!/[\\/]/.test(v.file)&&/\.(jpg|jpeg|png|webp|gif|jfif)$/i.test(v.file)).map(v=>v.file)));
     if(!albumFiles.length)throw Error("album vazio");
    }
@@ -107,30 +107,94 @@
    ++albumId; // albumFrame do feed antigo nao e mais construido (performance)
    if(photo.length===23000)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,swarmVisual:23000,synchronized:true,officialCountChanged:false,
     label:"Árvore da Vida · 23.000 nanoboots compondo a imagem · "+file};
-   albumNext=now()+8000;renderAlbumPreview();
-  }catch(e){albumNext=now()+8000}
+   albumNext=now()+13000;renderAlbumPreview();
+  }catch(e){albumNext=now()+5000;const label=previewCanvas?.parentElement.querySelector("output");if(label)label.textContent="Foto indisponível · buscando outra…"}
   finally{albumBusy=false}
  }
 
  // Previa do album: os mesmos 23.000 pontos compoem a imagem dentro do menu azul.
+ let previewCanvas,previewObserver,previewTimer,animation,visible=false;
  function renderAlbumPreview(){
-  if(!albumPro||!root.document?.body)return false;
-  const labels=[...root.document.querySelectorAll("div,span,p,small")].filter(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);
-  if(!labels.length)return false;
-  const label=labels[labels.length-1],card=label.parentElement;if(!card)return false;
-  let canvas=card.querySelector(":scope > canvas[data-crypy-swarm-image='23000']");
-  if(!canvas){canvas=root.document.createElement("canvas");canvas.dataset.crypySwarmImage="23000";
-   canvas.setAttribute("aria-label","Imagem composta por 23.000 nanoboots sincronizados");
-   canvas.style.cssText="display:block;width:100%;aspect-ratio:184/125;object-fit:cover;border-radius:8px;background:#02070e";
-   card.insertBefore(canvas,label);}
-  if(canvas.dataset.file===albumPro.file)return true;
-  canvas.width=184;canvas.height=125;canvas.dataset.file=albumPro.file;
-  const ctx=canvas.getContext("2d",{alpha:false}),data=ctx.createImageData(184,125);
-  albumPro.points.forEach((point,i)=>{const n=parseInt(point[2].slice(1),16),k=i*4;
-   data.data[k]=(n>>16)&255;data.data[k+1]=(n>>8)&255;data.data[k+2]=n&255;data.data[k+3]=255;});
-  ctx.putImageData(data,0,0);return true;
+  const canvas=previewCanvas;
+  if(!visible||!canvas?.isConnected||!albumPro||root.document.hidden)return;
+  if(canvas.dataset.file===albumPro.file)return;
+  const ctx=canvas.getContext("2d",{alpha:false});
+  if(!ctx)return;
+  const output=canvas.parentElement.querySelector("output");
+  const previous=ctx.getImageData(0,0,184,125),pixels=ctx.createImageData(184,125);
+  const old=new Uint32Array(previous.data.buffer),frame=new Uint32Array(pixels.data.buffer);
+  const target=new Uint32Array(23000),points=albumPro.points;
+  for(let i=0;i<points.length;i++){
+   const n=parseInt(points[i][2].slice(1),16);
+   target[i]=0xff000000|((n&255)<<16)|(n&65280)|(n>>>16);
+  }
+  const file=albumPro.file,begin=now();
+  const slow=root.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  root.cancelAnimationFrame(animation);
+  if(output)output.textContent="FUSÃO · 23.000 NANOBOOTS";
+  let last=-100;
+  function draw(){
+   if(!visible||!canvas.isConnected||root.document.hidden)return;
+   const elapsed=now()-begin,t=slow?1:Math.min(1,elapsed/1900);
+   if(elapsed-last>=42||t===1){
+    last=elapsed;
+    if(t===1)frame.set(target);
+    else{
+     frame.set(old);
+     const drift=(1-t)**2;
+     for(let i=0;i<23000;i++){
+      const x=i%184,y=(i/184)|0;
+      const dx=Math.round(x+((i*71%184)-x)*drift);
+      const dy=Math.round(y+((i*37%125)-y)*drift);
+      frame[dy*184+dx]=target[i];
+     }
+    }
+    ctx.putImageData(pixels,0,0);
+   }
+   if(t<1)animation=root.requestAnimationFrame(draw);
+   else{
+    canvas.dataset.file=file;
+    if(output)output.textContent="23.000 NANOBOOTS · "+albumFiles.length+" FOTOS";
+   }
+  }
+  draw();
  }
- let previewTries=0;const previewTimer=root.setInterval?.(()=>{if(renderAlbumPreview()||++previewTries>60)root.clearInterval(previewTimer)},1000);
+ function refreshPreview(){
+  root.clearTimeout(previewTimer);
+  if(!visible||root.document.hidden)return;
+  if(!albumPro||now()>=albumNext)void loadAlbum();
+  if(albumPro)renderAlbumPreview();
+  previewTimer=root.setTimeout(refreshPreview,Math.max(2500,albumNext-now()+100));
+ }
+ function mountPreview(){
+  const blue=root.document.querySelector(".mirror-right .blue-tree");
+  if(!blue)return;
+  let card=blue.querySelector("[data-home-tree-preview]");
+  if(!card){
+   card=root.document.createElement("figure");card.dataset.homeTreePreview="";
+   card.innerHTML="<figcaption>ÁRVORE DA VIDA</figcaption><canvas role='img' aria-label='Foto em formação'></canvas><output>Preparando o álbum…</output>";
+   blue.append(card);
+  }
+  const canvas=card.querySelector("canvas");
+  if(!canvas||canvas===previewCanvas)return;
+  previewObserver?.disconnect();root.cancelAnimationFrame(animation);
+  previewCanvas=canvas;
+  canvas.width=184;canvas.height=125;canvas.dataset.crypySwarmImage="23000";
+  canvas.style.cssText="display:block!important;width:100%;height:auto;aspect-ratio:184/125;background:#02070e";
+  if(root.IntersectionObserver){
+   previewObserver=new root.IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshPreview()});
+   previewObserver.observe(canvas);
+  }else{visible=true;refreshPreview()}
+ }
+ function watchPreview(){
+  if(!root.document.querySelector(".mirror-right")&&!isHome())return;
+  mountPreview();
+  const parent=root.document.querySelector(".mirror-right")||root.document.body;
+  new root.MutationObserver(()=>{if(!previewCanvas?.isConnected)mountPreview()}).observe(parent,{childList:true,subtree:true});
+  root.document.addEventListener("visibilitychange",refreshPreview);
+ }
+ if(root.document?.readyState==="loading")root.document.addEventListener("DOMContentLoaded",watchPreview,{once:true});
+ else if(root.document?.querySelector)root.setTimeout(watchPreview,0);
  // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
  let holoFrame=null,holoTick=-1,holoModel=-1,holoMesh=[];
  const meshCache=new Map();
@@ -595,7 +659,7 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas,imageSwarm:{visual:23000,grid:[184,125],synchronized:true,officialCountChanged:false},albumStatus:()=>({ready:!!albumPro,points:albumPro?.points.length||0,file:albumPro?.file||null})};
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas,imageSwarm:{visual:23000,grid:[184,125],synchronized:true,officialCountChanged:false},albumStatus:()=>({ready:!!albumPro,total:albumFiles.length,points:albumPro?.points.length||0,file:albumPro?.file||null})};
  if(isHome())void loadAlbum();
  if(isHome()){
   const script=root.document.createElement("script");
@@ -624,7 +688,7 @@
    "body.crypy-conteudo-aberto #root,"+
    "body.crypy-conteudo-aberto #root-beev13,"+
    "body.crypy-conteudo-aberto #beesBox{display:none!important}"+
-   "body.crypy-conteudo-aberto canvas:not(#nano-hologram-pro){display:none!important}"+
+   "body.crypy-conteudo-aberto canvas:not(#nano-hologram-pro):not([data-crypy-swarm-image]){display:none!important}"+
    "body.crypy-conteudo-aberto main>iframe#view{height:calc(100vh - 8px)!important;min-height:calc(100vh - 8px)}";
   doc.head.appendChild(style);
   function sync(){

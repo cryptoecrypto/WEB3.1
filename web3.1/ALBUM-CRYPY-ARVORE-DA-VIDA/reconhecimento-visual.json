@@ -3,8 +3,8 @@
   "fonte": "Árvore da Vida; bytes confirmados por Git blob SHA",
   "metodo": "Pixels EXIF-normalizados, dimensões e quantização RGB; seleção de candidatos pHash + diferença média RGB e revisão visual dos pares, com referências nomeadas no álbum. OCR opcional de rótulos visíveis; não atribui identidade. Sem reconhecimento facial.",
   "resumo": {
-    "arquivosCatalogados": 498,
-    "imagensAnalisadas": 498,
+    "arquivosCatalogados": 503,
+    "imagensAnalisadas": 503,
     "referenciasNomeadas": 38,
     "composicoesCorrespondentes": 12,
     "comTextoDetectado": 23
@@ -5783,6 +5783,61 @@
         "#191a19",
         "#3c2f27",
         "#261e19"
+      ]
+    },
+    "b598e0aabc0d30c78f9e1a7e877acbe116659c3d": {
+      "largura": 700,
+      "altura": 700,
+      "orientacao": "quadrada",
+      "paleta": [
+        "#050D14",
+        "#1C3C57",
+        "#1B6799",
+        "#44A9C3"
+      ]
+    },
+    "30f4709c07ccb1010ee93a9ac747f4152d6d95f3": {
+      "largura": 832,
+      "altura": 1248,
+      "orientacao": "vertical",
+      "paleta": [
+        "#151E21",
+        "#2F5254",
+        "#455555",
+        "#81A28C"
+      ]
+    },
+    "d997c1e23291453b6d627c01f331817a6ae04f04": {
+      "largura": 1199,
+      "altura": 1312,
+      "orientacao": "vertical",
+      "paleta": [
+        "#1A230F",
+        "#4D5224",
+        "#7D8942",
+        "#BBA432"
+      ]
+    },
+    "dac8592a646c2fb4870009ed345e8aa04d1182fc": {
+      "largura": 1280,
+      "altura": 720,
+      "orientacao": "horizontal",
+      "paleta": [
+        "#242215",
+        "#5B503E",
+        "#9A825C",
+        "#B9C3B4"
+      ]
+    },
+    "f197aeaab732745b96570863942ad883ad845a4d": {
+      "largura": 1024,
+      "altura": 1024,
+      "orientacao": "quadrada",
+      "paleta": [
+        "#061818",
+        "#E8B61A",
+        "#44523F",
+        "#7AA289"
       ]
     }
   }

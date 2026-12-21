@@ -29,9 +29,9 @@
     fotosPorPagina: 12,
     rotacaoSegundos: 15
   };
-  var CACHE_KEY = "crypy-inventario-vivo-museus:v2";
+  var CACHE_KEY = "crypy-inventario-vivo-museus:v3";
   var CACHE_MS = 10 * 60 * 1000;
-  var EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var EXT = /\.(jpe?g|jfif|png|webp|gif|avif)$/i;
 
   var style = document.createElement("style");
   style.textContent = "#crypy-arvore-vida-gallery{box-sizing:border-box;position:relative;z-index:50;padding:clamp(18px,4vw,42px);background:#020a05;color:#eafff3;border-top:1px solid #00ff4155;font-family:system-ui,sans-serif}#crypy-arvore-vida-gallery *{box-sizing:border-box}#crypy-arvore-vida-gallery .av-wrap{max-width:1400px;margin:auto}#crypy-arvore-vida-gallery h2{color:#00ff41;font-size:clamp(22px,4vw,34px);margin:0 0 8px}#crypy-arvore-vida-gallery .av-sub{color:#9bb9a2;margin:0 0 18px;font-size:13px}#crypy-arvore-vida-gallery .av-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}#crypy-arvore-vida-gallery button,#crypy-arvore-vida-gallery input{background:#07130b;color:#eafff3;border:1px solid #00ff4166;border-radius:9px;padding:10px 13px}#crypy-arvore-vida-gallery button{cursor:pointer}#crypy-arvore-vida-gallery button:disabled{opacity:.4;cursor:not-allowed}#crypy-arvore-vida-gallery input{flex:1;min-width:190px}#crypy-arvore-vida-gallery .av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#crypy-arvore-vida-gallery .av-card{min-width:0;background:#07130b;border:1px solid #00ff4138;border-radius:12px;overflow:hidden}#crypy-arvore-vida-gallery .av-card img{display:block;width:100%;height:clamp(130px,19vw,240px);object-fit:contain;background:#000}#crypy-arvore-vida-gallery .av-meta{padding:10px}#crypy-arvore-vida-gallery .av-name{font-size:12px;overflow-wrap:anywhere;color:#eafff3;margin:0 0 5px}#crypy-arvore-vida-gallery .av-state{font-size:10px;color:#00ff41;margin:0}#crypy-arvore-vida-gallery .av-count{font-size:12px;color:#a8c5ad;margin-left:auto}@media(max-width:900px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#crypy-arvore-vida-gallery .av-card img{height:155px}#crypy-arvore-vida-gallery .av-controls button{padding:9px 10px}}";
@@ -53,7 +53,7 @@
       prev = section.querySelector("#av-prev"), next = section.querySelector("#av-next"),
       shuffle = section.querySelector("#av-shuffle"), pause = section.querySelector("#av-pause");
 
-  var cfg = PADRAO, albumBase = new URL(PADRAO.albumBase, window.location.href);
+  var cfg = PADRAO, albumBase = new URL(PADRAO.albumBase, SCRIPT_SRC || document.baseURI);
   var all = [], fileCount = 0, filtered = [], order = [], cursor = 0, paused = false, timer = null, cycle = 1;
   var totalNaPasta = null, fonte = "catálogo", leitura = null;
 
@@ -219,7 +219,7 @@
         albumBase = new URL(".", res.url);
         return res.data;
       });
-      var resultUrl = new URL("reconhecimento-visual.json?v=arvore-pixels-1",
+      var resultUrl = new URL("reconhecimento-visual.json?v=arvore-pixels-503",
         catalogoUrls[0]);
       var visualController = new AbortController();
       var visualTimeout = setTimeout(function () { visualController.abort(); }, 6500);
