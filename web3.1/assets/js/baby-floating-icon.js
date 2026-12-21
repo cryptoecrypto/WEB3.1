@@ -21,7 +21,7 @@
   /* Sensei 2026-12-21: esquecer a aleatória. Na HOME não há conversa para
      sincronizar, então o ícone usa um clipe fixo de Natal em loop no
      desktop; no celular, foto oficial com neve/brilho em CSS leve.
-     As 37 animações seguem na galeria do chatbot. Bee só na NANOBEE. */
+     As 36 animações ativas seguem na galeria do chatbot, sem doente e sem fome. Bee só na NANOBEE. */
   var FIXED_CLIP = 'natal-apresentador';
 
   var style = document.createElement('style');
