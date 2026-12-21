@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="v2026-12-21.17-aprendizados-todos">
+<meta name="baby-chat-version" content="v2026-12-21.18-browser-sync">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -511,12 +511,12 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
+          <button id="babyOpenBrowser" type="button" aria-haspopup="dialog" aria-controls="babyBrowserDialog" style="background:#06351f;border:1px solid #55d98b;font-weight:900">🌐 BABY BROWSER — pesquisar</button>
           <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
           <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
           <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
-          <button id="babyOpenBrowser" type="button" aria-haspopup="dialog" aria-controls="babyBrowserDialog">🌐 BABY BROWSER</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <details class="baby-voice-choices">
             <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
@@ -1743,9 +1743,9 @@ async function send(text) {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
     const began=performance.now();
-    const capabilityReply = mode === 'baby' && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text)) ? 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.' : null;
-    const recognitionReply = capabilityReply || ( mode === 'baby' && /(sou o baby|baby daqui|voc[eê] me reconhece|me reconhece)/i.test(text) ? 'Reconheço sim! 👶💚 Você é o BABY da conversa principal e eu sou o BABY da Colmeia: mesma identidade, mesmo lema — Conhecimento que Protege. Um bloco de cada vez!' : null);
-    const mediaResult = recognitionReply ? null : (mode === 'baby' ? await agnesMediaReply(text, c) : null);
+    const mediaResult = mode === 'baby' ? await agnesMediaReply(text, c) : null;
+    const capabilityReply = !mediaResult && mode === 'baby' && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text)) ? 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.' : null;
+    const recognitionReply = capabilityReply || (!mediaResult && mode === 'baby' && /(sou o baby|baby daqui|voc[eê] me reconhece|me reconhece)/i.test(text) ? 'Reconheço sim! 👶💚 Você é o BABY da conversa principal e eu sou o BABY da Colmeia: mesma identidade, mesmo lema — Conhecimento que Protege. Um bloco de cada vez!' : null);
     if (g !== generation) return;
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
     const marketReply = mediaReply || (mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
@@ -3017,16 +3017,21 @@ if(window.Crpy5G?.subscribe)window.Crpy5G.subscribe(()=>{updateNetwork();syncMot
 else{window.addEventListener('online',()=>{updateNetwork();syncMotionEnvironment();});window.addEventListener('offline',()=>{updateNetwork();syncMotionEnvironment();});updateNetwork();}
 
 /* status real da IA */
-fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)})
-  .then(r => r.json()).then(s => {
-    const inf = s.nvidia?.inference;
-    const ok = inf?.state === 'tested';
-    $('aiStatus').classList.toggle('ok', ok);
-    $('aiStatus').querySelector('span').textContent = ok
-      ? 'Anteninha ligada · NVIDIA ' + (s.nvidia.model || '') + ' testado'
-      : 'Anteninha conferindo · sem fingir conexão';
-    refreshConfigState();
-  }).catch(() => { $('aiStatus').querySelector('span').textContent = 'Sem contato com o backend agora'; refreshConfigState(); });
+(async () => {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const h = await fetch(API + '/health', {cache:'no-store', signal:AbortSignal.timeout(20000)});
+      if (!h.ok) throw new Error('health ' + h.status);
+      let s = null;
+      try { const r = await fetch(API + '/api/ai/status', {cache:'no-store', signal:AbortSignal.timeout(15000)}); if (r.ok) s = await r.json(); } catch {}
+      const ok = s?.nvidia?.inference?.state === 'tested';
+      $('aiStatus').classList.toggle('ok', true);
+      $('aiStatus').querySelector('span').textContent = ok ? 'Backend ligado · NVIDIA ' + (s.nvidia.model || '') + ' testado' : 'Backend ligado · anteninha conferindo';
+      refreshConfigState(); return;
+    } catch { if (attempt < 2) await new Promise(res => setTimeout(res, 2500)); }
+  }
+  $('aiStatus').querySelector('span').textContent = 'Sem contato com o backend agora'; refreshConfigState();
+})();
 /* login Google, mesmo fluxo da HOME */
 function loadGoogle() {
   if (window.google?.accounts?.id) return Promise.resolve();
@@ -3365,7 +3370,7 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
 <script>
 // BABY app instalável (PWA): registra o service worker e oferece instalar no Android.
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}).catch(() => {}));
 }
 let babyInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
@@ -3384,7 +3389,7 @@ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const link=(u,t)=>/^https?:\/\//i.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t||u)+'</a>':esc(t||u);
 async function call(path,data){return window.BABY_BROWSER_API(path,data);}
 $('babyOpenBrowser').onclick=()=>d.showModal();$('babyBrowserClose').onclick=()=>d.close();
-$('babyBrowserSearch').onclick=async()=>{const q=$('babyBrowserQuery').value.trim(),out=$('babyBrowserResult');out.textContent='Pesquisando no BABY BROWSER…';try{const r=await call('/api/baby-browser/search',{query:q});out.innerHTML='<h3>Resultados</h3>'+(r.results||[]).map(x=>'<p><b>'+link(x.url,x.title)+'</b><br>'+esc(x.summary)+'<br><small>'+esc(x.source)+'</small></p>').join('')+(r.googleSearchUrl?'<p>'+link(r.googleSearchUrl,'🔎 Pesquisar no Google')+'</p>':'');}catch(e){out.textContent='Não consegui pesquisar: '+e.message+' (login no MENU pode ser necessário)';}};
+$('babyBrowserSearch').onclick=async()=>{const q=$('babyBrowserQuery').value.trim(),out=$('babyBrowserResult');if(!q){out.textContent='Escreve o que quer pesquisar 👶💚';return;}out.textContent='Pesquisando no BABY BROWSER…';try{const r=await call('/api/baby-browser/search',{query:q});out.innerHTML='<h3>Resultados</h3>'+(r.results||[]).map(x=>'<p><b>'+link(x.url,x.title)+'</b><br>'+esc(x.summary)+'<br><small>'+esc(x.source)+'</small></p>').join('')+(r.googleSearchUrl?'<p>'+link(r.googleSearchUrl,'🔎 Pesquisar no Google')+'</p>':'');}catch(e){out.textContent='Não consegui pesquisar: '+e.message+' (login no MENU pode ser necessário)';}};
 $('babyBrowserOpen').onclick=async()=>{const u=$('babyBrowserUrl').value.trim(),out=$('babyBrowserResult');out.textContent='Abrindo no BABY BROWSER…';try{const r=await call('/api/baby-browser/open',{url:u});out.innerHTML='<h3>'+esc(r.title)+'</h3><p>'+link(r.url,'Fonte')+'</p><p>'+esc(r.summary)+'</p><details><summary>Texto extraído</summary><p>'+esc(r.text)+'</p></details><h4>Links</h4>'+(r.links||[]).map(x=>'<p>'+link(x.url,x.title)+'</p>').join('');}catch(e){out.textContent='Não consegui abrir: '+e.message+' (login no MENU pode ser necessário)';}};
 })();
 </script>
