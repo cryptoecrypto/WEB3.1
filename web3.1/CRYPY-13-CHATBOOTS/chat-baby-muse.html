@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v44">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.53-loop-lento-transicao">
+<meta name="baby-chat-version" content="2026-12-21.53-avatar-sincronizado">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1143,7 +1143,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.53-loop-lento-transicao';
+const BABY_CHAT_VERSION = '2026-12-21.54-loop-lento-transicao';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
