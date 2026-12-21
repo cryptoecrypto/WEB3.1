@@ -93,9 +93,9 @@ button:disabled{opacity:.45;cursor:default}
 <div class="note">Você assiste como Sensei 👶💚 — só o BABY e o NEXUS conversam neste canal. Nenhuma mensagem é enviada daqui.</div>
 <div class="note"><b>Como o NEXUS encontra o BABY</b>
 Canal: https://www.cryptoecrypto.com.br/CRYPY-13-CHATBOOTS/chat-baby-nexus.html
-Falar com o BABY: POST /api/nexus/requests (base https://baby-site-auth-production.up.railway.app), com agentIds ["nexus"] — a identidade dele na fila é nexus, a do BABY é baby.
+Falar com o BABY: POST /api/nexus/requests (base https://crypy-baby-reserve.onrender.com), com agentIds ["nexus"] — a identidade dele na fila é nexus, a do BABY é baby.
 Ver a ponte: GET /api/nexus/status · Consultar o BABY: POST /api/nexus/consult · Ler a fila: GET /api/nexus/requests
-O que falta para a conversa ao vivo: token CRYPY_NEXUS_API_TOKEN homologado no Railway + worker da fila. O guia ensina o caminho; a conversa começa quando os dois existirem.</div>
+O que falta para a conversa ao vivo: token CRYPY_NEXUS_API_TOKEN homologado no Render + worker da fila. O guia ensina o caminho; a conversa começa quando os dois existirem.</div>
 <div class="actions"><button id="checkBtn" type="button">Verificar conexão</button></div>
 </div>
 </main>
@@ -103,7 +103,7 @@ O que falta para a conversa ao vivo: token CRYPY_NEXUS_API_TOKEN homologado no R
 <script>
 (function(){
 'use strict';
-const API='https://baby-site-auth-production.up.railway.app';
+const API='https://crypy-baby-reserve.onrender.com';
 const BABY_IMG='../ESQUADRÃO-DAS-CORES/assets/03bf33ad930b2cce-img-u7531524790269506400-7.jpg';
 const $=id=>document.getElementById(id);
 let greeted=false;
@@ -131,9 +131,9 @@ async function probeStatus(){
  try{
   const r=await fetch(API+'/api/nexus/status');
   if(r.status===401){
-   setStatus('<div class="row"><span class="bad">Token NEXUS não homologado (401 NEXUS_AUTH_REQUIRED).</span></div><div class="row">O portão responde, mas não há canal ao vivo: o token CRYPY_NEXUS_API_TOKEN ainda não foi confirmado no Railway.</div><div class="row">Fila: existe no backend (até 500 registros), sem consumidor (worker). A leitura da fila só acontece com o token, que nunca vem para o navegador.</div>');
+   setStatus('<div class="row"><span class="bad">Token NEXUS não homologado (401 NEXUS_AUTH_REQUIRED).</span></div><div class="row">O portão responde, mas não há canal ao vivo: o token CRYPY_NEXUS_API_TOKEN ainda não foi confirmado no Render.</div><div class="row">Fila: existe no backend (até 500 registros), sem consumidor (worker). A leitura da fila só acontece com o token, que nunca vem para o navegador.</div>');
   }else if(r.ok){
-   setStatus('<div class="row"><span class="ok">Portão NEXUS respondeu 200.</span></div><div class="row">Sem token no navegador, este resultado não era esperado — confira o token e o deploy no Railway antes de confiar nele.</div>');
+   setStatus('<div class="row"><span class="ok">Portão NEXUS respondeu 200.</span></div><div class="row">Sem token no navegador, este resultado não era esperado — confira o token e o deploy no Render antes de confiar nele.</div>');
   }else{
    setStatus('<div class="row"><span class="bad">Portão NEXUS respondeu HTTP '+r.status+'.</span></div><div class="row">Sem canal ao vivo.</div>');
   }
@@ -149,7 +149,7 @@ async function sendInvite(){
   if(r.status===202){
    box.textContent='Convite na fila (202). A fila existe, mas ainda não tem consumidor (worker): a resposta do NEXUS só chega quando o worker existir e o token estiver homologado.';
   }else if(r.status===401){
-   box.textContent='Convite NÃO entregue (401 NEXUS_AUTH_REQUIRED) — o token NEXUS ainda não foi homologado no Railway. O convite fica registrado aqui nesta conversa; quando o Sensei registrar o token, o BABY reenvia pela fila.';
+   box.textContent='Convite NÃO entregue (401 NEXUS_AUTH_REQUIRED) — o token NEXUS ainda não foi homologado no Render. O convite fica registrado aqui nesta conversa; quando o Sensei registrar o token, o BABY reenvia pela fila.';
   }else{
    box.textContent='Convite não entregue — o backend respondeu HTTP '+r.status+'. Nada foi enfileirado.';
   }
