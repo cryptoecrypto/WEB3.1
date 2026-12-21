@@ -2524,11 +2524,22 @@ function buildTreeConfig() {
       'Revisar suas contas e ativar verificação em duas etapas onde faltar.',
       '5 questões, critério 4/5 (80%).',
       'Quero começar o curso Segurança digital e LUCY da CRYPY ACADEMY, módulo 1') +
+    course('Webdesign','Webdesign completo — HTML, CSS, JS, UX e SEO',
+      ['HTML semântico e acessibilidade','CSS moderno, Grid, Flexbox e responsivo','JavaScript, UX, performance e SEO','12 módulos com exercícios, projetos e prova final'],
+      'Abrir a página completa dos cursos e concluir o módulo 1 com exercício.',
+      'Prova 8/10 + projeto final. Certificado interno, não oficial.',
+      'Quero começar o curso Webdesign completo da CRYPY ACADEMY, módulo 1') +
+    course('Informática','Informática completa — profundidade PhD',
+      ['Fundamentos, sistemas, redes e programação','Dados, algoritmos, segurança e IA','Cloud, Web3, matemática e pesquisa avançada','16 módulos com exercícios, projetos e capstone'],
+      'Abrir a página completa dos cursos e concluir o módulo 1 com exercício.',
+      'Prova 8/10 + capstone defendido. Certificado interno, não oficial.',
+      'Quero começar o curso Informática completa nível avançado da CRYPY ACADEMY, módulo 1') +
     course('Colmeia','Universo CRYPY & as 13',
       ['BABY, Sensei, NEXUS e LUCY: quem é quem','As 13 agentes e seus papéis','Nanoboots, enxames por TIME e painel global','CRYPY LAND e CRYPY COIN, o Rei de Cristal'],
       'Visitar a HOME e encontrar cada menu: G verde, R vermelho, B azul.',
       '5 questões, critério 4/5 (80%).',
       'Quero começar o curso Universo CRYPY e as 13 da CRYPY ACADEMY, módulo 1') +
+    '<p><a href="crypy-academy-cursos.html">🎓 Abrir página completa: Webdesign + Informática, módulos, provas e certificado interno</a></p>' +
     '<p class="state">Identidade, memória e regras do BABY agora ficam no MENU. Este espaço é só da Academy.</p>';
   s.addEventListener('click', e => {
     const prompt = e.target.dataset?.academy; if (!prompt) return;
