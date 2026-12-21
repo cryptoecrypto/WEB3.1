@@ -436,6 +436,9 @@ if '--standalone' in sys.argv[3:]:
     floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js" '
                 'data-anim-base="/web3.1/CRYPY-13-CHATBOOTS/baby-anim/" '
                 'data-chat-url="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" defer></script>')
+    natal = '<script src="/web3.1/assets/js/crypy-natal.js" defer></script>'
+    if 'crypy-natal.js' not in data and '</body>' in data:
+        data = data.replace('</body>', natal + '\n</body>', 1)
     if 'baby-floating-icon.js' not in data:
         if '</body>' not in data:
             raise SystemExit('HOME sem </body> para o ícone flutuante do BABY.')
