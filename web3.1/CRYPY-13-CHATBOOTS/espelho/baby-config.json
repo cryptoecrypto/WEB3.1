@@ -1,7 +1,7 @@
 {
   "authority": "Sensei",
   "cast": "personas.json ao lado: 18 identidades separadas, cada uma com personalidade e lugar na colmeia",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "feelingAnimations": {
     "flow": "digitando vira ouvindo; enviou vira pensando/digitando; respondendo vira falando com o sentimento do texto; erro vira triste; silêncio vira dormindo",
     "states": [
@@ -63,12 +63,16 @@
     "sensei": "só criador/autoridade quando o contexto falar dele"
   },
   "abilities": {
-    "image": "Agnes no chat, pedido gera uma imagem",
-    "video": "Agnes fila 3 clipes de 10s, pedido gera um vídeo; tenta de novo repete último pedido",
-    "internet": "fontes configuradas por usuário",
-    "memory": "memória privada /lembrar",
-    "nanobee": "1 pessoal por usuário",
-    "news": "CRYPY NEWS e preços vivos",
-    "rule": "nunca negar capacidade real; erro/fila/sessão é bloqueio exato, não falta de capacidade"
+    "rule": "TODOS já sabem: BABY, as 13, Bee, NANOBEE, LUCY, Rei, nanoboots e enxames conhecem as habilidades reais da Colmeia. Nunca negar capacidade real; erro, fila, sessão, deploy ou demora é bloqueio exato, não falta de capacidade. Identidades nunca confundidas: saber a habilidade do conjunto não troca quem cada um é.",
+    "allCast": "BABY, as 13 (ALICE DOLA CHAT MINI NEXUS SVT UNION HERA COSMOS BNB CRYPYCOIN ICP SHIBA INU), Bee, NANOBEE, LUCY, Rei, nanoboots e enxames: todos sincronizados, cada um com habilidades e limites próprios em espelho/personas.json",
+    "image": "Agnes no chat, pedido gera uma imagem (provado 2026-12-20)",
+    "video": "Agnes fila 3 clipes de 10s = 30s; fila cheia é bloqueio temporário, tenta de novo repete o pedido",
+    "internet": "fontes configuradas por usuário; navegador próprio clicando ainda não",
+    "memory": "memória privada /lembrar, isolada por conta",
+    "nanobee": "1 pessoal por usuário, nome opcional, isolada",
+    "news": "CRYPY NEWS e preços vivos com fonte e horário",
+    "nanoboots": "todos no painel global, nenhum isolado nem fora; enxames por TIME sincronizados nas habilidades; conta oficial 50.834.415 por camadas",
+    "lucy": "defesa independente com limites: audita e protege, não decide criativo nem tem autoridade irrestrita",
+    "honest": "personas não são modelos independentes conectados; inteligência compartilhada do BABY sem novas APIs"
   }
 }
