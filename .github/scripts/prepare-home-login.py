@@ -66,7 +66,7 @@ html:not([data-crypy-entry-ready]) #member-google:not(:empty){
 <script>if(window.top!==window.self)document.documentElement.setAttribute('data-crypy-entry-ready','');</script>
 """
 once("<title>COMEIA WEB3.1</title>", "<title>COMEIA WEB3.1</title>\n"
-     '<link rel="preconnect" href="https://baby-site-auth-production.up.railway.app" crossorigin="use-credentials">\n'+css)
+     '<link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin="use-credentials">\n'+css)
 once('<dialog id="member-box" aria-labelledby="member-title">',
      '<noscript id="crypy-entry-no-js">Ative o JavaScript para entrar com sua conta Google.</noscript>\n'
      '<dialog id="member-box" aria-labelledby="member-title">')
@@ -217,6 +217,9 @@ def add_simple_entry(page, root):
     controller = checked(controller,
         "if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');",
         "try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+    controller = checked(controller,
+        "https://baby-site-auth-production.up.railway.app/api/member/",
+        "https://crypy-baby-reserve.onrender.com/api/member/")
     compact = checked(form,
         '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="" decoding="async">',
         '<img class="crypy-entry-art" src="assets/crypy-entry-coin.jpg" alt="CRYPY COIN" decoding="async">')
@@ -264,11 +267,11 @@ def add_simple_entry(page, root):
     compact_script = checked(compact_script, "signal:AbortSignal.timeout(15000)",
         "signal:aborter.signal")
     compact_script = checked(compact_script,
-        "    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{",
+        "    const res=await fetch('https://crypy-baby-reserve.onrender.com/api/member/'+path,{",
         """    const aborter=new AbortController();
     const requestTimer=setTimeout(()=>aborter.abort(),15000);
     try {
-    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{""")
+    const res=await fetch('https://crypy-baby-reserve.onrender.com/api/member/'+path,{""")
     compact_script = checked(compact_script, "    return result;\n  }",
         "    return result;\n    } finally {clearTimeout(requestTimer);}\n  }")
     # Generated HOME and standalone entry share the same mobile detection.
@@ -335,7 +338,7 @@ def add_simple_entry(page, root):
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entrar na Colmeia WEB3.1</title>
 <link rel="preconnect" href="https://accounts.google.com">
-<link rel="preconnect" href="https://baby-site-auth-production.up.railway.app" crossorigin="use-credentials">
+<link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin="use-credentials">
 <style>
 :root{color-scheme:dark;background:#101310;color:#f3f7f2;font:16px/1.5 system-ui,sans-serif}
 body{margin:0;background:#000} .crypy-entry-art{display:block;width:min(62vw,32vh,340px);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 60px #00ff7888} dialog{background:#000;color:inherit;border:0;width:min(420px,calc(100% - 48px));padding:24px;margin:auto;box-sizing:border-box}
@@ -381,7 +384,7 @@ if '--standalone' in sys.argv[3:]:
          """    const aborter=mobileAuth ? new AbortController() : null;
     const requestTimer=aborter ? setTimeout(()=>aborter.abort(),15000) : null;
     try {
-    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{""")
+    const res=await fetch('https://crypy-baby-reserve.onrender.com/api/member/'+path,{""")
     once("signal:AbortSignal.timeout(15000)",
          "signal:aborter ? aborter.signal : AbortSignal.timeout(15000)")
     once("    return result;\n  }",
