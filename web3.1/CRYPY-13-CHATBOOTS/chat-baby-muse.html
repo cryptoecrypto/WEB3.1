@@ -13,7 +13,9 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.31-homologado-noticias-absorcao-viva">
+<meta name="baby-chat-version" content="2026-12-21.32-velocidade-cognicao">
+<link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
+<link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -1121,6 +1123,13 @@ function typingPlan(wordCount) {
   return { totalMs, stepMs, chunk };
 }
 function typeReply(row, text) {
+  const body0 = row && row.querySelector('.md-body');
+  if (body0 && window.BABY_SPEED && window.BABY_SPEED.streamInto) {
+    return window.BABY_SPEED.streamInto(body0, text, mdToHtml).then(() => {
+      body0.removeAttribute('aria-hidden');
+      const sr = row.querySelector('.sr-only'); if (sr) sr.remove();
+    });
+  }
   return new Promise(resolve => {
     const body = row && row.querySelector('.md-body');
     if (!body) { resolve(); return; }
@@ -1904,6 +1913,7 @@ async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   /* público final: /config e /ajuda funcionam sem login (preferências do aparelho) */
+  if (chatMode === 'baby' && /^\/velocidade(?:\s|$)/i.test(text)) { add('assistant', window.BABY_SPEED ? window.BABY_SPEED.report() : 'Velocidade ainda carregando 👶💚 tenta de novo em um instante.'); return; }
   if (chatMode === 'baby' && /^\/(?:config|ajuda|13|agente|modo|exportar|resumir)(?:\s|$)/i.test(text)) {
     try { if (window.BABY_13_MIX && window.BABY_13_MIX.command(text)) return; if (/^\/config/i.test(text)) babyConfigCommand(text); else await localCommand(text); }
     catch(err) { add('assistant','Opa 👶💚 '+friendlyErr(err)+'.'); }
@@ -1946,20 +1956,30 @@ async function send(text) {
   clearTimeout(thinkVoiceTimer);
   if (mode === 'baby') thinkVoiceTimer = setTimeout(() => { if (busy && !(referenceAudio && !referenceAudio.paused && !referenceAudio.ended)) maybeStateVoice('pensando'); }, 1200);
   try {
-    const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
-    if (g !== generation) return;
     const began=performance.now();
-    const mediaResult = mode === 'baby' ? await agnesMediaReply(text, c) : null;
+    /* Cognição em paralelo (2026-12-21): assistente, mídia, mercado e
+       contexto do espelho absorvem juntos; nenhum espera o outro.
+       Erro de mercado/espelho vira fallback; erro de mídia só aparece
+       se ela for a resposta escolhida. */
+    const idPromise = mode === 'personal' ? Promise.resolve(personalAssistant.id) : ensureAssistant();
+    const mediaPromise = mode === 'baby' ? agnesMediaReply(text, c) : Promise.resolve(null);
+    const marketPromise = (mode === 'baby' && window.crypyMarketAnswer)
+      ? Promise.resolve().then(() => window.crypyMarketAnswer(text)).catch(() => null) : Promise.resolve(null);
+    const espelhoPromise = (mode === 'baby' && window.BABY_ESPELHO)
+      ? Promise.resolve().then(() => window.BABY_ESPELHO.messageFor(text)).catch(() => text) : Promise.resolve(text);
+    const [id, mediaSettled, marketCandidate, espelhoCandidate] = await Promise.all([
+      idPromise, mediaPromise.then(v => ({v}), e => ({e})), marketPromise, espelhoPromise]);
+    if (window.BABY_SPEED) window.BABY_SPEED.mark('absorcao-paralela', began);
+    if (g !== generation) return;
+    if (mediaSettled.e) throw mediaSettled.e;
+    const mediaResult = mediaSettled.v;
     const capabilityReply = !mediaResult && mode === 'baby' && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text)) ? 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, gerencio o Feed CRYPY com posts/imagens/vídeos/notícias com fonte e aprovação, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.' : null;
     const recognitionReply = (!mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply;
     if (g !== generation) return;
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
-    const marketReply = mediaReply || (mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
+    const marketReply = mediaReply || marketCandidate;
     if (g !== generation) return;
-    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + text;
-    if (mode === 'baby' && !marketReply && window.BABY_ESPELHO) {
-      try { espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + await window.BABY_ESPELHO.messageFor(text); } catch { /* mantém o modo padrão */ }
-    }
+    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (mode === 'baby' && !marketReply ? espelhoCandidate : text);
     const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
       ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
@@ -3705,5 +3725,6 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-13-mix.js?v=20261221-homologado31" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20261221-homologado31" defer></script>
 <script src="../assets/js/baby-ia-real.js?v=20261221-homologado31" defer></script>
+<script src="../assets/js/baby-velocidade.js?v=20261221-velocidade32" defer></script>
 </body>
 </html>
