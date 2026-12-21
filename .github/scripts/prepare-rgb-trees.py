@@ -362,7 +362,7 @@ for (const button of se.querySelectorAll('[data-social-route]')) {
 addBlueBranches(blueFolders,blueTree,0);
 mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
     src = once(src, "crypy-temas.js?v=configuracao-rgb-1",
-               "crypy-temas.js?v=arvores-rgb-20261218-recolhidos")
+               "crypy-temas.js?v=menu-palavras-20261221-2")
     src = collapse_rgb_defaults(src, newline)
     home.write_bytes(src.encode("utf-8"))
     # Atualiza menus usando somente HTMLs incluídos no Pages; impede links 404.

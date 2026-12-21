@@ -426,18 +426,31 @@
    }).observe(doc.body,{childList:true,subtree:true});
   }catch(e){}
  }
- function bindFrame(){
-  var frame=document.getElementById("view");
-  if(!frame)return;
-  var attach=function(){
-   try{bind(frame.contentDocument);}catch(e){}
-  };
-  frame.addEventListener("load",attach);
-  attach();
+ /* O menu roxo vive dentro do iframe da pagina aberta (ART-FIGURE).
+  * Liga em TODOS os iframes, inclusive aninhados, e reanexa quando o
+  * documento do iframe troca (srcdoc da HOME -> pagina, e vice-versa),
+  * sem depender so do evento load, que pode passar antes do boot. */
+ function bindAllFrames(doc,depth){
+  if(!doc||depth>3||!doc.querySelectorAll)return;
+  var frames;
+  try{frames=doc.querySelectorAll("iframe");}catch(e){return;}
+  for(var i=0;i<frames.length;i++){
+   (function(frame){
+    if(!frame.__crypyKeywordLoadBound){
+     frame.__crypyKeywordLoadBound=true;
+     frame.addEventListener("load",function(){bindAllFrames(document,0);});
+    }
+    try{
+     var inner=frame.contentDocument;
+     if(inner){bind(inner);bindAllFrames(inner,depth+1);}
+    }catch(e){}
+   })(frames[i]);
+  }
  }
  function boot(){
   bind(document);
-  bindFrame();
+  bindAllFrames(document,0);
+  setInterval(function(){bindAllFrames(document,0);},1500);
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
  else boot();
