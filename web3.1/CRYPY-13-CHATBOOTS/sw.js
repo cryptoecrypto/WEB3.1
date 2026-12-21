@@ -2,7 +2,7 @@
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
 // v25 (2026-12-21): cache-bust do ícone/animações — manifest, ícones e
 // baby-anim/*.js são rede-primeiro para o app instalado atualizar de verdade.
-const CACHE = 'baby-app-v2026-12-21.25-cache-bust';
+const CACHE = 'baby-app-v2026-12-21.31-homologado';
 const SHELL = [
   './chat-baby-muse.html',
   './app/manifest.webmanifest?v=20261221-foto2',
@@ -26,13 +26,13 @@ self.addEventListener('fetch', e => {
   const fresh = e.request.mode === 'navigate'
     || url.pathname.endsWith('.webmanifest')
     || url.pathname.includes('/baby-anim/')
-    || url.pathname.includes('/app/icon-');
+    || url.pathname.includes('/app/icon-')
+    || url.pathname.includes('/assets/js/');
   if (fresh) {
     // Página/manifest/ícone/animações: rede primeiro (versão nova vence),
     // cache só como reserva sem internet.
     e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return r;
     }).catch(() => caches.match(e.request, {ignoreSearch: true})
       .then(m => m || caches.match('./app/offline.html'))));
