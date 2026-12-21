@@ -23,7 +23,7 @@ function mount(){
   const box=document.createElement('section');
   box.className='box open';box.id='crypy-red-news-radio';
   box.innerHTML=`<div class="box-head" role="button" tabindex="0" aria-expanded="true"><h3>📰 crypy news · widgets + 📻 rádio livre</h3><span>+</span></div>
-  <div class="box-body" style="font:13px/1.45 system-ui,sans-serif;color:#ffe4e8">
+  <div class="box-body" style="font:13px/1.45 system-ui,sans-serif;color:#ffe4e8;text-transform:none;letter-spacing:normal;overflow:visible;max-height:none">
    <div data-note style="opacity:.8;font-size:11px">Toque em atualizar pra carregar preços e manchetes reais.</div>
    <div data-prices style="display:grid;gap:6px;margin:8px 0"></div>
    <div data-news style="display:grid;gap:6px;margin:8px 0"></div>
@@ -62,12 +62,12 @@ function mount(){
           const pts=((d.sparkline_in_7d||{}).price||[]).filter((_,i,a)=>i%Math.max(1,Math.floor(a.length/30))===0);
           const mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1;
           const line=pts.length>1?`<svg viewBox="0 0 120 26" style="width:100%;height:26px" aria-hidden="true"><polyline fill="none" stroke="${ch>=0?'#2ee66b':'#ff5d5d'}" stroke-width="2" points="${pts.map((v,i)=>(i/(pts.length-1)*118+1).toFixed(1)+','+(24-((v-mn)/rg)*22).toFixed(1)).join(' ')}"/></svg>`:'';
-          return `<div style="border:1px solid #5a2432;border-radius:10px;padding:7px"><b>${sym}</b> R$ ${Number(d.current_price).toLocaleString('pt-BR',{minimumFractionDigits:sym==='SHIB'?8:2,maximumFractionDigits:sym==='SHIB'?8:2})} <span style="color:${ch>=0?'#2ee66b':'#ff5d5d'}">${ch>=0?'▲ +':'▼ -'}${Math.abs(ch).toFixed(2).replace('.',',')}% 24h</span>${line}</div>`}).join('');
+          return `<div style="border:1px solid #5a2432;border-radius:10px;padding:9px 10px;line-height:1.4;text-transform:none;letter-spacing:normal;overflow:visible;height:auto;max-height:none;white-space:normal;word-break:break-word;background:rgba(0,0,0,.18)"><b>${sym}</b> R$ ${Number(d.current_price).toLocaleString('pt-BR',{minimumFractionDigits:sym==='SHIB'?8:2,maximumFractionDigits:sym==='SHIB'?8:2})} <span style="color:${ch>=0?'#2ee66b':'#ff5d5d'}">${ch>=0?'▲ +':'▼ -'}${Math.abs(ch).toFixed(2).replace('.',',')}% 24h</span>${line}</div>`}).join('');
       }else $('[data-prices]').innerHTML='<div>Preços indisponíveis agora — sem inventar.</div>';
       if(nr.status==='fulfilled'){
         $('[data-news]').innerHTML=(nr.value.items||[]).slice(0,5).map(it=>{
           let url=null;try{const u=new URL(it.link);if(u.protocol==='https:')url=u.href}catch(e){}
-          return `<article style="border:1px solid #5a2432;border-radius:10px;padding:7px">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700">${esc(it.title)}</a>`:`<b>${esc(it.title)}</b>`}<div style="opacity:.75;font-size:11px">${esc(it.source||'')} · ${esc(new Date(it.publishedAt).toLocaleString('pt-BR'))}</div></article>`}).join('')||'<div>Sem manchetes agora.</div>';
+          return `<article style="border:1px solid #5a2432;border-radius:10px;padding:10px 11px;line-height:1.4;text-transform:none;letter-spacing:normal;overflow:visible;height:auto;max-height:none;white-space:normal;word-break:break-word;background:rgba(0,0,0,.18)">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:block;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;text-transform:none;letter-spacing:normal;overflow:visible;height:auto;max-height:none;white-space:normal;word-break:break-word;background:transparent;padding:0;margin:0;text-decoration:none">${esc(it.title)}</a>`:`<b style="display:block;font-size:13.5px;line-height:1.4;text-transform:none;letter-spacing:normal;overflow:visible;white-space:normal;word-break:break-word">${esc(it.title)}</b>`}<div style="opacity:.8;font-size:11px;line-height:1.35;text-transform:none;letter-spacing:normal;margin-top:5px">${esc(it.source||'')} · ${esc(new Date(it.publishedAt).toLocaleString('pt-BR'))}</div></article>`}).join('')||'<div>Sem manchetes agora.</div>';
       }else $('[data-news]').innerHTML='<div>Manchetes indisponíveis agora.</div>';
       loadedAt=Date.now();
       $('[data-note]').textContent='Widgets vivos · CoinGecko + CRYPY NEWS · '+new Date(loadedAt).toLocaleTimeString('pt-BR');
