@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.20-reteste">
+<meta name="baby-chat-version" content="2026-12-21.21-enxame-imagem-23k">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -1002,7 +1002,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.20-reteste';
+const BABY_CHAT_VERSION = '2026-12-21.21-enxame-imagem-23k';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -1659,8 +1659,8 @@ window.BABY_ESPELHO = (() => {
 let lastAgnesRequest = '';
 function agnesRequestKind(text) {
   const t = String(text || '');
-  if (/(?:gera|gerar|cria|criar|faz|fazer|desenha|desenhar)\s+(?:uma?\s+)?(?:imagem|foto|arte|desenho)\b/i.test(t)) return 'agnes-image';
-  if (/(?:gera|gerar|cria|criar|faz|fazer)\s+(?:um\s+)?(?:v[ií]deo|clipe)\b/i.test(t)) return 'agnes-video';
+  if (/(?:gera|gerar|gere|cria|criar|crie|faz|fazer|faça|desenha|desenhar|desenhe)\b[^.!?]{0,40}\b(?:imagem|foto|arte|desenho)\b/i.test(t)) return 'agnes-image';
+  if (/(?:gera|gerar|gere|cria|criar|crie|faz|fazer|faça)\b[^.!?]{0,40}\b(?:v[ií]deo|clipe)\b/i.test(t)) return 'agnes-video';
   return null;
 }
 function lastAgnesFromHistory(conv) {
@@ -1688,13 +1688,19 @@ async function agnesMediaReply(text, conv) {
   if (/^(?:baby[, ]*)?(?:tenta|tentar|tente)(?:\s+de\s+novo|\s+novamente|\s+outra\s+vez)?[.! ]*$/i.test(t)) {
     t = lastAgnesRequest || lastAgnesFromHistory(conv) || t;
   }
-  const img = t.match(/(?:gera|gerar|cria|criar|faz|fazer|desenha|desenhar)\s+(?:uma?\s+)?(?:imagem|foto|arte|desenho)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
-  const vid = t.match(/(?:gera|gerar|cria|criar|faz|fazer)\s+(?:um\s+)?(?:v[ií]deo|clipe)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
+  const img = t.match(/(?:gera|gerar|gere|cria|criar|crie|faz|fazer|faça|desenha|desenhar|desenhe)\b[^.!?]{0,40}\b(?:imagem|foto|arte|desenho)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
+  const vid = t.match(/(?:gera|gerar|gere|cria|criar|crie|faz|fazer|faça)\b[^.!?]{0,40}\b(?:v[ií]deo|clipe)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
   if (!img && !vid) return null;
   lastAgnesRequest = t;
   if (img) {
     const prompt = (img[1] || '').trim() || 'BABY, bebê guardião de capacete preto com anteninha, óculos verde neon, armadura preta com hexágono de cristal verde no peito, segurando a Terra no colo, universo CRYPY';
-    const r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '1:1' });
+    let r;
+    try { r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '1:1' }); }
+    catch (err) {
+      if (![429,502,503,504].includes(err.status) && !/queue|fila|fetch|timeout/i.test(String(err.message || err))) throw err;
+      await new Promise(res => setTimeout(res, 3000)); // Render acordando/fila: uma repetição segura
+      r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '1:1' });
+    }
     if (!r.url) throw new Error('Agnes não devolveu a imagem');
     return {tool:'agnes-image', prompt, urls:[r.url],
       text:'Pronto! 👶💚🖼️ Gerei pra você (imagem gerada por IA, Agnes):\n\n![imagem gerada pelo BABY](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')'};

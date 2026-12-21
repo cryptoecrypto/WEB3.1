@@ -78,7 +78,7 @@ void main(){
  gl_FragColor=vec4(luminous,alpha);
 }`;
 let started=false;
-const extraPool=13000,fullPool=146000+extraPool; // 100 mil + 23 mil hologramas + 23 mil sobreposicao RGB + 13 mil apos 1 min
+const extraPool=13000,fullPool=146000+extraPool,imageSwarm=23000; // 100 mil + 23 mil hologramas + 23 mil sobreposicao RGB + 13 mil apos 1 min
 const cap=(x,a,b)=>Math.max(a,Math.min(b,x));
 const unit=n=>((n>>>0)%65536)/65536;
 const hash=i=>Math.imul((i+17)^0x9e3779b9,0x85ebca6b)^Math.imul(i+3,0xc2b2ae35);
@@ -99,7 +99,7 @@ function start(o){
  let geometry=null,key="",sourceFile=null,mixAt=0,active=false,baseCount=0,exactSource=false;
  let geometryCount=0,enabledSrc=null,enabledCache=false,touchAt=0,relayoutQueued=false;
  let disposed=false,lastFlatPaint=0,fromShape=null,projectionMode=null,dimensions=[0,0],growth=1,state=1,stateTarget=1;
- function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,exactColor:active&&exactSource,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
+ function stats(){return {active,renderer:capability,points:active?level:0,limit:max,extra:boosted?extraPool:0,source:active?key:null,sourceFile:active?sourceFile:null,mode:active?projectionMode:null,exactColor:active&&exactSource,signal:active&&projectionMode>=4?72:null,state:active&&projectionMode===5?(stateTarget?"Florescimento":"Equilíbrio"):null,fps:Math.round(fps),imageSwarm:active&&exactSource?Math.min(level,imageSwarm):0,imageSwarmTarget:imageSwarm,synchronized:!!exactSource,officialCountChanged:false,motion:"360-eixo-vertical-sem-diagonal",idleMs:Math.round(performance.now()-usedAt),enabled:enabled()}}
  root.CRYPY_PROJETOR_NANO.status=stats;
  root.CRYPY_PROJETOR_NANO.isActive=()=>active;
  function enabled(){
@@ -108,7 +108,7 @@ function start(o){
   if(src===enabledSrc)return enabledCache; // cache: sem new URL a cada frame
   enabledSrc=src;
   if(!src)return enabledCache=true; // HOME em srcdoc (estado inicial e volta para home)
-  try{const path=new URL(src,root.location.href).pathname;return enabledCache=/\/(?:index\.html?)?$/.test(path)}catch{return enabledCache=false}
+  try{const path=new URL(src,root.location.href).pathname;return enabledCache=/\/(?:index\.html?|home\.html)?$/.test(path)}catch{return enabledCache=false}
  }
  function clear(){if(gl&&!gl.isContextLost())gl.clear(gl.COLOR_BUFFER_BIT);if(flat)flat.clearRect(0,0,panel.width,panel.height)}
  function stop(){
@@ -456,7 +456,7 @@ function start(o){
   while(gcd(step,points.length)>1)step+=2;
   for(let i=0,j=0;i<count;i++,j+=8){
    // Foto exata: espalhamento deterministico cobre a foto inteira ja no nivel leve.
-   const q=kind==="photo"?points[(i*step)%points.length]:points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
+   const q=kind==="photo"?points[i%points.length]:points[Math.floor(unit(hash(i))*points.length)],roll=unit(hash(i+417)),wing=unit(hash(i+879));
    const fuzz=kind==="photo"?0:(i<points.length?.008:.019);
    let x,y,z,hex;
    if(kind==="tree"){[x,y,z,hex]=q;out[j+6]=q[4];out[j+7]=q[5];}
@@ -496,13 +496,13 @@ function start(o){
    }
    if(source&&(source.key!==key||level>geometryCount)){
     const newKey=source.key!==key;
-    const need=Math.min(fullPool,Math.max(26000,level*2));
+    const need=source.exact?imageSwarm:Math.min(fullPool,Math.max(26000,level*2));
     const target=densify(source,need);
     if(target){
      const old=newKey?(geometry||target):target; // re-densificar nao faz morph nem le buffer menor
      if(buffers)buffers.forEach((b,i)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,i?target:old,gl.STATIC_DRAW)});
      fromShape=old;
-     geometry=target;geometryCount=need;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;
+     geometry=target;geometryCount=need;key=source.key;sourceFile=source.file||null;exactSource=!!source.exact;if(newKey&&exactSource)level=Math.min(max,imageSwarm);
      if(newKey)mixAt=now;
      baseCount=source.points.length;
     }
@@ -521,7 +521,7 @@ function start(o){
    if(fps<42)stateTarget=0;
    else if(fps>53)stateTarget=1;
    if(fps<42)level=Math.max(flat?1500:12000,Math.floor(level*.70));
-   else if(fps>53)level=Math.min(max,level+(flat?350:3000));
+   else if(fps>53)level=Math.min(exactSource?imageSwarm:max,level+(flat?350:3000));
    sampleAt=now;frames=0;
   }
   if(baseCount){
