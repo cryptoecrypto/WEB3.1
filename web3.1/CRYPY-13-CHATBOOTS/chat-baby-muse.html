@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="app/manifest.webmanifest?v=20261221-v37">
+<link rel="manifest" href="app/manifest.webmanifest?v=20261221-v39">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.38-botao-crypy-news">
+<meta name="baby-chat-version" content="2026-12-21.39-galeria-37-aleatorias">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -700,7 +700,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
     <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
       <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 37 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
-      <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
+      <p id="babyGalleryNote">37 animações numeradas de 1 a 37. Parado, o avatar passa por todas em ordem aleatória, sem repetir até completar as 37. Toque num clipe para tocar com som ou pausar.</p>
       <div id="babyGalleryModalMount"></div>
     </dialog>
     <section id="babyGalleryHome" hidden aria-label="Animações do BABY"><h2>ANIMAÇÕES DO BABY</h2><div id="babyGalleryScroll"><div id="babyGalleryGrid"></div></div></section>
@@ -3178,7 +3178,7 @@ armIdleSleep();
    conversa+sentimento+digitando+RGB. Desligamento manual continua
    vencendo; galeria/dialogo aberto pausam o ciclo. */
 const idleCycleStates=new Set(['idle','happy','sleepy','sick']);
-const IDLE_CYCLE_ANIMS=ANIMS.filter(a=>!['tamagotchi-triste','tamagotchi-doente','tamagotchi-dormindo'].includes(a.slug)); // parado: todas no avatar (choro/doente/sono só no estado real; fome removida)
+const IDLE_CYCLE_ANIMS=[...ANIMS]; // Sensei 2026-12-21: as 37 todas aleatórias sem repetir (fome removida; Bee só NANOBEE)
 let idleBag=[];
 function nextIdleAnim(){if(!idleBag.length){idleBag=[...IDLE_CYCLE_ANIMS];for(let i=idleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idleBag[i],idleBag[j]]=[idleBag[j],idleBag[i]];}if(idleBag[0].slug===currentMotionSlug()&&idleBag.length>1)[idleBag[0],idleBag[1]]=[idleBag[1],idleBag[0]];}return idleBag.shift();}
 setInterval(()=>{
@@ -3250,10 +3250,10 @@ async function toggleGalleryClip(record){
 }
 function prepareGallery(){
  if(!galleryEnabled||galleryCards.size)return;
- for(const {slug,label} of ANIMS){
+ ANIMS.forEach(({slug,label},animIndex)=>{
   const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
   tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
-  caption.textContent=label;
+  caption.textContent=(animIndex+1)+'/37 · '+label;
   tile.title='Toque para tocar com som ou pausar: '+label;
   tile.setAttribute('role','button');tile.tabIndex=0;
   tile.setAttribute('aria-label','Animação '+label+'. Toque para tocar com som ou pausar.');
@@ -3262,7 +3262,7 @@ function prepareGallery(){
   galleryCards.set(tile,record);
   tile.addEventListener('click',()=>toggleGalleryClip(record));
   tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleGalleryClip(record);}});
- }
+ });
  galleryObserver=new IntersectionObserver(entries=>{
   for(const e of entries){
    const record=galleryCards.get(e.target);record.visible=e.isIntersecting;syncGalleryClip(record);
