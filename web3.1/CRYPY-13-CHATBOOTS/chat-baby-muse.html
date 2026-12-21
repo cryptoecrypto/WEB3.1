@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v44">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.55-baby-browser">
+<meta name="baby-chat-version" content="2026-12-21.57-pendencias-deploy">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1143,7 +1143,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.56-loop-lento-transicao';
+const BABY_CHAT_VERSION = '2026-12-21.57-pendencias-deploy';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -1737,7 +1737,7 @@ window.BABY_ESPELHO = (() => {
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const termsOf = q => [...new Set(norm(q).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(t => t.length >= 3 && !STOP.has(t)))];
   async function fetchJson(path) {
-    const r = await fetch(BASE + path, {credentials: 'same-origin', cache: 'force-cache',
+    const r = await fetch(BASE + path + '?v=' + encodeURIComponent(BABY_CHAT_VERSION), {credentials: 'same-origin', cache: 'no-cache',
       signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(4000) : undefined});
     if (!r.ok) throw new Error(path + ' ' + r.status);
     return r.json();
@@ -1754,10 +1754,11 @@ window.BABY_ESPELHO = (() => {
       cachePromise = Promise.all([
         fetchJson('baby-config.json').catch(() => null),
         fetchJson('personas.json').catch(() => null),
-        fetchJson('arquivos-md/indice.json').catch(() => null)
-      ]).then(([config, personas, indice]) => {
-        if (!config && !personas && !indice) { cachePromise = null; return null; }
-        return {config, personas, indice};
+        fetchJson('arquivos-md/indice.json').catch(() => null),
+        fetchJson('colmeia-sync.json').catch(() => null)
+      ]).then(([config, personas, indice, sync]) => {
+        if (!config && !personas && !indice && !sync) { cachePromise = null; return null; }
+        return {config, personas, indice, sync};
       }).catch(() => { cachePromise = null; return null; });
     }
     return cachePromise;
@@ -1865,6 +1866,11 @@ window.BABY_ESPELHO = (() => {
         const sa = data.personas.sharedAbilities, nb = data.personas.nanoboots;
         if (sa) parts.push('[Habilidades de todos — espelho/personas.json] ' + sa.rule + ' Ferramentas do núcleo: ' + (sa.nucleusTools||[]).join('; ') + '. Limites honestos: ' + (sa.honestLimits||[]).join('; '));
         if (nb) parts.push('[Nanoboots/enxames — espelho/personas.json] ' + nb.rule + ' Painel: ' + nb.panel + '. Conta: ' + nb.officialCount + '. Enxames: ' + (nb.swarms||[]).join(', '));
+      }
+      if (data.sync && /autonomia|sincroniz|pendencia|deploy|rede|seguranca|limite|regra/.test(q)) {
+        const sy = data.sync;
+        const aut = sy.autonomiaSegura ? JSON.stringify(sy.autonomiaSegura).slice(0, 900) : '';
+        parts.push('[Sincronização da Colmeia — espelho/colmeia-sync.json] ' + [sy.rule, aut && ('Autonomia máxima segura: ' + aut)].filter(Boolean).join(' '));
       }
       const files = selectFiles(data.indice, question, people.flatMap(p => [p.id, p.name]));
       for (const entry of files) {
@@ -3278,7 +3284,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-21.16 histórico Agnes no contexto');
+console.info('BABY chat ' + BABY_CHAT_VERSION);
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
