@@ -88,30 +88,49 @@
    const file=albumFiles[nanoRandom.pick("album",albumFiles.length)]; // ordem aleatoria, sem padrao
    const img=new root.Image();
    await decodeBounded(img,new URL(encodeURIComponent(file),base).href);
-   // ESPELHO EXATO (Sensei, 2026-12-15): grade fina 160x100, uma foto por vez,
-   // cor da particula = cor media real do pixel amostrado, sem recolorir.
+   // ENXAME-IMAGEM 23K (Sensei, 2026-12-21): 184x125 = 23.000 nanoboots
+   // visuais juntos, um por pixel, compondo a propria imagem em sincronia.
+   // Reserva visual fora da conta oficial; qualidade minima, sem duplicar ponto.
    const canvas=root.document.createElement("canvas");
-   canvas.width=160;canvas.height=100;
+   canvas.width=184;canvas.height=125;
    const ctx=canvas.getContext("2d",{willReadFrequently:true});
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-   const scale=Math.min(160/img.naturalWidth,100/img.naturalHeight);
+   const scale=Math.min(184/img.naturalWidth,125/img.naturalHeight);
    const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-   ctx.drawImage(img,(160-w)/2,(100-h)/2,w,h);
-   const pixels=ctx.getImageData(0,0,160,100).data,photo=[];
-   for(let i=0;i<16000;i++){
+   ctx.drawImage(img,(184-w)/2,(125-h)/2,w,h);
+   const pixels=ctx.getImageData(0,0,184,125).data,photo=[];
+   for(let i=0;i<23000;i++){
     const k=i*4;
-    if(pixels[k+3]<128)continue;
-    const color="#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
-    // Escala uniforme nos dois eixos: forma e proporcao fieis a foto original.
-    photo.push([(i%160-79.5)/80,(49.5-Math.floor(i/160))/80,color]);
+    const color=pixels[k+3]<128?"#02070e":"#"+[pixels[k],pixels[k+1],pixels[k+2]].map(v=>v.toString(16).padStart(2,"0")).join("");
+    photo.push([(i%184-91.5)/92,(62-Math.floor(i/184))/92,color]);
    }
    ++albumId; // albumFrame do feed antigo nao e mais construido (performance)
-   if(photo.length)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,
-    label:"Árvore da Vida · espelho exato · "+file};
-   albumNext=now()+8000;
+   if(photo.length===23000)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,swarmVisual:23000,synchronized:true,officialCountChanged:false,
+    label:"Árvore da Vida · 23.000 nanoboots compondo a imagem · "+file};
+   albumNext=now()+8000;renderAlbumPreview();
   }catch(e){albumNext=now()+8000}
   finally{albumBusy=false}
  }
+
+ // Previa do album: os mesmos 23.000 pontos compoem a imagem dentro do menu azul.
+ function renderAlbumPreview(){
+  if(!albumPro||!root.document?.body)return false;
+  const labels=[...root.document.querySelectorAll("div,span,p,small")].filter(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);
+  if(!labels.length)return false;
+  const label=labels[labels.length-1],card=label.parentElement;if(!card)return false;
+  let canvas=card.querySelector(":scope > canvas[data-crypy-swarm-image='23000']");
+  if(!canvas){canvas=root.document.createElement("canvas");canvas.dataset.crypySwarmImage="23000";
+   canvas.setAttribute("aria-label","Imagem composta por 23.000 nanoboots sincronizados");
+   canvas.style.cssText="display:block;width:100%;aspect-ratio:184/125;object-fit:cover;border-radius:8px;background:#02070e";
+   card.insertBefore(canvas,label);}
+  if(canvas.dataset.file===albumPro.file)return true;
+  canvas.width=184;canvas.height=125;canvas.dataset.file=albumPro.file;
+  const ctx=canvas.getContext("2d",{alpha:false}),data=ctx.createImageData(184,125);
+  albumPro.points.forEach((point,i)=>{const n=parseInt(point[2].slice(1),16),k=i*4;
+   data.data[k]=(n>>16)&255;data.data[k+1]=(n>>8)&255;data.data[k+2]=n&255;data.data[k+3]=255;});
+  ctx.putImageData(data,0,0);return true;
+ }
+ let previewTries=0;const previewTimer=root.setInterval?.(()=>{if(renderAlbumPreview()||++previewTries>60)root.clearInterval(previewTimer)},1000);
  // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
  let holoFrame=null,holoTick=-1,holoModel=-1,holoMesh=[];
  const meshCache=new Map();
@@ -217,7 +236,7 @@
  const g12Path=(url)=>url.pathname.endsWith("/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO12.html");
  const isPilotGroup=()=>{try{const url=new URL(root.location.href);return g12Path(url)&&url.searchParams.get("memoria")==="1"}catch{return false}};
  const isBee=()=>root.location?.pathname?.endsWith("/CRYPY-BEE/NANO-BEE.html");
- const isHome=()=>typeof scriptUrl==="string"&&!!root.document?.getElementById("view")&&/\/(?:index\.html)?$/.test(root.location.pathname);
+ const isHome=()=>typeof scriptUrl==="string"&&!!root.document?.getElementById("view")&&/\/(?:index\.html|home\.html)?$/.test(root.location.pathname);
  function getStorage(key){const v=root.localStorage.getItem(key);return v&&v.length<=maxMemoryBytes?v:null}
  function validOffer(offer){
   if(!offer||offer.schema!==1||offer.publisher!=="NANO-BEE"||offer.recipient!=="GRUPO12"||
@@ -498,7 +517,7 @@
  function proSource(elapsed){
   // Ordem ALEATORIA sem padrao (Sensei): cada ciclo embaralha as fontes.
   const cycle=Math.floor(elapsed/64000),slot=Math.floor((elapsed%64000)/8000);
-  if(cycle!==orderCycle){orderCycle=cycle;orderKinds=nanoRandom.shuffle(["nano","nano2","tree","album","token","atlas","mesh","procedural"])}
+  if(cycle!==orderCycle){orderCycle=cycle;orderKinds=cycle===0?["album",...nanoRandom.shuffle(["nano","nano2","tree","token","atlas","mesh","procedural"])]:nanoRandom.shuffle(["nano","nano2","tree","album","token","atlas","mesh","procedural"])}
   if(remembered&&proSavedId!==remembered.id){proSavedId=remembered.id;proSavedUntil=now()+8000}
   if(remembered&&now()<proSavedUntil)return {key:"memoria:"+remembered.id,kind:"frame",points:remembered.frame.points};
   if(lastExternal&&now()-externalAt<15000)return {key:"g12:"+externalAt,kind:"frame",points:lastExternal.points};
@@ -576,10 +595,11 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas};
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas,imageSwarm:{visual:23000,grid:[184,125],synchronized:true,officialCountChanged:false},albumStatus:()=>({ready:!!albumPro,points:albumPro?.points.length||0,file:albumPro?.file||null})};
+ if(isHome())void loadAlbum();
  if(isHome()){
   const script=root.document.createElement("script");
-  script.src=new URL("nano-hologram-pro.js?v=home-aleatorio-1",scriptUrl).href;
+  script.src=new URL("nano-hologram-pro.js?v=home-enxame-imagem-23k-1",scriptUrl).href;
   script.onload=()=>root.CRYPY_PROJETOR_NANO?.start({view:root.document.getElementById("view"),source:proSource});
   root.document.head.append(script);
  }
