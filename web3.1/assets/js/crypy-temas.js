@@ -265,7 +265,18 @@
   setTimeout(update,1800);
  }
 
+ function hideBee13BlueMenu(){
+  // Sensei 2026-12-21: menu azul só com BEE GRUPOS; "Grupos (13)" oculto
+  // neste menu, sem apagar arquivos/rotas (seguem na pasta BEE GRUPOS).
+  var blue=document.querySelector("body>.layout>.mirror-right .blue-tree");
+  if(!blue)return;
+  blue.querySelectorAll("details").forEach(function(folder){
+   var title=folder.querySelector(":scope > summary")?.textContent.trim().toUpperCase();
+   if(title==="GRUPOS (13)"){folder.hidden=true;folder.style.setProperty("display","none","important");}
+  });
+ }
  function boot(){
+  hideBee13BlueMenu();
   paintRgbHud();
   mountHiveControls();
   mountRgbTrees();

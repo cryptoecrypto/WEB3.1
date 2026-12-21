@@ -31,7 +31,14 @@ function rgbSideButton(title, route) {
 }
 function filterBlueRoutes(folders, seen = new Set(), allowed = new Set(rgbCatalogue.existingBlue)) {
   for (let i = 0; i < folders.length;) {
-    const [, value] = folders[i];
+    const [label, value] = folders[i];
+    // Sensei 2026-12-21: no menu azul fica somente a pasta BEE GRUPOS do
+    // catálogo; a lista duplicada "Grupos (13)" sai deste menu. Ocultar
+    // aqui não apaga arquivo nem rota: os grupos seguem em BEE GRUPOS.
+    if (Array.isArray(value) && String(label).trim().toUpperCase() === 'GRUPOS (13)') {
+      folders.splice(i, 1);
+      continue;
+    }
     if (Array.isArray(value)) filterBlueRoutes(value, seen, allowed);
     if ((typeof value === 'string' && (seen.has(value) || !allowed.has(value))) ||
         (Array.isArray(value) && !value.length)) {
