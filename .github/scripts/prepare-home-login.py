@@ -28,6 +28,24 @@ def once(before, after):
     m = hits[0]
     data = data[:m.start()] + after.replace("\n", newline) + data[m.end():]
 
+
+def fix_home_evident_errors(page):
+    """Auditoria 2026-12-21: título/H1 'COMEIA' e script morto 404 na HOME servida.
+    Corrige na fonte geradora (vale para home.html gerado), sem apagar arquivo algum."""
+    page = page.replace("COMEIA WEB3.1", "COLMEIA WEB3.1")
+    page, removed = re.subn(
+        r'<script\b[^>]*\bsrc=["\'][^"\']*baby-chat-widget\.js[^"\']*["\'][^>]*>\s*</script\s*>',
+        '', page)
+    # Referência dinâmica restante ao mesmo arquivo morto: neutraliza a URL.
+    page = page.replace(
+        "https://cryptoecrypto.github.io/WEB3.1/dev/baby-chat-widget.js", "about:blank")
+    if "baby-chat-widget" in page:
+        raise SystemExit("Referência ao script morto baby-chat-widget.js permaneceu na HOME.")
+    if "COMEIA WEB3.1" in page:
+        raise SystemExit("Título/H1 COMEIA WEB3.1 permaneceu na HOME.")
+    print(f"HOME: COLMEIA corrigido; script morto removido ({removed} tag).")
+    return page
+
 css = """<style id="crypy-entry-style">
 html:not([data-crypy-entry-ready]) body{overflow:hidden;background:#000!important}
 html:not([data-crypy-entry-ready]) body>:not(#member-box):not(#crypy-entry-no-js){display:none!important}
@@ -65,7 +83,7 @@ html:not([data-crypy-entry-ready]) #member-google:not(:empty){
 </style>
 <script>if(window.top!==window.self)document.documentElement.setAttribute('data-crypy-entry-ready','');</script>
 """
-once("<title>COMEIA WEB3.1</title>", "<title>COMEIA WEB3.1</title>\n"
+once("<title>COMEIA WEB3.1</title>", "<title>COLMEIA WEB3.1</title>\n"
      '<link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin="use-credentials">\n'+css)
 once('<dialog id="member-box" aria-labelledby="member-title">',
      '<noscript id="crypy-entry-no-js">Ative o JavaScript para entrar com sua conta Google.</noscript>\n'
@@ -368,7 +386,7 @@ if '--standalone' in sys.argv[3:]:
     asset.parent.mkdir(parents=True, exist_ok=True)
     asset.write_bytes(coin)
     add_simple_entry(data, ROOT)
-    data = original
+    data = fix_home_evident_errors(original)
     once('  let sid=\'\', account=null, expiry, sdk, pending=false;',
          """  let storedSession='';
   try {storedSession=sessionStorage.getItem('crypy_member_session')||'';} catch {}
@@ -452,6 +470,7 @@ if '--standalone' in sys.argv[3:]:
 asset = ROOT.parent / "assets/crypy-entry-coin.jpg"
 asset.parent.mkdir(parents=True, exist_ok=True)
 asset.write_bytes(coin)
+data = fix_home_evident_errors(data)
 data = defer_home_bundles(data, asset.parent)
 data = add_simple_entry(data, ROOT)
 ROOT.write_bytes(data.encode("utf-8"))
