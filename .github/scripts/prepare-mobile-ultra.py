@@ -607,6 +607,28 @@ def minimize_home_html(page):
     page, count = atlas.subn("", page)
     if count != 1:
         raise ValueError("Expected one legacy HOME drawing bridge")
+    # Sensei photo 2026-12-21 20:06: HOME fully black on Android. The heavy
+    # HOME modules (header/menus) waited for window load + 1500 ms, leaving a
+    # black screen. Launch them as soon as the DOM is ready, with one retry,
+    # so the HOME is never a black page waiting on a timer.
+    delayed = "const start=()=>setTimeout(launch,1500);"
+    if page.count(delayed) < 1:
+        raise ValueError("Expected the delayed HOME module loader")
+    page = page.replace(delayed, "const start=()=>launch();")
+    page = page.replace(
+        "if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});",
+        "if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',start,{once:true});else start();")
+    page = page.replace(
+        "const launch=()=>import('./assets/",
+        "let crypyHomeTries=0;const launch=()=>import('./assets/")
+    # One automatic retry if a module import fails, instead of staying black.
+    import re as _re
+    page, retries = _re.subn(
+        r"\.catch\(e=>console\.error\('HOME module',e\)\)",
+        ".catch(e=>{console.error('HOME module',e);if(++crypyHomeTries<3)setTimeout(launch,1000)})",
+        page)
+    if retries < 1:
+        raise ValueError("Expected the HOME module import catch")
     return page
 
 

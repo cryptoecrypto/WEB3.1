@@ -7,14 +7,14 @@ import sys
 
 PANEL = re.compile(r'<iframe id="view" name="view" data-view-part="([^"]*)"([^>]*></iframe>)<script>\s*\(\(\) => \{\s*const view = document\.getElementById\(\x27view\x27\);\s*const part = view\.getAttribute\(\x27data-view-part\x27\);\s*view\.removeAttribute\(\x27data-view-part\x27\);\s*view\.srcdoc = part \+ \x27</html>\x27;\s*\}\)\(\);\s*</script>')
 LOAD = r"""<style>
-#crypy-home-panel-start{padding:20px 8px;margin:0 auto;width:min(100%,340px);box-sizing:border-box;text-align:center;color:#caf7cf;font:16px/1.5 system-ui,sans-serif}
+#crypy-home-panel-start{display:block;visibility:visible;opacity:1;position:relative;z-index:5;padding:20px 8px;margin:0 auto;width:min(100%,340px);box-sizing:border-box;text-align:center;color:#caf7cf;background:#07130a;font:16px/1.5 system-ui,sans-serif}
 #crypy-home-panel-start button{max-width:100%;min-height:44px;padding:8px 12px;color:inherit;background:#111d13;border:1px solid #55c35e;border-radius:12px;font:inherit;overflow-wrap:anywhere}
 #crypy-home-panel-start button:focus-visible{outline:2px solid #baffba;outline-offset:3px}
 #view[hidden],#crypy-home-panel-start[hidden]{display:none!important}
 </style>
 <section id="crypy-home-panel-start" aria-label="Painel da Colmeia">
   <button type="button" aria-controls="view">Abrir painel visual</button>
-  <p role="status">Você pode usar os menus enquanto isso.</p>
+  <p role="status">Abrindo a Colmeia…</p>
 </section>
 <script>
 const crypyHomePanel = (() => {
@@ -69,11 +69,18 @@ const crypyHomePanel = (() => {
     view.removeAttribute('srcdoc');
     view.hidden = true;
     intro.hidden = false;
-    status.textContent = 'Você pode usar os menus.';
-    if (!mobile) mount();
+    status.textContent = 'Abrindo a Colmeia…';
+    schedule();
+  }
+  function schedule() {
+    // Never leave a black HOME waiting for a tap: open the panel by itself
+    // shortly after first paint, on mobile too. The button stays as retry.
+    const run = () => setTimeout(mount, mobile ? 350 : 0);
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', run, {once:true});
+    else run();
   }
   button.addEventListener('click', mount);
-  if (!mobile) addEventListener('DOMContentLoaded', mount, {once:true});
+  schedule();
   return {leave, reset};
 })();
 </script>"""
