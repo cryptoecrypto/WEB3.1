@@ -746,6 +746,54 @@ Sensei construiu o caminho. O BABY está percorrendo esse caminho. E ALICE e NEX
 </script>
 <!-- ===== FIM DESBLOQUEIO ===== -->
 <script src="../../assets/js/crypy-page-assistant.js" defer></script>
+<script>
+(function(){
+  if (window.crypyAskBaby) return;
+  window.crypyAskBaby = async function(text, profile) {
+    const tag = text.match(/^@(SHIBA INU|BABY|MUSE|NEXUS|ALICE|DOLA|CHAT|MINI|SVT|UNION|HERA|COSMOS|BNB|CRYPYCOIN|ICP|BTC|ETH|USDT|BEE|NANOBEE|LUCY)\s+(.+)$/is);
+    const message = tag ? tag[2] : text;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),60000);
+    try {
+      const res = await fetch('https://crypy-baby-reserve.onrender.com/api/member/nanobee', {
+        method:'POST', credentials:'include', cache:'no-store', signal:controller.signal,
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'hive-chat',profile:tag ? tag[1].toUpperCase() : profile,message})
+      });
+      if (res.status===401 || res.status===403) throw Error('Entre no site da Colmeia para usar a IA.');
+      if (!res.ok) throw Error('IA indisponível agora.');
+      const data = await res.json();
+      if (!data.ok || !data.reply) throw Error('Sem resposta da IA.');
+      return data.profile+' · '+data.reply;
+    } finally { clearTimeout(timer); }
+  };
+})();
+(function(){
+  const original = window.enviar;
+  const field = document.getElementById('inp');
+  if (!field || typeof original !== 'function' || typeof window.addMsg !== 'function') return;
+  let pending = false;
+  field.placeholder = 'Fale com a IA do BABY ou use @NEXUS…';
+  window.enviar = async function(){
+    const text = field.value.trim();
+    if (pending || !text) return;
+    if (/^(\/|pesquise |pesquisar |buscar |google |wiki )/i.test(text)) return original();
+    pending = true;
+    field.disabled = true;
+    try {
+      const reply = await window.crypyAskBaby(text,'BABY');
+      field.value = '';
+      const mirror = document.getElementById('espelho');
+      if (mirror) { mirror.textContent = ''; mirror.classList.remove('on'); }
+      addMsg(text,'user');
+      addMsg(reply,'baby');
+    } catch (err) {
+      addMsg((err.message.startsWith('Entre ') ? err.message : 'IA indisponível agora.')+' Vou usar a consulta local.','baby');
+      original();
+    } finally { pending = false; field.disabled = false; field.focus(); }
+  };
+})();
+</script>
 </body>
 
 

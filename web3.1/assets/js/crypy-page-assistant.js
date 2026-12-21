@@ -1,7 +1,25 @@
-/* CRYPY SQUAD — assistente contextual compartilhado.
- * Pesquisa local no texto visível. Personalidades são roteamento de contexto,
- * não modelos de IA conectados. Não persiste memória nem acessa HDs.
- */
+(function(){
+  if (window.crypyAskBaby) return;
+  window.crypyAskBaby = async function(text, profile) {
+    const tag = text.match(/^@(SHIBA INU|BABY|MUSE|NEXUS|ALICE|DOLA|CHAT|MINI|SVT|UNION|HERA|COSMOS|BNB|CRYPYCOIN|ICP|BTC|ETH|USDT|BEE|NANOBEE|LUCY)\s+(.+)$/is);
+    const message = tag ? tag[2] : text;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(),60000);
+    try {
+      const res = await fetch('https://crypy-baby-reserve.onrender.com/api/member/nanobee', {
+        method:'POST', credentials:'include', cache:'no-store', signal:controller.signal,
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action:'hive-chat',profile:tag ? tag[1].toUpperCase() : profile,message})
+      });
+      if (res.status===401 || res.status===403) throw Error('Entre no site da Colmeia para usar a IA.');
+      if (!res.ok) throw Error('IA indisponível agora.');
+      const data = await res.json();
+      if (!data.ok || !data.reply) throw Error('Sem resposta da IA.');
+      return data.profile+' · '+data.reply;
+    } finally { clearTimeout(timer); }
+  };
+})();
+/* Pergunta à IA e pesquisa local independente. */
 (function(){
 "use strict";
 if(window.__CRYPY_SQUAD_ASSISTANT__)return;
@@ -70,7 +88,7 @@ var team=el("div",{id:"csa-team"},"BABY coordena · NEXUS audita");
 head.append(name,sub,team);
 var log=el("div",{id:"csa-log","aria-live":"polite"}),form=el("form",{id:"csa-form"});
 var input=el("input",{id:"csa-query",type:"text",placeholder:"Pergunte sobre esta página…",autocomplete:"off"});
-var send=el("button",{id:"csa-send",type:"submit"},"BUSCAR");form.append(input,send);panel.append(head,log,form);
+var send=el("button",{id:"csa-send",type:"submit"},"IA BABY");var local=el("button",{type:"submit",value:"local"},"LOCAL");form.append(input,send,local);panel.append(head,log,form);
 var toggle=el("button",{id:"csa-open",type:"button","aria-expanded":"false"},"✦ ESQUADRÃO CRYPY");
 root.append(css,panel,toggle);document.body.appendChild(root);
 function add(text,kind,sources){var b=el("div",{class:"csa-msg "+(kind==="user"?"csa-user":"csa-agent")},text);(sources||[]).forEach(function(s){b.appendChild(el("span",{class:"csa-source"},"Fonte: "+s));});log.appendChild(b);log.scrollTop=log.scrollHeight;}
@@ -85,12 +103,24 @@ name.textContent=activeProfile.name+" · "+page.title;
 sub.textContent=activeProfile.scope+" · "+page.chunks.length+" trechos locais";
 team.textContent="Perfil: "+activeProfile.name+" | Esquadrão: "+squad.map(function(x){return x+" — "+TEAM[x];}).join(" | ");
 log.replaceChildren();
-add("Assistente contextual da página. Pesquiso o texto visível e mostro evidências. As personalidades são perfis de contexto, não modelos de IA conectados. Não salvo memória permanente nem envio dados.", "agent");
+add("IA BABY envia apenas sua pergunta e o perfil à Colmeia. Use @MUSE ou @NEXUS para escolher. LOCAL pesquisa o texto da página sem enviá-lo.", "agent");
 }
 refreshContext();
 if(frame)frame.addEventListener("load",refreshContext);
 toggle.addEventListener("click",function(){var v=panel.getAttribute("data-open")!=="true";panel.setAttribute("data-open",v?"true":"false");toggle.setAttribute("aria-expanded",v?"true":"false");if(v)input.focus();});
-form.addEventListener("submit",function(e){e.preventDefault();var q=input.value.trim();if(!q)return;add(q,"user");input.value="";
+form.addEventListener("submit",async function(e){e.preventDefault();if(send.disabled)return;var q=input.value.trim();if(!q)return;add(q,"user");input.value="";
+if (e.submitter!==local) {
+  var current=page;
+  send.disabled=true; local.disabled=true;
+  try {
+    var answer=await window.crypyAskBaby(q,squad[0]||'BABY');
+    if(current===page)add(answer,"agent");
+    return;
+  } catch(error) {
+    if(current!==page)return;
+    add((error.message.startsWith("Entre ")?error.message:"IA indisponível.")+" Buscando no texto local.","agent");
+  } finally { send.disabled=false; local.disabled=false; }
+}
 var terms=norm(q).match(/[a-z0-9]{2,}/g)||[];
 var found=page.chunks.map(function(t,i){var n=norm(t),score=terms.reduce(function(s,x){return s+(n.includes(x)?1:0);},0);return{text:t,index:i,score:score};}).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score||a.index-b.index;}).slice(0,4);
 if(!found.length){add("Não encontrei correspondência no texto visível desta página. Isso não significa que o assunto não exista em outra área do CRYPY.","agent");return;}
