@@ -431,6 +431,15 @@ if '--standalone' in sys.argv[3:]:
     start = data.index('<dialog id="member-box"')
     end = data.index('</dialog>', start)
     data = data[:end] + '<p><a href="./entrada.html">Usar a tela de entrada simples</a></p>\n' + data[end:]
+    # BABY flutuante na HOME (index.html gerado -> home.html): animado,
+    # móvel com posição salva; clique abre o chatbot. Idempotente.
+    floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js" '
+                'data-anim-base="/web3.1/CRYPY-13-CHATBOOTS/baby-anim/" '
+                'data-chat-url="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" defer></script>')
+    if 'baby-floating-icon.js' not in data:
+        if '</body>' not in data:
+            raise SystemExit('HOME sem </body> para o ícone flutuante do BABY.')
+        data = data.replace('</body>', floating + '\n</body>', 1)
     ROOT.write_bytes(data.encode('utf-8'))
     print('Entrada simples publicada sem bloquear a abertura da HOME original.')
     sys.exit(0)
