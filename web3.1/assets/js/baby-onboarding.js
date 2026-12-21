@@ -167,7 +167,9 @@
   var snoozed = false;
   try { snoozed = sessionStorage.getItem(SNOOZE) === '1'; } catch (e) {}
   if (isNew() && !snoozed && !/[?&](instalar|nanobee)=1/.test(location.search)) {
-    setTimeout(function () { if (isNew()) open(); }, 700);
+    function maybeOpen() { if (isNew() && window.BABY_LOGGED_IN) open(); }
+  setTimeout(maybeOpen, 700);
+  document.addEventListener('baby:logged-in', function () { setTimeout(maybeOpen, 400); });
   }
 
   window.BABY_ONBOARDING = { config: CONFIG, state: state, isNew: isNew, open: open, command: command, summary: summary, contextPrefix: contextPrefix };

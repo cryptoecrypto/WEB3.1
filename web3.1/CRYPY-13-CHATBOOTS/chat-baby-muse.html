@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v44">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.47-atendimento-humanizado">
+<meta name="baby-chat-version" content="2026-12-21.48-login-obrigatorio">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -522,6 +522,18 @@ aside.left{background:rgba(13,20,42,.95)}
 @media(max-width:560px){.crypy-feed-visual,.crypy-feed-actions,.crypy-feed-live{margin-left:0}.crypy-feed-row{grid-template-columns:42px 1fr;gap:10px}.crypy-feed-card p{font-size:16px}}
 .baby-stage::after{content:"🎄";position:absolute;right:-6px;top:-14px;font-size:30px;filter:drop-shadow(0 0 8px #ffcd3c);animation:spark 2.6s ease-in-out infinite;z-index:2}
 .baby-hero,.baby-video{border-color:#d4af37;box-shadow:0 24px 60px #000a,0 0 0 3px rgba(212,175,55,.55),0 0 34px rgba(255,70,70,.35)}
+
+/* Login obrigatório (Sensei, 2026-12-21): ninguém entra sem login —
+   chat, NANOBEE e ferramentas só depois de entrar. Tela humanizada. */
+#babyLoginGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 120% at 50% 0%,#123524 0%,#07130c 55%,#030805 100%);color:#eafff2;text-align:center}
+#babyLoginGate[hidden]{display:none}
+#babyLoginGate .gate-card{max-width:420px;width:100%;background:#0b1f14;border:1px solid #2f7a4d;border-radius:24px;padding:28px 24px;box-shadow:0 24px 60px #000c}
+#babyLoginGate .gate-face{font-size:56px;line-height:1}
+#babyLoginGate h1{font-size:24px;margin:12px 0 8px}
+#babyLoginGate p{color:#bfe9cf;line-height:1.55;margin:8px 0}
+#babyLoginGate .gate-btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;background:#55d98b;color:#06240f;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+#babyLoginGate .gate-btn:disabled{opacity:.55;cursor:wait}
+#babyLoginGate .gate-note{font-size:13px;color:#8fc7a5}
 </style>
 </head>
 <body>
@@ -537,6 +549,17 @@ function friendlyErr(err){
   return 'Não consegui concluir a solicitação';
 }
 try{if(window.parent!==window)document.documentElement.classList.add('baby-embedded')}catch(e){document.documentElement.classList.add('baby-embedded')}</script>
+
+<div id="babyLoginGate" role="dialog" aria-modal="true" aria-labelledby="babyLoginTitle">
+  <div class="gate-card">
+    <div class="gate-face" aria-hidden="true">👶💚</div>
+    <h1 id="babyLoginTitle">Oi, eu sou o BABY</h1>
+    <p id="babyLoginMsg">Conferindo sua conta com carinho…</p>
+    <p>Pra conversar comigo, usar sua NANOBEE e as ferramentas, entra com sua conta. Assim seu espaço fica guardado e só seu.</p>
+    <button class="gate-btn" id="babyLoginBtn" type="button" disabled>Entrar com Google</button>
+    <p class="gate-note">Sem login, ninguém entra — é pra proteger você. 💚</p>
+  </div>
+</div>
 <div class="app">
   <aside class="left" aria-label="Conversas">
     <div class="brand"><img data-baby-img alt="BABY"><div><b>BABY 👶💚</b><small>Chat da Colmeia</small></div></div>
@@ -1116,7 +1139,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.47-atendimento-humanizado';
+const BABY_CHAT_VERSION = '2026-12-21.48-login-obrigatorio';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -1952,16 +1975,17 @@ async function send(text) {
   text = cleanVisibleUserText(text);
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
-  /* público final: /config e /ajuda funcionam sem login (preferências do aparelho) */
+  /* Login obrigatório (Sensei, 2026-12-21): ninguém sem login —
+     conversa, comandos, NANOBEE e ferramentas só depois de entrar. */
+  if (!member && authReady) { try { await Promise.race([authReady, new Promise(res => setTimeout(res, 8000))]); } catch {} }
+  if (!member) { if (!$('message').value) $('message').value = text;
+    const gate = $('babyLoginGate'); if (gate) gate.hidden = false;
+    maybeStateVoice('bloco');
+    return; }
   if (/^\/velocidade(?:\s|$)/i.test(text)) { add('assistant', window.BABY_SPEED ? window.BABY_SPEED.report() : 'Velocidade ainda carregando 👶💚 tenta de novo em um instante.'); return; }
   if (/^\/(?:config|ajuda|13|agente|modo|exportar|resumir|raciocinio)(?:\s|$)/i.test(text)) {
     try { if (window.BABY_RACIOCINIO && window.BABY_RACIOCINIO.command(text)) return; if (window.BABY_13_MIX && window.BABY_13_MIX.command(text)) return; if (/^\/config/i.test(text)) babyConfigCommand(text); else await localCommand(text); }
     catch(err) { add('assistant','Opa 👶💚 '+friendlyErr(err)+'.'); }
-    return; }
-  if (!member && authReady) { try { await Promise.race([authReady, new Promise(res => setTimeout(res, 8000))]); } catch {} }
-  if (!member) { if (!$('message').value) $('message').value = text;
-    if (noticeOnce('login', 'Oi! 👶💚 Pra conversar comigo e salvar tudo no seu espaço, entra com Google ali no botão. Seu texto ficou guardado aqui. Um bloco de cada vez!')) openMember();
-    maybeStateVoice('bloco');
     return; }
   const mode = chatMode;
   if (mode === 'personal' && !personalAssistant) { openNanobee(); return; }
@@ -1980,7 +2004,7 @@ async function send(text) {
        avisa e pede login; se sincronizar, segue o envio normalmente */
     $('message').value = text;
     await remoteLoad();
-    if (!member) { if (noticeOnce('login', 'Oi! 👶💚 Sua sessão caiu — entra com Google de novo ali no botão. Seu texto ficou guardado aqui.')) openMember(); return; }
+    if (!member) { const gate = $('babyLoginGate'); if (gate) gate.hidden = false; return; }
     if (!loaded) noticeOnce('sem-sync', 'Não confirmei o histórico do servidor. Você pode continuar, mas confie no status de salvamento, não no envio da mensagem.');
     $('message').value = '';
   }
@@ -3399,6 +3423,15 @@ function display(data, generation = authGeneration) {
     if (typeof setChatMotion === 'function' && !busy) setChatMotion('idle');
   }
   $('memberBtn').textContent = member ? '👶 ' + member.name : 'Entrar com Google';
+  window.BABY_LOGGED_IN = !!member;
+  const gate = $('babyLoginGate');
+  if (gate) {
+    gate.hidden = !!member;
+    const gb = $('babyLoginBtn'), gm = $('babyLoginMsg');
+    if (!member) { if (gb) gb.disabled = false; if (gm) gm.textContent = 'Que bom te ver por aqui! Entra pra gente conversar.'; }
+  }
+  document.querySelector('.app')?.toggleAttribute('inert', !member);
+  if (member) document.dispatchEvent(new CustomEvent('baby:logged-in'));
   $('memberOut').hidden = !member; $('memberRetry').hidden = true;
   $('memberGoogle').replaceChildren();
   $('memberMsg').textContent = member ? 'Olá, ' + member.name + '! Você entrou com o Google.' : 'Use sua conta Google para entrar e salvar suas conversas.';
@@ -3427,6 +3460,7 @@ async function begin() {
 }
 function openMember() { if (!$('memberBox').open) $('memberBox').showModal(); begin(); }
 $('memberBtn').onclick = openMember;
+const gateBtn = $('babyLoginBtn'); if (gateBtn) gateBtn.onclick = openMember;
 $('memberRetry').onclick = begin;
 $('memberOut').onclick = async () => { authGeneration++; try { await api('/api/member/logout'); } catch {} sid = ''; assistantId = null; display(null); $('memberBox').close(); maybeStateVoice('protegendo'); remoteLoad(); };
 /* The chat uses the visible portion of the HOME frame, not its full layout height. */
@@ -3820,6 +3854,6 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-raciocinio.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v44" defer></script>
-<script src="../assets/js/baby-onboarding.js?v=20261221-v47" defer></script>
+<script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
 </body>
 </html>
