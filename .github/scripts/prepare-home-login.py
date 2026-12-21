@@ -354,6 +354,7 @@ def add_simple_entry(page, root):
     shell = """<!doctype html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-4793350104456743">
 <title>Entrar na Colmeia WEB3.1</title>
 <link rel="preconnect" href="https://accounts.google.com">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin="use-credentials">
