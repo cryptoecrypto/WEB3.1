@@ -265,6 +265,62 @@
     section.append(head,body);
     return section;
   }
+  /* CONFIGURAÇÕES DO MENU AZUL SÓ EM CONFIGURAÇÃO (Sensei 2026-12-21:
+     "Todas as configurações do menu azul concentrar só lá em
+     configuração"). Nada é apagado: caixas e controles de configuração
+     que estiverem soltos no painel azul são MOVIDOS (mesmo elemento,
+     mesmos ouvintes/funções) para dentro da caixa CONFIGURAÇÃO, e a
+     configuração azul das abelhas entra nela em vez de virar seção
+     separada. QUANTUM, BEE grupos e Árvore da Vida são conteúdo do
+     painel, não configuração, e ficam onde estão. */
+  function tituloNormalizado(box){
+    const titulo=(box.querySelector("h3")||{}).textContent||"";
+    return titulo.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+  }
+  function corpoDaCaixa(box){
+    let corpo=box.querySelector(".box-body");
+    if(!corpo){corpo=document.createElement("div");corpo.className="box-body";box.append(corpo);}
+    return corpo;
+  }
+  let concentrandoConfigAzul=false;
+  function concentrarConfiguracoesAzul(azul){
+    if(concentrandoConfigAzul)return null;
+    concentrandoConfigAzul=true;
+    try{
+      let destino=null;
+      azul.querySelectorAll(".box").forEach(box=>{
+        if(!destino&&tituloNormalizado(box)==="configuracao")destino=box;
+      });
+      if(!destino){
+        destino=secaoAzul("CONFIGURAÇÃO",document.createDocumentFragment());
+        azul.append(destino);
+      }
+      const corpo=corpoDaCaixa(destino);
+      if(!corpo.dataset.crypyConfigAzulConcentrada){
+        const subtitulo=document.createElement("div");subtitulo.className="crypy-menu-meta-v2";
+        subtitulo.textContent="configuração azul — abelhas";
+        corpo.append(subtitulo,conteudoConfigAzul());
+        corpo.dataset.crypyConfigAzulConcentrada="1";
+      }
+      /* Caixas de configuração soltas no azul entram em CONFIGURAÇÃO. */
+      azul.querySelectorAll(".box").forEach(box=>{
+        if(box===destino||destino.contains(box))return;
+        if(/(config|ajuste|preferencia|opcoes)/.test(tituloNormalizado(box))){
+          box.dataset.crypyMovidaParaConfiguracao="1";
+          corpo.append(box);
+        }
+      });
+      /* Controles de configuração soltos (fora de caixa) também. */
+      azul.querySelectorAll("[data-config],[data-configuracao]").forEach(el=>{
+        if(destino.contains(el)||el.closest(".box"))return;
+        el.dataset.crypyMovidaParaConfiguracao="1";
+        corpo.append(el);
+      });
+      return destino;
+    }finally{
+      concentrandoConfigAzul=false;
+    }
+  }
   function montarMenuAzul(){
     const azul=document.querySelector("aside.mirror-right");
     if(!azul||azul.dataset.crypyAbelhasAzul)return !!azul;
@@ -284,7 +340,12 @@
     }else{
       azul.append(secaoAzul("abelhas — as 13 oficiais",conteudoAbelhas()));
     }
-    azul.append(secaoAzul("configuração azul — abelhas",conteudoConfigAzul()));
+    concentrarConfiguracoesAzul(azul);
+    /* Painel azul é criado pela própria HOME e pode ganhar caixas
+       depois: o que nascer como configuração fora de CONFIGURAÇÃO é
+       movido para dentro dela (sem apagar, sem duplicar). */
+    const obsConfig=new MutationObserver(()=>{concentrarConfiguracoesAzul(azul);});
+    obsConfig.observe(azul,{childList:true,subtree:true});
     return true;
   }
   function aguardarMenuAzul(){
@@ -301,7 +362,10 @@
       const corpo=box.querySelector(".box-body");
       if(!corpo||corpo.dataset.crypyEnriquecido)return;
       if(titulo.trim()==="temas"){corpo.replaceChildren(conteudoTemas());corpo.dataset.crypyEnriquecido="temas";}
-      if(titulo.trim()==="configuração"){corpo.replaceChildren(conteudoConfiguracao());corpo.dataset.crypyEnriquecido="configuracao";}
+      /* CONFIGURAÇÃO do menu azul guarda as configurações azuis
+         (concentrarConfiguracoesAzul); não substituir o corpo dela
+         pelo conteúdo vermelho, para não apagar função nenhuma. */
+      if(titulo.trim()==="configuração"&&!box.closest("aside.mirror-right")){corpo.replaceChildren(conteudoConfiguracao());corpo.dataset.crypyEnriquecido="configuracao";}
     });
     aguardarMenuAzul();
     try{
