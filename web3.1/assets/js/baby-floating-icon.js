@@ -1,0 +1,181 @@
+/* BABY — ícone flutuante do chatbot (Sensei, 2026-12-21)
+   Usa as próprias animações do BABY (baby-anim/*.js), qualidade mínima:
+   um clipe por vez, preload none, pausa com a aba oculta e respeita
+   movimento reduzido / economia de dados. O usuário arrasta o ícone
+   para onde quiser (mouse ou dedo); a posição fica salva no aparelho.
+   Clique abre/foca o chatbot; duplo clique volta ao canto padrão. */
+(function () {
+  'use strict';
+  if (window.__BABY_FLOATING_ICON__) return;
+  window.__BABY_FLOATING_ICON__ = true;
+
+  var script = document.currentScript;
+  var animBase = (script && script.dataset.animBase) || 'baby-anim/';
+  var chatUrl = (script && script.dataset.chatUrl) || '';
+  var POS_KEY = 'baby-floating-icon-pos-v1';
+  var SIZE = 72, MARGIN = 8;
+
+  /* Só clipes alegres/neutros no ícone: triste, doente, fome e sono
+     continuam só nos estados reais do avatar (regra do Sensei). */
+  var CLIPS = ['apresentador', 'guardiao', 'noticias', 'radio', 'enxame',
+    'estudio', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
+
+  var style = document.createElement('style');
+  style.textContent =
+    '#babyFloatingIcon{position:fixed;right:16px;bottom:96px;width:' + SIZE + 'px;height:' + SIZE + 'px;' +
+    'border-radius:50%;border:2px solid #55d98b;background:#000;padding:0;cursor:grab;z-index:9990;' +
+    'overflow:hidden;box-shadow:0 0 18px rgba(85,217,139,.55);touch-action:none;-webkit-tap-highlight-color:transparent}' +
+    '#babyFloatingIcon:active{cursor:grabbing}' +
+    '#babyFloatingIcon:focus-visible{outline:3px solid #55d98b;outline-offset:2px}' +
+    '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
+    '#babyFloatingIcon .baby-float-fallback{display:flex;align-items:center;justify-content:center;' +
+    'width:100%;height:100%;font-size:34px;pointer-events:none}' +
+    '#babyFloatingIcon .baby-float-badge{position:absolute;right:2px;bottom:2px;background:#55d98b;color:#000;' +
+    'border-radius:999px;font:700 10px/1 system-ui,sans-serif;padding:3px 5px;pointer-events:none}';
+  document.head.appendChild(style);
+
+  var btn = document.createElement('button');
+  btn.id = 'babyFloatingIcon';
+  btn.type = 'button';
+  btn.title = 'BABY — arrasta pra onde quiser; clique abre o chat; duplo clique volta ao canto';
+  btn.setAttribute('aria-label', 'Ícone flutuante do BABY. Clique para abrir o chatbot, arraste para mover, setas do teclado também movem.');
+  btn.innerHTML = '<span class="baby-float-fallback" aria-hidden="true">👶</span>' +
+    '<span class="baby-float-badge" aria-hidden="true">BABY</span>';
+  document.body.appendChild(btn);
+
+  /* ---------- posição: salva no aparelho, sempre dentro da tela ---------- */
+  function clamp(x, y) {
+    return {
+      x: Math.min(Math.max(MARGIN, x), Math.max(MARGIN, window.innerWidth - SIZE - MARGIN)),
+      y: Math.min(Math.max(MARGIN, y), Math.max(MARGIN, window.innerHeight - SIZE - MARGIN))
+    };
+  }
+  function place(x, y) {
+    var p = clamp(x, y);
+    btn.style.left = p.x + 'px'; btn.style.top = p.y + 'px';
+    btn.style.right = 'auto'; btn.style.bottom = 'auto';
+    return p;
+  }
+  function savePos(p) {
+    try { localStorage.setItem(POS_KEY, JSON.stringify(p)); } catch (e) { /* sem armazenamento: só nesta visita */ }
+  }
+  function restorePos() {
+    try {
+      var p = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      if (p && isFinite(p.x) && isFinite(p.y)) place(p.x, p.y);
+    } catch (e) { /* posição padrão do CSS */ }
+  }
+  restorePos();
+  window.addEventListener('resize', function () {
+    if (btn.style.left) place(parseFloat(btn.style.left), parseFloat(btn.style.top));
+  });
+
+  /* ---------- arrastar (mouse + dedo), clique continua clique ---------- */
+  var drag = null, moved = false;
+  btn.addEventListener('pointerdown', function (ev) {
+    var r = btn.getBoundingClientRect();
+    drag = { id: ev.pointerId, dx: ev.clientX - r.left, dy: ev.clientY - r.top, sx: ev.clientX, sy: ev.clientY };
+    moved = false;
+    try { btn.setPointerCapture(ev.pointerId); } catch (e) { /* segue sem captura */ }
+  });
+  btn.addEventListener('pointermove', function (ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (Math.abs(ev.clientX - drag.sx) + Math.abs(ev.clientY - drag.sy) > 6) moved = true;
+    if (moved) place(ev.clientX - drag.dx, ev.clientY - drag.dy);
+  });
+  function endDrag(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    if (moved) {
+      var r = btn.getBoundingClientRect();
+      savePos({ x: Math.round(r.left), y: Math.round(r.top) });
+    }
+    drag = null;
+  }
+  btn.addEventListener('pointerup', endDrag);
+  btn.addEventListener('pointercancel', endDrag);
+
+  btn.addEventListener('keydown', function (ev) {
+    var step = ev.shiftKey ? 40 : 10, r = btn.getBoundingClientRect(), p = null;
+    if (ev.key === 'ArrowLeft') p = place(r.left - step, r.top);
+    else if (ev.key === 'ArrowRight') p = place(r.left + step, r.top);
+    else if (ev.key === 'ArrowUp') p = place(r.left, r.top - step);
+    else if (ev.key === 'ArrowDown') p = place(r.left, r.top + step);
+    if (p) { ev.preventDefault(); savePos({ x: Math.round(p.x), y: Math.round(p.y) }); }
+  });
+
+  btn.addEventListener('dblclick', function () {
+    btn.style.left = btn.style.top = btn.style.right = btn.style.bottom = '';
+    try { localStorage.removeItem(POS_KEY); } catch (e) { /* ok */ }
+  });
+
+  btn.addEventListener('click', function () {
+    if (moved) { moved = false; return; } /* foi arrasto, não clique */
+    if (chatUrl && !location.pathname.endsWith('chat-baby-muse.html')) {
+      location.href = chatUrl;
+      return;
+    }
+    var input = document.querySelector('textarea, input[type="text"]');
+    if (input) { input.scrollIntoView({ block: 'center' }); input.focus(); }
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- animações do BABY, qualidade mínima ---------- */
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (reduced || saveData) return; /* fica o 👶 parado, sem baixar clipe */
+
+  var video = document.createElement('video');
+  video.muted = true; video.loop = true; video.autoplay = true;
+  video.playsInline = true; video.preload = 'none';
+  video.setAttribute('aria-hidden', 'true');
+  var queue = [], timer = null;
+
+  function shuffled() {
+    var a = CLIPS.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function loadClip(slug) {
+    var loaded = window.__BABY_ANIM__ && window.__BABY_ANIM__[slug];
+    if (loaded) return Promise.resolve(loaded);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = animBase + slug + '.js';
+      s.onload = function () {
+        s.remove();
+        var src = window.__BABY_ANIM__ && window.__BABY_ANIM__[slug];
+        if (typeof src === 'string' && src.indexOf('data:video/mp4;base64,') === 0) resolve(src);
+        else reject(Error('Clipe inválido'));
+      };
+      s.onerror = function () { s.remove(); reject(Error('Clipe não carregou')); };
+      document.head.appendChild(s);
+    });
+  }
+  function nextClip() {
+    if (!queue.length) queue = shuffled();
+    var slug = queue.pop();
+    loadClip(slug).then(function (src) {
+      if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
+      var fallback = btn.querySelector('.baby-float-fallback');
+      if (fallback) fallback.remove();
+      video.src = src;
+      var play = video.play();
+      if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
+    }).catch(function () { /* sem clipe: 👶 continua, tenta outro no próximo ciclo */ });
+  }
+  function start() {
+    if (timer || document.hidden) return;
+    nextClip();
+    timer = setInterval(nextClip, 8000);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (video.isConnected) video.pause();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+  start();
+})();
