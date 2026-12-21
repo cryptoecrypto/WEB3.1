@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="app/manifest.webmanifest?v=20261221-v39">
+<link rel="manifest" href="app/manifest.webmanifest?v=20261221-v43">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BABY">
-<link rel="apple-touch-icon" href="app/icon-192.svg">
+<link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v43">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.42-nanobee-igual-muse">
+<meta name="baby-chat-version" content="2026-12-21.43-auditoria-links-cache">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1116,7 +1116,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.21-enxame-imagem-23k';
+const BABY_CHAT_VERSION = '2026-12-21.43-auditoria-links-cache';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -3004,7 +3004,7 @@ const chatMotion={
  evolving:['tamagotchi-evoluindo','Evoluindo'], dancing:['dancando','Dançando'],
  error:['avatar-waking','Sem resposta'], crying:['tamagotchi-triste','Chorando'], talking:['avatar-making','Falando…'], greeting:['nova-1','Oi!'],
  apresentador:['apresentador','Apresentando 🎙️'], radio:['radio','Rádio 📻'],
- noticias:['noticias','Notícias 📰'], enxame:['enxame','Enxame 🐝'], guardiao:['guardiao','Guardião 💚'], natal:['natal-apresentador','Feliz Natal 🎄'],
+ noticias:['noticias','Notícias 📰'], enxame:['enxame','Enxame 🐝'], guardiao:['guardiao','Guardião 💚'], natal:['natal-apresentador','Natal apresentador 🎄'],
  natalGuardiao:['natal-guardiao','Natal guardião 🎄'], natalEnxame:['natal-enxame','Natal enxame 🎄'], natalRadio:['natal-radio','Natal rádio 🎄'],
  orbita:['home-orbita','Em órbita 🪐'], pulso:['home-pulso','Pulsando 💚'], onda:['home-onda','Na onda 🌊'],
  estrela:['home-estrela','Estrela ⭐'], luz:['home-luz','Luz ✨'], zoom:['home-zoom','Zoom 🔍']
@@ -3753,8 +3753,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
   document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlg.open&&Date.now()-newsAt>120000)loadNews(true)});
-  /* Absorção inicial da Colmeia: já entra sincronizado antes de abrir o CRYPY NEWS. */
-  if('requestIdleCallback' in window)requestIdleCallback(()=>loadNews(false),{timeout:4000});else setTimeout(()=>loadNews(false),1200);
+  /* Sensei 2026-12-21: notícia/pesquisa só quando solicitar ou abrir o CRYPY NEWS — nada de busca automática ao carregar o chat. */
 })();
 </script>
 <!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
@@ -3763,8 +3762,8 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-36')) {
-      sessionStorage.setItem('baby-sw-reloaded-36', '1');
+    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-43')) {
+      sessionStorage.setItem('baby-sw-reloaded-43', '1');
       location.reload();
     }
   });
