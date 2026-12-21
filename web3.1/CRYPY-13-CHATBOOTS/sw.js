@@ -2,9 +2,9 @@
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
 // v25 (2026-12-21): cache-bust do ícone/animações — manifest, ícones e
 // baby-anim/*.js são rede-primeiro para o app instalado atualizar de verdade.
-const CACHE = 'baby-app-v2026-12-21.32-velocidade';
+const CACHE = 'baby-app-v2026-12-21.33-retry';
 const SHELL = [
-  './chat-baby-muse.html',
+  './chat-baby-muse.html?v=20261221-retry33',
   './app/manifest.webmanifest?v=20261221-foto2',
   './app/icon-192.svg?v=20261221-foto',
   './app/icon-512.svg?v=20261221-foto',
