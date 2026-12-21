@@ -45,6 +45,7 @@ jobs:
             /LOGUIN WEB3.1.html
             /.github/scripts/connect-flight.py
             /.github/scripts/prepare-mobile-ultra.py
+            /.github/scripts/prepare-home-panel.py
             /.github/scripts/collective-flight.py
             /.github/scripts/prepare-home-login.py
             /.github/scripts/prepare-rgb-trees.py
@@ -631,6 +632,8 @@ jobs:
         run: sudo python3 .github/scripts/connect-flight.py _site
       - name: Apply mobile ultra performance to the published site
         run: sudo python3 .github/scripts/prepare-mobile-ultra.py _site
+      - name: Defer the original HOME visual panel
+        run: sudo python3 .github/scripts/prepare-home-panel.py _site/home.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
