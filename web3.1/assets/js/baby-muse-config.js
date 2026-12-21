@@ -18,7 +18,7 @@
     memoria: ['memória permanente neste aparelho (IndexedDB)', 'memória privada por conta logada', 'exportar/importar JSON', 'segredo nunca entra: chave só no cofre'],
     ferramentas: ['BABY BROWSER pesquisa/leitura pública com fontes', 'CRYPY NEWS/NOTÍCIA preços e manchetes vivos', 'imagem e vídeo Agnes', 'arquivos txt/md/csv/json/PDF/imagem', 'BABY 13 MIX: 13 funções dos agentes', 'NANOBEE pessoal 1 por usuário', 'CRYPY ACADEMY', '/config pelo chat'],
     voz: ['voz oficial das animações', 'não fala nome de emoji', 'conversa por voz contínua no navegador'],
-    animacoes: ['38 animações no avatar/chat', 'parado: aleatório sem repetir', 'sincronizado com conversa e sentimento', 'Bee só na NANOBEE', 'choro só chorando de verdade'],
+    animacoes: ['37 animações no avatar/chat, sem a de fome', 'parado: aleatório sem repetir', 'sincronizado com conversa e sentimento', 'Bee só na NANOBEE', 'choro só chorando de verdade'],
     skins: ['verde-neon', 'roupa-rgb', 'esmeralda', 'purple-black', 'yellow-cat', 'custom']
   };
 
@@ -122,7 +122,7 @@
       '<label>Skin <select id="bmcSkin">' + CONFIG.skins.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('') + '</select></label>' +
       '<label>Velocidade <select id="bmcSpeed"><option value="0.5">devagar</option><option value="1">normal</option><option value="1.5">rápida</option></select></label>' +
       '<div id="bmcTools" style="opacity:.92">🛠 ' + CONFIG.ferramentas.join(' · ') + '</div>' +
-      '<small>Equivalente seguro das configs: sem segredo, sem credencial e sem instrução proprietária. Identidade, voz oficial, 38 animações e skins são do BABY. Comando: /muse-config mostrar</small></div>';
+      '<small>Equivalente seguro das configs: sem segredo, sem credencial e sem instrução proprietária. Identidade, voz oficial, 37 animações sem fome e skins são do BABY. Comando: /muse-config mostrar</small></div>';
     nav.appendChild(box);
     box.querySelectorAll('[data-bmc]').forEach(function (el) {
       checks[el.dataset.bmc] = el;

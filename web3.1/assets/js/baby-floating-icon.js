@@ -18,10 +18,15 @@
   var POS_KEY = 'baby-floating-icon-pos-v1';
   var SIZE = 72, MARGIN = 8;
 
-  /* Só clipes alegres/neutros no ícone: triste, doente, fome e sono
-     continuam só nos estados reais do avatar (regra do Sensei). */
-  var CLIPS = ['apresentador', 'guardiao', 'noticias', 'radio', 'enxame',
-    'estudio', 'home-orbita', 'home-pulso', 'home-onda', 'home-estrela', 'home-luz', 'home-zoom', 'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio', 'baby-mecanico', 'baby-terra', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
+  /* Avatar HOME atualizado com as novas animações, aleatório sem repetir.
+     Sem fome (removida pelo Sensei); triste/doente/sono fora do ícone. */
+  var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
+    'dancando', 'tamagotchi-comendo', 'tamagotchi-evoluindo', 'tamagotchi-feliz',
+    'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking',
+    'apresentador', 'radio', 'noticias', 'enxame', 'enxame-mecanico', 'estudio', 'guardiao',
+    'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',
+    'baby-mecanico', 'baby-terra', 'home-orbita', 'home-pulso', 'home-onda',
+    'home-estrela', 'home-luz', 'home-zoom'];
 
   var style = document.createElement('style');
   style.textContent =
