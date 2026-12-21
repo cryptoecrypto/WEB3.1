@@ -18,11 +18,20 @@
   var POS_KEY = 'baby-floating-icon-pos-v1';
   var SIZE = 72, MARGIN = 8;
 
-  /* Sensei 2026-12-21: esquecer a aleatória. Na HOME não há conversa para
-     sincronizar, então o ícone usa um clipe fixo de Natal em loop no
-     desktop; no celular, foto oficial com neve/brilho em CSS leve.
-     As 36 animações ativas seguem na galeria do chatbot, sem doente e sem fome. Bee só na NANOBEE. */
-  var FIXED_CLIP = 'natal-apresentador';
+  /* Sensei 2026-12-21 20:23: TODAS as animações em loop em câmera
+     lenta com transição. No desktop o ícone roda as 36 em sequência
+     (0.5x, ~8s por clipe, fade suave); no celular, foto oficial com
+     neve/brilho em CSS leve (não congela). Sem doente e sem fome.
+     Bee só na NANOBEE. */
+  var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
+    'dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
+    'tamagotchi-evoluindo', 'tamagotchi-feliz', 'tamagotchi-triste',
+    'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking',
+    'apresentador', 'radio', 'noticias', 'enxame', 'enxame-mecanico', 'estudio', 'guardiao',
+    'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',
+    'baby-mecanico', 'baby-terra', 'home-orbita', 'home-pulso', 'home-onda',
+    'home-estrela', 'home-luz', 'home-zoom'];
+  var LOOP_SLOW_RATE = 0.5, LOOP_CLIP_MS = 8000;
 
   var style = document.createElement('style');
   style.textContent =
@@ -31,7 +40,7 @@
     'overflow:hidden;box-shadow:0 0 18px rgba(85,217,139,.55);touch-action:none;-webkit-tap-highlight-color:transparent}' +
     '#babyFloatingIcon:active{cursor:grabbing}' +
     '#babyFloatingIcon:focus-visible{outline:3px solid #55d98b;outline-offset:2px}' +
-    '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
+    '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:opacity .9s ease-in-out}' +
     '#babyFloatingIcon .baby-float-fallback{display:flex;align-items:center;justify-content:center;' +
     'width:100%;height:100%;font-size:34px;pointer-events:none}' +
     '#babyFloatingIcon img.baby-float-photo{width:100%;height:100%;object-fit:cover;display:block;' +
@@ -151,7 +160,7 @@
   video.muted = true; video.loop = true; video.autoplay = true;
   video.playsInline = true; video.preload = 'none';
   video.setAttribute('aria-hidden', 'true');
-  var loaded = false;
+  var clipIndex = 23, timer = null; /* começa no Natal apresentador */
 
   function loadClip(slug) {
     var loaded = window.__BABY_ANIM__ && window.__BABY_ANIM__[slug];
@@ -169,28 +178,35 @@
       document.head.appendChild(s);
     });
   }
-  function showFixedClip() {
-    if (loaded) {
-      var again = video.play();
-      if (again && again.catch) again.catch(function () { /* autoplay barrado: fica o quadro */ });
-      return;
-    }
-    loadClip(FIXED_CLIP).then(function (src) {
-      loaded = true;
-      video.dataset.slug = FIXED_CLIP;
-      if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
-      var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
-      if (fallback) fallback.remove();
-      video.src = src;
-      var play = video.play();
-      if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
+  function showClip() {
+    var slug = CLIPS[clipIndex % CLIPS.length];
+    loadClip(slug).then(function (src) {
+      if (document.hidden) return;
+      video.style.opacity = '0.15'; /* transição suave entre animações */
+      setTimeout(function () {
+        video.dataset.slug = slug;
+        if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
+        var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
+        if (fallback) fallback.remove();
+        video.src = src;
+        video.playbackRate = LOOP_SLOW_RATE; /* câmera lenta */
+        var play = video.play();
+        if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
+        video.style.opacity = '1';
+        loadClip(CLIPS[(clipIndex + 1) % CLIPS.length]).catch(function () {});
+      }, 450);
     }).catch(function () { /* sem clipe: foto oficial continua */ });
   }
   function start() {
-    if (document.hidden) return;
-    showFixedClip();
+    if (timer || document.hidden) return;
+    showClip();
+    timer = setInterval(function () {
+      clipIndex = (clipIndex + 1) % CLIPS.length;
+      showClip();
+    }, LOOP_CLIP_MS);
   }
   function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
     if (video.isConnected) video.pause();
   }
   document.addEventListener('visibilitychange', function () {
