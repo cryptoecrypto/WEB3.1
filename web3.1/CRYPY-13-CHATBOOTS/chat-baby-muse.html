@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.26-animacoes-avatar-chat">
+<meta name="baby-chat-version" content="2026-12-21.27-noticias-absorcao-viva">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -506,7 +506,7 @@ aside.left{background:rgba(13,20,42,.95)}
 .crypy-feed-actions{display:flex;align-items:center;gap:22px;margin-left:66px;color:#ddd}
 .crypy-feed-actions button{background:none;border:0;color:#fff;font-size:17px;padding:6px}
 .crypy-feed-actions .like[aria-pressed="true"]{color:#ff4d6d}
-.crypy-feed-actions time{margin-left:auto;color:#aaa}.crypy-feed-live{color:#55d98b;font-size:13px;margin:14px 0 4px 66px}
+.crypy-feed-actions time{margin-left:auto;color:#aaa}.crypy-feed-live{color:#55d98b;font-size:13px;margin:14px 0 4px 66px}.crypy-feed-live-visual{background:linear-gradient(135deg,#062d1b,#0d2f66 58%,#3b145e);color:#fff}.crypy-feed-live-visual small{background:#55d98b;color:#062d1b;border-radius:999px;padding:5px 12px;font-weight:800}.crypy-feed-live-visual strong{display:block;font-size:clamp(24px,5vw,40px);line-height:1.12;margin:22px 0 16px}.crypy-feed-sync{color:#9fe8bb;font-size:13px;margin:10px 0 0 66px;line-height:1.45}
 
 .crypy-feed-manager{margin:18px 0 4px 66px;background:#151515;border:1px solid #2a2a2a;border-radius:18px;padding:16px}
 .crypy-feed-manager h4{margin:0 0 6px;font-size:19px}.crypy-feed-manager p{color:#bbb;font-size:14px;line-height:1.45}
@@ -634,22 +634,13 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
             <button class="crypy-feed-round" type="button" aria-label="Ajustes do feed">⚙</button></div>
           <h3>Feed</h3>
           <div class="crypy-feed-prompt">Meu feed é sobre o universo CRYPY: BABY, CRYPY LAND, CRYPY COIN...</div>
-          <article class="crypy-feed-card">
-            <div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">🛍️</div><div>
-              <h4>Mercado Livre libera marcação de produtos nos Reels</h4>
-              <p>Sensei, desde 16 de dezembro você pode <a href="https://ligadoscreators.com.br/blog/mercado-livre-marcar-produtos-reels-instagram" target="_blank" rel="noopener noreferrer">marcar produtos do Mercado Livre</a> direto nos Reels e posts do Instagram, com o toque levando ao anúncio. O caminho é vincular o Instagram ao Programa de Afiliados e Criadores, numa conta com mais de mil seguidores.</p>
-            </div></div>
-            <div class="crypy-feed-visual crypy-feed-ml"><b>🛡️ Liga dos Creators</b><p><small>PARA CREATORS</small></p><strong>Marcar produtos do Mercado Livre nos Reels: guia do creator</strong><span>ligadoscreators.com.br/blog</span></div>
-            <div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="Mercado Livre libera marcação de produtos nos Reels">💬 Discutir</button><time datetime="2026-12-19">19/12</time><span aria-label="Fonte conferida">ⓘ</span></div>
-          </article>
-          <article class="crypy-feed-card">
-            <div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">🔐</div><div>
-              <h4>AI Scan do GitHub alerta para criptografia fraca e clássica</h4>
-              <p>Sensei, no <a href="https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/" target="_blank" rel="noopener noreferrer">AI Scan do GitHub</a>, o alerta olha o uso no código ou na configuração, e não só o nome do algoritmo. Ele separa a criptografia fraca da clássica que só precisa entrar no plano pós-quântico, sem fingir que a lista é inventário completo.</p>
-            </div></div>
-            <div class="crypy-feed-visual crypy-feed-gh"><div class="gh-box"><small>Code scanning / Alerts</small><br><b>Quantum-vulnerable RSA-2048 signing key #230</b><br><span>● Open&nbsp; High&nbsp; CWE-326 · Detected by AI Scan on main</span><code>internal/auth/token_signer.go:40<br>key, err := rsa.GenerateKey(rand.Reader, 2048)</code><p>Exemplo do anúncio oficial do GitHub: revisar quem verifica os tokens antes da migração pós-quântica.</p></div></div>
-            <div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="AI Scan do GitHub alerta para criptografia fraca e clássica">💬 Discutir</button><time datetime="2026-12-18">18/12</time><span aria-label="Fonte oficial">ⓘ</span></div>
-          </article>
+          <div id="crypyFeedLiveCards" aria-live="polite">
+            <article class="crypy-feed-card"><div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">📡</div><div>
+              <h4>Absorvendo notícias novas da Colmeia…</h4>
+              <p>Minha anteninha busca agora as manchetes mais recentes do backend CRYPY NEWS, com fonte, horário e link. Sem card velho fingindo notícia nova.</p>
+            </div></div></article>
+          </div>
+          <p class="crypy-feed-sync" id="crypyFeedSync">Sincronização: aguardando primeira absorção ao vivo…</p>
           <section class="crypy-feed-manager" aria-label="BABY gerenciador do feed">
             <h4>👶 BABY gerencia o feed</h4>
             <p>Eu preparo posts, imagens, vídeos e notícias com fonte. Nada sai daqui sem aprovação: rascunho fica neste aparelho até o Sensei aprovar.</p>
@@ -670,7 +661,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
             <button type="button" id="crypyFeedSave">Salvar rascunho para aprovação</button>
             <div id="crypyFeedDrafts" aria-live="polite"></div>
           </section>
-          <p class="crypy-feed-live" id="crypyFeedLive">Feed vivo abaixo: manchetes CRYPY NEWS atualizam com fonte e horário, sem inventar.</p>
+          <p class="crypy-feed-live" id="crypyFeedLive">Primeira parte viva: os cards acima vêm da mesma absorção do backend; preços e manchetes abaixo seguem sincronizados.</p>
         </section>
         <section id="babyNewsPrices" aria-label="Criptomoedas ao vivo">
           <p class="mkt-live"><i aria-hidden="true"></i><span>Mercado ao vivo · <b>CoinGecko</b> · <span id="mktUpdated">carregando…</span></span></p>
@@ -3326,7 +3317,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}};
   const fmtDate=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
-  let loading=false,newsItems=[],newsAt=0;
+  let loading=false,newsItems=[],newsAt=0,newsTimer=0,newsSources=[];
   const COINS=[
     {sym:'BTC',id:'bitcoin',name:'Bitcoin',desc:'O ouro digital',long:'O ouro digital — a primeira criptomoeda do mundo',ico:'₿',bg:'#f7931a'},
     {sym:'ETH',id:'ethereum',name:'Ethereum',desc:'O computador mundial',long:'O computador mundial — contratos inteligentes e aplicativos descentralizados',ico:'Ξ',bg:'#627eea'},
@@ -3490,20 +3481,58 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     mktTimer=setInterval(()=>{if(dlg.open&&!document.hidden)loadPrices()},20000);
   }
   function stopMarket(){clearInterval(mktTimer);clearInterval(mktClock);mktTimer=0;mktClock=0}
-  async function loadNews(){
-    if(loading)return;loading=true;note.textContent='Carregando manchetes ao vivo…';
+  function renderFeedCards(items,meta){
+    const box=$('crypyFeedLiveCards'),sync=$('crypyFeedSync');if(!box)return;
+    const icons=['📰','₿','Ξ','🐝','🌍','📡'];
+    box.innerHTML=items.slice(0,4).map((it,i)=>{
+      const url=safeUrl(it.link),topics=(it.topics||[]).join(' · ')||'universo cripto';
+      const title=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a>':esc(it.title);
+      return '<article class="crypy-feed-card"><div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">'+icons[i%icons.length]+'</div><div>'+
+      '<h4>'+title+'</h4><p>'+esc(it.summary||'Atualização absorvida da fonte; confira os detalhes direto nela.')+'</p></div></div>'+
+      '<div class="crypy-feed-visual crypy-feed-live-visual"><b>👶💚 CRYPY NEWS · absorção viva</b><p><small>'+esc((it.source||'FONTE').toUpperCase())+'</small></p><strong>'+esc(it.title)+'</strong><span>'+esc(topics)+' · '+esc(fmtDate(it.publishedAt))+'</span></div>'+
+      '<div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="'+esc(it.title)+'">💬 Discutir</button><time datetime="'+esc(it.publishedAt||'')+'">'+esc(fmtDate(it.publishedAt))+'</time><span aria-label="Fonte conferida">ⓘ</span></div></article>';
+    }).join('')||'<article class="crypy-feed-card"><p>Sem notícia nova absorvida agora. Não vou inventar card.</p></article>';
+    box.querySelectorAll('.like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
+    box.querySelectorAll('[data-feed-discuss]').forEach(b=>b.onclick=()=>{const i=document.querySelector('textarea,input[type="text"]');if(dlg.open)dlg.close();if(i){i.value='Vamos discutir esta notícia do CRYPY NEWS: '+b.dataset.feedDiscuss;i.focus();}});
+    if(sync)sync.textContent=meta;
+  }
+  function absorbNews(data,fromCache){
+    const seen=new Set();
+    const items=(data.items||[]).filter(it=>{const k=String(it.link||it.title||'');if(!k||seen.has(k))return false;seen.add(k);return true;})
+      .sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0)).slice(0,20);
+    newsItems=items;newsAt=Date.parse(data.generatedAt)||Date.now();newsSources=data.sources||[];
+    list.innerHTML=items.map(it=>{const url=safeUrl(it.link);
+      const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`:esc(it.title);
+      return `<article><h3>${title}</h3><div class="meta">${esc(it.source||'')} · ${esc(fmtDate(it.publishedAt))}</div><p>${esc(it.summary||'')}</p></article>`}).join('')
+      ||'<article><p>Sem manchetes agora. Tenta atualizar daqui a pouco.</p></article>';
+    const ok=newsSources.filter(x=>x.ok).map(x=>x.name);
+    const bad=newsSources.filter(x=>!x.ok).map(x=>x.name+(x.error?' ('+x.error+')':''));
+    const newest=items[0]?fmtDate(items[0].publishedAt):'—';
+    const meta=(fromCache?'Última absorção real em cache local · ':'Absorção viva · ')+'backend gerou '+fmtDate(data.generatedAt||Date.now())+' · notícia mais nova '+newest+' · fontes ok: '+(ok.join(' · ')||'nenhuma')+(bad.length?' · fonte em espera: '+bad.join(' · '):'')+' · renova sozinho a cada 2 min com a aba aberta.';
+    renderFeedCards(items,meta);
+    note.textContent=(fromCache?'Cache real · ':'Ao vivo · ')+'fontes: '+(ok.join(' · ')||'—')+' · atualizado '+fmtDate(data.generatedAt||Date.now())+' · mais nova '+newest;
+    return items;
+  }
+  async function loadNews(force){
+    if(loading)return;loading=true;
+    if(!newsItems.length)note.textContent='Absorvendo manchetes novas…';
     try{
-      const r=await fetch(API+'/api/crypy-news',{signal:AbortSignal.timeout(15000)});
+      const r=await fetch(API+'/api/crypy-news'+(force?'?refresh='+Date.now():''),{signal:AbortSignal.timeout(20000),cache:'no-store'});
       if(!r.ok)throw 0;const data=await r.json();
-      const items=(data.items||[]).slice(0,20);newsItems=items;newsAt=Date.parse(data.generatedAt)||Date.now();
-      list.innerHTML=items.map(it=>{const url=safeUrl(it.link);
-        const title=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>`:esc(it.title);
-        return `<article><h3>${title}</h3><div class="meta">${esc(it.source||'')} · ${esc(fmtDate(it.publishedAt))}</div><p>${esc(it.summary||'')}</p></article>`}).join('')
-        ||'<article><p>Sem manchetes agora. Tenta atualizar daqui a pouco.</p></article>';
-      const srcs=(data.sources||[]).filter(s=>s.ok).map(s=>s.name).join(' · ');
-      note.textContent='Ao vivo'+(srcs?' · fontes: '+srcs:'')+' · atualizado '+fmtDate(data.generatedAt||Date.now());
-    }catch{note.textContent='Não consegui carregar as manchetes agora. Tenta atualizar.'}
+      if(!data||data.ok===false||!Array.isArray(data.items))throw 0;
+      absorbNews(data,false);
+      try{localStorage.setItem('crypy-news-cache-v1',JSON.stringify(data))}catch(e){}
+    }catch{
+      let restored=false;
+      if(!newsItems.length){try{const c=JSON.parse(localStorage.getItem('crypy-news-cache-v1')||'null');if(c&&Array.isArray(c.items)&&c.items.length){absorbNews(c,true);restored=true;}}catch(e){}}
+      if(!restored&&!newsItems.length){note.textContent='Backend de notícias não respondeu agora. Sem inventar notícia — tenta atualizar.';const sync=$('crypyFeedSync');if(sync)sync.textContent='Sincronização em espera: backend não respondeu nesta tentativa; nova absorção automática em 2 min.';}
+      else if(newsItems.length){const sync=$('crypyFeedSync');if(sync)sync.textContent+=' Nova tentativa falhou; mantive a última absorção real, sem inventar.';}
+    }
     loading=false;
+  }
+  function startNewsSync(){
+    clearInterval(newsTimer);
+    newsTimer=setInterval(()=>{if(dlg.open&&!document.hidden)loadNews(true)},120000);
   }
 
   /* Painel sincronizado com o BABY (Sensei, 2026-12-20): pergunta de
@@ -3517,7 +3546,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     if(ks&&(!ks.enabled||ks.sources.crypy===false))return null;
     await loadPrices();
     const wantNews=/(not[íi]cia|manchete|crypy news|mercado)/i.test(text);
-    if(wantNews&&(!newsItems.length||Date.now()-newsAt>180000))await loadNews();
+    if(wantNews&&(!newsItems.length||Date.now()-newsAt>120000))await loadNews();
     if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre a aba NOTÍCIA.';
     const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
     let out='**Mercado ao vivo** 👶💚📰\n';
@@ -3535,11 +3564,14 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel da aba NOTÍCIA. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
     return out;
   };
-  function refresh(){loadPrices(true);loadChart(true);loadNews()}
-  btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket()});
-  dlg.addEventListener('close',stopMarket);
+  function refresh(){loadPrices(true);loadChart(true);loadNews(true)}
+  btn.addEventListener('click',()=>{dlg.showModal();refresh();startMarket();startNewsSync()});
+  dlg.addEventListener('close',()=>{stopMarket();clearInterval(newsTimer);newsTimer=0});
   document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
   document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlg.open&&Date.now()-newsAt>120000)loadNews(true)});
+  /* Absorção inicial da Colmeia: já entra sincronizado antes de abrir NOTÍCIA. */
+  if('requestIdleCallback' in window)requestIdleCallback(()=>loadNews(false),{timeout:4000});else setTimeout(()=>loadNews(false),1200);
 })();
 </script>
 <!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
