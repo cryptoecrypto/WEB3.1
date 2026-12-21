@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.37-avatar-sem-fome">
+<meta name="baby-chat-version" content="2026-12-21.38-botao-crypy-news">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -336,7 +336,7 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
 
 /* Sensei, 2026-12-20: aba NOTÍCIA — espelho do CRYPY NEWS ao vivo
    (/api/crypy-news) e preços vivos; qualidade zero, sem sobrepor. */
-#babyNewsBtn{justify-self:end;align-self:center;min-width:60px;min-height:44px;padding:0 10px;border-radius:10px;color:#eafff2;font-size:11px;font-weight:900;letter-spacing:.09em;border:1px solid var(--accent);background:var(--panel2);cursor:pointer}
+#babyNewsBtn{justify-self:end;align-self:center;min-width:60px;min-height:44px;padding:0 9px;border-radius:10px;color:#eafff2;font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap;border:1px solid var(--accent);background:var(--panel2);cursor:pointer}
 #babyNewsDialog{width:min(96vw,760px);max-width:none;max-height:88dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px}
 #babyNewsDialog::backdrop{background:#000a}
 #babyNewsDialog .news-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -601,7 +601,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
         <summary aria-label="Skins do BABY" title="Skins do BABY">SKINS</summary>
         <nav id="babySkinsList" aria-label="Skins do BABY"></nav>
       </details>
-      <button id="babyNewsBtn" type="button" aria-haspopup="dialog" aria-controls="babyNewsDialog">NOTÍCIA</button>
+      <button id="babyNewsBtn" type="button" aria-haspopup="dialog" aria-controls="babyNewsDialog" aria-label="Abrir CRYPY NEWS" title="CRYPY NEWS">CRYPY NEWS</button>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
     <div class="baby-feeling-bar" role="group" aria-label="Sentimento do BABY">
@@ -2829,7 +2829,7 @@ function buildTreeConfig() {
     '<p>Escola da Colmeia CRYPY. <b>Conhecimento que Protege.</b> Escolhe um curso e estuda comigo, um bloco de cada vez. Progresso fica neste aparelho; com login, no seu espaço.</p>' +
     course('Fundamentos','Crypto & Blockchain do zero',
       ['O que é blockchain e carteira','BTC o ouro digital · ETH o computador mundial','USDT stablecoin · BNB · ICP · SHIB','Como ler preço, variação 24h/7d e mercado no CRYPY NEWS'],
-      'Abrir a NOTÍCIA, escolher uma moeda e explicar o gráfico com suas palavras.',
+      'Abrir o CRYPY NEWS, escolher uma moeda e explicar o gráfico com suas palavras.',
       '5 questões, critério 4/5 (80%).',
       'Quero começar o curso Crypto e Blockchain do zero da CRYPY ACADEMY, módulo 1') +
     course('Negociação','BABY TRADER — negociação profissional',
@@ -3690,7 +3690,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     await loadPrices();
     const wantNews=/(not[íi]cia|manchete|crypy news|mercado)/i.test(text);
     if(wantNews&&(!newsItems.length||Date.now()-newsAt>120000))await loadNews();
-    if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre a aba NOTÍCIA.';
+    if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre o CRYPY NEWS.';
     const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
     let out='**Mercado ao vivo** 👶💚📰\n';
     if(mktData){
@@ -3704,7 +3704,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
         return '- '+(url?'['+String(it.title||'').replace(/[\[\]]/g,'')+']('+url+')':String(it.title||''))+' ('+(it.source||'fonte')+', '+fmtDate(it.publishedAt)+')';
       }).join('\n')+'\n';
     }
-    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel da aba NOTÍCIA. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
+    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! 👶💚';
     return out;
   };
   function refresh(){loadPrices(true);loadChart(true);loadNews(true)}
@@ -3713,7 +3713,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   document.getElementById('babyNewsClose').addEventListener('click',()=>dlg.close());
   document.getElementById('babyNewsRefresh').addEventListener('click',refresh);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlg.open&&Date.now()-newsAt>120000)loadNews(true)});
-  /* Absorção inicial da Colmeia: já entra sincronizado antes de abrir NOTÍCIA. */
+  /* Absorção inicial da Colmeia: já entra sincronizado antes de abrir o CRYPY NEWS. */
   if('requestIdleCallback' in window)requestIdleCallback(()=>loadNews(false),{timeout:4000});else setTimeout(()=>loadNews(false),1200);
 })();
 </script>
