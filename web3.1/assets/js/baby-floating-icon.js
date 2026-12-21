@@ -44,7 +44,15 @@
     'pointer-events:none;animation:babyFloatBob 2.6s ease-in-out infinite}' +
     '@keyframes babyFloatBob{0%,100%{transform:scale(1) translateY(0)}' +
     '50%{transform:scale(1.07) translateY(-2px)}}' +
-    '@media(prefers-reduced-motion:reduce){#babyFloatingIcon img.baby-float-photo{animation:none}}' +
+    '#babyFloatingIcon{animation:babyFloatNatalGlow 1.8s ease-in-out infinite}' +
+    '#babyFloatingIcon::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;' +
+    'background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#ffe9a8 1px,transparent 1.4px);' +
+    'background-size:18px 18px,26px 26px;background-position:0 -18px,8px -26px;animation:babyFloatSnow 2.4s linear infinite}' +
+    '@keyframes babyFloatSnow{to{background-position:0 18px,8px 26px}}' +
+    '@keyframes babyFloatNatalGlow{0%,100%{box-shadow:0 0 14px rgba(85,217,139,.55)}' +
+    '50%{box-shadow:0 0 24px rgba(255,210,90,.9),0 0 10px rgba(255,80,80,.65)}}' +
+    '@media(prefers-reduced-motion:reduce){#babyFloatingIcon,#babyFloatingIcon::before,' +
+    '#babyFloatingIcon img.baby-float-photo{animation:none}}' +
     '#babyFloatingIcon .baby-float-badge{position:absolute;right:2px;bottom:2px;background:#55d98b;color:#000;' +
     'border-radius:999px;font:700 10px/1 system-ui,sans-serif;padding:3px 5px;pointer-events:none}';
   document.head.appendChild(style);
@@ -59,7 +67,7 @@
   btn.innerHTML = '<img class="baby-float-photo" alt="" aria-hidden="true" ' +
     'src="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261221-foto" ' +
     'onerror="this.outerHTML=\'<span class=&quot;baby-float-fallback&quot; aria-hidden=&quot;true&quot;>👶</span>\'">' +
-    '<span class="baby-float-badge" aria-hidden="true">BABY</span>';
+    '<span class="baby-float-badge" aria-hidden="true">🎄 BABY</span>';
   document.body.appendChild(btn);
 
   /* ---------- posição: salva no aparelho, sempre dentro da tela ---------- */
@@ -143,7 +151,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   // A HOME móvel já mantém os enxames e o painel; não some decodificação de vídeo.
   var mobile = !!(window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches);
-  if (reduced || saveData || mobile) return; /* celular: foto oficial animada em CSS, sem baixar clipe */
+  if (reduced || saveData || mobile) return; /* celular: foto oficial com Natal animado em CSS leve (neve/brilho), sem baixar clipe nem congelar */
 
   var video = document.createElement('video');
   video.muted = true; video.loop = true; video.autoplay = true;
@@ -151,10 +159,18 @@
   video.setAttribute('aria-hidden', 'true');
   var queue = [], timer = null;
 
+  var natalFirstDone = false;
   function shuffled() {
     var a = CLIPS.slice();
     for (var i = a.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    if (!natalFirstDone) {
+      natalFirstDone = true;
+      var natal = a.filter(function (c) { return c.indexOf('natal-') === 0; });
+      var first = natal[Math.floor(Math.random() * natal.length)];
+      a = a.filter(function (c) { return c !== first; });
+      a.push(first); /* nextClip usa pop(): Natal primeiro, depois as 37 aleatorias */
     }
     return a;
   }
