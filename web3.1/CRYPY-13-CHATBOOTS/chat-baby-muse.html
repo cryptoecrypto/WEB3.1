@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="app/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BABY">
+<link rel="apple-touch-icon" href="app/icon-192.svg">
+
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="v2026-12-20.14-render-principal">
+<meta name="baby-chat-version" content="v2026-12-20.15-render-principal">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -2757,7 +2765,7 @@ chatVideo.addEventListener('canplay',()=>{if(chatVideo.paused&&prefs.avatarMotio
    confere se o vídeo está tocando de verdade; pausado/travado/oculto/erro
    retoma sozinho, recarrega o clipe e, se insistir, volta ao clipe parado.
    Nunca fica foto fixa; só desligamento manual/galeria/aba oculta param. */
-console.info('BABY chat v2026-12-20.14 Render principal + CRYPY ACADEMY');
+console.info('BABY chat v2026-12-20.15 Render principal + CRYPY ACADEMY');
 let watchdogLastTime=-1,watchdogStuck=0;
 setInterval(()=>{
  if(!motionAllowed()){watchdogStuck=0;return;}
@@ -3254,5 +3262,21 @@ api('/api/member/session').then(info => { display(info); remoteLoad(); loadKnowl
 })();
 </script>
 <!-- O painel local do BABY substitui os lançadores da navegação global nesta página. -->
+<script>
+// BABY app instalável (PWA): registra o service worker e oferece instalar no Android.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+let babyInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); babyInstallPrompt = e;
+  const b = document.createElement('button');
+  b.id = 'baby-install-btn'; b.textContent = '📱 Instalar o app do BABY';
+  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9999;background:#55d98b;color:#00150a;border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5)';
+  b.onclick = async () => { b.remove(); babyInstallPrompt.prompt(); await babyInstallPrompt.userChoice; babyInstallPrompt = null; };
+  document.body.appendChild(b);
+});
+window.addEventListener('appinstalled', () => { const b = document.getElementById('baby-install-btn'); if (b) b.remove(); });
+</script>
 </body>
 </html>

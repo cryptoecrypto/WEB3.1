@@ -1,0 +1,32 @@
+{
+  "background_color": "#000000",
+  "description": "Chat do BABY, bebê guardião do universo CRYPY. Conhecimento que Protege.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "BABY — Conhecimento que Protege",
+  "orientation": "portrait",
+  "scope": "../",
+  "short_name": "BABY",
+  "start_url": "../chat-baby-muse.html?app=1",
+  "theme_color": "#000000"
+}
