@@ -1,11 +1,13 @@
 // BABY app (PWA) — cache honesto: só a casca do app.
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
-const CACHE = 'baby-app-v2026-12-21.20-reteste';
+// v25 (2026-12-21): cache-bust do ícone/animações — manifest, ícones e
+// baby-anim/*.js são rede-primeiro para o app instalado atualizar de verdade.
+const CACHE = 'baby-app-v2026-12-21.25-cache-bust';
 const SHELL = [
   './chat-baby-muse.html',
-  './app/manifest.webmanifest',
-  './app/icon-192.svg',
-  './app/icon-512.svg',
+  './app/manifest.webmanifest?v=20261221-foto2',
+  './app/icon-192.svg?v=20261221-foto',
+  './app/icon-512.svg?v=20261221-foto',
   './app/offline.html'
 ];
 self.addEventListener('install', e => {
@@ -21,13 +23,19 @@ self.addEventListener('fetch', e => {
   // Só GET da própria origem entra no cache. API/backend/login: rede direta, sem cache.
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
-  if (e.request.mode === 'navigate') {
-    // Página: rede primeiro (versão nova vence), cache/offline só sem internet.
+  const fresh = e.request.mode === 'navigate'
+    || url.pathname.endsWith('.webmanifest')
+    || url.pathname.includes('/baby-anim/')
+    || url.pathname.includes('/app/icon-');
+  if (fresh) {
+    // Página/manifest/ícone/animações: rede primeiro (versão nova vence),
+    // cache só como reserva sem internet.
     e.respondWith(fetch(e.request).then(r => {
       const copy = r.clone();
-      caches.open(CACHE).then(c => c.put('./chat-baby-muse.html', copy));
+      caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;
-    }).catch(() => caches.match('./chat-baby-muse.html').then(m => m || caches.match('./app/offline.html'))));
+    }).catch(() => caches.match(e.request, {ignoreSearch: true})
+      .then(m => m || caches.match('./app/offline.html'))));
     return;
   }
   e.respondWith(caches.match(e.request).then(m => m || fetch(e.request)));
