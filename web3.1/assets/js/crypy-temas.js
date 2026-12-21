@@ -289,3 +289,157 @@
 
 /* Menu vermelho: widgets CRYPY NEWS + radio livre (Sensei, 2026-12-21). */
 (function(){try{if(document.getElementById('crypy-red-news-radio-loader'))return;var s=document.createElement('script');s.id='crypy-red-news-radio-loader';s.src='web3.1/assets/js/crypy-red-news-radio.js?v=vermelho-news-radio-1';s.defer=true;document.head.appendChild(s);}catch(e){}})();
+
+/* Menu de palavras-chave da Colmeia (Sensei, 2026-12-21).
+ * O menu roxo (HOME/INFINYT/NFT/ESQUADRÃO/ACADEMY/BIOGRAFIA/MUSEU/
+ * ART-FIGURE/GAMES/CRYPYKUT/BABY/COIN/NEWS/PORTAL) não tinha conexão.
+ * Cada palavra-chave abre o recurso real já publicado/servido da Colmeia;
+ * nenhum destino é inventado. Só age dentro de um menu que reúne pelo
+ * menos 8 dessas palavras, para não sequestrar botões soltos de outras
+ * páginas. Dentro da HOME abre no painel (openInside); fora, navega. */
+(function(){
+ "use strict";
+ if(window.__CRYPY_KEYWORD_MENU_V1__)return;
+ window.__CRYPY_KEYWORD_MENU_V1__=true;
+ var ROUTES={
+  "home onde a alice te recebe":"index.html",
+  "home":"index.html",
+  "crypy infinyt":"web3.1/CRYPY-INFINYT/INFINIT.html",
+  "infinyt":"web3.1/CRYPY-INFINYT/INFINIT.html",
+  "nft collection":"web3.1/NFT-COLLECTION/nft-hub.html",
+  "esquadrao quarteto":"web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+  "esquadrao das cores":"web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+  "esquadrao":"web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html",
+  "academy":"web3.1/CRYPY-ACADEMY/academia.html",
+  "crypy academy":"web3.1/CRYPY-ACADEMY/academia.html",
+  "biografia":"web3.1/BIOGRAFIA/BIOGRAFIA.html",
+  "museu":"web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+  "museu digital":"web3.1/MUSEU-DIGITAL/museu-digital-live.html",
+  "art figure voce esta aqui":"web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+  "art figure":"web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+  "art figure marketplace":"web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html",
+  "games":"web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+  "crypy games":"web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+  "crypy games arcade":"web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+  "crypykut":"web3.1/SOCIAL/01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html",
+  "baby i a":"web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html",
+  "baby ia":"web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html",
+  "coin":"web3.1/CRYPY-COIN/Crypy-Coin.html",
+  "crypy coin":"web3.1/CRYPY-COIN/Crypy-Coin.html",
+  "crypy news":"web3.1/CRYPY-NEWS/BINANCE-SQUARE.html",
+  "news":"web3.1/CRYPY-NEWS/BINANCE-SQUARE.html",
+  "portal crypy":"web3.1/MENU-HTML.html",
+  "portal":"web3.1/MENU-HTML.html"
+ };
+ function norm(text){
+  return String(text||"").toLowerCase()
+   .replace(/λ/g,"a")
+   .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+   .replace(/[^a-z0-9]+/g," ").trim();
+ }
+ function routeOf(el){
+  if(!el||el.nodeType!==1)return null;
+  var text=norm(el.textContent);
+  if(!text||text.length>60)return null;
+  return ROUTES[text]||null;
+ }
+ function distinctRoutes(container){
+  var seen={},count=0;
+  var nodes=container.querySelectorAll("a,button,[role='button'],li,div,span,p");
+  for(var i=0;i<nodes.length;i++){
+   var route=routeOf(nodes[i]);
+   if(route&&!seen[route]){seen[route]=true;count++;}
+  }
+  return count;
+ }
+ function inKeywordMenu(el){
+  var node=el;
+  for(var depth=0;node&&depth<8;depth++,node=node.parentElement){
+   if(node===document.body||node===document.documentElement)break;
+   var text=norm(node.textContent);
+   if(text.length>2000)continue;
+   if(distinctRoutes(node)>=8)return true;
+  }
+  return false;
+ }
+ function findItem(target){
+  var node=target;
+  for(var depth=0;node&&depth<6;depth++,node=node.parentElement){
+   var route=routeOf(node);
+   if(route&&inKeywordMenu(node))return {el:node,route:route};
+  }
+  return null;
+ }
+ function navigate(route){
+  try{
+   if(window.parent!==window&&typeof window.parent.openInside==="function"){
+    window.parent.openInside(route);return;
+   }
+  }catch(e){}
+  if(typeof window.openInside==="function"&&document.getElementById("view")){
+   window.openInside(route);return;
+  }
+  window.location.assign(route==="index.html"?"/home.html":"/"+encodeURI(route));
+ }
+ function onActivate(event){
+  var found=findItem(event.target);
+  if(!found)return;
+  event.preventDefault();
+  event.stopPropagation();
+  navigate(found.route);
+ }
+ function mark(doc){
+  if(!doc||!doc.body)return;
+  var nodes=doc.body.querySelectorAll("a,button,[role='button'],li,div,span,p");
+  for(var i=0;i<nodes.length;i++){
+   var el=nodes[i],route=routeOf(el);
+   if(!route||el.dataset.crypyKeywordRoute)continue;
+   /* Só a folha: se um filho já carrega o mesmo texto, ele é o item. */
+   var childHas=false;
+   for(var j=0;j<el.children.length;j++){
+    if(routeOf(el.children[j])===route){childHas=true;break;}
+   }
+   if(childHas)continue;
+   if(!inKeywordMenu(el))continue;
+   el.dataset.crypyKeywordRoute=route;
+   el.style.cursor="pointer";
+   if(el.tagName!=="A"&&el.tagName!=="BUTTON"){
+    el.setAttribute("role","button");
+    if(!el.hasAttribute("tabindex"))el.setAttribute("tabindex","0");
+   }
+  }
+ }
+ function bind(doc){
+  if(!doc||doc.__crypyKeywordMenuBound)return;
+  doc.__crypyKeywordMenuBound=true;
+  doc.addEventListener("click",onActivate,true);
+  doc.addEventListener("keydown",function(event){
+   if(event.key!=="Enter"&&event.key!==" ")return;
+   if(findItem(event.target))onActivate(event);
+  },true);
+  mark(doc);
+  try{
+   var queued=false;
+   new MutationObserver(function(){
+    if(queued)return;queued=true;
+    requestAnimationFrame(function(){queued=false;mark(doc);});
+   }).observe(doc.body,{childList:true,subtree:true});
+  }catch(e){}
+ }
+ function bindFrame(){
+  var frame=document.getElementById("view");
+  if(!frame)return;
+  var attach=function(){
+   try{bind(frame.contentDocument);}catch(e){}
+  };
+  frame.addEventListener("load",attach);
+  attach();
+ }
+ function boot(){
+  bind(document);
+  bindFrame();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});
+ else boot();
+ window.CRYPY_KEYWORD_MENU={routes:ROUTES,navigate:navigate};
+})();
