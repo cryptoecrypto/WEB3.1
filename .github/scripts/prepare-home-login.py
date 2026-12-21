@@ -451,16 +451,16 @@ if '--standalone' in sys.argv[3:]:
     data = data[:end] + '<p><a href="./entrada.html">Usar a tela de entrada simples</a></p>\n' + data[end:]
     # BABY flutuante na HOME (index.html gerado -> home.html): animado,
     # móvel com posição salva; clique abre o chatbot. Idempotente.
-    floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js?v=20261221-v48-mobile-leve" '
+    floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js?v=20261221-v49-home-viva" '
                 'data-anim-base="/web3.1/CRYPY-13-CHATBOOTS/baby-anim/" '
                 'data-chat-url="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" defer></script>')
     natal = '<script src="/web3.1/assets/js/crypy-natal.js?v=20261221-v40" defer></script>'
-    installer = '<script src="/web3.1/assets/js/baby-app-installer.js?v=20261221-v44" defer></script>'
+    installer = '<script src="/web3.1/assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>'
     # Sensei 2026-12-21: Natal sem frase — cache novo fura o script antigo.
     data = data.replace('/web3.1/assets/js/crypy-natal.js"', '/web3.1/assets/js/crypy-natal.js?v=20261221-v40"')
     # Ícone flutuante com as 37 animações (v45) precisa furar o cache antigo.
-    data = data.replace('/web3.1/assets/js/baby-floating-icon.js"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v48-mobile-leve"')
-    data = data.replace('/web3.1/assets/js/baby-floating-icon.js?v=20261221-v43"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v48-mobile-leve"')
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v49-home-viva"')
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js?v=20261221-v43"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v49-home-viva"')
     if 'crypy-natal.js' not in data and '</body>' in data:
         data = data.replace('</body>', natal + '\n</body>', 1)
     if 'baby-floating-icon.js' not in data:
@@ -468,7 +468,13 @@ if '--standalone' in sys.argv[3:]:
             raise SystemExit('HOME sem </body> para o ícone flutuante do BABY.')
         data = data.replace('</body>', floating + '\n</body>', 1)
     # Instalador do app dentro dos menus da HOME (Android/iPhone).
-    data = data.replace('/web3.1/assets/js/baby-app-installer.js"', '/web3.1/assets/js/baby-app-installer.js?v=20261221-v44"')
+    data = data.replace('/web3.1/assets/js/baby-app-installer.js"', '/web3.1/assets/js/baby-app-installer.js?v=20261221-v49-home-viva"')
+    data = data.replace('/web3.1/assets/js/baby-app-installer.js?v=20261221-v44"',
+                        '/web3.1/assets/js/baby-app-installer.js?v=20261221-v49-home-viva"')
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js?v=20261221-v45-37"',
+                        '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v49-home-viva"')
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js?v=20261221-v48-mobile-leve"',
+                        '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v49-home-viva"')
     if 'baby-app-installer.js' not in data:
         if '</body>' not in data:
             raise SystemExit('HOME sem </body> para o instalador do app do BABY.')

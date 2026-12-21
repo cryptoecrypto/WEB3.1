@@ -40,6 +40,11 @@
     '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
     '#babyFloatingIcon .baby-float-fallback{display:flex;align-items:center;justify-content:center;' +
     'width:100%;height:100%;font-size:34px;pointer-events:none}' +
+    '#babyFloatingIcon img.baby-float-photo{width:100%;height:100%;object-fit:cover;display:block;' +
+    'pointer-events:none;animation:babyFloatBob 2.6s ease-in-out infinite}' +
+    '@keyframes babyFloatBob{0%,100%{transform:scale(1) translateY(0)}' +
+    '50%{transform:scale(1.07) translateY(-2px)}}' +
+    '@media(prefers-reduced-motion:reduce){#babyFloatingIcon img.baby-float-photo{animation:none}}' +
     '#babyFloatingIcon .baby-float-badge{position:absolute;right:2px;bottom:2px;background:#55d98b;color:#000;' +
     'border-radius:999px;font:700 10px/1 system-ui,sans-serif;padding:3px 5px;pointer-events:none}';
   document.head.appendChild(style);
@@ -49,7 +54,11 @@
   btn.type = 'button';
   btn.title = 'BABY — arrasta pra onde quiser; clique abre o chat; duplo clique volta ao canto';
   btn.setAttribute('aria-label', 'Ícone flutuante do BABY. Clique para abrir o chatbot, arraste para mover, setas do teclado também movem.');
-  btn.innerHTML = '<span class="baby-float-fallback" aria-hidden="true">👶</span>' +
+  /* Foto oficial do BABY (ícone do app) animada em CSS: leve no celular,
+     sem emoji e sem decodificar vídeo. Emoji só se a foto falhar. */
+  btn.innerHTML = '<img class="baby-float-photo" alt="" aria-hidden="true" ' +
+    'src="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261221-foto" ' +
+    'onerror="this.outerHTML=\'<span class=&quot;baby-float-fallback&quot; aria-hidden=&quot;true&quot;>👶</span>\'">' +
     '<span class="baby-float-badge" aria-hidden="true">BABY</span>';
   document.body.appendChild(btn);
 
@@ -134,7 +143,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   // A HOME móvel já mantém os enxames e o painel; não some decodificação de vídeo.
   var mobile = !!(window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches);
-  if (reduced || saveData || mobile) return; /* ícone clicável e arrastável, sem baixar clipe */
+  if (reduced || saveData || mobile) return; /* celular: foto oficial animada em CSS, sem baixar clipe */
 
   var video = document.createElement('video');
   video.muted = true; video.loop = true; video.autoplay = true;
@@ -170,7 +179,7 @@
     var slug = queue.pop();
     loadClip(slug).then(function (src) {
       if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
-      var fallback = btn.querySelector('.baby-float-fallback');
+      var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
       if (fallback) fallback.remove();
       video.src = src;
       var play = video.play();
