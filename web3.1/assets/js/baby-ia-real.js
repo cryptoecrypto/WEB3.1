@@ -97,9 +97,10 @@
 
   /* ---------- Memória: comando + contexto nas respostas ---------- */
   function addMsg(text) {
+    if (typeof window.add === 'function') { window.add('assistant', text); return; }
     var thread = $('thread'); if (!thread) { out(text); return; }
     var d = document.createElement('div');
-    d.className = 'msg assistant'; d.textContent = text;
+    d.className = 'message assistant'; d.textContent = text;
     thread.appendChild(d); d.scrollIntoView({ block: 'end' });
   }
   var form = $('chatForm'), input = $('message');
@@ -177,7 +178,7 @@
     })).then(function (blocks) {
       idb('set', 'lastFiles', blocks);
       if (input) {
-        input.value = blocks.join('\n\n') + '\n\nResume e explica isso pra mim, BABY 👶💚';
+        input.value = blocks.join('\n\n') + '\n\nResume e explica isso pra mim.';
         input.focus();
       }
       out('Arquivo(s) no campo do chat: aperta enviar 👶💚');
