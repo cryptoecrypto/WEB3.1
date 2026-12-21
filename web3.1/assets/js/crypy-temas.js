@@ -286,3 +286,6 @@
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
  window.CRYPY_TEMAS={list:TEMAS,apply:apply,current:saved};
 })();
+
+/* Menu vermelho: widgets CRYPY NEWS + radio livre (Sensei, 2026-12-21). */
+(function(){try{if(document.getElementById('crypy-red-news-radio-loader'))return;var s=document.createElement('script');s.id='crypy-red-news-radio-loader';s.src='web3.1/assets/js/crypy-red-news-radio.js?v=vermelho-news-radio-1';s.defer=true;document.head.appendChild(s);}catch(e){}})();
