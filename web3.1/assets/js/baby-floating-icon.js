@@ -18,10 +18,12 @@
   var POS_KEY = 'baby-floating-icon-pos-v1';
   var SIZE = 72, MARGIN = 8;
 
-  /* Avatar HOME atualizado com as novas animações, aleatório sem repetir.
-     Sem fome (removida pelo Sensei); triste/doente/sono fora do ícone. */
+  /* Sensei 2026-12-21: TODAS as 37 animações do BABY no ícone da HOME,
+     na mesma lista do avatar/chat, aleatórias sem repetir até completar
+     o ciclo. Sem fome (removida); Bee continua só na NANOBEE. */
   var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
-    'dancando', 'tamagotchi-comendo', 'tamagotchi-evoluindo', 'tamagotchi-feliz',
+    'dancando', 'tamagotchi-comendo', 'tamagotchi-doente', 'tamagotchi-dormindo',
+    'tamagotchi-evoluindo', 'tamagotchi-feliz', 'tamagotchi-triste',
     'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking',
     'apresentador', 'radio', 'noticias', 'enxame', 'enxame-mecanico', 'estudio', 'guardiao',
     'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',

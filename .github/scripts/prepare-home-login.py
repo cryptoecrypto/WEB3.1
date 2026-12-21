@@ -451,15 +451,16 @@ if '--standalone' in sys.argv[3:]:
     data = data[:end] + '<p><a href="./entrada.html">Usar a tela de entrada simples</a></p>\n' + data[end:]
     # BABY flutuante na HOME (index.html gerado -> home.html): animado,
     # móvel com posição salva; clique abre o chatbot. Idempotente.
-    floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js?v=20261221-v43" '
+    floating = ('<script src="/web3.1/assets/js/baby-floating-icon.js?v=20261221-v45-37" '
                 'data-anim-base="/web3.1/CRYPY-13-CHATBOOTS/baby-anim/" '
                 'data-chat-url="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" defer></script>')
     natal = '<script src="/web3.1/assets/js/crypy-natal.js?v=20261221-v40" defer></script>'
     installer = '<script src="/web3.1/assets/js/baby-app-installer.js?v=20261221-v44" defer></script>'
     # Sensei 2026-12-21: Natal sem frase — cache novo fura o script antigo.
     data = data.replace('/web3.1/assets/js/crypy-natal.js"', '/web3.1/assets/js/crypy-natal.js?v=20261221-v40"')
-    # Ícone flutuante sem fome (v37+) também precisa furar o cache antigo da HOME.
-    data = data.replace('/web3.1/assets/js/baby-floating-icon.js"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v43"')
+    # Ícone flutuante com as 37 animações (v45) precisa furar o cache antigo.
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v45-37"')
+    data = data.replace('/web3.1/assets/js/baby-floating-icon.js?v=20261221-v43"', '/web3.1/assets/js/baby-floating-icon.js?v=20261221-v45-37"')
     if 'crypy-natal.js' not in data and '</body>' in data:
         data = data.replace('</body>', natal + '\n</body>', 1)
     if 'baby-floating-icon.js' not in data:
