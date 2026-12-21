@@ -21,7 +21,7 @@
   /* Só clipes alegres/neutros no ícone: triste, doente, fome e sono
      continuam só nos estados reais do avatar (regra do Sensei). */
   var CLIPS = ['apresentador', 'guardiao', 'noticias', 'radio', 'enxame',
-    'estudio', 'home-orbita', 'home-pulso', 'home-onda', 'home-estrela', 'home-luz', 'home-zoom', 'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
+    'estudio', 'home-orbita', 'home-pulso', 'home-onda', 'home-estrela', 'home-luz', 'home-zoom', 'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio', 'baby-mecanico', 'baby-terra', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
 
   var style = document.createElement('style');
   style.textContent =
