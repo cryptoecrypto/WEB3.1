@@ -1,10 +1,10 @@
 // BABY app (PWA) — cache honesto: só a casca do app.
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
-// v25 (2026-12-21): cache-bust do ícone/animações — manifest, ícones e
-// baby-anim/*.js são rede-primeiro para o app instalado atualizar de verdade.
-const CACHE = 'baby-app-v2026-12-21.32-velocidade';
+// v34 voz: banco oficial baby-voice/ rede-primeiro com cache de reserva;
+// manifest, ícones e baby-anim/*.js idem, para o app atualizar de verdade.
+const CACHE = 'baby-app-v2026-12-21.35-combinado';
 const SHELL = [
-  './chat-baby-muse.html',
+  './chat-baby-muse.html?v=20261221-v35',
   './app/manifest.webmanifest?v=20261221-foto2',
   './app/icon-192.svg?v=20261221-foto',
   './app/icon-512.svg?v=20261221-foto',
@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   const fresh = e.request.mode === 'navigate'
     || url.pathname.endsWith('.webmanifest')
     || url.pathname.includes('/baby-anim/')
+    || url.pathname.includes('/baby-voice/')
     || url.pathname.includes('/app/icon-')
     || url.pathname.includes('/assets/js/');
   if (fresh) {
