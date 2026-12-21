@@ -1139,7 +1139,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.48-login-obrigatorio';
+const BABY_CHAT_VERSION = '2026-12-21.50-natal-aleatorio';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -3244,8 +3244,8 @@ armIdleSleep();
    vencendo; galeria/dialogo aberto pausam o ciclo. */
 const idleCycleStates=new Set(['idle','happy','sleepy','sick']);
 const IDLE_CYCLE_ANIMS=[...ANIMS]; // Sensei 2026-12-21: as 37 todas aleatórias sem repetir (fome removida; Bee só NANOBEE)
-let idleBag=[];
-function nextIdleAnim(){if(!idleBag.length){idleBag=[...IDLE_CYCLE_ANIMS];for(let i=idleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idleBag[i],idleBag[j]]=[idleBag[j],idleBag[i]];}if(idleBag[0].slug===currentMotionSlug()&&idleBag.length>1)[idleBag[0],idleBag[1]]=[idleBag[1],idleBag[0]];}return idleBag.shift();}
+let idleBag=[],idleNatalFirstDone=false;
+function nextIdleAnim(){if(!idleBag.length){idleBag=[...IDLE_CYCLE_ANIMS];for(let i=idleBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idleBag[i],idleBag[j]]=[idleBag[j],idleBag[i]];}if(!idleNatalFirstDone){idleNatalFirstDone=true;const natalIdx=idleBag.findIndex(a=>a.slug.startsWith('natal-'));if(natalIdx>0)[idleBag[0],idleBag[natalIdx]]=[idleBag[natalIdx],idleBag[0]];}else if(idleBag[0].slug===currentMotionSlug()&&idleBag.length>1)[idleBag[0],idleBag[1]]=[idleBag[1],idleBag[0]];}return idleBag.shift();} /* Sensei: abre num avatar de Natal e segue aleatorio pelas 37 sem repetir */
 setInterval(()=>{
  const now=Date.now();
  if(prefs.animAutoV2===false||prefs.avatarMotion==='off'||busy||gallery.open||document.hidden||
