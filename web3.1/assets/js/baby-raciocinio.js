@@ -10,7 +10,7 @@
   var INTENTS = [
     { id: 'atual', label: 'fato atual/notícia/preço', keys: ['hoje', 'agora', 'atual', 'noticia', 'preco', 'cotacao', 'quanto esta', 'ultimas', 'ontem', 'amanha'],
       tool: 'CRYPY NEWS/preços vivos ou BABY BROWSER (pesquisa pública); cite fonte e horário',
-      rule: 'Fato atual exige fonte desta conversa/ferramenta. Sem fonte, responda que não confirmou agora e ofereça pesquisar — nunca estime preço, data ou notícia.' },
+      rule: 'Pesquisa só quando o usuário solicitar explicitamente (Sensei, 2026-12-21): menção a hoje/notícia/preço conversando é conversa, não pedido de busca. Sem fonte nesta conversa, diga que não confirmou e ofereça pesquisar se ele pedir — nunca estime preço, data ou notícia.' },
     { id: 'calculo', label: 'cálculo/dados', keys: ['calcul', 'quanto e', 'soma', 'porcent', '%', 'media', 'tabela', 'dados', 'grafico'],
       tool: 'raciocínio passo a passo com conferência do resultado',
       rule: 'Mostre a conta em passos curtos, confira unidade e ordem de grandeza, e repita o resultado final. Se faltar dado, peça o dado — não chute.' },
@@ -82,7 +82,7 @@
     if (currentTopic && hasNumber && !hasSource) notes.push('número/preço acima sem fonte citada nesta resposta — trata como não confirmado até eu pesquisar a fonte');
     if (absolute && !hasSource) notes.push('certeza forte sem evidência citada — vale conferir a fonte antes de decidir');
     if (!notes.length) return r;
-    return r + '\n\n🔎 Verificação do BABY: ' + notes.join('; ') + '. Quer que eu pesquise e cite a fonte? 👶💚';
+    return r + '\n\n🔎 Verificação do BABY: ' + notes.join('; ') + '. Se quiser, pede \"pesquise\" que eu busco e cito a fonte. 👶💚';
   }
 
   function say(text) {

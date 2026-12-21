@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.35-raciocinio-voz-clonada-agnes">
+<meta name="baby-chat-version" content="2026-12-21.36-pesquisa-so-quando-pedir">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1612,7 +1612,7 @@ async function localCommand(text) {
   $('hero').hidden = true;
   const cmd = (text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/^\/(\w+)/) || [])[1]?.toLowerCase();
   if (cmd === 'ajuda') {
-    add('assistant', '**Comandos do BABY** 👶💚\n- `/13` — BABY 13 MIX: 13 funções num BABY só; `/agente alice`, `/modo profundo`, `/resumir`, `/exportar`\n- `/config ajuda` — configurar skin, RGB, animação, voz e fontes pelo chat\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/memoria termo` — busca nas notas\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** “pesquise sobre…”, pergunta de hoje/preço/notícia ou cole uma URL pública — busco de verdade e cito a fonte\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **🎓 CRYPY ACADEMY** (cursos, módulos e provas), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
+    add('assistant', '**Comandos do BABY** 👶💚\n- `/13` — BABY 13 MIX: 13 funções num BABY só; `/agente alice`, `/modo profundo`, `/resumir`, `/exportar`\n- `/config ajuda` — configurar skin, RGB, animação, voz e fontes pelo chat\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/memoria termo` — busca nas notas\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** só quando você pedir — “pesquise sobre…”, “qual o preço do BTC?”, “me mostra as notícias” ou “resume esse link: URL”. Conversa normal eu respondo conversando, sem pesquisar\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **🎓 CRYPY ACADEMY** (cursos, módulos e provas), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
     maybeStateVoice('aprender');
     return;
   }
@@ -3678,10 +3678,13 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   /* Painel sincronizado com o BABY (Sensei, 2026-12-20): pergunta de
      mercado/noticia responde da MESMA fonte do painel (CoinGecko +
      /api/crypy-news), com fonte e horario, sem inventar, sem recomendacao. */
-  const MARKET_RE=/(pre[çc]o|cota[çc][ãa]o|mercado|bitcoin|\bbtc\b|ethereum|\beth\b|tether|\busdt\b|\bbnb\b|internet computer|\bicp\b|shiba|\bshib\b|criptomoeda|not[íi]cia|manchete|crypy news)/i;
+  /* Regra do Sensei (2026-12-21): mercado/notícia só quando solicitar
+     explicitamente. Mencionar BTC, notícia ou preço conversando NÃO
+     despeja o painel na conversa. */
+  const MARKET_ASK_RE=/^(?:baby[, ]+)?(?:qual\s+(?:[ée]\s+)?(?:o\s+)?(?:pre[çc]o|cota[çc][ãa]o|valor)|quanto\s+(?:est[áa]|custa|vale)|como\s+est[áa]\s+(?:o\s+)?mercado|(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe)\s+(?:as\s+|os\s+)?(?:not[íi]cias?|manchetes?|pre[çc]os?|cota[çc][õo]es|mercado|crypy\s+news)|[úu]ltimas?\s+(?:not[íi]cias?|manchetes?)|not[íi]cias?\s+(?:de\s+hoje|agora|do\s+dia)|manchetes?\s+(?:de\s+hoje|agora)|crypy\s+news|pre[çc]o\s+(?:do|da|de)\s+\w+\s*[?!.]*$)/i;
   window.crypyMarketSnapshot=()=>({at:mktAt,data:mktData,newsAt,news:newsItems.slice(0,5)});
   window.crypyMarketAnswer=async text=>{
-    if(!MARKET_RE.test(String(text||'')))return null;
+    if(!MARKET_ASK_RE.test(String(text||'').trim()))return null;
     const ks=window.knowledgeSettings?window.knowledgeSettings():null;
     if(ks&&(!ks.enabled||ks.sources.crypy===false))return null;
     await loadPrices();
@@ -3720,8 +3723,8 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-35')) {
-      sessionStorage.setItem('baby-sw-reloaded-35', '1');
+    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-36')) {
+      sessionStorage.setItem('baby-sw-reloaded-36', '1');
       location.reload();
     }
   });
@@ -3775,6 +3778,6 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-ia-real.js?v=20261221-v35" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v35" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v35" defer></script>
-<script src="../assets/js/baby-raciocinio.js?v=20261221-v35" defer></script>
+<script src="../assets/js/baby-raciocinio.js?v=20261221-v36" defer></script>
 </body>
 </html>
