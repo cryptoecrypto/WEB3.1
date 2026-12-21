@@ -478,6 +478,36 @@ aside.left{background:rgba(13,20,42,.95)}
 .academy-course{border:1px solid #2b3a63;border-radius:12px;padding:10px 12px;margin:8px 0;background:#111a33}
 .academy-course>summary{cursor:pointer;font-weight:800;color:#f4f1e6}
 .academy-course .tag{color:#f0d27a;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Feed CRYPY (Sensei, 2026-12-21): igual a foto, dentro do CRYPY NEWS. */
+#babyNewsDialog{background:#000;color:#fff}
+.crypy-feed{background:#000;color:#fff;border-bottom:1px solid #222;padding:18px 14px 8px;margin:-6px -6px 14px;border-radius:18px}
+.crypy-feed-top{display:flex;align-items:flex-start;justify-content:space-between}
+.crypy-feed-round{width:54px;height:54px;border-radius:50%;border:0;background:#242424;color:#fff;font-size:24px}
+.crypy-feed-baby{text-align:center;margin-top:-4px}
+.crypy-feed-baby video{width:92px;height:92px;object-fit:cover;border-radius:50%;background:#111}
+.crypy-feed-name{display:inline-block;background:#2b2b2b;border-radius:22px;padding:8px 34px 10px;margin-top:-16px;position:relative;line-height:1.25}
+.crypy-feed-name b{display:block;letter-spacing:2px}.crypy-feed-name span{color:#168bff;font-size:13px}
+.crypy-feed h3{font-size:28px;margin:22px 0 14px}
+.crypy-feed-prompt{background:#1d1d1d;color:#aaa;border-radius:999px;padding:17px 20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.crypy-feed-card{padding:24px 2px 16px;border-bottom:1px solid #242424}
+.crypy-feed-row{display:grid;grid-template-columns:52px 1fr;gap:14px}
+.crypy-feed-ico{font-size:38px;text-align:center}
+.crypy-feed-card h4{font-size:21px;line-height:1.25;margin:2px 0 8px}
+.crypy-feed-card p{font-size:17px;line-height:1.45;margin:0;color:#f2f2f2}
+.crypy-feed-card a{color:#168bff}
+.crypy-feed-visual{margin:18px 0 14px 66px;border-radius:18px;overflow:hidden;min-height:210px;padding:26px;position:relative}
+.crypy-feed-ml{background:linear-gradient(135deg,#101d3d 0 72%,#ff4b33 72%);color:#fff}
+.crypy-feed-ml small{background:#d7ef2f;color:#111;border-radius:999px;padding:5px 12px;font-weight:800}
+.crypy-feed-ml strong{display:block;font-size:clamp(28px,6vw,46px);line-height:1.08;margin:24px 0 18px;max-width:560px}
+.crypy-feed-gh{background:#0d2f66;color:#fff}
+.crypy-feed-gh .gh-box{background:#f6f8fa;color:#24292f;border-radius:12px;padding:18px}
+.crypy-feed-gh .gh-box b{font-size:20px}.crypy-feed-gh code{display:block;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px;margin-top:12px;overflow-wrap:anywhere}
+.crypy-feed-actions{display:flex;align-items:center;gap:22px;margin-left:66px;color:#ddd}
+.crypy-feed-actions button{background:none;border:0;color:#fff;font-size:17px;padding:6px}
+.crypy-feed-actions .like[aria-pressed="true"]{color:#ff4d6d}
+.crypy-feed-actions time{margin-left:auto;color:#aaa}.crypy-feed-live{color:#55d98b;font-size:13px;margin:14px 0 4px 66px}
+@media(max-width:560px){.crypy-feed-visual,.crypy-feed-actions,.crypy-feed-live{margin-left:0}.crypy-feed-row{grid-template-columns:42px 1fr;gap:10px}.crypy-feed-card p{font-size:16px}}
 </style>
 </head>
 <body>
@@ -568,6 +598,31 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <div class="news-actions"><button id="babyNewsRefresh" type="button">Atualizar</button><button id="babyNewsClose" type="button">Fechar</button></div></div>
       <p id="babyNewsNote">Manchetes ao vivo do CRYPY NEWS, com fonte e link. Toque numa manchete para ler na fonte.</p>
       <div id="babyNewsScroll">
+
+        <section class="crypy-feed" aria-label="Feed do universo CRYPY">
+          <div class="crypy-feed-top"><button class="crypy-feed-round" type="button" aria-label="Menu do feed">☰</button>
+            <div class="crypy-feed-baby"><video src="baby-anim/apresentador.mp4" muted loop autoplay playsinline preload="metadata" aria-label="BABY apresentador"></video><br><span class="crypy-feed-name"><b>BABY</b><span>Precisa de aprovação</span></span></div>
+            <button class="crypy-feed-round" type="button" aria-label="Ajustes do feed">⚙</button></div>
+          <h3>Feed</h3>
+          <div class="crypy-feed-prompt">Meu feed é sobre o universo CRYPY: BABY, CRYPY LAND, CRYPY COIN...</div>
+          <article class="crypy-feed-card">
+            <div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">🛍️</div><div>
+              <h4>Mercado Livre libera marcação de produtos nos Reels</h4>
+              <p>Sensei, desde 16 de dezembro você pode <a href="https://ligadoscreators.com.br/blog/mercado-livre-marcar-produtos-reels-instagram" target="_blank" rel="noopener noreferrer">marcar produtos do Mercado Livre</a> direto nos Reels e posts do Instagram, com o toque levando ao anúncio. O caminho é vincular o Instagram ao Programa de Afiliados e Criadores, numa conta com mais de mil seguidores.</p>
+            </div></div>
+            <div class="crypy-feed-visual crypy-feed-ml"><b>🛡️ Liga dos Creators</b><p><small>PARA CREATORS</small></p><strong>Marcar produtos do Mercado Livre nos Reels: guia do creator</strong><span>ligadoscreators.com.br/blog</span></div>
+            <div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="Mercado Livre libera marcação de produtos nos Reels">💬 Discutir</button><time datetime="2026-12-19">19/12</time><span aria-label="Fonte conferida">ⓘ</span></div>
+          </article>
+          <article class="crypy-feed-card">
+            <div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">🔐</div><div>
+              <h4>AI Scan do GitHub alerta para criptografia fraca e clássica</h4>
+              <p>Sensei, no <a href="https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/" target="_blank" rel="noopener noreferrer">AI Scan do GitHub</a>, o alerta olha o uso no código ou na configuração, e não só o nome do algoritmo. Ele separa a criptografia fraca da clássica que só precisa entrar no plano pós-quântico, sem fingir que a lista é inventário completo.</p>
+            </div></div>
+            <div class="crypy-feed-visual crypy-feed-gh"><div class="gh-box"><small>Code scanning / Alerts</small><br><b>Quantum-vulnerable RSA-2048 signing key #230</b><br><span>● Open&nbsp; High&nbsp; CWE-326 · Detected by AI Scan on main</span><code>internal/auth/token_signer.go:40<br>key, err := rsa.GenerateKey(rand.Reader, 2048)</code><p>Exemplo do anúncio oficial do GitHub: revisar quem verifica os tokens antes da migração pós-quântica.</p></div></div>
+            <div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="AI Scan do GitHub alerta para criptografia fraca e clássica">💬 Discutir</button><time datetime="2026-12-18">18/12</time><span aria-label="Fonte oficial">ⓘ</span></div>
+          </article>
+          <p class="crypy-feed-live" id="crypyFeedLive">Feed vivo abaixo: manchetes CRYPY NEWS atualizam com fonte e horário, sem inventar.</p>
+        </section>
         <section id="babyNewsPrices" aria-label="Criptomoedas ao vivo">
           <p class="mkt-live"><i aria-hidden="true"></i><span>Mercado ao vivo · <b>CoinGecko</b> · <span id="mktUpdated">carregando…</span></span></p>
           <h3 class="mkt-title">Criptomoedas</h3>
@@ -3445,6 +3500,11 @@ $('babyOpenBrowser').onclick=()=>d.showModal();$('babyBrowserClose').onclick=()=
 $('babyBrowserSearch').onclick=async()=>{const q=$('babyBrowserQuery').value.trim(),out=$('babyBrowserResult');if(!q){out.textContent='Escreve o que quer pesquisar 👶💚';return;}out.textContent='Pesquisando no BABY BROWSER…';try{const r=await call('/api/baby-browser/search',{query:q});out.innerHTML='<h3>Resultados em português</h3><ol>'+(r.results||[]).map(x=>'<li><p><b>'+link(x.url,x.title)+'</b><br>'+esc(x.summary)+'<br><small>'+esc(/firecrawl|duckduckgo/i.test(x.source||'')?'Busca web pública':x.source||'Fonte pública')+'</small></p></li>').join('')+'</ol>'+(r.googleSearchUrl?'<p>'+link(r.googleSearchUrl,'🔎 Pesquisar no Google')+'</p>':'');}catch(e){out.textContent='Não consegui pesquisar: '+e.message+' (login no MENU pode ser necessário)';}};
 $('babyBrowserOpen').onclick=async()=>{const u=$('babyBrowserUrl').value.trim(),out=$('babyBrowserResult');out.textContent='Abrindo no BABY BROWSER…';try{const r=await call('/api/baby-browser/open',{url:u});out.innerHTML='<h3>'+esc(r.title)+'</h3><p>'+link(r.url,'Fonte')+'</p><p><b>Resumo:</b> '+esc(r.summary)+'</p><details><summary>Texto limpo extraído</summary><p>'+esc(r.text)+'</p></details>'+((r.links||[]).length?'<h4>Links úteis</h4><ol>'+r.links.slice(0,8).map(x=>'<li>'+link(x.url,x.title)+'</li>').join('')+'</ol>':'');}catch(e){out.textContent='Não consegui abrir: '+e.message+' (login no MENU pode ser necessário)';}};
 })();
+</script>
+
+<script>
+(function(){document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
+document.querySelectorAll('[data-feed-discuss]').forEach(b=>b.onclick=()=>{const d=document.getElementById('babyNewsDialog');if(d&&d.open)d.close();const i=document.querySelector('textarea,input[type="text"]');if(i){i.value='BABY, vamos discutir: '+b.dataset.feedDiscuss;i.focus();}});})();
 </script>
 </body>
 </html>
