@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.32-velocidade-cognicao">
+<meta name="baby-chat-version" content="2026-12-21.33-deploy-cache-agnes-retry">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1894,17 +1894,31 @@ async function agnesMediaReply(text, conv) {
   }
   const prompt = (vid[1] || '').trim() || 'BABY, bebê guardião de capacete preto e óculos verde neon segurando a Terra, colmeia CRYPY brilhando, câmera lenta';
   const job = await api('/api/media/agnes/video', { prompt, aspectRatio: '9:16' });
-  const deadline = Date.now() + 12 * 60 * 1000;
+  // Fila Agnes cheia: o servidor repete com espera (até 8x); aqui espera junto.
+  const deadline = Date.now() + 30 * 60 * 1000;
   while (Date.now() < deadline) {
     await new Promise(res => setTimeout(res, 10000));
-    const st = await api('/api/media/agnes/video/status', { id: job.id });
-    if (st.state === 'completed') {
+    let st;
+    try { st = await api('/api/media/agnes/video/status', { id: job.id }); }
+    catch (err) { if ([429,502,503,504].includes(err.status)) continue; throw err; }
+    if (st.state === 'completed' || st.state === 'partial') {
       const urls = (st.clips || []).map(c => c.url).filter(Boolean);
       const links = urls.map((u, i) => '- [Clipe ' + (i + 1) + ' de 10s](' + u + ')').join('\n');
+      if (st.state === 'partial') return {tool:'agnes-video', prompt, urls,
+        text:'Fila Agnes encheu no meio 👶💚🎬 mas não perdi o que já gerou — clipe(s) real(is) de 10s:\n' + links + '\n\nDiz “tenta de novo” que eu completo os 30s quando a fila liberar.'};
       return {tool:'agnes-video', prompt, urls,
         text:'Pronto! 👶💚🎬 Vídeo de 30s gerado por IA (Agnes, 3 clipes de 10s):\n' + links + (st.stitched ? '' : '\n\nJunção num MP4 único ainda não roda neste servidor — os 3 clipes reais estão aí, em ordem.')};
     }
-    if (st.state === 'failed') throw new Error(st.error || 'vídeo falhou');
+    if (st.state === 'failed') {
+      // Reserva grátis honesta: imagem Agnes da mesma cena, nomeada como reserva.
+      try {
+        const r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '9:16' });
+        if (r.url) return {tool:'agnes-video-fallback-image', prompt, urls:[r.url],
+          text:'Fila de vídeo Agnes cheia mesmo tentando de novo 👶💚 Não fingi vídeo: gerei a imagem grátis da mesma cena como reserva (imagem gerada por IA, Agnes):\n\n![reserva da cena](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')\n\nDiz “tenta de novo” em alguns minutos que eu tento o vídeo outra vez.'};
+      } catch {}
+      throw new Error(st.error || 'vídeo falhou');
+    }
+    // queued/generating/waiting-queue/stitching: segue esperando
   }
   throw new Error('vídeo demorou demais; tenta de novo em instantes');
 }
@@ -3677,7 +3691,15 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
 <script>
 // BABY app instalável (PWA): registra o service worker e oferece instalar no Android.
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}).catch(() => {}));
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Versão nova assumiu: recarrega uma vez pra sair do cache antigo.
+    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-33')) {
+      sessionStorage.setItem('baby-sw-reloaded-33', '1');
+      location.reload();
+    }
+  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}));
 }
 let babyInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
@@ -3722,9 +3744,9 @@ render();
 document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
-<script src="../assets/js/baby-13-mix.js?v=20261221-homologado31" defer></script>
-<script src="../assets/js/crypy-natal.js?v=20261221-homologado31" defer></script>
-<script src="../assets/js/baby-ia-real.js?v=20261221-homologado31" defer></script>
-<script src="../assets/js/baby-velocidade.js?v=20261221-velocidade32" defer></script>
+<script src="../assets/js/baby-13-mix.js?v=20261221-retry33" defer></script>
+<script src="../assets/js/crypy-natal.js?v=20261221-retry33" defer></script>
+<script src="../assets/js/baby-ia-real.js?v=20261221-retry33" defer></script>
+<script src="../assets/js/baby-velocidade.js?v=20261221-retry33" defer></script>
 </body>
 </html>
