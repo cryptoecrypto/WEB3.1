@@ -267,7 +267,7 @@ def add_simple_entry(page, root):
     compact_script = checked(compact_script, "signal:AbortSignal.timeout(15000)",
         "signal:aborter.signal")
     compact_script = checked(compact_script,
-        "    const res=await fetch('https://baby-site-auth-production.up.railway.app/api/member/'+path,{",
+        "    const res=await fetch('https://crypy-baby-reserve.onrender.com/api/member/'+path,{",
         """    const aborter=new AbortController();
     const requestTimer=setTimeout(()=>aborter.abort(),15000);
     try {
