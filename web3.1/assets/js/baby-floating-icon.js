@@ -1,4 +1,4 @@
-/* BABY — ícone flutuante do chatbot (Sensei, 2026-12-21)
+/* BABY — ícone flutuante SÓ da HOME (Sensei, 2026-12-21: dentro do chatbot não)
    Usa as próprias animações do BABY (baby-anim/*.js), qualidade mínima:
    um clipe por vez, preload none, pausa com a aba oculta e respeita
    movimento reduzido / economia de dados. O usuário arrasta o ícone
@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   if (window.__BABY_FLOATING_ICON__) return;
+  /* Só HOME (index/home/raiz): no chatbot e nas outras páginas não renderiza,
+     mesmo se o script estiver incluído lá. */
+  if (!/(^|\/)(index\.html|home\.html)?$/.test(location.pathname)) return;
   window.__BABY_FLOATING_ICON__ = true;
 
   var script = document.currentScript;
@@ -18,7 +21,7 @@
   /* Só clipes alegres/neutros no ícone: triste, doente, fome e sono
      continuam só nos estados reais do avatar (regra do Sensei). */
   var CLIPS = ['apresentador', 'guardiao', 'noticias', 'radio', 'enxame',
-    'estudio', 'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
+    'estudio', 'home-orbita', 'home-pulso', 'home-onda', 'home-estrela', 'home-luz', 'home-zoom', 'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio', 'avatar-idle', 'avatar-waking', 'avatar-milestone', 'dancando'];
 
   var style = document.createElement('style');
   style.textContent =
