@@ -74,13 +74,18 @@
       dialog.setAttribute('open', '');
     }
   }
+  function setText(el, text) {
+    /* Só escreve se mudou: escrever igual gera mutação e realimenta o
+       observador — era o loop que congelava a HOME (tela preta). */
+    if (el && el.textContent !== text) el.textContent = text;
+  }
   function refresh() {
-    var buttons = document.querySelectorAll('.baby-install-menu-btn');
-    buttons.forEach(function (button) {
-      button.textContent = installed ? '📱 App do BABY instalado' : '📱 Instalar o app do BABY';
+    var label = installed ? '📱 App do BABY instalado' : '📱 Instalar o app do BABY';
+    document.querySelectorAll('.baby-install-menu-btn').forEach(function (button) {
+      setText(button, label);
     });
-    var now = document.getElementById('babyInstallNow');
-    if (now) now.textContent = installed ? 'App já instalado' : 'Instalar agora';
+    setText(document.getElementById('babyInstallNow'),
+      installed ? 'App já instalado' : 'Instalar agora');
   }
 
   document.getElementById('babyInstallClose').addEventListener('click', function () {
@@ -153,7 +158,33 @@
   }
 
   scan();
-  var observer = new MutationObserver(function () { scan(); });
+  /* Observador leve: a HOME muta o tempo todo (enxames/painéis). Nada de
+     varrer a página inteira a cada mutação — só agenda uma varredura
+     quando entra nó que pode ser menu, no máximo 1x por segundo, e
+     ignora as próprias inserções do instalador. */
+  var scanTimer = null;
+  function scheduleScan() {
+    if (scanTimer) return;
+    scanTimer = window.setTimeout(function () { scanTimer = null; scan(); }, 1000);
+  }
+  function mayContainMenu(node) {
+    if (!node || node.nodeType !== 1) return false;
+    if (node.classList && (node.classList.contains('baby-install-menu-btn') ||
+        node.id === 'babyInstallDialog')) return false;
+    var label = ((node.id || '') + ' ' +
+      (typeof node.className === 'string' ? node.className : '')).toLowerCase();
+    if (/(menu|drawer|sidebar|nav)/.test(label) || node.tagName === 'NAV') return true;
+    return !!(node.querySelector &&
+      node.querySelector('nav,[role="menu"],[id*="menu" i],[class*="menu" i]'));
+  }
+  var observer = new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      var added = records[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        if (mayContainMenu(added[j])) { scheduleScan(); return; }
+      }
+    }
+  });
   observer.observe(document.body, { childList: true, subtree: true });
 
   if (/[?&]instalar=1(?:&|$)/.test(location.search) && isChatPage()) {
