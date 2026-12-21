@@ -18,17 +18,20 @@
   var POS_KEY = 'baby-floating-icon-pos-v1';
   var SIZE = 72, MARGIN = 8;
 
-  /* Sensei 2026-12-21: TODAS as 37 animações do BABY no ícone da HOME,
-     na mesma lista do avatar/chat, aleatórias sem repetir até completar
-     o ciclo. Sem fome (removida); Bee continua só na NANOBEE. */
+  /* Sensei 2026-12-21 20:23: TODAS as animações em loop em câmera
+     lenta com transição. No desktop o ícone roda as 36 em sequência
+     (0.5x, ~8s por clipe, fade suave); no celular, foto oficial com
+     neve/brilho em CSS leve (não congela). Sem doente e sem fome.
+     Bee só na NANOBEE. */
   var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
-    'dancando', 'tamagotchi-comendo', 'tamagotchi-doente', 'tamagotchi-dormindo',
+    'dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
     'tamagotchi-evoluindo', 'tamagotchi-feliz', 'tamagotchi-triste',
     'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking',
     'apresentador', 'radio', 'noticias', 'enxame', 'enxame-mecanico', 'estudio', 'guardiao',
     'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',
     'baby-mecanico', 'baby-terra', 'home-orbita', 'home-pulso', 'home-onda',
     'home-estrela', 'home-luz', 'home-zoom'];
+  var LOOP_SLOW_RATE = 0.5, LOOP_CLIP_MS = 8000;
 
   var style = document.createElement('style');
   style.textContent =
@@ -37,7 +40,7 @@
     'overflow:hidden;box-shadow:0 0 18px rgba(85,217,139,.55);touch-action:none;-webkit-tap-highlight-color:transparent}' +
     '#babyFloatingIcon:active{cursor:grabbing}' +
     '#babyFloatingIcon:focus-visible{outline:3px solid #55d98b;outline-offset:2px}' +
-    '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
+    '#babyFloatingIcon video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:opacity .9s ease-in-out}' +
     '#babyFloatingIcon .baby-float-fallback{display:flex;align-items:center;justify-content:center;' +
     'width:100%;height:100%;font-size:34px;pointer-events:none}' +
     '#babyFloatingIcon img.baby-float-photo{width:100%;height:100%;object-fit:cover;display:block;' +
@@ -157,23 +160,8 @@
   video.muted = true; video.loop = true; video.autoplay = true;
   video.playsInline = true; video.preload = 'none';
   video.setAttribute('aria-hidden', 'true');
-  var queue = [], timer = null;
+  var clipIndex = 23, timer = null; /* começa no Natal apresentador */
 
-  var natalFirstDone = false;
-  function shuffled() {
-    var a = CLIPS.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    if (!natalFirstDone) {
-      natalFirstDone = true;
-      var natal = a.filter(function (c) { return c.indexOf('natal-') === 0; });
-      var first = natal[Math.floor(Math.random() * natal.length)];
-      a = a.filter(function (c) { return c !== first; });
-      a.push(first); /* nextClip usa pop(): Natal primeiro, depois as 37 aleatorias */
-    }
-    return a;
-  }
   function loadClip(slug) {
     var loaded = window.__BABY_ANIM__ && window.__BABY_ANIM__[slug];
     if (loaded) return Promise.resolve(loaded);
@@ -190,22 +178,32 @@
       document.head.appendChild(s);
     });
   }
-  function nextClip() {
-    if (!queue.length) queue = shuffled();
-    var slug = queue.pop();
+  function showClip() {
+    var slug = CLIPS[clipIndex % CLIPS.length];
     loadClip(slug).then(function (src) {
-      if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
-      var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
-      if (fallback) fallback.remove();
-      video.src = src;
-      var play = video.play();
-      if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
-    }).catch(function () { /* sem clipe: 👶 continua, tenta outro no próximo ciclo */ });
+      if (document.hidden) return;
+      video.style.opacity = '0.15'; /* transição suave entre animações */
+      setTimeout(function () {
+        video.dataset.slug = slug;
+        if (!video.isConnected) btn.insertBefore(video, btn.firstChild);
+        var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
+        if (fallback) fallback.remove();
+        video.src = src;
+        video.playbackRate = LOOP_SLOW_RATE; /* câmera lenta */
+        var play = video.play();
+        if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
+        video.style.opacity = '1';
+        loadClip(CLIPS[(clipIndex + 1) % CLIPS.length]).catch(function () {});
+      }, 450);
+    }).catch(function () { /* sem clipe: foto oficial continua */ });
   }
   function start() {
     if (timer || document.hidden) return;
-    nextClip();
-    timer = setInterval(nextClip, 8000);
+    showClip();
+    timer = setInterval(function () {
+      clipIndex = (clipIndex + 1) % CLIPS.length;
+      showClip();
+    }, LOOP_CLIP_MS);
   }
   function stop() {
     if (timer) { clearInterval(timer); timer = null; }
