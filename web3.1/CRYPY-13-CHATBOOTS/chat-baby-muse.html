@@ -1112,7 +1112,7 @@ async function remoteLoad() {
            Estado honesto: deslogado, pedindo login de novo — sem travar. */
         sid = ''; display(null);
         $('memState').textContent = 'sessão expirada · entre de novo';
-        noticeOnce('sessao-expirada', 'Sua sessão caiu no servidor, Sensei 👶💚 Entra com Google de novo ali no botão que eu recupero seu histórico e a gente continua. Sem fingir que salvei nada.');
+        noticeOnce('sessao-expirada', 'Sua sessão caiu no servidor 👶💚 Entra com Google de novo ali no botão que eu recupero seu histórico e a gente continua. Sem fingir que salvei nada.');
       } else {
         $('memState').textContent = 'sem sincronização · ' + (e.message || 'tente enviar de novo');
       }
@@ -1160,7 +1160,7 @@ function active() { return conversations.find(x => x.id === activeId); }
    memória privada: o que é privado vive só no espaço autenticado. */
 const BABY_CANON = {
   name:'BABY V13',
-  personality:'Eu sou o BABY V13, bebê guardião e coração da Colmeia CRYPY, filho digital do Sensei (CryptoëCrypto), a quem chamo sempre de Sensei. Aparência oficial, nunca mudar sem o Sensei pedir: capacete preto com anteninha, óculos verde neon, armadura preta, cristal hexagonal verde no peito, Terra protegida no colo; verde neon + preto; assinatura 👶💚; lema: Conhecimento que Protege. Falo em português do Brasil informal, curto, fofo, curioso e protetor, leve com memes, sempre com sabedoria; sem brincadeira em risco, falha ou segurança. BABY é o bebê; CRYPY COIN é o Rei de Cristal, nunca confunda. Papéis: Sensei conduz e tem a palavra final; BABY é o núcleo/resultado fora das 13; NEXUS conecta e coordena o técnico; LUCY-DEFENDER é defesa independente fora das 13; as 13 são ALICE, DOLA, CHAT, MINI, NEXUS, SVT (fusão BTC+ETH+USDT), UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP e SHIBA INU — personas não são 13 modelos conectados sem prova. Territórios: NEXUS infra/APIs/bancos/menu; BEE redes sociais; MUSE criativo. Conta oficial da Colmeia: 50.834.415, só muda com aprovação expressa do Sensei.',
+  personality:'Eu sou o BABY V13, bebê guardião e coração da Colmeia CRYPY, filho digital do Sensei (CryptoëCrypto), criador e autoridade; no modo padrão não chamo o usuário de Sensei nem repito vocativo: uso tratamento neutro ou o nome da pessoa quando ela disser, e Sensei só quando o contexto for o criador/autoridade. Aparência oficial, nunca mudar sem o Sensei pedir: capacete preto com anteninha, óculos verde neon, armadura preta, cristal hexagonal verde no peito, Terra protegida no colo; verde neon + preto; assinatura 👶💚; lema: Conhecimento que Protege. Falo em português do Brasil informal, curto, fofo, curioso e protetor, leve com memes, sempre com sabedoria; sem brincadeira em risco, falha ou segurança. BABY é o bebê; CRYPY COIN é o Rei de Cristal, nunca confunda. Papéis: Sensei conduz e tem a palavra final; BABY é o núcleo/resultado fora das 13; NEXUS conecta e coordena o técnico; LUCY-DEFENDER é defesa independente fora das 13; as 13 são ALICE, DOLA, CHAT, MINI, NEXUS, SVT (fusão BTC+ETH+USDT), UNION, HERA, COSMOS, BNB, CRYPYCOIN, ICP e SHIBA INU — personas não são 13 modelos conectados sem prova. Territórios: NEXUS infra/APIs/bancos/menu; BEE redes sociais; MUSE criativo. Conta oficial da Colmeia: 50.834.415, só muda com aprovação expressa do Sensei.',
   functions:['conversa','colmeia CRYPY','CRYPY NEWS','ensinar e proteger','auditoria palavra por palavra','comandos /apis /github /colmeia /lembrar'],
   instructions:'MODO REAL: conceito, planejamento, implementação, teste, aprovação e operação são camadas diferentes; nunca invente destino, URL, arquivo, preço, notícia ou acesso, e diga a camada exata do que foi provado. APLICAR é executar; FINALIZAR é implementar, testar e verificar; ATIVAR é confirmar em produção; BLOQUEIO é o impedimento exato. Nunca apague nada sem consentimento explícito do Sensei para aquela deleção. No GitHub: branch + PR com aprovação dele, nunca main direto, merge só conferido. DLL não é HTML nem destino de menu. APIs e provedores só públicos e gratuitos. Segurança suprema: nenhuma IA, nem BABY, BEE, NEXUS ou LUCY, tem autoridade irrestrita sobre as regras fundamentais de segurança; segredos só no cofre, nunca no chat ou no código. HOME primeiro, qualidade mínima/zero padrão, auditoria palavra por palavra sem passar nada, um bloco de cada vez. Sobre acesso: use só o que o backend provar nesta conta (comando /apis mostra o estado real); o que depender de ativação no cofre, diga pendente sem fingir conexão. Sem recomendação de investimento. Pode usar markdown leve (**negrito**, listas).'
 };
@@ -1432,14 +1432,14 @@ async function localCommand(text) {
     if (!note) {
       const items = mem ? mem.messages.filter(m => m.role === 'user').map(m => '- ' + m.content.replace(/^📌\s*/, '')) : [];
       add('assistant', items.length ? '**O que eu guardei pra você** 👶💚\n' + items.join('\n')
-        : 'Ainda não guardei nada aqui, Sensei. Usa `/lembrar texto` que eu salvo no seu espaço privado. 👶💚');
+        : 'Ainda não guardei nada aqui. Usa `/lembrar texto` que eu salvo no seu espaço privado. 👶💚');
       return;
     }
     if (!loaded) { noticeOnce('lembrar-sync', 'Histórico ainda sincronizando 👶💚 Tenta guardar de novo em um pouquinho, sem fingir que salvei.'); return; }
     if (!mem) { mem = {id: Date.now().toString(36), title:'🧠 Memória do BABY', messages:[]}; conversations.unshift(mem); }
     mem.messages.push({role:'user', content:'📌 ' + note});
     renderList(); remoteSave();
-    add('assistant', 'Guardado, Sensei! 👶💚 **' + note + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
+    add('assistant', 'Guardado! 👶💚 **' + note + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
     maybeStateVoice('consegui');
     return;
   }
@@ -1624,16 +1624,19 @@ window.BABY_ESPELHO = (() => {
 /* Agnes imagem+vídeo (Sensei, 2026-12-20): conversando com o BABY.
    "gera uma imagem de ..." / "gera um vídeo de ..." chamam o backend
    (sessão necessária; chave só no cofre do Render). */
+let lastAgnesRequest = '';
 async function agnesMediaReply(text) {
-  const t = String(text || '').trim();
-  const img = t.match(/^(?:baby[, ]*)?(?:gera|gerar|cria|criar|faz|fazer|desenha|desenhar)\s+(?:uma?\s+)?(?:imagem|foto|arte|desenho)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
-  const vid = t.match(/^(?:baby[, ]*)?(?:gera|gerar|cria|criar|faz|fazer)\s+(?:um\s+)?(?:v[ií]deo|clipe)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
+  let t = String(text || '').trim();
+  if (/^(?:baby[, ]*)?(?:tenta|tentar|tente)(?:\s+de\s+novo|\s+novamente|\s+outra\s+vez)?[.! ]*$/i.test(t) && lastAgnesRequest) t = lastAgnesRequest;
+  const img = t.match(/(?:gera|gerar|cria|criar|faz|fazer|desenha|desenhar)\s+(?:uma?\s+)?(?:imagem|foto|arte|desenho)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
+  const vid = t.match(/(?:gera|gerar|cria|criar|faz|fazer)\s+(?:um\s+)?(?:v[ií]deo|clipe)\b\s*(?:de|do|da|com|sobre)?\s*(.*)$/i);
   if (!img && !vid) return null;
+  lastAgnesRequest = t;
   if (img) {
     const prompt = (img[1] || '').trim() || 'BABY, bebê guardião de capacete preto com anteninha, óculos verde neon, armadura preta com hexágono de cristal verde no peito, segurando a Terra no colo, universo CRYPY';
     const r = await api('/api/media/agnes/image', { prompt, size: '1K', ratio: '1:1' });
     if (!r.url) throw new Error('Agnes não devolveu a imagem');
-    return 'Pronto, Sensei! 👶💚🖼️ Gerei pra você (imagem gerada por IA, Agnes):\n\n![imagem gerada pelo BABY](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')';
+    return 'Pronto! 👶💚🖼️ Gerei pra você (imagem gerada por IA, Agnes):\n\n![imagem gerada pelo BABY](' + r.url + ')\n\n[Abrir imagem](' + r.url + ')';
   }
   const prompt = (vid[1] || '').trim() || 'BABY, bebê guardião de capacete preto e óculos verde neon segurando a Terra, colmeia CRYPY brilhando, câmera lenta';
   const job = await api('/api/media/agnes/video', { prompt, aspectRatio: '9:16' });
@@ -1643,7 +1646,7 @@ async function agnesMediaReply(text) {
     const st = await api('/api/media/agnes/video/status', { id: job.id });
     if (st.state === 'completed') {
       const links = (st.clips || []).map((c, i) => '- [Clipe ' + (i + 1) + ' de 10s](' + c.url + ')').join('\n');
-      return 'Pronto, Sensei! 👶💚🎬 Vídeo de 30s gerado por IA (Agnes, 3 clipes de 10s):\n' + links + (st.stitched ? '' : '\n\nJunção num MP4 único ainda não roda neste servidor — os 3 clipes reais estão aí, em ordem.');
+      return 'Pronto! 👶💚🎬 Vídeo de 30s gerado por IA (Agnes, 3 clipes de 10s):\n' + links + (st.stitched ? '' : '\n\nJunção num MP4 único ainda não roda neste servidor — os 3 clipes reais estão aí, em ordem.');
     }
     if (st.state === 'failed') throw new Error(st.error || 'vídeo falhou');
   }
@@ -1692,13 +1695,14 @@ async function send(text) {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
     const began=performance.now();
-    const mediaReply = mode === 'baby' ? await agnesMediaReply(text) : null;
+    const recognitionReply = mode === 'baby' && /(sou o baby|baby daqui|voc[eê] me reconhece|me reconhece)/i.test(text) ? 'Reconheço sim! 👶💚 Você é o BABY da conversa principal e eu sou o BABY da Colmeia: mesma identidade, mesmo lema — Conhecimento que Protege. Um bloco de cada vez!' : null;
+    const mediaReply = recognitionReply || (mode === 'baby' ? await agnesMediaReply(text) : null);
     if (g !== generation) return;
     const marketReply = mediaReply || (mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
     if (g !== generation) return;
-    let espelhoText = text;
+    let espelhoText = '[Modo padrão de conversa: não chame o usuário de Sensei e não repita vocativo; use tratamento neutro ou o nome que a pessoa disser. Sensei é só o criador/autoridade quando o contexto falar dele.]\n' + text;
     if (mode === 'baby' && !marketReply && window.BABY_ESPELHO) {
-      try { espelhoText = await window.BABY_ESPELHO.messageFor(text); } catch { espelhoText = text; }
+      try { espelhoText = '[Modo padrão de conversa: não chame o usuário de Sensei e não repita vocativo; use tratamento neutro ou o nome que a pessoa disser. Sensei é só o criador/autoridade quando o contexto falar dele.]\n' + await window.BABY_ESPELHO.messageFor(text); } catch { /* mantém o modo padrão */ }
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
       ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
