@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.40-natal-sem-frase">
+<meta name="baby-chat-version" content="2026-12-21.41-contexto-oculto">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1072,7 +1072,26 @@ async function api(path, data = {}) {
   return result;
 }
 window.BABY_BROWSER_API=api;
+/* Contexto interno (config/memória) é oculto: nunca entra na bolha nem no
+   histórico do usuário. Limpa também mensagens antigas já salvas com o bloco. */
+function cleanVisibleUserText(text) {
+  let t = String(text || '');
+  const prefixes = ['[Config equivalente do BABY:', '[Minha memória permanente:'];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const trimmed = t.replace(/^\s+/, '');
+    for (const p of prefixes) {
+      if (trimmed.startsWith(p)) {
+        const end = trimmed.indexOf(']\n');
+        if (end >= 0) { t = trimmed.slice(end + 2); changed = true; }
+      }
+    }
+  }
+  return t.trim();
+}
 function add(role, text, who, whoName, opts, phrase) {
+  if (role === 'user') text = cleanVisibleUserText(text);
   const personal = role === 'assistant' && who === 'personal';
   const row = document.createElement('div'); row.className = 'message ' + (role === 'user' ? 'user' : 'assistant');
   if (personal) { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.appendChild(badge); }
@@ -1925,6 +1944,7 @@ async function agnesMediaReply(text, conv) {
 }
 
 async function send(text) {
+  text = cleanVisibleUserText(text);
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   /* público final: /config e /ajuda funcionam sem login (preferências do aparelho) */
@@ -1994,7 +2014,7 @@ async function send(text) {
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
     const marketReply = mediaReply || marketCandidate;
     if (g !== generation) return;
-    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + (mode === 'baby' && !marketReply ? espelhoCandidate : text);
+    let espelhoText = agnesToolContext(c) + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + (mode === 'baby' && !marketReply ? espelhoCandidate : text);
     const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
       ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
@@ -3775,9 +3795,9 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20261221-v40" defer></script>
-<script src="../assets/js/baby-ia-real.js?v=20261221-v37" defer></script>
+<script src="../assets/js/baby-ia-real.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
-<script src="../assets/js/baby-muse-config.js?v=20261221-v37" defer></script>
+<script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-raciocinio.js?v=20261221-v37" defer></script>
 </body>
 </html>

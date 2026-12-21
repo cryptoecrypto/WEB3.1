@@ -138,8 +138,8 @@
     form.addEventListener('submit', function (e) {
       var text = input.value.trim();
       if (command(text)) { e.preventDefault(); e.stopImmediatePropagation(); input.value = ''; return; }
-      if (text && text[0] !== '/' && cfg.personalidade && input.value.indexOf('[Config equivalente do BABY:') !== 0)
-        input.value = contextPrefix() + input.value;
+      /* Contexto interno oculto: NÃO colar no campo do usuário. O chat
+         busca contextPrefix() e injeta só na mensagem ao backend. */
     }, true);
   }
   applyAll();
