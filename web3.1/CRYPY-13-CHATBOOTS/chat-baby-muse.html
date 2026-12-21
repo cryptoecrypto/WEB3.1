@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.19-calibracao-browser-sync">
+<meta name="baby-chat-version" content="2026-12-21.20-reteste">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -60,6 +60,7 @@ body.busy .baby-hero,body.busy .baby-video{animation:talk .65s ease-in-out infin
 .status-pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);margin-top:14px}
 .status-pill i{width:8px;height:8px;border-radius:50%;background:#f5c400;display:block}
 .status-pill.ok i{background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+.md-table-wrap{overflow-x:auto;max-width:100%;margin:8px 0}.md-body table{border-collapse:collapse;width:100%;font-size:14px}.md-body th,.md-body td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.md-body th{background:var(--panel)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 6px;max-width:640px}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 13px;font-size:14px}
 .chip:hover{border-color:var(--accent)}
@@ -648,7 +649,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
     <div class="profile">
       <img data-baby-img alt="BABY">
       <h2>BABY</h2>
-      <div class="proc" id="proc">✦ está processando</div>
+      <div class="proc" id="proc" role="status">✦ pronto</div>
     </div>
     <div class="card">
       <h3>BABY 👶💚</h3>
@@ -925,30 +926,42 @@ function mdToHtml(src) {
   const inline = s => {
     const codes = [];
     s = esc(s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return '\u0001' + (codes.length - 1) + '\u0002'; });
-    s = s.replace(/!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g, '<img src="$2" alt="$1" loading="lazy" style="max-width:100%;border-radius:12px;display:block;margin:6px 0">');
+    s = s.replace(/!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g, '<img src="$2" alt="$1" loading="eager" decoding="async" referrerpolicy="no-referrer" style="max-width:100%;min-height:120px;object-fit:contain;background:var(--panel);border-radius:12px;display:block;margin:6px 0">');
     s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
          .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
-    return s.replace(/\u0001(\d+)\u0002/g, (m, i) => '<code>' + codes[+i] + '</code>');
+    return s.replace(/\u0003/g, '<br>').replace(/\u0001(\d+)\u0002/g, (m, i) => '<code>' + codes[+i] + '</code>');
   };
-  const out = []; let list = null, para = [];
+  const out = []; let list = null, para = [], table = null;
   const flushPara = () => { if (para.length) { out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; } };
   const flushList = () => { if (list) { out.push('<' + list.tag + '>' + list.items.map(i => '<li>' + inline(i) + '</li>').join('') + '</' + list.tag + '>'); list = null; } };
-  for (const raw of String(src).split(/\r?\n/)) {
-    const line = raw.trim();
+  const flushTable = () => { if (table && table.rows.length) { const head = table.rows[0], body = table.rows.slice(1);
+    out.push('<div class="md-table-wrap"><table><thead><tr>' + head.map(c => '<th>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + body.map(r => '<tr>' + head.map((_, i) => '<td>' + inline(r[i] || '') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); } table = null; };
+  const cells = line => line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const lines = String(src).split(/\r?\n/);
+  for (let idx = 0; idx < lines.length; idx++) {
+    const raw = lines[idx], line = raw.trim();
+    const next = (lines[idx + 1] || '').trim();
+    if (/^\|.*\|$/.test(line) && /^\|?[\s:|-]+\|?$/.test(next) && next.includes('-')) {
+      flushPara(); flushList(); table = { rows: [cells(line)] }; idx++; continue;
+    }
+    if (table && /^\|.*\|$/.test(line)) { table.rows.push(cells(line)); continue; }
+    if (table) flushTable();
     const h = line.match(/^#{1,3}\s+(.*)$/);
     const ul = line.match(/^[-•]\s+(.*)$/);
     const ol = line.match(/^\d+[.)]\s+(.*)$/);
-    if (!line) { flushPara(); flushList(); }
+    if (!line) { flushPara(); /* linha vazia não reinicia lista numerada */ }
     else if (h) { flushPara(); flushList(); out.push('<p><strong>' + inline(h[1]) + '</strong></p>'); }
     else if (ul || ol) {
       flushPara();
       const tag = ul ? 'ul' : 'ol';
       if (!list || list.tag !== tag) { flushList(); list = {tag, items:[]}; }
       list.items.push((ul || ol)[1]);
+    } else if (list && list.items.length && (/^Fonte:/i.test(line) || /^\s{2,}\S/.test(raw))) {
+      list.items[list.items.length - 1] += '\u0003' + line;
     } else { flushList(); para.push(line); }
   }
-  flushPara(); flushList();
+  flushPara(); flushList(); flushTable();
   return out.join('');
 }
 
@@ -989,7 +1002,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.19-calibracao';
+const BABY_CHAT_VERSION = '2026-12-21.20-reteste';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -997,7 +1010,7 @@ function noticeOnce(key, text) {
 }
 function typing(on, who) {
   document.body.classList.toggle('busy', on);
-  $('proc').textContent = on ? '✦ está pensando…' : '✦ está processando';
+  $('proc').textContent = on ? '✦ está pensando…' : '✦ pronto'; $('proc').dataset.state = on ? 'busy' : 'idle';
   const old = $('typing'); if (old) old.remove();
   if (!on) return;
   const row = document.createElement('div'); row.className = 'typing'; row.id = 'typing';
@@ -1766,7 +1779,7 @@ async function send(text) {
     typing(false);
     const mood=replyMood(reply,r.emotion);
     c.messages.push({role:'assistant',content:reply,emotion:mood,who:mode,...(mediaResult ? {tool:mediaResult.tool,prompt:mediaResult.prompt,urls:mediaResult.urls} : {}),...(mode === 'personal' ? {name:personalName()} : {})});
-    const row = activeId === c.id ? add('assistant', reply, mode, mode === 'personal' ? personalName() : undefined, {typed:true}) : null;
+    const hasImage = /!\[[^\]]*\]\(https:\/\//.test(reply); const row = activeId === c.id ? add('assistant', reply, mode, mode === 'personal' ? personalName() : undefined, {typed:!hasImage}) : null;
     if(row) setChatMotion('talking'); /* Falando: RGB acende enquanto digita, BABY ou NANOBEE */
     if(row) await typeReply(row, reply);
     if(row){setChatMotion(mood,7000);if(mode==='baby'&&typeof bumpFeeling==='function')bumpFeeling({happiness:mood==='sad'||mood==='error'?-3:4,xp:1});}
