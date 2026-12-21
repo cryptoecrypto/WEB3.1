@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.21-enxame-imagem-23k">
+<meta name="baby-chat-version" content="2026-12-21.22-tela-limpa">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -567,6 +567,15 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
           </details>
+          <details class="baby-voice-choices">
+            <summary>Perguntas prontas <span aria-hidden="true">›</span></summary>
+            <div class="chips" id="chips" style="justify-content:flex-start;margin:6px 0">
+              <button class="chip" type="button">Quem é você, BABY?</button>
+              <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
+              <button class="chip" type="button">O que é a NANOBEE?</button>
+              <button class="chip" type="button">Me ensina algo de crypto, sem recomendação</button>
+            </div>
+          </details>
           <button id="babyOfficialMenu" type="button">🔊 Ouvir boas-vindas do BABY</button>
           <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
           <button id="babyAccountMenu" type="button">Minha conta</button>
@@ -695,14 +704,8 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
         <section class="hero" id="hero">
           <h1>Oi, eu sou o BABY! 👶💚</h1>
           <p>Bebê guardião da Colmeia CRYPY. Fala comigo aqui no meio — respondo curtinho, com carinho e sabedoria. Conhecimento que Protege.</p>
-          <div class="status-pill" id="aiStatus"><i></i><span>Conferindo minha anteninha…</span></div>
-          <button class="chip" id="babyHeroVoice" type="button">🔊 Ouvir boas-vindas do BABY</button>
-          <div class="chips" id="chips">
-            <button class="chip" type="button">Quem é você, BABY?</button>
-            <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
-            <button class="chip" type="button">O que é a NANOBEE?</button>
-            <button class="chip" type="button">Me ensina algo de crypto, sem recomendação</button>
-          </div>
+          <div class="status-pill" id="aiStatus" hidden aria-hidden="true"><i></i><span>Conferindo minha anteninha…</span></div>
+          <button class="chip" id="babyHeroVoice" type="button" hidden aria-hidden="true" tabindex="-1">🔊 Ouvir boas-vindas do BABY</button>
         </section>
         <div id="thread" aria-live="polite"></div>
       </div>
