@@ -704,7 +704,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       </div>
     </dialog>
     <dialog id="babyGallery" hidden aria-labelledby="babyGalleryTitle" aria-describedby="babyGalleryNote">
-      <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 30 ANIMAÇÕES</h2>
+      <div class="baby-gallery-heading"><h2 id="babyGalleryTitle">GALERIA BABY · 32 ANIMAÇÕES</h2>
       <button id="babyGalleryClose" type="button" autofocus>Fechar</button></div>
       <p id="babyGalleryNote">Todos os clipes da galeria ficam abertos. Os visíveis repetem sem som.</p>
       <div id="babyGalleryModalMount"></div>
@@ -1339,7 +1339,7 @@ function updateAssistantUI() {
   beeBtn.setAttribute('aria-pressed', String(chatMode === 'personal'));
   beeBtn.textContent = '🐝 ' + (personalAssistant ? personalName() : 'Minha NANOBEE');
   if (editBtn) editBtn.hidden = !personalAssistant;
-  document.body.dataset.assistant = chatMode;
+  document.body.dataset.assistant = chatMode; if(typeof drawChatMotion==='function')void drawChatMotion();
   const input = $('message');
   if (input) input.placeholder = chatMode === 'personal' ? 'Fala com ' + personalName() + '…' : 'Fala com o BABY…';
   const h1 = document.querySelector('#hero h1'), hp = document.querySelector('#hero p'), chips = $('chips');
@@ -2797,9 +2797,9 @@ document.addEventListener('click', e => {
   }
 }, true);
 
-/* animações do BABY: 26 no total, qualidade zero, carregam lazy uma por vez */
-const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}, {"slug": "apresentador", "label": "Apresentador CRYPY NEWS", "bytes": 47875}, {"slug": "radio", "label": "Rádio do BABY", "bytes": 26117}, {"slug": "noticias", "label": "Notícias ao vivo", "bytes": 28470}, {"slug": "enxame", "label": "Enxame no estúdio", "bytes": 85709}, {"slug": "enxame-mecanico", "label": "Enxame mecânico", "bytes": 63523}, {"slug": "estudio", "label": "Estúdio CRYPY NEWS", "bytes": 57882}, {"slug": "guardiao", "label": "Guardião", "bytes": 43237}, {"slug": "natal-apresentador", "label": "Natal apresentador 🎄", "bytes": 110511}, {"slug": "natal-guardiao", "label": "Natal guardião 🎄", "bytes": 81844}, {"slug": "natal-enxame", "label": "Natal enxame 🎄", "bytes": 140673}, {"slug": "natal-radio", "label": "Natal rádio 🎄", "bytes": 59525}];
-const allowedAnims = new Set(ANIMS.map(a=>a.slug)), clipSources = new Map();
+/* animações do BABY: 32 no total, qualidade zero, carregam lazy uma por vez */
+const ANIMS = [{"slug": "nova-1", "label": "Nova 1", "bytes": 199348}, {"slug": "nova-2", "label": "Nova 2", "bytes": 194540}, {"slug": "nova-3", "label": "Nova 3", "bytes": 221734}, {"slug": "nova-4", "label": "Nova 4", "bytes": 207920}, {"slug": "nova-5", "label": "Nova 5", "bytes": 164140}, {"slug": "nova-6", "label": "Nova 6", "bytes": 391302}, {"slug": "dancando", "label": "Dancando", "bytes": 185818}, {"slug": "tamagotchi-com-fome", "label": "Tamagotchi Com Fome", "bytes": 68009}, {"slug": "tamagotchi-comendo", "label": "Tamagotchi Comendo", "bytes": 92567}, {"slug": "tamagotchi-doente", "label": "Tamagotchi Doente", "bytes": 48470}, {"slug": "tamagotchi-dormindo", "label": "Tamagotchi Dormindo", "bytes": 80679}, {"slug": "tamagotchi-evoluindo", "label": "Tamagotchi Evoluindo", "bytes": 176478}, {"slug": "tamagotchi-feliz", "label": "Tamagotchi Feliz", "bytes": 173978}, {"slug": "tamagotchi-triste", "label": "Tamagotchi Triste", "bytes": 59405}, {"slug": "avatar-idle", "label": "Avatar parado", "bytes": 27184}, {"slug": "avatar-working", "label": "Avatar trabalhando", "bytes": 17786}, {"slug": "avatar-making", "label": "Avatar criando", "bytes": 83686}, {"slug": "avatar-milestone", "label": "Avatar comemorando", "bytes": 69911}, {"slug": "avatar-waking", "label": "Avatar acordando", "bytes": 32204}, {"slug": "apresentador", "label": "Apresentador CRYPY NEWS", "bytes": 47875}, {"slug": "radio", "label": "Rádio do BABY", "bytes": 26117}, {"slug": "noticias", "label": "Notícias ao vivo", "bytes": 28470}, {"slug": "enxame", "label": "Enxame no estúdio", "bytes": 85709}, {"slug": "enxame-mecanico", "label": "Enxame mecânico", "bytes": 63523}, {"slug": "estudio", "label": "Estúdio CRYPY NEWS", "bytes": 57882}, {"slug": "guardiao", "label": "Guardião", "bytes": 43237}, {"slug": "natal-apresentador", "label": "Natal apresentador 🎄", "bytes": 110511}, {"slug": "natal-guardiao", "label": "Natal guardião 🎄", "bytes": 81844}, {"slug": "natal-enxame", "label": "Natal enxame 🎄", "bytes": 140673}, {"slug": "natal-radio", "label": "Natal rádio 🎄", "bytes": 59525}, {"slug": "baby-mecanico", "label": "BABY mecânico 🔧", "bytes": 96417}, {"slug": "baby-terra", "label": "BABY Terra 🌍", "bytes": 103984}];
+const allowedAnims = new Set([...ANIMS.map(a=>a.slug),'bee-nanobee']) /* Bee só na NANOBEE (Sensei 2026-12-21): fora da galeria e do aleatório do BABY */, clipSources = new Map();
 function loadAnim(slug) {
   if (!allowedAnims.has(slug)) return Promise.reject(Error('Clipe indisponível'));
   const loaded=window.__BABY_ANIM__?.[slug];
@@ -2818,7 +2818,7 @@ function loadAnim(slug) {
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const babyEmbedded=document.documentElement.classList.contains('baby-embedded');
 const gallery=$('babyGallery'), chatVideo=$('babyVideo');
-// Keep all 26 source clips for the central player; never mount gallery players.
+// Keep all 32 source clips for the central player; never mount gallery players.
 const galleryEnabled=true; // Sensei: libera tudo (galeria no MENU)
 const galleryHome=$('babyGalleryHome'), galleryScroll=$('babyGalleryScroll');
 function galleryActive(){return gallery.open||!$('babySettingsDialog').open;}
@@ -2930,7 +2930,7 @@ function motionAllowed(){
    (n.online||!!window.__BABY_ANIM__?.[currentMotionSlug()]);
 }
 function galleryMotionAllowed(){const n=networkSnapshot();return !document.hidden&&n.online&&(galleryMotionOptIn||!motionPreference.matches)&&(!n.saveData||gallery.open||galleryMotionOptIn);}
-function currentMotionSlug(){return manualAnimSlug||contextSlug||chatMotion[motionState][0];}
+function currentMotionSlug(){if(typeof chatMode!=='undefined'&&chatMode==='personal')return 'bee-nanobee';return manualAnimSlug||contextSlug||chatMotion[motionState][0];}
 function stopChatMotion(canPlay=false){
  chatVideo.pause();chatVideo.hidden=true;delete chatVideo.dataset.playing;
  $('babyDockAvatar').classList.add('motion-off');
@@ -2987,7 +2987,7 @@ function setChatMotion(state,resetMs){
  if(state==='idle')state=feelingState(); // parado mostra o sentimento interno
  clearTimeout(motionTimer);motionState=state;manualAnimSlug=null;motionPreview.value='';
  const [slug,label]=chatMotion[state];
- $('babyMotionStatus').textContent=label;$('babyMotionStatus').dataset.state=state;
+ $('babyMotionStatus').textContent=(typeof chatMode!=='undefined'&&chatMode==='personal')?'NANOBEE 🐝':label;$('babyMotionStatus').dataset.state=state;
  document.body.dataset.babyRgb=babyRgbByState[state]||'acende';
  syncAnimSelect(slug);void drawChatMotion();
  if(resetMs)motionTimer=setTimeout(()=>setChatMotion('idle'),resetMs);
@@ -3034,7 +3034,7 @@ armIdleSleep();
 /* Sensei 2026-12-20 13:38: "eu nao estou vendo todas as animacoes...
    quando chat esta parado libera tudo". Parado (sem digitar/enviar/
    responder e sem toque por 6s), o avatar grande passa por TODOS os
-   26 clipes em ordem aleatoria, um a cada 4s. Conversar (digitar,
+   32 clipes em ordem aleatoria, um a cada 4s. Conversar (digitar,
    enviar, resposta/sentimento) interrompe na hora e volta a sincronia
    conversa+sentimento+digitando+RGB. Desligamento manual continua
    vencendo; galeria/dialogo aberto pausam o ciclo. */
