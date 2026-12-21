@@ -97,9 +97,10 @@
 
   /* ---------- Memória: comando + contexto nas respostas ---------- */
   function addMsg(text) {
+    if (typeof window.add === 'function') { window.add('assistant', text); return; }
     var thread = $('thread'); if (!thread) { out(text); return; }
     var d = document.createElement('div');
-    d.className = 'msg assistant'; d.textContent = text;
+    d.className = 'message assistant'; d.textContent = text;
     thread.appendChild(d); d.scrollIntoView({ block: 'end' });
   }
   var form = $('chatForm'), input = $('message');
@@ -126,11 +127,8 @@
         addMsg('🧠 IA REAL no MENU: memória permanente, conversa por voz, arquivos e ferramentas. Backend ' + (awake ? 'acordado ✅' : 'acordando…') + ' 👶💚');
         return;
       }
-      if (memOn && memories.length && text && text[0] !== '/') {
-        var ctx = memories.slice(-10).join('; ').slice(0, 1200);
-        if (input.value.indexOf('[Minha memória permanente:') !== 0)
-          input.value = '[Minha memória permanente: ' + ctx + ']\n' + input.value;
-      }
+      /* Memória é contexto interno oculto: NÃO colar no campo do usuário.
+         O chat busca BABY_IA_REAL.contextPrefix() só pro backend. */
     }, true);
   }
 
@@ -180,7 +178,7 @@
     })).then(function (blocks) {
       idb('set', 'lastFiles', blocks);
       if (input) {
-        input.value = blocks.join('\n\n') + '\n\nResume e explica isso pra mim, BABY 👶💚';
+        input.value = blocks.join('\n\n') + '\n\nResume e explica isso pra mim.';
         input.focus();
       }
       out('Arquivo(s) no campo do chat: aperta enviar 👶💚');
@@ -247,6 +245,10 @@
       }
     }).observe(thread, { childList: true, subtree: true });
   }
+  window.BABY_IA_REAL = { contextPrefix: function () {
+    if (!memOn || !memories.length) return '';
+    return '[Minha memória permanente: ' + memories.slice(-10).join('; ').slice(0, 1200) + ']\n';
+  } };
   $('biaVoice').onclick = function () {
     if (!Recognition) { out('Este navegador não tem reconhecimento de voz ⚠️ Usa o Chrome.'); return; }
     voiceOn = !voiceOn;
