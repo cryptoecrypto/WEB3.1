@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.28-ia-real">
+<meta name="baby-chat-version" content="2026-12-21.29-baby-13-mix">
 <title>BABY · Chat da Colmeia</title>
 <style>
 :root{color-scheme:dark;--bg:#070b08;--panel:#101711;--panel2:#151f17;--line:#26362a;--text:#eef7f0;--muted:#9db3a4;--accent:#55d98b;--accent2:#00ff88}
@@ -1611,7 +1611,7 @@ async function localCommand(text) {
   $('hero').hidden = true;
   const cmd = (text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/^\/(\w+)/) || [])[1]?.toLowerCase();
   if (cmd === 'ajuda') {
-    add('assistant', '**Comandos do BABY** 👶💚\n- `/config ajuda` — configurar skin, RGB, animação, voz e fontes pelo chat\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/memoria termo` — busca nas notas\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** “pesquise sobre…”, pergunta de hoje/preço/notícia ou cole uma URL pública — busco de verdade e cito a fonte\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **🎓 CRYPY ACADEMY** (cursos, módulos e provas), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
+    add('assistant', '**Comandos do BABY** 👶💚\n- `/13` — BABY 13 MIX: 13 funções num BABY só; `/agente alice`, `/modo profundo`, `/resumir`, `/exportar`\n- `/config ajuda` — configurar skin, RGB, animação, voz e fontes pelo chat\n- `/apis` — estado real das minhas conexões nesta conta\n- `/github` — GitHub da Colmeia (leitura pública) e estado da conexão privada\n- `/colmeia` — conta oficial, papéis e regras da Colmeia\n- `/lembrar texto` — guardo no seu espaço privado; `/lembrar` sozinho lista\n- `/memoria termo` — busca nas notas\n- `/gmail` — estado do Gmail; `/gmail conectar`, `/gmail buscar termo`\n- **Internet:** “pesquise sobre…”, pergunta de hoje/preço/notícia ou cole uma URL pública — busco de verdade e cito a fonte\n\nConfigurações: botão **MENU** (conversa, comandos e preferências) e **🎓 CRYPY ACADEMY** (cursos, módulos e provas), aqui em cima. Quer um bot só seu? **🐝 Minha NANOBEE** no MENU ou na faixa “Conversar com:” — 1 por usuário, nome opcional.');
     maybeStateVoice('aprender');
     return;
   }
@@ -1913,8 +1913,8 @@ async function send(text) {
   if (busy || !text) return;
   if(!onlineNow()){if(!$('message').value)$('message').value=text;updateNetwork();return;}
   /* público final: /config e /ajuda funcionam sem login (preferências do aparelho) */
-  if (chatMode === 'baby' && /^\/(?:config|ajuda)(?:\s|$)/i.test(text)) {
-    try { if (/^\/config/i.test(text)) babyConfigCommand(text); else await localCommand(text); }
+  if (chatMode === 'baby' && /^\/(?:config|ajuda|13|agente|modo|exportar|resumir)(?:\s|$)/i.test(text)) {
+    try { if (window.BABY_13_MIX && window.BABY_13_MIX.command(text)) return; if (/^\/config/i.test(text)) babyConfigCommand(text); else await localCommand(text); }
     catch(err) { add('assistant','Opa 👶💚 '+friendlyErr(err)+'.'); }
     return; }
   if (!member && authReady) { try { await Promise.race([authReady, new Promise(res => setTimeout(res, 8000))]); } catch {} }
@@ -1965,9 +1965,9 @@ async function send(text) {
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
     const marketReply = mediaReply || (mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
     if (g !== generation) return;
-    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + text;
+    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + text;
     if (mode === 'baby' && !marketReply && window.BABY_ESPELHO) {
-      try { espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + await window.BABY_ESPELHO.messageFor(text); } catch { /* mantém o modo padrão */ }
+      try { espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + await window.BABY_ESPELHO.messageFor(text); } catch { /* mantém o modo padrão */ }
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
       ? await api('/api/member/nanobee', {action:'chat', assistantId:id, message:text, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})})
@@ -3670,6 +3670,7 @@ render();
 document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
+<script src="../assets/js/baby-13-mix.js?v=20261221-13mix" defer></script>
 <script src="../assets/js/crypy-natal.js" defer></script>
 <script src="../assets/js/baby-ia-real.js" defer></script>
 </body>
