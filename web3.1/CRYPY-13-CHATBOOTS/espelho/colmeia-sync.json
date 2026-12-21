@@ -1,0 +1,54 @@
+{
+ "schema": "crypy-colmeia-sync/1",
+ "date": "2026-12-21",
+ "continuous": true,
+ "rule": "Sincronizar continuamente inventário, módulos, agentes, nanoboots e aprendizados com BABY chatbot; recurso novo só sincronizado depois de mapeado; sem segredos/dados privados; nunca negar habilidade real.",
+ "inventory": {
+  "officialCount": 50834415,
+  "linked": 50827734,
+  "missing": 6681,
+  "layers": "4.623 item a item + 270.231 NANOBOOTS modelo + 50.559.561 coração"
+ },
+ "modules": [
+  "HOME",
+  "MENU",
+  "NOTÍCIA/CRYPY NEWS",
+  "BABY BROWSER",
+  "Agnes imagem/vídeo",
+  "memória/progresso",
+  "NANOBEE",
+  "CRYPY ACADEMY",
+  "BABY TRADER simulação",
+  "voz/animações/skins",
+  "painel nanoboots",
+  "espelho .MD",
+  "LUCY defesa"
+ ],
+ "agents": [
+  "BABY",
+  "ALICE",
+  "DOLA",
+  "CHAT",
+  "MINI",
+  "NEXUS",
+  "SVT",
+  "UNION",
+  "HERA",
+  "COSMOS",
+  "BNB",
+  "CRYPYCOIN",
+  "ICP",
+  "SHIBA INU",
+  "LUCY",
+  "Bee",
+  "NANOBEE",
+  "CRYPY COIN Rei"
+ ],
+ "nanoboots": "todos no painel global, nenhum isolado/fora; enxames por TIME; usuário abelhas/leveis separados, global agregado anônimo",
+ "learnings": "ver BABY_LEARNINGS no chat e espelho/personas.json + baby-config.json",
+ "privacy": [
+  "sem segredos/tokens/senhas",
+  "sem memória privada integral",
+  "sem conversas de outros usuários"
+ ]
+}
