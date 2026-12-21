@@ -1877,15 +1877,16 @@ async function send(text) {
     const id = mode === 'personal' ? personalAssistant.id : await ensureAssistant();
     if (g !== generation) return;
     const began=performance.now();
-    const mediaResult = mode === 'baby' ? await agnesMediaReply(text, c) : null;
+    const identityCommand = /^\/identidades$/i.test(text.trim());
+    const mediaResult = !identityCommand && mode === 'baby' ? await agnesMediaReply(text, c) : null;
     const capabilityReply = !mediaResult && mode === 'baby' && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text)) ? 'Sei sim — e sei que sei! 👶💚 Gero imagem Agnes, vídeo Agnes 30s em fila, pesquiso/abro sites públicos no BABY BROWSER, uso memória, CRYPY NEWS/preços, gerencio o Feed CRYPY com posts/imagens/vídeos/notícias com fonte e aprovação, Academy, Trader em simulação, voz/animações, skins, NANOBEE, agentes e nanoboots sincronizados. Se uma ferramenta falhar, é bloqueio temporário — nunca falta de habilidade.' : null;
-    const recognitionReply = (!mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply;
+    const recognitionReply = identityCommand ? null : ((!mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply);
     if (g !== generation) return;
     const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
-    const marketReply = mediaReply || (mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
+    const marketReply = mediaReply || (!identityCommand && mode === 'baby' && window.crypyMarketAnswer ? await window.crypyMarketAnswer(text) : null);
     if (g !== generation) return;
-    let espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + text;
-    if (mode === 'baby' && !marketReply && window.BABY_ESPELHO) {
+    let espelhoText = identityCommand ? text.trim() : agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + text;
+    if (!identityCommand && mode === 'baby' && !marketReply && window.BABY_ESPELHO) {
       try { espelhoText = agnesToolContext(c) + '['+BABY_LEARNINGS+']\n' + await window.BABY_ESPELHO.messageFor(text); } catch { /* mantém o modo padrão */ }
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'} : mode === 'personal'
