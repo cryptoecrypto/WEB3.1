@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v44">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.62-6d-voz-oficial-sem-loop">
+<meta name="baby-chat-version" content="2026-12-21.63-inteligencia-maxima-segura">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -1148,7 +1148,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.62-6d-voz-oficial-sem-loop';
+const BABY_CHAT_VERSION = '2026-12-21.63-inteligencia-maxima-segura';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -2070,12 +2070,12 @@ async function send(text) {
       const ctx = '[Você é a NANOBEE pessoal deste usuário, bot dele na Colmeia CRYPY, inteligência compartilhada com o BABY e as mesmas ferramentas: imagem/vídeo Agnes, BABY BROWSER, memória, arquivos, voz, CRYPY NEWS/preços, 13 MIX, Academy. Você NÃO é o BABY nem o Sensei; nunca se apresente como eles nem assine 👶. Pesquisa/notícia/preço só quando o usuário solicitar; conversa normal responda conversando. MODO REAL: nunca invente fato, preço, URL ou acesso; erro/fila/sessão é bloqueio exato, nunca falta de habilidade.]\n'
         + agnesToolContext(c)
         + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '')
-        + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '')
+        + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '')
         + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
         + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
       espelhoText = ctx.slice(0, Math.max(0, 7600 - baseText.length)) + baseText;
     } else {
-      espelhoText = agnesToolContext(c) + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '') + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix() : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
+      espelhoText = agnesToolContext(c) + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '') + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
@@ -4120,10 +4120,10 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20261221-v40" defer></script>
-<script src="../assets/js/baby-ia-real.js?v=20261221-v42-nanobee" defer></script>
+<script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
-<script src="../assets/js/baby-raciocinio.js?v=20261221-v37" defer></script>
+<script src="../assets/js/baby-raciocinio.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>
 <script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
 </body>
