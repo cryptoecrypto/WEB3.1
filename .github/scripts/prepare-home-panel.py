@@ -14,7 +14,7 @@ LOAD = r"""<style>
 </style>
 <section id="crypy-home-panel-start" aria-label="Painel da Colmeia">
   <button type="button" aria-controls="view">Abrir painel visual</button>
-  <p role="status">Abrindo a Colmeia…</p>
+  <p role="status">Painel disponível sob demanda.</p>
 </section>
 <script>
 const crypyHomePanel = (() => {
@@ -69,12 +69,13 @@ const crypyHomePanel = (() => {
     view.removeAttribute('srcdoc');
     view.hidden = true;
     intro.hidden = false;
-    status.textContent = 'Abrindo a Colmeia…';
+    status.textContent = 'Painel disponível sob demanda.';
     schedule();
   }
   function schedule() {
-    // Never leave a black HOME waiting for a tap: open the panel by itself
-    // shortly after first paint, on mobile too. The button stays as retry.
+    // Zero overlay mode: the 4+ MB visual panel is only requested by a
+    // deliberate click. The visible button and the RGB menus remain available.
+    if (document.getElementById('crypy-zero-effects-v1')) return;
     const run = () => setTimeout(mount, mobile ? 350 : 0);
     if (document.readyState === 'loading') addEventListener('DOMContentLoaded', run, {once:true});
     else run();
