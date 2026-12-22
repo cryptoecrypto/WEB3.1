@@ -51,6 +51,7 @@
     '50%{box-shadow:0 0 24px rgba(255,210,90,.9),0 0 10px rgba(255,80,80,.65)}}' +
     '@media(prefers-reduced-motion:reduce){#babyFloatingIcon,#babyFloatingIcon::before,' +
     '#babyFloatingIcon img.baby-float-photo{animation:none}}' +
+    '@media(max-width:760px){#babyFloatingIcon{width:56px;height:56px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}' +
     '#babyFloatingIcon .baby-float-badge{position:absolute;right:2px;bottom:2px;background:#55d98b;color:#000;' +
     'border-radius:999px;font:700 10px/1 system-ui,sans-serif;padding:3px 5px;pointer-events:none}';
   document.head.appendChild(style);

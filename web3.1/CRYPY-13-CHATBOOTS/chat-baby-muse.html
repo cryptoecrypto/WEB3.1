@@ -124,6 +124,11 @@ dialog button.action{border:1px solid var(--line);background:var(--panel2);color
 .baby-clip{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}
 .baby-clip video{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#050805}
 .baby-clip figcaption{padding:5px;font-size:11px;text-align:center;overflow-wrap:anywhere}
+.baby-clip .baby-clip-apply{display:block;width:calc(100% - 10px);margin:0 5px 6px;min-height:40px;border-radius:9px;border:1px solid var(--accent);background:#06351f;color:#eafff2;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.anim-amostra{display:grid;gap:6px;margin:8px 0}
+.anim-amostra video{width:min(240px,70vw);aspect-ratio:1;object-fit:contain;background:#050805;border:2px solid #ffcd3c;border-radius:14px}
+.anim-amostra .anim-amostra-nome{font-size:12px;color:#ffcd3c;font-weight:800}
+.anim-amostra button{min-height:44px;border-radius:10px;border:1px solid var(--accent);background:#06351f;color:#eafff2;font:inherit;font-weight:800;cursor:pointer}
 @media(max-width:600px){#babyGalleryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.baby-chat-dock{padding:5px 6px}}
 
 /* Os dois atalhos superiores são locais a este chat. */
@@ -832,7 +837,8 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
     <label>Animação do BABY <select id="babyAvatarMotion">
       <option value="auto">Acompanhar conversa</option><option value="on">Reproduzir mesmo com economia de dados</option><option value="off">Pausar</option>
     </select></label>
-    <label>Prévia dos clipes originais <select id="babyMotionPreview"><option value="">Nenhuma prévia</option></select></label>
+    <label>Animação — veja a amostra e depois aplique <select id="babyMotionPreview"><option value="">Escolha uma animação</option></select></label>
+    <div class="anim-amostra" id="babyAnimAmostra" hidden><span class="anim-amostra-nome" id="babyAnimAmostraNome"></span><video id="babyAnimAmostraVideo" muted loop playsinline preload="none" aria-label="Amostra da animação escolhida"></video><button type="button" id="babyAnimAplicar">Aplicar no avatar</button></div>
   </div></details>
   <details id="babyKnowledgeSettings"><summary>Conhecimento e fontes</summary><div class="options">
     <label><input type="checkbox" id="knowEnabled"> Acesso ao conhecimento ligado</label>
@@ -1148,7 +1154,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-22.72-todas-animacoes-voz';
+const BABY_CHAT_VERSION = '2026-12-22.73-skins-menu-amostra-expressao';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -2973,6 +2979,9 @@ function buildMenuConfig() {
     '<option value="0.5">Devagar</option><option value="1">Normal</option><option value="1.5">Rápida</option></select></label>' +
     '<div class="row"><select id="cfgAnimSelect" aria-label="Animação do BABY"></select>' +
     '<button type="button" id="cfgAnimNext">Próxima animação</button></div>' +
+    '<div class="anim-amostra" id="cfgAnimAmostra" hidden><span class="anim-amostra-nome" id="cfgAnimAmostraNome"></span>' +
+    '<video id="cfgAnimAmostraVideo" muted loop playsinline preload="none" aria-label="Amostra da animação escolhida"></video>' +
+    '<button type="button" id="cfgAnimAplicar">Aplicar no avatar</button></div>' +
     '<p class="state">Preferências ficam neste aparelho. Conversas e memória privada ficam no seu espaço, só com login Google.</p>';
   s.querySelector('#cfgNew').onclick = () => { newConv(true); closeCfgPanels(); };
   s.querySelector('#cfgAccount').onclick = () => { closeCfgPanels(); openMember(); };
@@ -2994,7 +3003,9 @@ function buildMenuConfig() {
   const sel = s.querySelector('#cfgAnimSelect');
   for (const a of ANIMS) { const o = document.createElement('option'); o.value = a.slug; o.textContent = a.label; sel.appendChild(o); }
   sel.value = $('babyVideo').dataset.slug || 'avatar-idle';
-  sel.addEventListener('change', () => playAnim(sel.value));
+  /* Sensei 23:50: primeiro ve a amostra, depois aplica. */
+  sel.addEventListener('change', () => previewAnimSample(s.querySelector('#cfgAnimAmostra'), sel.value));
+  s.querySelector('#cfgAnimAplicar').onclick = () => { if (sel.value) playAnim(sel.value); };
   s.querySelector('#cfgAnimNext').onclick = nextAnim;
   return s;
 }
@@ -3130,12 +3141,12 @@ const SKIN_ANIM_SLUGS={update:['bebe-opcao-idle','bebe-opcao-working','bebe-opca
  vr4:['skin-vr4-idle','skin-vr4-working','skin-vr4-milestone'],
  original:['skin-original-idle','skin-original-working','skin-original-milestone'],
  'news-bancada':['news-bancada','news-bancada','news-bancada'],'news-terno':['news-terno','news-terno','news-terno'],'news-guardiao':['news-guardiao','news-guardiao','news-guardiao'],'news-oculos':['news-oculos','news-oculos','news-oculos'],'news-aponta':['news-aponta','news-aponta','news-aponta']};
-function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v71');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'update';}
+function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v73');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'expressao';} /* Sensei 23:51+00:35: volta Olhos expressao padrao; chave v73 forca retorno; update/bebe/news/VR/original opcoes */
 function loopAnims(){const skin=SKIN_ANIM_SLUGS[babySkinId()]||[];const seen=new Set(skin);const order=[...skin,...ANIMS.map(a=>a.slug).filter(x=>!seen.has(x))];return order.map(x=>ANIMS.find(a=>a.slug===x)).filter(Boolean);} /* Sensei 2026-12-21 23:47: TODAS as animações rodando no loop parado (galeria inteira, skin atual primeiro), velocidade normal com transição; conversando, sincronizado vence o loop. Sem doente/fome, Bee só na NANOBEE. */
 function skinSlug(slug){const id=babySkinId();if(id==='infinito'||!slug.startsWith('infinito-'))return slug;
  const kind=slug==='infinito-working'||slug==='infinito-making'?'working':slug==='infinito-milestone'?'milestone':'idle';
  return SKIN_ANIM_SLUGS[id][kind==='working'?1:kind==='milestone'?2:0];}
-document.addEventListener('click',ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('[data-baby-skin]')){
+document.addEventListener('click',ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('[data-baby-skin-apply]')){
  setTimeout(()=>{loopIndex=0;if(loopWanted())startAnimLoop();else void drawChatMotion();},60);}},true);
 const allowedAnims = new Set([...ANIMS.map(a=>a.slug),'bee-nanobee']) /* Bee só na NANOBEE (Sensei 2026-12-21): fora da galeria e do avatar do BABY */, clipSources = new Map();
 function loadAnim(slug) {
@@ -3445,6 +3456,16 @@ function playAnim(slug){
  $('babyMotionStatus').dataset.state='manual';
  void drawChatMotion();
 }
+/* Amostra de animacao (Sensei 23:50): escolher mostra o clipe na amostra;
+   so o botao Aplicar troca a animacao do avatar. */
+async function previewAnimSample(box,slug){
+ if(!box)return;
+ const video=box.querySelector('video'),nome=box.querySelector('.anim-amostra-nome');
+ if(!slug||!allowedAnims.has(slug)){box.hidden=true;video.pause();video.removeAttribute('src');return;}
+ box.hidden=false;
+ nome.textContent='Amostra: '+(ANIMS.find(a=>a.slug===slug)?.label||slug)+' — toque em Aplicar para usar';
+ try{const source=await loadAnim(slug);video.src=source;video.muted=true;video.loop=true;await video.play().catch(()=>{});}catch{nome.textContent='Amostra não carregou agora; tenta de novo.';}
+}
 function nextAnim(){
  const i=ANIMS.findIndex(a=>a.slug===currentMotionSlug());
  playAnim(ANIMS[(i+1)%ANIMS.length].slug);
@@ -3453,12 +3474,11 @@ motionButton.addEventListener('click',()=>{motionOptIn=true;void drawChatMotion(
 motionSetting.addEventListener('change',()=>{
  prefs.avatarMotion=motionSetting.value;motionOptIn=false;savePrefs();void drawChatMotion();
 });
-motionPreview.addEventListener('change',()=>{
- if(motionPreview.value&&prefs.avatarMotion==='off'){
-  prefs.avatarMotion='auto';motionSetting.value='auto';savePrefs();
- }
- if(motionPreview.value)playAnim(motionPreview.value);
- else{manualAnimSlug=null;setChatMotion(motionState);}
+motionPreview.addEventListener('change',()=>previewAnimSample($('babyAnimAmostra'),motionPreview.value));
+$('babyAnimAplicar')?.addEventListener('click',()=>{
+ if(!motionPreview.value)return;
+ if(prefs.avatarMotion==='off'){prefs.avatarMotion='auto';motionSetting.value='auto';savePrefs();}
+ playAnim(motionPreview.value);
 });
 async function syncGalleryClip(record){
  const {video,slug}=record,token=++record.generation;
@@ -3491,14 +3511,20 @@ async function toggleGalleryClip(record){
 }
 function prepareGallery(){
  if(!galleryEnabled||galleryCards.size)return;
+ $('babyGalleryTitle').textContent='GALERIA BABY · '+ANIMS.length+' ANIMAÇÕES';
+ $('babyGalleryNote').textContent='Todas as '+ANIMS.length+' animações rodando no loop parado (contador no avatar). Na galeria, cada clipe é a amostra — toque para ver/tocar, e toque em Aplicar no avatar para usar a escolhida. Sem doente e sem fome. Conversando, o avatar sincroniza e processando é só digitando.';
  ANIMS.forEach(({slug,label},animIndex)=>{
   const tile=document.createElement('figure'),video=document.createElement('video'),caption=document.createElement('figcaption');
   tile.className='baby-clip';video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';video.poster=BABY_IMG;
   caption.textContent=(animIndex+1)+'/'+ANIMS.length+' · '+label;
-  tile.title='Toque para tocar com som ou pausar: '+label;
+  tile.title='Amostra: toque para tocar com som ou pausar: '+label;
   tile.setAttribute('role','button');tile.tabIndex=0;
-  tile.setAttribute('aria-label','Animação '+label+'. Toque para tocar com som ou pausar.');
-  tile.append(video,caption);$('babyGalleryGrid').append(tile);
+  tile.setAttribute('aria-label','Amostra da animação '+label+'. Toque para tocar com som ou pausar.');
+  const applyBtn=document.createElement('button');applyBtn.type='button';applyBtn.className='baby-clip-apply';
+  applyBtn.textContent='Aplicar no avatar';
+  applyBtn.setAttribute('aria-label','Aplicar a animação '+label+' no avatar');
+  applyBtn.addEventListener('click',e=>{e.stopPropagation();playAnim(slug);if(gallery.open)gallery.close();});
+  tile.append(video,caption,applyBtn);$('babyGalleryGrid').append(tile);
   const record={video,slug,visible:false,generation:0,userPaused:false};
   galleryCards.set(tile,record);
   tile.addEventListener('click',()=>toggleGalleryClip(record));
@@ -3981,15 +4007,22 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}));
 }
 let babyInstallPrompt = null;
+const babyAppInstalled = () => { try { return localStorage.getItem('crypy-baby-app-installed-v1') === '1'; } catch (e) { return false; } };
+const babyStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (babyStandalone()) { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} }
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); babyInstallPrompt = e;
+  if (babyAppInstalled() || babyStandalone()) return; /* ja instalou: aviso nao volta */
+  /* Sensei 2026-12-22 01:12: instalador SO dentro do MENU, tela limpa
+     (avatar, conversa, MENU, CRYPY NEWS); sem banner/duplicado na tela. */
+  if (document.getElementById('baby-install-btn')) return;
   const b = document.createElement('button');
-  b.id = 'baby-install-btn'; b.textContent = '📱 Instalar o app do BABY';
-  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9999;background:#55d98b;color:#00150a;border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5)';
-  b.onclick = async () => { b.remove(); babyInstallPrompt.prompt(); await babyInstallPrompt.userChoice; babyInstallPrompt = null; };
-  document.body.appendChild(b);
+  b.id = 'baby-install-btn'; b.type = 'button'; b.textContent = '📱 Instalar o app do BABY';
+  b.onclick = async () => { babyInstallPrompt.prompt(); const choice = await babyInstallPrompt.userChoice; if (choice && choice.outcome === 'accepted') { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} b.remove(); } babyInstallPrompt = null; };
+  const menuNav = document.querySelector('#babyChatMenu > nav');
+  if (menuNav) menuNav.appendChild(b);
 });
-window.addEventListener('appinstalled', () => { const b = document.getElementById('baby-install-btn'); if (b) b.remove(); });
+window.addEventListener('appinstalled', () => { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} const b = document.getElementById('baby-install-btn'); if (b) b.remove(); const h = document.getElementById('baby-install-home'); if (h) h.remove(); });
 </script>
 <script>
 /* BABY BROWSER habilitado no chat (Sensei, 2026-12-21): pedido explícito
@@ -4157,7 +4190,7 @@ document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const o
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
-<script src="../assets/js/crypy-natal.js?v=20261222-v72" defer></script>
+<script src="../assets/js/crypy-natal.js?v=20261222-v73" defer></script>
 <script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
