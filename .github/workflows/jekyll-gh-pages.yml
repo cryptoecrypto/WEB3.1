@@ -59,6 +59,7 @@ jobs:
             /web3.1/CRYPY-BEE/BEE-GRUPOS/HOLOGRAMAS.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/LEGIONS.html
             /CNAME
+            /ads.txt
             /assets/
             # Retratos oficiais utilizados pelo cadastro das 13 abelhas.
             /assets-bee/bee1.jpeg
@@ -634,6 +635,8 @@ jobs:
         run: sudo python3 .github/scripts/prepare-mobile-ultra.py _site
       - name: Defer the original HOME visual panel
         run: sudo python3 .github/scripts/prepare-home-panel.py _site/home.html
+      - name: Verify published ads.txt
+        run: cmp ads.txt _site/ads.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
