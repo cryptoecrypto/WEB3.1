@@ -28,6 +28,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
+    { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
     { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'update', nome: 'Update completo', src: APP + 'baby-avatar-update.svg?v=20261221-v70' },
     { id: 'bebe', nome: 'Bebe infinito', src: APP + 'baby-avatar-bebe.svg?v=20261221-v69' },
@@ -36,7 +37,6 @@
     { id: 'news-guardiao', nome: 'Guardiao infinito', src: APP + 'baby-avatar-news-guardiao.svg?v=20261221-v68' },
     { id: 'news-oculos', nome: 'Oculos neon bancada', src: APP + 'baby-avatar-news-oculos.svg?v=20261221-v68' },
     { id: 'news-aponta', nome: 'Apontando noticias', src: APP + 'baby-avatar-news-aponta.svg?v=20261221-v68' },
-    { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
     { id: 'vr1', nome: 'VR pontinhos', src: APP + 'baby-avatar-vr-1.svg?v=20261221-v60' },
     { id: 'vr2', nome: 'VR LEDs', src: APP + 'baby-avatar-vr-2.svg?v=20261221-v60' },
     { id: 'vr3', nome: 'VR pixel', src: APP + 'baby-avatar-vr-3.svg?v=20261221-v60' },
@@ -45,9 +45,9 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v73'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v74'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* expressao: avatar anterior, volta v73 (Sensei 23:51, Option 1) */
+    return SKINS[0]; /* infinito: so oculos/visor sem olhos, Sensei 2026-12-22 01:14 */
   }
   var AVATAR_SRC = skinAtual().src;
 
@@ -179,7 +179,7 @@
     if (aplicar) {
       var idAplicar = aplicar.getAttribute('data-baby-skin-apply') || amostraId;
       if (!idAplicar) return;
-      try { window.localStorage.setItem('crypy-baby-skin-v73', idAplicar); } catch (e) {}
+      try { window.localStorage.setItem('crypy-baby-skin-v74', idAplicar); } catch (e) {}
       aplicarSkin();
       return;
     }
