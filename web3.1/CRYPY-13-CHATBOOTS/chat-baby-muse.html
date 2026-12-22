@@ -1154,7 +1154,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-22.73-skins-menu-amostra-expressao';
+const BABY_CHAT_VERSION = '2026-12-22.74-sem-olhos-oculos';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -3141,7 +3141,7 @@ const SKIN_ANIM_SLUGS={update:['bebe-opcao-idle','bebe-opcao-working','bebe-opca
  vr4:['skin-vr4-idle','skin-vr4-working','skin-vr4-milestone'],
  original:['skin-original-idle','skin-original-working','skin-original-milestone'],
  'news-bancada':['news-bancada','news-bancada','news-bancada'],'news-terno':['news-terno','news-terno','news-terno'],'news-guardiao':['news-guardiao','news-guardiao','news-guardiao'],'news-oculos':['news-oculos','news-oculos','news-oculos'],'news-aponta':['news-aponta','news-aponta','news-aponta']};
-function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v73');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'expressao';} /* Sensei 23:51+00:35: volta Olhos expressao padrao; chave v73 forca retorno; update/bebe/news/VR/original opcoes */
+function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v74');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'infinito';} /* Sensei 2026-12-22 01:14: retira olho estranho, so oculos/visor; padrao Infinito iridescente sem olhos, chave v74; expressao e demais so opcao no menu */
 function loopAnims(){const skin=SKIN_ANIM_SLUGS[babySkinId()]||[];const seen=new Set(skin);const order=[...skin,...ANIMS.map(a=>a.slug).filter(x=>!seen.has(x))];return order.map(x=>ANIMS.find(a=>a.slug===x)).filter(Boolean);} /* Sensei 2026-12-21 23:47: TODAS as animações rodando no loop parado (galeria inteira, skin atual primeiro), velocidade normal com transição; conversando, sincronizado vence o loop. Sem doente/fome, Bee só na NANOBEE. */
 function skinSlug(slug){const id=babySkinId();if(id==='infinito'||!slug.startsWith('infinito-'))return slug;
  const kind=slug==='infinito-working'||slug==='infinito-making'?'working':slug==='infinito-milestone'?'milestone':'idle';
@@ -4190,7 +4190,7 @@ document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const o
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
-<script src="../assets/js/crypy-natal.js?v=20261222-v73" defer></script>
+<script src="../assets/js/crypy-natal.js?v=20261222-v74" defer></script>
 <script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
