@@ -607,6 +607,12 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog">📰 Gerenciar feed</button>
+          <details class="baby-voice-choices" id="babyDailyPostPanel">
+            <summary>📣 Post diário do BABY <span aria-hidden="true">›</span></summary>
+            <div id="babyDailyPostBody" style="font-size:.92em;line-height:1.45">
+              <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
+            </div>
+          </details>
           <details class="baby-voice-choices">
             <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
             <div role="group" aria-label="Três estilos de voz">
@@ -1155,7 +1161,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-22.77-skins-avatares';
+const BABY_CHAT_VERSION = '2026-12-22.78-post-diario';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -4213,5 +4219,58 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-voz-motor.js?v=20261221-v64-voz-clonada" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>
 <script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
+
+<script>
+/* Post diário do BABY da colmeia (Sensei, 2026-12-22): painel SO dentro
+   do MENU; tela do chat limpa. Le o status do backend (membro logado)
+   somente quando o Sensei abre a secao — nada automatico ao carregar. */
+(() => {
+  const panel = document.getElementById('babyDailyPostPanel');
+  const body = document.getElementById('babyDailyPostBody');
+  if (!panel || !body) return;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const netName = { facebook: 'Facebook', instagram: 'Instagram', x: 'X' };
+  let loaded = false;
+  async function load() {
+    body.innerHTML = '<p>Buscando o estado do post diário… 👶💚</p>';
+    try {
+      const r = await fetch('https://crypy-baby-reserve.onrender.com/api/daily-post/status',
+        { credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(30000) });
+      if (r.status === 401) { body.innerHTML = '<p>Entra com login pra ver o post diário. 👶💚</p>'; return; }
+      if (r.status === 404) { body.innerHTML = '<p>Backend ainda sem o post diário: falta o Manual Deploy no Render da versão nova. Sem fingir que ligou. 👶💚</p>'; return; }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      const last = d.last;
+      const parts = [];
+      parts.push('<p><b>Horário:</b> todo dia às 8:00 (se o servidor estiver dormindo, na primeira acordada depois das 8:00, sem duplicar).</p>');
+      parts.push('<p><b>Ativação:</b> ' + (d.enabled ? 'ligada no cofre ✅' : 'desligada — gera rascunho e aguarda o Sensei ligar no cofre') + '</p>');
+      for (const [key, label] of Object.entries(netName)) {
+        const net = d.networks?.[key] || {};
+        const state = last?.networks?.[key];
+        let line = '<p><b>' + label + ':</b> ';
+        if (state?.state === 'posted') line += 'postado ✅ ' + (state.url ? '<a href="' + esc(state.url) + '" target="_blank" rel="noopener noreferrer">abrir post</a>' : '(ID confirmado na API)');
+        else if (net.configured) line += 'credencial ligada no cofre, aguardando ativação/horário';
+        else line += 'aguardando Sensei ligar no cofre: ' + esc((net.missing || []).join(', '));
+        parts.push(line + '</p>');
+      }
+      if (last) {
+        parts.push('<p><b>Último ' + (last.state === 'posted' ? 'post' : 'rascunho') + ' (' + esc(last.dateKey) + '):</b> ' + esc(last.news?.title || '—') + '</p>');
+        if (last.photo?.url) parts.push('<img src="' + esc(last.photo.url) + '" alt="Foto do dia do BABY oficial" loading="lazy" style="width:100%;border-radius:12px;border:1px solid #55d98b">' +
+          (last.photo.fallback ? '<p><small>Foto oficial salva (fallback registrado: a geração foi reprovada na conferência).</small></p>' : '<p><small>Foto nova do BABY oficial, conferida antes de postar.</small></p>'));
+        if (last.caption) parts.push('<details><summary>Ver legenda</summary><pre style="white-space:pre-wrap;font:inherit">' + esc(last.caption) + '</pre></details>');
+        if (last.blockers?.length) parts.push('<p><b>O que falta:</b><br>' + last.blockers.map(esc).join('<br>') + '</p>');
+      } else {
+        parts.push('<p>Nenhum rascunho ainda. Depois do deploy, o primeiro nasce às 8:00 ou no disparo do Sensei.</p>');
+      }
+      parts.push('<p><small>Passo a passo do cofre: Render → serviço do BABY → Environment → colar cada variável nomeada acima (valor só lá, nunca no chat) → Manual Deploy. Ativar de verdade: CRYPY_DAILY_POST_ENABLED=true.</small></p>');
+      body.innerHTML = parts.join('');
+      loaded = true;
+    } catch (e) {
+      body.innerHTML = '<p>Não consegui ler o estado agora (' + esc(e.message) + '). Sem inventar: tenta de novo em um pouquinho, o servidor pode estar acordando. 👶💚</p>';
+    }
+  }
+  panel.addEventListener('toggle', () => { if (panel.open && !loaded) load(); });
+})();
+</script>
 </body>
 </html>
