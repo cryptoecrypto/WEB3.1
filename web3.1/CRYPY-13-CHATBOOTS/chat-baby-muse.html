@@ -4009,11 +4009,14 @@ if ('serviceWorker' in navigator) {
 let babyInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); babyInstallPrompt = e;
+  /* Sensei 2026-12-22 01:12: instalador SO dentro do MENU, tela limpa
+     (avatar, conversa, MENU, CRYPY NEWS); sem banner/duplicado na tela. */
+  if (document.getElementById('baby-install-btn')) return;
   const b = document.createElement('button');
-  b.id = 'baby-install-btn'; b.textContent = '📱 Instalar o app do BABY';
-  b.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:9999;background:#55d98b;color:#00150a;border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5)';
+  b.id = 'baby-install-btn'; b.type = 'button'; b.textContent = '📱 Instalar o app do BABY';
   b.onclick = async () => { b.remove(); babyInstallPrompt.prompt(); await babyInstallPrompt.userChoice; babyInstallPrompt = null; };
-  document.body.appendChild(b);
+  const menuNav = document.querySelector('#babyChatMenu > nav');
+  if (menuNav) menuNav.appendChild(b);
 });
 window.addEventListener('appinstalled', () => { const b = document.getElementById('baby-install-btn'); if (b) b.remove(); });
 </script>
