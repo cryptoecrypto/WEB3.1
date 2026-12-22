@@ -23,6 +23,9 @@ body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 [data-perf-decorative],.particles,.scanlines,.starfield,.matrix-rain,.hologram-glow {
  animation:none!important;transition:none!important;filter:none!important;box-shadow:none!important;
 }
+#babyFloatingIcon,#babyFloatingIcon::before,#babyFloatingIcon img.baby-float-photo{
+ animation:none!important;transition:none!important;box-shadow:none!important
+}
 #nano-hologram-pro,canvas[data-crypy-group1-flight],canvas[data-crypy-swarm-image],
 #root-beev13 canvas{display:none!important}
 </style>'''
@@ -694,6 +697,11 @@ def apply(root):
     mod.unlink()  # Only the generated duplicate; source HTML stays untouched.
     update(root/GAME,game)
     update(root/QUANTUM,quantum)
+    # Leave the original static BABY portrait and chat interaction; don't
+    # download/loop background MP4s when graphics are zero.
+    update(root/"web3.1/assets/js/baby-floating-icon.js", lambda s: swap(s,
+        '  if (reduced || saveData || mobile) return;',
+        '  if (document.getElementById("crypy-zero-effects-v1") || reduced || saveData || mobile) return;'))
     nano = root / Path(GROUP1).parent
     # Gate automatic decorative projections in the staged assets, without
     # altering the original group definitions or their population metadata.
