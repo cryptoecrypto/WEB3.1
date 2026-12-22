@@ -25,7 +25,7 @@
      Bee só na NANOBEE. */
   /* Sensei 2026-12-21 21:03: só animação VIVA no ícone — o BABY se
      mexe de verdade. Foto com zoom não entra. */
-  var CLIPS = ["nova-1", "nova-2", "nova-3", "nova-4", "nova-5", "nova-6", "dancando", "tamagotchi-comendo", "tamagotchi-dormindo", "tamagotchi-evoluindo", "tamagotchi-feliz", "tamagotchi-triste", "avatar-idle", "avatar-working", "avatar-making", "avatar-milestone", "avatar-waking", "apresentador", "radio", "noticias", "enxame", "enxame-mecanico", "estudio", "guardiao", "natal-apresentador", "natal-guardiao", "natal-enxame", "natal-radio", "baby-mecanico", "baby-terra", "home-orbita", "home-pulso", "home-onda", "home-estrela", "home-luz", "home-zoom", "baby-6d-infinito", "infinito-idle", "infinito-working", "infinito-making", "infinito-milestone", "infinito-waking", "infinito-vr", "skin-expressao-idle", "skin-expressao-working", "skin-expressao-milestone", "skin-vr1-idle", "skin-vr1-working", "skin-vr1-milestone", "skin-vr2-idle", "skin-vr2-working", "skin-vr2-milestone", "skin-vr3-idle", "skin-vr3-working", "skin-vr3-milestone", "skin-vr4-idle", "skin-vr4-working", "skin-vr4-milestone", "skin-original-idle", "skin-original-working", "skin-original-milestone", "news-terno", "news-bancada", "news-guardiao", "news-oculos", "news-aponta", "bebe-idle", "bebe-working", "bebe-milestone", "bebe-opcao-idle", "bebe-opcao-working", "bebe-opcao-milestone", "oculos-idle", "oculos-working", "oculos-milestone", "oculos-falando", "oculos-orbe"]; /* Sensei 2026-12-21 23:47: TODAS as animações rodando também no ícone da HOME */
+  var CLIPS = ["nova-1", "nova-2", "nova-3", "nova-4", "nova-5", "nova-6", "dancando", "tamagotchi-comendo", "tamagotchi-dormindo", "tamagotchi-evoluindo", "tamagotchi-feliz", "tamagotchi-triste", "avatar-idle", "avatar-working", "avatar-making", "avatar-milestone", "avatar-waking", "apresentador", "radio", "noticias", "enxame", "enxame-mecanico", "estudio", "guardiao", "natal-apresentador", "natal-guardiao", "natal-enxame", "natal-radio", "baby-mecanico", "baby-terra", "home-orbita", "home-pulso", "home-onda", "home-estrela", "home-luz", "home-zoom", "baby-6d-infinito", "infinito-idle", "infinito-working", "infinito-making", "infinito-milestone", "infinito-waking", "infinito-vr", "skin-expressao-idle", "skin-expressao-working", "skin-expressao-milestone", "skin-vr1-idle", "skin-vr1-working", "skin-vr1-milestone", "skin-vr2-idle", "skin-vr2-working", "skin-vr2-milestone", "skin-vr3-idle", "skin-vr3-working", "skin-vr3-milestone", "skin-vr4-idle", "skin-vr4-working", "skin-vr4-milestone", "skin-original-idle", "skin-original-working", "skin-original-milestone", "news-terno", "news-bancada", "news-guardiao", "news-oculos", "news-aponta", "bebe-idle", "bebe-working", "bebe-milestone", "bebe-opcao-idle", "bebe-opcao-working", "bebe-opcao-milestone", "oculos-idle", "oculos-working", "oculos-milestone", "oculos-falando", "oculos-orbe", "oculos-digitando", "oculos-pensando", "oculos-dancando"]; /* Sensei 2026-12-21 23:47: TODAS as animações rodando também no ícone da HOME */
   var LOOP_RATE = 1, LOOP_CLIP_MS = 4000;
 
   var style = document.createElement('style');
@@ -193,16 +193,24 @@
       }, 450);
     }).catch(function () { /* sem clipe: foto oficial continua */ });
   }
+  function clipMs() { /* Sensei 2026-12-22 01:20: TODAS no icone, cada clipe inteiro sem cortar */
+    var d = video.duration;
+    return (isFinite(d) && d > 0) ? Math.max(LOOP_CLIP_MS, Math.ceil(d * 1000 / LOOP_RATE)) : LOOP_CLIP_MS;
+  }
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      clipIndex = (clipIndex + 1) % CLIPS.length;
+      showClip(); schedule();
+    }, clipMs());
+  }
+  video.addEventListener('loadedmetadata', function () { if (timer) schedule(); });
   function start() {
     if (timer || document.hidden) return;
-    showClip();
-    timer = setInterval(function () {
-      clipIndex = (clipIndex + 1) % CLIPS.length;
-      showClip();
-    }, LOOP_CLIP_MS);
+    showClip(); schedule();
   }
   function stop() {
-    if (timer) { clearInterval(timer); timer = null; }
+    if (timer) { clearTimeout(timer); timer = null; }
     if (video.isConnected) video.pause();
   }
   document.addEventListener('visibilitychange', function () {
