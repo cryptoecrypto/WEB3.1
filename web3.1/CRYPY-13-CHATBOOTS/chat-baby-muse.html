@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="app/icon-192.svg?v=20261221-v44">
 
 <meta name="theme-color" content="#0b1226">
-<meta name="baby-chat-version" content="2026-12-21.59-animacoes-vivas">
+<meta name="baby-chat-version" content="2026-12-21.60-smart-compose">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.coingecko.com">
 <title>BABY · Chat da Colmeia</title>
@@ -81,6 +81,11 @@ body.busy .baby-hero,body.busy .baby-video{animation:talk .65s ease-in-out infin
 .composer{max-width:720px;margin:auto;display:flex;gap:10px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:9px 10px 9px 16px;box-shadow:0 16px 40px #0008}
 .composer:focus-within{border-color:var(--accent)}
 textarea{flex:1;resize:none;max-height:180px;min-height:28px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:4px 0}
+/* Smart Compose: sugestao cinza atras do texto, espaco aceita */
+.smart-wrap{position:relative;flex:1;min-width:0;display:flex}
+.smart-wrap textarea{width:100%;position:relative;z-index:1}
+.smart-ghost{position:absolute;inset:0;padding:4px 0;font:inherit;white-space:pre-wrap;word-break:break-word;overflow:hidden;pointer-events:none;color:transparent}
+.smart-ghost b{font-weight:inherit;color:#8a978e}
 .send{border:0;border-radius:50%;width:42px;height:42px;background:var(--accent);color:#07120b;font-size:19px;font-weight:800;flex:none}
 .hint{max-width:720px;margin:8px auto 0;text-align:center;color:var(--muted);font-size:12px}
 /* painel direito */
@@ -750,7 +755,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
         <input id="babyMediaFile" type="file" accept=".txt,.md,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.mp4,.webm,.mov,.m4v,text/plain,text/markdown,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp,video/mp4,video/webm,video/quicktime" hidden>
         <button id="babyAttachMedia" type="button" aria-label="Anexar TXT, PDF, imagem ou vídeo" title="Anexar TXT, PDF, imagem ou vídeo">+</button>
         <button id="babyMic" type="button" aria-label="Ditar mensagem" title="Ditar mensagem" aria-pressed="false">🎙</button>
-        <textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem"></textarea>
+        <span class="smart-wrap"><span class="smart-ghost" id="smartGhost" aria-hidden="true"></span><textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem" title="Smart Compose: sugestão cinza, espaço aceita, Esc dispensa"></textarea></span>
         <button class="send" id="send" type="submit" aria-label="Enviar">↑</button>
       </form>
       <div class="cmd-bar" id="cmdBar" aria-label="Comandos do BABY" hidden>
@@ -1143,7 +1148,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.59-animacoes-vivas';
+const BABY_CHAT_VERSION = '2026-12-21.60-smart-compose';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -2111,6 +2116,77 @@ $('message').addEventListener('input', function(){ this.style.height = 'auto'; t
  if(typeof setChatMotion==='function'&&!busy&&this.value.trim()){setChatMotion('listening');
   clearTimeout(listeningTimer);listeningTimer=setTimeout(()=>{if(!busy)setChatMotion('idle');},3000);} });
 $('message').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('chatForm').requestSubmit(); } });
+/* ===== Smart Compose (autocompletar inteligente) =====
+   Sugestao cinza enquanto digita; ESPACO aceita (Tab e seta tambem),
+   Esc dispensa. Local: frases PT-BR + mensagens anteriores do
+   proprio usuario neste aparelho. Nada e enviado pra sugerir. */
+/*SMART-COMPOSE-START*/
+const SMART_PHRASES=['oi baby, tudo bem?','oi baby, me ajuda?','bom dia baby','boa noite baby',
+ 'quero saber mais sobre a colmeia','me conta da colmeia crypy','o que é a nanobee?',
+ 'pesquisa notícias de hoje com fonte','pesquisar notícias','qual o preço do bitcoin hoje?',
+ 'gera uma imagem do baby','gera um vídeo do baby','me ensina algo de crypto, sem recomendação',
+ 'como você está hoje?','obrigado baby','valeu baby','bora baby','um bloco de cada vez',
+ 'conhecimento que protege','quem é você, baby?','me mostra as notícias do crypy news',
+ 'navega na internet sobre','abre esse link:','me ajuda a configurar','quero ver as animações'];
+const SMART_WORDS=['baby','colmeia','crypy','nanobee','bitcoin','ethereum','notícias','pesquisa',
+ 'imagem','vídeo','animação','avatar','configurar','obrigado','sensei','conhecimento','protege',
+ 'mercado','preço','hoje','amanhã','ajuda','quero','preciso','mostra','explica','ensina'];
+function smartNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function smartSuggest(text,history){
+  const t=String(text||'');
+  if(t.length<3||t.startsWith('/'))return '';
+  if(/senha|token|segredo|chave privada|api[_ -]?key/i.test(t))return '';
+  const nt=smartNorm(t);
+  for(const h of (history||[])){
+    const s=String(h||'').trim();
+    if(s.length>t.length&&smartNorm(s).startsWith(nt))return s.slice(t.length);
+  }
+  for(const p of SMART_PHRASES){
+    if(p.length>t.length&&smartNorm(p).startsWith(nt))return p.slice(t.length);
+  }
+  const m=t.match(/([\p{L}]{3,})$/u);
+  if(m){
+    const w=smartNorm(m[1]);
+    for(const v of SMART_WORDS){
+      if(v.length>m[1].length&&smartNorm(v).startsWith(w))return v.slice(m[1].length);
+    }
+  }
+  return '';
+}
+/*SMART-COMPOSE-END*/
+(function(){
+  const field=$('message'),ghost=$('smartGhost');
+  if(!field||!ghost)return;
+  let suffix='',dismissed='';
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function history(){
+    try{const out=[];for(const c of conversations)for(const m of (c.messages||[]))
+      if(m.role==='user'&&m.content)out.push(m.content);return out.reverse().slice(0,200);}
+    catch(e){return [];}
+  }
+  function render(){
+    const atEnd=field.selectionStart===field.value.length&&field.selectionEnd===field.value.length;
+    suffix=(atEnd&&field.value!==dismissed)?smartSuggest(field.value,history()):'';
+    ghost.innerHTML=suffix?esc(field.value)+'<b>'+esc(suffix)+'</b>':'';
+    ghost.scrollTop=field.scrollTop;
+  }
+  field.addEventListener('input',render);
+  field.addEventListener('keyup',render);
+  field.addEventListener('click',render);
+  field.addEventListener('scroll',()=>{ghost.scrollTop=field.scrollTop;});
+  field.addEventListener('blur',()=>{ghost.innerHTML='';suffix='';});
+  field.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&suffix){dismissed=field.value;suffix='';ghost.innerHTML='';return;}
+    if(!suffix)return;
+    if(e.key===' '||e.key==='Tab'||e.key==='ArrowRight'){
+      e.preventDefault();
+      field.value=field.value+suffix+(suffix.endsWith(' ')?'':' ');
+      suffix='';dismissed='';
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+      render();
+    }
+  });
+})();
 $('newChat').onclick = () => newConv(true);
 const BABY_VOICE_PROFILES = Object.freeze({
   "doce": {
