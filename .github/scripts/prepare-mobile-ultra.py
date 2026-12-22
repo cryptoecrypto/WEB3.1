@@ -14,6 +14,18 @@ STYLE = f'''<style id="crypy-ultra-mobile-v1">
  }}
 }}
 </style>'''
+# Performance zero: default cosmetic budget across published Colmeia pages.
+# Interactive games, media controls, menus, login, and official counts are unchanged.
+ZERO_STYLE = '''<style id="crypy-zero-effects-v1">
+html{scroll-behavior:auto!important}
+body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+[aria-hidden="true"]:is(.particles,.glow,.scanline,.scanlines,.stars,.starfield,.matrix-rain,.hologram-glow,.decorative),
+[data-perf-decorative],.particles,.scanlines,.starfield,.matrix-rain,.hologram-glow {
+ animation:none!important;transition:none!important;filter:none!important;box-shadow:none!important;
+}
+#nano-hologram-pro,canvas[data-crypy-group1-flight],canvas[data-crypy-swarm-image],
+#root-beev13 canvas{display:none!important}
+</style>'''
 AUTH = {"index.html", "entrada.html", "loguin web3.1.html"}
 GAME = "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
 QUANTUM = "web3.1/quantum-binarie.html"
@@ -30,11 +42,15 @@ class Head(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.head = False
+        self.start = None
+        self.start_length = 0
         self.end = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "head":
             self.head = True
+            self.start = self.getpos()
+            self.start_length = len(self.get_starttag_text())
         elif tag == "body":
             raise FoundHead
 
@@ -55,12 +71,16 @@ def paint(page):
         pass
     if parser.end is None:
         return page
-    line, column = parser.end
-    offset = 0
-    for _ in range(line - 1):
-        offset = page.index("\n", offset) + 1
-    offset += column
-    return page[:offset] + STYLE + page[offset:]
+    def position(pos):
+        line, column = pos
+        offset = 0
+        for _ in range(line - 1):
+            offset = page.index("\n", offset) + 1
+        return offset + column
+    offset = position(parser.end)
+    opening = position(parser.start) + parser.start_length
+    # Insert the marker before head scripts can initialize optional overlays.
+    return page[:opening] + ZERO_STYLE + page[opening:offset] + STYLE + page[offset:]
 
 def swarm(page):
     page = swap(page, "let a=0,r=0,i=0,d=1,z=()=>", f'const {SWARM_MARK}=matchMedia("{MOBILE}");let a=0,r=0,i=0,d=1,z=()=>')
@@ -503,6 +523,9 @@ def home_show(page, root):
 # starting the independent swarm solver or mounting the legacy sprite layers.
 MINIMAL_LOOP = r"""
 HA.useEffect(()=>{
+ // Zero overlays: do not allocate additional canvases, start a frame loop,
+ // fetch art or release nanoboots. The original swarm remains in the repo.
+ if(document.getElementById('crypy-zero-effects-v1'))return;
  const canvas=A.current, ctx=canvas?.getContext('2d',{alpha:true});
  if(!ctx)return;
  const spriteLayer=document.createElement('canvas'), flight=spriteLayer.getContext('2d',{alpha:true});
@@ -671,6 +694,19 @@ def apply(root):
     mod.unlink()  # Only the generated duplicate; source HTML stays untouched.
     update(root/GAME,game)
     update(root/QUANTUM,quantum)
+    nano = root / Path(GROUP1).parent
+    # Gate automatic decorative projections in the staged assets, without
+    # altering the original group definitions or their population metadata.
+    update(nano/"nano-hologram-pro.js", lambda s: swap(s,
+        ' if(started||!o?.view||typeof o.source!=="function")return;',
+        ' if(root.document?.getElementById("crypy-zero-effects-v1"))return;\n if(started||!o?.view||typeof o.source!=="function")return;'))
+    def zero_bridge(s):
+        s = swap(s, ' let previewTries=0;const previewTimer=root.setInterval?.(',
+            ' let previewTries=0;const previewTimer=root.document?.getElementById("crypy-zero-effects-v1")?null:root.setInterval?.(')
+        s = swap(s, ' if(isHome())void loadAlbum();\n if(isHome()){',
+            ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1"))void loadAlbum();\n if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1")){')
+        return s
+    update(nano/"grupo12-desenhos-bridge.js", zero_bridge)
     count = 0
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root).as_posix().lower()
@@ -680,7 +716,7 @@ def apply(root):
             count += update(p, paint)
         except UnicodeDecodeError:
             print("Skipped non-UTF8:", rel)
-    if count < 3 or b'crypy-ultra-mobile-v1' not in (root/"home.html").read_bytes():
+    if count < 3 or b'crypy-ultra-mobile-v1' not in (root/"home.html").read_bytes() or b'crypy-zero-effects-v1' not in (root/"home.html").read_bytes():
         raise ValueError("Missing mobile policy in main site")
     print(f"Mobile paint policy applied to {count} published HTML documents; login excluded.")
 
