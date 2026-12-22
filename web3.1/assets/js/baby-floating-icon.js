@@ -18,9 +18,9 @@
   var POS_KEY = 'baby-floating-icon-pos-v1';
   var SIZE = 72, MARGIN = 8;
 
-  /* Sensei 2026-12-21 20:23: TODAS as animações em loop em câmera
-     lenta com transição. No desktop o ícone roda as 36 em sequência
-     (0.5x, ~8s por clipe, fade suave); no celular, foto oficial com
+  /* Sensei 2026-12-21 20:57: sem câmera lenta — velocidade normal,
+     só a transição fica. No desktop o ícone roda as 36 em sequência
+     (1x, ~4s por clipe, fade suave); no celular, foto oficial com
      neve/brilho em CSS leve (não congela). Sem doente e sem fome.
      Bee só na NANOBEE. */
   var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
@@ -31,7 +31,7 @@
     'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',
     'baby-mecanico', 'baby-terra', 'home-orbita', 'home-pulso', 'home-onda',
     'home-estrela', 'home-luz', 'home-zoom'];
-  var LOOP_SLOW_RATE = 0.5, LOOP_CLIP_MS = 8000;
+  var LOOP_RATE = 1, LOOP_CLIP_MS = 4000;
 
   var style = document.createElement('style');
   style.textContent =
@@ -189,7 +189,7 @@
         var fallback = btn.querySelector('.baby-float-fallback,.baby-float-photo');
         if (fallback) fallback.remove();
         video.src = src;
-        video.playbackRate = LOOP_SLOW_RATE; /* câmera lenta */
+        video.playbackRate = LOOP_RATE; /* velocidade normal, transição fica */
         var play = video.play();
         if (play && play.catch) play.catch(function () { /* autoplay barrado: fica o quadro */ });
         video.style.opacity = '1';
