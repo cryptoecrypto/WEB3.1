@@ -11,7 +11,8 @@
    v61: avatar ativo aqui espelhado — sem globo escondendo, capacete+roupa
    preto/verde neon, visor VR LEDs e infinito iridescente no peito.
    v66: avatar ativo aqui espelhado — dois olhos verdes com expressao dentro
-   do visor VR, infinito iridescente no peito. */
+   do visor VR, infinito iridescente no peito.
+   v68: 5 skins novas das fotos do Sensei (apresentador CRYPY NEWS). */
 
 (function () {
   'use strict';
@@ -23,6 +24,11 @@
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
     { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
+    { id: 'news-bancada', nome: 'Apresentador bancada', src: APP + 'baby-avatar-news-bancada.svg?v=20261221-v68' },
+    { id: 'news-terno', nome: 'Apresentador terno', src: APP + 'baby-avatar-news-terno.svg?v=20261221-v68' },
+    { id: 'news-guardiao', nome: 'Guardiao infinito', src: APP + 'baby-avatar-news-guardiao.svg?v=20261221-v68' },
+    { id: 'news-oculos', nome: 'Oculos neon bancada', src: APP + 'baby-avatar-news-oculos.svg?v=20261221-v68' },
+    { id: 'news-aponta', nome: 'Apontando noticias', src: APP + 'baby-avatar-news-aponta.svg?v=20261221-v68' },
     { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
     { id: 'vr1', nome: 'VR pontinhos', src: APP + 'baby-avatar-vr-1.svg?v=20261221-v60' },
     { id: 'vr2', nome: 'VR LEDs', src: APP + 'baby-avatar-vr-2.svg?v=20261221-v60' },
