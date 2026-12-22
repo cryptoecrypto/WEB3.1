@@ -3,7 +3,7 @@
    Sem frase (Sensei retirou em 2026-12-21: não gostou). Sem biblioteca,
    sem rede. Respeita movimento reduzido e economia de dados; pausa com a
    aba oculta. Não mexe no conteúdo. Animações de Natal do avatar ficam.
-   v51: o mesmo avatar de Natal daqui espelhado no menu do chatbot, no
+   v59: o mesmo avatar daqui (roupa preto/verde neon + máscara, Natal) espelhado no menu do chatbot, no
    menu da HOME e no ícone flutuante. Sem MutationObserver (não congela). */
 
 (function () {
@@ -13,7 +13,7 @@
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
-  var AVATAR_SRC = '/web3.1/CRYPY-13-CHATBOOTS/app/baby-avatar-muse-natal.svg?v=20261221-v51-avatar-espelhado';
+  var AVATAR_SRC = '/web3.1/CRYPY-13-CHATBOOTS/app/baby-avatar-muse-natal.svg?v=20261221-v59-preto-verde';
 
   var css = ''
     + '.crypy-natal-neve{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}'
