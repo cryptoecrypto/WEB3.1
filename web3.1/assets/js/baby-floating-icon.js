@@ -25,7 +25,9 @@
      Bee só na NANOBEE. */
   /* Sensei 2026-12-21 21:03: só animação VIVA no ícone — o BABY se
      mexe de verdade. Foto com zoom não entra. */
-  var CLIPS = ['dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
+  var CLIPS = ['infinito-idle', 'infinito-working', 'infinito-making',
+    'infinito-milestone', 'infinito-waking',
+    'dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
     'tamagotchi-evoluindo', 'tamagotchi-feliz', 'tamagotchi-triste',
     'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking'];
   var LOOP_RATE = 1, LOOP_CLIP_MS = 4000;
