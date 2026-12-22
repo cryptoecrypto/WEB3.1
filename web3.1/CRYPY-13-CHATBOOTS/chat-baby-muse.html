@@ -4007,18 +4007,22 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}));
 }
 let babyInstallPrompt = null;
+const babyAppInstalled = () => { try { return localStorage.getItem('crypy-baby-app-installed-v1') === '1'; } catch (e) { return false; } };
+const babyStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (babyStandalone()) { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} }
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); babyInstallPrompt = e;
+  if (babyAppInstalled() || babyStandalone()) return; /* ja instalou: aviso nao volta */
   /* Sensei 2026-12-22 01:12: instalador SO dentro do MENU, tela limpa
      (avatar, conversa, MENU, CRYPY NEWS); sem banner/duplicado na tela. */
   if (document.getElementById('baby-install-btn')) return;
   const b = document.createElement('button');
   b.id = 'baby-install-btn'; b.type = 'button'; b.textContent = '📱 Instalar o app do BABY';
-  b.onclick = async () => { b.remove(); babyInstallPrompt.prompt(); await babyInstallPrompt.userChoice; babyInstallPrompt = null; };
+  b.onclick = async () => { babyInstallPrompt.prompt(); const choice = await babyInstallPrompt.userChoice; if (choice && choice.outcome === 'accepted') { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} b.remove(); } babyInstallPrompt = null; };
   const menuNav = document.querySelector('#babyChatMenu > nav');
   if (menuNav) menuNav.appendChild(b);
 });
-window.addEventListener('appinstalled', () => { const b = document.getElementById('baby-install-btn'); if (b) b.remove(); });
+window.addEventListener('appinstalled', () => { try { localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} const b = document.getElementById('baby-install-btn'); if (b) b.remove(); const h = document.getElementById('baby-install-home'); if (h) h.remove(); });
 </script>
 <script>
 /* BABY BROWSER habilitado no chat (Sensei, 2026-12-21): pedido explícito

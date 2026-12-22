@@ -202,6 +202,44 @@
     }
   }, true);
 
+
+  /* Sensei 2026-12-22 01:13: instalar aparece so a primeira vez, um aviso
+     unico na entrada/HOME, fica ate instalar; instalou/standalone some e
+     nao volta neste aparelho. Chat limpo: opcao fica dentro do MENU. */
+  function montarInstaladorHome() {
+    if (!/(^|\/)(index\.html|home\.html)?$/.test(location.pathname)) return;
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var instalado = false;
+    try { instalado = window.localStorage.getItem('crypy-baby-app-installed-v1') === '1'; } catch (e) {}
+    if (standalone) { try { window.localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {} return; }
+    if (instalado || document.getElementById('baby-install-home')) return;
+    var deferred = null;
+    window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); deferred = ev; });
+    window.addEventListener('appinstalled', function () {
+      try { window.localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {}
+      var el = document.getElementById('baby-install-home'); if (el) el.remove();
+    });
+    var btn = document.createElement('button');
+    btn.id = 'baby-install-home'; btn.type = 'button';
+    btn.textContent = '📱 Instalar o app do BABY';
+    btn.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9991;background:#55d98b;color:#00150a;border:0;border-radius:999px;padding:12px 20px;font:700 15px system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer';
+    btn.onclick = function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            try { window.localStorage.setItem('crypy-baby-app-installed-v1', '1'); } catch (e) {}
+            btn.remove();
+          }
+          deferred = null;
+        });
+      } else {
+        location.href = '/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html';
+      }
+    };
+    document.body.appendChild(btn);
+  }
+
   function montar() {
     if (!document.body) return;
     var luzes = document.createElement('div');
@@ -231,6 +269,7 @@
     });
 
     tentarEspelhar();
+    montarInstaladorHome();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
