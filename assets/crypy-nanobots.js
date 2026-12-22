@@ -1,5 +1,9 @@
 (function(){
 "use strict";
+// Modo zero global: a camada visual e opt-in, inclusive para os demais
+// repositorios que carregam este runtime diretamente do dominio oficial.
+// Topologia logica, cognicao, memoria, menus e outros scripts nao dependem deste overlay.
+if(document.documentElement.getAttribute("data-crypy-visual-effects")!=="on" || document.getElementById("crypy-zero-effects-v1"))return;
 if(window.__CRYPY_NANOBOTS_V1__)return;window.__CRYPY_NANOBOTS_V1__=true;
 const KEY="crypy.web31.nanobots.v2";
 const cursors=[
