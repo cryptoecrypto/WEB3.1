@@ -613,6 +613,27 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
             </div>
           </details>
+          <details class="baby-voice-choices" id="babyTranslatorPanel">
+            <summary>🌐 Tradutor de áudio — chinês / inglês <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Fala ou digita que eu traduzo e <b>falo a tradução</b>. Português ⇄ chinês e português ⇄ inglês. 👶💚</p>
+              <div role="group" aria-label="Direção da tradução" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <button type="button" data-tr-dir="auto" aria-pressed="true">Automático</button>
+                <button type="button" data-tr-dir="pt-zh" aria-pressed="false">PT → 中文</button>
+                <button type="button" data-tr-dir="zh-pt" aria-pressed="false">中文 → PT</button>
+                <button type="button" data-tr-dir="pt-en" aria-pressed="false">PT → English</button>
+                <button type="button" data-tr-dir="en-pt" aria-pressed="false">English → PT</button>
+              </div>
+              <button id="babyTranslatorMic" type="button" aria-pressed="false" style="background:#06351f;border:1px solid #55d98b;font-weight:900;justify-content:center">🎙 Falar</button>
+              <label style="display:grid;gap:4px;font-size:.92em">Ou digita aqui
+                <input id="babyTranslatorText" type="text" maxlength="1000" autocomplete="off" placeholder="Ex.: Bom dia, eu sou o BABY" style="min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;font:inherit">
+              </label>
+              <button id="babyTranslatorGo" type="button" style="border:1px solid var(--accent);font-weight:800;justify-content:center">Traduzir e falar</button>
+              <button id="babyTranslatorRepeat" type="button" hidden style="justify-content:center">🔊 Ouvir de novo</button>
+              <p id="babyTranslatorStatus" role="status" aria-live="polite" hidden style="margin:2px 0;font-size:.92em;line-height:1.45"></p>
+              <p style="margin:2px 0;font-size:.85em;line-height:1.45;opacity:.85">Minha voz oficial é português; em chinês/inglês quem fala é a voz do seu aparelho naquele idioma. O microfone é o do navegador.</p>
+            </div>
+          </details>
           <details class="baby-voice-choices">
             <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
             <div role="group" aria-label="Três estilos de voz">
@@ -1161,7 +1182,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-22.78-post-diario';
+const BABY_CHAT_VERSION = '2026-12-22.81-relogio-tradutor';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -2057,12 +2078,14 @@ async function send(text) {
     const mediaPromise = agnesMediaReply(text, c, mode);
     const marketPromise = window.crypyMarketAnswer
       ? Promise.resolve().then(() => window.crypyMarketAnswer(text)).catch(() => null) : Promise.resolve(null);
+    const clockPromise = window.babyClockAnswer
+      ? Promise.resolve().then(() => window.babyClockAnswer(text)).catch(() => null) : Promise.resolve(null);
     const browserPromise = window.babyBrowserResearchReply
       ? Promise.resolve().then(() => window.babyBrowserResearchReply(text)).catch(err => { if ([401,403].includes(err.status)) return null; throw err; }) : Promise.resolve(null);
     const espelhoPromise = window.BABY_ESPELHO
       ? Promise.resolve().then(() => window.BABY_ESPELHO.messageFor(text)).catch(() => text) : Promise.resolve(text);
-    const [id, mediaSettled, marketCandidate, browserCandidate, espelhoCandidate] = await Promise.all([
-      idPromise, mediaPromise.then(v => ({v}), e => ({e})), marketPromise, browserPromise, espelhoPromise]);
+    const [id, mediaSettled, marketCandidate, browserCandidate, espelhoCandidate, clockCandidate] = await Promise.all([
+      idPromise, mediaPromise.then(v => ({v}), e => ({e})), marketPromise, browserPromise, espelhoPromise, clockPromise]);
     if (window.BABY_SPEED) window.BABY_SPEED.mark('absorcao-paralela', began);
     if (g !== generation) return;
     if (mediaSettled.e && !marketCandidate && !browserCandidate) throw mediaSettled.e;
@@ -2074,7 +2097,7 @@ async function send(text) {
       : null;
     const recognitionReply = (!mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply;
     if (g !== generation) return;
-    const mediaReply = recognitionReply || (mediaResult && mediaResult.text) || null;
+    const mediaReply = clockCandidate || recognitionReply || (mediaResult && mediaResult.text) || null;
     const marketReply = mediaReply || browserCandidate || marketCandidate;
     if (g !== generation) return;
     const baseText = !marketReply ? espelhoCandidate : text;
@@ -2086,9 +2109,9 @@ async function send(text) {
         + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '')
         + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
         + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
-      espelhoText = ctx.slice(0, Math.max(0, 7600 - baseText.length)) + baseText;
+      espelhoText = (window.babySyncContext ? window.babySyncContext() : '') + ctx.slice(0, Math.max(0, 7600 - baseText.length)) + baseText;
     } else {
-      espelhoText = agnesToolContext(c) + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '') + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
+      espelhoText = (window.babySyncContext ? window.babySyncContext() : '') + agnesToolContext(c) + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '') + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
@@ -2369,8 +2392,13 @@ function saveBabyTone(){
 }
 function localPortugueseVoice() {
   if (!voiceSupported) return null;
-  const available = babySynth.getVoices().filter(v => v.localService === true);
-  return available.find(v => /^pt[-_]BR$/i.test(v.lang)) || available.find(v => /^pt(?:[-_]|$)/i.test(v.lang)) || null;
+  /* v81: Android entrega voz pt remota (localService=false); exigir
+     offline calava o BABY. Prefere local, aceita qualquer pt. */
+  const all = babySynth.getVoices();
+  const pt = all.filter(v => /^pt(?:[-_]|$)/i.test(v.lang));
+  return pt.find(v => /^pt[-_]BR$/i.test(v.lang) && v.localService)
+      || pt.find(v => /^pt[-_]BR$/i.test(v.lang))
+      || pt.find(v => v.localService) || pt[0] || null;
 }
 function stopBabyVoice(showStatus = false) {
   if (window.BABY_VOZ_MOTOR) window.BABY_VOZ_MOTOR.stop();
@@ -2443,15 +2471,14 @@ function speakBabyTTS(text,row=null,onEnded=null,statusLabel=null) {
   text = semSenseiNoFinal(text);
   stopBabyVoice();
   if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
-  const selectedVoice = localPortugueseVoice();
-  if (!selectedVoice) { voiceStatus('Ative ou instale uma voz portuguesa offline nas configurações de voz do celular.'); return false; }
+  const selectedVoice = localPortugueseVoice(); /* sem voz listada, fala com lang pt-BR do aparelho */
   const chunks = babyVoiceChunks(text); if (!chunks.length) { if (onEnded) onEnded(); return false; }
   const run = voiceRun, profile = voiceProfile();
   function play(i) {
     if (run !== voiceRun) return;
     if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus(statusLabel || 'Reprodução concluída.'); if (onEnded) onEnded(); return; }
     const u = new window.SpeechSynthesisUtterance(chunks[i]);
-    u.voice = selectedVoice; u.lang = selectedVoice.lang;
+    if (selectedVoice) u.voice = selectedVoice; u.lang = selectedVoice ? selectedVoice.lang : 'pt-BR';
     u.pitch = Math.min(2, Math.max(0.5, profile.pitch + validBabyTone($('babyVoicePitch').value)/100)); u.rate = profile.rate; u.volume = 1;
     currentUtterance = u;
     u.onstart = () => { if (run === voiceRun) { if (row && !busy && motionState==='idle') setChatMotion('reply',5000); animateVoice(true,row); voiceStatus(statusLabel || 'Reproduzindo voz…'); } };
@@ -2485,9 +2512,9 @@ for (const id of ['babyHeroVoice','babyOfficialMenu']) {
   }
 })();
 $('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
-$('babyVoiceAuto').onchange = () => { try { localStorage.setItem('crypy-baby-voice-auto-v1', $('babyVoiceAuto').checked ? 'on' : 'off'); } catch {} if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
+$('babyVoiceAuto').onchange = () => { try { localStorage.setItem('crypy-baby-voice-auto-v2', $('babyVoiceAuto').checked ? 'on' : 'off'); } catch {} if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
 /* Voz clonada oficial é o padrão (Sensei, 2026-12-21): falar respostas nasce ligado; quem desligou, fica desligado. */
-try { const savedAuto = localStorage.getItem('crypy-baby-voice-auto-v1'); $('babyVoiceAuto').checked = savedAuto === null ? true : savedAuto === 'on'; } catch { $('babyVoiceAuto').checked = true; }
+try { const savedAuto = localStorage.getItem('crypy-baby-voice-auto-v2'); $('babyVoiceAuto').checked = savedAuto === null ? true : savedAuto === 'on'; } catch { $('babyVoiceAuto').checked = true; }
 try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
 try {$('babyVoicePitch').value=String(validBabyTone(localStorage.getItem(babyVoiceToneKey)));}catch{}
 $('babyVoicePitch').addEventListener('input',renderBabyVoiceChoices);
@@ -2510,6 +2537,21 @@ if (!voiceSupported) {
   for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceAuto','babyVoicePitch','babyVoiceReset']) $(id).disabled = true;
   voiceStatus('Voz indisponível neste navegador.');
 }
+/* v81: desbloqueia a voz no primeiro toque (autoplay do navegador):
+   assim que o BABY responde, ele fala sozinho sem tocar Ouvir. */
+let babyVoiceUnlocked=false;
+function unlockBabyVoice(){
+  if(babyVoiceUnlocked) return; babyVoiceUnlocked=true;
+  try{ if(voiceSupported){ babySynth.resume();
+    const u=new window.SpeechSynthesisUtterance(' '); u.volume=0; u.lang='pt-BR';
+    babySynth.speak(u); } }catch{}
+  try{ if(referenceAudio){ referenceAudio.muted=true;
+    const p=referenceAudio.play(); if(p&&p.catch)p.catch(()=>{});
+    setTimeout(()=>{ try{referenceAudio.pause();referenceAudio.currentTime=0;}catch{} referenceAudio.muted=false; },60); } }catch{}
+}
+document.addEventListener('pointerdown',unlockBabyVoice,{once:true});
+document.addEventListener('keydown',unlockBabyVoice,{once:true});
+if(voiceSupported && babySynth.addEventListener) babySynth.addEventListener('voiceschanged',()=>{});
 window.addEventListener('pagehide', () => stopBabyVoice());
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopBabyVoice(); });
 
@@ -2586,7 +2628,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopBabyMic
 const chatMenu=$('babyChatMenu'), chatMenuButton=$('babyChatMenuButton');
 function closeChatMenu(focus=false){chatMenu.open=false;if(focus)chatMenuButton.focus();}
 chatMenu.addEventListener('keydown',e=>{if(e.key==='Escape'&&chatMenu.open){e.preventDefault();e.stopPropagation();closeChatMenu(true);}});
-chatMenu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('button'))closeChatMenu();},true);
+chatMenu.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#babyTranslatorPanel'))closeChatMenu();},true);
 document.addEventListener('pointerdown',e=>{if(chatMenu.open&&!chatMenu.contains(e.target))closeChatMenu();});
 document.addEventListener('focusin',e=>{if(chatMenu.open&&!chatMenu.contains(e.target))closeChatMenu();});
 for(const id of ['babyHistoryDialog','babySettingsDialog','babyGallery']){
@@ -4298,6 +4340,489 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
   }
   panel.addEventListener('toggle', () => { if (panel.open && !loaded) load(); });
 })();
+</script>
+<script>
+/* BABY — relógio real e sincronismo (v81, 2026-12-22).
+   Sensei perguntou "Que dia e horas são agora" e o modelo respondeu
+   sobre a própria aparência. Correção na raiz: pergunta de dia/hora
+   responde direto do relógio real, sem passar pelo modelo, e toda
+   resposta do BABY recebe contexto de tempo/versão/online. */
+(function () {
+  'use strict';
+  var TZ = 'America/Sao_Paulo';
+  var SITE_VERSION = '2026-12-22.81-relogio-tradutor';
+  var API = 'https://crypy-baby-reserve.onrender.com';
+  var backendCommit = '';
+  var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
+
+  function norm(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().trim().replace(/[?!.]+$/g, '').trim();
+  }
+
+  /* Detector estreito: só pergunta de dia/hora/data de agora.
+     "que dia você nasceu", "horário de funcionamento" NÃO casam. */
+  function isClockAsk(text) {
+    var t = norm(text).replace(/^(baby|oi baby|ola baby)[, ]+/, '');
+    if (/\b(nasceu|aniversario|funcionamento|abre|fecha|expediente|voo|onibus|jogo|aula|reuniao)\b/.test(t)) return false;
+    return /^(que dia e horas? (sao|e) agora|que dia e horas? sao|que dia (e|eh) hoje|que dia (e|eh) agora|que horas? (sao|e)( agora)?|que horas? sao agora|qual (e|eh) (o dia|a data|a hora|o horario)( de hoje| agora)?|qual dia (e|eh) hoje|data de hoje|dia de hoje|horas? agora|horario agora|me diz (o dia|a hora|as horas|a data)|sabe (o dia|a hora|que dia|que horas))$/.test(t)
+      || /\b(que dia e horas?|que horas? sao|que dia (e|eh) hoje)\b/.test(t);
+  }
+
+  function fmtParts(date) {
+    var f = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: TZ, weekday: 'long', day: '2-digit', month: '2-digit',
+      year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false
+    });
+    var p = {};
+    f.formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    return p;
+  }
+
+  function nowReal() {
+    var base = Date.now();
+    return new Date(serverOffsetMs == null ? base : base + serverOffsetMs);
+  }
+
+  function clockAnswer(text, date) {
+    if (!isClockAsk(text)) return null;
+    var p = fmtParts(date || nowReal());
+    var weekday = p.weekday.charAt(0).toUpperCase() + p.weekday.slice(1);
+    return 'Agora é ' + weekday + ', ' + p.day + '/' + p.month + '/' + p.year +
+      ', às ' + p.hour + ':' + p.minute + ':' + p.second +
+      ' (horário de Brasília). 👶💚';
+  }
+
+  /* Confere com o servidor: cabeçalho Date do /health e commit do
+     /api/sync/status. Falha de rede não bloqueia: relógio do aparelho. */
+  function syncWithServer() {
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    var t0 = Date.now();
+    return fetch(API + '/health', { cache: 'no-store' }).then(function (r) {
+      var d = r.headers && r.headers.get && r.headers.get('date');
+      if (d) {
+        var serverMs = Date.parse(d);
+        if (isFinite(serverMs)) serverOffsetMs = serverMs + (Date.now() - t0) / 2 - Date.now();
+      }
+      return fetch(API + '/api/sync/status', { cache: 'no-store' });
+    }).then(function (r) { return r && r.json ? r.json() : null; })
+      .then(function (j) {
+        if (j && (j.commit || j.sha || j.version)) {
+          backendCommit = String(j.commit || j.sha || j.version).slice(0, 7);
+        }
+        return true;
+      }).catch(function () { return false; });
+  }
+
+  function syncContext() {
+    var p = fmtParts(nowReal());
+    var online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+    return '[SINCRONISMO REAL: agora é ' + p.weekday + ', ' + p.day + '/' + p.month +
+      '/' + p.year + ', ' + p.hour + ':' + p.minute + ' (America/Sao_Paulo); ' +
+      'site do chat v81 (' + SITE_VERSION + '); backend ' +
+      (backendCommit ? 'commit ' + backendCommit : 'Render principal') + '; ' +
+      (online ? 'online' : 'offline') + '. Use esta data/hora quando importar. ' +
+      'Responda exatamente à pergunta feita: identidade/aparência só se ' +
+      'perguntarem quem você é; capacidades só se perguntarem o que sabe fazer.]\n';
+  }
+
+  var api = {
+    isClockAsk: isClockAsk,
+    clockAnswer: clockAnswer,
+    syncContext: syncContext,
+    syncWithServer: syncWithServer,
+    SITE_VERSION: SITE_VERSION,
+    _setBackendCommit: function (c) { backendCommit = String(c || '').slice(0, 7); }
+  };
+  if (typeof window !== 'undefined') {
+    window.BABY_RELOGIO = api;
+    window.babyClockAnswer = function (text) {
+      if (!isClockAsk(text)) return Promise.resolve(null);
+      return syncWithServer().then(function () { return clockAnswer(text); });
+    };
+    window.babySyncContext = syncContext;
+    /* Sincroniza ao abrir e a cada 5 min, sem bloquear a tela. */
+    setTimeout(syncWithServer, 1500);
+    setInterval(syncWithServer, 5 * 60 * 1000);
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+</script>
+<script>
+/* BABY — Tradutor de áudio português ⇄ chinês (mandarim simplificado) e
+   português ⇄ inglês (ordem do Sensei, 2026-12-22).
+   Fala (microfone do navegador) ou digita → BABY traduz, mostra original +
+   tradução na conversa e FALA a tradução.
+   Caminhos reais e gratuitos, nesta ordem:
+   1. Translator API do próprio navegador (Chrome), quando existir — no aparelho.
+   2. Motor de IA já ligado do BABY (mesma rota do chat, login obrigatório).
+   3. MyMemory público sem chave (cota diária gratuita; esgotou, avisa).
+   Voz: a voz oficial clonada do BABY é português. Em chinês/inglês quem fala
+   é a voz do aparelho naquele idioma — dito na tela, sem fingir clone.
+   Reconhecimento de fala: o do navegador (pode ser serviço online do
+   navegador, com confirmação uma vez por sessão, igual ao ditado do chat).
+   Sem segredo no código, sem custo, nada apagado, tela limpa (MENU). */
+(function () {
+  'use strict';
+
+  /* ---------- núcleo puro (testável em Node) ---------- */
+  var LANGS = {
+    pt: { code: 'pt', bcp47: 'pt-BR', nome: 'português', myMemory: 'pt' },
+    zh: { code: 'zh', bcp47: 'zh-CN', nome: 'chinês', myMemory: 'zh-CN' },
+    en: { code: 'en', bcp47: 'en-US', nome: 'inglês', myMemory: 'en' }
+  };
+  var DIRECTIONS = ['pt-zh', 'zh-pt', 'pt-en', 'en-pt'];
+
+  function detectLang(text) {
+    var t = String(text || '');
+    var cjk = (t.match(/[㐀-鿿]/g) || []).length;
+    if (cjk >= 2 || (cjk >= 1 && cjk / Math.max(1, t.replace(/\s/g, '').length) > 0.3)) return 'zh';
+    var lower = ' ' + t.toLowerCase() + ' ';
+    var ptScore = 0, enScore = 0;
+    [' o ', ' a ', ' de ', ' que ', ' eu ', ' você ', ' voce ', ' não ', ' nao ', ' obrigado', ' olá', ' ola ', ' bom dia', ' para ', ' com ', ' uma ', ' meu ', ' minha ']
+      .forEach(function (w) { if (lower.indexOf(w) >= 0) ptScore++; });
+    [' the ', ' i ', ' you ', ' hello', ' thank', ' good morning', ' please', ' my ', ' is ', ' are ', ' what ', ' how ']
+      .forEach(function (w) { if (lower.indexOf(w) >= 0) enScore++; });
+    if (/[ãõçáéíóúâêôà]/.test(lower)) ptScore += 2;
+    if (enScore > ptScore) return 'en';
+    if (ptScore > 0) return 'pt';
+    return 'pt';
+  }
+
+  /* Direção efetiva: botão escolhido manda; "auto" detecta pelo texto e,
+     se for português, traduz para o último destino estrangeiro usado. */
+  function resolveDirection(selected, text, lastForeign) {
+    if (DIRECTIONS.indexOf(selected) >= 0) {
+      var p = selected.split('-');
+      return { from: p[0], to: p[1], auto: false };
+    }
+    var detected = detectLang(text);
+    if (detected === 'zh') return { from: 'zh', to: 'pt', auto: true };
+    if (detected === 'en') return { from: 'en', to: 'pt', auto: true };
+    return { from: 'pt', to: lastForeign === 'en' ? 'en' : 'zh', auto: true };
+  }
+
+  function cleanTranslation(raw) {
+    var t = String(raw || '').trim();
+    t = t.replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '').trim();
+    t = t.replace(/^(tradu[cç][aã]o|translation|翻译)\s*[:：]\s*/i, '').trim();
+    if (t.length > 1 && ((t[0] === '"' && t[t.length - 1] === '"') || (t[0] === '“' && t[t.length - 1] === '”'))) {
+      t = t.slice(1, -1).trim();
+    }
+    return t;
+  }
+
+  function isQuotaWarning(text) {
+    return /MYMEMORY WARNING|USED ALL AVAILABLE FREE TRANSLATIONS|QUERY LENGTH LIMIT/i.test(String(text || ''));
+  }
+
+  function pickVoice(voices, langCode) {
+    var want = LANGS[langCode] ? LANGS[langCode].bcp47.toLowerCase() : langCode;
+    var prefix = want.split('-')[0];
+    var list = Array.isArray(voices) ? voices : [];
+    return list.filter(function (v) { return String(v.lang || '').toLowerCase() === want; })[0]
+      || list.filter(function (v) { return String(v.lang || '').toLowerCase().indexOf(prefix) === 0; })[0]
+      || null;
+  }
+
+  function chunkText(text, max) {
+    var limit = max || 180;
+    var t = String(text || '').trim();
+    if (t.length <= limit) return t ? [t] : [];
+    var parts = t.match(/[^.!?。！？\n]+[.!?。！？\n]*/g) || [t];
+    var out = [], cur = '';
+    parts.forEach(function (part) {
+      var piece = part.trim();
+      while (piece.length > limit) {
+        if (cur) { out.push(cur); cur = ''; }
+        out.push(piece.slice(0, limit));
+        piece = piece.slice(limit);
+      }
+      if ((cur + ' ' + piece).trim().length > limit) { if (cur) out.push(cur); cur = piece; }
+      else cur = (cur + ' ' + piece).trim();
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  /* Tenta os provedores em ordem; devolve {text, source} ou lança o último erro. */
+  function translateWithFallback(text, from, to, providers) {
+    var chain = (providers || []).filter(Boolean);
+    var lastError = null;
+    function next(i) {
+      if (i >= chain.length) {
+        var err = lastError || new Error('Nenhum caminho de tradução respondeu.');
+        throw err;
+      }
+      return Promise.resolve()
+        .then(function () { return chain[i].translate(text, from, to); })
+        .then(function (raw) {
+          var cleaned = cleanTranslation(raw);
+          if (!cleaned || isQuotaWarning(cleaned)) throw new Error('cota/resposta inválida em ' + chain[i].name);
+          return { text: cleaned, source: chain[i].name };
+        })
+        .catch(function (e) { lastError = e; return next(i + 1); });
+    }
+    return next(0);
+  }
+
+  var core = {
+    LANGS: LANGS, DIRECTIONS: DIRECTIONS, detectLang: detectLang,
+    resolveDirection: resolveDirection, cleanTranslation: cleanTranslation,
+    isQuotaWarning: isQuotaWarning, pickVoice: pickVoice,
+    chunkText: chunkText, translateWithFallback: translateWithFallback
+  };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = core; return; }
+  if (typeof window !== 'undefined') window.BABY_TRADUTOR_CORE = core;
+  if (typeof document === 'undefined') return;
+
+  /* ---------- parte da tela (chatbot) ---------- */
+  var $id = function (id) { return document.getElementById(id); };
+  var panel = $id('babyTranslatorPanel');
+  if (!panel) return;
+  var statusEl = $id('babyTranslatorStatus');
+  var inputEl = $id('babyTranslatorText');
+  var speakBtn = $id('babyTranslatorMic');
+  var goBtn = $id('babyTranslatorGo');
+  var repeatBtn = $id('babyTranslatorRepeat');
+  var lastResult = null; /* {original, translated, from, to} */
+  var busyTr = false;
+  var micOnlineApproved = false;
+
+  function status(text) { if (statusEl) { statusEl.textContent = text || ''; statusEl.hidden = !text; } }
+  function selectedDirection() {
+    try { return localStorage.getItem('baby-translator-dir') || 'auto'; } catch (e) { return 'auto'; }
+  }
+  function lastForeign() {
+    try { return localStorage.getItem('baby-translator-foreign') || 'zh'; } catch (e) { return 'zh'; }
+  }
+  function paintDirections() {
+    var sel = selectedDirection();
+    panel.querySelectorAll('[data-tr-dir]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-tr-dir') === sel));
+    });
+  }
+  panel.querySelectorAll('[data-tr-dir]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dir = btn.getAttribute('data-tr-dir');
+      try {
+        localStorage.setItem('baby-translator-dir', dir);
+        if (dir === 'pt-zh' || dir === 'zh-pt') localStorage.setItem('baby-translator-foreign', 'zh');
+        if (dir === 'pt-en' || dir === 'en-pt') localStorage.setItem('baby-translator-foreign', 'en');
+      } catch (e) {}
+      paintDirections();
+      status(dir === 'auto' ? 'Automático: eu detecto o idioma da fala.' : 'Direção escolhida: ' + btn.textContent.trim());
+    });
+  });
+  paintDirections();
+
+  function loggedIn() {
+    try { return typeof member !== 'undefined' && !!member; } catch (e) { return false; }
+  }
+  function requireLogin() {
+    if (loggedIn()) return true;
+    status('Entre com Google para usar o tradutor.');
+    try { if (typeof openMember === 'function') openMember(); } catch (e) {}
+    return false;
+  }
+
+  /* Provedor 1: Translator API do navegador (no aparelho, quando existir). */
+  var browserTranslator = {
+    name: 'tradutor do navegador',
+    translate: function (text, from, to) {
+      if (!('Translator' in window) || typeof window.Translator.create !== 'function') {
+        return Promise.reject(new Error('Translator API indisponível neste navegador'));
+      }
+      return window.Translator.create({
+        sourceLanguage: LANGS[from].code === 'zh' ? 'zh' : LANGS[from].code,
+        targetLanguage: LANGS[to].code === 'zh' ? 'zh' : LANGS[to].code
+      }).then(function (tr) { return tr.translate(text); });
+    }
+  };
+
+  /* Provedor 2: motor de IA já ligado do BABY (mesma rota do chat). */
+  var babyMotor = {
+    name: 'motor do BABY',
+    translate: function (text, from, to) {
+      if (typeof api !== 'function' || typeof ensureAssistant !== 'function') {
+        return Promise.reject(new Error('motor do BABY indisponível nesta tela'));
+      }
+      return ensureAssistant().then(function (id) {
+        var prompt = '[MODO TRADUTOR: traduza o texto entre <<< >>> de '
+          + LANGS[from].nome + ' para ' + LANGS[to].nome
+          + (to === 'zh' ? ' (mandarim, caracteres simplificados)' : '')
+          + '. Responda SOMENTE com a tradução, sem explicação, sem aspas, sem repetir o original.]\n<<<'
+          + text + '>>>';
+        return api('/api/member/nanobee', { action: 'chat', assistantId: id, message: prompt });
+      }).then(function (r) {
+        var reply = String((r && r.reply) || '').trim();
+        if (!reply) throw new Error('motor do BABY respondeu vazio');
+        return reply;
+      });
+    }
+  };
+
+  /* Provedor 3: MyMemory público, sem chave (cota diária gratuita). */
+  var myMemory = {
+    name: 'MyMemory público',
+    translate: function (text, from, to) {
+      var chunks = chunkText(text, 450);
+      var out = [];
+      function step(i) {
+        if (i >= chunks.length) return Promise.resolve(out.join(' '));
+        var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunks[i])
+          + '&langpair=' + encodeURIComponent(LANGS[from].myMemory + '|' + LANGS[to].myMemory);
+        return fetch(url, { signal: AbortSignal.timeout(15000) })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var translated = data && data.responseData && data.responseData.translatedText;
+            if (!translated || isQuotaWarning(translated) || Number(data.responseStatus) >= 400) {
+              throw new Error('MyMemory sem cota gratuita agora');
+            }
+            out.push(translated);
+            return step(i + 1);
+          });
+      }
+      return step(0);
+    }
+  };
+
+  function speakTranslation(text, langCode) {
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      status('Tradução pronta na conversa. Este navegador não tem voz para falar.');
+      return false;
+    }
+    try { if (typeof stopBabyVoice === 'function') stopBabyVoice(); } catch (e) {}
+    window.speechSynthesis.cancel();
+    var voices = window.speechSynthesis.getVoices() || [];
+    var voice = pickVoice(voices, langCode);
+    var chunks = chunkText(text, 180);
+    chunks.forEach(function (chunk) {
+      var u = new window.SpeechSynthesisUtterance(chunk);
+      u.lang = LANGS[langCode].bcp47;
+      if (voice) u.voice = voice;
+      u.rate = langCode === 'zh' ? 0.9 : 0.97;
+      window.speechSynthesis.speak(u);
+    });
+    if (!voice && voices.length) {
+      status('Falando com a voz do aparelho em ' + LANGS[langCode].nome
+        + ' (se sair estranho, instale uma voz ' + LANGS[langCode].nome + ' nas configurações de voz do celular).');
+    } else {
+      status('Falando a tradução em ' + LANGS[langCode].nome + ' com a voz do aparelho.');
+    }
+    return true;
+  }
+
+  function translateAndSpeak(rawText) {
+    var text = String(rawText || '').trim();
+    if (!text) { status('Fala ou digita algo primeiro.'); return Promise.resolve(false); }
+    if (busyTr) { status('Aguarda eu terminar esta tradução.'); return Promise.resolve(false); }
+    if (!requireLogin()) return Promise.resolve(false);
+    var dir = resolveDirection(selectedDirection(), text, lastForeign());
+    busyTr = true;
+    status('Traduzindo de ' + LANGS[dir.from].nome + ' para ' + LANGS[dir.to].nome + '…');
+    return translateWithFallback(text, dir.from, dir.to, [browserTranslator, babyMotor, myMemory])
+      .then(function (result) {
+        lastResult = { original: text, translated: result.text, from: dir.from, to: dir.to };
+        try {
+          if (typeof add === 'function') {
+            add('user', '🌐 ' + text);
+            add('assistant', '**' + result.text + '**\n\n_'
+              + LANGS[dir.from].nome + ' → ' + LANGS[dir.to].nome
+              + ' · via ' + result.source + ' · voz do aparelho em ' + LANGS[dir.to].nome + '_');
+          }
+        } catch (e) {}
+        if (repeatBtn) repeatBtn.hidden = false;
+        speakTranslation(result.text, dir.to);
+        return true;
+      })
+      .catch(function (err) {
+        status('Não consegui traduzir agora (' + (err && err.message ? err.message : 'erro') + '). Tenta de novo em um pouquinho — o servidor pode estar acordando.');
+        return false;
+      })
+      .then(function (ok) { busyTr = false; return ok; });
+  }
+
+  if (goBtn) goBtn.addEventListener('click', function () {
+    var text = inputEl ? inputEl.value : '';
+    translateAndSpeak(text).then(function (ok) { if (ok && inputEl) inputEl.value = ''; });
+  });
+  if (inputEl) inputEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); if (goBtn) goBtn.click(); }
+  });
+  if (repeatBtn) repeatBtn.addEventListener('click', function () {
+    if (lastResult) speakTranslation(lastResult.translated, lastResult.to);
+  });
+
+  /* Microfone: reconhecimento do navegador no idioma de origem escolhido
+     (no automático, ouve em português; para ouvir chinês/inglês, escolha a
+     direção 中文 → PT ou English → PT antes de falar). */
+  var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null;
+  function stopMic() {
+    var r = rec; rec = null;
+    if (r) { try { r.abort(); } catch (e) {} }
+    if (speakBtn) { speakBtn.setAttribute('aria-pressed', 'false'); speakBtn.textContent = '🎙 Falar'; }
+  }
+  if (speakBtn) speakBtn.addEventListener('click', function () {
+    if (rec) { stopMic(); status('Microfone parado.'); return; }
+    if (!requireLogin()) return;
+    if (!Rec) {
+      status('Este navegador não reconhece fala. Digita o texto aqui embaixo que eu traduzo e falo. (No Chrome atualizado o microfone funciona.)');
+      if (inputEl) inputEl.focus();
+      return;
+    }
+    var sel = selectedDirection();
+    var from = sel === 'zh-pt' ? 'zh' : sel === 'en-pt' ? 'en' : 'pt';
+    if (!micOnlineApproved) {
+      var ok = window.confirm('O reconhecimento de fala é do próprio navegador e pode enviar seu áudio ao serviço de voz dele (por exemplo, Google) para transcrever. O BABY não grava o áudio; só recebe o texto. Autoriza?');
+      if (!ok) { status('Microfone não autorizado. Digita o texto que eu traduzo e falo.'); return; }
+      micOnlineApproved = true;
+    }
+    try { if (typeof stopBabyVoice === 'function') stopBabyVoice(); } catch (e) {}
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    var r = new Rec();
+    rec = r;
+    r.lang = LANGS[from].bcp47;
+    r.continuous = false; r.interimResults = false; r.maxAlternatives = 1;
+    var transcript = '';
+    r.onstart = function () {
+      speakBtn.setAttribute('aria-pressed', 'true');
+      speakBtn.textContent = '■ Parar';
+      status('Ouvindo em ' + LANGS[from].nome + '… fala agora.');
+    };
+    r.onresult = function (e) {
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) transcript += (transcript ? ' ' : '') + e.results[i][0].transcript;
+      }
+    };
+    r.onerror = function (e) {
+      stopMic();
+      var messages = {
+        'not-allowed': 'Permita o microfone nas configurações do navegador.',
+        'service-not-allowed': 'Serviço de reconhecimento de fala indisponível neste navegador.',
+        'network': 'Serviço de voz sem conexão. Tenta de novo ou digita o texto.',
+        'audio-capture': 'Microfone não encontrado ou ocupado.',
+        'no-speech': 'Não ouvi fala. Toca em Falar e fala pertinho do microfone.'
+      };
+      status(messages[e.error] || 'Não consegui reconhecer a fala. Tenta de novo ou digita o texto.');
+    };
+    r.onend = function () {
+      if (rec !== r) return;
+      stopMic();
+      var text = transcript.trim();
+      if (!text) return;
+      if (inputEl) inputEl.value = text;
+      translateAndSpeak(text);
+    };
+    try { r.start(); } catch (e) { stopMic(); status('Não foi possível iniciar o microfone. Digita o texto que eu traduzo.'); }
+  });
+
+  window.BABY_TRADUTOR = { translateAndSpeak: translateAndSpeak, speakTranslation: speakTranslation };
+})();
+
 </script>
 </body>
 </html>
