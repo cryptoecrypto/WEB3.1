@@ -2053,7 +2053,7 @@ async function send(text) {
        contexto do espelho absorvem juntos; nenhum espera o outro.
        Erro de mercado/espelho vira fallback; erro de mídia só aparece
        se ela for a resposta escolhida. */
-    const idPromise = mode === 'personal' ? Promise.resolve(personalAssistant.id) : ensureAssistant();
+    const idPromise = (mode === 'personal' ? Promise.resolve(personalAssistant.id) : ensureAssistant()).catch(() => null); /* preço público nunca espera sessão/fila do assistente */
     const mediaPromise = agnesMediaReply(text, c, mode);
     const marketPromise = window.crypyMarketAnswer
       ? Promise.resolve().then(() => window.crypyMarketAnswer(text)).catch(() => null) : Promise.resolve(null);
@@ -2065,7 +2065,7 @@ async function send(text) {
       idPromise, mediaPromise.then(v => ({v}), e => ({e})), marketPromise, browserPromise, espelhoPromise]);
     if (window.BABY_SPEED) window.BABY_SPEED.mark('absorcao-paralela', began);
     if (g !== generation) return;
-    if (mediaSettled.e) throw mediaSettled.e;
+    if (mediaSettled.e && !marketCandidate && !browserCandidate) throw mediaSettled.e;
     const mediaResult = mediaSettled.v;
     const capabilityReply = !mediaResult && (/^\s*\/(habilidades|aprendizados|sincronizar|sync)\b/i.test(text) || /(quais|que|suas|voc[eê] tem|consegue|pode|sabe).*(habilidades|aprendizados|capacidades|fazer|gerar|pesquisar|navegar)/i.test(text))
       ? (mode === 'personal'
@@ -3767,7 +3767,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     {sym:'BNB',id:'binancecoin',name:'BNB',desc:'A moeda do ecossistema Binance',long:'A moeda do ecossistema Binance e da BNB Chain',ico:'◆',bg:'#f0b90b'},
     {sym:'ICP',id:'internet-computer',name:'Internet Computer',desc:'A blockchain que quer hospedar a internet inteira',long:'A blockchain que quer hospedar a internet inteira',ico:'∞',bg:'#29abe2'},
     {sym:'SHIB',id:'shiba-inu',name:'Shiba Inu',desc:'A moeda da comunidade',long:'A memecoin que virou ecossistema — o exército SHIB Army',ico:'🐕',bg:'#ffa409'}];
-  let mktCur='brl',mktData=null,mktAt=0,mktBusy=false,mktTimer=0,mktClock=0;
+  let mktCur='brl',mktData=null,mktAt=0,mktBusy=false,mktTimer=0,mktClock=0,mktSource='CoinGecko';
   let chartCoin='bitcoin',chartRange=1,chartPts=[],chartAt=0,chartBusy=false;const chartCache={};
   const $=id=>document.getElementById(id);
   const fmtMoney=(v,cur,sym)=>{
@@ -3894,11 +3894,29 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
       const out={};
       for(const row of brl)out[row.id]={brl:row.current_price,brl_24h_change:row.price_change_percentage_24h_in_currency,brl_7d_change:row.price_change_percentage_7d_in_currency,brl_market_cap:row.market_cap,rank:row.market_cap_rank,image:row.image,spark:(row.sparkline_in_7d&&row.sparkline_in_7d.price)||[]};
       for(const row of usd)Object.assign(out[row.id]||(out[row.id]={}),{usd:row.current_price,usd_24h_change:row.price_change_percentage_24h_in_currency,usd_7d_change:row.price_change_percentage_7d_in_currency,usd_market_cap:row.market_cap,rank:row.market_cap_rank});
-      mktData=out;mktAt=Date.now();
+      mktData=out;mktAt=Date.now();mktSource='CoinGecko';
       try{localStorage.setItem('crypy-mkt-cache',JSON.stringify({at:mktAt,data:out}))}catch(e){}
       renderMarket();tickClock();
       $('mktNote').textContent='Preço vivo da CoinGecko; busca nova a cada 20s para não bloquear a API gratuita. Relógio anda a cada segundo.';
     }catch(e){
+      try{ /* reserva pública: Binance, sem chave, sem sessão */
+        const syms=['BTCUSDT','ETHUSDT','BNBUSDT','ICPUSDT','SHIBUSDT','USDTBRL'];
+        const r=await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(syms)),{signal:AbortSignal.timeout(10000)});
+        if(!r.ok)throw 0;
+        const rows=await r.json();const by={};for(const row of rows)by[row.symbol]=row;
+        const usdbrl=Number(by.USDTBRL&&by.USDTBRL.lastPrice);
+        if(!isFinite(usdbrl)||usdbrl<=0)throw 0;
+        const map={bitcoin:'BTCUSDT',ethereum:'ETHUSDT',binancecoin:'BNBUSDT','internet-computer':'ICPUSDT','shiba-inu':'SHIBUSDT'};
+        const out={tether:{usd:1,brl:usdbrl,brl_24h_change:Number(by.USDTBRL.priceChangePercent),usd_24h_change:0}};
+        for(const id in map){const row=by[map[id]];if(!row)continue;const usd=Number(row.lastPrice);
+          out[id]={usd,brl:usd*usdbrl,usd_24h_change:Number(row.priceChangePercent),brl_24h_change:Number(row.priceChangePercent)};}
+        if(!out.bitcoin)throw 0;
+        mktData=out;mktAt=Date.now();mktSource='Binance (reserva pública)';
+        try{localStorage.setItem('crypy-mkt-cache',JSON.stringify({at:mktAt,data:out,source:mktSource}))}catch(_){}
+        renderMarket();tickClock();
+        $('mktNote').textContent='CoinGecko ocupada — preço vivo da Binance pública, sem inventar número.';
+        mktBusy=false;return;
+      }catch(_){}
       if(!mktData){
         try{const c=JSON.parse(localStorage.getItem('crypy-mkt-cache')||'null');if(c&&c.data){mktData=c.data;mktAt=c.at;renderMarket()}}catch(_){}
       }
@@ -3983,12 +4001,17 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   /* Regra do Sensei (2026-12-21): mercado/notícia só quando solicitar
      explicitamente. Mencionar BTC, notícia ou preço conversando NÃO
      despeja o painel na conversa. */
-  const MARKET_ASK_RE=/^(?:baby[, ]+)?(?:qual\s+(?:[ée]\s+)?(?:o\s+)?(?:pre[çc]o|cota[çc][ãa]o|valor)|quanto\s+(?:est[áa]|custa|vale)|como\s+est[áa]\s+(?:o\s+)?mercado|(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe)\s+(?:as\s+|os\s+)?(?:not[íi]cias?|manchetes?|pre[çc]os?|cota[çc][õo]es|mercado|crypy\s+news)|[úu]ltimas?\s+(?:not[íi]cias?|manchetes?)|not[íi]cias?\s+(?:de\s+hoje|agora|do\s+dia)|manchetes?\s+(?:de\s+hoje|agora)|crypy\s+news|pre[çc]o\s+(?:do|da|de)\s+\w+\s*[?!.]*$)/i;
+  const COIN_ASK={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',usdt:'tether',tether:'tether',bnb:'binancecoin',icp:'internet-computer',shib:'shiba-inu','shiba inu':'shiba-inu',shiba:'shiba-inu'};
+  const MARKET_ASK_RE=/^(?:baby[, ]+)?(?:qual\s+(?:[ée]\s+)?(?:o\s+)?(?:pre[çc]o|cota[çc][ãa]o|valor)|quanto\s+(?:est[áa]|custa|vale)|como\s+est[áa]\s+(?:o\s+)?mercado|(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe)\s+(?:as\s+|os\s+)?(?:not[íi]cias?|manchetes?|pre[çc]os?|cota[çc][õo]es|mercado|crypy\s+news)|[úu]ltimas?\s+(?:not[íi]cias?|manchetes?)|not[íi]cias?\s+(?:de\s+hoje|agora|do\s+dia)|manchetes?\s+(?:de\s+hoje|agora)|crypy\s+news|(?:pre[çc]o|cota[çc][ãa]o|valor)\s+(?:do\s+|da\s+|de\s+)?(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\s*[?!.]*$|(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\s*[?!.]*$)/i;
   window.crypyMarketSnapshot=()=>({at:mktAt,data:mktData,newsAt,news:newsItems.slice(0,5)});
   window.crypyMarketAnswer=async text=>{
-    if(!MARKET_ASK_RE.test(String(text||'').trim()))return null;
-    const ks=window.knowledgeSettings?window.knowledgeSettings():null;
-    if(ks&&(!ks.enabled||ks.sources.crypy===false))return null;
+    const ask=String(text||'').trim();
+    const m=MARKET_ASK_RE.exec(ask);
+    if(!m)return null;
+    /* Preço é dado público: pedido explícito responde sempre, mesmo com
+       conta sincronizando, provedor de IA em fila ou fonte desligada. */
+    const coinWord=(m[1]||m[2]||'').toLowerCase().replace(/\s+/g,' ');
+    const onlyId=COIN_ASK[coinWord]||null;
     await loadPrices();
     const wantNews=/(not[íi]cia|manchete|crypy news|mercado)/i.test(text);
     if(wantNews&&(!newsItems.length||Date.now()-newsAt>120000))await loadNews();
@@ -3996,7 +4019,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
     const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
     let out='**Mercado ao vivo** '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚')+'📰\n';
     if(mktData){
-      out+=COINS.map(c=>{const d=mktData[c.id]||{};
+      out+=(onlyId?COINS.filter(c=>c.id===onlyId):COINS).map(c=>{const d=mktData[c.id]||{};
         return '- **'+c.sym+'** '+fmtMoney(d.brl,'brl',c.sym)+' · '+fmtMoney(d.usd,'usd',c.sym)+' · 24h '+fmtPct(d.brl_24h_change);
       }).join('\n')+'\n';
     }
@@ -4006,7 +4029,7 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
         return '- '+(url?'['+String(it.title||'').replace(/[\[\]]/g,'')+']('+url+')':String(it.title||''))+' ('+(it.source||'fonte')+', '+fmtDate(it.publishedAt)+')';
       }).join('\n')+'\n';
     }
-    out+='\nFonte: CoinGecko (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚');
+    out+='\nFonte: '+mktSource+' (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚');
     return out;
   };
   function refresh(){loadPrices(true);loadChart(true);loadNews(true)}
