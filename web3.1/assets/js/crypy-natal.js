@@ -14,7 +14,8 @@
    do visor VR, infinito iridescente no peito.
    v68: 5 skins novas das fotos do Sensei (apresentador CRYPY NEWS).
    v69: UPDATE COMPLETO foto do bebe (Sensei 23:42) skin padrao.
-   v70: avatar ativo aqui (Option 2 escolhida pelo Sensei) espelhado padrao. */
+   v70: avatar ativo aqui (Option 2 escolhida pelo Sensei) espelhado padrao.
+   v71: animacoes proprias do bebe da opcao (parado/trabalhando/comemorando). */
 
 (function () {
   'use strict';
@@ -42,9 +43,9 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v70'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v71'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* update: avatar ativo aqui, espelhado v70 */
+    return SKINS[0]; /* update: avatar ativo aqui, espelhado v70, animado v71 */
   }
   var AVATAR_SRC = skinAtual().src;
 
@@ -140,7 +141,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('[data-baby-skin]');
     if (!b) return;
-    try { window.localStorage.setItem('crypy-baby-skin-v70', b.getAttribute('data-baby-skin')); } catch (e) {}
+    try { window.localStorage.setItem('crypy-baby-skin-v71', b.getAttribute('data-baby-skin')); } catch (e) {}
     aplicarSkin();
   }, true);
 
