@@ -175,6 +175,14 @@ once("            display(await api('google',{credential:response.credential,non
      "            display(await api('google',{credential:response.credential,nonce:info.nonce}));\n            if(!account)throw new Error('Sessão não confirmada.');\n            box.close();")
 once("        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR'});",
      "        id.renderButton(target,{theme:'outline',size:'large',text:'signin_with',locale:'pt_BR',width:Math.min(300,Math.max(200,window.innerWidth-52))});\n        await waitForGoogleButton();\n        msg.textContent='Use sua conta do Google para entrar.';")
+# Nonce assinado (2026-12-22): renova a entrada sozinho antes de expirar,
+# para pagina aberta nao prender o usuario no "Entrada expirada".
+once("        await waitForGoogleButton();\n        msg.textContent='Use sua conta do Google para entrar.';",
+     """        await waitForGoogleButton();
+        msg.textContent='Use sua conta do Google para entrar.';
+        clearTimeout(window.__crypyNonceTimer);
+        window.__crypyNonceTimer=setTimeout(()=>{if(!account && box.open) begin();},
+          Math.max(60000,(Number(info.nonceUntil)||Date.now()+25*60000)-Date.now()-60000));""")
 once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}",
      "    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);if(isEntry)begin();else box.close();}")
 once("  begin();\n})();\n</script>\n<div class=\"layout\">",

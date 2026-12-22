@@ -3675,9 +3675,13 @@ async function begin() {
       const id = window.google.accounts.id;
       id.initialize({client_id:info.clientId, nonce:info.nonce, auto_select:false, callback: async response => {
         try { const logged = await api('/api/member/google', {credential:response.credential, nonce:info.nonce}); authGeneration++; display(logged, authGeneration); refreshBackendStatus(true); $('memberBox').close(); await remoteLoad(); if(!active()?.messages.length)setChatMotion('waking',5000); maybeStateVoice('saudacao'); }
-        catch (err) { $('memberMsg').textContent = err.message; $('memberRetry').hidden = false; }
+        catch (err) { if (/expirada/i.test(err.message||'')) { await begin(); $('memberMsg').textContent = 'Entrada renovada. Toque no botão do Google de novo.'; } else { $('memberMsg').textContent = err.message; $('memberRetry').hidden = false; } }
       }});
       id.renderButton($('memberGoogle'), {theme:'outline', size:'large', text:'signin_with', locale:'pt_BR'});
+      /* Renova a entrada sozinho antes de expirar: pagina aberta nao prende mais no "Entrada expirada". */
+      clearTimeout(window.__crypyNonceTimer);
+      const renewIn = Math.max(60000, (Number(info.nonceUntil) || Date.now() + 25*60000) - Date.now() - 60000);
+      window.__crypyNonceTimer = setTimeout(() => { if (!member && $('memberBox').open) begin(); }, renewIn);
     }
   } catch (err) { $('memberMsg').textContent = err.message; $('memberRetry').hidden = false; }
 }
