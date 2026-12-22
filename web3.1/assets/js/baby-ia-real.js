@@ -111,9 +111,15 @@
       if (m) {
         e.preventDefault(); e.stopImmediatePropagation();
         var note = m[1].trim().slice(0, 500);
-        if (note && memories.indexOf(note) < 0) { memories.push(note); memories = memories.slice(-100); saveMem(); }
         input.value = '';
-        addMsg('Guardei na memória permanente deste aparelho 👶💚: ' + note);
+        if (/senha|password|token|secret|chave\s*(privada|api)|api[_-]?key/i.test(note)) {
+          addMsg('Isso parece segredo — não guardo na memória, Sensei 👶💚 Segredo só no cofre.');
+          return;
+        }
+        var normNote = note.toLowerCase().replace(/\s+/g, ' ');
+        var exists = memories.some(function (x) { return String(x).toLowerCase().replace(/\s+/g, ' ') === normNote; });
+        if (note && !exists) { memories.push(note); memories = memories.slice(-100); saveMem(); }
+        addMsg(exists ? 'Isso eu já tinha guardado 👶💚: ' + note : 'Guardei na memória permanente deste aparelho 👶💚: ' + note);
         return;
       }
       if (/^\/memorias$/i.test(text)) {
@@ -245,10 +251,16 @@
       }
     }).observe(thread, { childList: true, subtree: true });
   }
-  window.BABY_IA_REAL = { contextPrefix: function () {
+  window.BABY_IA_REAL = { contextPrefix: function (text) {
     if (!memOn || !memories.length) return '';
-    return '[Minha memória permanente: ' + memories.slice(-10).join('; ').slice(0, 1200) + ']\n';
-  } };
+    /* Memória relevante primeiro (inteligência v63): ranqueia pelo pedido
+       atual em vez de despejar as últimas 10; sem relação, manda as recentes. */
+    var picked = (window.BABY_RACIOCINIO && window.BABY_RACIOCINIO.rankMemories)
+      ? window.BABY_RACIOCINIO.rankMemories(memories, text || '', 6)
+      : memories.slice(-6);
+    if (!picked.length) picked = memories.slice(-3);
+    return '[Memória permanente relevante deste usuário (só dele, não compartilhar): ' + picked.join('; ').slice(0, 1200) + ']\n';
+  }, memories: function () { return memories.slice(); } };
   $('biaVoice').onclick = function () {
     if (!Recognition) { out('Este navegador não tem reconhecimento de voz ⚠️ Usa o Chrome.'); return; }
     voiceOn = !voiceOn;
