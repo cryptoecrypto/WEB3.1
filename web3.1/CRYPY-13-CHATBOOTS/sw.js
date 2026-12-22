@@ -2,12 +2,12 @@
 // Nunca cacheia API, login, conversa ou preço/notícia: dado vivo é sempre da rede.
 // v34 voz: banco oficial baby-voice/ rede-primeiro com cache de reserva;
 // manifest, ícones e baby-anim/*.js idem, para o app atualizar de verdade.
-const CACHE = 'baby-app-v2026-12-22.74-sem-olhos-oculos';
+const CACHE = 'baby-app-v2026-12-22.75-oculos-oficial';
 const SHELL = [
-  './chat-baby-muse.html?v=20261222-v74',
-  './app/manifest.webmanifest?v=20261221-foto2',
-  './app/icon-192.svg?v=20261221-foto',
-  './app/icon-512.svg?v=20261221-foto',
+  './chat-baby-muse.html?v=20261222-v75',
+  './app/manifest.webmanifest?v=20261222-v75-oficial',
+  './app/icon-192.svg?v=20261222-v75-oficial',
+  './app/icon-512.svg?v=20261222-v75-oficial',
   './app/offline.html'
 ];
 self.addEventListener('install', e => {
