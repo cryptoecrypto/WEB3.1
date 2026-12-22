@@ -15,7 +15,9 @@
    v68: 5 skins novas das fotos do Sensei (apresentador CRYPY NEWS).
    v69: UPDATE COMPLETO foto do bebe (Sensei 23:42) skin padrao.
    v70: avatar ativo aqui (Option 2 escolhida pelo Sensei) espelhado padrao.
-   v71: animacoes proprias do bebe da opcao (parado/trabalhando/comemorando). */
+   v73: skins SO dentro do menu organizado (chatbot #babyChatMenu / HOME
+   paineis do menu), nunca na tela do chat; escolher mostra AMOSTRA grande
+   primeiro e so aplica no botao Aplicar (Sensei 23:50). */
 
 (function () {
   'use strict';
@@ -26,9 +28,9 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
+    { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'update', nome: 'Update completo', src: APP + 'baby-avatar-update.svg?v=20261221-v70' },
     { id: 'bebe', nome: 'Bebe infinito', src: APP + 'baby-avatar-bebe.svg?v=20261221-v69' },
-    { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'news-bancada', nome: 'Apresentador bancada', src: APP + 'baby-avatar-news-bancada.svg?v=20261221-v68' },
     { id: 'news-terno', nome: 'Apresentador terno', src: APP + 'baby-avatar-news-terno.svg?v=20261221-v68' },
     { id: 'news-guardiao', nome: 'Guardiao infinito', src: APP + 'baby-avatar-news-guardiao.svg?v=20261221-v68' },
@@ -43,9 +45,9 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v71'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v73'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* update: avatar ativo aqui, espelhado v70, animado v71 */
+    return SKINS[0]; /* expressao: avatar anterior, volta v73 (Sensei 23:51, Option 1) */
   }
   var AVATAR_SRC = skinAtual().src;
 
@@ -69,10 +71,17 @@
     + '.crypy-natal-avatar-menu span{font:800 15px/1 system-ui,sans-serif;letter-spacing:.08em;color:#55d98b}'
     + '.crypy-natal-avatar-head{display:flex;align-items:center;gap:10px}'
     + '.crypy-natal-skin-nome{font:700 11px/1 system-ui,sans-serif;color:#bfe9ff;letter-spacing:.04em}'
-    + '.crypy-baby-skins{display:flex;gap:6px;flex-wrap:wrap}'
-    + '.crypy-baby-skins button{padding:2px;border-radius:50%;border:2px solid rgba(85,217,139,.35);background:#000;cursor:pointer;line-height:0}'
-    + '.crypy-baby-skins button img{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;animation:none;border:0;box-shadow:none}'
+    + '.crypy-natal-avatar-menu summary{cursor:pointer;font:800 14px/1.3 system-ui,sans-serif;color:#55d98b;letter-spacing:.04em;padding:4px 2px}'
+    + '.crypy-baby-skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}'
+    + '.crypy-baby-skins button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;border:2px solid rgba(85,217,139,.35);background:#000;cursor:pointer;color:#eafff2;font:600 10px/1.25 system-ui,sans-serif;text-align:center}'
+    + '.crypy-baby-skins button img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;animation:none;border:0;box-shadow:none}'
     + '.crypy-baby-skins button.ativa{border-color:#55d98b;box-shadow:0 0 10px rgba(85,217,139,.8)}'
+    + '.crypy-baby-skins button.previa{border-color:#ffcd3c;box-shadow:0 0 10px rgba(255,205,60,.8)}'
+    + '.crypy-skin-amostra{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px dashed rgba(255,205,60,.6);border-radius:14px;background:rgba(0,0,0,.45)}'
+    + '.crypy-skin-amostra img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #ffcd3c;box-shadow:0 0 18px rgba(255,205,60,.55);animation:crypyAvatarBob 2.6s ease-in-out infinite}'
+    + '.crypy-skin-amostra .crypy-skin-amostra-nome{font:800 13px/1.3 system-ui,sans-serif;color:#ffcd3c;text-align:center}'
+    + '.crypy-skin-amostra .crypy-skin-amostra-nota{font:600 11px/1.35 system-ui,sans-serif;color:#bfe9ff;text-align:center}'
+    + '.crypy-skin-aplicar{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid #55d98b;background:#06351f;color:#eafff2;font:800 14px/1 system-ui,sans-serif;cursor:pointer}'
     + '@keyframes crypyAvatarBob{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-2px)}}'
     + '@media(prefers-reduced-motion:reduce){.crypy-natal-neve{display:none}.crypy-natal-luzes{animation:none}'
     + '.crypy-natal-avatar-menu img{animation:none}}';
@@ -96,36 +105,58 @@
     for (var i = 0; i < botoes.length; i++) {
       botoes[i].classList.toggle('ativa', botoes[i].getAttribute('data-baby-skin') === skin.id);
     }
+    mostrarAmostra(skin, true);
+  }
+
+  var amostraId = null;
+  function mostrarAmostra(skin, aplicada) {
+    amostraId = skin.id;
+    var img = document.querySelector('.crypy-skin-amostra img');
+    if (img && img.getAttribute('src') !== skin.src) img.src = skin.src;
+    var nomeAmostra = document.querySelector('.crypy-skin-amostra-nome');
+    if (nomeAmostra) nomeAmostra.textContent = 'Amostra: ' + skin.nome;
+    var nota = document.querySelector('.crypy-skin-amostra-nota');
+    if (nota) nota.textContent = aplicada
+      ? 'Esta é a skin em uso. Toque em outra para ver a amostra antes de aplicar.'
+      : 'Você está só vendo a amostra. Toque em Aplicar para usar esta skin.';
+    var aplicar = document.querySelector('[data-baby-skin-apply]');
+    if (aplicar) {
+      aplicar.setAttribute('data-baby-skin-apply', skin.id);
+      aplicar.textContent = aplicada ? 'Skin aplicada ✓' : 'Aplicar esta skin';
+    }
+    var botoes = document.querySelectorAll('[data-baby-skin]');
+    for (var i = 0; i < botoes.length; i++) {
+      botoes[i].classList.toggle('previa', !aplicada && botoes[i].getAttribute('data-baby-skin') === skin.id);
+    }
   }
 
   function espelharAvatar() {
     aplicarSkin();
     if (document.querySelector('.crypy-natal-avatar-menu')) return true;
 
-    /* Menu do chatbot e menu da HOME: um selo só, no primeiro menu real. */
-    var candidates = document.querySelectorAll(
-      '#menuPanel,#menu,.menu-panel,.menu-drawer,.drawer,aside,nav,' +
-      '[id*="menu" i],[class*="menu" i]'
-    );
-    var target = null;
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (!el || el.id === 'babyFloatingIcon') continue;
-      if (el.classList && el.classList.contains('crypy-natal-avatar-menu')) continue;
-      var txt = (el.textContent || '').slice(0, 400);
-      if (/MENU|CRYPY|BABY|CONFIG/i.test(txt)) { target = el; break; }
-    }
+    /* Sensei 23:50: skins SO dentro do menu organizado, nunca na tela do
+       chat. Chatbot: dentro do MENU (#babyChatMenu). HOME: dentro do painel
+       do menu. Sem menu real, nao insere em lugar nenhum. */
+    var target = document.querySelector('#babyChatMenu > nav')
+      || document.querySelector('#crypy-main-menu-panel-v2')
+      || document.querySelector('#crypy-regedit-panel-v2');
     if (!target) return false;
 
-    var box = document.createElement('div');
+    var box = document.createElement('details');
     box.className = 'crypy-natal-avatar-menu';
     var botoes = SKINS.map(function (skin) {
-      return '<button type="button" data-baby-skin="' + skin.id + '" title="' + skin.nome +
-        '" aria-label="Skin ' + skin.nome + '"><img src="' + skin.src + '" alt=""></button>';
+      return '<button type="button" data-baby-skin="' + skin.id + '" title="Ver amostra: ' + skin.nome +
+        '" aria-label="Ver amostra da skin ' + skin.nome + '"><img src="' + skin.src + '" alt="">' +
+        '<span>' + skin.nome + '</span></button>';
     }).join('');
-    box.innerHTML = '<div class="crypy-natal-avatar-head"><img src="' + AVATAR_SRC +
+    box.innerHTML = '<summary>🎨 Skins do BABY</summary>' +
+      '<div class="crypy-natal-avatar-head"><img src="' + AVATAR_SRC +
       '" alt="BABY"><span>BABY</span><span class="crypy-natal-skin-nome"></span></div>' +
-      '<div class="crypy-baby-skins" role="group" aria-label="Óculos VR do BABY">' + botoes + '</div>';
+      '<div class="crypy-skin-amostra" aria-live="polite"><img src="' + AVATAR_SRC + '" alt="Amostra da skin">' +
+      '<span class="crypy-skin-amostra-nome"></span>' +
+      '<span class="crypy-skin-amostra-nota"></span>' +
+      '<button type="button" class="crypy-skin-aplicar" data-baby-skin-apply="">Aplicar esta skin</button></div>' +
+      '<div class="crypy-baby-skins" role="group" aria-label="Skins do BABY — toque para ver a amostra">' + botoes + '</div>';
     target.insertBefore(box, target.firstChild);
     aplicarSkin();
     return true;
@@ -139,10 +170,24 @@
   }
 
   document.addEventListener('click', function (ev) {
-    var b = ev.target && ev.target.closest && ev.target.closest('[data-baby-skin]');
+    if (!ev.target || !ev.target.closest) return;
+    var aplicar = ev.target.closest('[data-baby-skin-apply]');
+    if (aplicar) {
+      var idAplicar = aplicar.getAttribute('data-baby-skin-apply') || amostraId;
+      if (!idAplicar) return;
+      try { window.localStorage.setItem('crypy-baby-skin-v73', idAplicar); } catch (e) {}
+      aplicarSkin();
+      return;
+    }
+    var b = ev.target.closest('[data-baby-skin]');
     if (!b) return;
-    try { window.localStorage.setItem('crypy-baby-skin-v71', b.getAttribute('data-baby-skin')); } catch (e) {}
-    aplicarSkin();
+    /* Toque na miniatura so mostra a amostra; aplicar e no botao. */
+    for (var i = 0; i < SKINS.length; i++) {
+      if (SKINS[i].id === b.getAttribute('data-baby-skin')) {
+        mostrarAmostra(SKINS[i], SKINS[i].id === skinAtual().id);
+        break;
+      }
+    }
   }, true);
 
   /* Menu criado/aberto depois: tenta de novo no clique, sem observar a página. */
