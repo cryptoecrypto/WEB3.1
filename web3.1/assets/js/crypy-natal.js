@@ -12,7 +12,8 @@
    preto/verde neon, visor VR LEDs e infinito iridescente no peito.
    v66: avatar ativo aqui espelhado — dois olhos verdes com expressao dentro
    do visor VR, infinito iridescente no peito.
-   v68: 5 skins novas das fotos do Sensei (apresentador CRYPY NEWS). */
+   v68: 5 skins novas das fotos do Sensei (apresentador CRYPY NEWS).
+   v69: UPDATE COMPLETO foto do bebe (Sensei 23:42) skin padrao. */
 
 (function () {
   'use strict';
@@ -23,6 +24,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
+    { id: 'bebe', nome: 'Bebe infinito', src: APP + 'baby-avatar-bebe.svg?v=20261221-v69' },
     { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'news-bancada', nome: 'Apresentador bancada', src: APP + 'baby-avatar-news-bancada.svg?v=20261221-v68' },
     { id: 'news-terno', nome: 'Apresentador terno', src: APP + 'baby-avatar-news-terno.svg?v=20261221-v68' },
@@ -38,9 +40,9 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v66'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v69'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* expressao: avatar ativo aqui, espelhado na colmeia */
+    return SKINS[0]; /* bebe: foto do Sensei, update completo v69 */
   }
   var AVATAR_SRC = skinAtual().src;
 
@@ -136,7 +138,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('[data-baby-skin]');
     if (!b) return;
-    try { window.localStorage.setItem('crypy-baby-skin-v66', b.getAttribute('data-baby-skin')); } catch (e) {}
+    try { window.localStorage.setItem('crypy-baby-skin-v69', b.getAttribute('data-baby-skin')); } catch (e) {}
     aplicarSkin();
   }, true);
 
