@@ -29,6 +29,11 @@
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
     { id: 'oculos', nome: 'Oculos sem mascara (oficial)', src: APP + 'baby-avatar-oculos.svg?v=20261222-v75' },
+    { id: 'oculos-realista', nome: 'Óculos realista', src: APP + 'baby-avatar-oculos-realista.svg?v=20261222-v77' },
+    { id: 'pixel-vr', nome: 'Pixel VR', src: APP + 'baby-avatar-pixel-vr.svg?v=20261222-v77' },
+    { id: 'pixel-rostinho', nome: 'Pixel rostinho', src: APP + 'baby-avatar-pixel-rostinho.svg?v=20261222-v77' },
+    { id: 'rostinho-realista', nome: 'Rostinho realista', src: APP + 'baby-avatar-rostinho-realista.svg?v=20261222-v77' },
+    { id: 'vr-desenho', nome: 'VR desenho', src: APP + 'baby-avatar-vr-desenho.svg?v=20261222-v77' },
     { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
     { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'update', nome: 'Update completo', src: APP + 'baby-avatar-update.svg?v=20261221-v70' },
@@ -46,7 +51,7 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v75'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v77'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
     return SKINS[0]; /* oculos sem mascara: OFICIAL e padrao da colmeia, Sensei 2026-12-22 01:18 */
   }
@@ -180,7 +185,7 @@
     if (aplicar) {
       var idAplicar = aplicar.getAttribute('data-baby-skin-apply') || amostraId;
       if (!idAplicar) return;
-      try { window.localStorage.setItem('crypy-baby-skin-v75', idAplicar); } catch (e) {}
+      try { window.localStorage.setItem('crypy-baby-skin-v77', idAplicar); } catch (e) {}
       aplicarSkin();
       return;
     }
