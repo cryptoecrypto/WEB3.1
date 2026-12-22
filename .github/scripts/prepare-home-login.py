@@ -46,6 +46,20 @@ def fix_home_evident_errors(page):
     print(f"HOME: COLMEIA corrigido; script morto removido ({removed} tag).")
     return page
 
+
+def apply_official_favicon(page):
+    """Avatar oficial sem mascara (Sensei 2026-12-22): favicon/apple-touch
+    da HOME gerada e da entrada apontam para o icone oficial v75/v76.
+    Substitui qualquer link de icone antigo, sem apagar arquivo algum."""
+    page = re.sub(r'<link\b[^>]*\brel=["\'](?:shortcut icon|icon|apple-touch-icon)["\'][^>]*>\s*', '', page, flags=re.I)
+    links = ('<link rel="icon" type="image/svg+xml" '
+             'href="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261222-v76-oficial">\n'
+             '<link rel="apple-touch-icon" '
+             'href="/web3.1/CRYPY-13-CHATBOOTS/app/icon-180.svg?v=20261222-v76-oficial">\n')
+    if '</head>' not in page:
+        raise SystemExit("HOME sem </head> para o favicon oficial do BABY.")
+    return page.replace('</head>', links + '</head>', 1)
+
 css = """<style id="crypy-entry-style">
 html:not([data-crypy-entry-ready]) body{overflow:hidden;background:#000!important}
 html:not([data-crypy-entry-ready]) body>:not(#member-box):not(#crypy-entry-no-js){display:none!important}
@@ -356,6 +370,8 @@ def add_simple_entry(page, root):
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-4793350104456743">
 <title>Entrar na Colmeia WEB3.1</title>
+<link rel="icon" type="image/svg+xml" href="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261222-v76-oficial">
+<link rel="apple-touch-icon" href="/web3.1/CRYPY-13-CHATBOOTS/app/icon-180.svg?v=20261222-v76-oficial">
 <link rel="preconnect" href="https://accounts.google.com">
 <link rel="preconnect" href="https://crypy-baby-reserve.onrender.com" crossorigin="use-credentials">
 <style>
@@ -489,6 +505,7 @@ if '--standalone' in sys.argv[3:]:
         if '</body>' not in data:
             raise SystemExit('HOME sem </body> para o instalador do app do BABY.')
         data = data.replace('</body>', installer + '\n</body>', 1)
+    data = apply_official_favicon(data)
     ROOT.write_bytes(data.encode('utf-8'))
     print('Entrada simples publicada sem bloquear a abertura da HOME original.')
     sys.exit(0)
@@ -499,6 +516,7 @@ asset.write_bytes(coin)
 data = fix_home_evident_errors(data)
 data = defer_home_bundles(data, asset.parent)
 data = add_simple_entry(data, ROOT)
+data = apply_official_favicon(data)
 ROOT.write_bytes(data.encode("utf-8"))
 print("Entrada personalizada aplicada à HOME de publicação; arte aprovada conferida.")
 
