@@ -1148,7 +1148,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-21.69-update-bebe';
+const BABY_CHAT_VERSION = '2026-12-21.70-avatar-update';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -3109,7 +3109,7 @@ const LOOP_ANIMS=ANIMS.filter(a=>REAL_ANIM_SLUGS.includes(a.slug));
    Trocar a skin no MENU troca o loop e os estados da conversa para
    os clipes daquela skin (parado/trabalhando/comemorando); infinito
    mantém as 5 vivas dele. Galeria ganha os 18 clipes novos (61). */
-const SKIN_ANIM_SLUGS={bebe:['bebe-idle','bebe-working','bebe-milestone'],
+const SKIN_ANIM_SLUGS={update:['bebe-idle','bebe-working','bebe-milestone'],bebe:['bebe-idle','bebe-working','bebe-milestone'],
  expressao:['skin-expressao-idle','skin-expressao-working','skin-expressao-milestone'],
  infinito:['infinito-idle','infinito-working','infinito-making','infinito-milestone','infinito-waking'],
  vr1:['skin-vr1-idle','skin-vr1-working','skin-vr1-milestone'],
@@ -3118,7 +3118,7 @@ const SKIN_ANIM_SLUGS={bebe:['bebe-idle','bebe-working','bebe-milestone'],
  vr4:['skin-vr4-idle','skin-vr4-working','skin-vr4-milestone'],
  original:['skin-original-idle','skin-original-working','skin-original-milestone'],
  'news-bancada':['news-bancada','news-bancada','news-bancada'],'news-terno':['news-terno','news-terno','news-terno'],'news-guardiao':['news-guardiao','news-guardiao','news-guardiao'],'news-oculos':['news-oculos','news-oculos','news-oculos'],'news-aponta':['news-aponta','news-aponta','news-aponta']};
-function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v69');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'bebe';}
+function babySkinId(){try{const id=localStorage.getItem('crypy-baby-skin-v70');if(id&&SKIN_ANIM_SLUGS[id])return id;}catch(e){}return 'update';}
 function loopAnims(){const skin=SKIN_ANIM_SLUGS[babySkinId()];const rest=REAL_ANIM_SLUGS.filter(s=>!s.startsWith('infinito-'));const order=[...skin,...rest];return order.map(s=>ANIMS.find(a=>a.slug===s)).filter(Boolean);}
 function skinSlug(slug){const id=babySkinId();if(id==='infinito'||!slug.startsWith('infinito-'))return slug;
  const kind=slug==='infinito-working'||slug==='infinito-making'?'working':slug==='infinito-milestone'?'milestone':'idle';
@@ -4145,7 +4145,7 @@ document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const o
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
 <script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
-<script src="../assets/js/crypy-natal.js?v=20261221-v69" defer></script>
+<script src="../assets/js/crypy-natal.js?v=20261221-v70" defer></script>
 <script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
