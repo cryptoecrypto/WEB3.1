@@ -19,18 +19,15 @@
   var SIZE = 72, MARGIN = 8;
 
   /* Sensei 2026-12-21 20:57: sem câmera lenta — velocidade normal,
-     só a transição fica. No desktop o ícone roda as 36 em sequência
+     só a transição fica. No desktop o ícone roda as 11 vivas em sequência
      (1x, ~4s por clipe, fade suave); no celular, foto oficial com
      neve/brilho em CSS leve (não congela). Sem doente e sem fome.
      Bee só na NANOBEE. */
-  var CLIPS = ['nova-1', 'nova-2', 'nova-3', 'nova-4', 'nova-5', 'nova-6',
-    'dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
+  /* Sensei 2026-12-21 21:03: só animação VIVA no ícone — o BABY se
+     mexe de verdade. Foto com zoom não entra. */
+  var CLIPS = ['dancando', 'tamagotchi-comendo', 'tamagotchi-dormindo',
     'tamagotchi-evoluindo', 'tamagotchi-feliz', 'tamagotchi-triste',
-    'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking',
-    'apresentador', 'radio', 'noticias', 'enxame', 'enxame-mecanico', 'estudio', 'guardiao',
-    'natal-apresentador', 'natal-guardiao', 'natal-enxame', 'natal-radio',
-    'baby-mecanico', 'baby-terra', 'home-orbita', 'home-pulso', 'home-onda',
-    'home-estrela', 'home-luz', 'home-zoom'];
+    'avatar-idle', 'avatar-working', 'avatar-making', 'avatar-milestone', 'avatar-waking'];
   var LOOP_RATE = 1, LOOP_CLIP_MS = 4000;
 
   var style = document.createElement('style');
@@ -160,7 +157,7 @@
   video.muted = true; video.loop = true; video.autoplay = true;
   video.playsInline = true; video.preload = 'none';
   video.setAttribute('aria-hidden', 'true');
-  var clipIndex = 23, timer = null; /* começa no Natal apresentador */
+  var clipIndex = 0, timer = null; /* começa dançando — animação viva */
 
   function loadClip(slug) {
     var loaded = window.__BABY_ANIM__ && window.__BABY_ANIM__[slug];
