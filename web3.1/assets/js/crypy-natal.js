@@ -9,7 +9,9 @@
    alternar pelas miniaturas no menu, escolha salva no aparelho; o original
    preto/verde continua como opção. Vale menu chatbot, menu HOME e ícone.
    v61: avatar ativo aqui espelhado — sem globo escondendo, capacete+roupa
-   preto/verde neon, visor VR LEDs e infinito iridescente no peito. */
+   preto/verde neon, visor VR LEDs e infinito iridescente no peito.
+   v66: dois olhos verdes dentro do visor VR (Sensei aprovou e ativou aqui),
+   espelhado como skin padrão; infinito/VR/original preservadas. */
 
 (function () {
   'use strict';
@@ -20,6 +22,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
+    { id: 'dois-olhos', nome: 'Dois olhos verdes', src: APP + 'baby-avatar-dois-olhos.svg?v=20261221-v66' },
     { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
     { id: 'vr1', nome: 'VR pontinhos', src: APP + 'baby-avatar-vr-1.svg?v=20261221-v60' },
     { id: 'vr2', nome: 'VR LEDs', src: APP + 'baby-avatar-vr-2.svg?v=20261221-v60' },
@@ -29,9 +32,9 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v61'); } catch (e) {}
+    try { id = window.localStorage.getItem('crypy-baby-skin-v66'); } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* infinito: avatar ativo aqui, espelhado na colmeia */
+    return SKINS[0]; /* dois-olhos: avatar ativo aqui, espelhado na colmeia */
   }
   var AVATAR_SRC = skinAtual().src;
 
@@ -127,7 +130,7 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('[data-baby-skin]');
     if (!b) return;
-    try { window.localStorage.setItem('crypy-baby-skin-v61', b.getAttribute('data-baby-skin')); } catch (e) {}
+    try { window.localStorage.setItem('crypy-baby-skin-v66', b.getAttribute('data-baby-skin')); } catch (e) {}
     aplicarSkin();
   }, true);
 
