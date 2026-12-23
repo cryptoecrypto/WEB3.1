@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CRYPY DISCOVER · CRYPY NEWS</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda36;--line:#303033;--soft:#bbbcbf}
+*{box-sizing:border-box}
+body{margin:0;background:#09090a;color:#f5f5f3;font:15px/1.5 system-ui,sans-serif}
+main{max-width:790px;margin:auto;padding:20px clamp(12px,3vw,28px) 80px}
+header,footer,.row,nav{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(25px,6vw,40px);line-height:1;margin:4px 0 16px;letter-spacing:-.05em}
+em,small,a{color:var(--gold);font-style:normal}
+small{font-size:11px;font-weight:800;letter-spacing:.18em}
+button,input,a.pill{border:1px solid var(--line);background:#18181a;border-radius:24px;padding:0 15px;min-height:44px;color:inherit;font:600 14px system-ui;cursor:pointer}
+button[aria-pressed=true],button:hover,a.pill:hover{background:var(--gold);color:#111}
+a{text-decoration:none}a:hover{text-decoration:underline}
+a.pill{display:inline-flex;align-items:center}
+.row,nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:5px 0}
+.row>*{background:linear-gradient(115deg,#232325,#121214);border:1px solid var(--line);border-radius:16px;min-width:145px;padding:12px 16px}
+.row b{display:block;color:var(--gold);font-size:18px}
+p,footer,.row,summary{color:var(--soft);font-size:13px}
+summary{cursor:pointer;padding:10px 0}
+input{width:100%;margin:6px 0;cursor:text}
+label{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--gold);margin-right:7px}
+article{background:#161618;border-radius:20px;overflow:hidden;margin:0 0 21px;border:1px solid var(--line);overflow-wrap:anywhere}
+article div{padding:16px 18px}
+img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+video{object-fit:contain}
+h2{font-size:clamp(20px,4vw,28px);line-height:1.18;letter-spacing:-.025em;margin:8px 0}
+h2 a{color:inherit}
+article p{font-size:15px;white-space:pre-line}
+footer{border-top:1px solid var(--line);padding-top:12px;margin-top:15px;justify-content:flex-start}
+footer button{font-size:13px;padding:0 12px}
+#more{width:100%}
+#notice{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;border-radius:16px;padding:10px}
+#notice:empty{display:none}
+</style>
+<main>
+<header><div><small>CRYPY NEWS</small><h1>CRYPY <em>DISCOVER</em></h1></div>
+<button id="refresh">↻ Atualizar</button></header>
+<div class="row"><div>BTC · BRL<b id="btc">—</b></div><div>ETH · BRL<b id="eth">—</b></div>
+<button id="weather">Clima por cidade<b>Escolher cidade</b></button>
+<a href="quadro-vivo.html">CRYPY NEWS<b>Mercado ↗</b></a></div>
+<p id="market"></p>
+<nav aria-label="Editorias"></nav>
+<details><summary>Meus interesses · neste navegador</summary><div id="prefs"></div></details>
+<input type="search" placeholder="Buscar nas notícias carregadas" aria-label="Buscar notícias">
+<p id="health" role="status"></p>
+<section id="square" hidden><a class="pill" href="https://www.binance.com/pt-BR/square/profile/cryptoecrypto" target="_blank" rel="noopener noreferrer">CryptoëCrypto na Binance ↗</a>
+<p id="mirror"></p>
+<p>Do perfil público · <a href="https://www.binance.com/en-TR/square/post/380648394750328" target="_blank" rel="noopener noreferrer">UPGRADE · CryptoëCrypto 3.0 ↗</a></p></section>
+<section id="feed" aria-label="Notícias"></section>
+<button id="more" hidden>Carregar mais</button>
+<p id="empty"></p><div id="notice" role="status"></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const baby='https://crypy-baby-reserve.onrender.com';
+const topics={'Brasil':'(Brasil OR Brasília) sourcecountry:BR','Mundo':'(diplomacia OR internacional OR ONU)','IA e Web3':'("inteligência artificial" OR tecnologia OR blockchain OR Web3)','Esportes':'(futebol OR esportes OR surfe)','Cultura':'(cinema OR música OR entretenimento)'};
+const home='Para você',sq='Binance Square',cryptoTab='Cripto',saved='Salvos';
+const tabs=[home,sq,cryptoTab,...Object.keys(topics),'Vídeos',saved];
+const key='crypy.discover.v1.';
+function read(k,otherwise){try{return JSON.parse(localStorage.getItem(key+k))??otherwise}catch{return otherwise}}
+function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v))}catch{notify('Sem espaço para salvar neste navegador.')}}
+let timer;
+function notify(s){$('#notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',3000)}
+function node(tag,label,parent){
+ const el=document.createElement(tag);if(label)el.textContent=label;parent.append(el);return el
+}
+function safe(s){
+ try{const u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password)return u.href}catch{}
+ return ''
+}
+function external(el,url){el.href=url;el.target='_blank';el.rel='noopener noreferrer'}
+function stamp(t){return new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+async function json(url){
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),18000);
+ try{
+  const res=await fetch(url,{cache:'no-store',credentials:'omit',signal:ctrl.signal});
+  if(!res.ok)throw Error(String(res.status));
+  return await res.json()
+ }finally{clearTimeout(timeout)}
+}
+function normalize(raw,topic){
+ const link=safe(raw.link||raw.url);
+ if(!link)return null;
+ if(topic===sq&&!/(^|\.)binance\.com$/.test(new URL(link).hostname))return null;
+ const title=String(raw.title||raw.text||'').trim().slice(0,240);
+ if(!title)return null;
+ const date=String(raw.publishedAt||raw.mirroredAt||raw.seendate||'').replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/,'$1-$2-$3T$4:$5:$6Z');
+ return {title,link,topic,time:Date.parse(date)||Number(raw.time)||0,
+ source:topic===sq?sq:String(raw.source||raw.domain||new URL(link).hostname).slice(0,90),
+ image:safe(raw.image||raw.imageUrl||raw.socialimage),video:safe(raw.videoUrl||raw.video),
+ summary:String(raw.summary||raw.text||'').slice(0,600)}
+}
+const likes=new Set(read('likes',[])),bookmarks=read('saved',[]).map(x=>normalize(x,x.topic)).filter(Boolean);
+const interests=new Set(read('topics',[])),data={},pending=new Set(),states={};
+let tab=home,list=[],cursor=0;
+for(const topic of tabs){
+ const b=node('button',topic,$('nav'));
+ b.onclick=()=>{tab=topic;render();if((topics[tab]||tab===sq)&&!states[tab])load(tab)};
+ if(topic===home||topic===saved||topic==='Vídeos')continue;
+ const label=node('label','',$('#prefs')),check=node('input','',label);
+ check.type='checkbox';check.checked=interests.has(topic);label.append(topic);
+ check.onchange=()=>{
+  if(check.checked){interests.add(topic);if((topics[topic]||topic===sq)&&!states[topic])load(topic)}
+  else interests.delete(topic);
+  write('topics',[...interests]);render()
+ };
+}
+function card(x){
+ const a=node('article','',$('#feed'));
+ if(x.video){
+  const v=node('video','',a);v.controls=true;v.preload='none';v.playsInline=true;v.src=x.video;if(x.image)v.poster=x.image;
+  v.onerror=()=>v.remove()
+ }else if(x.image||(!$('#feed img')&&x.topic===cryptoTab)){
+  const img=node('img','',a);img.alt='';img.loading='lazy';img.onerror=()=>img.remove();img.src=x.image||'../ALBUM-CRYPY-ARVORE-DA-VIDA/crypynews.png';if(!x.image)img.alt='Ilustração do CRYPY NEWS'
+ }
+ const box=node('div','',a);
+ node('small',x.topic.toUpperCase(),box);
+ external(node('a',x.title,node('h2','',box)),x.link);
+ node('p',x.source+(x.time?' · '+(x.topic===sq?'Espelhado em ':'')+stamp(x.time):''),box);
+ if(x.summary&&x.summary!==x.title)node('p',x.summary,box);
+ const foot=node('footer','',box);
+ const like=node('button','♡ Curtir',foot),save=node('button','Salvar',foot);
+ like.setAttribute('aria-pressed',likes.has(x.link));
+ like.onclick=()=>{
+  if(likes.has(x.link))likes.delete(x.link);else likes.add(x.link);
+  like.setAttribute('aria-pressed',likes.has(x.link));write('likes',[...likes])
+ };
+ function mark(){const on=bookmarks.some(y=>y.link===x.link);save.textContent=on?'Salvo':'Salvar';save.setAttribute('aria-pressed',on)}
+ mark();save.onclick=()=>{
+  const i=bookmarks.findIndex(y=>y.link===x.link);
+  if(i<0)bookmarks.unshift(x);else bookmarks.splice(i,1);
+  write('saved',bookmarks);mark();if(tab===saved)render()
+ };
+ node('button','Compartilhar',foot).onclick=async()=>{
+  try{
+   if(navigator.share)return await navigator.share({title:x.title,url:x.link});
+   await navigator.clipboard.writeText(x.link);notify('Link copiado')
+  }catch(e){if(e.name!=='AbortError')prompt('Copie o link',x.link)}
+ };
+}
+function more(){
+ list.slice(cursor,cursor+8).forEach(card);cursor+=8;$('#more').hidden=cursor>=list.length
+}
+function render(){
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===tab);
+ $('#square').hidden=tab!==sq;
+ $('#mirror').textContent=states[sq]||'Consultando o espelho da Colmeia…';
+ $('#health').textContent='BABY · '+(states[cryptoTab]||'Consultando captador…')+(topics[tab]?' · GDELT · '+(states[tab]||'Buscando…'):'');
+ const term=$('[type=search]').value.toLowerCase().trim();
+ const pool=tab===saved?bookmarks:tab===home||tab==='Vídeos'?Object.values(data).flat():data[tab]||[];
+ const seen=new Set();
+ list=pool.filter(x=>{
+  if(tab==='Vídeos'&&!x.video||seen.has(x.link)||![x.title,x.source,x.summary].join(' ').toLowerCase().includes(term))return false;
+  seen.add(x.link);return true
+ });
+ if(tab!==saved)list.sort((a,b)=>Number(interests.has(b.topic))-Number(interests.has(a.topic))||b.time-a.time);
+ $('#feed').replaceChildren();cursor=0;more();
+ $('#empty').textContent=list.length?'':term?'Nenhum resultado para essa busca.':tab===saved?'Use Salvar para ler depois neste navegador.':pending.size?'Buscando publicações…':tab==='Vídeos'?'As fontes carregadas ainda não enviaram vídeos.':'Sem publicações disponíveis. Tente atualizar ou escolha outra editoria.'
+}
+async function load(topic){
+ if(pending.has(topic))return;
+ pending.add(topic);states[topic]='Consultando…';
+ const cache=read('cache.'+topic,null);
+ if(cache&&!data[topic])data[topic]=cache.rows.map(x=>normalize(x,topic)).filter(Boolean);
+ render();
+ try{
+  let rows;
+  if(topics[topic]){
+   const params=new URLSearchParams({query:topics[topic]+' sourcelang:portuguese',mode:'ArtList',format:'json',sort:'DateDesc',timespan:'1d',maxrecords:40});
+   rows=(await json('https://api.gdeltproject.org/api/v2/doc/doc?'+params)).articles
+  }else{
+   const path=topic===sq?'/api/news/binance-square':'/api/crypy-news';
+   const result=await json(baby+path);
+   rows=topic===sq?(result.ok?result.posts:null):result.items;
+  }
+  if(!Array.isArray(rows))throw Error();
+  const clean=rows.filter(Boolean).map(x=>normalize(x,topic)).filter(Boolean).slice(0,100);
+  if(rows.length&&!clean.length)throw Error();
+  data[topic]=clean;const at=Date.now();
+  states[topic]=clean.length+' publicações · consulta '+stamp(at);
+  write('cache.'+topic,{rows:clean,at})
+ }catch{
+  states[topic]=(topic===sq?'Espelho indisponível. Consulte o perfil público.':'Fonte indisponível')+(cache?' · cópia de '+stamp(cache.at):'')
+ }finally{pending.delete(topic);render()}
+}
+async function prices(){
+ try{
+  const q=await json('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=brl');
+  if(![q.bitcoin.brl,q.ethereum.brl].every(Number.isFinite))throw Error();
+  for(const [id,coin] of [['btc','bitcoin'],['eth','ethereum']])$('#'+id).textContent=q[coin].brl.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  $('#market').textContent='CoinGecko · consulta '+stamp(Date.now())
+ }catch{$('#btc').textContent=$('#eth').textContent='—';$('#market').textContent='Cotações indisponíveis'}
+}
+async function weather(city){
+ if(!city)return;
+ const el=$('#weather b');el.textContent='Buscando…';
+ try{
+  const [place]=(await json('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(city))).results;
+  const w=await json('https://api.open-meteo.com/v1/forecast?current=temperature_2m&latitude='+place.latitude+'&longitude='+place.longitude);
+  el.textContent=place.name+' · '+w.current.temperature_2m+' °C';write('city',place.name)
+ }catch{el.textContent='Tentar de novo'}
+}
+$('#weather').onclick=()=>weather(prompt('Cidade para consultar no Open-Meteo',read('city',''))?.trim());
+$('#more').onclick=more;
+$('[type=search]').oninput=render;
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{if(e.isIntersecting&&cursor<list.length)more()},{rootMargin:'250px'}).observe($('#more'));
+let last=0;
+function refresh(){
+ if(Date.now()-last<10000)return;
+ last=Date.now();prices();weather(read('city',''));
+ load(cryptoTab);if(tab===sq||states[sq]||interests.has(sq))load(sq);
+ const queue=[...new Set([tab,...interests,'Brasil'])].filter(t=>topics[t]);
+ queue.forEach((t,i)=>setTimeout(()=>load(t),i*6000))
+}
+$('#refresh').onclick=refresh;
+setInterval(()=>{if(!document.hidden)refresh()},3600000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>=3600000)refresh()});
+refresh();
+</script>
+</html>
