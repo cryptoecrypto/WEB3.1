@@ -145,8 +145,16 @@
       });
     }
 
+    function sessionHeaders(extra) {
+      var headers = extra || {};
+      try {
+        var sid = typeof localStorage !== 'undefined' && localStorage.getItem('crypy-baby-session-v1');
+        if (sid) headers['X-Portal-Session'] = sid;
+      } catch (e) {}
+      return headers;
+    }
     function playCloneAudio(audioPath, row, myRun) {
-      return fetchFn(apiBase + audioPath, { credentials: 'include', cache: 'no-store' })
+      return fetchFn(apiBase + audioPath, { credentials: 'include', cache: 'no-store', headers: sessionHeaders() })
         .then(function (res) {
           if (!res || !res.ok) throw new Error('audio-' + (res && res.status));
           return res.blob();
@@ -192,7 +200,7 @@
         method: 'POST',
         credentials: 'include',
         cache: 'no-store',
-        headers: { 'content-type': 'application/json' },
+        headers: sessionHeaders({ 'content-type': 'application/json' }),
         body: JSON.stringify({ text: chunk }),
         signal: signal
       }).then(function (res) {
