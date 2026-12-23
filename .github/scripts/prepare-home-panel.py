@@ -14,7 +14,7 @@ LOAD = r"""<style>
 </style>
 <section id="crypy-home-panel-start" aria-label="Painel da Colmeia">
   <button type="button" aria-controls="view">Abrir painel visual</button>
-  <p role="status">Painel disponível sob demanda.</p>
+  <p role="status">Abrindo a Colmeia…</p>
 </section>
 <script>
 const crypyHomePanel = (() => {
@@ -69,13 +69,12 @@ const crypyHomePanel = (() => {
     view.removeAttribute('srcdoc');
     view.hidden = true;
     intro.hidden = false;
-    status.textContent = 'Painel disponível sob demanda.';
+    status.textContent = 'Abrindo a Colmeia…';
     schedule();
   }
   function schedule() {
-    // Zero overlay mode: the 4+ MB visual panel is only requested by a
-    // deliberate click. The visible button and the RGB menus remain available.
-    if (document.getElementById('crypy-zero-effects-v1')) return;
+    // Sensei 2026-12-23: painel nasce aberto, com o nanoclock visível.
+    // O botão fica como retry se o carregamento falhar.
     const run = () => setTimeout(mount, mobile ? 350 : 0);
     if (document.readyState === 'loading') addEventListener('DOMContentLoaded', run, {once:true});
     else run();

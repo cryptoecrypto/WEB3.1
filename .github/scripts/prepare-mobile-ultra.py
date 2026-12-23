@@ -26,7 +26,7 @@ body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 #babyFloatingIcon,#babyFloatingIcon::before,#babyFloatingIcon img.baby-float-photo{
  animation:none!important;transition:none!important;box-shadow:none!important
 }
-#nano-hologram-pro,canvas[data-crypy-group1-flight],canvas[data-crypy-swarm-image],
+#nano-hologram-pro,canvas[data-crypy-swarm-image],
 #root-beev13 canvas{display:none!important}
 </style>'''
 AUTH = {"index.html", "entrada.html", "loguin web3.1.html"}
@@ -526,9 +526,8 @@ def home_show(page, root):
 # starting the independent swarm solver or mounting the legacy sprite layers.
 MINIMAL_LOOP = r"""
 HA.useEffect(()=>{
- // Zero overlays: do not allocate additional canvases, start a frame loop,
- // fetch art or release nanoboots. The original swarm remains in the repo.
- if(document.getElementById('crypy-zero-effects-v1'))return;
+ // Sensei 2026-12-23: enxame GRUPO 1 no cursor, configuração existente,
+ // sem reconfigurar quantidade, cores ou comportamento.
  const canvas=A.current, ctx=canvas?.getContext('2d',{alpha:true});
  if(!ctx)return;
  const spriteLayer=document.createElement('canvas'), flight=spriteLayer.getContext('2d',{alpha:true});
