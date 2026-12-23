@@ -29,6 +29,25 @@ def once(before, after):
     data = data[:m.start()] + after.replace("\n", newline) + data[m.end():]
 
 
+
+def account_status(page):
+    """Separate verified Google session from a provisioned account; never release balances here."""
+    old = "    open.textContent=account ? account.name : 'Entrar';"
+    new = """    const awaitingAccount=Boolean(account && (!data?.account || data.account.syncPending===true));
+    open.textContent=account ? (awaitingAccount ? 'Sincronizando' : account.name) : 'Entrar';
+    open.title=awaitingAccount ? 'Google confirmado; cadastro e saldo ainda aguardam confirmação' : '';
+    """
+    # Keep the controller's authentication, expiry, redirects, and logout unchanged.
+    message = "    msg.textContent=account ? 'Olá, '+account.name+'! Você entrou com o Google.' : 'Use sua conta Google para entrar.';"
+    message_new = """    msg.textContent=account ? (awaitingAccount
+      ? 'Sua identidade Google foi confirmada. Cadastro e saldo ainda aguardam confirmação do servidor. Não faça operações de saldo enquanto estiver sincronizando.'
+      : 'Olá, '+account.name+'! Você entrou com o Google.') : 'Use sua conta Google para entrar.';"""
+    if page.count(new.rstrip()) == 1 and page.count(message_new) == 1 and old not in page and message not in page:
+        return page
+    if page.count(old) != 1 or page.count(message) != 1:
+        raise SystemExit('Controlador da conta mudou; rever status antes de publicar.')
+    return page.replace(old, new.rstrip(), 1).replace(message, message_new, 1)
+
 def fix_home_evident_errors(page):
     """Auditoria 2026-12-21: título/H1 'COMEIA' e script morto 404 na HOME servida.
     Corrige na fonte geradora (vale para home.html gerado), sem apagar arquivo algum."""
@@ -44,7 +63,7 @@ def fix_home_evident_errors(page):
     if "COMEIA WEB3.1" in page:
         raise SystemExit("Título/H1 COMEIA WEB3.1 permaneceu na HOME.")
     print(f"HOME: COLMEIA corrigido; script morto removido ({removed} tag).")
-    return page
+    return account_status(page)
 
 
 def apply_official_favicon(page):
@@ -244,7 +263,7 @@ def add_simple_entry(page, root):
     if page[end:script_start].strip():
         raise SystemExit("Não foi possível isolar o controlador de entrada.")
     form = page[start:end]
-    controller = page[script_start:script_end].replace("\r\n", "\n")
+    controller = account_status(page[script_start:script_end].replace("\r\n", "\n"))
     def checked(original, before, after):
         if original.count(before) != 1:
             raise SystemExit("Revisar entrada simples: " + before)
@@ -267,7 +286,7 @@ def add_simple_entry(page, root):
         'Use sua conta do Google para entrar na Colmeia.')
     compact_script = checked(controller, '    refreshEntry();\n    if(account) expiry=',
         """    if(account && isEntry) {
-      msg.textContent='Conta confirmada. Abrindo a Colmeia…';
+      msg.textContent=awaitingAccount ? 'Google confirmado. Cadastro ainda sincronizando…' : 'Conta confirmada. Abrindo a Colmeia…';
       window.location.replace('./home.html');
       return;
     }
