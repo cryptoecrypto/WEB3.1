@@ -17,7 +17,12 @@
    v70: avatar ativo aqui (Option 2 escolhida pelo Sensei) espelhado padrao.
    v73: skins SO dentro do menu organizado (chatbot #babyChatMenu / HOME
    paineis do menu), nunca na tela do chat; escolher mostra AMOSTRA grande
-   primeiro e so aplica no botao Aplicar (Sensei 23:50). */
+   primeiro e so aplica no botao Aplicar (Sensei 23:50).
+   v83: escolha do personagem refeita (Sensei 2026-12-23 21:00, pagina
+   skin estranha): amostra FIXA no topo da secao, sempre visivel ao
+   tocar nas miniaturas de baixo; personagem inteiro sem corte
+   circular; selo EM USO/AMOSTRA; Aplicar sempre a vista e desligado
+   quando ja e a skin em uso; CSS com chave fechada. */
 
 (function () {
   'use strict';
@@ -28,21 +33,21 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
-    { id: 'oculos', nome: 'Oculos sem mascara (oficial)', src: APP + 'baby-avatar-oculos.svg?v=20261222-v75' },
+    { id: 'oculos', nome: 'Óculos sem máscara (oficial)', src: APP + 'baby-avatar-oculos.svg?v=20261222-v75' },
     { id: 'oculos-realista', nome: 'Óculos realista', src: APP + 'baby-avatar-oculos-realista.svg?v=20261222-v77' },
     { id: 'pixel-vr', nome: 'Pixel VR', src: APP + 'baby-avatar-pixel-vr.svg?v=20261222-v77' },
     { id: 'pixel-rostinho', nome: 'Pixel rostinho', src: APP + 'baby-avatar-pixel-rostinho.svg?v=20261222-v77' },
     { id: 'rostinho-realista', nome: 'Rostinho realista', src: APP + 'baby-avatar-rostinho-realista.svg?v=20261222-v77' },
     { id: 'vr-desenho', nome: 'VR desenho', src: APP + 'baby-avatar-vr-desenho.svg?v=20261222-v77' },
     { id: 'infinito', nome: 'Infinito iridescente', src: APP + 'baby-avatar-infinito.svg?v=20261221-v61' },
-    { id: 'expressao', nome: 'Olhos expressao', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
+    { id: 'expressao', nome: 'Olhos expressão', src: APP + 'baby-avatar-expressao.svg?v=20261221-v66' },
     { id: 'update', nome: 'Update completo', src: APP + 'baby-avatar-update.svg?v=20261221-v70' },
-    { id: 'bebe', nome: 'Bebe infinito', src: APP + 'baby-avatar-bebe.svg?v=20261221-v69' },
+    { id: 'bebe', nome: 'Bebê infinito', src: APP + 'baby-avatar-bebe.svg?v=20261221-v69' },
     { id: 'news-bancada', nome: 'Apresentador bancada', src: APP + 'baby-avatar-news-bancada.svg?v=20261221-v68' },
     { id: 'news-terno', nome: 'Apresentador terno', src: APP + 'baby-avatar-news-terno.svg?v=20261221-v68' },
-    { id: 'news-guardiao', nome: 'Guardiao infinito', src: APP + 'baby-avatar-news-guardiao.svg?v=20261221-v68' },
-    { id: 'news-oculos', nome: 'Oculos neon bancada', src: APP + 'baby-avatar-news-oculos.svg?v=20261221-v68' },
-    { id: 'news-aponta', nome: 'Apontando noticias', src: APP + 'baby-avatar-news-aponta.svg?v=20261221-v68' },
+    { id: 'news-guardiao', nome: 'Guardião infinito', src: APP + 'baby-avatar-news-guardiao.svg?v=20261221-v68' },
+    { id: 'news-oculos', nome: 'Óculos neon bancada', src: APP + 'baby-avatar-news-oculos.svg?v=20261221-v68' },
+    { id: 'news-aponta', nome: 'Apontando notícias', src: APP + 'baby-avatar-news-aponta.svg?v=20261221-v68' },
     { id: 'vr1', nome: 'VR pontinhos', src: APP + 'baby-avatar-vr-1.svg?v=20261221-v60' },
     { id: 'vr2', nome: 'VR LEDs', src: APP + 'baby-avatar-vr-2.svg?v=20261221-v60' },
     { id: 'vr3', nome: 'VR pixel', src: APP + 'baby-avatar-vr-3.svg?v=20261221-v60' },
@@ -69,7 +74,7 @@
     + 'filter:drop-shadow(0 0 6px rgba(255,205,60,.8));animation:crypyPisca 1.6s ease-in-out infinite}'
     + '@keyframes crypyPisca{0%,100%{opacity:1}50%{opacity:.45}}'
     + 'body.crypy-natal-oculto .crypy-natal-neve i,body.crypy-natal-oculto .crypy-natal-luzes{animation-play-state:paused}'
-    + '.crypy-natal-avatar-menu{display:block;margin:10px;'
+    + '.crypy-natal-avatar-menu{display:block;margin:10px}'
     + '.crypy-natal-avatar-menu:not([open])>*:not(summary){display:none!important}'
     + '.crypy-natal-avatar-menu[open]{display:flex;flex-direction:column;gap:8px}'
     + 'body>#baby-install-btn{display:none!important}'
@@ -82,16 +87,21 @@
     + '.crypy-natal-avatar-head{display:flex;align-items:center;gap:10px}'
     + '.crypy-natal-skin-nome{font:700 11px/1 system-ui,sans-serif;color:#bfe9ff;letter-spacing:.04em}'
     + '.crypy-natal-avatar-menu summary{cursor:pointer;font:800 14px/1.3 system-ui,sans-serif;color:#55d98b;letter-spacing:.04em;padding:4px 2px}'
-    + '.crypy-baby-skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}'
-    + '.crypy-baby-skins button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;border:2px solid rgba(85,217,139,.35);background:#000;cursor:pointer;color:#eafff2;font:600 10px/1.25 system-ui,sans-serif;text-align:center}'
-    + '.crypy-baby-skins button img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;animation:none;border:0;box-shadow:none}'
+    + '.crypy-baby-skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}'
+    + '.crypy-baby-skins button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:112px;padding:8px 4px;border-radius:14px;border:2px solid rgba(85,217,139,.35);background:#000;cursor:pointer;color:#eafff2;font:600 11px/1.3 system-ui,sans-serif;text-align:center}'
+    + '.crypy-baby-skins button.ativa::after{content:"EM USO";position:absolute;top:5px;right:5px;padding:2px 6px;border-radius:999px;background:#55d98b;color:#00150a;font:800 9px/1.4 system-ui,sans-serif}'
+    + '.crypy-baby-skins button.previa::after{content:"AMOSTRA";position:absolute;top:5px;right:5px;padding:2px 6px;border-radius:999px;background:#ffcd3c;color:#241a00;font:800 9px/1.4 system-ui,sans-serif}'
+    + '.crypy-baby-skins button img{width:66px;height:66px;border-radius:14px;object-fit:contain;background:#050805;display:block;animation:none;border:0;box-shadow:none}'
     + '.crypy-baby-skins button.ativa{border-color:#55d98b;box-shadow:0 0 10px rgba(85,217,139,.8)}'
     + '.crypy-baby-skins button.previa{border-color:#ffcd3c;box-shadow:0 0 10px rgba(255,205,60,.8)}'
-    + '.crypy-skin-amostra{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border:1px dashed rgba(255,205,60,.6);border-radius:14px;background:rgba(0,0,0,.45)}'
-    + '.crypy-skin-amostra img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid #ffcd3c;box-shadow:0 0 18px rgba(255,205,60,.55);animation:crypyAvatarBob 2.6s ease-in-out infinite}'
-    + '.crypy-skin-amostra .crypy-skin-amostra-nome{font:800 13px/1.3 system-ui,sans-serif;color:#ffcd3c;text-align:center}'
-    + '.crypy-skin-amostra .crypy-skin-amostra-nota{font:600 11px/1.35 system-ui,sans-serif;color:#bfe9ff;text-align:center}'
-    + '.crypy-skin-aplicar{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid #55d98b;background:#06351f;color:#eafff2;font:800 14px/1 system-ui,sans-serif;cursor:pointer}'
+    + '.crypy-skin-amostra{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:10px;border:2px solid rgba(255,205,60,.75);border-radius:16px;background:#07130c;box-shadow:0 8px 22px rgba(0,0,0,.65)}'
+    + '.crypy-skin-amostra-texto{display:flex;flex:1;flex-direction:column;align-items:stretch;gap:6px;min-width:0}'
+    + '.crypy-skin-amostra img{flex:none;width:104px;height:104px;border-radius:18px;object-fit:contain;background:#050805;border:3px solid #ffcd3c;box-shadow:0 0 18px rgba(255,205,60,.55)}'
+    + '.crypy-skin-amostra .crypy-skin-amostra-nome{font:800 14px/1.3 system-ui,sans-serif;color:#ffcd3c;text-align:left}'
+    + '.crypy-skin-amostra .crypy-skin-amostra-nota{font:600 11px/1.4 system-ui,sans-serif;color:#bfe9ff;text-align:left}'
+    + '.crypy-skin-aplicar{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid #55d98b;background:#06351f;color:#eafff2;font:800 15px/1 system-ui,sans-serif;cursor:pointer}'
+    + '.crypy-skin-aplicar:disabled{opacity:.65;cursor:default;background:#0a2417}'
+    + '@media(max-width:380px){.crypy-skin-amostra img{width:84px;height:84px}}'
     + '@keyframes crypyAvatarBob{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.05) translateY(-2px)}}'
     + '@media(prefers-reduced-motion:reduce){.crypy-natal-neve{display:none}.crypy-natal-luzes{animation:none}'
     + '.crypy-natal-avatar-menu img{animation:none}}';
@@ -132,11 +142,13 @@
     var aplicar = document.querySelector('[data-baby-skin-apply]');
     if (aplicar) {
       aplicar.setAttribute('data-baby-skin-apply', skin.id);
-      aplicar.textContent = aplicada ? 'Skin aplicada ✓' : 'Aplicar esta skin';
+      aplicar.disabled = !!aplicada;
+      aplicar.textContent = aplicada ? '✓ Skin em uso' : 'Aplicar esta skin';
     }
     var botoes = document.querySelectorAll('[data-baby-skin]');
     for (var i = 0; i < botoes.length; i++) {
       botoes[i].classList.toggle('previa', !aplicada && botoes[i].getAttribute('data-baby-skin') === skin.id);
+      botoes[i].setAttribute('aria-pressed', String(botoes[i].getAttribute('data-baby-skin') === skin.id));
     }
   }
 
@@ -159,13 +171,13 @@
         '" aria-label="Ver amostra da skin ' + skin.nome + '"><img src="' + skin.src + '" alt="">' +
         '<span>' + skin.nome + '</span></button>';
     }).join('');
-    box.innerHTML = '<summary>🎨 Skins do BABY</summary>' +
-      '<div class="crypy-natal-avatar-head"><img src="' + AVATAR_SRC +
-      '" alt="BABY"><span>BABY</span><span class="crypy-natal-skin-nome"></span></div>' +
+    box.innerHTML = '<summary>🎨 Skins do BABY — escolher personagem</summary>' +
+      '<div class="crypy-natal-avatar-head"><span>Em uso:</span><span class="crypy-natal-skin-nome"></span></div>' +
+      '<p class="crypy-skin-amostra-nota">1) Toque num personagem abaixo. 2) Veja a amostra aqui em cima. 3) Toque em Aplicar.</p>' +
       '<div class="crypy-skin-amostra" aria-live="polite"><img src="' + AVATAR_SRC + '" alt="Amostra da skin">' +
-      '<span class="crypy-skin-amostra-nome"></span>' +
+      '<div class="crypy-skin-amostra-texto"><span class="crypy-skin-amostra-nome"></span>' +
       '<span class="crypy-skin-amostra-nota"></span>' +
-      '<button type="button" class="crypy-skin-aplicar" data-baby-skin-apply="">Aplicar esta skin</button></div>' +
+      '<button type="button" class="crypy-skin-aplicar" data-baby-skin-apply="">Aplicar esta skin</button></div></div>' +
       '<div class="crypy-baby-skins" role="group" aria-label="Skins do BABY — toque para ver a amostra">' + botoes + '</div>';
     target.insertBefore(box, target.firstChild);
     aplicarSkin();
@@ -195,6 +207,13 @@
     for (var i = 0; i < SKINS.length; i++) {
       if (SKINS[i].id === b.getAttribute('data-baby-skin')) {
         mostrarAmostra(SKINS[i], SKINS[i].id === skinAtual().id);
+        var amostra = document.querySelector('.crypy-skin-amostra');
+        if (amostra) {
+          var r = amostra.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) {
+            amostra.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+          }
+        }
         break;
       }
     }
