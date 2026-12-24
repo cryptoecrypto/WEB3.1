@@ -4,7 +4,7 @@
 (() => {
  if(window.CRYPY_BEE_PROGRESS)return;
  const KEY='crypy-bee-progresso-v1',QUEUE='crypy-bee-progresso-fila-v1',EVENT='crypy:bee-progress';
- const API='https://baby-site-auth-production.up.railway.app/api/hive/evolution';
+ const API='https://crypy-baby-reserve.onrender.com/api/hive/evolution'; /* backend principal; conversa do BABY soma XP na linha BABY */
  const bees=Object.freeze(['MEL','VIVA','LUA','FLOR','FAÍSCA','ECO','LIA','BIT','PRISMA','NOVA','AURA','LUCY','BABY']);
  const number=new Intl.NumberFormat('pt-BR');
  const blank=()=>bees.map(()=>({moves:0n,xp:0n}));
