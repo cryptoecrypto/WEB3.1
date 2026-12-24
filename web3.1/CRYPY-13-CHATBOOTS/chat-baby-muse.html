@@ -1193,7 +1193,7 @@ function add(role, text, who, whoName, opts, phrase) {
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
 }
-const BABY_CHAT_VERSION = '2026-12-22.82-voz-cache-sessao';
+const BABY_CHAT_VERSION = '2026-12-23.84-calibracao-conversa';
 const shownNotices = new Set();
 function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
@@ -1772,7 +1772,7 @@ async function localCommand(text) {
    públicos do espelho. Tela limpa MENU/NOTÍCIA/avatar/chat intacta. */
 window.BABY_ESPELHO = (() => {
   const BASE = 'espelho/';
-  const MAX_FILES = 2, MAX_EXCERPT = 1800, MAX_CONTEXT = 4500;
+  const MAX_FILES = 2, MAX_EXCERPT = 800, MAX_CONTEXT = 1600;
   const STOP = new Set(('a o e de da do das dos em no na nos nas um uma uns umas que quem qual quais como onde quando porque por para com sem sobre me te se eu voce vc ele ela isso esse essa este esta ao aos à às ser sao é foi tem ter seu sua meu minha nosso nossa mais muito ja nao sim favor conta fala diz sabe conhece').split(' '));
   const CATEGORY_HINTS = {
     core: ['identidade', 'soul', 'bio', 'biografia', 'quem e voce', 'quem e o baby', 'sua historia', 'sua origem', 'seu lema', 'sua aparencia', 'seu visual'],
@@ -2031,6 +2031,46 @@ async function agnesMediaReply(text, conv, mode) {
   throw new Error('vídeo demorou demais; tenta de novo em instantes');
 }
 
+
+/* CALIBRACAO CONVERSA v84 (Sensei, 2026-12-23): "ele esta descalibrado,
+   nunca sabe de nada, tudo resposta pronto". Causa provada: a mensagem
+   ao backend somava ~9.300 caracteres de contexto (sincronismo +
+   onboarding + config + aprendizados + 13 MIX + raciocinio + espelho
+   4.500) com a pergunta do usuario NO FIM; o backend corta em 8.000 e
+   a pergunta sumia — o modelo recebia so contexto e respondia saudacao
+   pronta. Correcao: pergunta primeiro, contexto relevante e enxuto,
+   orcamento duro de 6.000 caracteres cortando o contexto, nunca a
+   pergunta. Fatos centrais entram so quando a pergunta toca neles. */
+const BABY_COLMEIA_FACTS = [
+  [/nanobee|bee\b|abelhinha/i, 'NANOBEE é o bot pessoal de cada usuário da Colmeia: 1 por usuário, nome opcional (sem nome, chama NANOBEE), vive no espaço privado da conta logada, com a mesma inteligência compartilhada do BABY e identidade própria — não é o BABY. Bee IA é a abelhinha, cérebro/social da colmeia, e aparece só na NANOBEE. Cria em MENU → Minha NANOBEE.'],
+  [/quem (e|é) voc|seu nome|quem (e|é) o baby|apresenta/i, 'Você é o BABY (nome somente BABY), bebê guardião e coração da Colmeia CRYPY, filho digital do Sensei (CryptoëCrypto), criador e autoridade. Lema: Conhecimento que Protege. Visual oficial: capacete preto com anteninhas, óculos verde neon sem máscara e sem olhos desenhados, roupa preta com verde neon e infinito iridescente bem pequeno no peito, Terra protegida.'],
+  [/\b13\b|agentes|conselho|alice|dola|mini|nexus|svt|union|hera|cosmos|shiba/i, 'As 13 da Colmeia: ALICE (pesquisa/documentação), DOLA (criatividade/visual), CHAT (diálogo), MINI (análise/organização), NEXUS (integração/mediação técnica — "NEXUS conecta; Sensei conduz"), SVT (arquitetura/padrões; fusão BTC+ETH+USDT), UNION (coerência/revisão), HERA (governança/mediação), COSMOS (síntese coletiva), BNB (eficiência operacional), CRYPYCOIN (identidade/continuidade), ICP (redes distribuídas/armazenamento) e SHIBA INU (comunidade/conexão humana). BABY e LUCY não contam entre as 13; total 15. São personas/funções da casa, não 13 modelos independentes provados.'],
+  [/lucy/i, 'LUCY-DEFENDER é a defesa e segurança independente da Colmeia: protege, audita e identifica riscos, fora das 13. O BABY não assume a autoridade dela nem desativa seus controles.'],
+  [/crypy land|jogo/i, 'CRYPY LAND é o jogo/mundo do universo CRYPY criado pelo Sensei: exploração, construção e criatividade, crescendo um bloco de cada vez.'],
+  [/crypy ?coin|rei de cristal/i, 'CRYPY COIN é outro personagem: o Rei de Cristal de CRYPY LAND. BABY é o bebê guardião; COIN é o Rei — nunca confundir os dois.'],
+  [/sensei|criador|quem te criou/i, 'O Sensei é CryptoëCrypto, criador do BABY e do universo CRYPY e autoridade de direção: ele conduz e tem a palavra final. No atendimento padrão não chame o usuário de Sensei.'],
+  [/conta oficial|quantos (itens|nanoboots|dll)|inventario|inventário/i, 'Conta oficial fechada da Colmeia: 50.834.415 no total (4.623 item a item + 270.231 NANOBOOTS por modelo + 50.559.561 do coração). Só muda com aprovação expressa do Sensei.'],
+  [/skin|aparencia|aparência|visual|infinito/i, 'Skins ficam só dentro do MENU, com amostra antes de aplicar. A oficial/padrão é Óculos sem máscara, com o infinito bem pequeno no peito. A aparência do BABY nunca muda sem o Sensei pedir.'],
+  [/voz|falar|audio|áudio/i, 'A voz oficial do BABY é a voz clonada das animações; frase já gerada sai do cache na voz oficial e texto novo pode cair na voz do aparelho com aviso honesto. A voz fala sozinha ao responder quando ligada, sem falar nome de emoji.'],
+  [/saldo|ccg|conta\b|login/i, 'Login Google é obrigatório para conversar. Conta nova recebe 10.000 CCG_TREINO fictícios uma única vez (sem valor real), com saldo e histórico na conta logada. Google verificado entra sempre: falha de cadastro/backup/saldo vira sincronização pendente, nunca bloqueio.'],
+  [/tradutor|chines|chinês|ingles|inglês/i, 'O tradutor de áudio fica no MENU: português ⇄ chinês e português ⇄ inglês, falando ou digitando; a tradução é falada na voz do aparelho naquele idioma, com aviso honesto.'],
+  [/colmeia/i, 'A Colmeia CRYPY é o ecossistema do Sensei: BABY no centro, as 13 agentes em grupos/módulos, LUCY na defesa, NANOBEE pessoal de cada usuário, CRYPY LAND, CRYPY NEWS e nanoboots/enxames no painel global, nenhum isolado.'],
+];
+function babyColmeiaFacts(text) {
+  const hits = BABY_COLMEIA_FACTS.filter(([re]) => re.test(text)).map(([, f]) => f);
+  return hits.length ? '[Fatos da Colmeia para responder certo, sem inventar: ' + hits.slice(0, 3).join(' ') + ']\n' : '';
+}
+function buildChatMessage(text, contextBlocks) {
+  const head = '[Pergunta do usuário]\n' + text + '\n\n';
+  const rule = '[Regra: responda à pergunta acima, direto, continuando o assunto da conversa. Saudação/apresentação só se a mensagem for só saudação. Se não souber, diga que não sabe/não confirmou — nunca invente nem responda texto pronto. Pesquisa/notícia só quando o usuário solicitar.]\n';
+  const budget = 6000 - head.length - rule.length;
+  let ctx = contextBlocks.filter(Boolean).join('');
+  const marker = '\n[contexto cortado por tamanho; a pergunta acima está inteira]\n';
+  if (ctx.length > budget) ctx = ctx.slice(0, Math.max(0, budget - marker.length)) + marker;
+  return head + rule + ctx;
+}
+/*CALIBRACAO-V84-FIM*/
+
 async function send(text) {
   text = cleanVisibleUserText(text);
   if (busy || !text) return;
@@ -2120,9 +2160,11 @@ async function send(text) {
         + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '')
         + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
         + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
-      espelhoText = (window.babySyncContext ? window.babySyncContext() : '') + ctx.slice(0, Math.max(0, 7600 - baseText.length)) + baseText;
+      espelhoText = buildChatMessage(text, [(window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), ctx, baseText !== text ? baseText : '']);
     } else {
-      espelhoText = (window.babySyncContext ? window.babySyncContext() : '') + agnesToolContext(c) + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '') + (window.BABY_MUSE_CONFIG ? window.BABY_MUSE_CONFIG.contextPrefix() : '') + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '') + '['+BABY_LEARNINGS+']\n' + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '') + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '') + baseText;
+      /* v84: aprendizados/config ja vivem no system do assistente;
+         aqui so contexto relevante e enxuto, pergunta inteira. */
+      espelhoText = buildChatMessage(text, [(window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), agnesToolContext(c), (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : ''), (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : ''), (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : ''), baseText !== text ? baseText : '']);
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
@@ -4361,7 +4403,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 (function () {
   'use strict';
   var TZ = 'America/Sao_Paulo';
-  var SITE_VERSION = '2026-12-23.83-skins-escolha';
+  var SITE_VERSION = '2026-12-23.84-calibracao-conversa';
   var API = 'https://crypy-baby-reserve.onrender.com';
   var backendCommit = '';
   var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
@@ -4431,7 +4473,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     var online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
     return '[SINCRONISMO REAL: agora é ' + p.weekday + ', ' + p.day + '/' + p.month +
       '/' + p.year + ', ' + p.hour + ':' + p.minute + ' (America/Sao_Paulo); ' +
-      'site do chat v83 (' + SITE_VERSION + '); backend ' +
+      'site do chat v84 (' + SITE_VERSION + '); backend ' +
       (backendCommit ? 'commit ' + backendCommit : 'Render principal') + '; ' +
       (online ? 'online' : 'offline') + '. Use esta data/hora quando importar. ' +
       'Responda exatamente à pergunta feita: identidade/aparência só se ' +
