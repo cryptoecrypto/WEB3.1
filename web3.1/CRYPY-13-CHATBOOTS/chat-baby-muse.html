@@ -613,6 +613,13 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
             </div>
           </details>
+          <details class="baby-voice-choices" id="babyBeePanel">
+            <summary>🐝 Painel das abelhas — BABY level <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Eu evoluo a cada conversa, Sensei. 👶💚 Meu level fica na mesma tabela das abelhas: 100 XP = +1 level, do 0 ao infinito, sincronizado com a colmeia.</p>
+              <div id="babyBeePanelBody"><p class="hint">Abre pra carregar a tabela…</p></div>
+            </div>
+          </details>
           <details class="baby-voice-choices" id="babyTranslatorPanel">
             <summary>🌐 Tradutor de áudio — chinês / inglês <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
@@ -4403,7 +4410,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 (function () {
   'use strict';
   var TZ = 'America/Sao_Paulo';
-  var SITE_VERSION = '2026-12-23.84-calibracao-conversa';
+  var SITE_VERSION = '2026-12-23.85-fusao-evolucao-abelhas';
   var API = 'https://crypy-baby-reserve.onrender.com';
   var backendCommit = '';
   var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
@@ -4473,7 +4480,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     var online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
     return '[SINCRONISMO REAL: agora é ' + p.weekday + ', ' + p.day + '/' + p.month +
       '/' + p.year + ', ' + p.hour + ':' + p.minute + ' (America/Sao_Paulo); ' +
-      'site do chat v84 (' + SITE_VERSION + '); backend ' +
+      'site do chat v85 (' + SITE_VERSION + '); backend ' +
       (backendCommit ? 'commit ' + backendCommit : 'Render principal') + '; ' +
       (online ? 'online' : 'offline') + '. Use esta data/hora quando importar. ' +
       'Responda exatamente à pergunta feita: identidade/aparência só se ' +
@@ -4876,6 +4883,26 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
   window.BABY_TRADUTOR = { translateAndSpeak: translateAndSpeak, speakTranslation: speakTranslation };
 })();
 
+</script>
+<script>
+/* Painel das abelhas no MENU (Sensei, 2026-12-23 22:15): BABY na mesma
+   tabela de evolucao das abelhas, level 0 a infinito sincronizado. */
+(function(){
+  var panel=document.getElementById('babyBeePanel'),body=document.getElementById('babyBeePanelBody'),loaded=false;
+  if(!panel||!body)return;
+  panel.addEventListener('toggle',function(){
+    if(!panel.open||loaded)return;loaded=true;
+    function mount(){
+      if(window.CRYPY_BEE_PROGRESS){body.innerHTML='';window.CRYPY_BEE_PROGRESS.mount(body);}
+      else body.innerHTML='<p class="hint">Tabela indisponível agora — sem inventar número. Tenta de novo.</p>';
+    }
+    if(window.CRYPY_BEE_PROGRESS){mount();return;}
+    var sc=document.createElement('script');
+    sc.src='/web3.1/assets/js/crypy-bee-progresso.js';
+    sc.onload=mount;sc.onerror=mount;
+    document.head.appendChild(sc);
+  });
+})();
 </script>
 </body>
 </html>
