@@ -32,6 +32,21 @@
   var CACHE_KEY = "crypy-inventario-vivo-museus:v2";
   var CACHE_MS = 10 * 60 * 1000;
   var EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var IMPORT_FOLDER = "importados-2026-12-17";
+  /* Somente nomes literais da raiz ou fotos explicitamente catalogadas
+     neste lote. Não seguir URLs, diretórios arbitrários ou travessia. */
+  function fotoDoAlbum(file, allowImport) {
+    if (typeof file !== "string" || !file || /[\\\x00-\x1f\x7f]/.test(file) ||
+        /^\s*[a-z][a-z0-9+.-]*:/i.test(file) || /%(?:2e|2f|5c|00)/i.test(file)) return false;
+    var parts = file.split("/");
+    if (parts.some(function (part) { return !part || part === "." || part === ".."; })) return false;
+    if (parts.length === 1) return EXT.test(file);
+    return allowImport && parts.length === 2 && parts[0] === IMPORT_FOLDER &&
+      (EXT.test(parts[1]) || /\.jfif$/i.test(parts[1]));
+  }
+  function urlDaFoto(file) {
+    return new URL(file.split("/").map(encodeURIComponent).join("/"), albumBase).href;
+  }
 
   var style = document.createElement("style");
   style.textContent = "#crypy-arvore-vida-gallery{box-sizing:border-box;position:relative;z-index:50;padding:clamp(18px,4vw,42px);background:#020a05;color:#eafff3;border-top:1px solid #00ff4155;font-family:system-ui,sans-serif}#crypy-arvore-vida-gallery *{box-sizing:border-box}#crypy-arvore-vida-gallery .av-wrap{max-width:1400px;margin:auto}#crypy-arvore-vida-gallery h2{color:#00ff41;font-size:clamp(22px,4vw,34px);margin:0 0 8px}#crypy-arvore-vida-gallery .av-sub{color:#9bb9a2;margin:0 0 18px;font-size:13px}#crypy-arvore-vida-gallery .av-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}#crypy-arvore-vida-gallery button,#crypy-arvore-vida-gallery input{background:#07130b;color:#eafff3;border:1px solid #00ff4166;border-radius:9px;padding:10px 13px}#crypy-arvore-vida-gallery button{cursor:pointer}#crypy-arvore-vida-gallery button:disabled{opacity:.4;cursor:not-allowed}#crypy-arvore-vida-gallery input{flex:1;min-width:190px}#crypy-arvore-vida-gallery .av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#crypy-arvore-vida-gallery .av-card{min-width:0;background:#07130b;border:1px solid #00ff4138;border-radius:12px;overflow:hidden}#crypy-arvore-vida-gallery .av-card img{display:block;width:100%;height:clamp(130px,19vw,240px);object-fit:contain;background:#000}#crypy-arvore-vida-gallery .av-meta{padding:10px}#crypy-arvore-vida-gallery .av-name{font-size:12px;overflow-wrap:anywhere;color:#eafff3;margin:0 0 5px}#crypy-arvore-vida-gallery .av-state{font-size:10px;color:#00ff41;margin:0}#crypy-arvore-vida-gallery .av-count{font-size:12px;color:#a8c5ad;margin-left:auto}@media(max-width:900px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#crypy-arvore-vida-gallery .av-card img{height:155px}#crypy-arvore-vida-gallery .av-controls button{padding:9px 10px}}";
@@ -132,7 +147,7 @@
       card.append(img, meta); grid.appendChild(card);
     });
     count.textContent = all.length + " fotos únicas · " + fileCount + " arquivos catalogados" +
-      (totalNaPasta !== null ? " / " + totalNaPasta + " na pasta" : "") +
+      (totalNaPasta !== null ? " / " + totalNaPasta + " na raiz (listagem ao vivo)" : "") +
       " · " + filtered.length + " na busca · " +
       (filtered.length ? Math.min(cursor + 1, filtered.length) : 0) + "–" +
       Math.min(cursor + visible.length, filtered.length) + " · ciclo " + cycle;
@@ -254,7 +269,7 @@
         var novas = 0;
         if (Array.isArray(listagem)) {
           var fotos = listagem.filter(function (f) {
-            return f && f.type === "file" && EXT.test(f.name || "") && !base.removidos.has(f.name) && !base.removidos.has(f.sha);
+            return f && f.type === "file" && fotoDoAlbum(f.name, false) && !base.removidos.has(f.name) && !base.removidos.has(f.sha);
           });
           totalNaPasta = fotos.length;
           fotos.forEach(function (f) {
@@ -274,12 +289,12 @@
           fonte = "inventário vivo + catálogo (listagem ao vivo indisponível agora)";
         }
         var byContent = new Map();
-        var titles = new Map(base.itens.filter(function (it) {
-          return it && it.gitBlobSha && it.tituloExibicao;
-        }).map(function (it) { return [it.gitBlobSha,it.tituloExibicao]; }));
         var originals = base.itens.filter(function (it) {
-          return it && typeof it.file === "string" && !/[\\/]/.test(it.file) && EXT.test(it.file);
+          return it && fotoDoAlbum(it.file, it.origem === "catalogo");
         });
+        var titles = new Map(originals.filter(function (it) {
+          return it.gitBlobSha && it.tituloExibicao;
+        }).map(function (it) { return [it.gitBlobSha,it.tituloExibicao]; }));
         originals.forEach(function (it) {
           var key = it.gitBlobSha || it.duplicateOf || it.id || it.file;
           var existing = byContent.get(key);
@@ -288,7 +303,7 @@
             return;
           }
           byContent.set(key, Object.assign({}, it, {
-            url: new URL(encodeURIComponent(it.file), albumBase).href,
+            url: urlDaFoto(it.file),
             tituloExibicao: titles.get(it.gitBlobSha) || null,
             aliases: [],
             visual: it.gitBlobSha ? leitura?.porBlob[it.gitBlobSha] || null : null
