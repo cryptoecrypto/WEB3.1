@@ -53,6 +53,7 @@ jobs:
             /.github/scripts/prepare-market-banner.py
             /.github/scripts/rgb-tree-runtime.js
             /.github/scripts/prepare-brl-quotes.py
+            /.github/scripts/test-museus-import.cjs
             /web3.1/CRYPY-BEE/NANORAMA/NANOGRAMA.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/CONCENTRADOS.html
             /web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO3D-4D-5D.html
@@ -404,6 +405,8 @@ jobs:
             /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-colection-edition.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html
             /web3.1/NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html
+      - name: Validate shared museum catalogue import
+        run: node .github/scripts/test-museus-import.cjs
       - name: Prepare legacy BRL views
         run: python3 .github/scripts/prepare-brl-quotes.py .
       - name: Setup Pages
@@ -637,6 +640,46 @@ jobs:
         run: sudo python3 .github/scripts/prepare-home-panel.py _site/home.html
       - name: Verify published ads.txt
         run: cmp ads.txt _site/ads.txt
+      - name: Verify museum import paths and measure final Pages output
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+
+          site = Path("_site")
+          album = site / "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA"
+          manifest = json.loads((album / "catalogo-arvore-da-vida.json").read_text(encoding="utf-8"))
+          folder = "importados-2026-12-17/"
+          checked = 0
+          for item in manifest["items"]:
+              name = item.get("file", "")
+              if not isinstance(name, str) or not name.startswith(folder):
+                  continue
+              photo = name[len(folder):]
+              assert photo and "/" not in photo and chr(92) not in photo
+              assert Path(photo).suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".jfif")
+              path = album / folder / photo
+              assert path.is_file() and path.stat().st_size > 0, name
+              checked += 1
+          bridge = site / "web3.1/INVENTARIO-VIVO/crypy-inventario-vivo-museus.js"
+          assert bridge.is_file() and "fotoDoAlbum" in bridge.read_text(encoding="utf-8")
+          for name in ("museu-digital-live.html", "MUSEU DIGITAL-MV.html"):
+              page = site / "web3.1/MUSEU-DIGITAL" / name
+              assert "crypy-inventario-vivo-museus.js" in page.read_text(encoding="utf-8")
+          totals = Counter()
+          count = 0
+          for path in site.rglob("*"):
+              if path.is_file():
+                  rel = path.relative_to(site)
+                  group = "/".join(rel.parts[:2]) if rel.parts[0] == "web3.1" and len(rel.parts) > 2 else rel.parts[0]
+                  totals[group] += path.stat().st_size
+                  count += 1
+          print(f"Museum imported photos verified: {checked}")
+          print(f"FINAL_SITE_BYTES={sum(totals.values())} FILES={count}")
+          for group, size in totals.most_common(15):
+              print(f"{size:12d} {group}")
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
