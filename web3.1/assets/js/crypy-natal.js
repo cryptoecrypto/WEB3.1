@@ -267,11 +267,7 @@
 
   function montar() {
     if (!document.body) return;
-    var luzes = document.createElement('div');
-    luzes.className = 'crypy-natal-luzes';
-    luzes.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(luzes);
-
+    /* Sensei 2026-12-28: bolinhas/pisca-pisca do topo retiradas. Neve e resto ficam. */
     if (!reduced && !saveData) {
       var neve = document.createElement('div');
       neve.className = 'crypy-natal-neve';
