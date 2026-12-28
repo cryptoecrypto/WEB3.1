@@ -27,7 +27,7 @@ body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  animation:none!important;transition:none!important;box-shadow:none!important
 }
 #nano-hologram-pro,canvas[data-crypy-swarm-image],
-#root-beev13 canvas{display:none!important}
+#root-beev13 canvas:not([data-crypy-group1-mode="minimo"]):not([data-crypy-group1-flight]){display:none!important}
 </style>'''
 AUTH = {"index.html", "entrada.html", "loguin web3.1.html"}
 GAME = "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
