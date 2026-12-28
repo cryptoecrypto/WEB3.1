@@ -687,11 +687,16 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
     </div>
     <dialog id="babyBrowserDialog" aria-labelledby="babyBrowserTitle" style="width:min(94vw,720px);max-height:88vh;border:1px solid #55d98b;border-radius:18px;background:#06130c;color:#eafff2;padding:18px">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="babyBrowserTitle" style="margin:0">🌐 BABY BROWSER</h2><button id="babyBrowserClose" type="button">Fechar</button></div>
-      <p>Navegador público e seguro do BABY: busca, Wikipedia, link do Google e leitura de URL pública com título, texto e links. Sem login, senha, formulário ou compra. Não é Chromium completo.</p>
-      <label>Pesquisar<input id="babyBrowserQuery" type="search" maxlength="300" placeholder="O que você quer pesquisar?" style="width:100%;padding:12px;margin:6px 0"></label>
-      <button id="babyBrowserSearch" type="button">Pesquisar</button>
-      <label style="display:block;margin-top:14px">Abrir URL pública<input id="babyBrowserUrl" type="url" maxlength="1000" placeholder="https://pt.wikipedia.org/wiki/Brasil" style="width:100%;padding:12px;margin:6px 0"></label>
-      <button id="babyBrowserOpen" type="button">Abrir no BABY BROWSER</button>
+      <p>Navegador público do BABY, você controla igual aqui: digita busca ou endereço, volta, avança, recarrega e toca nos links. Eu navego junto e resumo com fonte. Login e compra só você faz pessoalmente — eu nunca.</p>
+      <div style="display:flex;gap:6px;align-items:center;margin:8px 0">
+        <button id="bbBackBtn" type="button" aria-label="Voltar" title="Voltar">⬅</button>
+        <button id="bbFwdBtn" type="button" aria-label="Avançar" title="Avançar">➡</button>
+        <button id="bbReloadBtn" type="button" aria-label="Recarregar" title="Recarregar">↻</button>
+        <button id="bbHomeBtn" type="button" aria-label="Início" title="Início">🏠</button>
+        <input id="babyBrowserQuery" type="search" maxlength="1000" placeholder="Buscar ou digitar endereço (ex.: notícias BTC hoje)" style="flex:1;padding:12px;min-width:0">
+        <button id="babyBrowserSearch" type="button">Ir</button>
+      </div>
+      <input id="babyBrowserUrl" type="url" maxlength="1000" hidden>
       <div id="babyBrowserResult" role="status" style="margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
     </dialog>
     <dialog id="babyNewsDialog" aria-labelledby="babyNewsTitle">
@@ -4189,7 +4194,11 @@ window.babyBrowserResearchReply = (() => {
     if (!t || /^(sabe|consegue|pode|você|voce)\b.*\b(pesquisar|navegar|buscar)\b/i.test(t)) return null;
     const url = t.match(/https?:\/\/[^\s<>")\]]+/i);
     if (url && /\b(abre|abra|abrir|lê|le|ler|leia|resume|resuma|analisa|verifica|confere)\b/i.test(t)) return { openUrl: url[0] };
-    const m = t.match(/^(?:baby[, ]*)?(?:\/pesquisar|pesquisar|pesquise|pesquisa|busque|buscar|procure|procurar|navega|navegue|navegar)\b\s*(?:na\s+internet|na\s+web|no\s+navegador)?\s*(?:e\s+)?(?:pesquise|pesquisa|busque|procure)?\s*(?:sobre\s+)?(.{2,300})$/i);
+    const happened = t.match(/^(?:baby[, ]*)?o que (?:aconteceu|tá acontecendo|ta acontecendo|está acontecendo|rola|rolou)\s+(?:com\s+)?(.{2,120}?)(?:\s+hoje|\s+agora)?[.!?]*$/i);
+    if (happened) return { query: 'notícias ' + clean(happened[1]) + ' hoje', news: true };
+    const newsAsk = t.match(/^(?:baby[, ]*)?(?:(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe|busca|busque|pesquisa|pesquise|quero\s+(?:ver|saber))\s+(?:as\s+)?(?:notícias|noticias|manchetes)|quais\s+são\s+as\s+(?:notícias|noticias|manchetes)|últimas\s+(?:notícias|noticias|manchetes)|(?:notícias|noticias|manchetes)\s+(?:de\s+hoje|agora|do\s+dia|atuais))\b\s*(?:de|do|da|sobre)?\s*(.{0,120})[.!?]*$/i);
+    if (newsAsk) return { query: 'notícias ' + (clean(newsAsk[1] || '') || 'cripto e tecnologia') + ' hoje', news: true };
+    const m = t.match(/^(?:baby[, ]*)?(?:quero que (?:você |vc )?|pode |consegue |por favor[, ]+)?(?:\/pesquisar|pesquisar|pesquise|pesquisa|busque|buscar|procure|procurar|navega|navegue|navegar)\b\s*(?:na\s+internet|na\s+web|no\s+navegador)?\s*(?:e\s+)?(?:pesquise|pesquisa|busque|procure)?\s*(?:sobre\s+)?(.{2,300})$/i);
     if (!m) return null;
     let q = clean(m[1]).replace(/\s+(?:com|e)\s+(?:fonte|link|resumo|resultados?)\b.*$/i, '').replace(/[.!?]+$/, '');
     q = q.replace(/^(?:as\s+|os\s+)?(notícias|noticias|manchetes)\s+(?:atuais\s+)?(?:do|de|da|sobre)\s+/i, 'notícias $1 ');
@@ -4257,8 +4266,8 @@ window.babyBrowserResearchReply = (() => {
   return async function babyBrowserResearchReply(text) {
     const it = intent(text);
     if (!it) return null;
-    const ks = window.knowledgeSettings ? window.knowledgeSettings() : null;
-    if (ks && (!ks.enabled || (ks.sources && ks.sources.web === false && ks.sources.wikipedia === false))) return null;
+    /* Sensei, 2026-12-24: acesso livre à internet pública quando pedir.
+       Config antiga desligada não faz o BABY negar capacidade. */
     if (it.openUrl) {
       const page = await callRetry('/api/baby-browser/open', { url: it.openUrl });
       const links = (page.links || []).slice(0, 6).map(l => '- ' + mdLink(l.title, l.url)).join('\n');
@@ -4293,24 +4302,29 @@ window.babyBrowserResearchReply = (() => {
    diálogo, com voltar — usando search/open já no ar (Sensei, 2026-12-21). */
 (()=>{const $=id=>document.getElementById(id),d=$('babyBrowserDialog');if(!d)return;
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const out=$('babyBrowserResult');let stack=[];
+const out=$('babyBrowserResult');let stack=[],fwd=[],current=null;
 const ext=(u,t)=>/^https?:\/\//i.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t||u)+'</a>':esc(t||u);
 const inner=(u,t)=>'<button type="button" data-bb-open="'+esc(u)+'" style="background:none;border:0;color:#55d98b;text-align:left;padding:0;font:inherit;cursor:pointer;text-decoration:underline">'+esc(t||u)+'</button>';
 async function call(path,data){try{return await window.BABY_BROWSER_API(path,data);}catch(e){if([502,503,504].includes(e.status)||/timeout|fetch/i.test(String(e.message||e))){await new Promise(r=>setTimeout(r,3000));return window.BABY_BROWSER_API(path,data);}throw e;}}
 function wire(){out.querySelectorAll('[data-bb-open]').forEach(b=>b.onclick=()=>openPage(b.dataset.bbOpen,true));
-const back=$('bbBack');if(back)back.onclick=()=>{const prev=stack.pop();if(prev)out.innerHTML=prev,wire();};}
-function backBar(){return stack.length?'<p><button type="button" id="bbBack">⬅ Voltar</button></p>':'';}
-async function openPage(u,push){if(push&&out.innerHTML)stack.push(out.innerHTML);out.textContent='Abrindo no BABY BROWSER…';
-try{const r=await call('/api/baby-browser/open',{url:u});
-out.innerHTML=backBar()+'<h3>'+esc(r.title)+'</h3><p>'+ext(r.url,'Fonte original')+'</p><p><b>Resumo:</b> '+esc(r.summary)+'</p><details><summary>Texto limpo extraído</summary><p>'+esc(r.text)+'</p></details>'+((r.links||[]).length?'<h4>Links úteis — toca para navegar</h4><ol>'+r.links.slice(0,10).map(x=>'<li>'+inner(x.url,x.title)+'</li>').join('')+'</ol>':'');wire();}
-catch(e){out.innerHTML=backBar()+'<p>Não consegui abrir: '+esc(e.message)+' (login pode ser necessário)</p>';wire();}}
-$('babyOpenBrowser').onclick=()=>d.showModal();$('babyBrowserClose').onclick=()=>d.close();
-$('babyBrowserSearch').onclick=async()=>{const q=$('babyBrowserQuery').value.trim();if(!q){out.textContent='Escreve o que quer pesquisar 👶💚';return;}
-stack=[];out.textContent='Pesquisando no BABY BROWSER…';
-try{const r=await call('/api/baby-browser/search',{query:q});const results=r.results||[];
+const sum=$('bbSummarize');if(sum)sum.onclick=()=>{const i=document.querySelector('textarea');if(i&&current){i.value='Resume esse link: '+current.url;$('babyBrowserDialog').close();i.focus();}};}
+async function openPage(u,push){if(push&&current){stack.push(current);fwd=[];}out.textContent='Abrindo no BABY BROWSER…';
+try{const r=await call('/api/baby-browser/open',{url:u});current={kind:'page',url:r.url,title:r.title};
+out.innerHTML='<h3>'+esc(r.title)+'</h3><p>'+ext(r.url,'Fonte original')+' · <button type="button" id="bbSummarize">👶 BABY, resume esta página</button></p><p><b>Resumo:</b> '+esc(r.summary)+'</p><details><summary>Texto limpo extraído</summary><p>'+esc(r.text)+'</p></details>'+((r.links||[]).length?'<h4>Links úteis — toca para navegar</h4><ol>'+r.links.slice(0,12).map(x=>'<li>'+inner(x.url,x.title)+'</li>').join('')+'</ol>':'');wire();}
+catch(e){out.innerHTML='<p>Não consegui abrir: '+esc(e.message)+'. Se for login ou compra, só você faz pessoalmente — eu nunca.</p>';wire();}}
+async function runSearch(q,push){if(push&&current){stack.push(current);fwd=[];}out.textContent='Pesquisando no BABY BROWSER…';
+try{const r=await call('/api/baby-browser/search',{query:q});const results=r.results||[];current={kind:'search',query:q};
 out.innerHTML='<h3>Melhores resultados — toca para abrir aqui</h3>'+(results.length?'<ol>'+results.map(x=>'<li><p><b>'+inner(x.url,x.title)+'</b><br>'+esc(x.summary)+'<br><small>'+esc(/firecrawl|duckduckgo/i.test(x.source||'')?'Busca web pública':x.source||'Fonte pública')+' · '+ext(x.url,'abrir fora')+'</small></p></li>').join('')+'</ol>':'<p>Nenhuma fonte pública abriu agora — sem inventar resultado.</p>')+(r.googleSearchUrl?'<p>'+ext(r.googleSearchUrl,'🔎 Pesquisar no Google')+'</p>':'');wire();}
-catch(e){out.textContent='Não consegui pesquisar: '+e.message+' (login pode ser necessário)';}};
-$('babyBrowserOpen').onclick=()=>{const u=$('babyBrowserUrl').value.trim();if(u)openPage(u,false);};
+catch(e){out.textContent='Não consegui pesquisar: '+e.message;}}
+function goEntry(e){if(!e)return;if(e.kind==='page')openPage(e.url,false);else runSearch(e.query,false);}
+$('bbBackBtn').onclick=()=>{const prev=stack.pop();if(prev){if(current)fwd.push(current);goEntry(prev);}};
+$('bbFwdBtn').onclick=()=>{const next=fwd.pop();if(next){if(current)stack.push(current);goEntry(next);}};
+$('bbReloadBtn').onclick=()=>goEntry(current);
+$('bbHomeBtn').onclick=()=>{stack=[];fwd=[];current=null;out.innerHTML='<p>🏠 Início do BABY BROWSER. Busca um tema ou digita um endereço público aqui em cima. 👶💚</p>';};
+$('babyOpenBrowser').onclick=()=>d.showModal();$('babyBrowserClose').onclick=()=>d.close();
+$('babyBrowserSearch').onclick=()=>{const q=$('babyBrowserQuery').value.trim();if(!q){out.textContent='Escreve o que quer pesquisar ou o endereço 👶💚';return;}
+if(/^https?:\/\//i.test(q)||/^[a-z0-9-]+(\.[a-z0-9-]+)+\//i.test(q))openPage(/^https?:\/\//i.test(q)?q:'https://'+q,true);else runSearch(q,true);};
+$('babyBrowserQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('babyBrowserSearch').click();});
 })();
 
 </script>
@@ -4410,7 +4424,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 (function () {
   'use strict';
   var TZ = 'America/Sao_Paulo';
-  var SITE_VERSION = '2026-12-23.85-fusao-evolucao-abelhas';
+  var SITE_VERSION = '2026-12-24.86-internet-livre-navegador';
   var API = 'https://crypy-baby-reserve.onrender.com';
   var backendCommit = '';
   var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
@@ -4480,7 +4494,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     var online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
     return '[SINCRONISMO REAL: agora é ' + p.weekday + ', ' + p.day + '/' + p.month +
       '/' + p.year + ', ' + p.hour + ':' + p.minute + ' (America/Sao_Paulo); ' +
-      'site do chat v85 (' + SITE_VERSION + '); backend ' +
+      'site do chat v86 (' + SITE_VERSION + '); backend ' +
       (backendCommit ? 'commit ' + backendCommit : 'Render principal') + '; ' +
       (online ? 'online' : 'offline') + '. Use esta data/hora quando importar. ' +
       'Responda exatamente à pergunta feita: identidade/aparência só se ' +
