@@ -178,3 +178,77 @@ test('vendas pagas fechadas por padrão e pausa independente da conciliação',a
  assert.equal((await reconcile(request))[1].state,'sent');
  assert.equal(f.sent.length,1);
 });
+
+async function recoveryFixture(t, first, {failSave=false, failToken=false}={}){
+ const sqlite=await import('node:sqlite').catch(()=>null);
+ if(!sqlite){t.skip('Requer Node com SQLite');return null}
+ const sql=new sqlite.DatabaseSync(':memory:');
+ t.after(()=>sql.close());
+ const adapt=q=>q.replaceAll('now()',"strftime('%Y-%m-%dT%H:%M:%fZ','now')");
+ sql.exec(adapt(readFileSync(new URL('../awards.sql',import.meta.url),'utf8')));
+ let saveFailed=false,tokenFailed=false;
+ const db={async query(q,p){
+   if(failSave&&!saveFailed&&q.includes("SET state='sent'")){saveFailed=true;throw Error('write failure after acceptance')}
+   const params=[];
+   const stmt=adapt(q).replace(/\$(\d+)/g,(_,n)=>{params.push(p[n-1]);return '?'});
+   return {rows:sql.prepare(stmt).all(...params)};
+ }};
+ const rawMessages=[];
+ const mailer=e=>gmail(e,async(url,opts)=>{
+   if(url.includes('/token')){
+     if(failToken&&!tokenFailed){tokenFailed=true;return Response.json({error:'invalid_grant'},{status:400})}
+     return Response.json({access_token:'fixture'});
+   }
+   if(url.includes('/userinfo'))return Response.json({email_verified:true,email:e.ACADEMY_MAIL_FROM});
+   rawMessages.push(Buffer.from(JSON.parse(opts.body).raw,'base64url').toString('utf8'));
+   if(rawMessages.length===1&&first)return first();
+   return Response.json({id:'accepted'});
+ });
+ const course='web-design',level='iniciante',student={id:'recoveryA',name:'Amostra',email:'student@example.org'};
+ const args={db,env,mailer};
+ const call=(action,extra={})=>handle({...args,body:{student,course,level,action,consent:true,...extra}});
+ const choices=catalog[course].keys;
+ for(const [module,choice] of choices.entries())await call('module',{module,choice});
+ await call('exam',{answers:choices});
+ return {call,rawMessages,sql,student};
+}
+const rejected=(status,reason)=>()=>Response.json({error:{code:status,errors:[{reason}]}},{status});
+for(const [status,reason] of [[400,'badRequest'],[401,'authError'],[403,'insufficientPermissions']])
+ test('rejeição Gmail definitiva '+status+' libera nova tentativa sem duplicar registro',async t=>{
+   const f=await recoveryFixture(t,rejected(status,reason));if(!f)return;
+   const [code,first]=await f.call('request');
+   assert.equal(code,202);assert.equal(first.state,'paid');assert.equal(f.rawMessages.length,1);
+   assert.equal((await f.call('status'))[1].state,'paid');
+   assert.equal((await f.call('request',{student:{...f.student,email:'other@example.org'}}))[0],409);
+   const [second,parallel]=await Promise.all([f.call('request'),f.call('request')]);
+   assert.equal(second[1].id,first.id);assert.equal(parallel[1].id,first.id);
+   assert.equal((await f.call('status'))[1].state,'sent');
+   assert.equal(f.rawMessages.length,2);
+   const ids=f.rawMessages.map(m=>m.match(/^Message-ID: (.+)$/m)?.[1]);
+   assert.ok(ids[0]);assert.equal(ids[0],ids[1]);
+   assert.equal(f.sql.prepare('SELECT count(*) AS n FROM academy_participation').get().n,1);
+ });
+for(const [label,first] of [
+ ['403 cota',rejected(403,'rateLimitExceeded')],['429',rejected(429,'rateLimitExceeded')],
+ ['500',rejected(500,'backendError')],['403 sem motivo',()=>Response.json({error:{code:403}},{status:403})],
+ ['falha de rede',()=>{throw Error('timeout')}],['sucesso sem ID',()=>Response.json({})]
+])test('envio ambíguo ou limitado '+label+' fica em conferência',async t=>{
+ const f=await recoveryFixture(t,first);if(!f)return;
+ assert.equal((await f.call('request'))[1].state,'pending');
+ assert.equal((await f.call('request'))[1].state,'pending');
+ assert.equal(f.rawMessages.length,1);
+});
+test('aceite Gmail seguido de falha de banco nunca repete envio',async t=>{
+ const f=await recoveryFixture(t,()=>Response.json({id:'accepted-but-db-failed'}),{failSave:true});if(!f)return;
+ assert.equal((await f.call('request'))[1].state,'pending');
+ assert.equal((await f.call('request'))[1].state,'pending');
+ assert.equal(f.rawMessages.length,1);
+});
+test('falha OAuth anterior ao envio preserva estado liberado',async t=>{
+ const f=await recoveryFixture(t,null,{failToken:true});if(!f)return;
+ await assert.rejects(f.call('request'),/PROVIDER/);
+ assert.equal((await f.call('status'))[1].state,'paid');
+ assert.equal(f.rawMessages.length,0);
+ assert.equal((await f.call('request'))[1].state,'sent');
+ assert.equal(f.rawMessages.length,1);
+});

@@ -31,14 +31,25 @@ export function pdf(name,title,id,date,level){
   return Buffer.from(out+'xref\n0 7\n'+offsets+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+out.length+'\n%%EOF\n','ascii');
 }
 const address=s=>typeof s==='string'&&/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(s);
-export function message(from,to,file){
+export function message(from,to,file,registration){
   if(!address(from)||!address(to))throw Error('ADDRESS');
+  if(registration!==undefined&&!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(registration))throw Error('REGISTRATION');
+  const reference=registration?['Message-ID: <academy-'+registration.toLowerCase()+'@cryptoecrypto.com.br>']:[];
   const boundary='academy-'+randomUUID();
-  return Buffer.from(['From: CRYPY ACADEMY <'+from+'>','To: '+to,'Subject: CRYPY ACADEMY | Certificado de participacao','MIME-Version: 1.0',
+  return Buffer.from(['From: CRYPY ACADEMY <'+from+'>','To: '+to,'Subject: CRYPY ACADEMY | Certificado de participacao',...reference,'MIME-Version: 1.0',
     'Content-Type: multipart/mixed; boundary="'+boundary+'"','','--'+boundary,'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
     Buffer.from('Parabéns pela conclusão da trilha! Seu certificado em PDF está em anexo.').toString('base64').match(/.{1,76}/g).join('\r\n'),
     '--'+boundary,'Content-Type: application/pdf','Content-Disposition: attachment; filename="CRYPY-ACADEMY.pdf"','Content-Transfer-Encoding: base64','',
     file.toString('base64').match(/.{1,76}/g).join('\r\n'),'--'+boundary+'--',''].join('\r\n')).toString('base64url');
+}
+// Release only after a structured, definite Gmail rejection. Quotas (including
+// 403 rate-limit and 429), unexpected responses and transport errors remain
+// ambiguous to our application; they must not cause an automatic resend.
+class GmailSendRejected extends Error {}
+function rejectedWithoutSend(status,error){
+  if(error?.code!==status||!Array.isArray(error.errors)||!error.errors.length)return false;
+  const allowed={400:['badRequest','invalidArgument'],401:['authError','required'],403:['insufficientPermissions','domainPolicy']};
+  return error.errors.every(e=>allowed[status]?.includes(e?.reason));
 }
 export async function gmail(env,request=fetch){
   const post=async(url,opts)=>{
@@ -53,7 +64,19 @@ export async function gmail(env,request=fetch){
   const headers={Authorization:'Bearer '+token.access_token};
   const profile=await post('https://openidconnect.googleapis.com/v1/userinfo',{headers});
   if(profile.email_verified!==true||!address(profile.email)||profile.email.toLowerCase()!==env.ACADEMY_MAIL_FROM.toLowerCase())throw Error('WRONG_SENDER');
-  return async raw=>post('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({raw})});
+  return async raw=>{
+    const r=await request('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{
+      method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({raw}),
+      redirect:'error',signal:AbortSignal.timeout(8000)});
+    if(!r.ok){
+      if([400,401,403].includes(r.status)){
+        const data=await r.json().catch(()=>null);
+        if(rejectedWithoutSend(r.status,data?.error))throw new GmailSendRejected('GMAIL_REJECTED');
+      }
+      throw Error('PROVIDER');
+    }
+    return r.json();
+  };
 }
 import {pix,qrCode} from './pix.js';
 export const fees=Object.freeze({iniciante:0,intermediario:0,avancado:4900,senior:9900});
@@ -70,14 +93,26 @@ async function deliver(db,row,env,mailer){
       (row.cents>0&&!row.bank_receipt)||!ready(env,db))return [409,{state:'blocked'}];
   const send=await mailer(env);
   const date=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
-  const raw=message(env.ACADEMY_MAIL_FROM,row.email,pdf(row.display_name,catalog[row.course].title,row.id,date,titles[row.level]));
+  const raw=message(env.ACADEMY_MAIL_FROM,row.email,pdf(row.display_name,catalog[row.course].title,row.id,date,titles[row.level]),row.id);
   const claim=await one(db,"UPDATE academy_participation SET state='pending' WHERE id=$1 AND state='paid' RETURNING *",[row.id]);
   if(!claim)return [202,{...summary(row),state:'pending'}];
+  let receipt;
   try{
-    const receipt=await send(raw);
-    if(!receipt?.id)throw Error();
+    receipt=await send(raw);
+    if(!receipt?.id)return [202,summary(claim)];
+  }catch(error){
+    if(error instanceof GmailSendRejected){
+      try{
+        const released=await one(db,"UPDATE academy_participation SET state='paid' WHERE id=$1 AND state='pending' AND gmail_id IS NULL RETURNING *",[row.id]);
+        return [202,summary(released||claim)];
+      }catch{/* Failure to durably release keeps the claim on hold. */}
+    }
+    return [202,summary(claim)];
+  }
+  // After acceptance, a failed write is NEVER classified as a rejected send.
+  try{
     const saved=await one(db,"UPDATE academy_participation SET state='sent',gmail_id=$2,email=NULL,display_name=NULL,sent_at=now() WHERE id=$1 AND state='pending' RETURNING *",[row.id,receipt.id]);
-    return [200,summary(saved)];
+    return saved?[200,summary(saved)]:[202,summary(claim)];
   }catch{return [202,summary(claim)]}
 }
 export async function handle({db,env,body,mailer=gmail,qr=qrCode}){

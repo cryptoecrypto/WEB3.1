@@ -105,9 +105,10 @@ function wireCourse(c,quiz,level){
     progress.value=total;meter.textContent=total+' de 5 módulos registrados · '+brl(fees[level])+' pelo certificado';
     const passed=total===5&&r.score>=4;
     button.disabled=!passed||['sent','pending'].includes(r.state);
-    button.textContent=r.state==='pix'?'VER PIX / CONSULTAR PAGAMENTO':title;
+    button.textContent=r.state==='paid'?'TENTAR ENVIO NOVAMENTE':r.state==='pix'?'VER PIX / CONSULTAR PAGAMENTO':title;
     state.textContent=r.state==='sent'?'Envio aceito pelo Gmail. Registro '+r.id:
-      r.state==='pending'?'Envio em conferência. Não repita o pagamento.':
+      r.state==='pending'?'Envio em conferência. Não repita o pedido ou o pagamento. Se não receber o PDF, procure o atendimento com o registro '+r.id+'.':
+      r.state==='paid'?'Certificado liberado, envio ainda não concluído. Quando o serviço estiver disponível, tente o envio novamente sem novo pagamento.':
       r.state==='pix'?'Aguardando confirmação do crédito. Se já pagou, não pague novamente.':
       passed?'Aprovado. Ao solicitar, você autoriza o envio ao e-mail da sessão atual ('+r.masked+').':
       'O pedido será liberado após os cinco módulos e pelo menos quatro acertos na prova final deste nível.';
