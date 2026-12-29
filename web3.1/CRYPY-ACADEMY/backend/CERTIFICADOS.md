@@ -9,6 +9,12 @@ Aulas e prova gratuitas. O certificado opcional por aluno, curso e nível só fi
 | Avançado | R$ 49,00 |
 | Sênior (nível interno) | R$ 99,00 |
 
+## Política de estorno dos certificados pagos
+
+Certificados pagos: o consumidor pode solicitar o reembolso integral por arrependimento em até 7 dias corridos, contados da contratação ou do recebimento do certificado, conforme a legislação aplicável. Encerrado esse prazo, não haverá estorno por mero arrependimento. Permanecem assegurados os reembolsos e demais direitos previstos em lei, inclusive em caso de cobrança indevida, falha ou não entrega.
+
+A solicitação deve poder ser realizada pela mesma ferramenta de contratação ou pelo canal de atendimento. Confirmar o recebimento do pedido, conferir a transação original no Santander e registrar o reembolso devido imediatamente, sem nova transferência para outra chave, com trilha de auditoria e proteção contra duplicidade. Não bloquear automaticamente pedidos fora do prazo sem considerar as exceções legais. Não apagar o histórico de estudo. Nenhuma devolução automática está habilitada; implementar e homologar o fluxo efetivo antes de abrir as vendas.
+
 ## Ativação pendente
 
 1. Revisar identificação do fornecedor, atendimento, privacidade, cancelamento, direito de arrependimento, devolução e condições fiscais antes da venda. Revisar o nome do último nível para evitar confusão com grau de doutorado.
