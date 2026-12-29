@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {fees,handle,reconcile,gmail,message} from '../src/certificate.js';
 import {crc16,pix} from '../src/pix.js';
 const catalog=JSON.parse(readFileSync(new URL('../src/catalog.json',import.meta.url)));
-const env={SANTANDER_PIX_ACTIVE:'enabled',SANTANDER_WEBHOOK_TOKEN:'x'.repeat(32),SANTANDER_CLIENT_ID:'mock',SANTANDER_CLIENT_SECRET:'mock',SANTANDER_CERT_PEM:'mock',SANTANDER_KEY_PEM:'mock',SANTANDER_PIX_PATH:'/api/v2',ACADEMY_CERTIFICATES:'enabled',ACADEMY_MAIL_FROM:'school@example.org',ACADEMY_MAIL_REFRESH_TOKEN:'fixture',ACADEMY_MAIL_CLIENT_ID:'mock',ACADEMY_MAIL_CLIENT_SECRET:'mock',ACADEMY_PIX_KEY:'school@example.org',ACADEMY_PIX_NAME:'Exemplo',ACADEMY_PIX_CITY:'Paranavaí'};
+const env={ACADEMY_PAID_CERTIFICATE_SALES:'enabled',SANTANDER_PIX_ACTIVE:'enabled',SANTANDER_WEBHOOK_TOKEN:'x'.repeat(32),SANTANDER_CLIENT_ID:'mock',SANTANDER_CLIENT_SECRET:'mock',SANTANDER_CERT_PEM:'mock',SANTANDER_KEY_PEM:'mock',SANTANDER_PIX_PATH:'/api/v2',ACADEMY_CERTIFICATES:'enabled',ACADEMY_MAIL_FROM:'school@example.org',ACADEMY_MAIL_REFRESH_TOKEN:'fixture',ACADEMY_MAIL_CLIENT_ID:'mock',ACADEMY_MAIL_CLIENT_SECRET:'mock',ACADEMY_PIX_KEY:'school@example.org',ACADEMY_PIX_NAME:'Exemplo',ACADEMY_PIX_CITY:'Paranavaí'};
 function fixture(course='web-design',level='iniciante'){
  let row;
  const sent=[];
@@ -158,4 +158,23 @@ test('SQL em memória • quatro níveis, concorrência, crédito e repetição'
    assert.equal(messages.length,++count);
  }
  assert.equal(sql.prepare('SELECT count(*) AS n FROM academy_participation WHERE email IS NULL AND display_name IS NULL').get().n,4);
+});
+
+
+test('vendas pagas fechadas por padrão e pausa independente da conciliação',async()=>{
+ const f=fixture('web-design','avancado');await f.study();await f.exam();
+ const paused={...env};delete paused.ACADEMY_PAID_CERTIFICATE_SALES;
+ f.services.env=paused;
+ assert.equal((await f.call('request'))[0],503);
+ assert.equal((await f.call('status'))[1].state,'passed');
+ assert.equal(f.sent.length,0);
+ const free=fixture();free.services.env=paused;await free.study();await free.exam();
+ assert.equal((await free.call('request'))[1].state,'sent');
+ f.services.env=env;const [,order]=await f.call('request');
+ assert.equal(order.state,'pix');
+ f.services.env=paused;
+ assert.equal((await f.call('request'))[1].id,order.id);
+ const request={...f.services,id:order.id,txid:order.id.replaceAll('-','').slice(0,25),cents:4900,bankId:'E'+'2'.repeat(31)};
+ assert.equal((await reconcile(request))[1].state,'sent');
+ assert.equal(f.sent.length,1);
 });
