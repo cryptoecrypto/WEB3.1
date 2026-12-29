@@ -105,6 +105,10 @@ export async function handle({db,env,body,mailer=gmail,qr=qrCode}){
   }
   if(action!=='request'||body.consent!==true||!(row.score>=4)||row.state==='study')return [409,{state:'incomplete'}];
   if(!ready(env,db))return [503,{state:'disabled'}];
+  // Venda precisa de autorização independente. Pausar novas cobranças não
+  // impede conciliar as já criadas, nem bloqueia certificados gratuitos.
+  if(cents && row.state==='passed' && env.ACADEMY_PAID_CERTIFICATE_SALES!=='enabled')
+    return [503,{state:'disabled'}];
   if(cents && ['passed','pix'].includes(row.state) && !bankReady(env))return [503,{state:'disabled'}];
   if(row.state==='passed'){
     const id=randomUUID();
