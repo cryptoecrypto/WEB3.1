@@ -9,7 +9,7 @@
 
 | Origem preservada | Cópia na Academy | Área |
 |---|---|---|
-| `crypy-news/hd-matriz/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md` | `fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md` | Edição de imagens e vídeos |
+| HD MATRIZ · edição de imagem e vídeo | [Curso Sênior](fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md) | Edição de imagens e vídeos |
 | `crypy-news/hd-matriz/crypy-server/TERMINAL-README.md` | `fontes/TERMINAL-CENTRAL-README.md` | Programação e terminais |
 | `crypy-news/hd-matriz/crypy-server/README.md` | `fontes/CRYPY-SERVER-README.md` | TI / infraestrutura |
 | `crypy-news/hd-matriz/ABECEDARIO-BINARIO-BABY-IA.txt` | `fontes/ABECEDARIO-BINARIO-BABY-IA.txt` | TI / programação |
