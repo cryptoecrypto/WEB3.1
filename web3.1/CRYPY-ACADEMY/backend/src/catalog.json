@@ -1,0 +1,272 @@
+{
+  "web-design": {
+    "title": "Engenharia de Web Design e Experiência Digital",
+    "keys": [
+      "HTML semântico",
+      "CSS Grid",
+      "Teste de usabilidade",
+      "Gestão de foco",
+      "Auditoria de desempenho"
+    ]
+  },
+  "photoshop": {
+    "title": "Edição Profissional de Imagens em HTML e Canvas — Workflow",
+    "keys": [
+      "Dimensões em pixels",
+      "Máscara de camada",
+      "Curvas tonais",
+      "Canvas 2D",
+      "Processamento em lote"
+    ]
+  },
+  "multimidia": {
+    "title": "Produção e Edição Multimídia — Imagem, Áudio e Vídeo",
+    "keys": [
+      "Storyboard",
+      "Taxa de bits",
+      "Mixagem de áudio",
+      "Montagem",
+      "Controle de qualidade"
+    ]
+  },
+  "gif-animado": {
+    "title": "Criação de GIFs Animados e Motion Design para Web",
+    "keys": [
+      "Curva de aceleração",
+      "Ciclo de quadros",
+      "Escolha de formato",
+      "Paleta indexada",
+      "Movimento reduzido"
+    ]
+  },
+  "video-ia": {
+    "title": "Criação de Vídeos por Inteligência Artificial",
+    "keys": [
+      "Decupagem",
+      "Referência visual",
+      "Sincronização sonora",
+      "Proveniência",
+      "Pós-produção"
+    ]
+  },
+  "arquivos-multimidia": {
+    "title": "Ingestão Segura de Arquivos de Imagem, Áudio e Vídeo",
+    "keys": [
+      "Validação de formato",
+      "Privacidade EXIF",
+      "Limite de decodificação",
+      "Quarentena",
+      "Cadeia de custódia"
+    ]
+  },
+  "binario": {
+    "title": "Fundamentos Binários, Arquitetura de Computadores e Sistemas",
+    "keys": [
+      "Conversão de base",
+      "Codificação de caracteres",
+      "Porta AND",
+      "Hierarquia de memória",
+      "Escalonamento"
+    ]
+  },
+  "ti": {
+    "title": "Tecnologia da Informação, Cloud e Sistemas Distribuídos",
+    "keys": [
+      "Permissões de serviço",
+      "Resolução DNS",
+      "Contêineres",
+      "Orçamento de nuvem",
+      "Restauração"
+    ]
+  },
+  "quantica": {
+    "title": "Física Quântica, Computação Quântica e Interfaces com IA",
+    "keys": [
+      "Medição quântica",
+      "Porta Hadamard",
+      "Decoerência",
+      "Vantagem algorítmica",
+      "Validação de modelos híbridos"
+    ]
+  },
+  "programacao": {
+    "title": "Programação Completa e Engenharia de Software",
+    "keys": [
+      "Estruturas de dados",
+      "Separação de responsabilidades",
+      "Contrato de API",
+      "Teste de regressão",
+      "Perfil de desempenho"
+    ]
+  },
+  "codigo-ia": {
+    "title": "Engenharia de Código para Inteligência Artificial",
+    "keys": [
+      "Segredos no servidor",
+      "Validação de saída",
+      "Recuperação de contexto",
+      "Avaliação de inferência",
+      "Isolamento de ferramentas"
+    ]
+  },
+  "automacao": {
+    "title": "PowerShell, CMD e Automação Governada",
+    "keys": [
+      "Pipeline PowerShell",
+      "Inventário",
+      "Idempotência",
+      "Agendamento",
+      "Simulação de mudanças"
+    ]
+  },
+  "historia-crypto": {
+    "title": "História das Criptomoedas e Evolução do Dinheiro Digital",
+    "keys": [
+      "Livro-razão",
+      "Dinheiro eletrônico",
+      "Prova de trabalho",
+      "Contratos programáveis",
+      "Análise histórica"
+    ]
+  },
+  "web3": {
+    "title": "Web3, Protocolos Descentralizados e Arquitetura On-chain",
+    "keys": [
+      "Modelo de confiança",
+      "Assinatura de transações",
+      "Indexação de eventos",
+      "Oráculo",
+      "Governança de protocolo"
+    ]
+  },
+  "criptoativos": {
+    "title": "Criptoativos, Economia Digital e Gestão de Risco",
+    "keys": [
+      "Direitos do token",
+      "Vesting",
+      "Profundidade de mercado",
+      "Custódia",
+      "Verificação documental"
+    ]
+  },
+  "nft-games": {
+    "title": "NFTs, Jogos Web3 e Economias de Jogos",
+    "keys": [
+      "Identificador de NFT",
+      "Persistência de mídia",
+      "Economia de jogo",
+      "Autorização de carteira",
+      "Validação de propriedade"
+    ]
+  },
+  "btc": {
+    "title": "Bitcoin: Protocolo, Economia, Segurança e Escalabilidade",
+    "keys": [
+      "UTXO",
+      "Trabalho acumulado",
+      "Nó completo",
+      "Canal de pagamento",
+      "Proposta BIP"
+    ]
+  },
+  "eth": {
+    "title": "Ethereum: EVM, Solidity, DeFi e Camadas de Escala",
+    "keys": [
+      "Execução EVM",
+      "Solidity",
+      "Padrão ERC-20",
+      "Composição DeFi",
+      "Invariante de teste"
+    ]
+  },
+  "usdt": {
+    "title": "USDT e Stablecoins: Reservas, Paridade e Risco",
+    "keys": [
+      "Modelo de lastro",
+      "Emissão e resgate",
+      "Desvio de paridade",
+      "Risco de contraparte",
+      "Atestação de reservas"
+    ]
+  },
+  "bnb": {
+    "title": "BNB Chain: Infraestrutura, Ecossistema e Segurança",
+    "keys": [
+      "Validação de blocos",
+      "Compatibilidade EVM",
+      "Padrão BEP-20",
+      "Ponte entre redes",
+      "Revisão de permissões"
+    ]
+  },
+  "icp": {
+    "title": "Internet Computer (ICP): Canisters e Computação On-chain",
+    "keys": [
+      "Sub-redes ICP",
+      "Canister",
+      "Tipos em Motoko",
+      "Identidade do chamador",
+      "Atualização de estado"
+    ]
+  },
+  "shib": {
+    "title": "Shiba Inu: Ecossistema, Tokenomics e Análise Crítica",
+    "keys": [
+      "Cronologia do projeto",
+      "Queima de unidades",
+      "Mapa do ecossistema",
+      "Concentração de liquidez",
+      "Crítica de fontes"
+    ]
+  },
+  "codigo-baby": {
+    "title": "Arquitetura Interna do BABY I.A. e Sistemas Resilientes",
+    "keys": [
+      "Arquitetura em camadas",
+      "Memória contextual",
+      "Conflito de versões",
+      "Ambiente isolado",
+      "Degradação controlada"
+    ]
+  },
+  "agentes": {
+    "title": "BABY Terminal de Engenharia Autônoma, MCP e Melhoria Contínua",
+    "keys": [
+      "Máquina de estados",
+      "Contrato MCP",
+      "Integração contínua",
+      "Privilégio mínimo",
+      "Avaliação de agentes"
+    ]
+  },
+  "ciberseguranca": {
+    "title": "Cibersegurança, Criptografia Aplicada e Zero Trust",
+    "keys": [
+      "Tríade CIA",
+      "Autenticação multifator",
+      "Monitoramento defensivo",
+      "Resposta a incidentes",
+      "Integridade de dependências"
+    ]
+  },
+  "metodo-cientifico": {
+    "title": "Método Científico, Pesquisa Avançada e Escrita Doutoral",
+    "keys": [
+      "Hipótese testável",
+      "Critérios de inclusão",
+      "Desenho experimental",
+      "Reprodutibilidade",
+      "Defesa de resultados"
+    ]
+  },
+  "governanca-colmeia": {
+    "title": "Governança da Colmeia CRYPY",
+    "keys": [
+      "Estrutura institucional",
+      "Separação de funções",
+      "Estado de validação",
+      "Reversão de versão",
+      "Prestação de contas"
+    ]
+  }
+}

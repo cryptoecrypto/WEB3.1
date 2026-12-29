@@ -1,3 +1,4 @@
+import { ready, finish } from "./certificate.js";
 import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
@@ -66,6 +67,31 @@ async function getFreshToken() {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (req.url?.startsWith('/api/academy/')) {
+    const origin=req.headers.origin;
+    if(!['https://www.cryptoecrypto.com.br','https://cryptoecrypto.com.br',APP_ORIGIN].includes(origin))
+      return send(res,403,{error:'ORIGIN'});
+    const h={'Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'POST, GET, OPTIONS'};
+    if(req.method==='OPTIONS'){res.writeHead(204,h);return res.end()}
+    if(!ready(process.env,dbPool))return send(res,503,{state:'disabled'},h);
+    if(req.method==='GET' && req.url==='/api/academy/config')
+      return send(res,200,{clientId:process.env.ACADEMY_GOOGLE_CLIENT_ID},h);
+    if(req.method!=='POST'||req.url!=='/api/academy/finish')return send(res,404,{},h);
+    if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(res,415,{},h);
+    const token=/^Bearer ([^ ]+)$/.exec(req.headers.authorization||'')?.[1];
+    if(!token)return send(res,401,{},h);
+    let body;
+    try{
+      let raw='';
+      req.setEncoding('utf8');
+      for await(const chunk of req){raw+=chunk;if(raw.length>4096)return send(res,413,{},h)}
+      body=JSON.parse(raw);
+    }catch{return send(res,400,{},h)}
+    try{
+      const [status,result]=await finish({db:dbPool,env:process.env,token,body});
+      return send(res,status,result,h);
+    }catch{return send(res,503,{state:'unavailable'},h)}
+  }
   const headers = cors(req);
   if (req.method === "OPTIONS") { res.writeHead(204, headers); return res.end(); }
   if (!allowedOrigin(req)) return send(res, 403, { ok: false, error: "ORIGIN_NOT_ALLOWED" }, headers);
