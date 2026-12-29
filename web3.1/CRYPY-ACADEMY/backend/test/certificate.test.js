@@ -114,3 +114,48 @@ test('consulta do Pix simulada utiliza somente a leitura da transação indicada
  await lookup(env,id,async(_,path,method)=>{calls.push([method,path]);return {access_token:'mock'}});
  assert.deepEqual(calls,[['POST','/oauth/token?grant_type=client_credentials'],['GET','/api/v2/pix/'+id]]);
 });
+
+test('SQL em memória • quatro níveis, concorrência, crédito e repetição',async t=>{
+ const sqlite=await import('node:sqlite').catch(()=>null);
+ if(!sqlite)return t.skip('Requer Node com SQLite');
+ const sql=new sqlite.DatabaseSync(':memory:');
+ t.after(()=>sql.close());
+ const adapt=q=>q.replaceAll('now()',"strftime('%Y-%m-%dT%H:%M:%fZ','now')");
+ sql.exec(adapt(readFileSync(new URL('../awards.sql',import.meta.url),'utf8')));
+ const db={async query(q,p){
+   const params=[];
+   const stmt=adapt(q).replace(/\$(\d+)/g,(_,n)=>{params.push(p[n-1]);return '?'});
+   return {rows:sql.prepare(stmt).all(...params)};
+ }};
+ const course='web-design',student={id:'A',name:'Teste',email:'test@example.org'};
+ const answers=catalog[course].keys;
+ const messages=[];
+ const mailer=async()=>async raw=>{messages.push(raw);return {id:'mock'}};
+ const {processCredit}=await import('../src/santander.js');
+ let count=0;
+ for(const [level,cents] of Object.entries(fees)){
+   const call=async(action,extra={})=>(await handle({db,env,mailer,qr:async()=> 'mock',
+     body:{student,course,level,action,consent:true,...extra}}))[1];
+   assert.equal((await call('status')).completed,0);
+   for(const [module,choice] of answers.entries())await call('module',{module,choice});
+   assert.equal((await call('request')).state,'incomplete');
+   assert.equal((await call('exam',{answers})).score,5);
+   const [order,other]=await Promise.all([call('request'),call('request')]);
+   assert.equal(order.id,other.id);
+   assert.ok(order.id);
+   if(cents){
+     assert.equal(messages.length,count);
+     assert.equal((await call('request',{student:{...student,email:'other@example.org'}})).state,'account_changed');
+     const event={txid:order.id.replaceAll('-','').slice(0,25),endToEndId:'E'+String(count).padStart(31,'0')};
+     const notify=valor=>processCredit({env,db,event,settle:args=>reconcile({...args,mailer}),
+       query:async()=>({...event,chave:env.ACADEMY_PIX_KEY,horario:new Date(Date.now()+2000).toISOString(),valor})});
+     assert.equal(await notify('0.01'),'mismatch');
+     assert.equal(messages.length,count);
+     assert.equal(await notify((cents/100).toFixed(2)),'sent');
+     assert.equal(await notify((cents/100).toFixed(2)),'ignored');
+   }
+   assert.equal((await call('request')).state,'sent');
+   assert.equal(messages.length,++count);
+ }
+ assert.equal(sql.prepare('SELECT count(*) AS n FROM academy_participation WHERE email IS NULL AND display_name IS NULL').get().n,4);
+});

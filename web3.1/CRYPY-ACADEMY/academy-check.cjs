@@ -8,7 +8,8 @@ const sandbox={document,localStorage:{getItem:k=>map.get(k),setItem:(k,v)=>map.s
  assert.ok(catalog[data.course].levels.includes(data.level));
  if(data.action==='exam')assert.deepEqual(data.answers,catalog[data.course].keys);
  if(data.action==='module')assert.equal(data.choice,catalog[data.course].keys[data.module]);
- return Response.json({state:data.action==='request'?(cents?'pix':'sent'):data.action==='exam'?'passed':'study',id:'mock-id',cents,completed:data.action==='status'?0:31,score:['request','exam'].includes(data.action)?5:null});
+ if(data.action!=='status')assert.equal(data.account,'fixture');
+ return Response.json({account:'fixture',state:data.action==='request'?(cents?'pix':'sent'):data.action==='exam'?'passed':'study',id:'mock-id',cents,completed:data.action==='status'?0:31,score:['request','exam'].includes(data.action)?5:null});
 }};
 const code=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 vm.runInNewContext(code+`

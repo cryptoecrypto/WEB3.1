@@ -72,7 +72,7 @@ async function deliver(db,row,env,mailer){
   const date=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});
   const raw=message(env.ACADEMY_MAIL_FROM,row.email,pdf(row.display_name,catalog[row.course].title,row.id,date,titles[row.level]));
   const claim=await one(db,"UPDATE academy_participation SET state='pending' WHERE id=$1 AND state='paid' RETURNING *",[row.id]);
-  if(!claim)return [202,{state:'pending'}];
+  if(!claim)return [202,{...summary(row),state:'pending'}];
   try{
     const receipt=await send(raw);
     if(!receipt?.id)throw Error();
@@ -114,6 +114,7 @@ export async function handle({db,env,body,mailer=gmail,qr=qrCode}){
       AND completed=31 AND score>=4 AND state='passed' RETURNING *`,
       [...key,id,cents,cents?'pix':'paid',dest,student.email,clean(student.name||'Participante'),cents?ref(id):null])||await get();
   }
+  if(row.email&&row.email!==student.email)return [409,{state:'account_changed'}];
   if(row.state==='pix'){
     const code=pix(env,cents,ref(row.id));
     if(code.destination!==row.destination)return [409,{state:'blocked'}];
