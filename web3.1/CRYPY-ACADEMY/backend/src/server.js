@@ -1,4 +1,5 @@
-import { ready, finish } from "./certificate.js";
+import {bankReady,processCredit} from './santander.js';
+import { handle, reconcile } from "./certificate.js";
 import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
@@ -68,18 +69,30 @@ async function getFreshToken() {
 
 const server = http.createServer(async (req, res) => {
   if (req.url?.startsWith('/api/academy/')) {
-    const origin=req.headers.origin;
-    if(!['https://www.cryptoecrypto.com.br','https://cryptoecrypto.com.br',APP_ORIGIN].includes(origin))
-      return send(res,403,{error:'ORIGIN'});
-    const h={'Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'POST, GET, OPTIONS'};
-    if(req.method==='OPTIONS'){res.writeHead(204,h);return res.end()}
-    if(!ready(process.env,dbPool))return send(res,503,{state:'disabled'},h);
-    if(req.method==='GET' && req.url==='/api/academy/config')
-      return send(res,200,{clientId:process.env.ACADEMY_GOOGLE_CLIENT_ID},h);
-    if(req.method!=='POST'||req.url!=='/api/academy/finish')return send(res,404,{},h);
-    if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(res,415,{},h);
-    const token=/^Bearer ([^ ]+)$/.exec(req.headers.authorization||'')?.[1];
-    if(!token)return send(res,401,{},h);
+    // Gateway com mTLS do banco. O aviso só identifica a transação a consultar.
+    if(req.url==='/api/academy/santander/pix'){
+      if(!dbPool||!bankReady(process.env))return send(res,503,{});
+      if(req.method!=='POST'||req.headers.origin||!safeEqual(req.headers.authorization||'','Bearer '+process.env.SANTANDER_WEBHOOK_TOKEN))return send(res,403,{});
+      let events;
+      try{
+        events=(await readBody(req)).pix;
+        if(!Array.isArray(events)||!events.length||events.length>25)return send(res,400,{});
+      }catch{return send(res,400,{})}
+      try{
+        for(const event of events){
+          const state=await processCredit({db:dbPool,env:process.env,event,settle:reconcile});
+          if(state==='mismatch')console.warn('ACADEMY_PIX_MISMATCH');
+        }
+        return send(res,200,{ok:true});
+      }catch{return send(res,503,{})}
+    }
+    // A API da Academy recebe apenas o BABY autenticado, nunca o token do aluno.
+    const secret=process.env.ACADEMY_BRIDGE_TOKEN;
+    if(!dbPool||!secret||secret.length<32)return send(res,503,{state:'disabled'});
+    if(req.url!=='/api/academy/member'||req.method!=='POST'||req.headers.origin||
+       !safeEqual(req.headers.authorization||'','Bearer '+secret))return send(res,403,{});
+    const h={};
+    if(req.headers['content-type']?.split(';')[0]!=='application/json')return send(res,415,{});
     let body;
     try{
       let raw='';
@@ -88,7 +101,7 @@ const server = http.createServer(async (req, res) => {
       body=JSON.parse(raw);
     }catch{return send(res,400,{},h)}
     try{
-      const [status,result]=await finish({db:dbPool,env:process.env,token,body});
+      const [status,result]=await handle({db:dbPool,env:process.env,body});
       return send(res,status,result,h);
     }catch{return send(res,503,{state:'unavailable'},h)}
   }

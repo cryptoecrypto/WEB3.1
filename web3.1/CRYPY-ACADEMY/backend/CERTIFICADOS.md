@@ -1,16 +1,24 @@
-# CRYPY ACADEMY | Certificados de trilha autônoma
+# CRYPY ACADEMY | Participação em curso livre
 
-A versão fica desligada por padrão. A matrícula formal, a revisão do laboratório e os simulados por nível são independentes. A trilha autônoma usa cinco módulos autodeclarados e quatro respostas corretas entre cinco. O conteúdo é aberto e o gabarito pode ser consultado no cliente. A prova não é supervisionada. O certificado não atesta tempo de estudo ou grau acadêmico.
+Aulas e prova gratuitas. O certificado opcional por aluno, curso e nível só fica disponível depois do registro das cinco atividades e da aprovação em pelo menos quatro questões da prova final. A prova é aberta e não supervisionada. O PDF não atesta carga horária nem confere grau acadêmico. A verificação do laboratório continua separada.
 
-## Ativação após revisão
+| Nível | Valor do certificado |
+| --- | --- |
+| Básico | Grátis |
+| Médio | Grátis |
+| Avançado | R$ 49,00 |
+| Sênior (nível interno) | R$ 99,00 |
 
-1. Conferir o serviço crypy-academy-api no Railway, o diretório de build e a origem do portal. Instalar as dependências de backend/package.json e executar npm test e npm run check. Validar o custo e a cota antes do uso real.
-2. Com autorização para alterar o banco, aplicar awards.sql no Postgres da Academy. Validar primeiro numa base de teste. O registro contém identificador pseudônimo do aluno, curso, data, UUID, estado e recibo Gmail. Restringir acesso e definir retenção conforme a política da instituição.
-3. No Google Cloud, registrar cliente web de login do aluno com as origens HTTPS do portal. Configurar ACADEMY_GOOGLE_CLIENT_ID. O servidor exige e-mail Google verificado do Gmail ou Workspace. Não conceder permissão de envio aos alunos.
-4. Ativar a API Gmail no projeto da Academy. Em cliente separado, a conta oficial deve autorizar OAuth com acesso offline e escopos openid, email e https://www.googleapis.com/auth/gmail.send. Guardar ACADEMY_MAIL_CLIENT_ID, ACADEMY_MAIL_CLIENT_SECRET, ACADEMY_MAIL_REFRESH_TOKEN e ACADEMY_MAIL_FROM somente nas variáveis protegidas do serviço. O remetente deve ser o endereço principal verificado. Não usar credenciais do BABY ou do Gmail de alunos.
-5. Após aprovação, definir ACADEMY_CERTIFICATES=enabled. Conferir /api/academy/config, a entrada pelo Google, o PDF e o registro numa conta de teste autorizada. Testar nota insuficiente, entrega e repetição no celular. Não confundir aceite do provedor com chegada à caixa de entrada.
-6. Se houver falha após a reserva no banco, o registro permanece pending. Conferir manualmente a pasta de enviados pelo destinatário, data e código do PDF antes de qualquer reconciliação. Não repetir de forma automática. Para desativar, desligar ACADEMY_CERTIFICATES e preservar registros. Para reverter o código, restaurar a revisão anterior sem remover a tabela.
+## Ativação pendente
 
-## Verificação local
+1. Revisar identificação do fornecedor, atendimento, privacidade, cancelamento, direito de arrependimento, devolução e condições fiscais antes da venda. Revisar o nome do último nível para evitar confusão com grau de doutorado.
+2. Aplicar awards.sql com autorização no PostgreSQL da Academy e instalar as dependências do backend. Conferir persistência e isolamento. Usar um segredo aleatório exclusivo ACADEMY_BRIDGE_TOKEN de pelo menos 32 caracteres no BABY e na Academy via cofre. A ponte na rota /api/member/academy usa a sessão Google da HOME. Entrar novamente após a atualização para que a sessão tenha o e-mail verificado. Não entregar segredos ao navegador.
+3. Configurar Gmail API com consentimento offline da conta oficial nos escopos openid, email e https://www.googleapis.com/auth/gmail.send. Usar ACADEMY_MAIL_FROM, ACADEMY_MAIL_CLIENT_ID, ACADEMY_MAIL_CLIENT_SECRET e ACADEMY_MAIL_REFRESH_TOKEN somente no servidor. Após homologação e aprovação, definir ACADEMY_CERTIFICATES=enabled.
+4. Confirmar com o Santander a habilitação da API Pix Recebimentos, gestão da chave, suporte à notificação de Pix estático com txid, escopo de consulta, custos, autenticação e caminho versionado da API. O adaptador proposto usa OAuth com Basic, certificado de cliente e GET de Pix por endToEndId. Validar o contrato no ambiente de homologação antes da ativação. O host no módulo é fixo de produção. Não usar dados de produção em testes. Se o banco não aceitar essa modalidade, manter desabilitado até adaptar a cobrança.
+5. Configurar no cofre ACADEMY_PIX_KEY, ACADEMY_PIX_NAME, ACADEMY_PIX_CITY, SANTANDER_CLIENT_ID, SANTANDER_CLIENT_SECRET, SANTANDER_CERT_PEM, SANTANDER_KEY_PEM, SANTANDER_KEY_PASSPHRASE se aplicável, SANTANDER_PIX_PATH e SANTANDER_WEBHOOK_TOKEN exclusivo de pelo menos 32 caracteres. Não colocar chaves privadas no repositório. Registrar no banco um gateway que valide o certificado de cliente do Santander, descarte cabeçalhos de autorização externos e encaminhe o POST de eventos para /api/academy/santander/pix com Bearer interno. O gateway não está provisionado. Não expor diretamente o segredo ao banco ou ao navegador.
+6. Somente com domínio, gateway, banco e Gmail validados, habilitar SANTANDER_PIX_ACTIVE=enabled. O evento sinaliza o crédito. A confirmação vem da consulta independente ao banco. Chave, valor, identificação, data e ausência de devolução precisam coincidir. Conferir em ambiente de teste o QR, o processamento repetido, a entrega e o reembolso. Não há operação de saída da conta implementada.
+7. O registro guarda nome e e-mail até o aceite do Gmail. Depois conserva identificador pseudônimo, curso, nível, nota, datas, referência do crédito e ID da mensagem. Definir política de retenção. Estado pending exige conferência de envio antes de qualquer reprocessamento. Para pausar novas vendas desabilitar o fluxo de novos pedidos e manter a conciliação de cobranças pendentes. Reverter o código preservando registros.
 
-O teste de backend usa banco, identidade Google e transporte simulados. A verificação de interface em ambiente isolado usa elementos simulados e executa o script da matriz nas combinações válidas de área, curso e nível. Nenhuma credencial ou entrega externa é necessária.
+## Evidência local
+
+Executar node academy-check.cjs na pasta da Academy e npm test em backend. Verificar também os testes da ponte no HD-MATRIZ. Testes isolados com interfaces e provedores simulados, sem comprovação de tráfego financeiro, entrega real ou validação em aparelho Android.

@@ -7,6 +7,12 @@
       "Teste de usabilidade",
       "Gestão de foco",
       "Auditoria de desempenho"
+    ],
+    "levels": [
+      "iniciante",
+      "intermediario",
+      "avancado",
+      "senior"
     ]
   },
   "photoshop": {
@@ -17,6 +23,12 @@
       "Curvas tonais",
       "Canvas 2D",
       "Processamento em lote"
+    ],
+    "levels": [
+      "iniciante",
+      "intermediario",
+      "avancado",
+      "senior"
     ]
   },
   "multimidia": {
@@ -27,6 +39,10 @@
       "Mixagem de áudio",
       "Montagem",
       "Controle de qualidade"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "gif-animado": {
@@ -37,6 +53,10 @@
       "Escolha de formato",
       "Paleta indexada",
       "Movimento reduzido"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "video-ia": {
@@ -47,6 +67,10 @@
       "Sincronização sonora",
       "Proveniência",
       "Pós-produção"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "arquivos-multimidia": {
@@ -57,6 +81,10 @@
       "Limite de decodificação",
       "Quarentena",
       "Cadeia de custódia"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "binario": {
@@ -67,6 +95,10 @@
       "Porta AND",
       "Hierarquia de memória",
       "Escalonamento"
+    ],
+    "levels": [
+      "iniciante",
+      "intermediario"
     ]
   },
   "ti": {
@@ -77,6 +109,10 @@
       "Contêineres",
       "Orçamento de nuvem",
       "Restauração"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "quantica": {
@@ -87,6 +123,10 @@
       "Decoerência",
       "Vantagem algorítmica",
       "Validação de modelos híbridos"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "programacao": {
@@ -97,6 +137,12 @@
       "Contrato de API",
       "Teste de regressão",
       "Perfil de desempenho"
+    ],
+    "levels": [
+      "iniciante",
+      "intermediario",
+      "avancado",
+      "senior"
     ]
   },
   "codigo-ia": {
@@ -107,6 +153,10 @@
       "Recuperação de contexto",
       "Avaliação de inferência",
       "Isolamento de ferramentas"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "automacao": {
@@ -117,6 +167,10 @@
       "Idempotência",
       "Agendamento",
       "Simulação de mudanças"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "historia-crypto": {
@@ -127,6 +181,10 @@
       "Prova de trabalho",
       "Contratos programáveis",
       "Análise histórica"
+    ],
+    "levels": [
+      "iniciante",
+      "intermediario"
     ]
   },
   "web3": {
@@ -137,6 +195,10 @@
       "Indexação de eventos",
       "Oráculo",
       "Governança de protocolo"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "criptoativos": {
@@ -147,6 +209,10 @@
       "Profundidade de mercado",
       "Custódia",
       "Verificação documental"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "nft-games": {
@@ -157,6 +223,10 @@
       "Economia de jogo",
       "Autorização de carteira",
       "Validação de propriedade"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "btc": {
@@ -167,6 +237,10 @@
       "Nó completo",
       "Canal de pagamento",
       "Proposta BIP"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "eth": {
@@ -177,6 +251,10 @@
       "Padrão ERC-20",
       "Composição DeFi",
       "Invariante de teste"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "usdt": {
@@ -187,6 +265,10 @@
       "Desvio de paridade",
       "Risco de contraparte",
       "Atestação de reservas"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "bnb": {
@@ -197,6 +279,10 @@
       "Padrão BEP-20",
       "Ponte entre redes",
       "Revisão de permissões"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "icp": {
@@ -207,6 +293,10 @@
       "Tipos em Motoko",
       "Identidade do chamador",
       "Atualização de estado"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "shib": {
@@ -217,6 +307,10 @@
       "Mapa do ecossistema",
       "Concentração de liquidez",
       "Crítica de fontes"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado"
     ]
   },
   "codigo-baby": {
@@ -227,6 +321,10 @@
       "Conflito de versões",
       "Ambiente isolado",
       "Degradação controlada"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "agentes": {
@@ -237,6 +335,10 @@
       "Integração contínua",
       "Privilégio mínimo",
       "Avaliação de agentes"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "ciberseguranca": {
@@ -247,6 +349,11 @@
       "Monitoramento defensivo",
       "Resposta a incidentes",
       "Integridade de dependências"
+    ],
+    "levels": [
+      "intermediario",
+      "avancado",
+      "senior"
     ]
   },
   "metodo-cientifico": {
@@ -257,6 +364,10 @@
       "Desenho experimental",
       "Reprodutibilidade",
       "Defesa de resultados"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   },
   "governanca-colmeia": {
@@ -267,6 +378,10 @@
       "Estado de validação",
       "Reversão de versão",
       "Prestação de contas"
+    ],
+    "levels": [
+      "avancado",
+      "senior"
     ]
   }
 }
