@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BABY · Estúdio Sentinela</title>
+<style>
+*{box-sizing:border-box}body{background:#10110e;color:#fffef3;font:16px system-ui;margin:0 auto;padding:20px;max-width:700px}small{color:#ffdc48;font-weight:800;letter-spacing:2px}h1{font-size:26px;margin:10px 0}p{color:#d3d3c8;line-height:1.45}nav,footer{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button,textarea,input{font:inherit;color:inherit;border:1px solid #59594c;background:#22231e;padding:11px;border-radius:12px;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:700;flex:auto}button[aria-pressed=true],#ask{background:#ffda35;color:#161510}textarea,input{width:100%;margin-top:6px}canvas,iframe{width:100%;border:0;border-radius:14px}iframe{height:245px}canvas{max-width:360px;display:block;margin:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffec9d}#result{margin-top:10px}#close{float:right}button:disabled{opacity:.6}
+</style>
+<button id="close">Fechar</button><small>BABY / SENTINELA</small>
+<h1>Estúdio da Colmeia</h1>
+<nav aria-label="Especialidade"></nav>
+<label>Nome do projeto<input id="title" maxlength="42" value="CRYPY ACADEMY"></label>
+<label>Ideia, tarefas ou cenas (uma por linha)<textarea id="brief" rows="4" maxlength="1200" placeholder="Apresente sua ideia em poucas linhas"></textarea></label>
+<p id="hint"></p>
+<footer><button id="preview">Prévia local</button><button id="save">Baixar</button><button id="ask">Levar ao BABY</button></footer>
+<small id="status" role="status"></small><div id="result"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const modes={
+ alice:['Aplicativo','Cria uma lista interativa em HTML. Cada linha vira uma tarefa.','Crie um aplicativo HTML completo para o objetivo abaixo. Especifique requisitos e um teste funcional.'],
+ dola:['Interface','Cria um protótipo navegável em HTML. Cada linha vira uma tela.','Desenhe o fluxo de telas e entregue um protótipo HTML responsivo com navegação acessível.'],
+ chat:['Campanha','Prepara posts e chamadas em TXT com a assinatura do projeto.','Crie uma campanha com identidade visual, três posts, chamadas e calendário. Use apenas dados fornecidos ou verificados.'],
+ mini:['Vídeo','Monta um clipe tipográfico WebM sem áudio. Até 6 cenas de 2 segundos. A prévia mostra a abertura.','Crie um roteiro de vídeo com tempos, enquadramentos, transições e prompts por cena.'],
+ nexus:['Automação','Gera um módulo JavaScript para executar as etapas em ordem com um adaptador. O código fica para revisão.','Entregue código de automação com validação, tratamento de falhas, teste local e modo de simulação. Não execute ações externas.']
+};
+let mode='alice',recording=false;
+function select(id){
+ if(!Object.hasOwn(modes,id)||recording)return;
+ mode=id;
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.value===id));
+ $('result').replaceChildren();$('status').textContent='';$('hint').textContent=modes[id][1];
+ $('save').textContent='Baixar '+({mini:'WebM',chat:'TXT',nexus:'JS'}[id]||'HTML');
+}
+for(const [id,[label]] of Object.entries(modes)){
+ const b=document.createElement('button');b.value=id;b.textContent=id.toUpperCase()+' · '+label;b.onclick=()=>select(id);document.querySelector('nav').append(b);
+}
+select(Object.hasOwn(modes,location.hash.slice(1))?location.hash.slice(1):'alice');
+function download(data,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='BABY-'+mode+'.'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function esc(t){return t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function page(title,lines){
+ const body=lines.map((l,i)=>mode==='alice'?'<label><input type="checkbox"> '+esc(l)+'</label>':'<details name="tela" '+(i?'':'open')+'><summary>Tela '+(i+1)+'</summary><p>'+esc(l)+'</p></details>').join('');
+ return '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{font:17px system-ui;max-width:580px;margin:auto;padding:20px;background:#191914;color:white;overflow-wrap:anywhere}h1,summary{color:#ffd938}label,details{display:block;padding:14px;margin:6px 0;background:#313129;border-radius:14px}label:has(:checked){opacity:.6;text-decoration:line-through}summary,label{cursor:pointer}</style><h1>'+esc(title)+'</h1>'+body+'</html>';
+}
+async function clip(title,lines,save){
+ const c=document.createElement('canvas');c.width=c.height=720;$('result').append(c);
+ const ctx=c.getContext('2d');
+ function draw(i,t){
+  ctx.fillStyle='#141612';ctx.fillRect(0,0,720,720);ctx.fillStyle='#ffd938';ctx.font='bold 30px sans-serif';ctx.fillText(title,42,70,635);
+  ctx.fillRect(42,650,636*(i+t)/lines.length,8);ctx.fillText((i+1)+' / '+lines.length,42,620);
+  ctx.fillStyle='white';ctx.font='bold 50px sans-serif';
+  const rows=[];let row='';
+  for(const ch of lines[i]){if(ctx.measureText(row+ch).width>630){rows.push(row);row=''}row+=ch}
+  rows.push(row);rows.forEach((r,j)=>ctx.fillText(r,42,350+(j-(rows.length-1)/2)*57+18*(1-t)));
+ }
+ if(lines.length>6||lines.some(l=>Array.from(l).length>72))throw Error('Use até 6 cenas de até 72 caracteres.');
+ draw(0,0);if(!save)return;
+ if(!c.captureStream||!window.MediaRecorder||!MediaRecorder.isTypeSupported('video/webm'))throw Error('Este navegador não grava WebM.');
+ const stream=c.captureStream(24);
+ try{
+  const rec=new MediaRecorder(stream,{mimeType:'video/webm'}),chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recording=true;document.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=true);
+  $('status').textContent='Gravando… mantenha esta aba visível.';
+  await new Promise((resolve,reject)=>{
+   let timer;
+   rec.onstop=()=>{clearInterval(timer);resolve()};rec.onerror=()=>{clearInterval(timer);reject(Error('Falha de gravação.'))};
+   rec.start();const start=performance.now();
+   timer=setInterval(()=>{const p=(performance.now()-start)/2000;if(p>=lines.length){clearInterval(timer);rec.stop()}else draw(Math.floor(p),p%1)},40);
+  });
+  if(!chunks.length)throw Error('Gravação vazia.');
+  download(new Blob(chunks,{type:'video/webm'}),'webm');$('status').textContent='Clipe pronto.';
+ }finally{stream.getTracks().forEach(t=>t.stop());recording=false;document.querySelectorAll('button,input,textarea').forEach(b=>b.disabled=false)}
+}
+async function run(action){
+ if(recording)return;
+ const title=$('title').value.trim(),lines=$('brief').value.split(/\n/).map(l=>l.trim()).filter(Boolean);
+ $('result').replaceChildren();$('status').textContent='';
+ if(!title||!lines.length){$('status').textContent='Preencha o projeto e a ideia.';return}
+ if(action==='ask'){
+  const prompt='[SENTINELA '+mode.toUpperCase()+'] '+modes[mode][2]+'\nProjeto: '+title+'\n'+lines.join('\n');
+  if(parent!==window)parent.postMessage({type:'baby-studio',prompt},location.origin);
+  else $('result').textContent=prompt;
+  return;
+ }
+ if(mode==='mini')return clip(title,lines,action==='save');
+ let content,ext;
+ if(mode==='alice'||mode==='dola'){
+  content=page(title,lines);ext='html';const f=document.createElement('iframe');f.title='Protótipo';f.setAttribute('sandbox','');f.srcdoc=content;$('result').append(f);
+ }else{
+  if(mode==='chat'){ext='txt';content=lines.map((l,i)=>'Post '+(i+1)+' · '+title+'\n'+l+'\n'+['Conheça','Explore','Descubra'][i%3]+' '+title+' hoje.').join('\n\n')}
+  else{ext='mjs';content='export const projeto = '+JSON.stringify(title)+';\nconst etapas = '+JSON.stringify(lines,null,2)+';\nexport async function executar(acao, simular = true) {\n  const resultados = [];\n  for (const etapa of etapas) {\n    resultados.push(simular ? {etapa, simulado:true} : await acao(etapa));\n  }\n  return resultados;\n}\n'}
+  const p=document.createElement('pre');p.textContent=content;$('result').append(p);
+ }
+ if(action==='save')download(new Blob([content],{type:'text/plain;charset=utf-8'}),ext);
+}
+for(const id of ['preview','save','ask'])$(id).onclick=()=>run(id).catch(e=>$('status').textContent=e.message);
+$('close').onclick=()=>{if(parent!==window)parent.postMessage({type:'baby-close'},location.origin);else location.href='chat-baby-muse.html'};
+</script></html>
