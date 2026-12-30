@@ -27,7 +27,7 @@ body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  animation:none!important;transition:none!important;box-shadow:none!important
 }
 #nano-hologram-pro,canvas[data-crypy-swarm-image],
-#root-beev13 canvas:not([data-crypy-group1-mode="minimo"]):not([data-crypy-group1-flight]){display:none!important}
+#root-beev13{display:none!important}
 </style>'''
 AUTH = {"index.html", "entrada.html", "loguin web3.1.html"}
 GAME = "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
@@ -692,7 +692,16 @@ def apply(root):
     raw = externalize_home_images(home_show(mod.read_bytes().decode("utf-8"), root), mod.parent).encode("utf-8")
     new = mod.with_name("home-mobile-" + sha256(raw).hexdigest()[:16] + ".js")
     new.write_bytes(raw)
-    update(root/"home.html", lambda s: minimize_home_html(swap(s, mod.name, new.name)))
+    def disable_home_swarm(s):
+        # Sensei 2026-12-30: o enxame BEEV13 cobria todo o conteudo da HOME.
+        # Nao lancar o modulo do enxame na HOME (arquivos e codigo preservados;
+        # conteudo, menus, relogio, painel e neve nao sao tocados).
+        s = minimize_home_html(swap(s, mod.name, new.name))
+        before = "import('./assets/" + new.name + "')"
+        if s.count(before) != 1:
+            raise ValueError("Expected one HOME swarm module import")
+        return s.replace(before, "Promise.resolve()", 1)
+    update(root/"home.html", disable_home_swarm)
     mod.unlink()  # Only the generated duplicate; source HTML stays untouched.
     update(root/GAME,game)
     update(root/QUANTUM,quantum)
