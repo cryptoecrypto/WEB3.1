@@ -101,6 +101,7 @@
     var status = deps.status || function () {};
     var animate = deps.animate || function () {};
     var now = deps.now || function () { return Date.now(); };
+    var sessionToken = deps.sessionToken || function () { return ''; };
     var createObjectURL = deps.createObjectURL || function (blob) { return URL.createObjectURL(blob); };
     var revokeObjectURL = deps.revokeObjectURL || function (url) { try { URL.revokeObjectURL(url); } catch (e) {} };
 
@@ -147,12 +148,10 @@
 
     function sessionHeaders(extra) {
       var headers = extra || {};
-      try {
-        var sid = typeof localStorage !== 'undefined' && localStorage.getItem('crypy-baby-session-v1');
-        if (sid) headers['X-Portal-Session'] = sid;
-      } catch (e) {}
+      try { var sid = sessionToken(); if (sid) headers['X-Portal-Session'] = sid; } catch (e) {}
       return headers;
     }
+
     function playCloneAudio(audioPath, row, myRun) {
       return fetchFn(apiBase + audioPath, { credentials: 'include', cache: 'no-store', headers: sessionHeaders() })
         .then(function (res) {
@@ -285,6 +284,11 @@
     if (!root || !root.document) return null;
     return createBabyVoiceMotor({
       apiBase: root.BABY_VOZ_MOTOR_API || 'https://crypy-baby-reserve.onrender.com',
+      /* v82: sessão mora no aparelho (cookie cross-site cai); sem este
+         header o motor tomava 401 e o BABY calava no clone. */
+      sessionToken: function () {
+        try { return root.localStorage.getItem('crypy-baby-session-v1') || ''; } catch (e) { return ''; }
+      },
       fetchFn: typeof root.fetch === 'function' ? root.fetch.bind(root) : null,
       AudioCtor: typeof root.Audio === 'function' ? root.Audio : null,
       fallbackSpeak: function (text, row, onEnded, label) {
