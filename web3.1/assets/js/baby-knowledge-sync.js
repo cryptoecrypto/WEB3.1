@@ -23,6 +23,7 @@
   var dbName = "crypy_baby_knowledge_v1";
   var storeName = "documents";
   var fixedFiles = [
+    "ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html",
     "CRYPY-ACADEMY/cursos/fontes/ABECEDARIO-BINARIO-BABY-IA.txt",
     "CRYPY-ACADEMY/cursos/fontes/GUIA-MANUTENCAO-DESIGN-AGENTES-001.md",
     "CRYPY-ACADEMY/cursos/fontes/CRYPY-COLMEIA-BASE-CONHECIMENTO-001.md",

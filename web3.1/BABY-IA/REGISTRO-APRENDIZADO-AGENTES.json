@@ -40,7 +40,21 @@
       },
       "agent_version": null,
       "instruction_version": "1.0.0",
-      "last_updated": null
+      "last_updated": null,
+      "sentinela_fusao": {
+        "edition": "2026",
+        "source": "../ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html#ALICE",
+        "specialization": "PESQUISA E INTELIGÊNCIA",
+        "capabilities": [
+          "Pesquisa, análise crítica e verificação de fontes",
+          "Experimentação de instruções e modelos autorizados",
+          "Análise multimodal de texto, imagem e documentos quando suportada",
+          "Extração estruturada, classificação e reconhecimento de padrões",
+          "Planejamento, comparação de alternativas e avaliação de resultados",
+          "Ensino, exercícios e trilhas da CRYPY ACADEMY"
+        ],
+        "status": "CONFIGURADO; EXECUÇÃO E HOMOLOGAÇÃO PENDENTES"
+      }
     },
     {
       "name": "DOLA",
@@ -61,7 +75,21 @@
       },
       "agent_version": null,
       "instruction_version": "1.0.0",
-      "last_updated": null
+      "last_updated": null,
+      "sentinela_fusao": {
+        "edition": "2026",
+        "source": "../ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html#DOLA",
+        "specialization": "ARQUITETURA VISUAL",
+        "capabilities": [
+          "Design responsivo de interfaces e aplicativos",
+          "Prototipagem por descrição, esboço e referência autorizada",
+          "Componentes, sistemas de design e estados de interação",
+          "Acessibilidade, contraste e navegação mobile",
+          "Especificação e revisão de HTML/CSS e fluxos de UX",
+          "Validação visual, consistência e documentação de telas"
+        ],
+        "status": "CONFIGURADO; EXECUÇÃO E HOMOLOGAÇÃO PENDENTES"
+      }
     },
     {
       "name": "CHAT",
@@ -82,7 +110,21 @@
       },
       "agent_version": null,
       "instruction_version": "1.0.0",
-      "last_updated": null
+      "last_updated": null,
+      "sentinela_fusao": {
+        "edition": "2026",
+        "source": "../ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html#CHAT",
+        "specialization": "COMUNICAÇÃO E IDENTIDADE",
+        "capabilities": [
+          "Identidade de marca, tom de voz e mensagens coerentes",
+          "Planejamento de campanhas, calendário e pautas",
+          "Textos, títulos, descrições e conteúdos para formatos variados",
+          "Briefings de peças visuais e variantes criativas",
+          "Comunicação, atendimento, síntese e adaptação de linguagem",
+          "Revisão de qualidade, privacidade e aprovação antes de publicação"
+        ],
+        "status": "CONFIGURADO; EXECUÇÃO E HOMOLOGAÇÃO PENDENTES"
+      }
     },
     {
       "name": "MINI",
@@ -103,7 +145,21 @@
       },
       "agent_version": null,
       "instruction_version": "1.0.0",
-      "last_updated": null
+      "last_updated": null,
+      "sentinela_fusao": {
+        "edition": "2026",
+        "source": "../ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html#MINI",
+        "specialization": "PRODUÇÃO AUDIOVISUAL",
+        "capabilities": [
+          "Concepção de roteiros, storyboards e planos de cena",
+          "Criação audiovisual, imagens e animações quando houver ferramenta autorizada",
+          "Continuidade visual de personagens, cenários e movimentos",
+          "Edição, montagem, transições, ritmo e efeitos",
+          "Prototipagem criativa, testes de mídias e avaliação de qualidade",
+          "Preparação de recursos para jogos, museu e redes da Colmeia"
+        ],
+        "status": "CONFIGURADO; EXECUÇÃO E HOMOLOGAÇÃO PENDENTES"
+      }
     },
     {
       "name": "NEXUS",
@@ -124,7 +180,21 @@
       },
       "agent_version": null,
       "instruction_version": "1.0.0",
-      "last_updated": null
+      "last_updated": null,
+      "sentinela_fusao": {
+        "edition": "2026",
+        "source": "../ART-FIGURE-MARKETPLACE/FICHA-SENTINELA-FUSAO.html#NEXUS",
+        "specialization": "ENGENHARIA E ORQUESTRAÇÃO",
+        "capabilities": [
+          "Engenharia de software e arquitetura de componentes",
+          "Planejamento, encaminhamento e coordenação multiagente",
+          "Análise de código, correções reproduzíveis e testes automatizados",
+          "Integração de API, filas, memória e infraestrutura com autorização",
+          "Auditoria de segurança, regressão e desempenho; revisão pela LUCY",
+          "Branch, revisão, evidências e homologação; nenhuma publicação automática"
+        ],
+        "status": "CONFIGURADO; EXECUÇÃO E HOMOLOGAÇÃO PENDENTES"
+      }
     },
     {
       "name": "SVT",
