@@ -39,6 +39,12 @@
   if(!channel)root.addEventListener("storage",function(e){
    if(e.key!==KEY||!e.newValue)return;try{receive(JSON.parse(e.newValue));}catch(_){}
   });
+  subscribe(function(packet){
+   var visual=root.CRYPY_NANOBOT_GROUPS;
+   if(packet.type==="BABY_GRAPHICS_QUERY"&&visual&&Array.isArray(visual.groups)){
+    emit({type:"HIVE_GRAPHICS_PRESENT",payload:{groups:visual.groups.length}});
+   }
+  });
   state.status="ACTIVE_LOCAL_BUS";
   state.lastStartedAt=new Date().toISOString();
   started=true;

@@ -2164,6 +2164,12 @@ async function send(text) {
     const marketReply = mediaReply || browserCandidate || marketCandidate;
     if (g !== generation) return;
     const baseText = !marketReply ? espelhoCandidate : text;
+    let hiveSupport = '';
+    if (!marketReply && window.BABY_COLMEIA) {
+      try { hiveSupport = await window.BABY_COLMEIA.prepare(text); }
+      catch (_) { /* O chat permanece disponível sem o enxame. */ }
+      if (g !== generation) return;
+    }
     let espelhoText;
     if (mode === 'personal') {
       const ctx = '[Você é a NANOBEE pessoal deste usuário, bot dele na Colmeia CRYPY, inteligência compartilhada com o BABY e as mesmas ferramentas: imagem/vídeo Agnes, BABY BROWSER, memória, arquivos, voz, CRYPY NEWS/preços, 13 MIX, Academy. Você NÃO é o BABY nem o Sensei; nunca se apresente como eles nem assine 👶. Pesquisa/notícia/preço só quando o usuário solicitar; conversa normal responda conversando. MODO REAL: nunca invente fato, preço, URL ou acesso; erro/fila/sessão é bloqueio exato, nunca falta de habilidade.]\n'
@@ -2172,15 +2178,16 @@ async function send(text) {
         + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '')
         + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
         + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
-      espelhoText = buildChatMessage(text, [(window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), ctx, baseText !== text ? baseText : '']);
+      espelhoText = buildChatMessage(text, [hiveSupport, (window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), ctx, baseText !== text ? baseText : '']);
     } else {
       /* v84: aprendizados/config ja vivem no system do assistente;
          aqui so contexto relevante e enxuto, pergunta inteira. */
-      espelhoText = buildChatMessage(text, [(window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), agnesToolContext(c), (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : ''), (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : ''), (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : ''), baseText !== text ? baseText : '']);
+      espelhoText = buildChatMessage(text, [hiveSupport, (window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), agnesToolContext(c), (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : ''), (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : ''), (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : ''), baseText !== text ? baseText : '']);
     }
     const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     let reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
+    if (!marketReply && g === generation) window.BABY_COLMEIA?.answered();
     if (!marketReply && !mediaReply && window.BABY_RACIOCINIO) reply = window.BABY_RACIOCINIO.verify(reply, text);
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
@@ -4353,7 +4360,11 @@ render();
 document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
-<script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
+<script src="../assets/js/baby-13-mix.js?v=20261230-colmeia" defer></script>
+<script src="../../assets/crypy-nanobee-cognition.v1.js" defer></script>
+<script src="../../assets/crypy-nanobee-swarm-runtime.v1.js" defer></script>
+<script src="../../assets/crypy-hive-life.v1.js?v=20261230-colmeia" defer></script>
+<script src="../assets/js/baby-colmeia.js?v=20261230" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20261223-v83-skins-escolha" defer></script>
 <script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>

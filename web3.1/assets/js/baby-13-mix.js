@@ -33,7 +33,14 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function byId(id) { return AGENTS.find(function (a) { return a.id === id; }) || null; }
+  const studioNames = {alice:'Aplicativo',dola:'Interface',chat:'Campanha',mini:'Vídeo',nexus:'Automação'};
+  function studioAgent(text) {
+    const m = /^\[SENTINELA (ALICE|DOLA|CHAT|MINI|NEXUS)\]/i.exec(text);
+    return m && byId(m[1].toLowerCase());
+  }
   function route(text) {
+    const focus = studioAgent(text);
+    if (focus) return focus;
     if (state.agent !== 'auto' && byId(state.agent)) return byId(state.agent);
     var t = norm(text), best = AGENTS[2], score = -1;
     AGENTS.forEach(function (a) {
@@ -129,6 +136,29 @@
     input.value = text; input.dispatchEvent(new Event('input', { bubbles:true })); input.focus();
     var menu = document.getElementById('babyChatMenu'); if (menu) menu.open = false;
   }
+  let studioFrame, studioDialog;
+  function openStudio(id) {
+    if (!Object.hasOwn(studioNames,id)) return;
+    if (!studioDialog) {
+      studioDialog = el('dialog','','padding:0;border:1px solid #ffda35;border-radius:18px;background:#10110e;max-width:96vw');
+      studioDialog.setAttribute('aria-label','Estúdio Sentinela');
+      studioFrame = el('iframe','','display:block;border:0;width:min(94vw,680px);height:85dvh');
+      studioFrame.title = 'BABY · Estúdio Sentinela';
+      studioDialog.append(studioFrame); document.body.append(studioDialog);
+      studioDialog.onclose = function(){ studioFrame.src='about:blank'; };
+      window.addEventListener('message',function(e){
+        if(e.origin!==location.origin || e.source!==studioFrame.contentWindow || !studioDialog.open) return;
+        const data=e.data||{};
+        if(data.type==='baby-close') return studioDialog.close();
+        if(data.type!=='baby-studio'||typeof data.prompt!=='string'||!studioAgent(data.prompt)||data.prompt.length>2000)return;
+        const input=document.getElementById('message');
+        if(!input || (input.value.trim()&&!confirm('Substituir o rascunho atual pelo pedido do estúdio?')))return;
+        studioDialog.close();insertPrompt(data.prompt);
+      });
+    }
+    studioFrame.src='/web3.1/CRYPY-13-CHATBOOTS/estudio.html#'+id;
+    if (!studioDialog.open) studioDialog.showModal();
+  }
   function buildPanel() {
     var nav = document.querySelector('#babyChatMenu nav');
     if (!nav || document.getElementById('baby13Mix')) return;
@@ -137,6 +167,13 @@
     var sum = el('summary', '🧬 BABY 13 MIX — 13 funções num BABY só', 'cursor:pointer;font-weight:900;padding:6px');
     panel.appendChild(sum);
     var status = el('p', '', 'font-size:13px;margin:8px 2px'); status.setAttribute('data-mix-status',''); panel.appendChild(status);
+    var studio = el('div','','display:flex;gap:6px;flex-wrap:wrap;margin:8px 0');
+    panel.appendChild(el('strong','ESTÚDIO SENTINELA','font-size:13px;color:#ffda35'));
+    Object.keys(studioNames).forEach(function(id){
+      const b=el('button',id.toUpperCase()+' · '+studioNames[id],'width:auto;height:auto;padding:10px;border-radius:12px;flex:auto');
+      b.type='button';b.onclick=()=>openStudio(id);studio.append(b);
+    });
+    panel.appendChild(studio);
     var agentSel = el('select', '', 'width:100%;padding:10px;margin:4px 0;border-radius:10px');
     agentSel.setAttribute('data-mix-agent',''); agentSel.setAttribute('aria-label','Agente em foco');
     agentSel.appendChild(new Option('🧬 Automático — escolhe pelo pedido', 'auto'));
@@ -194,6 +231,8 @@
     panel.appendChild(el('p', 'Funções recriadas na Colmeia. Sem marca/código de terceiros; personas não são modelos independentes provados.', 'font-size:12px;opacity:.8;margin:8px 2px 2px'));
     nav.insertBefore(panel, nav.children[1] || null);
     syncPanel();
+    function linkedStudio(){openStudio(location.hash.replace(/^#sentinela-/,'').replace(/^#/,'!'))}
+    linkedStudio();window.addEventListener('hashchange',linkedStudio);
   }
   window.BABY_13_MIX = { agents: AGENTS, modes: MODES, route: route, contextFor: contextFor, command: command, state: state };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildPanel);
