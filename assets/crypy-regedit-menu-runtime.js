@@ -184,6 +184,15 @@
     const todas=document.createElement("a");todas.className="crypy-menu-link-v2";
     todas.href=PAGINA_13;todas.textContent="As 13 juntas — 13 IA Sentinela";
     frag.append(todas);
+    const studio=document.createElement("details");
+    const title=document.createElement("summary");
+    title.textContent="BABY · ESTÚDIO SENTINELA";studio.append(title);
+    for(const [id,label] of Object.entries({alice:"APLICATIVO",dola:"INTERFACE",chat:"CAMPANHA",mini:"VÍDEO",nexus:"AUTOMAÇÃO"})){
+      const a=document.createElement("a");a.className="crypy-menu-link-v2";
+      a.href=PAGINA_13.replace("13-ia-sentinela.html","chat-baby-muse.html#sentinela-"+id);
+      a.textContent=id.toUpperCase()+" · "+label;studio.append(a);
+    }
+    frag.append(studio);
     return frag;
   }
   /* CONFIGURAÇÃO (Sensei 2026-12-15: todas as configurações da colmeia
