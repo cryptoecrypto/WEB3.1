@@ -69,6 +69,18 @@ body.busy .baby-hero,body.busy .baby-video{animation:talk .65s ease-in-out infin
 .chip:hover{border-color:var(--accent)}
 .message{display:flex;margin:0 0 20px;gap:10px;align-items:flex-end}
 .message.user{justify-content:flex-end}
+/* Sensei, 2026-12-30: reações emoji do BABY na mensagem do usuário,
+   igual aqui — combinando com conteúdo/emoção e sincronizadas com a
+   conversa (processando pulsa, falando acende). Tela limpa: uma
+   bolhinha pequena na borda da mensagem, nada mais. */
+.message.user .bubble{position:relative}
+.msg-reaction{position:absolute;left:-10px;bottom:-11px;min-width:26px;height:26px;padding:0 5px;border-radius:999px;border:1px solid var(--accent);background:var(--panel2,#12241a);display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:0 2px 8px #0009;animation:reactionPop .35s ease both;z-index:1}
+@keyframes reactionPop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+body.busy .message.user:last-of-type .msg-reaction{animation:reactionPulse 1s ease-in-out infinite}
+@keyframes reactionPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+body.voice-speaking .msg-reaction{box-shadow:0 0 0 2px var(--accent),0 0 14px var(--accent)}
+@media(prefers-reduced-motion:reduce){.msg-reaction{animation:none!important}}
+
 .msg-avatar{width:34px;height:44px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid var(--accent);flex:none;animation:float 5s ease-in-out infinite}
 .bubble{max-width:min(88%,640px);padding:12px 15px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .user .bubble{background:#1d3527;border:1px solid #2d5b40;border-bottom-right-radius:5px}
@@ -1179,6 +1191,35 @@ function cleanVisibleUserText(text) {
   }
   return t.trim();
 }
+
+/* Sensei, 2026-12-30: reação emoji na mensagem do usuário, igual a do
+   BABY aqui — combina com conteúdo/emoção da conversa. Determinística:
+   recarregar o histórico mostra a mesma reação em cada mensagem. */
+function babyReactionFor(text) {
+  const t = ' ' + String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + ' ';
+  const rules = [
+    [/\b(oi|ola|bom dia|boa tarde|boa noite|eai|opa)\b/, '👋'],
+    [/obrigad|valeu|gratidao/, '💚'],
+    [/amo|adoro|paixao|coracao/, '❤️'],
+    [/kkk|haha|engracad|meme|piada|risada/, '😂'],
+    [/triste|chorando|choro|deprimid|sozinho|medo|ansios/, '🫂'],
+    [/raiva|odio|bravo|irritad|porra|caralho/, '😤'],
+    [/parabens|consegui|venci|ganhamos|top|ficou bom|show|perfeito/, '🎉'],
+    [/btc|bitcoin|eth|ethereum|cripto|preco|mercado|grafico|trade/, '📈'],
+    [/noticia|breaking|urgente|aconteceu/, '🚨'],
+    [/nft|opensea|mint|colecao/, '💎'],
+    [/video|tiktok|kwai|youtube|postar|post|foto|imagem/, '📸'],
+    [/voz|falar|falando|audio|ouvir|musica/, '🔊'],
+    [/colmeia|comeia|abelha|nanobee|nanoboot|enxame/, '🐝'],
+    [/baby|bebe/, '👶'],
+    [/pesquisa|busca|procura|analisa|verifica|confere/, '🔎'],
+    [/aplica|faz|cria|monta|ativa|corrige|conserta|arruma/, '🐝'],
+    [/salva|grava|guarda|lembra/, '💾'],
+    [/\?/, '🤔'],
+  ];
+  for (const [re, emoji] of rules) if (re.test(t)) return emoji;
+  return '💚';
+}
 function add(role, text, who, whoName, opts, phrase) {
   if (role === 'user') text = cleanVisibleUserText(text);
   if (role === 'assistant' && who === undefined && typeof chatMode !== 'undefined' && chatMode === 'personal') {
@@ -1201,6 +1242,13 @@ function add(role, text, who, whoName, opts, phrase) {
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';
     listen.setAttribute('aria-label', officialPhrase ? 'Ouvir fala oficial do BABY' : (personal ? 'Ouvir resposta da NANOBEE' : 'Ouvir resposta do BABY'));
     listen.onclick=()=>personal?speakBabyTTS(text,row):speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
+  }
+  if (role === 'user' && String(text || '').trim()) {
+    const reaction = document.createElement('span'); reaction.className = 'msg-reaction';
+    reaction.textContent = babyReactionFor(text);
+    reaction.setAttribute('role', 'img');
+    reaction.setAttribute('aria-label', 'BABY reagiu ' + reaction.textContent + ' à sua mensagem');
+    bubble.appendChild(reaction);
   }
   row.appendChild(bubble); $('thread').appendChild(row);
   $('threadWrap').scrollTop = $('threadWrap').scrollHeight; return row;
@@ -4424,7 +4472,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 (function () {
   'use strict';
   var TZ = 'America/Sao_Paulo';
-  var SITE_VERSION = '2026-12-24.86-internet-livre-navegador';
+  var SITE_VERSION = '2026-12-30.87-reacoes-emoji';
   var API = 'https://crypy-baby-reserve.onrender.com';
   var backendCommit = '';
   var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
