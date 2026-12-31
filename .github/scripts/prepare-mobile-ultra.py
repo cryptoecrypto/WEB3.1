@@ -36,7 +36,7 @@ QUANTUM = "web3.1/quantum-binarie.html"
 # "CRYPY ACADEMY - ACERVO DE HQs" (classes da caixa fora do CSS compilado do
 # bundle, caixa transparente) e faltava uma caixa HISTORY decente no topo
 # para as HQs novas, AO LADO da caixa roxa "So para HQs" no topo
-# (correcao do Sensei olhando a foto). Injecao so na pagina com os marcadores.
+# (correcao do Sensei olhando a foto; HISTORY primeira, antes da roxa). Injecao so na pagina com os marcadores.
 HQ_HISTORY = '''<style id="crypy-hq-history-style">
 a[href="./ACERVO-HQ.html"]{display:block!important;margin-top:1.25rem!important;padding:1rem!important;border:2px solid #ffd21f!important;border-radius:14px!important;background:#143b26!important;color:#caffdb!important;text-align:center!important;font-weight:900!important;text-decoration:none!important;line-height:1.35!important}
 #crypy-hq-history{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.7rem .4rem;border:2px solid #ffd21f;border-radius:12px;background:linear-gradient(135deg,#2a1660,#143b26);color:#fff;text-align:center}
@@ -58,7 +58,7 @@ a[href="./ACERVO-HQ.html"]{display:block!important;margin-top:1.25rem!important;
     nav.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
     var box=document.createElement("div");box.id="crypy-hq-history";
     box.innerHTML='<div class="hq-history-label">📚 HISTORY</div><div class="hq-history-title">HQs novas</div><p class="hq-history-text">fresquinhas, quadro a quadro</p>';
-    nav.appendChild(box);
+    nav.insertBefore(box,nav.firstChild);
    }
   }
   return !!h2&&!!document.getElementById("crypy-hq-history");
