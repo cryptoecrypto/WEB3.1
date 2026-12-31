@@ -260,6 +260,26 @@ jobs:
             /web3.1/CRYPY-NEWS/portal-crypy-news.html
             /web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html
             /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-evolucao-personagens.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-guardiao-conhecimento.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-halloween.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-nft.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-origem-sensei.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-quarteto-origem.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-seguranca.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-09.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-08.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-07.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-06.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-05.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-04.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-03.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ-volume-02.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/CRYPY-ACADEMY-HQ.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/hq-01-pagina-01.webp
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/hq-01-pagina-02.webp
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/acervo-hq-assets/
             /web3.1/MENU-HTML.html
             # RGB: HTMLs verificados no WEB3.1 (exclui SSD, backups, serviços e nanobots gerados).
             /web3.1/colisor-quantum.html
@@ -639,6 +659,34 @@ jobs:
         run: sudo python3 .github/scripts/prepare-home-panel.py _site/home.html
       - name: Verify published ads.txt
         run: cmp ads.txt _site/ads.txt
+      - name: Verify themed HQ collection in the published artifact
+        run: |
+          python3 - <<'PY_HQ'
+          from pathlib import Path
+          import json,re
+          root=Path('web3.1/ESQUADRÃO-DAS-CORES/hq-collection')
+          dest=Path('_site')/root
+          index=dest/'ACERVO-HQ.html'
+          assert index.is_file() and 'ACERVO-HQ-origem-sensei.html' in index.read_text()
+          assert './ACERVO-HQ.html' in (dest/'esquadrao-das-cores.html').read_text()
+          files=sorted(root.glob('ACERVO-HQ*.html'))
+          assert len(files)==16, files
+          total=0
+          for source in files:
+              target=dest/source.name
+              assert target.is_file(), target
+              code=target.read_text()
+              for asset in re.findall(r'"src":"(acervo-hq-assets/[^"]+)"',code):
+                  assert (dest/asset).is_file(), asset
+                  assert (dest/asset).read_bytes()==(root/asset).read_bytes(), asset
+                  total+=1
+          assert total==67, total
+          for name in ('CRYPY-ACADEMY-HQ.html','hq-01-pagina-01.webp','hq-01-pagina-02.webp'):
+              assert (dest/name).is_file(), name
+              if name.endswith('.webp'):
+                  assert (dest/name).read_bytes()==(root/name).read_bytes(), name
+          print(f'Acervo validado: {len(files)} HTML, {total} artes e volume 01')
+          PY_HQ
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
