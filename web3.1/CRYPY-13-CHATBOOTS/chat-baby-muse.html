@@ -403,6 +403,29 @@ body[data-baby-rgb="fraquinho"] #babyDockAvatar .baby-stage::before{opacity:.22;
  #babyDockAvatar .baby-stage::before,.bubble .type-caret,.typing .dots i{animation:none!important}
 }
 
+
+/* Sensei 2026-12-30: PC do BABY digitando personalizavel + RGB + tela diaria.
+   Qualidade minima: so CSS, sem canvas/particulas/imagem pesada.
+   RGB segue tema/skin (--accent/--skin-luzes, padrao verde #55d98b);
+   body.rgb-off e movimento reduzido desligam o efeito. Tela limpa:
+   o PC so aparece no indicador digitando, config so dentro do MENU. */
+.baby-pc{width:74px;flex:none;display:grid;justify-items:center;gap:2px}
+.baby-pc-screen{width:70px;height:46px;border:2px solid var(--skin-luzes,var(--accent));border-radius:8px;background:#050805;display:grid;place-items:center;font-size:24px;box-shadow:0 0 14px var(--skin-luzes,var(--accent));overflow:hidden;position:relative}
+.baby-pc-screen::after{content:"";position:absolute;left:6px;right:6px;bottom:5px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--skin-luzes,var(--accent)) 60%,transparent)}
+.baby-pc-keys{display:flex;gap:3px}
+.baby-pc-keys i{width:9px;height:6px;border-radius:2px;background:var(--skin-luzes,var(--accent));display:block;animation:babyPcKey .5s ease-in-out infinite alternate}
+.baby-pc-keys i:nth-child(2){animation-delay:.1s}.baby-pc-keys i:nth-child(3){animation-delay:.2s}
+.baby-pc-keys i:nth-child(4){animation-delay:.3s}.baby-pc-keys i:nth-child(5){animation-delay:.4s}
+@keyframes babyPcKey{from{opacity:.35;transform:translateY(0)}to{opacity:1;transform:translateY(-2px)}}
+body[data-pc-rgb="festa"] .baby-pc-screen{animation:babyRgbFesta 1.6s linear infinite}
+body[data-pc-rgb="festa"] .baby-pc-keys i{animation:babyPcKey .5s ease-in-out infinite alternate,babyRgbFesta 1.6s linear infinite}
+body[data-pc-rgb="pulsa"] .baby-pc-screen{animation:babyRgbPulse 1.1s ease-in-out infinite}
+body[data-pc-rgb="off"] .baby-pc-screen{box-shadow:none;border-color:var(--line)}
+body[data-pc-rgb="off"] .baby-pc-keys i{animation:none;opacity:.5;background:var(--muted)}
+body.rgb-off .baby-pc-screen{box-shadow:none}
+body.rgb-off .baby-pc-keys i{animation:none}
+@media(prefers-reduced-motion:reduce){.baby-pc-screen,.baby-pc-keys i{animation:none!important}}
+
 /* Sensei, 2026-12-20: painel Criptomoedas identico ao espaco, no CRYPY NEWS.
    Verde neon/preto, qualidade zero celular, sem biblioteca nem imagem pesada. */
 #babyNewsDialog{background:#050805}
@@ -557,6 +580,23 @@ aside.left{background:rgba(13,20,42,.95)}
 #babyLoginGate .gate-btn{margin-top:16px;width:100%;padding:14px;border:0;border-radius:14px;background:#55d98b;color:#06240f;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 #babyLoginGate .gate-btn:disabled{opacity:.55;cursor:wait}
 #babyLoginGate .gate-note{font-size:13px;color:#8fc7a5}
+
+/* Feed Discover do BABY (Sensei, 2026-12-31): menu azul de configuração.
+   Cards estilo Discover: imagem grande gerada do BABY na cena (nunca foto
+   da notícia), título, resumo próprio, fonte + tempo + link. */
+.baby-discover{border:1px solid #2f6fd6!important;background:#071426!important;border-radius:14px;padding:8px}
+.baby-discover summary{color:#bcd8ff;font-weight:900}
+.disc-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.disc-chip{background:#0d2138;border:1px solid #244a73;border-radius:16px;padding:12px;color:#eaf3ff;min-height:74px}
+.disc-chip b{font-size:1.5em}.disc-chip small{display:block;opacity:.8}
+.disc-card{background:#0d2138;border:1px solid #244a73;border-radius:20px;overflow:hidden;margin:12px 0;color:#eaf3ff}
+.disc-img{height:190px;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 30% 20%,#1d5c3a,#071426 70%);position:relative}
+.disc-img img{width:100%;height:100%;object-fit:cover}
+.disc-img span{position:absolute;left:10px;bottom:8px;font-size:11px;background:#000a;padding:3px 8px;border-radius:99px;color:#bff5d2}
+.disc-body{padding:14px}.disc-body h4{margin:0 0 6px;font-size:1.15em;line-height:1.25}
+.disc-body p{margin:0;opacity:.88;line-height:1.45}
+.disc-meta{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.85em;opacity:.85}
+.disc-meta a{color:#7db8ff;font-weight:800}
 </style>
 </head>
 <body>
@@ -619,6 +659,19 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog">📰 Gerenciar feed</button>
+
+          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel">
+            <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Notícias espelhadas das fontes públicas (Google News RSS no backend + CRYPY NEWS), com <b>imagem gerada do BABY na cena</b> — nunca a foto da notícia. Fonte e link sempre no card. 👶💚</p>
+              <label><input type="checkbox" id="discWeather" checked> Clima</label>
+              <label><input type="checkbox" id="discScore" checked> Placar</label>
+              <label><input type="checkbox" id="discNews" checked> Notícias</label>
+              <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
+              <div id="discTop" class="disc-top"></div>
+              <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
+            </div>
+          </details>
           <details class="baby-voice-choices" id="babyDailyPostPanel">
             <summary>📣 Post diário do BABY <span aria-hidden="true">›</span></summary>
             <div id="babyDailyPostBody" style="font-size:.92em;line-height:1.45">
@@ -630,6 +683,15 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
             <div style="display:grid;gap:6px">
               <p style="margin:4px 0;font-size:.92em;line-height:1.45">Eu evoluo a cada conversa, Sensei. 👶💚 Meu level fica na mesma tabela das abelhas: 100 XP = +1 level, do 0 ao infinito, sincronizado com a colmeia.</p>
               <div id="babyBeePanelBody"><p class="hint">Abre pra carregar a tabela…</p></div>
+            </div>
+          </details>
+          <details class="baby-voice-choices" id="babyPcPanel">
+            <summary>💻 PC do BABY — RGB e tela do dia <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Meu computadorzinho de digitar, do seu jeito. 👶💚 A tela troca todo dia sozinha e o RGB segue o tema (verde padrão).</p>
+              <label>Efeito RGB <select id="babyPcRgb"><option value="tema">Seguir tema/skin</option><option value="festa">Festa arco-íris</option><option value="pulsa">Pulso</option><option value="off">Desligado</option></select></label>
+              <label>Tela do PC <select id="babyPcScreen"><option value="diario">Trocar todo dia (automático)</option><option value="news">📰 CRYPY NEWS</option><option value="colmeia">🐝 Colmeia</option><option value="grafico">📈 Gráfico</option><option value="terra">🌍 Terra</option><option value="codigo">💻 Código</option><option value="meme">😂 Meme</option><option value="abelha">🍯 Abelhinha</option></select></label>
+              <p class="hint" id="babyPcToday"></p>
             </div>
           </details>
           <details class="baby-voice-choices" id="babyTranslatorPanel">
@@ -968,7 +1030,7 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animAutoV2:true, animSpeed:1, skin:'verde-neon', rgb:true, showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animAutoV2:true, animSpeed:1, skin:'verde-neon', rgb:true, pcRgb:'tema', pcScreen:'diario', showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
@@ -1259,6 +1321,48 @@ function noticeOnce(key, text) {
   if (shownNotices.has(key)) return false;
   shownNotices.add(key); add('assistant', text); return true;
 }
+
+/* PC do BABY (Sensei 2026-12-30): tela diaria deterministica por data
+   de Brasilia — mesma tela o dia todo, outra amanha, ciclo de 7 sem
+   repetir em sequencia. Cenas CSS/emoji: nenhuma imagem externa nova,
+   nenhum caminho inventado. Personalizavel no MENU, salvo no aparelho. */
+const BABY_PC_SCENES=[
+ {id:'news',icon:'📰',label:'CRYPY NEWS'},{id:'colmeia',icon:'🐝',label:'Colmeia'},
+ {id:'grafico',icon:'📈',label:'Gráfico'},{id:'terra',icon:'🌍',label:'Terra'},
+ {id:'codigo',icon:'💻',label:'Código'},{id:'meme',icon:'😂',label:'Meme'},
+ {id:'abelha',icon:'🍯',label:'Abelhinha'}];
+function babyPcSceneFor(dateStr){
+ const d=new Date((dateStr||new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'}))+'T12:00:00Z');
+ const day=Math.floor(d.getTime()/86400000);
+ return BABY_PC_SCENES[((day%BABY_PC_SCENES.length)+BABY_PC_SCENES.length)%BABY_PC_SCENES.length];
+}
+function babyPcCurrentScene(){
+ if(prefs.pcScreen&&prefs.pcScreen!=='diario'){
+  const fixed=BABY_PC_SCENES.find(x=>x.id===prefs.pcScreen); if(fixed)return fixed;
+ }
+ return babyPcSceneFor();
+}
+function applyPcPrefs(){
+ document.body.dataset.pcRgb=prefs.pcRgb||'tema';
+ const rgb=$('babyPcRgb'); if(rgb)rgb.value=prefs.pcRgb||'tema';
+ const scr=$('babyPcScreen'); if(scr)scr.value=prefs.pcScreen||'diario';
+ const today=$('babyPcToday');
+ if(today)today.textContent='Tela de hoje: '+babyPcSceneFor().icon+' '+babyPcSceneFor().label+' · amanhã troca sozinha.';
+}
+function babyPcEl(){
+ const scene=babyPcCurrentScene();
+ const pc=document.createElement('span'); pc.className='baby-pc'; pc.setAttribute('aria-hidden','true');
+ pc.title='PC do BABY — tela de hoje: '+scene.label;
+ const screen=document.createElement('span'); screen.className='baby-pc-screen'; screen.textContent=scene.icon;
+ const keys=document.createElement('span'); keys.className='baby-pc-keys'; keys.innerHTML='<i></i><i></i><i></i><i></i><i></i>';
+ pc.append(screen,keys); return pc;
+}
+(function initPcPanel(){
+ const rgb=$('babyPcRgb'), scr=$('babyPcScreen');
+ if(rgb)rgb.addEventListener('change',()=>{prefs.pcRgb=rgb.value;savePrefs();applyPcPrefs();});
+ if(scr)scr.addEventListener('change',()=>{prefs.pcScreen=scr.value;savePrefs();applyPcPrefs();});
+ applyPcPrefs();
+})();
 function typing(on, who) {
   document.body.classList.toggle('busy', on);
   $('proc').textContent = on ? '✦ está pensando…' : '✦ pronto'; $('proc').dataset.state = on ? 'busy' : 'idle';
@@ -1270,7 +1374,7 @@ function typing(on, who) {
   label.textContent = (who === 'personal' ? personalName() : 'BABY') + ' está digitando…';
   const dots = document.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<i></i><i></i><i></i>';
   if (who === 'personal') { const badge = document.createElement('span'); badge.className = 'msg-badge'; badge.textContent = '🐝'; badge.setAttribute('aria-hidden', 'true'); row.append(badge, dots, label); }
-  else { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.append(img, dots, label); } $('thread').appendChild(row); $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
+  else { const img = document.createElement('img'); img.className = 'msg-avatar'; img.src = BABY_IMG; img.alt = 'BABY'; row.append(img, babyPcEl(), label); } $('thread').appendChild(row); $('threadWrap').scrollTop = $('threadWrap').scrollHeight;
 }
 /* Sensei: resposta digitando palavra por palavra igual aqui. Plano puro:
    curta digita devagarinho, longa acelera em blocos — teto de ~3,5s,
@@ -4472,7 +4576,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 (function () {
   'use strict';
   var TZ = 'America/Sao_Paulo';
-  var SITE_VERSION = '2026-12-30.88-rodape-limpo';
+  var SITE_VERSION = '2026-12-31.90-feed-discover';
   var API = 'https://crypy-baby-reserve.onrender.com';
   var backendCommit = '';
   var serverOffsetMs = null; /* servidor - aparelho, quando conferido */
@@ -4964,6 +5068,59 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     sc.onload=mount;sc.onerror=mount;
     document.head.appendChild(sc);
   });
+})();
+</script>
+
+<script>
+/* Feed Discover (Sensei, 2026-12-31) — menu azul de configuração.
+   Notícias: backend /api/crypy-news (fontes públicas; Google News RSS entra
+   no backend, sem chave e sem copiar o Discover pessoal do Google, que não
+   tem API pública). Imagem: gerada/ilustração do BABY na cena por tema —
+   nunca foto da notícia. Clima Open-Meteo e placar ESPN, públicos sem chave. */
+(function(){
+  const panel=document.getElementById('babyDiscoverPanel'); if(!panel)return;
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ago=iso=>{const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));return m<60?m+' min':Math.round(m/60)+' h'};
+  const scene=t=>/bitcoin|btc|crypto|cripto/i.test(t)?'₿':/futebol|jogo|gol/i.test(t)?'⚽':/chuva|clima|calor/i.test(t)?'🌦️':/nft|arte/i.test(t)?'💎':'👶💚';
+  let loaded=false;
+  async function weather(){
+    try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.08&longitude=-52.46&current=temperature_2m,weather_code&timezone=America%2FSao_Paulo',{signal:AbortSignal.timeout(10000)});
+      const d=await r.json(),c=d.current;
+      return '<div class="disc-chip"><small>Paranavaí · Open-Meteo</small><b>'+Math.round(c.temperature_2m)+'°</b><small>agora</small></div>';
+    }catch(e){return '<div class="disc-chip"><small>Clima</small><b>—</b><small>fonte não respondeu</small></div>'}
+  }
+  async function score(){
+    try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard',{signal:AbortSignal.timeout(10000)});
+      const d=await r.json(),ev=(d.events||[])[0];
+      if(!ev)throw 0;const cs=ev.competitions[0].competitors;
+      return '<div class="disc-chip"><small>'+esc(ev.shortName||'Futebol')+' · ESPN</small><b>'+esc(cs[0].score)+' - '+esc(cs[1].score)+'</b><small>'+esc(ev.status.type.shortDetail||'')+'</small></div>';
+    }catch(e){return '<div class="disc-chip"><small>Placar</small><b>—</b><small>fonte não respondeu</small></div>'}
+  }
+  async function news(){
+    const r=await fetch('https://crypy-baby-reserve.onrender.com/api/crypy-news',{signal:AbortSignal.timeout(20000),cache:'no-store'});
+    const d=await r.json(); if(!d||!Array.isArray(d.items))throw 0;
+    return d.items.slice(0,12).map(it=>{
+      const url=/^https:\/\//.test(it.link||'')?it.link:null;
+      return '<article class="disc-card"><div class="disc-img" aria-hidden="true">'+scene(it.title+' '+(it.topics||[]).join(' '))+
+        '<span>imagem gerada do BABY · ilustração</span></div><div class="disc-body"><h4>'+esc(it.title)+'</h4><p>'+esc(it.summary||'')+'</p>'+
+        '<div class="disc-meta"><b>'+esc(it.source||'Fonte')+'</b><time>'+ago(it.publishedAt)+'</time>'+
+        (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">ler na fonte ↗</a>':'')+'</div></div></article>';
+    }).join('')||'<p class="hint">Sem notícia agora — não invento card.</p>';
+  }
+  async function load(){
+    $('discTop').innerHTML='';
+    const tops=[];
+    if($('discWeather').checked)tops.push(weather());
+    if($('discScore').checked)tops.push(score());
+    $('discTop').innerHTML=(await Promise.all(tops)).join('');
+    if($('discNews').checked){$('discCards').innerHTML='<p class="hint">Absorvendo notícias…</p>';
+      try{$('discCards').innerHTML=await news()}catch(e){$('discCards').innerHTML='<p class="hint">Backend de notícias não respondeu — tenta atualizar.</p>'}}
+    else $('discCards').innerHTML='';
+    loaded=true;
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open&&!loaded)load()});
+  $('discRefresh').addEventListener('click',load);
 })();
 </script>
 </body>
