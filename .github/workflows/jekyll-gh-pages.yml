@@ -261,6 +261,9 @@ jobs:
             /web3.1/ESQUADRÃO-DAS-CORES/ESQUADRÃO ESPECIAL HQ.html
             /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/esquadrao-das-cores.html
             /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/ACERVO-HQ.html
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/hq-covers/vol00.webp
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/hq-covers/vol01.webp
+            /web3.1/ESQUADRÃO-DAS-CORES/hq-collection/hq-covers/especial.webp
             /web3.1/MENU-HTML.html
             # RGB: HTMLs verificados no WEB3.1 (exclui SSD, backups, serviços e nanobots gerados).
             /web3.1/colisor-quantum.html
@@ -649,16 +652,52 @@ jobs:
           index=dest/'ACERVO-HQ.html'
           assert index.is_file()
           code=index.read_text()
-          assert code.count('class="edition"')==16
-          assert 'INTERIOR RESERVADO' in code
+          from html.parser import HTMLParser
+          class Catalog(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.editions={}
+                  self.images=set()
+                  self.links=set()
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=='article' and 'edition' in a.get('class','').split():
+                      assert a['data-edition'] not in self.editions
+                      self.editions[a['data-edition']]=(a['data-price-cents'],a['data-status'])
+                  if tag=='img':
+                      assert a['src'].startswith('./hq-covers/'), a['src']
+                      self.images.add(a['src'].removeprefix('./hq-covers/'))
+                  if tag=='a':
+                      self.links.add(a.get('href',''))
+                  assert tag not in ('form','iframe','object','embed'), tag
+          catalog=Catalog()
+          catalog.feed(code)
+          assert len(catalog.editions)==17
+          expected={f'vol{i:02d}':('999','completed' if i==0 else 'production') for i in range(10)}
+          expected.update({f'tema{i:02d}':('999','production') for i in range(1,7)})
+          expected['especial-2027']=('24900','completed')
+          assert catalog.editions==expected
+          assert 'VITRINE' in code.upper() and 'vendas ainda não iniciadas' in code
+          assert 'MINHA BIBLIOTECA' in code and 'Consulta de conta e de compras ainda não habilitada' in code
           assert 'acervo-hq-assets/' not in code and 'hq-01-pagina-' not in code
           assert 'ACERVO-HQ-' not in code and 'CRYPY-ACADEMY-HQ.html' not in code
+          assert '.pdf' not in code.lower() and 'fetch(' not in code and 'localStorage' not in code
           assert './ACERVO-HQ.html' in (dest/'esquadrao-das-cores.html').read_text()
           assert not list(dest.glob('ACERVO-HQ-*.html'))
           assert not (dest/'CRYPY-ACADEMY-HQ.html').exists()
           assert not list(dest.glob('hq-01-pagina-*.webp'))
           assert not (dest/'acervo-hq-assets').exists()
-          print('Estante: 16 capas, nenhum interior no artefato Pages.')
+          assert not list(dest.rglob('*.pdf'))
+          covers=dest/'hq-covers'
+          expected_covers={'vol00.webp','vol01.webp','especial.webp'}
+          assert catalog.images==expected_covers
+          assert {p.name for p in covers.iterdir()}==expected_covers
+          for name in expected_covers:
+              data=(covers/name).read_bytes()
+              assert data.startswith(b'RIFF') and data[8:12]==b'WEBP', name
+              assert 0<len(data)<500000, name
+              assert data==(root/'hq-covers'/name).read_bytes(), name
+          print('Biblioteca: 17 edições, 3 capas reais, 14 artes em preparação, nenhum interior no artefato Pages; vendas desativadas.')
           PY_HQ
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
