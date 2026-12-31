@@ -80,6 +80,32 @@ def hq_history(page):
         return page
     return page.replace("</body>", HQ_HISTORY + "</body>", 1)
 
+# Sensei 2026-12-31: menu COLMEIA NAVEGACAO MOBILE ganha BEE e QUANTUM.
+# Destinos reais: CORE-BEE.html (raiz) e web3.1/quantum-binarie.html.
+BEE_QUANTUM = """<script id="crypy-bee-quantum-nav">
+(function(){
+ function fix(){
+  if(document.getElementById("crypy-nav-bee"))return true;
+  var els=[].slice.call(document.querySelectorAll("nav,div,aside"));
+  var nav=els.filter(function(e){var x=e.textContent||"";return x.indexOf("BEE QUEEN")>=0&&x.indexOf("CONFIGURA")>=0&&x.indexOf("BABY LIVE")>=0})[0];
+  if(!nav)return false;
+  [["crypy-nav-bee","🐝 BEE","/CORE-BEE.html"],["crypy-nav-quantum","⚛️ QUANTUM","/web3.1/quantum-binarie.html"]].forEach(function(it){
+   var a=document.createElement("a");a.id=it[0];a.textContent=it[1];a.href=it[2];
+   a.style.cssText="display:block;padding:.8rem 1rem;margin:.35rem;border:2px solid #55d98b;border-radius:12px;background:#0a1f14;color:#caffdb;font-weight:900;text-decoration:none;text-align:center";
+   nav.appendChild(a);
+  });
+  return true;
+ }
+ if(!fix()){var o=new MutationObserver(function(){if(fix())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){o.disconnect()},120000);}
+})();
+</script>"""
+
+def bee_quantum(page):
+    if "crypy-bee-quantum-nav" in page or page.count("</body>") != 1:
+        return page
+    return page.replace("</body>", BEE_QUANTUM + "</body>", 1)
+
+
 def swap(page, before, after):
     if page.count(before) != 1:
         raise ValueError("Expected one source marker: " + before[:90])
@@ -776,7 +802,7 @@ def apply(root):
         if not p.is_file() or p.is_symlink() or p.suffix.lower() not in {".html",".htm"} or rel in AUTH:
             continue
         try:
-            count += update(p, lambda s: hq_history(paint(s)))
+            count += update(p, lambda s: bee_quantum(hq_history(paint(s))))
         except UnicodeDecodeError:
             print("Skipped non-UTF8:", rel)
     if count < 3 or b'crypy-ultra-mobile-v1' not in (root/"home.html").read_bytes() or b'crypy-zero-effects-v1' not in (root/"home.html").read_bytes():
