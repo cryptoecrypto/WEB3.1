@@ -32,6 +32,53 @@ body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 AUTH = {"index.html", "entrada.html", "loguin web3.1.html"}
 GAME = "web3.1/CRYPY-BEE/crypy-bee-adventure.html"
 QUANTUM = "web3.1/quantum-binarie.html"
+# Sensei 2026-12-30: na secao HQs do Esquadrao, o titulo sobrepunha o link
+# "CRYPY ACADEMY - ACERVO DE HQs" (classes da caixa fora do CSS compilado do
+# bundle, caixa transparente) e faltava uma caixa HISTORY decente no topo
+# para as HQs novas, AO LADO da caixa roxa "So para HQs" no topo
+# (correcao do Sensei olhando a foto; HISTORY primeira, antes da roxa). Injecao so na pagina com os marcadores.
+HQ_HISTORY = '''<style id="crypy-hq-history-style">
+a[href="./ACERVO-HQ.html"]{display:block!important;margin-top:1.25rem!important;padding:1rem!important;border:2px solid #ffd21f!important;border-radius:14px!important;background:#143b26!important;color:#caffdb!important;text-align:center!important;font-weight:900!important;text-decoration:none!important;line-height:1.35!important}
+#crypy-hq-history{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.7rem .4rem;border:2px solid #ffd21f;border-radius:12px;background:linear-gradient(135deg,#2a1660,#143b26);color:#fff;text-align:center}
+#crypy-hq-history .hq-history-label{font-weight:900;letter-spacing:.28em;color:#ffd21f;font-size:.8rem}
+#crypy-hq-history .hq-history-title{font-family:Bangers,cursive;font-size:clamp(1rem,4vw,1.5rem);line-height:1.05;margin:0}
+#crypy-hq-history .hq-history-text{color:#e9e2ff;font-size:.68rem;font-weight:800;line-height:1.25;margin:0}
+</style>
+<script id="crypy-hq-history-script">
+(function(){
+ function fix(){
+  var titles=[].slice.call(document.querySelectorAll("h2"));
+  var h2=titles.filter(function(e){return e.textContent.trim()==="HQs do Esquadrão"})[0];
+  if(h2){h2.style.lineHeight="1.05";h2.style.marginBottom=".5rem";h2.style.position="relative";h2.style.zIndex="1";}
+  if(!document.getElementById("crypy-hq-history")){
+   var btns=[].slice.call(document.querySelectorAll("button"));
+   var roxa=btns.filter(function(e){return e.textContent.trim().indexOf("Só para HQs")>=0})[0];
+   var nav=roxa&&roxa.closest("nav");
+   if(nav){
+    nav.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+    var box=document.createElement("div");box.id="crypy-hq-history";
+    box.innerHTML='<div class="hq-history-label">📚 HISTORY</div><div class="hq-history-title">HQs novas</div><p class="hq-history-text">fresquinhas, quadro a quadro</p>';
+    nav.insertBefore(box,nav.firstChild);
+   }
+  }
+  return !!h2&&!!document.getElementById("crypy-hq-history");
+ }
+ if(!fix()){
+  var obs=new MutationObserver(function(){if(fix())obs.disconnect()});
+  obs.observe(document.documentElement,{childList:true,subtree:true});
+  setTimeout(function(){obs.disconnect()},120000);
+ }
+})();
+</script>'''
+
+def hq_history(page):
+    if "crypy-hq-history" in page:
+        return page
+    if page.count("HQs do Esquadrão") != 1 or page.count("ACERVO DE HQs") != 1:
+        return page
+    if page.count("</body>") != 1:
+        return page
+    return page.replace("</body>", HQ_HISTORY + "</body>", 1)
 
 def swap(page, before, after):
     if page.count(before) != 1:
@@ -365,7 +412,7 @@ function createHomeSwarmShow(realCursor, patternOffset){
    if(ctx.canvas.dataset.crypyGroup1Pattern!==proof)ctx.canvas.dataset.crypyGroup1Pattern=proof;
    if(!prevArt&&moving)label(applied?'PADRÃO '+(item.pattern+1)+' · GRUPO '+item.sourceGroup+' → GRUPO 1 · v'+revision:'CURSOR GRUPO 1 · 13 ABELHAS');
    wasMoving=moving;
-   return true;
+   return !!h2&&!!document.getElementById("crypy-hq-history");
  }
  return {frame,invalidate(){paintKey=null},dismissArt,takePointer(){const p=resumePointer;resumePointer=null;return p}};
 }
@@ -729,7 +776,7 @@ def apply(root):
         if not p.is_file() or p.is_symlink() or p.suffix.lower() not in {".html",".htm"} or rel in AUTH:
             continue
         try:
-            count += update(p, paint)
+            count += update(p, lambda s: hq_history(paint(s)))
         except UnicodeDecodeError:
             print("Skipped non-UTF8:", rel)
     if count < 3 or b'crypy-ultra-mobile-v1' not in (root/"home.html").read_bytes() or b'crypy-zero-effects-v1' not in (root/"home.html").read_bytes():
