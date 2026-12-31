@@ -673,7 +673,7 @@ jobs:
           catalog=Catalog()
           catalog.feed(code)
           assert len(catalog.editions)==17
-          expected={f'vol{i:02d}':('999','completed' if i==0 else 'production') for i in range(10)}
+          expected={f'vol{i:02d}':('999','completed' if i in (0,1) else 'production') for i in range(10)}
           expected.update({f'tema{i:02d}':('999','production') for i in range(1,7)})
           expected['especial-2027']=('24900','completed')
           assert catalog.editions==expected
