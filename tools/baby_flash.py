@@ -1,11 +1,49 @@
 """Local BABY bulletin. Run once per scheduler tick, never on the chat server.
-Python 3.11+, pip install piper-tts==1.9.3, python -m piper.download_voices pt_BR-faber-medium
-Needs FFmpeg with drawtext/libx264 and DejaVu Sans Bold. Run from model directory.
+Python 3.12, CPU PyTorch 2.6 + torchaudio 2.6, chatterbox-tts==0.1.7, setuptools<81, num2words==0.5.14.
+Needs FFmpeg with drawtext/libx264 and DejaVu Sans Bold. Run from WEB3.1 checkout.
 python baby_flash.py path/to/CRYPY-13-CHATBOOTS/baby-flash
 Optional local covers: <output>/covers/<sha256-of-link>.png. No external image requests.
 """
 import argparse, datetime as dt, hashlib, json, os, pathlib, subprocess, tempfile, textwrap, urllib.request, wave
-from piper_tts import PiperVoice
+import base64, functools, re
+VOICE = 'baby-voice-chatterbox-cache-v1'
+BANK = pathlib.Path(__file__).resolve().parents[1]/'web3.1/CRYPY-13-CHATBOOTS/baby-voice/oficial-data.js'
+
+@functools.lru_cache(maxsize=1)
+def load_model():
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    local = os.environ.get('BABY_CHATTERBOX_DIR')
+    if local:
+        return ChatterboxMultilingualTTS.from_local(Path(local), device='cpu')
+    return ChatterboxMultilingualTTS.from_pretrained(device='cpu')
+
+def official_audio(folder, narration):
+    # Keep the exact approved opening/closing clips. No device or adult TTS.
+    bank = json.loads(BANK.read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
+    for index,slug in [(0,'crypy-news-abertura'),(2,'crypy-news-fechamento')]:
+        (folder/f'{index}.mp3').write_bytes(base64.b64decode(bank[slug],validate=True))
+        run('ffmpeg','-v','error','-i',f'{index}.mp3','-ar','24000','-ac','1',f'{index}.wav',cwd=folder)
+    import torchaudio
+    import torch
+    torch.manual_seed(7)
+    torch.set_num_threads(min(5, torch.get_num_threads()))
+    model = load_model()
+    prompt = folder/'0.wav'
+    samples = model.generate(narration,language_id='pt',audio_prompt_path=str(prompt),temperature=0.65)
+    torchaudio.save(str(folder/'1.wav'),samples,model.sr)
+    marks = []
+    with wave.open(str(folder/'speech.wav'),'wb') as audio:
+        audio.setparams((1,2,24000,0,'NONE',''))
+        for i in range(3):
+            with wave.open(str(folder/f'{i}.wav'),'rb') as src:
+                if src.getparams()[:3] != (1,2,24000) or not 12000 < src.getnframes() < 720000:
+                    raise ValueError('Fala oficial inválida')
+                start = audio.getnframes()/24000
+                audio.writeframes(src.readframes(src.getnframes()))
+                audio.writeframes(bytes(12000))
+                marks.append((start,audio.getnframes()/24000))
+    return marks
+
 Path = pathlib.Path
 API = 'https://crypy-baby-reserve.onrender.com/api/crypy-news'
 def run(*cmd, **kw):
@@ -37,24 +75,17 @@ def build(out, data):
         return 'Sem manchete recente elegível'
     item,title,source,date = story
     key = hashlib.sha256(item['link'].encode()).hexdigest()
-    if old.get('link') == item['link'] and old.get('title') == item['title'] and (out/(key+'.mp4')).exists():
+    if old.get('voice') == VOICE and old.get('link') == item['link'] and old.get('title') == item['title'] and (out/(key+'.mp4')).exists():
         return 'Já gerado'
-    voice = PiperVoice.load('pt_BR-faber-medium.onnx')
-    parts = ['Olá! Eu sou o Baby, do Crípi News.', 'Na manchete de '+source+':', title, 'Leia a matéria completa no link da fonte.']
+    parts = ['Olá! Eu sou o BABY e este é o CRYPY NEWS.',title,'Isso é tudo por hoje. Conhecimento que protege!']
+    narration = 'Segundo '+source+', '+title
+    from num2words import num2words
+    narration = re.sub(r'\bETFs?\b',lambda m:'ê tê éfes' if m[0].endswith('s') else 'ê tê éfe',narration).replace('%',' por cento')
+    narration = re.sub(r'(?<![.,0-9])\b[0-9]{1,4}\b(?![.,][0-9])',lambda m:num2words(int(m[0]),lang='pt_BR'),narration)
+    narration = narration.replace('BlockTrends','Blóqui Trênds')
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         folder = Path(tmp).resolve()
-        marks = []
-        with wave.open(str(folder/'speech.wav'),'wb') as audio:
-            rate = voice.config.sample_rate
-            audio.setparams((1,2,rate,0,'NONE',''))
-            for part in parts:
-                start = audio.getnframes()/rate
-                for chunk in voice.synthesize(part.replace('ETFs','ê tê éfes').replace('%',' por cento')):
-                    audio.writeframes(chunk.audio_int16_bytes)
-                if audio.getnframes()/rate <= start:
-                    raise ValueError('Sem voz')
-                audio.writeframes(bytes(2*(rate//4)))
-                marks.append((start,audio.getnframes()/rate))
+        marks = official_audio(folder,narration)
         duration = marks[-1][1]
         if not 3 < duration < 45:
             raise ValueError('Duração inválida')
@@ -73,14 +104,14 @@ def build(out, data):
         if not cover.exists():
             label('desk','B A B Y   /   N E W S','(w-tw)/2',348,38,'0x56ffb2')
         for i,(start,end) in enumerate(marks):
-            caption = parts[i] if i != 2 else '↑  Manchete em destaque'
+            caption = parts[i] if i != 1 else '↑  Manchete em destaque'
             label('line'+str(i),textwrap.fill(caption,40),38,1164,23,'white',f":enable='between(t,{start},{end})'")
         graph = ','.join(filters)+'[base];[1:a]showwaves=s=640x74:mode=cline:colors=0x56ffb2:rate=25[wave];[base][wave]overlay=40:1050:shortest=1[v]'
         run('ffmpeg','-loglevel','error',*args,'-i','speech.wav','-filter_complex',graph,'-map','[v]','-map','1:a','-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart','-t',str(duration),'video.mp4',cwd=folder)
         probe = json.loads(run('ffprobe','-v','error','-show_streams','-of','json','video.mp4',cwd=folder,stdout=subprocess.PIPE).stdout)
         assert {s['codec_name'] for s in probe['streams']} == {'h264','aac'}
         assert all(abs(float(s['duration'])-duration)<0.3 for s in probe['streams'])
-        info = dict(link=item['link'], title=item['title'], file=key+'.mp4', publishedAt=item['publishedAt'])
+        info = dict(voice=VOICE, link=item['link'], title=item['title'], file=key+'.mp4', publishedAt=item['publishedAt'])
         (folder/'latest.json').write_text(json.dumps(info))
         os.replace(folder/'video.mp4',out/info['file'])
         os.replace(folder/'latest.json',manifest)
