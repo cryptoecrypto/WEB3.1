@@ -33,7 +33,8 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var APP = '/web3.1/CRYPY-13-CHATBOOTS/app/';
   var SKINS = [
-    { id: 'oculos', nome: 'Óculos sem máscara (oficial)', src: APP + 'baby-avatar-oculos.svg?v=20261222-v75' },
+    { id: 'lua', nome: 'Óculos + Lua (novo oficial)', src: APP + 'baby-avatar-lua.svg?v=20270101-v84' },
+    { id: 'oculos', nome: 'Óculos sem máscara', src: APP + 'baby-avatar-oculos.svg?v=20261222-v75' },
     { id: 'oculos-realista', nome: 'Óculos realista', src: APP + 'baby-avatar-oculos-realista.svg?v=20261222-v77' },
     { id: 'pixel-vr', nome: 'Pixel VR', src: APP + 'baby-avatar-pixel-vr.svg?v=20261222-v77' },
     { id: 'pixel-rostinho', nome: 'Pixel rostinho', src: APP + 'baby-avatar-pixel-rostinho.svg?v=20261222-v77' },
@@ -56,9 +57,15 @@
   ];
   function skinAtual() {
     var id = null;
-    try { id = window.localStorage.getItem('crypy-baby-skin-v77'); } catch (e) {}
+    try { /* Sensei 2027-01-01: avatar novo Óculos+Lua padrão uma vez; escolha manual depois manda, skins antigas preservadas */
+      if (!window.localStorage.getItem('crypy-baby-skin-v84-lua')) {
+        window.localStorage.setItem('crypy-baby-skin-v84-lua', '1');
+        window.localStorage.setItem('crypy-baby-skin-v77', 'lua');
+      }
+      id = window.localStorage.getItem('crypy-baby-skin-v77');
+    } catch (e) {}
     for (var i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i];
-    return SKINS[0]; /* oculos sem mascara: OFICIAL e padrao da colmeia, Sensei 2026-12-22 01:18 */
+    return SKINS[0]; /* Óculos+Lua: novo oficial e padrão, Sensei 2027-01-01 */
   }
   var AVATAR_SRC = skinAtual().src;
 
