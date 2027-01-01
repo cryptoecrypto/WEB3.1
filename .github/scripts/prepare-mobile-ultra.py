@@ -135,6 +135,76 @@ class Head(HTMLParser):
             self.end = self.getpos()
             raise FoundHead
 
+
+# Sensei 2027-01-01: maior resolucao em TODOS os HTMLs, chatbot incluido.
+# Injecao no deploy sobre cada HTML servido (login incluido nesta camada):
+# foto/avatar nitidos (sem pixelated forcado, exceto pixel-art declarada),
+# thumbnail conhecida sobe pra fonte grande, canvas com smoothing alto e
+# DPR ate 3 (retina 2x/3x), fotos ate 1920px (economia de dados mantem 1). Nada apagado, layout intacto.
+HIRES = r"""<style id="crypy-hires-v1">
+img:not(.pixel-art):not([data-pixel]){image-rendering:auto}
+canvas{image-rendering:auto}
+.baby-hero,.baby-video,[data-baby-img]{image-rendering:auto}
+</style>
+<script id="crypy-hires-script">
+(function(){
+ if(window.__CRYPY_HIRES__)return;window.__CRYPY_HIRES__=true;
+ var saveData=!!(navigator.connection&&navigator.connection.saveData);
+ window.__CRYPY_DPR__=saveData?1:Math.min(window.devicePixelRatio||1,3);
+ try{
+  var orig=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(){
+   var ctx=orig.apply(this,arguments);
+   if(ctx&&'imageSmoothingEnabled' in ctx){ctx.imageSmoothingEnabled=true;try{ctx.imageSmoothingQuality='high'}catch(e){}}
+   return ctx;
+  };
+ }catch(e){}
+ function up(u){
+  if(!u||u.indexOf('data:')===0||u.indexOf('blob:')===0)return u;
+  var v=u;
+  v=v.replace(/=w\d+(-h\d+)?(?=[&#]|$)/,'=w1920');
+  v=v.replace(/([?&])s=\d+/,'$1s=512');
+  v=v.replace(/\/thumb\/([^?#]+)\/\d+px-([^/?#]+)/,'/$1');
+  v=v.replace(/\/(thumb|small)\//,'/large/');
+  v=v.replace(/([?&])(w|width)=\d+/,'$1$2=1920');
+  return v;
+ }
+ function fix(img){
+  if(!img||img.dataset.crypyHires)return;img.dataset.crypyHires='1';
+  if(!img.getAttribute('decoding'))img.decoding='async';
+  var src=img.getAttribute('src');
+  if(src){var big=up(src);if(big!==src)img.src=big;}
+  var ss=img.getAttribute('srcset');
+  if(ss){var big2=ss.split(',').map(function(part){var t=part.trim().split(/\s+/);t[0]=up(t[0]);return t.join(' ')}).join(', ');if(big2!==ss)img.srcset=big2;}
+  if(!img.getAttribute('sizes')&&img.srcset)img.sizes='100vw';
+ }
+ function scan(root){(root||document).querySelectorAll('img').forEach(fix);}
+ function start(){
+  scan(document);
+  var obs=new MutationObserver(function(muts){
+   muts.forEach(function(m){
+    if(m.type==='attributes'&&m.target.tagName==='IMG'){delete m.target.dataset.crypyHires;fix(m.target);}
+    m.addedNodes&&m.addedNodes.forEach(function(n){
+     if(n.tagName==='IMG')fix(n);
+     else if(n.querySelectorAll)scan(n);
+    });
+   });
+  });
+  obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset']});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>"""
+
+def hires(page):
+    if "crypy-hires-v1" in page:
+        return page
+    if page.count("</head>") == 1:
+        return page.replace("</head>", HIRES + "</head>", 1)
+    if page.count("</body>") == 1:
+        return page.replace("</body>", HIRES + "</body>", 1)
+    return page
+
 def paint(page):
     parser = Head()
     # Feed the opening incrementally so the byte-heavy body isn't parsed.
@@ -799,15 +869,18 @@ def apply(root):
     count = 0
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root).as_posix().lower()
-        if not p.is_file() or p.is_symlink() or p.suffix.lower() not in {".html",".htm"} or rel in AUTH:
+        if not p.is_file() or p.is_symlink() or p.suffix.lower() not in {".html",".htm"}:
             continue
         try:
-            count += update(p, lambda s: bee_quantum(hq_history(paint(s))))
+            if rel in AUTH:
+                count += update(p, hires)
+            else:
+                count += update(p, lambda s: hires(bee_quantum(hq_history(paint(s)))))
         except UnicodeDecodeError:
             print("Skipped non-UTF8:", rel)
     if count < 3 or b'crypy-ultra-mobile-v1' not in (root/"home.html").read_bytes() or b'crypy-zero-effects-v1' not in (root/"home.html").read_bytes():
         raise ValueError("Missing mobile policy in main site")
-    print(f"Mobile paint policy applied to {count} published HTML documents; login excluded.")
+    print(f"Mobile paint + hires policy applied to {count} published HTML documents; hires includes login.")
 
 if __name__ == "__main__":
     apply(Path(sys.argv[1]))
