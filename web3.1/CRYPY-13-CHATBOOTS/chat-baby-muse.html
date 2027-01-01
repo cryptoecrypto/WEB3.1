@@ -609,6 +609,14 @@ aside.left{background:rgba(13,20,42,.95)}
 .disc-body p{margin:0;opacity:.88;line-height:1.45}
 .disc-meta{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.85em;opacity:.85}
 .disc-meta a{color:#7db8ff;font-weight:800}
+/* Feed Crypto Discover (Sensei, 01/01/2027): igual Google Discover, só
+   crypto, imagem grande gerada pela API do BABY (Agnes) no topo do card. */
+.feed-art{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#062d1b,#0d2f66 58%,#3b145e);display:grid;place-items:center;color:#dff5e6;text-align:center;padding:18px}
+.feed-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed-art .feed-art-fallback{font-size:15px;font-weight:800;line-height:1.35;max-width:88%}
+.feed-art .feed-art-badge{position:absolute;left:10px;bottom:8px;z-index:2;font-size:11px;background:#000a;padding:3px 8px;border-radius:99px;color:#bff5d2}
+.crypy-feed-card .feed-art{margin:0 0 14px}
+.disc-card .feed-art{border-radius:0}
 </style>
 </head>
 <body>
@@ -705,10 +713,8 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
             <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
-              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Notícias espelhadas das fontes públicas (Google News RSS no backend + CRYPY NEWS), com <b>imagem gerada do BABY na cena</b> — nunca a foto da notícia. Fonte e link sempre no card. 👶💚</p>
-              <label><input type="checkbox" id="discWeather" checked> Clima</label>
-              <label><input type="checkbox" id="discScore" checked> Placar</label>
-              <label><input type="checkbox" id="discNews" checked> Notícias</label>
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Feed estilo Discover <b>só de crypto</b>: cada matéria ganha <b>imagem própria gerada pela API do BABY</b> (Agnes) com o BABY apresentador na cena do tema — nunca a foto da notícia nem pessoa real. Fonte e link sempre no card. 👶💚</p>
+              <label><input type="checkbox" id="discNews" checked> Notícias só de crypto</label>
               <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
               <div id="discTop" class="disc-top"></div>
               <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
@@ -804,7 +810,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
 
         <section class="crypy-feed" aria-label="Feed do universo CRYPY">
           <div class="crypy-feed-top"><button class="crypy-feed-round" type="button" aria-label="Menu do feed">☰</button>
-            <div class="crypy-feed-baby"><video id="crypyFeedBabyVideo" poster="app/baby-avatar-news-bancada.svg?v=20261221-v68" muted loop autoplay playsinline preload="none" aria-label="BABY apresentador"></video><br><!-- Sensei 01/01/2027: frase "Precisa de aprovação" excluída da exibição no cartão do avatar; status/fluxo de rascunho preservados por trás. --><span class="crypy-feed-name"><b>BABY</b></span></div>
+            <div class="crypy-feed-baby"><video id="crypyFeedBabyVideo" poster="app/baby-avatar-news-bancada.svg?v=20261221-v68" muted loop autoplay playsinline preload="none" aria-label="BABY apresentador"></video><br><span class="crypy-feed-name"><b>BABY</b></span><!-- frase Precisa de aprovacao removida por ordem do Sensei 01/01/2027 (PR #685) --></div>
             <button class="crypy-feed-round" type="button" aria-label="Ajustes do feed">⚙</button></div>
           <h3>Feed</h3>
           <div class="crypy-feed-prompt">Meu feed é sobre o universo CRYPY: BABY, CRYPY LAND, CRYPY COIN...</div>
@@ -4163,6 +4169,96 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
 })();
 </script>
 <script>
+/* Arte do feed (Sensei, 01/01/2027): imagem própria de cada matéria gerada
+   pela API do BABY (Agnes agnes-image-2.5-flash, sessão do membro, chave só
+   no cofre do Render). Fila serial, no máximo 6 gerações por abertura,
+   cache por matéria no aparelho (URL, 60 itens) — não gera de novo a cada
+   abertura. Falha/fila cheia: cartão gradiente honesto, feed nunca trava
+   esperando imagem; a arte entra quando ficar pronta. Nunca foto da
+   notícia nem pessoa real da matéria. */
+window.crypyFeedArt = (() => {
+  const KEY = 'crypy-feed-art-v1', MAX_GEN = 6;
+  let cache = {}; try { cache = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  const queue = [], seen = new Set(); let busy = false, generated = 0;
+  const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+  const keyOf = it => hash(String(it.link || it.title || ''));
+  const save = () => { try {
+    const entries = Object.entries(cache).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)).slice(0, 60);
+    cache = Object.fromEntries(entries); localStorage.setItem(KEY, JSON.stringify(cache));
+  } catch (e) {} };
+  const sceneOf = it => {
+    const t = (it.title + ' ' + (it.topics || []).join(' ')).toLowerCase();
+    if (/bitcoin|btc|etf/.test(t)) return 'moeda dourada gigante de Bitcoin e gráfico de velas verdes subindo ao fundo';
+    if (/ethereum|eth/.test(t)) return 'cristal roxo-azul de Ethereum flutuando sobre rede de blocos luminosos';
+    if (/usdt|stablecoin|tether/.test(t)) return 'moeda verde estável de dólar digital protegida por escudo hexagonal';
+    if (/bnb|binance/.test(t)) return 'moeda dourada BNB e favos hexagonais brilhando';
+    if (/icp|internet computer/.test(t)) return 'infinito azul de rede descentralizada ligando favos da colmeia';
+    if (/shib|shiba/.test(t)) return 'cachorrinho Shiba fofo de óculos verde neon ao lado do BABY, moedas douradas';
+    if (/hack|exploit|scam|seguran/.test(t)) return 'escudo hexagonal verde protegendo moedas de uma sombra digital, clima de alerta calmo';
+    if (/regulat|sec|lei|court|congress/.test(t)) return 'balança da justiça e prédio de governo estilizado ao fundo, clima sério';
+    if (/nft|arte|game|jogo/.test(t)) return 'galeria de arte digital com quadros hexagonais coloridos';
+    if (/2027|forecast|previs|crystal ball|futuro/.test(t)) return 'bola de cristal verde neon mostrando gráfico cripto do futuro, fogos de ano novo ao fundo';
+    return 'estúdio de notícias cripto com mapa-múndi e gráficos BTC ETH ao fundo';
+  };
+  const promptOf = it => 'BABY apresentador oficial do CRYPY NEWS, bebê guardião fofo de capacete preto com anteninha, óculos verde neon, roupa preta com verde neon e infinito iridescente pequeno no peito, segurando microfone, cena: ' +
+    sceneOf(it) + '. Tema da matéria (só inspiração visual, sem copiar): "' + String(it.title || '').slice(0, 110) +
+    '". Ilustração digital vibrante 16:9, sem texto, sem letras, sem logotipo, sem pessoa real, sem foto de notícia.';
+  function paint(el, url) {
+    if (!el || !url) return;
+    el.querySelectorAll('img').forEach(i => i.remove());
+    const img = document.createElement('img');
+    img.alt = 'Imagem gerada por IA: BABY na cena do tema da matéria';
+    img.loading = 'lazy'; img.src = url;
+    el.prepend(img);
+    const badge = el.querySelector('.feed-art-badge');
+    if (badge) badge.textContent = 'imagem gerada por IA · BABY';
+    const fb = el.querySelector('.feed-art-fallback'); if (fb) fb.remove();
+  }
+  async function pump() {
+    if (busy) return; busy = true;
+    while (queue.length && generated < MAX_GEN) {
+      const job = queue.shift();
+      if (cache[job.key]?.url) { paint(job.el, cache[job.key].url); continue; }
+      generated++;
+      try {
+        const r = await window.BABY_BROWSER_API('/api/media/agnes/image', { prompt: promptOf(job.item), size: '1K', ratio: '16:9' });
+        if (!r || !r.url) throw new Error('sem imagem');
+        cache[job.key] = { url: r.url, at: Date.now(), title: String(job.item.title || '').slice(0, 90) }; save();
+        document.querySelectorAll('[data-feed-art="' + job.key + '"]').forEach(el => paint(el, r.url));
+      } catch (e) {
+        const badge = job.el?.querySelector('.feed-art-badge');
+        if (badge) badge.textContent = 'arte do BABY em espera · cartão provisório';
+      }
+      await new Promise(res => setTimeout(res, 1200));
+    }
+    busy = false;
+  }
+  /* Só crypto: fonte cripto conhecida ou tema/título cripto. Notícia geral
+     (Google News BR geral etc.) nunca entra no feed. */
+  const CRYPTO_SRC = /coindesk|cointelegraph|decrypt|bitcoin magazine|google news cripto/i;
+  const CRYPTO_RE = /\b(bitcoin|btc|ethereum|eth|usdt|tether|stablecoin|bnb|binance|icp|internet computer|shib|shiba|crypto|cripto|criptomoeda|blockchain|nft|defi|token|wallet|exchange|etf)\b/i;
+  const isCrypto = it => CRYPTO_SRC.test(String(it.source || '')) || CRYPTO_RE.test(String(it.title || '') + ' ' + (it.topics || []).join(' '));
+  function artHtml(it, esc) {
+    const k = keyOf(it), cached = cache[k]?.url;
+    return '<div class="feed-art" data-feed-art="' + k + '">' +
+      (cached ? '<img alt="Imagem gerada por IA: BABY na cena do tema da matéria" loading="lazy" src="' + esc(cached) + '">' :
+        '<span class="feed-art-fallback">👶💚 CRYPY NEWS<br><small>gerando arte do BABY pra esta matéria…</small></span>') +
+      '<span class="feed-art-badge">' + (cached ? 'imagem gerada por IA · BABY' : 'arte gerada pela API do BABY') + '</span></div>';
+  }
+  function attach(root, items) {
+    if (!root) return;
+    const byKey = {}; (items || []).forEach(it => { byKey[keyOf(it)] = it; });
+    root.querySelectorAll('[data-feed-art]').forEach(el => {
+      const k = el.getAttribute('data-feed-art'), it = byKey[k];
+      if (!it || cache[k]?.url || seen.has(k)) return;
+      seen.add(k); queue.push({ key: k, item: it, el });
+    });
+    void pump();
+  }
+  return { artHtml, attach, isCrypto, _cache: () => cache };
+})();
+</script>
+<script>
 /* Aba NOTÍCIA (Sensei, 2026-12-20): espelho do CRYPY NEWS ao vivo
    (/api/crypy-news) + preços vivos (CoinGecko público). Sem fonte nova,
    resumo próprio da rota, manchete sempre com fonte e link. */
@@ -4358,15 +4454,17 @@ authReady = api('/api/member/session').then(info => { if (!member) display(info,
   function stopMarket(){clearInterval(mktTimer);clearInterval(mktClock);mktTimer=0;mktClock=0}
   function renderFeedCards(items,meta){
     const box=$('crypyFeedLiveCards'),sync=$('crypyFeedSync');if(!box)return;
-    const icons=['📰','₿','Ξ','🐝','🌍','📡'];
-    box.innerHTML=items.slice(0,4).map((it,i)=>{
+    /* Discover só de crypto (Sensei, 01/01/2027): imagem grande gerada no
+       topo, título, resumo próprio, fonte + tempo; tocar abre a fonte. */
+    const cryptoItems=items.filter(it=>window.crypyFeedArt.isCrypto(it)).slice(0,8);
+    box.innerHTML=cryptoItems.map(it=>{
       const url=safeUrl(it.link),topics=(it.topics||[]).join(' · ')||'universo cripto';
       const title=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a>':esc(it.title);
-      return '<article class="crypy-feed-card"><div class="crypy-feed-row"><div class="crypy-feed-ico" aria-hidden="true">'+icons[i%icons.length]+'</div><div>'+
-      '<h4>'+title+'</h4><p>'+esc(it.summary||'Atualização absorvida da fonte; confira os detalhes direto nela.')+'</p></div></div>'+
-      '<div class="crypy-feed-visual crypy-feed-live-visual"><b>👶💚 CRYPY NEWS · absorção viva</b><p><small>'+esc((it.source||'FONTE').toUpperCase())+'</small></p><strong>'+esc(it.title)+'</strong><span>'+esc(topics)+' · '+esc(fmtDate(it.publishedAt))+'</span></div>'+
-      '<div class="crypy-feed-actions"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="'+esc(it.title)+'">💬 Discutir</button><time datetime="'+esc(it.publishedAt||'')+'">'+esc(fmtDate(it.publishedAt))+'</time><span aria-label="Fonte conferida">ⓘ</span></div></article>';
-    }).join('')||'<article class="crypy-feed-card"><p>Sem notícia nova absorvida agora. Não vou inventar card.</p></article>';
+      return '<article class="crypy-feed-card">'+window.crypyFeedArt.artHtml(it,esc)+
+      '<h4>'+title+'</h4><p>'+esc(it.summary||'Atualização absorvida da fonte; confira os detalhes direto nela.')+'</p>'+
+      '<div class="crypy-feed-actions" style="margin-left:0"><button class="like" type="button" aria-pressed="false" aria-label="Curtir">♡</button><button type="button" data-feed-discuss="'+esc(it.title)+'">💬 Discutir</button><span>'+esc(it.source||'Fonte')+' · '+esc(topics)+'</span><time datetime="'+esc(it.publishedAt||'')+'">'+esc(fmtDate(it.publishedAt))+'</time></div></article>';
+    }).join('')||'<article class="crypy-feed-card"><p>Sem notícia cripto nova absorvida agora. Não vou inventar card.</p></article>';
+    window.crypyFeedArt.attach(box,cryptoItems);
     box.querySelectorAll('.like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
     box.querySelectorAll('[data-feed-discuss]').forEach(b=>b.onclick=()=>{const i=document.querySelector('textarea,input[type="text"]');if(dlg.open)dlg.close();if(i){i.value='Vamos discutir esta notícia do CRYPY NEWS: '+b.dataset.feedDiscuss;i.focus();}});
     if(sync)sync.textContent=meta;
@@ -5238,40 +5336,34 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
   const $=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ago=iso=>{const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));return m<60?m+' min':Math.round(m/60)+' h'};
-  const scene=t=>/bitcoin|btc|crypto|cripto/i.test(t)?'₿':/futebol|jogo|gol/i.test(t)?'⚽':/chuva|clima|calor/i.test(t)?'🌦️':/nft|arte/i.test(t)?'💎':'👶💚';
+  /* Só crypto (Sensei, 01/01/2027): sem clima/placar/notícia geral. */
   let loaded=false;
-  async function weather(){
-    try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-23.08&longitude=-52.46&current=temperature_2m,weather_code&timezone=America%2FSao_Paulo',{signal:AbortSignal.timeout(10000)});
-      const d=await r.json(),c=d.current;
-      return '<div class="disc-chip"><small>Paranavaí · Open-Meteo</small><b>'+Math.round(c.temperature_2m)+'°</b><small>agora</small></div>';
-    }catch(e){return '<div class="disc-chip"><small>Clima</small><b>—</b><small>fonte não respondeu</small></div>'}
-  }
-  async function score(){
-    try{const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard',{signal:AbortSignal.timeout(10000)});
-      const d=await r.json(),ev=(d.events||[])[0];
-      if(!ev)throw 0;const cs=ev.competitions[0].competitors;
-      return '<div class="disc-chip"><small>'+esc(ev.shortName||'Futebol')+' · ESPN</small><b>'+esc(cs[0].score)+' - '+esc(cs[1].score)+'</b><small>'+esc(ev.status.type.shortDetail||'')+'</small></div>';
-    }catch(e){return '<div class="disc-chip"><small>Placar</small><b>—</b><small>fonte não respondeu</small></div>'}
+  async function priceChips(){
+    try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=brl,usd&include_24hr_change=true',{signal:AbortSignal.timeout(10000)});
+      const d=await r.json();
+      const chip=(sym,v)=>'<div class="disc-chip"><small>'+sym+' · CoinGecko</small><b>R$ '+Number(v.brl).toLocaleString('pt-BR',{maximumFractionDigits:0})+'</b><small>US$ '+Number(v.usd).toLocaleString('en-US',{maximumFractionDigits:0})+' · 24h '+(v.brl_24h_change>=0?'▲ +':'▼ ')+Number(v.brl_24h_change).toFixed(2).replace('.',',')+'%</small></div>';
+      return chip('₿ BTC',d.bitcoin)+chip('Ξ ETH',d.ethereum);
+    }catch(e){return '<div class="disc-chip"><small>Preços</small><b>—</b><small>fonte não respondeu</small></div>'}
   }
   async function news(){
     const r=await fetch('https://crypy-baby-reserve.onrender.com/api/crypy-news',{signal:AbortSignal.timeout(20000),cache:'no-store'});
     const d=await r.json(); if(!d||!Array.isArray(d.items))throw 0;
-    return d.items.slice(0,12).map(it=>{
+    const items=d.items.filter(it=>window.crypyFeedArt.isCrypto(it)).slice(0,12);
+    $('discCards').innerHTML=items.map(it=>{
       const url=/^https:\/\//.test(it.link||'')?it.link:null;
-      return '<article class="disc-card"><div class="disc-img" aria-hidden="true">'+scene(it.title+' '+(it.topics||[]).join(' '))+
-        '<span>imagem gerada do BABY · ilustração</span></div><div class="disc-body"><h4>'+esc(it.title)+'</h4><p>'+esc(it.summary||'')+'</p>'+
+      const title=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">'+esc(it.title)+'</a>':esc(it.title);
+      return '<article class="disc-card">'+window.crypyFeedArt.artHtml(it,esc)+
+        '<div class="disc-body"><h4>'+title+'</h4><p>'+esc(it.summary||'')+'</p>'+
         '<div class="disc-meta"><b>'+esc(it.source||'Fonte')+'</b><time>'+ago(it.publishedAt)+'</time>'+
         (url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">ler na fonte ↗</a>':'')+'</div></div></article>';
-    }).join('')||'<p class="hint">Sem notícia agora — não invento card.</p>';
+    }).join('')||'<p class="hint">Sem notícia cripto agora — não invento card.</p>';
+    window.crypyFeedArt.attach($('discCards'),items);
   }
   async function load(){
     $('discTop').innerHTML='';
-    const tops=[];
-    if($('discWeather').checked)tops.push(weather());
-    if($('discScore').checked)tops.push(score());
-    $('discTop').innerHTML=(await Promise.all(tops)).join('');
-    if($('discNews').checked){$('discCards').innerHTML='<p class="hint">Absorvendo notícias…</p>';
-      try{$('discCards').innerHTML=await news()}catch(e){$('discCards').innerHTML='<p class="hint">Backend de notícias não respondeu — tenta atualizar.</p>'}}
+    $('discTop').innerHTML=await priceChips();
+    if($('discNews').checked){$('discCards').innerHTML='<p class="hint">Absorvendo notícias cripto…</p>';
+      try{await news()}catch(e){$('discCards').innerHTML='<p class="hint">Backend de notícias não respondeu — tenta atualizar.</p>'}}
     else $('discCards').innerHTML='';
     loaded=true;
   }
