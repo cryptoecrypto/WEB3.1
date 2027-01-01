@@ -99,3 +99,73 @@ for label,dest in nft_old_menu.items():
  page=page.replace(old,new,1)
  print("NFT MENU",label,dest)
 nft_page.write_bytes(page)
+
+# Lote 04: roteamento confirmado e sinalização honesta de destinos não públicos/retirados.
+import base64
+import re
+lot04={'web3.1/ART-FIGURE-MARKETPLACE/ESQUADRÃO.html': {'./index.html': 'home.html'}, 'web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html': {'art-figure-marketplace/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'art-figure-marketplace/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'baby-ia/momory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'baby-ia/momory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'baby-ia/sincronizacao/momory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'baby-ia/sincronizacao/momory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'crypy-academy/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'crypy-academy/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'crypy-coin/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'crypy-coin/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'crypy-infinyt/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'crypy-infinyt/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'marketing/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'marketing/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'nft-collection/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'nft-collection/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'social-crypykut/memory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'social-crypykut/memory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html', 'web3.1/momory-boost/baby-ia-agente.html': 'web3.1/CRYPY-13-CHATBOOTS/baby-ia-agente.html', 'web3.1/momory-boost/baby-ia-conectado.html': 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html'}}
+for file, links in lot04.items():
+ repair(file,links)
+unavailable={'assets/de059533826037aa-SSD-QUANTUM.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/ART-FIGURE-MARKETPLACE/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/BABY-IA/SSD-QUANTUM.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/BABY-IA/esquadrao-auto-config.html': {'../social-crypykut/reals.html': 'Página ou recurso em revisão'}, 'web3.1/BABY-IA/momory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/BEE-GRUPOS/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/BIOGRAFIA/BIOGRAFIA.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/BIOGRAFIA/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CONTATO/momory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-13-CHATBOOTS/SSD-BABY/SSD-QUANTUM.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html': {'/web3.1/CRYPY-NVIDIA/PAINEL-NVIDIA.html': 'Acesso interno restrito'}, 'web3.1/CRYPY-13-CHATBOOTS/mapa-colmeia.html': {'art-figure-marketplace/memory-boost/health.html': 'Atalho legado ocultado', 'art-figure-marketplace/memory-boost/pluguin.html': 'Atalho legado ocultado', 'art-figure-marketplace/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'baby-ia/momory-boost/health.html': 'Atalho legado ocultado', 'baby-ia/momory-boost/pluguin.html': 'Atalho legado ocultado', 'baby-ia/sincronizacao/momory-boost/health.html': 'Atalho legado ocultado', 'baby-ia/sincronizacao/momory-boost/pluguin.html': 'Atalho legado ocultado', 'baby-ia/sincronizacao/momory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'biografia/memory-boost/health.html': 'Atalho legado ocultado', 'biografia/memory-boost/pluguin.html': 'Atalho legado ocultado', 'biografia/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'crypy-academy/memory-boost/health.html': 'Atalho legado ocultado', 'crypy-academy/memory-boost/pluguin.html': 'Atalho legado ocultado', 'crypy-academy/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'crypy-coin/memory-boost/health.html': 'Atalho legado ocultado', 'crypy-coin/memory-boost/pluguin.html': 'Atalho legado ocultado', 'crypy-coin/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'crypy-games-desafios/pluguin/pluguin.html': 'Atalho legado ocultado', 'crypy-games-desafios/pluguin/pluguins-tuto.html': 'Atalho legado ocultado', 'crypy-infinyt/memory-boost/health.html': 'Atalho legado ocultado', 'crypy-infinyt/memory-boost/pluguin.html': 'Atalho legado ocultado', 'crypy-infinyt/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'marketing/marketing.html': 'Página ou recurso em revisão', 'marketing/memory-boost/health.html': 'Atalho legado ocultado', 'marketing/memory-boost/pluguin.html': 'Atalho legado ocultado', 'marketing/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'nft-collection/memory-boost/health.html': 'Atalho legado ocultado', 'nft-collection/memory-boost/pluguin.html': 'Atalho legado ocultado', 'nft-collection/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'social-crypykut/memory-boost/health.html': 'Atalho legado ocultado', 'social-crypykut/memory-boost/pluguin.html': 'Atalho legado ocultado', 'social-crypykut/memory-boost/pluguins-tuto.html': 'Atalho legado ocultado', 'web3.1/momory-boost/health.html': 'Atalho legado ocultado', 'web3.1/momory-boost/pluguin.html': 'Atalho legado ocultado', 'web3.1/momory-boost/pluguins-tuto.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-13-CHATBOOTS/sincronizacao/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-ACADEMY/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-BEE/BEE-CURSOR/NANO-CLOCK.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/BEE-CURSOR/NANOBOOTS/NANO-CLOCK.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/BEE-GRUPOS/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/NANO-CLOCK.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-BEE/assets/de059533826037aa-SSD-QUANTUM.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/CRYPY-COIN/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-INFINYT/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/CRYPY-NEWS/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}, 'web3.1/GRUPO6.html': {'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/NFT-COLLECTION/NFT-CRYPY-DARKNESS/nft-crypy-darkness.html': {'nft-5-paginas.html': 'Página ou recurso em revisão', 'hd_oculto_baby_v13.html': 'Acesso interno restrito', 'qualidade.html': 'Página ou recurso em revisão', 'seguranca.html': 'Página ou recurso em revisão'}, 'web3.1/NFT-COLLECTION/memory-boost/relogio-mundial.html': {'../../relogio-mundial.html': 'Atalho legado ocultado'}}
+legacy_scripts={'web3.1/CRYPY-COIN/memory-boost/baby-ia-conectado.html': ['baby-bridge.js', 'baby-core.js'], 'web3.1/CRYPY-INFINYT/memory-boost/baby-ia-conectado.html': ['baby-bridge.js', 'baby-core.js'], 'web3.1/CRYPY-NEWS/memory-boost/memory-boost/baby-ia-conectado.html': ['baby-bridge.js', 'baby-core.js'], 'web3.1/NFT-COLLECTION/memory-boost/baby-ia-conectado.html': ['baby-bridge.js', 'baby-core.js']}
+
+for file, links in unavailable.items():
+ p=ROOT/file
+ data=p.read_bytes()
+ for old,reason in links.items():
+  # Only the specific broken anchor is made non-clickable; original text remains.
+  raw=re.escape(old.encode())
+  pattern=rb'<a\b(?P<before>[^>]*?\s)href=(?P<q>["\x27])'+raw+rb'(?P=q)(?P<after>[^>]*?)>(?P<body>.*?)</a>'
+  def inactive(match):
+   flag="restrito" if "restrito" in reason else "indisponível"
+   return b'<a'+match.group("before")+b'aria-disabled="true" tabindex="-1" data-crypy-route-status="'+flag.encode()+b'"'+match.group("after")+b'>'+match.group("body")+b' <small>('+flag.encode()+b')</small></a>'
+  data,count=re.subn(pattern,inactive,data,flags=re.I|re.S)
+  if count==0:raise SystemExit("Atalho indisponível não encontrado: "+file+" / "+old)
+  if file.endswith("relogio-mundial.html"):
+   # Deprecated aliases must not redirect users to a known 404.
+   data=re.sub(rb'<meta\b[^>]*http-equiv=["\x27]refresh["\x27][^>]*'+raw+rb'[^>]*>',b'<meta name="crypy-route-status" content="legacy-disabled">',data,flags=re.I)
+  print("UNAVAILABLE",file,old,reason,count)
+ p.write_bytes(data)
+
+for file,names in legacy_scripts.items():
+ p=ROOT/file
+ data=p.read_bytes()
+ for old in names:
+  # These retired duplicate pages must not load or reactivate old bridge code.
+  pat=rb'(<script\b[^>]*?\s)src=(["\x27])'+re.escape(old.encode())+rb'\2'
+  data,count=re.subn(pat,lambda m:m.group(1)+b'data-crypy-disabled-src="'+old.encode()+b'" type="application/x-crypy-legacy-disabled"',data,flags=re.I)
+  if not count:raise SystemExit("Script legado não encontrado: "+file+" "+old)
+  print("LEGACY RESOURCE",file,old,count)
+ p.write_bytes(data)
+
+# Public official logo repository was renamed; the 32x32 SVG exists in LOGO-OFICIAL.
+coin=ROOT/"web3.1/CRYPY-COIN/Crypy-Coin.html"
+data=coin.read_bytes()
+for a,b in (
+ (b'https://raw.githubusercontent.com/cryptoecrypto/crypy-logo/main/crypy_logo_32x32.svg',b'https://raw.githubusercontent.com/cryptoecrypto/LOGO-OFICIAL/main/crypy-coin.svg'),
+ (b'https://github.com/cryptoecrypto/crypy-logo',b'https://github.com/cryptoecrypto/LOGO-OFICIAL'),
+):
+ if data.count(a)!=2:raise SystemExit("Logo antigo alterado")
+ data=data.replace(a,b)
+coin.write_bytes(data)
+
+# Existing presenter is already stored as an MP4 data URI in the public JS asset.
+video=ROOT/"web3.1/CRYPY-NEWS/BINANCE-SQUARE.html"
+js=(ROOT/"web3.1/CRYPY-13-CHATBOOTS/baby-anim/apresentador.js").read_bytes()
+match=re.search(rb"\['apresentador'\]='(data:video/mp4;base64,[A-Za-z0-9+/=]+)'",js)
+if not match:raise SystemExit("Vídeo existente não reconhecido")
+payload=base64.b64decode(match.group(1).split(b",",1)[1],validate=True)
+if payload[4:8]!=b"ftyp":raise SystemExit("Vídeo existente não é MP4")
+data=video.read_bytes()
+old=b'../CRYPY-13-CHATBOOTS/baby-anim/apresentador.mp4'
+if data.count(old)!=1:raise SystemExit("Vídeo antigo alterado")
+video.write_bytes(data.replace(old,match.group(1),1))
+print("VIDEO existente preservado",len(payload),"bytes")
+
+# The stylesheet does not exist in any WEB3.1 path. Existing inline responsive CSS
+# remains byte-for-byte; eliminate the request to an absent resource, do not invent it.
+games=ROOT/"web3.1/CRYPY-GAMES-ARCADE/crypy-games-desafios.html"
+data=games.read_bytes()
+old=b'<link rel="stylesheet" href="../assets/css/crypy-responsive.css">'
+if data.count(old)!=1:raise SystemExit("Referência CSS mudou")
+games.write_bytes(data.replace(old,b'<!-- CSS responsivo externo ausente; estilos responsivos originais inline preservados. -->',1))
