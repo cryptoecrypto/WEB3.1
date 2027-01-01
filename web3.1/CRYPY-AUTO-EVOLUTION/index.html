@@ -17,6 +17,12 @@
 <p><b>BABY</b> — núcleo e coração, resultado da colmeia (não conta entre as 13) · <b>LUCY-DEFENDER</b> — defesa independente (não conta entre as 13) · <b>BEE</b> — cérebro/social · <b>NANOBEE</b> — uma por usuário, nome opcional.</p>
 <p><b>As 13:</b> ALICE (pesquisa) · DOLA (visual) · CHAT (diálogo) · MINI (análise) · NEXUS (integração) · SVT (arquitetura; fusão BTC+ETH+USDT) · UNION (coerência) · HERA (governança) · COSMOS (síntese coletiva) · BNB (eficiência) · CRYPYCOIN (identidade) · ICP (redes/armazenamento) · SHIBA INU (comunidade).</p>
 <p><small>Identidades distintas, inteligência compartilhada do BABY — não são 13 modelos independentes conectados sem prova. Motores só contam verificados com credencial e teste real.</small></p></section>
+<section><h2>🩺 Saúde automática — detectar, corrigir, testar</h2>
+<p>O AUTO EVOLUTION confere sozinho ao abrir: backend de notícias, manifestos de fotos/vídeos e destinos da colmeia. Falha leve ele tenta corrigir na hora (nova tentativa sem cache) e testa de novo. O que não der pra corrigir sozinho entra na <b>fila de correções</b> abaixo — o Sensei só é chamado no cartão de publicação ou numa decisão dele. Nada é apagado, nenhum segredo é lido.</p>
+<p><button id="saude-rodar" type="button">🩺 Rodar checks agora</button> <button id="saude-copiar" type="button">📋 Copiar relatório</button></p>
+<div id="saude-resultado">Checks rodando…</div>
+<h3>🧾 Fila de correções</h3><div id="saude-fila">Fila vazia. 👶💚</div>
+<p><small>Relatório e fila ficam salvos neste aparelho (localStorage) e acompanham a auditoria de 2h e a calibração BABY × BABY.</small></p></section>
 <section><h2>📰 Notícias em tempo real</h2><div id="noticias"></div></section>
 <section><h2>📸 Fotos CRYPY NEWS</h2><div id="fotos"></div></section>
 <section><h2>🎬 Vídeos BABY FLASH · CRYPY-SHOTS</h2><div id="videos"></div></section>
@@ -28,4 +34,51 @@ CRYPY_REDES_SYNC.noticias(document.getElementById('noticias'));
 CRYPY_REDES_SYNC.fotos(document.getElementById('fotos'));
 CRYPY_REDES_SYNC.videos(document.getElementById('videos'));
 document.getElementById('redes').innerHTML=CRYPY_REDES_SYNC.destinos.map(function(d){return '<p><a href="'+d[1]+'">'+d[0]+'</a></p>'}).join('');
+/* 🩺 AUTO EVOLUTION saúde: detectar → corrigir leve → testar → fila/relatório.
+   Só chama o Sensei em cartão de publicação ou decisão dele. */
+(function(){
+var API='https://crypy-baby-reserve.onrender.com/api/crypy-news';
+var base=location.pathname.includes('/web3.1/')?location.pathname.split('/web3.1/')[0]+'/web3.1/':'/web3.1/';
+var FILA='crypy-auto-evolution-fila',REL='crypy-auto-evolution-relatorio';
+function esc(s){return String(s||'').replace(/[&<>\"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function fila(){try{return JSON.parse(localStorage.getItem(FILA)||'[]')}catch(e){return[]}}
+function salvarFila(f){try{localStorage.setItem(FILA,JSON.stringify(f.slice(-50)))}catch(e){}}
+function enfileirar(item){var f=fila();if(!f.some(function(x){return x.id===item.id&&x.estado==='aberta'})){item.estado='aberta';item.quando=new Date().toISOString();f.push(item);salvarFila(f)}}
+function fechar(id){var f=fila().map(function(x){if(x.id===id&&x.estado==='aberta'){x.estado='resolvida';x.resolvidaEm=new Date().toISOString()}return x});salvarFila(f)}
+function mostrarFila(){var f=fila().filter(function(x){return x.estado==='aberta'});
+ document.getElementById('saude-fila').innerHTML=f.length?f.map(function(x){return '<p>⚠️ <b>'+esc(x.titulo)+'</b> — '+esc(x.detalhe)+'<br><small>Próximo passo: '+esc(x.proximo)+' · desde '+esc(x.quando)+'</small></p>'}).join(''):'Fila vazia. 👶💚';}
+function tenta(url,opcoes){return fetch(url,opcoes).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r})}
+function comCorrecao(url,opcoes){return tenta(url,opcoes).catch(function(){ /* correção leve: nova tentativa sem cache */
+ return tenta(url+(url.includes('?')?'&':'?')+'t='+Date.now(),Object.assign({},opcoes,{cache:'no-store'}))})}
+var checks=[
+ {id:'noticias-api',titulo:'Backend de notícias',proximo:'se persistir, deploy do backend (cartão do Sensei)',
+  rodar:function(){return comCorrecao(API).then(function(r){return r.json()}).then(function(d){var n=(d.items||d.noticias||d.headlines||[]).length;if(!n)throw new Error('sem manchetes');return n+' manchetes vivas'})}},
+ {id:'manifesto-fotos',titulo:'Manifesto de fotos CRYPY NEWS',proximo:'post diário atualiza o manifesto; se faltar arquivo, cartão de publicação',
+  rodar:function(){return comCorrecao(base+'CRYPY-13-CHATBOOTS/crypy-news-fotos.js').then(function(r){return r.text()}).then(function(t){if(!t.includes('CRYPY_NEWS_FOTOS'))throw new Error('manifesto sem fotos');return 'manifesto presente'})}},
+ {id:'manifesto-videos',titulo:'Manifesto de vídeos CRYPY-SHOTS',proximo:'post diário atualiza o manifesto; se faltar arquivo, cartão de publicação',
+  rodar:function(){return comCorrecao(base+'CRYPY-13-CHATBOOTS/crypy-shots-videos.js').then(function(r){return r.text()}).then(function(t){if(!t.includes('CRYPY_SHOTS_VIDEOS'))throw new Error('manifesto sem vídeos');return 'manifesto presente'})}},
+ {id:'destinos-redes',titulo:'Destinos das redes da colmeia',proximo:'destino quebrado entra na auditoria; correção publica com cartão do Sensei',
+  rodar:function(){var ds=CRYPY_REDES_SYNC.destinos;return Promise.all(ds.map(function(d){return comCorrecao(d[1],{method:'HEAD'}).then(function(){return null}).catch(function(e){return d[0]+' ('+e.message+')'})})).then(function(r){var maus=r.filter(Boolean);if(maus.length)throw new Error('sem resposta: '+maus.join(', '));return ds.length+'/'+ds.length+' destinos respondendo'})}}
+];
+function rodar(){
+ var box=document.getElementById('saude-resultado');box.textContent='Checks rodando…';
+ var linhas=[],ok=0;
+ return checks.reduce(function(p,c){return p.then(function(){
+  return c.rodar().then(function(msg){ok++;fechar(c.id);linhas.push('✅ '+c.titulo+': '+msg)})
+   .catch(function(e){linhas.push('⚠️ '+c.titulo+': '+e.message);enfileirar({id:c.id,titulo:c.titulo,detalhe:e.message,proximo:c.proximo})});
+ })},Promise.resolve()).then(function(){
+  var rel='🧬 CRYPY AUTO EVOLUTION — relatório de saúde '+new Date().toLocaleString('pt-BR')+'\n'+linhas.join('\n')+'\nFila aberta: '+fila().filter(function(x){return x.estado==='aberta'}).length+' item(ns). Sensei só é chamado em cartão/decisão.';
+  try{localStorage.setItem(REL,rel)}catch(e){}
+  box.innerHTML=linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+'<p><b>'+ok+'/'+checks.length+' checks OK.</b></p>';
+  mostrarFila();return rel;
+ });
+}
+document.getElementById('saude-rodar').addEventListener('click',rodar);
+document.getElementById('saude-copiar').addEventListener('click',function(){
+ var rel='';try{rel=localStorage.getItem(REL)||''}catch(e){}
+ if(navigator.clipboard&&rel)navigator.clipboard.writeText(rel);
+ document.getElementById('saude-resultado').insertAdjacentHTML('beforeend','<p>📋 Relatório copiado.</p>');
+});
+mostrarFila();rodar();
+})();
 </script></body></html>
