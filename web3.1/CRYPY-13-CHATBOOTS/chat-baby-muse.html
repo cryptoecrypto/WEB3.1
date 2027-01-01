@@ -4210,8 +4210,28 @@ async function babyConfigPadraoSave() {
     babyConfigPadraoStatus('Não consegui salvar agora (' + (err.message || 'erro') + '). Sua configuração continua valendo neste aparelho.');
   }
 }
+/* Padrão Sensei para todos (01/01/2027): usuário novo, sem padrão salvo
+   na conta e sem escolha manual neste aparelho, nasce igual à foto do
+   Sensei — skin verde-neon, avatar óculos, RGB ligado, PC RGB festa
+   tela do dia, voz ligada, comandos e conhecimento ligados. Menu
+   organizado e Ideias abaixo do CRYPY NEWS já são estrutura da página.
+   Escolha manual existente nunca é apagada nem sobrescrita. */
+const BABY_PADRAO_TODOS_V1 = { v:1, skin:'verde-neon', customSkin:null,
+  avatarSkin:'oculos', rgb:true, pcRgb:'festa', pcRgbChosen:false,
+  pcScreen:'diario', showCmds:true, avatarMotion:'auto', animSpeed:1,
+  knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}},
+  voiceProfile:'doce', voiceAuto:true, voiceTone:1, contrast:false,
+  largeText:false, translatorDir:'auto', translatorForeign:'zh' };
+function babyPadraoTodosSeNovo() {
+  try {
+    if (localStorage.getItem('baby-chat-config') !== null) return false;
+    if (localStorage.getItem('crypy-baby-voice-auto-v2') !== null) return false;
+    if (localStorage.getItem('crypy-baby-skin-v77') !== null) return false;
+  } catch { return false; }
+  return babyConfigPadraoApply(BABY_PADRAO_TODOS_V1);
+}
 async function babyConfigPadraoLoad() {
-  if (!member?.id) return;
+  if (!member?.id) { babyPadraoTodosSeNovo(); return; }
   const flag = 'baby-config-padrao-aplicado-' + member.id;
   try { if (sessionStorage.getItem(flag)) return; } catch {}
   try {
@@ -4219,6 +4239,7 @@ async function babyConfigPadraoLoad() {
     const v = r?.item?.value || r?.value;
     if (v && babyConfigPadraoApply(v))
       babyConfigPadraoStatus('⭐ Apliquei sua configuração padrão salva na conta. 👶💚');
+    else babyPadraoTodosSeNovo();
     try { sessionStorage.setItem(flag, '1'); } catch {}
   } catch {}
 }
