@@ -34,7 +34,10 @@ def account_status(page):
     """Separate verified Google session from a provisioned account; never release balances here."""
     old = "    open.textContent=account ? account.name : 'Entrar';"
     new = """    const awaitingAccount=Boolean(account && (!data?.account || data.account.syncPending===true));
-    open.textContent=account ? (awaitingAccount ? 'Sincronizando' : account.name) : 'Entrar';
+    open.replaceChildren();
+    const pic=typeof account?.picture==='string' && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(account.picture) ? account.picture : '';
+    if(account && pic){const img=document.createElement('img');img.src=pic;img.alt='';img.referrerPolicy='no-referrer';img.style.cssText='width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:5px;object-fit:cover';open.append(img);}
+    open.append(document.createTextNode(account ? account.name : 'Entrar'));
     open.title=awaitingAccount ? 'Google confirmado; cadastro e saldo ainda aguardam confirmação' : '';
     """
     # Keep the controller's authentication, expiry, redirects, and logout unchanged.
@@ -271,11 +274,13 @@ def add_simple_entry(page, root):
     # Storage may be disabled by the browser. The server still validates every session.
     controller = checked(controller, "let sid=sessionStorage.getItem('crypy_member_session')||''",
     """let savedSession='';
-  try {savedSession=sessionStorage.getItem('crypy_member_session')||'';} catch {}
+  try {savedSession=localStorage.getItem('crypy-baby-session-v1')||localStorage.getItem('crypy_member_session')||sessionStorage.getItem('crypy_member_session')||'';} catch {}
   let sid=savedSession""")
     controller = checked(controller,
         "if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');",
-        "try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+        "try {if(sid){localStorage.setItem('crypy_member_session',sid);localStorage.setItem('crypy-baby-session-v1',sid);sessionStorage.setItem('crypy_member_session',sid);}else{localStorage.removeItem('crypy_member_session');localStorage.removeItem('crypy-baby-session-v1');sessionStorage.removeItem('crypy_member_session');}} catch {}")
+    controller = checked(controller, "const headers={'Content-Type':'application/json'};",
+        "const headers={'Content-Type':'application/json','X-Crypy-Device':__DEV__};".replace('__DEV__', "(()=>{try{let d=localStorage.getItem('crypy-device-id-v1');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('crypy-device-id-v1',d);}return d;}catch{return '';}})()"))
     controller = checked(controller,
         "https://baby-site-auth-production.up.railway.app/api/member/",
         "https://crypy-baby-reserve.onrender.com/api/member/")
@@ -351,8 +356,10 @@ def add_simple_entry(page, root):
               let stored=false;
               try {
                 if(confirmed.session) {
+                  localStorage.setItem('crypy_member_session',confirmed.session);
+                  localStorage.setItem('crypy-baby-session-v1',confirmed.session);
                   sessionStorage.setItem('crypy_member_session',confirmed.session);
-                  stored=sessionStorage.getItem('crypy_member_session')===confirmed.session;
+                  stored=localStorage.getItem('crypy_member_session')===confirmed.session;
                 }
               } catch {}
               // If Web Storage is blocked, check that the next page can restore
@@ -433,11 +440,11 @@ if '--standalone' in sys.argv[3:]:
     data = fix_home_evident_errors(original)
     once('  let sid=\'\', account=null, expiry, sdk, pending=false;',
          """  let storedSession='';
-  try {storedSession=sessionStorage.getItem('crypy_member_session')||'';} catch {}
+  try {storedSession=localStorage.getItem('crypy-baby-session-v1')||localStorage.getItem('crypy_member_session')||sessionStorage.getItem('crypy_member_session')||'';} catch {}
   let sid=storedSession, account=null, expiry, sdk, pending=false;""")
     once("    account=data?.member || null;", "    account=data?.member && Number(data.until)>Date.now() ? data.member : null;")
     once("    sid=account ? (data.session || sid) : '';",
-         "    sid=account ? (data.session || sid) : '';\n    try {if(sid)sessionStorage.setItem('crypy_member_session',sid);else sessionStorage.removeItem('crypy_member_session');} catch {}")
+         "    sid=account ? (data.session || sid) : '';\n    try {if(sid){localStorage.setItem('crypy_member_session',sid);localStorage.setItem('crypy-baby-session-v1',sid);sessionStorage.setItem('crypy_member_session',sid);}else{localStorage.removeItem('crypy_member_session');localStorage.removeItem('crypy-baby-session-v1');sessionStorage.removeItem('crypy_member_session');}} catch {}")
     once("  let sid=storedSession, account=null, expiry, sdk, pending=false;",
          """  let sid=storedSession, account=null, expiry, sdk, pending=false;
   const mobileAuth=matchMedia('(pointer: coarse) and (max-width: 950px), (pointer: coarse) and (max-device-width: 950px)').matches;
@@ -453,18 +460,35 @@ if '--standalone' in sys.argv[3:]:
          "    return result;\n    } finally {if(requestTimer!==null)clearTimeout(requestTimer);}\n  }")
     once("  async function api(path, data={}) {\n    const headers={'Content-Type':'application/json'};\n    if(sid) headers['X-Portal-Session']=sid;\n    const aborter=mobileAuth ? new AbortController() : null;",
          """  async function api(path, data={}, mode='regular') {
-    const headers={'Content-Type':'application/json'};
+    const headers={'Content-Type':'application/json','X-Crypy-Device':(()=>{try{let d=localStorage.getItem('crypy-device-id-v1');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('crypy-device-id-v1',d);}return d;}catch{return '';}})()};
     if(sid && mode!=='cookie') headers['X-Portal-Session']=sid;
     const aborter=mobileAuth ? new AbortController() : null;""")
     # This original line occurs once in the staged HOME.
     once("method:'POST',credentials:'include',cache:'no-store',headers,body:JSON.stringify(data),signal:aborter ? aborter.signal : AbortSignal.timeout(15000)",
          "method:'POST',credentials:mode==='header'?'omit':'include',cache:'no-store',headers,body:JSON.stringify(data),signal:aborter ? aborter.signal : AbortSignal.timeout(15000)")
     once("  open.onclick=()=>{box.showModal();begin();};",
-         """  open.onclick=()=>{
+         """  // Sensei 2027-01-01: visualizar a Colmeia sem login; mexer so logado.
+  // Chat segue ninguem sem login (portao proprio). Criador nunca fora:
+  // falha de rede na conferencia nao apaga sessao nem tranca a vista.
+  let sessionCheck=null;
+  function checkSession(){
+    if(!sessionCheck)sessionCheck=(async()=>{try{display(await api('session'));}catch{}})();
+    return sessionCheck;
+  }
+  document.addEventListener('click',async event=>{
+    if(account || event.target.closest('#member-open,#member-box'))return;
+    event.preventDefault();event.stopPropagation();
+    await checkSession();
+    if(account){event.target.click();return;}
+    if(mobileAuth){location.assign('./entrada.html');return;}
+    if(!box.open)box.showModal();begin();
+  },true);
+  open.onclick=()=>{
     if(mobileAuth && !account){location.assign('./entrada.html');return;}
     box.showModal();
     if(!mobileAuth)begin();
-  };""")
+  };
+  checkSession();""")
     once("    try {await api('logout');window.google?.accounts?.id?.disableAutoSelect();display(null);box.close();}",
          """    if(mobileAuth){
       if(pending){logout.disabled=false;return;}

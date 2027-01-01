@@ -23,15 +23,15 @@
     return dbP.then(function (db) {
       if (!db) { /* fallback localStorage */
         if (op === 'get') { try { return JSON.parse(localStorage.getItem('bia:' + key)); } catch (e) { return null; } }
-        try { localStorage.setItem('bia:' + key, JSON.stringify(val)); } catch (e) {}
-        return val;
+        try { localStorage.setItem('bia:' + key, JSON.stringify(val)); return true; } catch (e) { return false; }
       }
       return new Promise(function (res) {
         var tx = db.transaction('kv', op === 'get' ? 'readonly' : 'readwrite');
         var st = tx.objectStore('kv');
         var rq = op === 'get' ? st.get(key) : st.put(val, key);
-        rq.onsuccess = function () { res(rq.result); };
-        rq.onerror = function () { res(null); };
+        rq.onsuccess = function () { res(op === 'get' ? rq.result : true); };
+        rq.onerror = function () { res(op === 'get' ? null : false); };
+        tx.onerror = function () { res(op === 'get' ? null : false); };
       });
     });
   }
@@ -39,7 +39,7 @@
   var memOn = true;
   idb('get', 'memories').then(function (m) { if (Array.isArray(m)) memories = m; renderMem(); });
   idb('get', 'memOn').then(function (v) { if (v === false) memOn = false; var c = $('biaMemOn'); if (c) c.checked = memOn; });
-  function saveMem() { idb('set', 'memories', memories); renderMem(); }
+  function saveMem() { renderMem(); return idb('set', 'memories', memories); }
 
   /* ---------- Painel no MENU ---------- */
   var nav = document.querySelector('#babyChatMenu nav');
@@ -112,14 +112,21 @@
         e.preventDefault(); e.stopImmediatePropagation();
         var note = m[1].trim().slice(0, 500);
         input.value = '';
+        if (!window.BABY_LOGGED_IN) { addMsg('Entra com Google primeiro 👶💚 Memória só no espaço logado.'); return; }
         if (/senha|password|token|secret|chave\s*(privada|api)|api[_-]?key/i.test(note)) {
-          addMsg('Isso parece segredo — não guardo na memória, Sensei 👶💚 Segredo só no cofre.');
+          addMsg('Isso parece segredo — não guardo na memória 👶💚 Segredo só no cofre.');
           return;
         }
         var normNote = note.toLowerCase().replace(/\s+/g, ' ');
         var exists = memories.some(function (x) { return String(x).toLowerCase().replace(/\s+/g, ' ') === normNote; });
-        if (note && !exists) { memories.push(note); memories = memories.slice(-100); saveMem(); }
-        addMsg(exists ? 'Isso eu já tinha guardado 👶💚: ' + note : 'Guardei na memória permanente deste aparelho 👶💚: ' + note);
+        if (exists) { addMsg('Isso eu já tinha guardado 👶💚: ' + note); return; }
+        if (!note) return;
+        memories.push(note); memories = memories.slice(-100);
+        /* recibo só depois que o aparelho confirma a gravação */
+        saveMem().then(function (ok) {
+          addMsg(ok ? 'Guardei na memória permanente deste aparelho 👶💚: ' + note
+                    : 'Não consegui confirmar a gravação neste aparelho ⚠️ Tenta de novo.');
+        });
         return;
       }
       if (/^\/memorias$/i.test(text)) {
@@ -153,9 +160,17 @@
       var data = JSON.parse(t);
       var list = Array.isArray(data) ? data : data.memories;
       if (!Array.isArray(list)) throw new Error('formato');
-      list.forEach(function (x) { if (typeof x === 'string' && memories.indexOf(x) < 0) memories.push(x.slice(0, 500)); });
-      memories = memories.slice(-100); saveMem();
-      out('Memória importada: ' + memories.length + ' item(ns) 👶💚');
+      var imported = 0, refused = 0;
+      list.forEach(function (x) {
+        if (typeof x !== 'string') return;
+        if (/senha|password|token|secret|chave\s*(privada|api)|api[_-]?key/i.test(x)) { refused++; return; }
+        if (memories.indexOf(x) < 0) { memories.push(x.slice(0, 500)); imported++; }
+      });
+      memories = memories.slice(-100);
+      saveMem().then(function (ok) {
+        out(ok ? 'Memória importada: ' + imported + ' novo(s), total ' + memories.length + (refused ? ', ' + refused + ' recusado(s) por parecer segredo' : '') + ' 👶💚'
+               : 'Não consegui confirmar a gravação neste aparelho ⚠️');
+      });
     }).catch(function () { out('Não consegui importar esse arquivo ⚠️'); });
   };
 
@@ -252,7 +267,7 @@
     }).observe(thread, { childList: true, subtree: true });
   }
   window.BABY_IA_REAL = { contextPrefix: function (text) {
-    if (!memOn || !memories.length) return '';
+    if (!window.BABY_LOGGED_IN || !memOn || !memories.length) return '';
     /* Memória relevante primeiro (inteligência v63): ranqueia pelo pedido
        atual em vez de despejar as últimas 10; sem relação, manda as recentes. */
     var picked = (window.BABY_RACIOCINIO && window.BABY_RACIOCINIO.rankMemories)
