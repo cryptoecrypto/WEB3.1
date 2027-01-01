@@ -31,7 +31,7 @@
   };
   var CACHE_KEY = "crypy-inventario-vivo-museus:v2";
   var CACHE_MS = 10 * 60 * 1000;
-  var EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var EXT = /\.(jpe?g|jfif|png|webp|gif|avif|bmp|tiff?|heic|heif)$/i; /* maiúsculas e minúsculas: .JPEG/.JPG/.PNG… */
 
   var style = document.createElement("style");
   style.textContent = "#crypy-arvore-vida-gallery{box-sizing:border-box;position:relative;z-index:50;padding:clamp(18px,4vw,42px);background:#020a05;color:#eafff3;border-top:1px solid #00ff4155;font-family:system-ui,sans-serif}#crypy-arvore-vida-gallery *{box-sizing:border-box}#crypy-arvore-vida-gallery .av-wrap{max-width:1400px;margin:auto}#crypy-arvore-vida-gallery h2{color:#00ff41;font-size:clamp(22px,4vw,34px);margin:0 0 8px}#crypy-arvore-vida-gallery .av-sub{color:#9bb9a2;margin:0 0 18px;font-size:13px}#crypy-arvore-vida-gallery .av-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}#crypy-arvore-vida-gallery button,#crypy-arvore-vida-gallery input{background:#07130b;color:#eafff3;border:1px solid #00ff4166;border-radius:9px;padding:10px 13px}#crypy-arvore-vida-gallery button{cursor:pointer}#crypy-arvore-vida-gallery button:disabled{opacity:.4;cursor:not-allowed}#crypy-arvore-vida-gallery input{flex:1;min-width:190px}#crypy-arvore-vida-gallery .av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#crypy-arvore-vida-gallery .av-card{min-width:0;background:#07130b;border:1px solid #00ff4138;border-radius:12px;overflow:hidden}#crypy-arvore-vida-gallery .av-card img{display:block;width:100%;height:clamp(130px,19vw,240px);object-fit:contain;background:#000}#crypy-arvore-vida-gallery .av-meta{padding:10px}#crypy-arvore-vida-gallery .av-name{font-size:12px;overflow-wrap:anywhere;color:#eafff3;margin:0 0 5px}#crypy-arvore-vida-gallery .av-state{font-size:10px;color:#00ff41;margin:0}#crypy-arvore-vida-gallery .av-count{font-size:12px;color:#a8c5ad;margin-left:auto}@media(max-width:900px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){#crypy-arvore-vida-gallery .av-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#crypy-arvore-vida-gallery .av-card img{height:155px}#crypy-arvore-vida-gallery .av-controls button{padding:9px 10px}}";
@@ -51,11 +51,11 @@
   var grid = section.querySelector("#av-grid"), count = section.querySelector("#av-count"),
       status = section.querySelector("#av-status"), search = section.querySelector("#av-search"),
       prev = section.querySelector("#av-prev"), next = section.querySelector("#av-next"),
-      shuffle = section.querySelector("#av-shuffle"), pause = section.querySelector("#av-pause");
+      shuffle = section.querySelector("#av-shuffle"), pause = section.querySelector("#av-pause"), allBtn = section.querySelector("#av-all");
 
   var cfg = PADRAO, albumBase = new URL(PADRAO.albumBase, window.location.href);
   var all = [], fileCount = 0, filtered = [], order = [], cursor = 0, paused = false, timer = null, cycle = 1;
-  var totalNaPasta = null, fonte = "catálogo", leitura = null;
+  var totalNaPasta = null, fonte = "catálogo", leitura = null, mostrarTodas = true;
 
   function shuffled(items) {
     var a = items.slice();
@@ -74,10 +74,10 @@
       var p = x.visual || {};
       return !q || normalizeSearch([x.file,x.id,x.tituloExibicao,p.orientacao,p.correspondencia?.rotulo].concat(p.textoDetectado || [],x.aliases || []).join(" ")).indexOf(q) >= 0;
     });
-    order = shuffled(filtered); cursor = 0; cycle = 1; render();
+    order = filtered.slice(); cursor = 0; cycle = 1; render();
   }
   function render() {
-    var pageSize = cfg.fotosPorPagina || 12;
+    var pageSize = mostrarTodas ? Math.max(order.length,1) : (cfg.fotosPorPagina || 12);
     var visible = order.slice(cursor, cursor + pageSize);
     grid.textContent = "";
     visible.forEach(function (item) {
@@ -131,13 +131,13 @@
       }
       card.append(img, meta); grid.appendChild(card);
     });
-    count.textContent = all.length + " fotos únicas · " + fileCount + " arquivos catalogados" +
+    count.textContent = all.length + " fotos reconhecidas · " + fileCount + " arquivos catalogados" +
       (totalNaPasta !== null ? " / " + totalNaPasta + " na pasta" : "") +
       " · " + filtered.length + " na busca · " +
       (filtered.length ? Math.min(cursor + 1, filtered.length) : 0) + "–" +
       Math.min(cursor + visible.length, filtered.length) + " · ciclo " + cycle;
     prev.disabled = cursor === 0;
-    next.disabled = filtered.length <= pageSize;
+    next.disabled = mostrarTodas || filtered.length <= pageSize; prev.disabled = mostrarTodas || cursor === 0;
     if (filtered.length && !status.dataset.fixo) {
       status.textContent = "Fonte: " + fonte + ". Exibição aleatória sem repetir o mesmo arquivo até percorrer o conjunto.";
     } else if (!filtered.length) {
@@ -154,6 +154,7 @@
   prev.addEventListener("click", function () { cursor = Math.max(0, cursor - (cfg.fotosPorPagina || 12)); render(); });
   next.addEventListener("click", advance);
   shuffle.addEventListener("click", function () { order = shuffled(filtered); cursor = 0; cycle++; render(); });
+  allBtn.addEventListener("click", function () { mostrarTodas = !mostrarTodas; cursor = 0; allBtn.textContent = mostrarTodas ? "12 por vez" : "Mostrar todas"; render(); });
   search.addEventListener("input", reset);
   pause.addEventListener("click", function () {
     paused = !paused;
@@ -324,12 +325,12 @@
         reset();
         status.dataset.fixo = "1";
         status.textContent = fileCount + " arquivos catalogados · " + colecao.length +
-          " fotos únicas · " + (fileCount - colecao.length) +
+          " fotos reconhecidas · " + (fileCount - colecao.length) +
           " cópias preservadas, sem repetição. " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.imagensAnalisadas +
           " imagens analisadas por pixels · " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.identificadas +
           " com referência ou correspondência confirmada · " + window.CRYPY_INVENTARIO_VIVO.leituraVisual.titulosDaGaleria +
           " com título da galeria. Fonte: " + fonte + ".";
-        if (!paused) timer = setInterval(advance, (cfg.rotacaoSegundos || 15) * 1000);
+        /* sem rotação automática: todas visíveis/alcançáveis (Sensei 2027-01-01) */
       });
     }).catch(function (error) {
       count.textContent = "Inventário indisponível";
