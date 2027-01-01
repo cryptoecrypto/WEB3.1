@@ -63,7 +63,7 @@
   var AVATAR_SRC = skinAtual().src;
 
   var css = ''
-    + '.crypy-natal-neve{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}'
+    + '.crypy-natal-neve{display:none!important;position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}'
     + '.crypy-natal-neve i{position:absolute;top:-4vh;color:#fff;opacity:.85;animation:crypyNeve linear infinite;text-shadow:0 0 6px #bfe9ff}'
     + '@keyframes crypyNeve{to{transform:translateY(112vh) translateX(4vw) rotate(320deg)}}'
     + '.crypy-natal-luzes{position:fixed;top:0;left:0;right:0;height:14px;pointer-events:none;z-index:9999;'
@@ -267,23 +267,10 @@
 
   function montar() {
     if (!document.body) return;
-    /* Sensei 2026-12-28: bolinhas/pisca-pisca do topo retiradas. Neve e resto ficam. */
-    if (!reduced && !saveData) {
-      var neve = document.createElement('div');
-      neve.className = 'crypy-natal-neve';
-      neve.setAttribute('aria-hidden', 'true');
-      var total = Math.min(28, Math.max(12, Math.round(window.innerWidth / 48)));
-      for (var i = 0; i < total; i++) {
-        var f = document.createElement('i');
-        f.textContent = i % 5 === 0 ? '❄' : '•';
-        f.style.left = (Math.random() * 100) + 'vw';
-        f.style.fontSize = (8 + Math.random() * 12) + 'px';
-        f.style.animationDuration = (7 + Math.random() * 8) + 's';
-        f.style.animationDelay = (-Math.random() * 12) + 's';
-        neve.appendChild(f);
-      }
-      document.body.appendChild(neve);
-    }
+    /* Sensei 2027-01-01: efeitos de neve removidos da tela.
+       Arquivo e skins preservados; nenhum floco e criado. */
+    var neveAntiga = document.querySelector('.crypy-natal-neve');
+    if (neveAntiga) neveAntiga.remove();
 
     document.addEventListener('visibilitychange', function () {
       document.body.classList.toggle('crypy-natal-oculto', document.hidden);
