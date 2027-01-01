@@ -3,8 +3,8 @@
   "title": "CRYPY — Árvore da Vida",
   "sourceDirectory": "web3.1/ALBUM-CRYPY-ARVORE-DA-VIDA/",
   "generatedAt": "2026-12-12",
-  "totalImages": 498,
-  "uniqueBinaryFiles": 498,
+  "totalImages": 503,
+  "uniqueBinaryFiles": 503,
   "duplicateEntries": 0,
   "policy": {
     "preserveOriginalFiles": true,
@@ -5763,6 +5763,61 @@
       "confidence": 0,
       "duplicateOf": null,
       "gitBlobSha": "3066b1fd66b684de1abbccf94b1a9f0686a89052"
+    },
+    {
+      "id": "arvore-vida-0499",
+      "file": "BEE.jpeg",
+      "src": "BEE.jpeg",
+      "format": "jpeg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "b598e0aabc0d30c78f9e1a7e877acbe116659c3d"
+    },
+    {
+      "id": "arvore-vida-0500",
+      "file": "baby crypnews.jpeg",
+      "src": "baby crypnews.jpeg",
+      "format": "jpeg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "30f4709c07ccb1010ee93a9ac747f4152d6d95f3"
+    },
+    {
+      "id": "arvore-vida-0501",
+      "file": "babybee.jpeg",
+      "src": "babybee.jpeg",
+      "format": "jpeg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "d997c1e23291453b6d627c01f331817a6ae04f04"
+    },
+    {
+      "id": "arvore-vida-0502",
+      "file": "vc sabia.jpeg",
+      "src": "vc sabia.jpeg",
+      "format": "jpeg",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "f197aeaab732745b96570863942ad883ad845a4d"
+    },
+    {
+      "id": "arvore-vida-0503",
+      "file": "nanoboots.jfif",
+      "src": "nanoboots.jfif",
+      "format": "jfif",
+      "status": "catalogado",
+      "visualIdentification": "pendente",
+      "confidence": 0,
+      "duplicateOf": null,
+      "gitBlobSha": "dac8592a646c2fb4870009ed345e8aa04d1182fc"
     }
   ],
   "inventarioVivo": "web3.1/INVENTARIO-VIVO/inventario-vivo.json",
