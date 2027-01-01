@@ -1301,7 +1301,7 @@ function mdToHtml(src) {
 
 async function api(path, data = {}) {
   if(!onlineNow())throw Object.assign(new Error('Rede offline'),{code:'BABY_CLIENT_OFFLINE'});
-  const headers = {'Content-Type':'application/json'};
+  const headers = {'Content-Type':'application/json','X-Crypy-Device':(()=>{try{let d=localStorage.getItem('crypy-device-id-v1');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('crypy-device-id-v1',d);}return d;}catch{return '';}})()};
   if (sid) headers['X-Portal-Session'] = sid;
   const res = await fetch(API + path, {method:'POST', credentials:'include', cache:'no-store', headers, body:JSON.stringify(data), signal:AbortSignal.timeout(60000)});
   const result = await res.json().catch(() => ({}));
