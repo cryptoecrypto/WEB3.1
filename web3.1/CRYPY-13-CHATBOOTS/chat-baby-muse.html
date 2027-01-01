@@ -709,17 +709,13 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           </details>
           <!-- Oculto para todos os usuários (Sensei, 01/01/2027): Feed Discover ativo por trás, só não aparece no MENU. Reverter = tirar o hidden. -->
           <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog" hidden>📰 Gerenciar feed</button>
-          <!-- Menu azul visível (Sensei, 01/01/2027): fotos geradas do CRYPY NEWS + notícias, espelhado/sincronizado. -->
-          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel">
-            <summary>🔵 MENU AZUL · 📸 Fotos CRYPY NEWS + 📰 Notícias <span aria-hidden="true">›</span></summary>
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): manter ativo, só não aparece no MENU. Reverter = tirar o hidden. -->
+          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
+            <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
               <p style="margin:4px 0;font-size:.92em;line-height:1.45">Feed estilo Discover <b>só de crypto</b>: cada matéria ganha <b>imagem própria gerada pela API do BABY</b> (Agnes) com o BABY apresentador na cena do tema — nunca a foto da notícia nem pessoa real. Fonte e link sempre no card. 👶💚</p>
               <label><input type="checkbox" id="discNews" checked> Notícias só de crypto</label>
               <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
-              <h4 style="margin:8px 0 2px">📸 Todas as fotos que eu gerei pro CRYPY NEWS</h4>
-              <p class="hint" id="discFotosStatus">Carregando galeria sincronizada…</p>
-              <div id="discFotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px"></div>
-              <h4 style="margin:10px 0 2px">📰 Notícias vivas (mesma fonte do CRYPY NEWS)</h4>
               <div id="discTop" class="disc-top"></div>
               <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
             </div>
@@ -764,7 +760,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
             </div>
           </details>
           <button id="babyOfficialMenu" type="button">🔊 Ouvir boas-vindas do BABY</button>
-          <button id="babyVoiceOriginalMenu" type="button">🔊 Ouvir voz da animação</button>
+          <button id="babyVoiceOriginalMenu" type="button">🔊 Ouvir referência oficial</button>
           <p class="baby-menu-section" aria-hidden="true">⚙️ Conta e configuração</p>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">⚙️ Configurações</button>
           <button id="babySaveDefaultMenu" type="button" style="background:#06351f;border:1px solid #55d98b;font-weight:900">⭐ Salvar configuração atual como padrão</button>
@@ -970,14 +966,14 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
                 </div>
                 <button type="button" id="babyVoiceReset">Restaurar tom</button>
                 <p class="hint">Tom ajustado com referência nas animações. A fala nova usa a voz local do aparelho; compare com o áudio original.</p>
-                <button type="button" id="babyVoiceOriginal">Ouvir áudio original do BABY</button>
+                <button type="button" id="babyVoiceOriginal">Ouvir referência oficial do BABY</button>
                 <details class="baby-voice-choices" id="babyOfficialVoices">
                   <summary>Falas oficiais do BABY</summary>
                   <div id="babyOfficialVoiceList" role="group" aria-label="Falas oficiais do BABY"></div>
                 </details>
                 <p class="hint">Voz clonada oficial do BABY é a voz padrão (13 falas pré-geradas e conferidas, clone oficial). O banco carrega uma vez e fica em cache no aparelho; sem economia de dados, as falas frequentes aquecem em segundo plano. Texto livre pede a voz clonada oficial ao motor (frase conhecida/cache toca o clone; frase nova entra na fila e sai na voz do aparelho como reserva nomeada, sem fingir clone). Emoji e link nunca são falados.</p>
                 <button type="button" id="babyVoicePreview">Testar a voz</button>
-                <label><input type="checkbox" id="babyVoiceAuto" checked> Falar respostas (voz clonada padrão, aparelho de reserva)</label>
+                <label><input type="checkbox" id="babyVoiceAuto" checked> Falar respostas (somente voz oficial do BABY)</label>
                 <button type="button" id="babyVoiceStop">Parar voz</button>
 
               </div>
@@ -1338,10 +1334,10 @@ function add(role, text, who, whoName, opts, phrase) {
   else bubble.textContent = text;
   const phraseSlug = phrase || (typeof opts!=='undefined' && (typeof opts==='string' ? opts : (opts && opts.phrase)));
   const officialPhrase = role==='assistant' && !personal ? officialPhraseFor(text, phraseSlug) : null;
-  if(role==='assistant'&&(voiceSupported||(officialPhrase&&referenceAudio))){
+  if(role==='assistant'&&referenceAudio){
     const listen=document.createElement('button');listen.type='button';listen.className='voice-read';listen.textContent='🔊 Ouvir';
     listen.setAttribute('aria-label', officialPhrase ? 'Ouvir fala oficial do BABY' : (personal ? 'Ouvir resposta da NANOBEE' : 'Ouvir resposta do BABY'));
-    listen.onclick=()=>personal?speakBabyTTS(text,row):speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
+    listen.onclick=()=>speakBaby(text,row,phraseSlug);bubble.appendChild(listen);
   }
   if (role === 'user' && String(text || '').trim()) {
     const reaction = document.createElement('span'); reaction.className = 'msg-reaction';
@@ -2573,35 +2569,14 @@ function officialVoiceUrl(slug,b64){
 /* Aquece o banco oficial em idle: uma vez por sessão, só com voz automática
    ligada, página visível e sem economia de dados. */
 let officialVoiceWarmed=false;
-function warmOfficialVoice(){
-  if(officialVoiceWarmed||document.hidden||!babyModeNow()) return;
-  const auto=$('babyVoiceAuto'); if(!auto||!auto.checked) return;
-  if(!onlineNow()||networkSnapshot().saveData) return;
-  officialVoiceWarmed=true;
-  loadOfficialVoiceData().then(data=>{ if(!data)return;
-    for(const slug of ['saudacao','pensando','consegui','lema']) if(data[slug]) officialVoiceUrl(slug,data[slug]);
-  }).catch(()=>{officialVoiceWarmed=false;});
-}
+function warmOfficialVoice(){ /* Banco anterior preservado, não utilizado. */ }
 function playOfficialVoice(slug, row = null, onEnded = null, quiet = false) {
   const item = BABY_OFFICIAL_VOICE[slug];
   if (!item) return false;
-  if (!referenceAudio) { if (!quiet) voiceStatus('Reprodução de áudio indisponível neste navegador.'); return false; }
-  stopBabyMic(); stopBabyVoice(); const run = voiceRun;
-  let fellBack = false;
-  const fallback = () => {
-    if (fellBack || run !== voiceRun) return; fellBack = true; animateVoice(false);
-    /* arquivo ainda não publicado/sem rede: a frase sai na voz do aparelho */
-    if (!speakBabyTTS(item.text, row) && !quiet) voiceStatus('Não foi possível reproduzir a fala oficial. Toque novamente para tentar.');
-  };
-  loadOfficialVoiceData().then(data=>{
-    if(run!==voiceRun) return;
-    const b64=data&&data[slug]; if(!b64){fallback();return;}
-    referenceAudio.loop=false; referenceAudio.pause(); try{referenceAudio.currentTime=0;}catch{} referenceAudio.src=officialVoiceUrl(slug,b64); /* voz oficial clonada: uma vez, nunca em loop */
-    referenceAudio.play().catch(err=>{ if(run!==voiceRun)return; if(err&&err.name==='NotAllowedError'){animateVoice(false); if(!quiet)voiceStatus('Toque em Ouvir para liberar o áudio.'); return;} fallback(); });
-  }).catch(()=>{ if(run===voiceRun) fallback(); });
-  referenceAudio.onplaying = () => { if (run === voiceRun) { if(row && !busy && motionState==='idle') setChatMotion('reply',6000); animateVoice(true,row); voiceStatus('Voz oficial do BABY: ' + item.label + '.'); } };
-  referenceAudio.onended = () => { if (run === voiceRun) { animateVoice(false); if(!busy && motionState==='reply') setChatMotion('idle'); voiceStatus('Voz oficial concluída.'); if (onEnded) onEnded(); } };
-  referenceAudio.onerror = fallback;
+  if (!window.BABY_VOZ_MOTOR) { if(!quiet) voiceStatus('Motor oficial indisponível.'); return false; }
+  stopBabyMic(); stopBabyVoice();
+  const run=voiceRun;
+  window.BABY_VOZ_MOTOR.speak(item.text,row).finally(()=>{if(run===voiceRun&&onEnded)onEnded();});
   return true;
 }
 /* Fala de estado automática: só com "Falar respostas" ligado (desligar a
@@ -2672,28 +2647,25 @@ function stopBabyVoice(showStatus = false) {
   else voiceStatus('');
 }
 async function playBabyReference() {
-  if (!referenceAudio) {voiceStatus('Reprodução de áudio indisponível neste navegador.');return false;}
+  if (!referenceAudio) {voiceStatus('Áudio indisponível neste navegador.');return false;}
   stopBabyMic(); stopBabyVoice(); const run=voiceRun;
-  voiceStatus('Preparando áudio original…');
+  voiceStatus('Preparando referência oficial…');
   try {
-    if (!referenceSource) {
-      const response=await fetch('baby-voice/apresentando.json',{credentials:'same-origin',cache:'force-cache'});
-      if(!response.ok)throw Error('Referência indisponível.');
-      const asset=await response.json();
-      if(asset.mime!=='audio/mpeg'||typeof asset.base64!=='string'||asset.base64.length>150000||!(/^[A-Za-z0-9+/]+={0,2}$/).test(asset.base64))throw Error('Referência inválida.');
-      referenceSource='data:audio/mpeg;base64,'+asset.base64;
-    }
+    const headers={}; const sid=localStorage.getItem('crypy-baby-session-v1'); if(sid)headers['X-Portal-Session']=sid;
+    const response=await fetch('https://crypy-baby-reserve.onrender.com/api/voice/baby/reference',{credentials:'include',headers,cache:'no-store'});
+    if(!response.ok)throw Error('Referência indisponível');
+    const bytes=await response.arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash!=='4225a524de44a10e3bf0244f6c16c21b2a945a3bc954d7de50f69cbf38cf3df8')throw Error('Referência divergente');
     if(run!==voiceRun)return false;
-    if(referenceAudio.src!==referenceSource)referenceAudio.src=referenceSource;
-    referenceAudio.onplaying=()=>{if(run===voiceRun){animateVoice(true);voiceStatus('Áudio original da animação BABY.');}};
-    referenceAudio.onended=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Áudio original concluído.');}};
-    referenceAudio.onerror=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Não foi possível reproduzir a referência.');}};
-    await referenceAudio.play();
-    return run===voiceRun;
-  } catch {
-    if(run===voiceRun){animateVoice(false);voiceStatus('Não foi possível reproduzir o áudio original. Toque novamente para tentar.');}
-    return false;
-  }
+    if(referenceSource)URL.revokeObjectURL(referenceSource);
+    referenceSource=URL.createObjectURL(new Blob([bytes],{type:'audio/mp4'}));
+    referenceAudio.loop=false; referenceAudio.src=referenceSource;
+    referenceAudio.onplaying=()=>{if(run===voiceRun){animateVoice(true);voiceStatus('Referência oficial imutável do BABY.');}};
+    referenceAudio.onended=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Referência concluída.');}};
+    referenceAudio.onerror=()=>{if(run===voiceRun){animateVoice(false);voiceStatus('Referência indisponível.');}};
+    await referenceAudio.play(); return true;
+  } catch(err){if(run===voiceRun)voiceStatus('Referência oficial indisponível; entre na conta ou tente novamente.');return false;}
 }
 function babyVoiceChunks(text) {
   /* Sensei, 2026-12-19: a voz não fala nome de emoji — emoji só na escrita */
@@ -2715,36 +2687,13 @@ function babyVoiceChunks(text) {
   return chunks;
 }
 function speakBaby(text,row=null,phrase=null) {
-  text = semSenseiNoFinal(text);
-  const slug = officialPhraseFor(text, phrase);
-  if (slug && referenceAudio) return playOfficialVoice(slug, row);
-  /* Motor de voz clonada oficial (Sensei, 2026-12-21): texto livre pede o
-     clone ao backend; frase nova sai na voz do aparelho como reserva
-     nomeada. Sem o módulo carregado, cai no comportamento anterior. */
-  if (window.BABY_VOZ_MOTOR) { window.BABY_VOZ_MOTOR.speak(text,row); return true; }
-  return speakBabyTTS(text,row);
+  text=semSenseiNoFinal(text);
+  if(!window.BABY_VOZ_MOTOR){voiceStatus('Motor oficial indisponível. Nenhuma voz substituta será utilizada.');return false;}
+  stopBabyMic(); stopBabyVoice();
+  window.BABY_VOZ_MOTOR.speak(text,row); return true;
 }
 function speakBabyTTS(text,row=null,onEnded=null,statusLabel=null) {
-  text = semSenseiNoFinal(text);
-  stopBabyVoice();
-  if (!voiceSupported) { voiceStatus('Este navegador não oferece voz.'); return false; }
-  const selectedVoice = localPortugueseVoice(); /* sem voz listada, fala com lang pt-BR do aparelho */
-  const chunks = babyVoiceChunks(text); if (!chunks.length) { if (onEnded) onEnded(); return false; }
-  const run = voiceRun, profile = voiceProfile();
-  function play(i) {
-    if (run !== voiceRun) return;
-    if (i >= chunks.length) { currentUtterance=null; animateVoice(false); voiceStatus(statusLabel || 'Reprodução concluída.'); if (onEnded) onEnded(); return; }
-    const u = new window.SpeechSynthesisUtterance(chunks[i]);
-    if (selectedVoice) u.voice = selectedVoice; u.lang = selectedVoice ? selectedVoice.lang : 'pt-BR';
-    u.pitch = Math.min(2, Math.max(0.5, profile.pitch + validBabyTone($('babyVoicePitch').value)/100)); u.rate = profile.rate; u.volume = 1;
-    currentUtterance = u;
-    u.onstart = () => { if (run === voiceRun) { if (row && !busy && motionState==='idle') setChatMotion('reply',5000); animateVoice(true,row); voiceStatus(statusLabel || 'Reproduzindo voz…'); } };
-    u.onend = () => { if (run === voiceRun) play(i+1); };
-    u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); if (onEnded) onEnded(); } };
-    try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); if (onEnded) onEnded(); } }
-  }
-  try { babySynth.resume(); } catch {}
-  voiceStatus(statusLabel || 'Preparando a voz…'); play(0); return true;
+  return speakBaby(text,row);
 }
 /* Sensei 01/01/2027: a voz do aparelho parou. Causa: este script inteiro
    roda numa IIFE e speakBabyTTS/voiceStatus/animateVoice/playOfficialVoice
@@ -2803,18 +2752,14 @@ for(const b of voiceChoiceButtons){
 }
 renderBabyVoiceChoices();
 
-if (!voiceSupported) {
-  for (const id of ['babyVoiceProfile','babyVoicePreview','babyVoiceAuto','babyVoicePitch','babyVoiceReset']) $(id).disabled = true;
-  voiceStatus('Voz indisponível neste navegador.');
-}
+for (const id of ['babyVoiceProfile','babyVoicePitch','babyVoiceReset','babyFineVoice']) { const el=$(id); if(el){el.disabled=true;el.title='Identidade vocal oficial imutável';} }
+for(const button of voiceChoiceButtons){button.disabled=true;button.title='Identidade vocal oficial imutável';}
 /* v81: desbloqueia a voz no primeiro toque (autoplay do navegador):
    assim que o BABY responde, ele fala sozinho sem tocar Ouvir. */
 let babyVoiceUnlocked=false;
 function unlockBabyVoice(){
   if(babyVoiceUnlocked) return; babyVoiceUnlocked=true;
-  try{ if(voiceSupported){ babySynth.resume();
-    const u=new window.SpeechSynthesisUtterance(' '); u.volume=0; u.lang='pt-BR';
-    babySynth.speak(u); } }catch{}
+  // Nenhum áudio TTS do dispositivo.
   try{ if(referenceAudio){ referenceAudio.muted=true;
     const p=referenceAudio.play(); if(p&&p.catch)p.catch(()=>{});
     setTimeout(()=>{ try{referenceAudio.pause();referenceAudio.currentTime=0;}catch{} referenceAudio.muted=false; },60); } }catch{}
@@ -4769,7 +4714,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-raciocinio.js?v=20261221-v63-inteligencia" defer></script>
-<script src="../assets/js/baby-voz-motor.js?v=20270101-voz-aparelho-padrao" defer></script>
+<script src="../assets/js/baby-voz-motor.js?v=20270101-voz-oficial-imutavel" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>
 <script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
 
@@ -5342,25 +5287,6 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
   const ago=iso=>{const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));return m<60?m+' min':Math.round(m/60)+' h'};
   /* Só crypto (Sensei, 01/01/2027): sem clima/placar/notícia geral. */
   let loaded=false;
-  /* Galeria espelhada/sincronizada: recarrega o manifesto de fotos sem cache
-     a cada abertura (foto nova do post diário entra sozinha) e junta as artes
-     geradas por matéria já no aparelho (crypy-feed-art-v1). */
-  function renderFotos(){
-    const box=$('discFotos'); if(!box)return;
-    const fotos=Array.isArray(window.CRYPY_NEWS_FOTOS)?window.CRYPY_NEWS_FOTOS:[];
-    let artes=[]; try{const c=JSON.parse(localStorage.getItem('crypy-feed-art-v1')||'{}');
-      artes=Object.values(c).filter(u=>typeof u==='string'&&/^https:\/\//.test(u)).map(u=>({data:'arte da matéria',src:u}));}catch(e){}
-    const todas=fotos.concat(artes);
-    box.innerHTML=todas.map(f=>'<figure style="margin:0"><a href="'+esc(f.src)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(f.src)+'" alt="BABY apresentador CRYPY NEWS '+esc(f.data)+'" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid #2f6fd6"></a><figcaption class="hint" style="text-align:center">'+esc(f.data)+'</figcaption></figure>').join('')||'<p class="hint">Nenhuma foto sincronizada ainda.</p>';
-    $('discFotosStatus').textContent=todas.length+' fotos sincronizadas com o CRYPY NEWS/post diário 👶💚 Toca pra ampliar.';
-  }
-  function loadFotos(){
-    const old=document.getElementById('crypyNewsFotosScript'); if(old)old.remove();
-    const sc=document.createElement('script'); sc.id='crypyNewsFotosScript';
-    sc.src='./crypy-news-fotos.js?v='+Date.now();
-    sc.onload=renderFotos; sc.onerror=()=>{const s=$('discFotosStatus'); if(s)s.textContent='Galeria não carregou agora — tenta atualizar.'};
-    document.head.appendChild(sc);
-  }
   async function priceChips(){
     try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=brl,usd&include_24hr_change=true',{signal:AbortSignal.timeout(10000)});
       const d=await r.json();
@@ -5390,8 +5316,8 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     else $('discCards').innerHTML='';
     loaded=true;
   }
-  panel.addEventListener('toggle',()=>{if(panel.open){loadFotos(); if(!loaded)load()}});
-  $('discRefresh').addEventListener('click',()=>{loadFotos(); load()});
+  panel.addEventListener('toggle',()=>{if(panel.open&&!loaded)load()});
+  $('discRefresh').addEventListener('click',load);
 })();
 </script>
 </body>

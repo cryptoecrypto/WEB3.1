@@ -5,8 +5,7 @@
    Contrato do backend (HD-MATRIZ, baby-voice.js):
      POST /api/voice/baby {text} (sessão logada, credentials include)
        200 ready  -> banco oficial (slug) ou cache (audioPath MP3 logado)
-       202 queued -> frase nova na fila do worker; reserva NOMEADA =
-                     voz do aparelho, nunca fingindo clone ao vivo.
+       202 queued -> frase nova na fila do worker; resposta escrita, sem voz substituta.
    Regras: máx. 280 caracteres por frase (resposta longa é quebrada em
    frases), emoji/link/markdown/código não são falados, texto com cara de
    segredo é recusado no cliente antes de qualquer fetch, áudio nunca em
@@ -24,6 +23,7 @@
 })(typeof window !== 'undefined' ? window : null, function () {
   'use strict';
 
+  var VOICE_ID = 'baby-flash-voz-oficial-20270101-v1', REFERENCE_SHA = '4225a524de44a10e3bf0244f6c16c21b2a945a3bc954d7de50f69cbf38cf3df8';
   var MAX_TEXT = 280;          /* mesmo limite do backend */
   var MAX_CLONE_CHUNKS = 8;    /* teto de pedidos ao motor por resposta */
   var FETCH_TIMEOUT_MS = 15000;
@@ -34,10 +34,10 @@
   var AUDIO_PATH = /^\/api\/voice\/baby\/audio\/[a-f0-9]{32}\.mp3$/;
   var SLUG = /^[a-z][a-z-]{1,40}$/;
 
-  var LABEL_CLONE = 'Voz clonada oficial do BABY.';
-  var LABEL_QUEUED = 'Voz do aparelho (reserva nomeada): frase nova entrou na fila do clone oficial; da próxima vez ela sai na voz do BABY.';
-  var LABEL_OFFLINE = 'Voz do aparelho (reserva nomeada): motor de voz indisponível agora, sem fingir clone.';
-  var LABEL_LOGIN = 'Voz do aparelho (reserva nomeada): o clone pede sessão logada.';
+  var LABEL_CLONE = 'Voz oficial imutável do BABY.';
+  var LABEL_QUEUED = 'Voz oficial em preparação. Resposta escrita preservada; toque em Ouvir novamente mais tarde.';
+  var LABEL_OFFLINE = 'Voz oficial indisponível. Nenhuma voz substituta será utilizada.';
+  var LABEL_LOGIN = 'Entre na conta para ouvir a voz oficial do BABY.';
   var LABEL_SECRET = 'Não falo nem enfileiro texto com cara de segredo. Segredo só no cofre, Sensei.';
   var LABEL_BLOCKED = 'Toque em Ouvir para liberar o áudio da voz clonada.';
 
@@ -108,13 +108,14 @@
     var run = 0;                 /* token da fala atual: parar/trocar invalida o resto */
     var activeKey = null;        /* texto normalizado falando agora (anti-duplicado) */
     var lastKey = null, lastAt = 0;
-    var currentAudio = null;
+    var currentAudio = null, cancelAudio = null;
     var suppressStop = false;    /* janela síncrona em que o fallback chama stopBabyVoice */
 
     function stop() {
       if (suppressStop) return false;
       run++;
       activeKey = null;
+      if (cancelAudio) { var cancel = cancelAudio; cancelAudio = null; cancel(); }
       if (currentAudio) {
         currentAudio.onended = currentAudio.onerror = null;
         try { currentAudio.pause(); } catch (e) {}
@@ -131,19 +132,8 @@
     }
 
     function speakFallback(chunk, row, myRun, label) {
-      return new Promise(function (resolve) {
-        if (myRun !== run) return resolve('cancelled');
-        var done = false;
-        var finish = function (result) { if (!done) { done = true; resolve(result); } };
-        var started = false;
-        try {
-          started = withSuppressedStop(function () {
-            return fallbackSpeak(chunk, row, function () { finish('fallback'); }, label);
-          });
-        } catch (e) { started = false; }
-        if (!started) { status(label); return finish('fallback-unavailable'); }
-        status(label); /* reserva nomeada na tela, sem fingir clone */
-      });
+      if (myRun !== run) return Promise.resolve('cancelled');
+      status(label); return Promise.resolve('official-unavailable');
     }
 
     function sessionHeaders(extra) {
@@ -169,11 +159,12 @@
             var settled = false;
             var finish = function (result) {
               if (settled) return; settled = true;
-              if (currentAudio === audio) currentAudio = null;
+              if (currentAudio === audio) { currentAudio = null; cancelAudio = null; }
               revokeObjectURL(url);
               if (myRun === run) animate(false);
               resolve(result);
             };
+            cancelAudio = function () { try { audio.pause(); } catch(e) {} finish('cancelled'); };
             audio.onplaying = function () { if (myRun === run) { animate(true, row); status(LABEL_CLONE); } };
             audio.onended = function () { finish('clone'); };
             audio.onerror = function () { finish('audio-error'); };
@@ -200,7 +191,7 @@
         credentials: 'include',
         cache: 'no-store',
         headers: sessionHeaders({ 'content-type': 'application/json' }),
-        body: JSON.stringify({ text: chunk }),
+        body: JSON.stringify({ text: chunk, voiceId: VOICE_ID }),
         signal: signal
       }).then(function (res) {
         return Promise.resolve(res && res.json ? res.json().catch(function () { return null; }) : null)
@@ -211,14 +202,10 @@
         if (res && (res.status === 401 || res.status === 403)) {
           return speakFallback(chunk, row, myRun, LABEL_LOGIN);
         }
-        if (data.status === 'ready' && data.source === 'banco-oficial' && SLUG.test(data.slug || '') && officialSpeak) {
-          var ok = false;
-          try { ok = withSuppressedStop(function () { return officialSpeak(data.slug, row); }); } catch (e) { ok = false; }
-          return ok ? 'official' : speakFallback(chunk, row, myRun, LABEL_OFFLINE);
-        }
+        if (data.voiceId !== VOICE_ID || data.referenceSha256 !== REFERENCE_SHA) return speakFallback(chunk, row, myRun, LABEL_OFFLINE);
         if (data.status === 'ready' && AUDIO_PATH.test(data.audioPath || '') && AudioCtor) {
           return playCloneAudio(data.audioPath, row, myRun).then(function (result) {
-            if (result === 'blocked') return speakFallback(chunk, row, myRun, LABEL_OFFLINE); /* autoplay barrou o clone: aparelho fala, sem silêncio */
+            if (result === 'blocked') { status(LABEL_BLOCKED); return 'blocked'; }
             if (result === 'audio-error') return speakFallback(chunk, row, myRun, LABEL_OFFLINE);
             return result;
           });
@@ -238,6 +225,7 @@
        sempre (playOfficialVoice) antes de chegar aqui. */
     function speak(text, row) {
       var chunks = chunkVoiceText(text);
+      if (isSecretLike(cleanVoiceText(text))) { status(LABEL_SECRET); return Promise.resolve(['secret-refused']); }
       if (!chunks.length) return Promise.resolve('empty');
       var key = chunks.join(' ').toLowerCase();
       var at = now();
@@ -297,7 +285,7 @@
       officialSpeak: function (slug, row) {
         return typeof root.playOfficialVoice === 'function' ? root.playOfficialVoice(slug, row) : false;
       },
-      status: function (text) { if (typeof root.voiceStatus === 'function') root.voiceStatus(text); },
+      status: function (text) { if (typeof root.voiceStatus === 'function') root.voiceStatus(text); else { var el = root.document.getElementById('babyOfficialVoiceStatus'); if (!el) { el = root.document.createElement('p'); el.id = 'babyOfficialVoiceStatus'; el.setAttribute('role','status'); root.document.body.appendChild(el); } el.textContent=text; } },
       animate: function (on, row) { if (typeof root.animateVoice === 'function') root.animateVoice(on, row); }
     });
   }
@@ -309,6 +297,8 @@
     chunkVoiceText: chunkVoiceText,
     isSecretLike: isSecretLike,
     MAX_TEXT: MAX_TEXT,
+    VOICE_ID: VOICE_ID,
+    REFERENCE_SHA256: REFERENCE_SHA,
     LABELS: { clone: LABEL_CLONE, queued: LABEL_QUEUED, offline: LABEL_OFFLINE, login: LABEL_LOGIN, secret: LABEL_SECRET, blocked: LABEL_BLOCKED }
   };
 });

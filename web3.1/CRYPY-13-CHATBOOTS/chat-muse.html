@@ -58,6 +58,11 @@ button:disabled{opacity:.45;cursor:default}
 [hidden]{display:none!important}
 @media(max-width:520px){main{padding:18px 12px}.bubble{max-width:94%}.composer-wrap{padding-left:10px;padding-right:10px}.who .motto{display:none}}
 </style>
+<script src="/web3.1/assets/js/baby-voz-motor.js?v=20270101-voz-oficial-imutavel" defer></script>
+
+<script>
+window.BABY_addOfficialListen=function(el,text){var b=document.createElement('button'); b.type='button';b.textContent='🔊 Ouvir BABY';b.style.cssText='display:block;margin-top:8px;cursor:pointer'; b.onclick=function(){if(window.BABY_VOZ_MOTOR)window.BABY_VOZ_MOTOR.speak(text);};el.appendChild(b);};
+</script>
 </head>
 <body>
 <div class="app">
@@ -115,6 +120,7 @@ function add(role,text){
   const img=document.createElement('img');img.className='msg-avatar';img.src=BABY_IMG;img.alt='BABY';row.appendChild(img);
  }
  const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;
+ if(role==='assistant'||role==='baby')window.BABY_addOfficialListen(bubble,text);
  row.appendChild(bubble);$('thread').appendChild(row);$('main').scrollTop=$('main').scrollHeight;return row;
 }
 function showTyping(){
