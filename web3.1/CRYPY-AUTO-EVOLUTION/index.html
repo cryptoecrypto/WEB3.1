@@ -21,6 +21,7 @@
 <p>O AUTO EVOLUTION confere sozinho ao abrir: backend de notícias, manifestos de fotos/vídeos e destinos da colmeia. Falha leve ele tenta corrigir na hora (nova tentativa sem cache) e testa de novo. O que não der pra corrigir sozinho entra na <b>fila de correções</b> abaixo — o Sensei só é chamado no cartão de publicação ou numa decisão dele. Nada é apagado, nenhum segredo é lido.</p>
 <p><button id="saude-rodar" type="button">🩺 Rodar checks agora</button> <button id="saude-copiar" type="button">📋 Copiar relatório</button></p>
 <div id="saude-resultado">Checks rodando…</div>
+<h3>🔗 Links da colmeia — varrer e reparar</h3><p>Varre todos os links desta página e os destinos das redes. Link interno quebrado com destino real conhecido ele <b>repara na hora</b> (reescreve o endereço e testa de novo). Link sem destino real <b>não é inventado</b>: entra na fila nomeado, aguardando decisão do Sensei.</p><p><button id="links-rodar" type="button">🔗 Varrer links agora</button></p><div id="links-resultado">Varredura de links rodando…</div>
 <h3>🧾 Fila de correções</h3><div id="saude-fila">Fila vazia. 👶💚</div>
 <p><small>Relatório e fila ficam salvos neste aparelho (localStorage) e acompanham a auditoria de 2h e a calibração BABY × BABY.</small></p></section>
 <section><h2>📰 Notícias em tempo real</h2><div id="noticias"></div></section>
@@ -79,6 +80,63 @@ document.getElementById('saude-copiar').addEventListener('click',function(){
  if(navigator.clipboard&&rel)navigator.clipboard.writeText(rel);
  document.getElementById('saude-resultado').insertAdjacentHTML('beforeend','<p>📋 Relatório copiado.</p>');
 });
-mostrarFila();rodar();
+
+/* 🔗 Links: varrer destinos → reparar interno real → fila sem destino. */
+var REPAROS=[
+ [/\/SOCIAL\/03-CRYPY-SHOTS\/?$/,'SOCIAL/03-CRYPY-SHOTS/01-feed-para-voce.html'],
+ [/\/home\.html$/,'']
+];
+function reparar(url){
+ for(var i=0;i<REPAROS.length;i++){if(REPAROS[i][0].test(url.pathname)){
+  var destino=REPAROS[i][1]?base+REPAROS[i][1]:'/';
+  return new URL(destino,location.origin);}}
+ return null;
+}
+function testar(url){return fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){
+ if(r.ok)return true;
+ return fetch(url,{method:'GET',cache:'no-store'}).then(function(r2){return r2.ok});
+}).catch(function(){return false})}
+function varrerLinks(){
+ var box=document.getElementById('links-resultado');box.textContent='Varredura de links rodando…';
+ var vistos={},alvos=[];
+ document.querySelectorAll('a[href]').forEach(function(a){
+  var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(e){return}
+  if(u.origin!==location.origin||u.protocol.indexOf('http')!==0)return;
+  var chave=u.pathname;
+  if(!vistos[chave]){vistos[chave]=[];alvos.push(u)}
+  vistos[chave].push(a);
+ });
+ (window.CRYPY_REDES_SYNC?CRYPY_REDES_SYNC.destinos:[]).forEach(function(d){
+  var u=new URL(d[1],location.href);
+  if(!vistos[u.pathname]){vistos[u.pathname]=[];alvos.push(u)}
+ });
+ var ok=0,reparados=[],filaLinks=[];
+ return alvos.reduce(function(p,u){return p.then(function(){
+  return testar(u.href).then(function(bom){
+   if(bom){ok++;fechar('link:'+u.pathname);return}
+   var novo=reparar(u);
+   if(novo&&novo.pathname!==u.pathname){
+    return testar(novo.href).then(function(bom2){
+     if(bom2){ok++;reparados.push(u.pathname+' → '+novo.pathname);
+      (vistos[u.pathname]||[]).forEach(function(a){a.href=novo.href});
+      fechar('link:'+u.pathname);
+     }else{filaLinks.push(u.pathname);
+      enfileirar({id:'link:'+u.pathname,titulo:'Link sem destino real',detalhe:u.pathname+' não responde e o reparo conhecido também não',proximo:'decisão do Sensei: qual é o destino certo (não inventar)'})}
+    });
+   }
+   filaLinks.push(u.pathname);
+   enfileirar({id:'link:'+u.pathname,titulo:'Link sem destino real',detalhe:u.pathname+' não responde',proximo:'decisão do Sensei: qual é o destino certo (não inventar)'});
+  });
+ })},Promise.resolve()).then(function(){
+  var linhas=['🔗 '+ok+'/'+alvos.length+' links internos respondendo.'];
+  reparados.forEach(function(r){linhas.push('🛠️ Reparado: '+r)});
+  filaLinks.forEach(function(f){linhas.push('⚠️ Na fila (sem destino real): '+f)});
+  if(!filaLinks.length)linhas.push('✅ Nenhum link quebrado sem destino.');
+  box.innerHTML=linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join('');
+  mostrarFila();return linhas.join('\n');
+ });
+}
+document.getElementById('links-rodar').addEventListener('click',varrerLinks);
+mostrarFila();rodar();varrerLinks();
 })();
 </script></body></html>
