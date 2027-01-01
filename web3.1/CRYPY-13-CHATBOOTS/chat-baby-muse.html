@@ -749,6 +749,9 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <h4 style="margin:8px 0 2px">📸 Todas as fotos que eu gerei pro CRYPY NEWS</h4>
               <p class="hint" id="discFotosStatus">Carregando galeria sincronizada…</p>
               <div id="discFotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px"></div>
+              <h4 style="margin:10px 0 2px">🎬 CRYPY-SHOTS · vídeos BABY FLASH</h4>
+              <p class="hint" id="discVideosStatus">Carregando vídeos sincronizados…</p>
+              <div id="discVideos" style="display:grid;gap:8px"></div>
               <h4 style="margin:10px 0 2px">📰 Notícias vivas (mesma fonte do CRYPY NEWS)</h4>
               <div id="discTop" class="disc-top"></div>
               <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
@@ -5469,8 +5472,27 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     else $('discCards').innerHTML='';
     loaded=true;
   }
-  panel.addEventListener('toggle',()=>{if(panel.open){loadFotos(); if(!loaded)load()}});
-  $('discRefresh').addEventListener('click',()=>{loadFotos(); load()});
+  
+  function renderVideos(){
+    const box=$('discVideos'); if(!box)return;
+    const vids=Array.isArray(window.CRYPY_SHOTS_VIDEOS)?window.CRYPY_SHOTS_VIDEOS:[];
+    const st=$('discVideosStatus');
+    if(!vids.length){if(st)st.textContent='Nenhum vídeo publicado ainda — o próximo FLASH entra aqui sozinho.';box.innerHTML='';return;}
+    if(st)st.textContent=vids.length+' vídeo(s) sincronizado(s) com CRYPY-SHOTS/redes 👶💚 Fundo muda conforme a notícia, voz sincronizada.';
+    box.innerHTML=vids.map(v=>'<div style="border:1px solid #2f6fd6;border-radius:12px;padding:8px;display:grid;gap:6px">'
+      +(v.poster?'<img src="'+esc(v.poster)+'" alt="BABY apresentador" style="width:100%;border-radius:8px" loading="lazy">':'')
+      +'<b>🎙️ '+esc(v.titulo||'BABY FLASH')+'</b><span class="hint">'+esc(v.data||'')+' · fundo: '+esc(v.fundo||'estúdio CRYPY NEWS')+'</span>'
+      +(v.url?'<a href="'+esc(v.url)+'" target="_blank" rel="noopener" style="font-weight:900">▶ Assistir</a>':'<span class="hint">Vídeo gerado, aguardando publicação na rede — sem link inventado.</span>')
+      +'</div>').join('');
+  }
+  function loadVideos(){
+    const sc=document.createElement('script');
+    sc.src='./crypy-shots-videos.js?v='+Date.now();
+    sc.onload=renderVideos; sc.onerror=()=>{const s=$('discVideosStatus'); if(s)s.textContent='Vídeos não carregaram agora — tenta atualizar.'};
+    document.head.appendChild(sc);
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open){loadFotos(); loadVideos(); if(!loaded)load()}});
+  $('discRefresh').addEventListener('click',()=>{loadFotos(); loadVideos(); load()});
 })();
 </script>
 </body>
