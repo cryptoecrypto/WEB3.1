@@ -218,7 +218,7 @@
         }
         if (data.status === 'ready' && AUDIO_PATH.test(data.audioPath || '') && AudioCtor) {
           return playCloneAudio(data.audioPath, row, myRun).then(function (result) {
-            if (result === 'blocked') { status(LABEL_BLOCKED); animate(false); return 'blocked'; }
+            if (result === 'blocked') return speakFallback(chunk, row, myRun, LABEL_OFFLINE); /* autoplay barrou o clone: aparelho fala, sem silêncio */
             if (result === 'audio-error') return speakFallback(chunk, row, myRun, LABEL_OFFLINE);
             return result;
           });
