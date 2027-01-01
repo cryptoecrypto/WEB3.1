@@ -10,7 +10,8 @@ window.CRYPY_REDES_SYNC={
  destinos:[
   ['🐝 CRYPY-SOCIAL',base+'SOCIAL/redes-sincronizadas.html'],
   ['👥 CRYPYKUT',base+'SOCIAL/01-CRYPYKUT/SOCIAL-CRYPYKUT/CRYPYKUT.1-INICIO.html'],
-  ['🎬 CRYPY-SHOTS',base+'SOCIAL/03-CRYPY-SHOTS/'],
+  ['🎬 CRYPY-SHOTS',base+'SOCIAL/03-CRYPY-SHOTS/01-feed-para-voce.html'],
+  ['🔗 CRYPY-CONECT',base+'SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html'],
   ['📰 CRYPY NEWS',base+'CRYPY-NEWS/NOTICIAS-AO-VIVO.html'],
   ['🎓 CRYPY ACADEMY',base+'CRYPY-ACADEMY/academia.html'],
   ['🧬 CRYPY AUTO EVOLUTION',base+'CRYPY-AUTO-EVOLUTION/'],
