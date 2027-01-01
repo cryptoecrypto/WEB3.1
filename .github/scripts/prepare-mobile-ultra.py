@@ -862,8 +862,21 @@ def apply(root):
     def zero_bridge(s):
         s = swap(s, ' let previewTries=0;const previewTimer=root.setInterval?.(',
             ' let previewTries=0;const previewTimer=root.document?.getElementById("crypy-zero-effects-v1")?null:root.setInterval?.(')
-        s = swap(s, ' if(isHome())void loadAlbum();\n if(isHome()){',
-            ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1"))void loadAlbum();\n if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1")){')
+        # Support both the original bridge and the live-album bridge. Each
+        # variant must match exactly; never silently leave decorative loops on.
+        old_album = ' if(isHome())void loadAlbum();\n if(isHome()){'
+        live_album = ' if(isHome()){\n  void loadAlbum();'
+        guarded_home = ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1")){'
+        if s.count(old_album) == 1:
+            s = swap(s, old_album,
+                ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1"))void loadAlbum();\n' + guarded_home)
+        elif s.count(live_album) == 1:
+            s = swap(s, live_album, guarded_home + '\n  void loadAlbum();')
+            projector = ' if(isHome()){\n  const script=root.document.createElement("script");\n  script.src=new URL("nano-hologram-pro.js'
+            s = swap(s, projector,
+                guarded_home + '\n  const script=root.document.createElement("script");\n  script.src=new URL("nano-hologram-pro.js')
+        else:
+            raise ValueError("Unknown GROUP 12 album bridge; zero policy must be reviewed")
         return s
     update(nano/"grupo12-desenhos-bridge.js", zero_bridge)
     count = 0
