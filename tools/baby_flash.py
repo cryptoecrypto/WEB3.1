@@ -30,7 +30,9 @@ def official_audio(folder, narration):
     model = load_model()
     prompt = folder/'0.wav'
     samples = model.generate(narration,language_id='pt',audio_prompt_path=str(prompt),temperature=0.65)
-    torchaudio.save(str(folder/'1.wav'),samples,model.sr)
+    if not torch.isfinite(samples).all() or samples.abs().max().item() < 0.001:
+        raise ValueError('Voz do BABY sem sinal utilizável')
+    torchaudio.save(str(folder/'1.wav'),samples,model.sr,encoding='PCM_S',bits_per_sample=16)
     marks = []
     with wave.open(str(folder/'speech.wav'),'wb') as audio:
         audio.setparams((1,2,24000,0,'NONE',''))
