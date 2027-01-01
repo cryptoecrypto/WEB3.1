@@ -967,7 +967,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
                 </details>
                 <p class="hint">Voz clonada oficial do BABY é a voz padrão (13 falas pré-geradas e conferidas, clone oficial). O banco carrega uma vez e fica em cache no aparelho; sem economia de dados, as falas frequentes aquecem em segundo plano. Texto livre pede a voz clonada oficial ao motor (frase conhecida/cache toca o clone; frase nova entra na fila e sai na voz do aparelho como reserva nomeada, sem fingir clone). Emoji e link nunca são falados.</p>
                 <button type="button" id="babyVoicePreview">Testar a voz</button>
-                <label><input type="checkbox" id="babyVoiceAuto" checked> Falar respostas (voz clonada padrão)</label>
+                <label><input type="checkbox" id="babyVoiceAuto" checked> Falar respostas (voz clonada padrão, aparelho de reserva)</label>
                 <button type="button" id="babyVoiceStop">Parar voz</button>
 
               </div>
@@ -2733,8 +2733,18 @@ function speakBabyTTS(text,row=null,onEnded=null,statusLabel=null) {
     u.onerror = () => { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); if (onEnded) onEnded(); } };
     try { babySynth.speak(u); } catch { if (run === voiceRun) { currentUtterance=null; animateVoice(false); voiceStatus('Não consegui falar. Toque em Ouvir ou Testar novamente.'); if (onEnded) onEnded(); } }
   }
+  try { babySynth.resume(); } catch {}
   voiceStatus(statusLabel || 'Preparando a voz…'); play(0); return true;
 }
+/* Sensei 01/01/2027: a voz do aparelho parou. Causa: este script inteiro
+   roda numa IIFE e speakBabyTTS/voiceStatus/animateVoice/playOfficialVoice
+   nunca foram expostos — o motor clonado (baby-voz-motor.js) chama
+   root.speakBabyTTS como reserva e recebia false sempre: frase nova/fila/
+   offline/401 = silêncio. Exportar os ganchos que o motor espera. */
+window.speakBabyTTS = speakBabyTTS;
+window.voiceStatus = voiceStatus;
+window.animateVoice = animateVoice;
+window.playOfficialVoice = playOfficialVoice;
 $('babyVoicePreview').onclick = () => {stopBabyMic();speakBaby(babyVoiceSample);};
 $('babyVoiceOriginal').onclick = playBabyReference;
 $('babyVoiceOriginalMenu').onclick = playBabyReference;
@@ -2761,7 +2771,10 @@ for (const id of ['babyHeroVoice','babyOfficialMenu']) {
 $('babyVoiceProfile').onchange = () => { stopBabyVoice(); try { const id=$('babyVoiceProfile').value; if(id!=='personal') localStorage.setItem('crypy-baby-voice-profile-v1',id); } catch {} };
 $('babyVoiceAuto').onchange = () => { try { localStorage.setItem('crypy-baby-voice-auto-v2', $('babyVoiceAuto').checked ? 'on' : 'off'); } catch {} if (!$('babyVoiceAuto').checked) stopBabyVoice(); };
 /* Voz clonada oficial é o padrão (Sensei, 2026-12-21): falar respostas nasce ligado; quem desligou, fica desligado. */
-try { const savedAuto = localStorage.getItem('crypy-baby-voice-auto-v2'); $('babyVoiceAuto').checked = savedAuto === null ? true : savedAuto === 'on'; } catch { $('babyVoiceAuto').checked = true; }
+try { /* padrão ligado (Sensei 01/01/2027): migração única religa quem ficou
+   desligado pelo bug do fallback; depois o interruptor manual manda. */
+  if (!localStorage.getItem('crypy-baby-voice-auto-v3')) { localStorage.setItem('crypy-baby-voice-auto-v3','1'); localStorage.setItem('crypy-baby-voice-auto-v2','on'); }
+  const savedAuto = localStorage.getItem('crypy-baby-voice-auto-v2'); $('babyVoiceAuto').checked = savedAuto === null ? true : savedAuto === 'on'; } catch { $('babyVoiceAuto').checked = true; }
 try { const saved = localStorage.getItem('crypy-baby-voice-profile-v1'); if (Object.hasOwn(BABY_VOICE_PROFILES,saved)) $('babyVoiceProfile').value = saved; } catch {}
 try {$('babyVoicePitch').value=String(validBabyTone(localStorage.getItem(babyVoiceToneKey)));}catch{}
 $('babyVoicePitch').addEventListener('input',renderBabyVoiceChoices);
@@ -4654,7 +4667,7 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
 <script src="../assets/js/baby-raciocinio.js?v=20261221-v63-inteligencia" defer></script>
-<script src="../assets/js/baby-voz-motor.js?v=20261221-v64-voz-clonada" defer></script>
+<script src="../assets/js/baby-voz-motor.js?v=20270101-voz-aparelho-padrao" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>
 <script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
 
