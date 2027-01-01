@@ -4245,15 +4245,15 @@ window.crypyFeedArt = (() => {
         '<span class="feed-art-fallback">👶💚 CRYPY NEWS<br><small>gerando arte do BABY pra esta matéria…</small></span>') +
       '<span class="feed-art-badge">' + (cached ? 'imagem gerada por IA · BABY' : 'arte gerada pela API do BABY') + '</span></div>';
   }
-  // O MP4 só aparece na notícia exata. Sem vídeo, ler a manchete no aparelho.
+  // O MP4 só aparece na notícia exata. Usar apenas o motor oficial do BABY.
   let liveSpeech, lastFlash, checked = 0;
   function stopFlash() {
     if (!liveSpeech) return;
     const active = liveSpeech;
     liveSpeech = null;
     active.button.textContent = active.label;
-    if (active.animation) active.animation.cancel();
-    if (active.voice) speechSynthesis.cancel();
+
+    active.motor.stop();
   }
   document.addEventListener('close', stopFlash, true);
   window.addEventListener('pagehide', stopFlash);
@@ -4266,32 +4266,40 @@ window.crypyFeedArt = (() => {
     button.type = 'button';
     button.textContent = label;
     button.style.cssText = 'max-width:100%;margin:8px 0;padding:10px 14px;color:#031912;background:#58efaa;border:0;border-radius:24px;font:bold 12px system-ui;cursor:pointer';
-    button.hidden = !window.speechSynthesis || !window.SpeechSynthesisUtterance;
+
     el.after(button);
-    button.onclick = event => {
+    button.onclick = async event => {
       event.stopPropagation();
       document.querySelectorAll('video[data-baby-flash]').forEach(v => v.pause());
       const same = liveSpeech?.button === button;
       stopFlash();
       if (same) return;
-      const pt = it.sourceId === 'google-news-cripto';
-      const voice = new SpeechSynthesisUtterance(String(it.title).slice(0,300));
-      voice.lang = pt ? 'pt-BR' : 'en-US';
-      const local = speechSynthesis.getVoices().find(v => v.localService && v.lang.replace('_','-') === voice.lang);
-      if (!local) { button.textContent = 'Sem voz local para ' + voice.lang + ' · Tentar de novo'; return; }
-      voice.voice = local;
-      const img = el.querySelector('img');
-      const animation = !matchMedia('(prefers-reduced-motion: reduce)').matches && img?.animate?.(
-        [{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:6000,iterations:Infinity,direction:'alternate'});
-      liveSpeech = {voice,button,label,animation};
+      const lib = window.BABY_VOZ_MOTOR_LIB;
+      if (!lib || !window.Audio) {
+        button.textContent = 'Voz do BABY indisponível · Tentar novamente';
+        return;
+      }
+      window.BABY_VOZ_MOTOR?.stop();
+      let state = 'Voz do BABY indisponível · Tentar novamente';
+      const motor = lib.createBabyVoiceMotor({
+        apiBase: window.BABY_VOZ_MOTOR_API || 'https://crypy-baby-reserve.onrender.com',
+        sessionToken: () => localStorage.getItem('crypy-baby-session-v1') || '',
+        fetchFn: window.fetch.bind(window),
+        AudioCtor: window.Audio,
+        fallbackSpeak: (_text, _row, _end, reason) => {
+          if (reason === lib.LABELS.queued) state = 'Na fila do BABY · Consultar novamente';
+          if (reason === lib.LABELS.login) state = 'Entre para ouvir o BABY';
+          return false;
+        }
+      });
+      const active = liveSpeech = {motor, button, label};
       button.textContent = '■ PARAR NARRAÇÃO';
-      voice.onend = voice.onerror = e => {
-        if (liveSpeech?.voice !== voice) return;
-        liveSpeech.voice = null;
-        stopFlash();
-        if (e.type === 'error') button.textContent = 'Voz indisponível · Tentar de novo';
-      };
-      speechSynthesis.speak(voice);
+      try {
+        const result = await motor.speak(String(it.title).slice(0,260));
+        if (Array.isArray(result) && result.length && result.every(v => v === 'clone')) state = label;
+      } finally {
+        if (liveSpeech === active) { stopFlash(); button.textContent = state; }
+      }
     };
     if (!lastFlash || Date.now()-checked > 120000) {
       checked = Date.now();
@@ -4299,7 +4307,7 @@ window.crypyFeedArt = (() => {
         .then(r => r.ok ? r.json() : null).catch(() => null);
     }
     lastFlash.then(meta => {
-      if (!el.isConnected || !meta || meta.link !== it.link || meta.title !== it.title ||
+      if (!el.isConnected || !meta || meta.voice !== 'baby-voice-chatterbox-cache-v1' || meta.link !== it.link || meta.title !== it.title ||
           !/^[a-f0-9]{64}\.mp4$/.test(meta.file)) return;
       const video = document.createElement('video');
       video.dataset.babyFlash = '1';
