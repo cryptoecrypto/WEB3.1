@@ -203,6 +203,10 @@ body[data-assistant="personal"] #babyHeroVoice{display:none}
 .baby-voice-choices>div{margin:2px 4px 4px 12px;padding-left:5px;border-left:1px solid var(--line)}
 .baby-voice-choices button[aria-pressed="true"],.baby-voice-choices :is(summary,button):focus-visible{background:var(--panel2)}
 .baby-voice-choices button[aria-pressed="true"]::after{content:"✓";color:var(--accent)}
+.baby-idea{display:grid!important;gap:2px;justify-content:stretch!important;border:1px solid var(--line)!important;background:var(--panel)!important;border-radius:14px!important;padding:10px 12px!important;margin:6px 0}
+.baby-idea:hover,.baby-idea:focus-visible{border-color:var(--accent)!important}
+.baby-idea b{font-size:.98em;line-height:1.35}
+.baby-idea span{font-size:.88em;line-height:1.45;opacity:.82;font-weight:400}
 .baby-tone-tune input{width:100%;accent-color:var(--accent)}
 .baby-tone-scale{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted)}
 
@@ -682,6 +686,22 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
               <button class="chip" type="button">O que é a NANOBEE?</button>
               <button class="chip" type="button">Me ensina algo de crypto, sem recomendação</button>
+            </div>
+          </details>
+          <!-- Ideias (Sensei, 01/01/2027): espelho da aba Ideias do Muse.
+               Sugestões reais da Colmeia; tocar envia a pergunta e o BABY executa. -->
+          <details class="baby-voice-choices" id="babyIdeasPanel">
+            <summary>💡 Ideias <span aria-hidden="true">›</span></summary>
+            <div id="babyIdeasList">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Ideias prontas da Colmeia, igual a aba Ideias: toca numa que eu executo aqui na conversa. 👶💚</p>
+              <button class="baby-idea" type="button" data-idea="Quais as notícias da internet de hj"><b>📰 Notícias de hoje em tempo real</b><span>Manchetes vivas com fonte e horário, do mesmo jeito que eu pesquiso aqui.</span></button>
+              <button class="baby-idea" type="button" data-idea="Qual o preço do BTC e do ETH agora?"><b>📈 Preço vivo do BTC e do ETH</b><span>Direto da fonte, com horário. Conteúdo educacional, não é recomendação de investimento.</span></button>
+              <button class="baby-idea" type="button" data-idea="Me prepara três roteiros IAMEMES prontos: curtos, piada visual no primeiro segundo, pergunta no fim e legenda com #iamemes"><b>😂 Três roteiros IAMEMES prontos</b><span>Roteiro e legenda prontos pra copiar; baixar, converter e postar continua com você.</span></button>
+              <button class="baby-idea" type="button" data-idea="Me ajuda a organizar minhas NFTs pra 2027: o que tenho, ordem de vitrine e próximos passos, sem mintar nem listar nada"><b>💎 Suas NFTs organizadas pra 2027</b><span>Catálogo e ordem de vitrine pra revisar. Nada é mintado, listado ou assinado sem você mandar.</span></button>
+              <button class="baby-idea" type="button" data-idea="Me mostra a CRYPY ACADEMY: módulos por preço, biblioteca de HQs só com as capas e como fica o acesso depois da compra"><b>🎓 CRYPY ACADEMY — rede de ensino</b><span>Módulos por preço e biblioteca de HQs; comprou, lê dentro da Colmeia.</span></button>
+              <button class="baby-idea" type="button" data-idea="Me conta do Museu Digital MV: todas as fotos da Árvore da Vida reconhecidas e o efeito 3D com óculos"><b>🏛️ Museu Digital MV — todas as fotos</b><span>Acervo completo visível, 3D anaglifo só no MV, museu normal com as originais.</span></button>
+              <button class="baby-idea" type="button" data-idea="Prepara o aviso da Brasil Bitcoin: só o confirmado, alertando pra não fazer novos depósitos, versão curta pro CRYPY NEWS"><b>🚨 Aviso Brasil Bitcoin pra aprovar</b><span>Aviso educativo do CRYPY NEWS, só o confirmado, sem inventar status.</span></button>
+              <button class="baby-idea" type="button" data-idea="O que é a NANOBEE e como eu crio a minha?"><b>🐝 Crie sua NANOBEE</b><span>Um bot só seu, 1 por usuário, nome opcional, no MENU.</span></button>
             </div>
           </details>
           <p class="baby-menu-section" aria-hidden="true">🌐 Ferramentas</p>
@@ -3236,6 +3256,13 @@ for(const [id,cls] of [['babyContrast','baby-contrast'],['babyLargeText','baby-l
 }
 
 $('chips').addEventListener('click', e => { if (e.target.classList.contains('chip')) send(e.target.textContent.trim()); });
+/* Ideias (Sensei, 01/01/2027): tocar executa — fecha o MENU e envia a pergunta. */
+const babyIdeasList = $('babyIdeasList');
+if (babyIdeasList) babyIdeasList.addEventListener('click', e => {
+  const card = e.target.closest('[data-idea]'); if (!card) return;
+  const menu = $('babyChatMenu'); if (menu) menu.open = false;
+  send(card.dataset.idea);
+});
 $('cmdBar').addEventListener('click', e => {
   const cmd = e.target.dataset?.cmd; if (!cmd) return;
   if (cmd === '/lembrar') { $('message').value = '/lembrar '; $('message').focus(); return; }
