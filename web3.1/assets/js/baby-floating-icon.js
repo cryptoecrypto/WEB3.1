@@ -21,11 +21,11 @@
   /* Sensei 2026-12-21 20:57: sem câmera lenta — velocidade normal,
      só a transição fica. No desktop o ícone roda as 11 vivas em sequência
      (1x, ~4s por clipe, fade suave); no celular, foto oficial com
-     neve/brilho em CSS leve (não congela). Sem doente e sem fome.
+     brilho verde em CSS leve (não congela). Sem doente e sem fome.
      Bee só na NANOBEE. */
   /* Sensei 2026-12-21 21:03: só animação VIVA no ícone — o BABY se
      mexe de verdade. Foto com zoom não entra. */
-  var CLIPS = ["nova-1", "nova-2", "nova-3", "nova-4", "nova-5", "nova-6", "dancando", "tamagotchi-comendo", "tamagotchi-dormindo", "tamagotchi-evoluindo", "tamagotchi-feliz", "tamagotchi-triste", "avatar-idle", "avatar-working", "avatar-making", "avatar-milestone", "avatar-waking", "apresentador", "radio", "noticias", "enxame", "enxame-mecanico", "estudio", "guardiao", "natal-apresentador", "natal-guardiao", "natal-enxame", "natal-radio", "baby-mecanico", "baby-terra", "home-orbita", "home-pulso", "home-onda", "home-estrela", "home-luz", "home-zoom", "baby-6d-infinito", "infinito-idle", "infinito-working", "infinito-making", "infinito-milestone", "infinito-waking", "infinito-vr", "skin-expressao-idle", "skin-expressao-working", "skin-expressao-milestone", "skin-vr1-idle", "skin-vr1-working", "skin-vr1-milestone", "skin-vr2-idle", "skin-vr2-working", "skin-vr2-milestone", "skin-vr3-idle", "skin-vr3-working", "skin-vr3-milestone", "skin-vr4-idle", "skin-vr4-working", "skin-vr4-milestone", "skin-original-idle", "skin-original-working", "skin-original-milestone", "news-terno", "news-bancada", "news-guardiao", "news-oculos", "news-aponta", "bebe-idle", "bebe-working", "bebe-milestone", "bebe-opcao-idle", "bebe-opcao-working", "bebe-opcao-milestone", "oculos-idle", "oculos-working", "oculos-milestone", "oculos-falando", "oculos-orbe", "oculos-digitando", "oculos-pensando", "oculos-dancando", "oculos-realista-idle", "oculos-realista-working", "oculos-realista-milestone", "pixel-vr-idle", "pixel-vr-working", "pixel-vr-milestone", "pixel-rostinho-idle", "pixel-rostinho-working", "pixel-rostinho-milestone", "rostinho-realista-idle", "rostinho-realista-working", "rostinho-realista-milestone", "vr-desenho-idle", "vr-desenho-working", "vr-desenho-milestone"]; /* Sensei 2026-12-21 23:47: TODAS as animações rodando também no ícone da HOME */
+  var CLIPS = ["nova-1", "nova-2", "nova-3", "nova-4", "nova-5", "nova-6", "dancando", "tamagotchi-comendo", "tamagotchi-dormindo", "tamagotchi-evoluindo", "tamagotchi-feliz", "tamagotchi-triste", "avatar-idle", "avatar-working", "avatar-making", "avatar-milestone", "avatar-waking", "apresentador", "radio", "noticias", "enxame", "enxame-mecanico", "estudio", "guardiao", "baby-mecanico", "baby-terra", "home-orbita", "home-pulso", "home-onda", "home-estrela", "home-luz", "home-zoom", "baby-6d-infinito", "infinito-idle", "infinito-working", "infinito-making", "infinito-milestone", "infinito-waking", "infinito-vr", "skin-expressao-idle", "skin-expressao-working", "skin-expressao-milestone", "skin-vr1-idle", "skin-vr1-working", "skin-vr1-milestone", "skin-vr2-idle", "skin-vr2-working", "skin-vr2-milestone", "skin-vr3-idle", "skin-vr3-working", "skin-vr3-milestone", "skin-vr4-idle", "skin-vr4-working", "skin-vr4-milestone", "news-terno", "news-bancada", "news-guardiao", "news-oculos", "news-aponta", "bebe-idle", "bebe-working", "bebe-milestone", "bebe-opcao-idle", "bebe-opcao-working", "bebe-opcao-milestone", "oculos-idle", "oculos-working", "oculos-milestone", "oculos-falando", "oculos-orbe", "oculos-digitando", "oculos-pensando", "oculos-dancando", "oculos-realista-idle", "oculos-realista-working", "oculos-realista-milestone", "pixel-vr-idle", "pixel-vr-working", "pixel-vr-milestone", "pixel-rostinho-idle", "pixel-rostinho-working", "pixel-rostinho-milestone", "rostinho-realista-idle", "rostinho-realista-working", "rostinho-realista-milestone", "vr-desenho-idle", "vr-desenho-working", "vr-desenho-milestone"]; /* Sensei 2026-12-21 23:47: TODAS as animações rodando também no ícone da HOME */
   var LOOP_RATE = 1, LOOP_CLIP_MS = 4000;
 
   var style = document.createElement('style');
@@ -42,14 +42,12 @@
     'pointer-events:none;animation:babyFloatBob 2.6s ease-in-out infinite}' +
     '@keyframes babyFloatBob{0%,100%{transform:scale(1) translateY(0)}' +
     '50%{transform:scale(1.07) translateY(-2px)}}' +
-    '#babyFloatingIcon{animation:babyFloatNatalGlow 1.8s ease-in-out infinite}' +
-    '#babyFloatingIcon::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;' +
-    'background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#ffe9a8 1px,transparent 1.4px);' +
-    'background-size:18px 18px,26px 26px;background-position:0 -18px,8px -26px;animation:babyFloatSnow 2.4s linear infinite}' +
-    '@keyframes babyFloatSnow{to{background-position:0 18px,8px 26px}}' +
-    '@keyframes babyFloatNatalGlow{0%,100%{box-shadow:0 0 14px rgba(85,217,139,.55)}' +
-    '50%{box-shadow:0 0 24px rgba(255,210,90,.9),0 0 10px rgba(255,80,80,.65)}}' +
-    '@media(prefers-reduced-motion:reduce){#babyFloatingIcon,#babyFloatingIcon::before,' +
+    /* Sensei 2027-01-01: icone flutuante sem tema de Natal (acabou natal):
+       sem neve, sem brilho vermelho/dourado; brilho verde neon oficial. */
+    '#babyFloatingIcon{animation:babyFloatGlow 2.6s ease-in-out infinite}' +
+    '@keyframes babyFloatGlow{0%,100%{box-shadow:0 0 14px rgba(85,217,139,.55)}' +
+    '50%{box-shadow:0 0 22px rgba(85,217,139,.85)}}' +
+    '@media(prefers-reduced-motion:reduce){#babyFloatingIcon,' +
     '#babyFloatingIcon img.baby-float-photo{animation:none}}' +
     '@media(max-width:760px){#babyFloatingIcon{width:56px;height:56px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}' +
     '#babyFloatingIcon .baby-float-badge{position:absolute;right:2px;bottom:2px;background:#55d98b;color:#000;' +
@@ -66,7 +64,7 @@
   btn.innerHTML = '<img class="baby-float-photo" alt="" aria-hidden="true" ' +
     'src="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261222-v75-oficial" ' +
     'onerror="this.outerHTML=\'<span class=&quot;baby-float-fallback&quot; aria-hidden=&quot;true&quot;>👶</span>\'">' +
-    '<span class="baby-float-badge" aria-hidden="true">🎄 BABY</span>';
+    '<span class="baby-float-badge" aria-hidden="true">BABY</span>';
   document.body.appendChild(btn);
 
   /* ---------- posição: salva no aparelho, sempre dentro da tela ---------- */
@@ -150,7 +148,7 @@
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   // A HOME móvel já mantém os enxames e o painel; não some decodificação de vídeo.
   var mobile = !!(window.matchMedia && window.matchMedia('(pointer: coarse), (max-width: 760px)').matches);
-  if (reduced || saveData || mobile) return; /* celular: foto oficial com Natal animado em CSS leve (neve/brilho), sem baixar clipe nem congelar */
+  if (reduced || saveData || mobile) return; /* celular: foto oficial com brilho verde em CSS leve, sem tema, sem baixar clipe nem congelar */
 
   var video = document.createElement('video');
   video.muted = true; video.loop = true; video.autoplay = true;
