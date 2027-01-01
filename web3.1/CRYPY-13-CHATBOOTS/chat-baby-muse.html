@@ -4245,11 +4245,83 @@ window.crypyFeedArt = (() => {
         '<span class="feed-art-fallback">👶💚 CRYPY NEWS<br><small>gerando arte do BABY pra esta matéria…</small></span>') +
       '<span class="feed-art-badge">' + (cached ? 'imagem gerada por IA · BABY' : 'arte gerada pela API do BABY') + '</span></div>';
   }
+  // O MP4 só aparece na notícia exata. Sem vídeo, ler a manchete no aparelho.
+  let liveSpeech, lastFlash, checked = 0;
+  function stopFlash() {
+    if (!liveSpeech) return;
+    const active = liveSpeech;
+    liveSpeech = null;
+    active.button.textContent = active.label;
+    if (active.animation) active.animation.cancel();
+    if (active.voice) speechSynthesis.cancel();
+  }
+  document.addEventListener('close', stopFlash, true);
+  window.addEventListener('pagehide', stopFlash);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopFlash(); });
+  function flashCard(el, it) {
+    if (!it || el.dataset.flashReady) return;
+    el.dataset.flashReady = '1';
+    const button = document.createElement('button');
+    const label = '▶ BABY FLASH · OUVIR MANCHETE';
+    button.type = 'button';
+    button.textContent = label;
+    button.style.cssText = 'max-width:100%;margin:8px 0;padding:10px 14px;color:#031912;background:#58efaa;border:0;border-radius:24px;font:bold 12px system-ui;cursor:pointer';
+    button.hidden = !window.speechSynthesis || !window.SpeechSynthesisUtterance;
+    el.after(button);
+    button.onclick = event => {
+      event.stopPropagation();
+      document.querySelectorAll('video[data-baby-flash]').forEach(v => v.pause());
+      const same = liveSpeech?.button === button;
+      stopFlash();
+      if (same) return;
+      const pt = it.sourceId === 'google-news-cripto';
+      const voice = new SpeechSynthesisUtterance(String(it.title).slice(0,300));
+      voice.lang = pt ? 'pt-BR' : 'en-US';
+      const local = speechSynthesis.getVoices().find(v => v.localService && v.lang.replace('_','-') === voice.lang);
+      if (!local) { button.textContent = 'Sem voz local para ' + voice.lang + ' · Tentar de novo'; return; }
+      voice.voice = local;
+      const img = el.querySelector('img');
+      const animation = !matchMedia('(prefers-reduced-motion: reduce)').matches && img?.animate?.(
+        [{transform:'scale(1)'},{transform:'scale(1.06)'}],{duration:6000,iterations:Infinity,direction:'alternate'});
+      liveSpeech = {voice,button,label,animation};
+      button.textContent = '■ PARAR NARRAÇÃO';
+      voice.onend = voice.onerror = e => {
+        if (liveSpeech?.voice !== voice) return;
+        liveSpeech.voice = null;
+        stopFlash();
+        if (e.type === 'error') button.textContent = 'Voz indisponível · Tentar de novo';
+      };
+      speechSynthesis.speak(voice);
+    };
+    if (!lastFlash || Date.now()-checked > 120000) {
+      checked = Date.now();
+      lastFlash = fetch('./baby-flash/latest.json',{cache:'no-cache',signal:window.AbortSignal?.timeout?.(5000)})
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+    }
+    lastFlash.then(meta => {
+      if (!el.isConnected || !meta || meta.link !== it.link || meta.title !== it.title ||
+          !/^[a-f0-9]{64}\.mp4$/.test(meta.file)) return;
+      const video = document.createElement('video');
+      video.dataset.babyFlash = '1';
+      video.controls = video.playsInline = true;
+      video.preload = 'none';
+      video.style.cssText = 'display:block;width:100%;max-height:65vh;background:black;border-radius:16px';
+      video.setAttribute('aria-label','BABY FLASH — '+it.title);
+      video.poster = el.querySelector('img')?.src || '';
+      video.src = './baby-flash/'+meta.file;
+      video.onplay = stopFlash;
+      video.onerror = () => {video.remove();el.hidden = false;el.style.display = '';};
+      video.addEventListener('play', () => el.closest('dialog')?.addEventListener('close',()=>video.pause(),{once:true}));
+      el.style.display = 'none';
+      el.before(video);
+    });
+  }
   function attach(root, items) {
     if (!root) return;
     const byKey = {}; (items || []).forEach(it => { byKey[keyOf(it)] = it; });
     root.querySelectorAll('[data-feed-art]').forEach(el => {
       const k = el.getAttribute('data-feed-art'), it = byKey[k];
+      flashCard(el, it);
       if (!it || cache[k]?.url || seen.has(k)) return;
       seen.add(k); queue.push({ key: k, item: it, el });
     });
