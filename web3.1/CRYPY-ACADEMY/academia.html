@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#030907">
+<meta name="theme-color" content="#07142e">
 <meta name="description" content="CRYPY Academy WEB3.1: oito áreas de formação, quatro níveis progressivos, laboratórios e certificado interno de participação.">
 <title>CRYPY ACADEMY · FORTALEZA DO ENSINO</title>
 <link rel="icon" type="image/svg+xml" href="/web3.1/CRYPY-13-CHATBOOTS/app/icon-192.svg?v=20261222-v76-oficial">
@@ -55,16 +55,135 @@ footer{margin-top:28px;color:#91b49d;font-size:12px;line-height:1.6}
 .theme.done{outline:2px solid #00ff88}.hide{display:none!important}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{padding:11px 16px;border-radius:999px;border:1px solid var(--a);background:#062313;color:#dffff0;font-weight:900}.tabs button[aria-selected=true]{background:var(--a);color:#00180b}
 @media(max-width:720px){.academy-nav{top:6px}.hero{padding-top:24px}}
-</style></head>
+</style>
+<style id="academy-layout-v2">
+/* Academy v2 — azul-marinho/dourado/marfim; verde neon só na identidade BABY */
+:root{--navy:#07142e;--navy2:#0b1e42;--gold:#d4af37;--gold2:#f0d27a;--ivory:#f7f1de;--ink:#e9e2cf;--mut:#b9c2d8;--line2:rgba(212,175,55,.38)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 520px at 12% -6%,rgba(212,175,55,.16),transparent 55%),radial-gradient(900px 520px at 96% 4%,rgba(0,255,136,.10),transparent 50%),linear-gradient(180deg,#050d20,#07142e 42%,#050d20);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.academy-wrap{width:min(1140px,calc(100% - 28px))}
+section[id],.panel[id]{scroll-margin-top:86px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em}
+.academy-top{border-bottom:1px solid var(--line2)}
+.academy-top a{color:var(--gold2);letter-spacing:.14em}
+.academy-nav{background:rgba(7,20,46,.94);border:1px solid var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.42);scrollbar-width:none}
+.academy-nav::-webkit-scrollbar{display:none}
+.academy-nav a{border-color:rgba(212,175,55,.35);color:var(--ivory);min-height:42px;display:inline-flex;align-items:center}
+.academy-nav a:hover,.academy-nav a:focus-visible{border-color:var(--gold);background:rgba(212,175,55,.14);outline:none}
+.hero{margin-top:18px;padding:clamp(28px,5vw,52px);border:1px solid var(--line2);border-radius:24px;background:linear-gradient(150deg,rgba(11,30,66,.96),rgba(7,20,46,.88) 55%,rgba(20,32,20,.88));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero .eyebrow{color:#00ff88}
+.hero h1{background:linear-gradient(92deg,#fff8e6,var(--gold2) 45%,#00ff88 105%);background-clip:text;-webkit-background-clip:text}
+.hero p{color:var(--ink);font-size:clamp(16px,2vw,18px)}
+.cta{border-color:var(--gold);background:rgba(212,175,55,.10);color:var(--ivory);min-height:50px}
+.cta.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1503;border-color:var(--gold2)}
+.cta:hover{box-shadow:0 10px 26px rgba(212,175,55,.28)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00ff88;outline-offset:2px}
+.alert{border-color:var(--gold);background:rgba(60,44,6,.88);color:#ffedb6;border-radius:16px;line-height:1.6}
+.stats{gap:12px}
+.stat,.theme,.level,.panel,.principles{border-color:var(--line2);background:linear-gradient(155deg,rgba(11,30,66,.96),rgba(7,20,46,.94));border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.34)}
+.stat b{color:var(--gold2);font-family:Georgia,serif}
+.stat span,.level small{color:var(--mut)}
+.panel h2,.principles h2,#areas>h2,section>h2{color:var(--gold2)}
+.panel>p,.theme p,.principles li,.principles p{color:var(--ink)}
+.searchrow input,.searchrow select{background:#050d20;border-color:var(--line2);color:var(--ivory);min-height:52px}
+.progressbar{background:#13244a;height:16px;border:1px solid var(--line2)}
+.progressbar i{background:linear-gradient(90deg,var(--gold),#00ff88)}
+.tabs button{border-color:var(--gold);background:rgba(212,175,55,.10);color:var(--ivory);min-height:48px}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1503}
+.theme{transition:transform .18s ease,border-color .18s ease}
+.theme:hover{transform:translateY(-3px);border-color:var(--gold)}
+.theme h3{color:var(--gold2);line-height:1.35}
+.theme.done{outline:2px solid #00ff88}
+.theme label{color:var(--ivory);min-height:44px;align-items:center;cursor:pointer}
+.price-card{display:flex;flex-direction:column}
+.price-card p strong{color:var(--gold2);font-size:1.45rem;font-family:Georgia,serif}
+.price-card .cta{margin-top:auto;align-self:flex-start}
+#minha-biblioteca ol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0;list-style:none;counter-reset:passo}
+#minha-biblioteca ol li{counter-increment:passo;border:1px solid var(--line2);border-radius:16px;padding:16px;background:rgba(5,13,32,.66);line-height:1.55;color:var(--ink)}
+#minha-biblioteca ol li::before{content:counter(passo);display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1503;font-weight:900}
+.level strong{color:var(--gold2)}
+.crypy-senior{border-color:var(--line2)!important;background:linear-gradient(155deg,rgba(11,30,66,.96),rgba(7,20,46,.94))!important}
+.crypy-senior .senior-kicker,.crypy-senior h3{color:var(--gold2)!important}
+.crypy-senior .senior-card{border-color:var(--line2)!important;background:rgba(5,13,32,.66)!important}
+footer{color:var(--mut)}
+@media(max-width:720px){
+ .academy-wrap{width:calc(100% - 20px);padding-top:12px}
+ .hero{padding:26px 20px;border-radius:20px}
+ .hero .cta,.panel .cta{display:flex;width:100%;margin:10px 0 0;text-align:center}
+ .price-card .cta{align-self:stretch}
+ #minha-biblioteca ol{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .levels{grid-template-columns:1fr 1fr}
+ section[id],.panel[id]{scroll-margin-top:76px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.theme,.cta{transition:none}.theme:hover{transform:none}}
+</style>
+
+<style id="academy-layout-v3">
+/* Academy v3 — acabamento profissional: escala, ritmo, estados, a11y */
+:root{--fs-sm:.875rem;--fs-base:1rem;--fs-lg:1.125rem;--r:18px;--shadow:0 18px 44px rgba(0,0,0,.40)}
+body{font-size:var(--fs-base);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--gold);color:#1c1503}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:60;padding:12px 18px;border-radius:999px;background:var(--gold2);color:#1c1503;font-weight:900;text-decoration:none;transition:top .18s ease}
+.skip-link:focus{top:12px}
+.academy-nav a[aria-current="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1503;border-color:var(--gold2)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);text-wrap:balance}
+h2{font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;margin:.2em 0 .55em;text-wrap:balance}
+h3{text-wrap:balance}
+.panel,.principles{padding:clamp(20px,3.4vw,30px)}
+.theme-grid{align-items:stretch}
+.theme{display:flex;flex-direction:column;height:100%}
+.theme label{margin-top:auto;padding-top:14px}
+#price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.price-card .cta{margin-top:auto}
+.stat,.level{height:100%}
+.levels{align-items:stretch}
+.cta,.tabs button,.academy-nav a{transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.cta:active,.tabs button:active,.academy-nav a:active{transform:translateY(1px) scale(.99)}
+.searchrow input::placeholder{color:#8fa0c2}
+#academy-count{font-size:var(--fs-lg)}
+.back-top{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;min-height:48px;padding:12px 16px;border-radius:999px;border:1px solid var(--gold);background:rgba(7,20,46,.94);color:var(--gold2);font-weight:900;text-decoration:none;box-shadow:var(--shadow)}
+.back-top:hover{background:rgba(212,175,55,.18)}
+.reveal{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+@media(max-width:900px){#price-grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .academy-nav{margin-inline:-2px}
+ .stats{gap:10px}.stat{padding:14px}.stat b{font-size:1.5rem}
+ .searchrow{flex-direction:column}.searchrow input,.searchrow select{width:100%}
+ .tabs button{flex:1 1 42%}
+ .back-top{right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.skip-link,.cta,.tabs button,.academy-nav a{transition:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  // Scrollspy da navegação acadêmica + revelação suave (respeita movimento reduzido)
+  var links=[].slice.call(document.querySelectorAll('.academy-nav a[href^="#"]'));
+  var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el)map[id]=a});
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){spy.observe(document.getElementById(id))});
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduced){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+      document.querySelectorAll('.panel,.theme,.level,.stat,.principles').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+    }
+  }
+});
+</script>
+</head>
 <body>
-<div class="academy-wrap">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="academy-wrap" id="topo">
 <header class="academy-top"><a href="../../index.html">CRYPY // COLMEIA</a></header>
-<main>
+<main id="conteudo">
 <nav class="academy-nav" aria-label="CRYPY Academy"><a href="#areas">🎓 Áreas</a><a href="cursos.html">📚 Cursos</a><a href="trilhas-completas.html">🧭 Trilhas</a><a href="mapa-cursos.html">🗺️ Mapa</a><a href="#progresso">📈 Meu progresso</a><a href="#modulos-preco">💰 Módulos por preço</a><a href="#minha-biblioteca">📚 Minha Biblioteca</a><a href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · HQs</a><a href="colmeia-conhecimento.html">🐝 Colmeia</a></nav><section class="hero">
 <div class="eyebrow">APRENDER · APLICAR · PROVAR · REGISTRAR</div>
 <h1>CRYPY ACADEMY</h1>
 <p>Uma fortaleza de ensino online para formar conhecimento técnico com prática, pensamento crítico e responsabilidade. Oito áreas de estudo, 27 cursos e quatro níveis curriculares e um nível especial de pesquisa aprofundada WEB3.1 CryptoëCrypto.</p>
-<a class="cta primary" href="trilhas-completas.html">MATRIZ COMPLETA · 27 CURSOS / 8 ÁREAS</a>\n<a class="cta" href="mapa-cursos.html">MAPA DE CURSOS</a>
+<a class="cta primary" href="trilhas-completas.html">MATRIZ COMPLETA · 27 CURSOS / 8 ÁREAS</a>
+<a class="cta" href="mapa-cursos.html">MAPA DE CURSOS</a>
 <a class="cta" href="cursos.html">CATÁLOGO DIDÁTICO E PROGRESSÃO</a>
 <a class="cta" href="colmeia-conhecimento.html">BASE DE CONHECIMENTO DA COLMEIA</a>
 <a class="cta" href="cursos.html#certificado">CONHECER O CERTIFICADO</a>
@@ -85,14 +204,14 @@ footer{margin-top:28px;color:#91b49d;font-size:12px;line-height:1.6}
 <a class="cta primary" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · LER AS HQs DO ESQUADRÃO</a>
 <a class="cta" href="trilhas-completas.html">🧭 VER TRILHAS COMPLETAS</a></section>
 <script>
-(function(){var cards=[].slice.call(document.querySelectorAll('.theme'));var key='crypy-academy-progress-v1';var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){var cards=[].slice.call(document.querySelectorAll('#areas .theme'));var key='crypy-academy-progress-v1';var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
 cards.forEach(function(c,i){var l=document.createElement('label');var cb=document.createElement('input');cb.type='checkbox';cb.checked=!!saved[i];l.appendChild(cb);l.appendChild(document.createTextNode(' Já estudei esta área'));c.appendChild(l);c.classList.toggle('done',cb.checked);cb.addEventListener('change',function(){saved[i]=cb.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}c.classList.toggle('done',cb.checked);update()})});
 var q=document.getElementById('academy-search'),f=document.getElementById('academy-filter');
 function update(){var term=(q.value||'').toLowerCase(),done=0,shown=0;cards.forEach(function(c,i){if(saved[i])done++;var ok=c.textContent.toLowerCase().indexOf(term)>-1&&(!f.value||(f.value==='done')==!!saved[i]);c.classList.toggle('hide',!ok);if(ok)shown++});document.getElementById('academy-count').textContent=done+' de '+cards.length+' áreas marcadas · '+shown+' visíveis';document.getElementById('academy-bar').style.width=(cards.length?done/cards.length*100:0)+'%'}
 q.addEventListener('input',update);f.addEventListener('change',update);update();
 var notes={'INICIANTE':'Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.','INTERMEDIÁRIO':'Aplicação prática, ferramentas, laboratórios e resolução de problemas.','AVANÇADO':'Projetos integrados, testes, validação e autonomia supervisionada.','WEB3.1 · PHD':'Pesquisa independente, fontes primárias, experimentos e projeto original.'};
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');document.getElementById('academy-level-note').textContent=notes[b.dataset.level]||''})});
-})();
+});
 </script><section class="panel" id="modulos-preco"><h2>MÓDULOS POR PREÇO</h2>
 <p>Organizado do menor para o maior. Preços das HQs são os já definidos na biblioteca; cursos ainda sem preço definido ficam marcados <strong>a definir</strong> — nenhuma venda ativada aqui.</p>
 <div class="searchrow"><select id="price-sort" aria-label="Ordenar por preço"><option value="asc">Preço: menor → maior</option><option value="desc">Preço: maior → menor</option></select></div>
@@ -152,6 +271,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
 <p>CRYPY ACADEMY · WEB3.1 · CryptoëCrypto. Formação educacional independente. Certificado interno de participação/aprendizado, sem reconhecimento pelo MEC, diploma ou habilitação profissional externa.</p>
 
 </footer>
+<a class="back-top" href="#topo" aria-label="Voltar ao topo">↑ Topo</a>
 </main>
 </div>
 <script defer src="../assets/js/crypy-global-nav.js"></script>
