@@ -425,6 +425,15 @@ body[data-pc-rgb="off"] .baby-pc-keys i{animation:none;opacity:.5;background:var
 body.rgb-off .baby-pc-screen{box-shadow:none}
 body.rgb-off .baby-pc-keys i{animation:none}
 @media(prefers-reduced-motion:reduce){.baby-pc-screen,.baby-pc-keys i{animation:none!important}}
+/* Sensei 2027-01-01: "Cade o Pc do seu avatar nao mudou para RGB" — o PC
+   so existia na linha digitando (some rapido) e o padrao era verde do
+   tema. Agora o PC fica grudado no avatar, sempre visivel, RGB festa
+   como padrao; config continua no MENU. */
+#babyDockAvatar{display:flex;align-items:center;justify-content:center;gap:8px}
+.baby-pc-dock{width:62px}
+.baby-pc-dock .baby-pc-screen{width:60px;height:40px;font-size:21px;border-width:3px}
+.baby-pc-dock .baby-pc-keys i{width:8px;height:6px}
+body.busy .baby-pc-dock .baby-pc-keys i{animation-duration:.28s}
 
 /* Sensei, 2026-12-20: painel Criptomoedas identico ao espaco, no CRYPY NEWS.
    Verde neon/preto, qualidade zero celular, sem biblioteca nem imagem pesada. */
@@ -646,6 +655,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <button id="babyMotionPlay" type="button" aria-label="Reproduzir animação do BABY" title="Reproduzir animação do BABY" hidden></button>
           <i class="spark s1" aria-hidden="true"></i><i class="spark s2" aria-hidden="true"></i><i class="spark s3" aria-hidden="true"></i><i class="spark s4" aria-hidden="true"></i>
         </div>
+        <span id="babyPcDock" aria-hidden="true"></span>
         <span id="babyMotionStatus" role="status" aria-hidden="true" hidden>Pronto</span>
       </div>
       <details id="babyChatMenu" class="baby-chat-menu">
@@ -688,7 +698,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <details class="baby-voice-choices" id="babyPcPanel">
             <summary>💻 PC do BABY — RGB e tela do dia <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
-              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Meu computadorzinho de digitar, do seu jeito. 👶💚 A tela troca todo dia sozinha e o RGB segue o tema (verde padrão).</p>
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Meu computadorzinho de digitar, do seu jeito. 👶💚 Ele fica grudado no meu avatar, sempre visível, em RGB festa arco-íris. A tela troca todo dia sozinha; dá pra trocar o efeito aqui.</p>
               <label>Efeito RGB <select id="babyPcRgb"><option value="tema">Seguir tema/skin</option><option value="festa">Festa arco-íris</option><option value="pulsa">Pulso</option><option value="off">Desligado</option></select></label>
               <label>Tela do PC <select id="babyPcScreen"><option value="diario">Trocar todo dia (automático)</option><option value="news">📰 CRYPY NEWS</option><option value="colmeia">🐝 Colmeia</option><option value="grafico">📈 Gráfico</option><option value="terra">🌍 Terra</option><option value="codigo">💻 Código</option><option value="meme">😂 Meme</option><option value="abelha">🍯 Abelhinha</option></select></label>
               <p class="hint" id="babyPcToday"></p>
@@ -1030,7 +1040,7 @@ function updateNetwork(){
 let personaState = 'canônica BABY V13 · entra com Google para ativar na sua NANOBEE';
 /* preferências do chatbot (persistidas neste aparelho; conversas e memória
    privada ficam no espaço autenticado do usuário) */
-const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animAutoV2:true, animSpeed:1, skin:'verde-neon', rgb:true, pcRgb:'tema', pcScreen:'diario', showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
+const prefs = Object.assign({avatarMotion:'auto', animAuto:false, animAutoV2:true, animSpeed:1, skin:'verde-neon', rgb:true, pcRgb:'festa', pcScreen:'diario', showCmds:true, knowledge:{enabled:true,citeSources:true,sources:{wikipedia:true,web:true,google:true,crypy:true,colmeia:true}}},
   (() => { try { return JSON.parse(localStorage.getItem('baby-chat-config') || '{}'); } catch { return {}; } })());
 function savePrefs() { try { localStorage.setItem('baby-chat-config', JSON.stringify(prefs)); } catch {} applyPrefs(); }
 function applyPrefs() {
@@ -1343,15 +1353,17 @@ function babyPcCurrentScene(){
  return babyPcSceneFor();
 }
 function applyPcPrefs(){
- document.body.dataset.pcRgb=prefs.pcRgb||'tema';
- const rgb=$('babyPcRgb'); if(rgb)rgb.value=prefs.pcRgb||'tema';
+ if(!prefs.pcRgbChosen&&prefs.pcRgb==='tema'){prefs.pcRgb='festa';}
+ document.body.dataset.pcRgb=prefs.pcRgb||'festa';
+ const rgb=$('babyPcRgb'); if(rgb)rgb.value=prefs.pcRgb||'festa';
+ const dock=$('babyPcDock'); if(dock){dock.replaceChildren(babyPcEl('baby-pc-dock'));}
  const scr=$('babyPcScreen'); if(scr)scr.value=prefs.pcScreen||'diario';
  const today=$('babyPcToday');
  if(today)today.textContent='Tela de hoje: '+babyPcSceneFor().icon+' '+babyPcSceneFor().label+' · amanhã troca sozinha.';
 }
-function babyPcEl(){
+function babyPcEl(extra){
  const scene=babyPcCurrentScene();
- const pc=document.createElement('span'); pc.className='baby-pc'; pc.setAttribute('aria-hidden','true');
+ const pc=document.createElement('span'); pc.className='baby-pc'+(extra?' '+extra:''); pc.setAttribute('aria-hidden','true');
  pc.title='PC do BABY — tela de hoje: '+scene.label;
  const screen=document.createElement('span'); screen.className='baby-pc-screen'; screen.textContent=scene.icon;
  const keys=document.createElement('span'); keys.className='baby-pc-keys'; keys.innerHTML='<i></i><i></i><i></i><i></i><i></i>';
@@ -1359,7 +1371,7 @@ function babyPcEl(){
 }
 (function initPcPanel(){
  const rgb=$('babyPcRgb'), scr=$('babyPcScreen');
- if(rgb)rgb.addEventListener('change',()=>{prefs.pcRgb=rgb.value;savePrefs();applyPcPrefs();});
+ if(rgb)rgb.addEventListener('change',()=>{prefs.pcRgb=rgb.value;prefs.pcRgbChosen=true;savePrefs();applyPcPrefs();});
  if(scr)scr.addEventListener('change',()=>{prefs.pcScreen=scr.value;savePrefs();applyPcPrefs();});
  applyPcPrefs();
 })();
