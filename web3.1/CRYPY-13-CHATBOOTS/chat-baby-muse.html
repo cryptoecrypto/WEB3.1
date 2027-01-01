@@ -709,13 +709,17 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           </details>
           <!-- Oculto para todos os usuários (Sensei, 01/01/2027): Feed Discover ativo por trás, só não aparece no MENU. Reverter = tirar o hidden. -->
           <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog" hidden>📰 Gerenciar feed</button>
-          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): manter ativo, só não aparece no MENU. Reverter = tirar o hidden. -->
-          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
-            <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
+          <!-- Menu azul visível (Sensei, 01/01/2027): fotos geradas do CRYPY NEWS + notícias, espelhado/sincronizado. -->
+          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel">
+            <summary>🔵 MENU AZUL · 📸 Fotos CRYPY NEWS + 📰 Notícias <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
               <p style="margin:4px 0;font-size:.92em;line-height:1.45">Feed estilo Discover <b>só de crypto</b>: cada matéria ganha <b>imagem própria gerada pela API do BABY</b> (Agnes) com o BABY apresentador na cena do tema — nunca a foto da notícia nem pessoa real. Fonte e link sempre no card. 👶💚</p>
               <label><input type="checkbox" id="discNews" checked> Notícias só de crypto</label>
               <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
+              <h4 style="margin:8px 0 2px">📸 Todas as fotos que eu gerei pro CRYPY NEWS</h4>
+              <p class="hint" id="discFotosStatus">Carregando galeria sincronizada…</p>
+              <div id="discFotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px"></div>
+              <h4 style="margin:10px 0 2px">📰 Notícias vivas (mesma fonte do CRYPY NEWS)</h4>
               <div id="discTop" class="disc-top"></div>
               <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
             </div>
@@ -5338,6 +5342,25 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
   const ago=iso=>{const m=Math.max(1,Math.round((Date.now()-Date.parse(iso))/60000));return m<60?m+' min':Math.round(m/60)+' h'};
   /* Só crypto (Sensei, 01/01/2027): sem clima/placar/notícia geral. */
   let loaded=false;
+  /* Galeria espelhada/sincronizada: recarrega o manifesto de fotos sem cache
+     a cada abertura (foto nova do post diário entra sozinha) e junta as artes
+     geradas por matéria já no aparelho (crypy-feed-art-v1). */
+  function renderFotos(){
+    const box=$('discFotos'); if(!box)return;
+    const fotos=Array.isArray(window.CRYPY_NEWS_FOTOS)?window.CRYPY_NEWS_FOTOS:[];
+    let artes=[]; try{const c=JSON.parse(localStorage.getItem('crypy-feed-art-v1')||'{}');
+      artes=Object.values(c).filter(u=>typeof u==='string'&&/^https:\/\//.test(u)).map(u=>({data:'arte da matéria',src:u}));}catch(e){}
+    const todas=fotos.concat(artes);
+    box.innerHTML=todas.map(f=>'<figure style="margin:0"><a href="'+esc(f.src)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(f.src)+'" alt="BABY apresentador CRYPY NEWS '+esc(f.data)+'" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;border:1px solid #2f6fd6"></a><figcaption class="hint" style="text-align:center">'+esc(f.data)+'</figcaption></figure>').join('')||'<p class="hint">Nenhuma foto sincronizada ainda.</p>';
+    $('discFotosStatus').textContent=todas.length+' fotos sincronizadas com o CRYPY NEWS/post diário 👶💚 Toca pra ampliar.';
+  }
+  function loadFotos(){
+    const old=document.getElementById('crypyNewsFotosScript'); if(old)old.remove();
+    const sc=document.createElement('script'); sc.id='crypyNewsFotosScript';
+    sc.src='./crypy-news-fotos.js?v='+Date.now();
+    sc.onload=renderFotos; sc.onerror=()=>{const s=$('discFotosStatus'); if(s)s.textContent='Galeria não carregou agora — tenta atualizar.'};
+    document.head.appendChild(sc);
+  }
   async function priceChips(){
     try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=brl,usd&include_24hr_change=true',{signal:AbortSignal.timeout(10000)});
       const d=await r.json();
@@ -5367,8 +5390,8 @@ document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.o
     else $('discCards').innerHTML='';
     loaded=true;
   }
-  panel.addEventListener('toggle',()=>{if(panel.open&&!loaded)load()});
-  $('discRefresh').addEventListener('click',load);
+  panel.addEventListener('toggle',()=>{if(panel.open){loadFotos(); if(!loaded)load()}});
+  $('discRefresh').addEventListener('click',()=>{loadFotos(); load()});
 })();
 </script>
 </body>
