@@ -3,6 +3,8 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import pg from "pg";
+import { makeMetodoRoutes } from "./metodo-routes.js";
+
 
 const PORT = Number(process.env.PORT || 8080);
 const APP_ORIGIN = (process.env.APP_ORIGIN || "https://cryptoecrypto.github.io").replace(/\/$/, "");
@@ -65,7 +67,18 @@ async function getFreshToken() {
   return token;
 }
 
+const metodoRoute = makeMetodoRoutes({ dbPool, send, readBody });
 const server = http.createServer(async (req, res) => {
+  const methodUrl = new URL(req.url || "/", "http://localhost");
+  if (methodUrl.pathname.startsWith("/api/metodo/")) {
+    const origin = req.headers.origin;
+    const origins = new Set(["https://www.cryptoecrypto.com.br","https://cryptoecrypto.com.br","https://cryptoecrypto.github.io"]);
+    try { origins.add(new URL(APP_ORIGIN).origin); } catch {}
+    if(origin && !origins.has(origin)) return send(res,403,{ok:false,error:"ORIGIN_NOT_ALLOWED"});
+    const methodHeaders = origin ? {"access-control-allow-origin":origin,"vary":"Origin","access-control-allow-methods":"GET,POST,OPTIONS","access-control-allow-headers":"content-type,authorization"} : {};
+    if(req.method==="OPTIONS"){res.writeHead(204,methodHeaders);return res.end();}
+    await metodoRoute(req,res,methodUrl,methodHeaders);return;
+  }
   const headers = cors(req);
   if (req.method === "OPTIONS") { res.writeHead(204, headers); return res.end(); }
   if (!allowedOrigin(req)) return send(res, 403, { ok: false, error: "ORIGIN_NOT_ALLOWED" }, headers);
@@ -131,3 +144,4 @@ server.listen(PORT, "0.0.0.0", () => console.log("CRYPY Academy API listening on
 process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err?.message || "unknown"));
 process.on("SIGTERM", async () => { await dbPool?.end().catch(() => {}); server.close(() => process.exit(0)); });
 process.on("SIGINT", async () => { await dbPool?.end().catch(() => {}); server.close(() => process.exit(0)); });
+
