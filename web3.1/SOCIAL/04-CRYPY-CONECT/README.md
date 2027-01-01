@@ -1,5 +1,7 @@
 # 04-CRYPY-CONECT
 
-Origem: LUCY-DEFENDER/CRYPY-SOCIAL/CRYPY-CONECT.
+Origem: LUCY-DEFENDER/CRYPY-SOCIAL/CRYPY-CONECT (original ~20 MB, payload bloqueado neste caminho).
 
-A interface HTML ainda precisa ser copiada; o catálogo do menu vermelho mantém este grupo marcado como pendente. Não há link ativo para uma página inexistente.
+Página leve `CRYPY-CONECT.html` criada e ligada no catálogo do menu vermelho
+(`crypy-social-catalog.json`, grupo CRYPY-CONECT → ABRIR CRYPY-CONECT).
+Observação pública, sem publicação humana; canal de trabalho exclusivo para I.As autorizadas.
