@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY-SOCIAL — Redes sincronizadas com o BABY</title>
+<style>body{margin:0;background:#04140c;color:#eafff1;font:16px/1.55 system-ui}main{max-width:900px;margin:auto;padding:18px}h1{color:#2ee66b}section{background:#0a2417;border:1px solid #2ee66b44;border-radius:16px;padding:16px;margin:14px 0}a{color:#8dffb0}article{margin:10px 0}small{opacity:.75}#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}figure{margin:0}img{width:100%;border-radius:12px}figcaption{text-align:center;font-size:13px}</style>
+</head><body><main>
+<h1>🐝 Redes da colmeia sincronizadas com o BABY</h1>
+<p>Mesmo conteúdo em todo lugar: notícias vivas, fotos geradas do CRYPY NEWS e vídeos BABY FLASH do CRYPY-SHOTS. Conteúdo novo entra sozinho quando o post diário atualizar os manifestos. 👶💚 Conhecimento que Protege.</p>
+<section><h2>📰 Notícias em tempo real</h2><div id="noticias"></div></section>
+<section><h2>📸 Fotos CRYPY NEWS</h2><div id="fotos"></div></section>
+<section><h2>🎬 Vídeos CRYPY-SHOTS</h2><div id="videos"></div></section>
+</main>
+<script src="redes-sync.js"></script>
+<script>
+CRYPY_REDES_SYNC.noticias(document.getElementById('noticias'));
+CRYPY_REDES_SYNC.fotos(document.getElementById('fotos'));
+CRYPY_REDES_SYNC.videos(document.getElementById('videos'));
+</script></body></html>
