@@ -4245,11 +4245,91 @@ window.crypyFeedArt = (() => {
         '<span class="feed-art-fallback">👶💚 CRYPY NEWS<br><small>gerando arte do BABY pra esta matéria…</small></span>') +
       '<span class="feed-art-badge">' + (cached ? 'imagem gerada por IA · BABY' : 'arte gerada pela API do BABY') + '</span></div>';
   }
+  // O MP4 só aparece na notícia exata. Usar apenas o motor oficial do BABY.
+  let liveSpeech, lastFlash, checked = 0;
+  function stopFlash() {
+    if (!liveSpeech) return;
+    const active = liveSpeech;
+    liveSpeech = null;
+    active.button.textContent = active.label;
+
+    active.motor.stop();
+  }
+  document.addEventListener('close', stopFlash, true);
+  window.addEventListener('pagehide', stopFlash);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopFlash(); });
+  function flashCard(el, it) {
+    if (!it || el.dataset.flashReady) return;
+    el.dataset.flashReady = '1';
+    const button = document.createElement('button');
+    const label = '▶ BABY FLASH · OUVIR MANCHETE';
+    button.type = 'button';
+    button.textContent = label;
+    button.style.cssText = 'max-width:100%;margin:8px 0;padding:10px 14px;color:#031912;background:#58efaa;border:0;border-radius:24px;font:bold 12px system-ui;cursor:pointer';
+
+    el.after(button);
+    button.onclick = async event => {
+      event.stopPropagation();
+      document.querySelectorAll('video[data-baby-flash]').forEach(v => v.pause());
+      const same = liveSpeech?.button === button;
+      stopFlash();
+      if (same) return;
+      const lib = window.BABY_VOZ_MOTOR_LIB;
+      if (!lib || !window.Audio) {
+        button.textContent = 'Voz do BABY indisponível · Tentar novamente';
+        return;
+      }
+      window.BABY_VOZ_MOTOR?.stop();
+      let state = 'Voz do BABY indisponível · Tentar novamente';
+      const motor = lib.createBabyVoiceMotor({
+        apiBase: window.BABY_VOZ_MOTOR_API || 'https://crypy-baby-reserve.onrender.com',
+        sessionToken: () => localStorage.getItem('crypy-baby-session-v1') || '',
+        fetchFn: window.fetch.bind(window),
+        AudioCtor: window.Audio,
+        fallbackSpeak: (_text, _row, _end, reason) => {
+          if (reason === lib.LABELS.queued) state = 'Na fila do BABY · Consultar novamente';
+          if (reason === lib.LABELS.login) state = 'Entre para ouvir o BABY';
+          return false;
+        }
+      });
+      const active = liveSpeech = {motor, button, label};
+      button.textContent = '■ PARAR NARRAÇÃO';
+      try {
+        const result = await motor.speak(String(it.title).slice(0,260));
+        if (Array.isArray(result) && result.length && result.every(v => v === 'clone')) state = label;
+      } finally {
+        if (liveSpeech === active) { stopFlash(); button.textContent = state; }
+      }
+    };
+    if (!lastFlash || Date.now()-checked > 120000) {
+      checked = Date.now();
+      lastFlash = fetch('./baby-flash/latest.json',{cache:'no-cache',signal:window.AbortSignal?.timeout?.(5000)})
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+    }
+    lastFlash.then(meta => {
+      if (!el.isConnected || !meta || meta.voice !== 'baby-voice-chatterbox-cache-v1' || meta.link !== it.link || meta.title !== it.title ||
+          !/^[a-f0-9]{64}\.mp4$/.test(meta.file)) return;
+      const video = document.createElement('video');
+      video.dataset.babyFlash = '1';
+      video.controls = video.playsInline = true;
+      video.preload = 'none';
+      video.style.cssText = 'display:block;width:100%;max-height:65vh;background:black;border-radius:16px';
+      video.setAttribute('aria-label','BABY FLASH — '+it.title);
+      video.poster = el.querySelector('img')?.src || '';
+      video.src = './baby-flash/'+meta.file;
+      video.onplay = stopFlash;
+      video.onerror = () => {video.remove();el.hidden = false;el.style.display = '';};
+      video.addEventListener('play', () => el.closest('dialog')?.addEventListener('close',()=>video.pause(),{once:true}));
+      el.style.display = 'none';
+      el.before(video);
+    });
+  }
   function attach(root, items) {
     if (!root) return;
     const byKey = {}; (items || []).forEach(it => { byKey[keyOf(it)] = it; });
     root.querySelectorAll('[data-feed-art]').forEach(el => {
       const k = el.getAttribute('data-feed-art'), it = byKey[k];
+      flashCard(el, it);
       if (!it || cache[k]?.url || seen.has(k)) return;
       seen.add(k); queue.push({ key: k, item: it, el });
     });
