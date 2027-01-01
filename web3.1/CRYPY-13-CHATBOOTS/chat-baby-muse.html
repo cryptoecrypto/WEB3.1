@@ -1677,6 +1677,7 @@ async function ensureAssistantOnce() {
    Memória só no espaço autenticado; nenhum segredo nesta página. O BABY
    canônico (ensureAssistant) não muda: alternar de assistente não toca nele. */
 let chatMode = 'baby';            // 'baby' | 'personal'
+let avatarMotionReady = false; // primeiro render só depois da inicialização das animações
 let personalAssistant = null;     // {id, name} da NANOBEE do usuário, ou null
 let personalKnown = false;        // 'mine' já respondeu para este usuário
 let personalOwner = null;         // member.id a quem o estado acima pertence
@@ -1690,7 +1691,7 @@ function updateAssistantUI() {
   beeBtn.setAttribute('aria-pressed', String(chatMode === 'personal'));
   beeBtn.textContent = '🐝 ' + (personalAssistant ? personalName() : 'Minha NANOBEE');
   if (editBtn) editBtn.hidden = !personalAssistant;
-  document.body.dataset.assistant = chatMode; if(typeof drawChatMotion==='function')void drawChatMotion();
+  document.body.dataset.assistant = chatMode; if(avatarMotionReady&&typeof drawChatMotion==='function')void drawChatMotion();
   const input = $('message');
   if (input) input.placeholder = chatMode === 'personal' ? 'Fala com ' + personalName() + '…' : 'Fala com o BABY…';
   const h1 = document.querySelector('#hero h1'), hp = document.querySelector('#hero p'), chips = $('chips');
@@ -4131,6 +4132,7 @@ $('babyFeelingNote').textContent=feelingNote();
 $('babyFeedBtn').addEventListener('click',()=>{bumpFeeling({hunger:-45,happiness:10,health:5,xp:2});setChatMotion('eating',4500);});
 $('babySleepBtn').addEventListener('click',()=>{bumpFeeling({energy:55,health:5,xp:2});setChatMotion('sleepy',6000);});
 $('babyPlayBtn').addEventListener('click',()=>{bumpFeeling({happiness:18,energy:-6,hunger:6,xp:3});setChatMotion('dancing',5000);});
+avatarMotionReady = true;
 setChatMotion('idle');
 $('babyNetworkTest').addEventListener('click',async()=>{const btn=$('babyNetworkTest');btn.disabled=true;try{if(window.Crpy5G?.testBaby){$('babyNetworkStatus').textContent='Enviando dados de teste ao BABY…';await window.Crpy5G.testBaby();}else $('babyNetworkStatus').textContent='Módulo de teste indisponível. Atualize a página.';}finally{btn.disabled=false;}});
 if(window.Crpy5G?.subscribe)window.Crpy5G.subscribe(()=>{updateNetwork();syncMotionEnvironment();});
