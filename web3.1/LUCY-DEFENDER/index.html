@@ -1,18 +1,69 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LUCY-DEFENDER · CRYPY</title>
-<style>body{margin:0;background:#050807;color:#eafff1;font-family:system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px}h1{color:#55d98b}.card{background:#0b1510;border:1px solid #55d98b55;border-radius:18px;padding:20px;margin:16px 0}.preco{font-size:42px;color:#55d98b;font-weight:800}button{background:#233;color:#9db8a8;border:0;border-radius:12px;padding:14px 20px;font-size:17px}li{margin:8px 0}.aviso{background:#1a1405;border-color:#d9b455;color:#ffe9a8}</style></head>
+<style>body{margin:0;background:#050807;color:#eafff1;font-family:system-ui,sans-serif}main{max-width:820px;margin:auto;padding:24px}h1,h2{color:#55d98b}.card{background:#0b1510;border:1px solid #55d98b55;border-radius:18px;padding:20px;margin:16px 0}.preco{font-size:42px;color:#55d98b;font-weight:800}button{background:#123d27;color:#eafff1;border:1px solid #55d98b;border-radius:12px;padding:13px 18px;font-size:16px;margin:6px 6px 6px 0;cursor:pointer}button:disabled{background:#233;color:#9db8a8;border-color:#345;cursor:not-allowed}li{margin:8px 0}.aviso{background:#1a1405;border-color:#d9b455;color:#ffe9a8}input{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #55d98b66;background:#07100b;color:#eafff1;font-size:16px;margin:8px 0}pre{white-space:pre-wrap;background:#030605;border:1px solid #234;border-radius:12px;padding:14px;overflow:auto}.fase{border-left:4px solid #55d98b;padding-left:14px;margin:18px 0}.tag{display:inline-block;border:1px solid #55d98b;border-radius:999px;padding:2px 10px;font-size:13px;color:#55d98b}</style></head>
 <body><main>
 <p>🛡️ CRYPY · defesa independente</p><h1>LUCY-DEFENDER</h1>
 <p>“Se eu não vi, não passou.” A LUCY vigia a Colmeia CRYPY: audita, aponta risco e recomenda correção. Ela é independente — nem o BABY desativa os controles dela.</p>
+<section class="card"><h2>🎯 Missão: melhor antivírus I.A. do mercado</h2>
+<p><b>Meta do Sensei, com verdade:</b> hoje a LUCY ainda <b>não</b> é o melhor antivírus do mercado e não finge ser. Ela está sendo preparada por fases, com prova em cada fase. Só ganha o título quando passar em teste independente, com evidência pública.</p>
+<div class="fase"><span class="tag">FASE 1 · AGORA</span><h3>Vigilância web da colmeia</h3><ul>
+<li>Checks reais nesta página: HTTPS, conteúdo misto, links externos, formulários, scripts de fora e nomes de chave no aparelho (só nome, nunca valor).</li>
+<li>Análise local de URL suspeita e de arquivo escolhido por você: tamanho, extensão e impressão digital SHA-256, sem enviar o arquivo.</li>
+<li>Fila de riscos, relatório copiável e correção leve com novo teste.</li></ul></div>
+<div class="fase"><span class="tag">FASE 2 · PRÓXIMA</span><h3>Motor de detecção</h3><ul>
+<li>Base de assinaturas e hashes maliciosos de fontes públicas/gratuitas, atualizada e versionada.</li>
+<li>Reputação de URL/domínio, anti-phishing e alerta de golpe cripto (frase secreta, carteira falsa, Pix falso).</li>
+<li>Histórico de evidências persistente e painel de incidentes.</li></ul></div>
+<div class="fase"><span class="tag">FASE 3</span><h3>Proteção do aparelho</h3><ul>
+<li>App Android/Windows com permissão do usuário: varredura de arquivos, quarentena reversível e monitoramento em tempo real.</li>
+<li>Análise comportamental I.A.: o que o programa faz, não só o nome dele.</li>
+<li>Atualização automática assinada e resposta a incidente com rollback.</li></ul></div>
+<div class="fase"><span class="tag">FASE 4 · PROVA</span><h3>Teste independente</h3><ul>
+<li>Bateria pública de amostras, falso positivo medido e comparação honesta com líderes de mercado.</li>
+<li>Auditoria externa de segurança e privacidade antes de qualquer promessa de “melhor”.</li>
+<li>Sem prova, sem título: documentado ≠ implementado ≠ testado ≠ operacional.</li></ul></div></section>
+<section class="card"><h2>🔎 Checks reais da LUCY</h2><p>Roda no seu aparelho, nesta página. Nada é enviado.</p>
+<button id="scan">🛡️ Varrer esta página</button><button id="copy" disabled>📋 Copiar relatório</button>
+<pre id="out">Aguardando varredura…</pre>
+<h3>Analisar URL suspeita</h3><input id="url" placeholder="Cole o link suspeito aqui">
+<button id="urlBtn">Analisar link</button><pre id="urlOut">Nenhum link analisado.</pre>
+<h3>Analisar arquivo (local)</h3><input id="file" type="file">
+<pre id="fileOut">Escolha um arquivo: a LUCY calcula o SHA-256 no aparelho, sem enviar.</pre></section>
 <section class="card"><h2>Pacote Defender</h2><p class="preco">R$ 39,90<span style="font-size:18px">/mês</span></p><p>Mensalidade do Pacote Defender, sem cobrança agora: vendas fechadas.</p>
-<p><b>O que o serviço faz de verdade hoje:</b></p><ul>
-<li>Varredura de segurança das páginas da colmeia: HTTPS, conteúdo misto, links externos inseguros, formulários http e scripts de fora.</li>
-<li>Alerta de nomes de chave parecendo segredo no aparelho — só o nome, o valor nunca é lido.</li>
-<li>Fila de riscos nomeados com próximo passo de correção e relatório copiável.</li>
-<li>Correção automática leve (ex.: rel="noopener" em link externo) e novo teste.</li></ul>
-<p><b>O que ela NÃO é:</b> não é antivírus completo de celular/computador, não remove vírus do aparelho, não substitui o antivírus do sistema e não promete proteção total. É um serviço de auditoria e vigilância da colmeia.</p>
+<p><b>O que o serviço faz de verdade hoje:</b> vigilância e auditoria da colmeia (Fase 1 acima).</p>
+<p><b>O que ela NÃO é ainda:</b> não é antivírus completo de celular/computador, não remove vírus do aparelho, não substitui o antivírus do sistema e não promete proteção total. Isso é a Fase 3, com prova na Fase 4.</p>
 <button disabled>🔒 Vendas fechadas — aguardando pagamento e decisão do Sensei</button>
 <p>Quando abrir, a compra será dentro da colmeia, com acesso liberado após confirmação do pagamento. Nada é cobrado agora.</p></section>
 <section class="card aviso"><h2>É possível vender?</h2><p>Sim, como serviço de auditoria/vigilância — com escopo honesto como o desta página. Para abrir as vendas faltam: meio de pagamento aprovado pelo Sensei, termos do serviço e liberação de acesso pós-compra. Sem isso, venda fechada.</p></section>
 <p><a href="/web3.1/CRYPY-AUTO-EVOLUTION/" style="color:#55d98b">🧬 Central AUTO EVOLUTION</a> · <a href="/" style="color:#55d98b">🏠 HOME da Colmeia</a></p>
-</main></body></html>
+</main><script>
+(function(){var report='';function lines(a){return a.join('\n')}
+document.getElementById('scan').onclick=function(){var r=[],risks=0;function add(ok,txt){r.push((ok?'✅ ':'⚠️ ')+txt);if(!ok)risks++}
+add(location.protocol==='https:','HTTPS: '+location.protocol);
+var mixed=[].slice.call(document.querySelectorAll('img,script,link,iframe')).filter(function(e){var u=e.src||e.href||'';return u.indexOf('http://')===0});
+add(mixed.length===0,'Conteúdo misto http: '+mixed.length);
+var ext=[].slice.call(document.querySelectorAll('a[href^="http"]')).filter(function(a){return a.hostname!==location.hostname});
+var unsafe=ext.filter(function(a){return !/noopener/.test(a.rel||'')});unsafe.forEach(function(a){a.rel=((a.rel||'')+' noopener noreferrer').trim()});
+add(true,'Links externos: '+ext.length+' ('+unsafe.length+' corrigidos com noopener agora)');
+var forms=[].slice.call(document.querySelectorAll('form')).filter(function(f){return (f.action||'').indexOf('http://')===0});
+add(forms.length===0,'Formulários http inseguros: '+forms.length);
+var scripts=[].slice.call(document.scripts).filter(function(s){try{return s.src&&new URL(s.src).hostname!==location.hostname}catch(e){return false}});
+add(scripts.length===0,'Scripts de fora: '+scripts.length);
+var keys=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/token|secret|password|senha|private|seed|mnemonic/i.test(k))keys.push(k)}}catch(e){}
+add(keys.length===0,'Nomes de chave parecendo segredo no aparelho: '+(keys.length?keys.join(', '):'nenhum')+' (valor nunca lido)');
+report='LUCY-DEFENDER · '+new Date().toLocaleString('pt-BR')+'\n'+lines(r)+'\nRiscos: '+risks+(risks?'\nPróximo passo: corrigir os itens ⚠️ e varrer de novo.':'\nSem risco nesta página.');
+document.getElementById('out').textContent=report;document.getElementById('copy').disabled=false;};
+document.getElementById('copy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(report)};
+document.getElementById('urlBtn').onclick=function(){var v=document.getElementById('url').value.trim(),out=document.getElementById('urlOut');if(!v){out.textContent='Cole um link primeiro.';return}
+var r=[],score=0,u;try{u=new URL(v.indexOf('://')<0?'https://'+v:v)}catch(e){out.textContent='⚠️ Link inválido.';return}
+function add(bad,txt){r.push((bad?'⚠️ ':'✅ ')+txt);if(bad)score++}
+add(u.protocol!=='https:','Protocolo: '+u.protocol);add(/^\d+\.\d+\.\d+\.\d+$/.test(u.hostname),'Domínio é IP puro: '+u.hostname);
+add(u.hostname.indexOf('xn--')>=0,'Domínio punycode (pode imitar nome famoso)');add((u.hostname.match(/-/g)||[]).length>=3,'Muitos hífens no domínio: '+u.hostname);
+add(/login|verify|wallet|seed|airdrop|bonus|premio|gratis/i.test(u.href),'Palavras de golpe no link');add(u.href.length>120,'Link muito longo ('+u.href.length+' caracteres)');
+out.textContent=lines(r)+'\nVeredito LUCY: '+(score>=2?'🚨 SUSPEITO — não clique, não conecte carteira, não digite frase secreta.':score===1?'⚠️ Cuidado — confira o domínio oficial antes.':'✅ Sem sinal óbvio — ainda assim confira o domínio oficial.');};
+document.getElementById('file').onchange=function(ev){var f=ev.target.files[0],out=document.getElementById('fileOut');if(!f)return;
+var ext=(f.name.split('.').pop()||'').toLowerCase();var danger=['exe','apk','bat','cmd','ps1','scr','jar','msi','com'].indexOf(ext)>=0;
+out.textContent='Arquivo: '+f.name+'\nTamanho: '+f.size+' bytes\nExtensão: .'+ext+(danger?'\n⚠️ Executável: só abra se veio de fonte oficial conferida.':'')+'\nCalculando SHA-256 local…';
+f.arrayBuffer().then(function(buf){return crypto.subtle.digest('SHA-256',buf)}).then(function(h){var hex=[].slice.call(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+out.textContent+='\nSHA-256: '+hex+'\nGuarde esta impressão: se o arquivo mudar, o hash muda. Base de hashes maliciosos é a Fase 2.';}).catch(function(){out.textContent+='\nNão consegui calcular o hash neste aparelho.'});};})();
+</script></body></html>
