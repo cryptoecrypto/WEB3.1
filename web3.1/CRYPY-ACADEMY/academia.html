@@ -60,7 +60,7 @@ footer{margin-top:28px;color:#91b49d;font-size:12px;line-height:1.6}
 <div class="academy-wrap">
 <header class="academy-top"><a href="../../index.html">CRYPY // COLMEIA</a></header>
 <main>
-<nav class="academy-nav" aria-label="CRYPY Academy"><a href="#areas">🎓 Áreas</a><a href="cursos.html">📚 Cursos</a><a href="trilhas-completas.html">🧭 Trilhas</a><a href="mapa-cursos.html">🗺️ Mapa</a><a href="#progresso">📈 Meu progresso</a><a href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · HQs</a><a href="colmeia-conhecimento.html">🐝 Colmeia</a></nav><section class="hero">
+<nav class="academy-nav" aria-label="CRYPY Academy"><a href="#areas">🎓 Áreas</a><a href="cursos.html">📚 Cursos</a><a href="trilhas-completas.html">🧭 Trilhas</a><a href="mapa-cursos.html">🗺️ Mapa</a><a href="#progresso">📈 Meu progresso</a><a href="#modulos-preco">💰 Módulos por preço</a><a href="#minha-biblioteca">📚 Minha Biblioteca</a><a href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · HQs</a><a href="colmeia-conhecimento.html">🐝 Colmeia</a></nav><section class="hero">
 <div class="eyebrow">APRENDER · APLICAR · PROVAR · REGISTRAR</div>
 <h1>CRYPY ACADEMY</h1>
 <p>Uma fortaleza de ensino online para formar conhecimento técnico com prática, pensamento crítico e responsabilidade. Oito áreas de estudo, 27 cursos e quatro níveis curriculares e um nível especial de pesquisa aprofundada WEB3.1 CryptoëCrypto.</p>
@@ -93,7 +93,22 @@ q.addEventListener('input',update);f.addEventListener('change',update);update();
 var notes={'INICIANTE':'Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.','INTERMEDIÁRIO':'Aplicação prática, ferramentas, laboratórios e resolução de problemas.','AVANÇADO':'Projetos integrados, testes, validação e autonomia supervisionada.','WEB3.1 · PHD':'Pesquisa independente, fontes primárias, experimentos e projeto original.'};
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');document.getElementById('academy-level-note').textContent=notes[b.dataset.level]||''})});
 })();
-</script><section id="areas">
+</script><section class="panel" id="modulos-preco"><h2>MÓDULOS POR PREÇO</h2>
+<p>Organizado do menor para o maior. Preços das HQs são os já definidos na biblioteca; cursos ainda sem preço definido ficam marcados <strong>a definir</strong> — nenhuma venda ativada aqui.</p>
+<div class="searchrow"><select id="price-sort" aria-label="Ordenar por preço"><option value="asc">Preço: menor → maior</option><option value="desc">Preço: maior → menor</option></select></div>
+<div class="theme-grid" id="price-grid" style="margin-top:12px">
+<article class="theme price-card" data-price="9.99"><h3>📖 HQ individual · Saga e Coleções</h3><p>17 edições na biblioteca, só as capas na vitrine. Interior reservado.</p><p><strong>R$ 9,99</strong> por edição</p><a class="cta" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html">VER CAPAS NA BIBLIOTECA</a></article>
+<article class="theme price-card" data-price="249"><h3>💎 Edição Especial 2027</h3><p>CRYPY 2027 — O INÍCIO, colecionador, 13 exemplares numerados.</p><p><strong>R$ 249,00</strong></p><a class="cta" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html#especial">VER CAPA ESPECIAL</a></article>
+<article class="theme price-card" data-price="9999"><h3>🎓 Módulos de curso · 8 áreas / 27 cursos</h3><p>Trilhas por nível, laboratórios e avaliação por evidências.</p><p><strong>Preço a definir</strong> pelo Sensei</p><a class="cta" href="trilhas-completas.html">VER MÓDULOS E TRILHAS</a></article>
+</div></section>
+<section class="panel" id="minha-biblioteca"><h2>📚 MINHA BIBLIOTECA · ACESSO PÓS-COMPRA</h2>
+<p>Comprou uma HQ? Ela fica liberada <strong>dentro da Colmeia, na sua conta</strong>: você entra logado, abre <strong>Minha Biblioteca</strong> e lê a edição comprada sem pagar de novo. Quem não comprou vê só a capa na vitrine.</p>
+<ol><li>Escolha a HQ pela capa na biblioteca.</li><li>Após pagamento confirmado e acesso validado na conta, a edição é liberada.</li><li>Volte aqui ou na biblioteca e abra sua HQ quando quiser.</li></ol>
+<p><strong>Estado real:</strong> vendas ainda fechadas e consulta de compras ainda não habilitada — sem desbloqueio local ou compra fictícia. Ativação só com decisão do Sensei e integração homologada.</p>
+<a class="cta primary" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html#minha-biblioteca">ABRIR MINHA BIBLIOTECA</a>
+<a class="cta" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html">BIBLIOTECA DE CAPAS</a></section>
+<script>(function(){var s=document.getElementById('price-sort'),g=document.getElementById('price-grid');if(!s||!g)return;s.addEventListener('change',function(){var cards=[].slice.call(g.children);cards.sort(function(a,b){return s.value==='asc'?a.dataset.price-b.dataset.price:b.dataset.price-a.dataset.price});cards.forEach(function(c){g.appendChild(c)})})})();</script>
+<section id="areas">
 <h2>AS OITO ÁREAS DE CONHECIMENTO</h2>
 <div class="theme-grid">
 <article class="theme"><h3>01 · CRIAÇÃO DIGITAL E DESIGN</h3><p>Web Design, edição de imagens, multimídia, GIF e motion design, vídeo por IA e ingestão segura de arquivos multimídia. <b>6 cursos.</b></p></article>
