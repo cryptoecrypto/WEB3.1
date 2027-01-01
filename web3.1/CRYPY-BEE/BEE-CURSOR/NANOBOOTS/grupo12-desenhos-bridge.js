@@ -595,8 +595,17 @@
   function state(){return {current:current?{id:current.id,seed:current.seed,type:current.type,secondary:current.secondary,color:PALETTES[current.palette]}:null,learned:memory.length,capacity:limit,duration,logicalPopulation:299169,renderedPopulation:"reutiliza partículas já existentes",memoryMode:"sessão"}}
   return {target,state,generate,history:()=>memory.slice(),palette:PALETTES.slice()}
  }
- root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas,imageSwarm:{visual:23000,grid:[184,125],synchronized:true,officialCountChanged:false},albumStatus:()=>({ready:!!albumPro,points:albumPro?.points.length||0,file:albumPro?.file||null})};
- if(isHome())void loadAlbum();
+ root.CRYPY_GRUPO12_DESENHOS={create,shape,palette:PALETTES.slice(),getExternal,memory,registerProjectionAtlas,imageSwarm:{visual:23000,grid:[184,125],synchronized:true,officialCountChanged:false},albumStatus:()=>({ready:!!albumPro,points:albumPro?.points.length||0,file:albumPro?.file||null,rotating:true,nextInMs:Math.max(0,Math.round(albumNext-now()))})};
+ if(isHome()){
+  void loadAlbum();
+  // QUADRO VIVO (Sensei, 2027-01-01): sem este relógio o quadro congelava na
+  // primeira imagem — loadAlbum só era chamado na abertura e no slot aleatório
+  // do projetor, e o timer da prévia parava ao desenhar. Agora a cada 8s os
+  // 23.000 nanoboots compõem outra foto da Árvore da Vida (ordem aleatória sem
+  // repetir), a prévia do menu azul acompanha e, se o menu redesenhar e o
+  // canvas sumir, ele é recolocado. Página oculta não busca rede (networkReady).
+  root.setInterval?.(()=>{renderAlbumPreview();if(now()>=albumNext)void loadAlbum()},1000);
+ }
  if(isHome()){
   const script=root.document.createElement("script");
   script.src=new URL("nano-hologram-pro.js?v=home-enxame-imagem-23k-1",scriptUrl).href;
