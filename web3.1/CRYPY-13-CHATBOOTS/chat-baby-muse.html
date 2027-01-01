@@ -367,6 +367,16 @@ body[data-skin="custom"][data-skin-rgb="on"] #babyDockAvatar :is(.baby-hero,.bab
 /* Sensei, 2026-12-20: aba NOTÍCIA — espelho do CRYPY NEWS ao vivo
    (/api/crypy-news) e preços vivos; qualidade zero, sem sobrepor. */
 #babyNewsBtn{justify-self:end;align-self:center;min-width:60px;min-height:44px;padding:0 9px;border-radius:10px;color:#eafff2;font-size:10px;font-weight:900;letter-spacing:.04em;white-space:nowrap;border:1px solid var(--accent);background:var(--panel2);cursor:pointer}
+/* Ideias abaixo do CRYPY NEWS (Sensei, 01/01/2027): botao visivel na
+   coluna direita, logo abaixo do CRYPY NEWS; tela limpa preservada. */
+.baby-news-stack{grid-column:3;grid-row:1;justify-self:end;align-self:center;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.baby-news-stack #babyNewsBtn{grid-column:auto;grid-row:auto;justify-self:auto;align-self:auto}
+#babyIdeasBtn{display:grid;place-items:center;min-width:60px;min-height:40px;padding:0 9px;border-radius:10px;color:#eafff2;font-size:11px;font-weight:900;letter-spacing:.04em;white-space:nowrap;border:1px solid var(--accent);background:var(--panel2);cursor:pointer}
+#babyIdeasDialog{width:min(94vw,560px);max-height:88dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px}
+#babyIdeasDialog::backdrop{background:#000a}
+#babyIdeasDialog .ideas-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#babyIdeasDialog h2{margin:4px 0;font-size:17px}
+#babyIdeasClose{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
 #babyNewsDialog{width:min(96vw,760px);max-width:none;max-height:88dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:12px}
 #babyNewsDialog::backdrop{background:#000a}
 #babyNewsDialog .news-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -797,7 +807,10 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
         <summary aria-label="Skins do BABY" title="Skins do BABY">SKINS</summary>
         <nav id="babySkinsList" aria-label="Skins do BABY"></nav>
       </details>
-      <button id="babyNewsBtn" type="button" aria-haspopup="dialog" aria-controls="babyNewsDialog" aria-label="Abrir CRYPY NEWS" title="CRYPY NEWS">CRYPY NEWS</button>
+      <div class="baby-news-stack">
+        <button id="babyNewsBtn" type="button" aria-haspopup="dialog" aria-controls="babyNewsDialog" aria-label="Abrir CRYPY NEWS" title="CRYPY NEWS">CRYPY NEWS</button>
+        <button id="babyIdeasBtn" type="button" aria-haspopup="dialog" aria-controls="babyIdeasDialog" aria-label="Abrir Ideias" title="Ideias">💡 Ideias</button>
+      </div>
       <button class="baby-gallery-shortcut" id="openBabyGallery" type="button" hidden aria-haspopup="dialog" aria-controls="babyGallery">Animações</button>
     </div>
     <div class="baby-feeling-bar" role="group" aria-label="Sentimento do BABY">
@@ -812,6 +825,11 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <button id="modeNanobee" type="button" aria-pressed="false">🐝 Minha NANOBEE</button>
       <button id="nanobeeEdit" type="button" hidden aria-haspopup="dialog" aria-controls="nanobeeDialog">Editar nome</button>
     </div>
+    <dialog id="babyIdeasDialog" aria-labelledby="babyIdeasTitle">
+      <div class="ideas-head"><h2 id="babyIdeasTitle">💡 Ideias</h2><button id="babyIdeasClose" type="button">Fechar</button></div>
+      <p style="margin:4px 0 8px;font-size:.92em;line-height:1.45">Ideias prontas da Colmeia: toca numa que eu executo aqui na conversa. 👶💚</p>
+      <div id="babyIdeasDialogList"></div>
+    </dialog>
     <dialog id="babyBrowserDialog" aria-labelledby="babyBrowserTitle" style="width:min(94vw,720px);max-height:88vh;border:1px solid #55d98b;border-radius:18px;background:#06130c;color:#eafff2;padding:18px">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2 id="babyBrowserTitle" style="margin:0">🌐 BABY BROWSER</h2><button id="babyBrowserClose" type="button">Fechar</button></div>
       <p>Navegador público do BABY, você controla igual aqui: digita busca ou endereço, volta, avança, recarrega e toca nos links. Eu navego junto e resumo com fonte. Login e compra só você faz pessoalmente — eu nunca.</p>
@@ -3263,6 +3281,19 @@ if (babyIdeasList) babyIdeasList.addEventListener('click', e => {
   const menu = $('babyChatMenu'); if (menu) menu.open = false;
   send(card.dataset.idea);
 });
+/* Ideias abaixo do CRYPY NEWS: botao abre o mesmo painel de cards. */
+const babyIdeasBtn = $('babyIdeasBtn'), babyIdeasDialog = $('babyIdeasDialog');
+if (babyIdeasBtn && babyIdeasDialog && babyIdeasList) {
+  const box = $('babyIdeasDialogList');
+  babyIdeasList.querySelectorAll('[data-idea]').forEach(card => box.appendChild(card.cloneNode(true)));
+  babyIdeasBtn.addEventListener('click', () => { if (typeof babyIdeasDialog.showModal === 'function') babyIdeasDialog.showModal(); else babyIdeasDialog.setAttribute('open',''); });
+  $('babyIdeasClose').addEventListener('click', () => babyIdeasDialog.close());
+  box.addEventListener('click', e => {
+    const card = e.target.closest('[data-idea]'); if (!card) return;
+    babyIdeasDialog.close();
+    send(card.dataset.idea);
+  });
+}
 $('cmdBar').addEventListener('click', e => {
   const cmd = e.target.dataset?.cmd; if (!cmd) return;
   if (cmd === '/lembrar') { $('message').value = '/lembrar '; $('message').focus(); return; }
