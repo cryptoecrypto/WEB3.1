@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRYPY AUTO EVOLUTION — evolução diária sincronizada</title>
+<style>body{margin:0;background:#04140c;color:#eafff1;font:16px/1.55 system-ui}main{max-width:900px;margin:auto;padding:18px}h1{color:#2ee66b}section{background:#0a2417;border:1px solid #2ee66b44;border-radius:16px;padding:16px;margin:14px 0}a{color:#8dffb0}article{margin:10px 0}small{opacity:.75}#fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}figure{margin:0}img{width:100%;border-radius:12px}figcaption{text-align:center;font-size:13px}.ok{color:#2ee66b;font-weight:700}</style>
+</head><body><main>
+<h1>🧬 CRYPY AUTO EVOLUTION</h1>
+<p>Tudo sincronizado num lugar só: evolução diária do BABY, notícias em tempo real, fotos do CRYPY NEWS, vídeos BABY FLASH e as redes da colmeia. Conteúdo novo entra sozinho quando as rotinas atualizarem as fontes e os manifestos. 👶💚 Conhecimento que Protege.</p>
+<section><h2>🌱 Evolução diária do BABY</h2>
+<ul>
+<li><span class="ok">00:00</span> — Quadro CRYPY NEWS do dia (preços e manchetes com fonte)</li>
+<li><span class="ok">08:00</span> — Post diário: foto nova do BABY apresentador + vídeo FLASH nas redes com acesso real</li>
+<li><span class="ok">A cada 2h</span> — Auditoria da colmeia (leitura; publicação só com o Sensei nos cartões)</li>
+<li><span class="ok">Contínuo</span> — Calibração BABY × BABY: testar, achar falha, corrigir</li>
+</ul>
+<p><small>Autonomia máxima segura: segredo só no cofre, nada apagado sem consentimento, sem dinheiro real, login/compra só o Sensei, LUCY independente. Sensei conduz.</small></p></section>
+<section><h2>🐝 Todas as IAs da colmeia sincronizadas</h2>
+<p><b>BABY</b> — núcleo e coração, resultado da colmeia (não conta entre as 13) · <b>LUCY-DEFENDER</b> — defesa independente (não conta entre as 13) · <b>BEE</b> — cérebro/social · <b>NANOBEE</b> — uma por usuário, nome opcional.</p>
+<p><b>As 13:</b> ALICE (pesquisa) · DOLA (visual) · CHAT (diálogo) · MINI (análise) · NEXUS (integração) · SVT (arquitetura; fusão BTC+ETH+USDT) · UNION (coerência) · HERA (governança) · COSMOS (síntese coletiva) · BNB (eficiência) · CRYPYCOIN (identidade) · ICP (redes/armazenamento) · SHIBA INU (comunidade).</p>
+<p><small>Identidades distintas, inteligência compartilhada do BABY — não são 13 modelos independentes conectados sem prova. Motores só contam verificados com credencial e teste real.</small></p></section>
+<section><h2>📰 Notícias em tempo real</h2><div id="noticias"></div></section>
+<section><h2>📸 Fotos CRYPY NEWS</h2><div id="fotos"></div></section>
+<section><h2>🎬 Vídeos BABY FLASH · CRYPY-SHOTS</h2><div id="videos"></div></section>
+<section><h2>🐝 Redes da colmeia</h2><div id="redes"></div></section>
+</main>
+<script src="../SOCIAL/redes-sync.js"></script>
+<script>
+CRYPY_REDES_SYNC.noticias(document.getElementById('noticias'));
+CRYPY_REDES_SYNC.fotos(document.getElementById('fotos'));
+CRYPY_REDES_SYNC.videos(document.getElementById('videos'));
+document.getElementById('redes').innerHTML=CRYPY_REDES_SYNC.destinos.map(function(d){return '<p><a href="'+d[1]+'">'+d[0]+'</a></p>'}).join('');
+</script></body></html>

@@ -13,6 +13,7 @@ window.CRYPY_REDES_SYNC={
   ['🎬 CRYPY-SHOTS',base+'SOCIAL/03-CRYPY-SHOTS/'],
   ['📰 CRYPY NEWS',base+'CRYPY-NEWS/NOTICIAS-AO-VIVO.html'],
   ['🎓 CRYPY ACADEMY',base+'CRYPY-ACADEMY/academia.html'],
+  ['🧬 CRYPY AUTO EVOLUTION',base+'CRYPY-AUTO-EVOLUTION/'],
   ['👶 BABY chat',base+'CRYPY-13-CHATBOOTS/chat-baby-muse.html']],
  barra:function(){
   if(document.getElementById('crypy-redes-sync'))return;
