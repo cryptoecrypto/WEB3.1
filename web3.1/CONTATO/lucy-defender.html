@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>LUCY DEFENDER · CryptoëCrypto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#242217,transparent 56%),#0a0c10;color:#f8f7ef;font:16px/1.5 system-ui,sans-serif;--gold:#ffd553;--line:#353738}
+main{width:min(720px,94%);margin:auto;padding:18px 0}header,form,nav,.brand{display:flex;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}svg{width:44px;flex:none}h1{font-size:clamp(15px,4vw,21px);letter-spacing:.04em;margin:0}small,.note{font-size:13px;color:#bbbfc6}small{display:block}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer}button,input{border:1px solid var(--line);border-radius:14px;background:#191c21;padding:11px 14px}button:hover,button:focus-visible,a:focus-visible{border-color:var(--gold)}button:disabled{opacity:.6}#clear{font-size:13px;background:transparent}#log{height:clamp(190px,38dvh,450px);overflow:auto;padding:18px 4px}article{width:fit-content;max-width:92%;border:1px solid var(--line);padding:12px 16px;border-radius:4px 18px 18px;background:#171a20;overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:14px}article:before{content:'LUCY';display:block;color:var(--gold);font:bold 12px monospace;letter-spacing:.13em;margin-bottom:6px}.me{margin-left:auto;background:#35301d;border-radius:18px 4px 18px 18px}.me:before{content:'VOCÊ';color:#fff}nav{flex-wrap:wrap;gap:6px;margin:8px 0 12px}nav button{font-size:14px;padding:9px 12px;border-radius:28px}input{min-width:0;flex:1}#send,.cta{background:var(--gold);color:#17140a;font-weight:700}.note{margin:10px 0 16px}details{padding:14px 16px;background:#181810;border:1px solid #594c24;border-radius:16px;overflow-wrap:anywhere}summary,a{color:var(--gold);cursor:pointer}summary{font-weight:650}.cta{display:inline-block;border-radius:12px;padding:10px 15px;text-decoration:none}details p{font-size:15px}footer{margin:16px 0;text-align:center;color:#aaa;font-size:13px}
+</style>
+<main><header><div class="brand"><svg viewBox="0 0 48 54" fill="none" stroke="#ffd553" stroke-width="2.5" aria-hidden="true"><path d="M24 2 45 10V26Q44 41 24 52Q4 41 3 26V10Z"/><path d="M24 9 38 15V26Q37 36 24 44Q11 36 10 26V15Z" opacity=".45"/><path d="M15 26 21 32 33 19" stroke-width="4"/></svg><div><h1>LUCY DEFENDER</h1><small>Assistente em testes</small></div></div><button id="clear">Limpar</button></header>
+<section id="log" role="log" aria-label="Conversa" aria-live="polite"></section>
+<nav aria-label="Respostas rápidas"><button>O que você faz?</button><button>Quanto custa?</button><button>Como entrar na lista?</button></nav>
+<form><input aria-label="Pergunta para a Lucy" placeholder="Pergunte à LUCY…" maxlength="800" required autocomplete="off"><button id="send">Enviar</button></form>
+<p class="note">As respostas rápidas são locais. Ao tocar em Enviar, sua pergunta vai ao servidor do BABY e pode ser processada por uma IA externa. Cada pergunta é independente. Não envie senhas, chaves ou dados pessoais.</p>
+<details id="lista"><summary>Lista de interesse gratuita</summary>
+<p>Quer receber um aviso por e-mail quando a LUCY for lançada? Envie a mensagem pelo seu aplicativo de e-mail. A equipe registra o pedido manualmente. Sem assinatura ou cobrança.</p>
+<a class="cta" href="mailto:cryptoecryptosubc@gmail.com?subject=LUCY%20DEFENDER%20-%20entrar&body=Quero%20receber%20por%20e-mail%20o%20aviso%20de%20lan%C3%A7amento%20da%20LUCY%20DEFENDER.">Preparar e-mail</a>
+<p>Se o aplicativo não abrir, escreva para cryptoecryptosubc@gmail.com com o assunto “LUCY DEFENDER - entrar”. Para <a href="mailto:cryptoecryptosubc@gmail.com?subject=LUCY%20DEFENDER%20-%20sair">sair da lista</a>, use “LUCY DEFENDER - sair”.</p></details>
+<footer>CryptoëCrypto · Colmeia</footer></main>
+<script>
+const el=s=>document.querySelector(s),log=el('#log'),input=el('input'),list=el('details');
+let pending;
+function say(text,me=false){const node=document.createElement('article');node.textContent=text;if(me)node.className='me';log.append(node);log.scrollTop=log.scrollHeight;return node}
+function reset(){pending?.abort();log.replaceChildren();list.open=location.hash==='#lista';input.value='';say('Olá! Sou a LUCY. Posso explicar o projeto e tirar dúvidas sobre segurança digital. Ainda estou em testes na Colmeia. Não tenho acesso ao seu aparelho.')}
+el('#clear').onclick=reset;reset();
+const faq=['A LUCY DEFENDER está em testes para conferir alterações em arquivos, revisar eventos e registrar evidências para análise humana. O chat não faz varreduras nem bloqueios.','Ainda não há venda nem preço anunciado. A lista de interesse é gratuita e não ativa um serviço.','Abra a mensagem abaixo e envie pelo seu e-mail para pedir o aviso. Apenas abrir a mensagem não faz a inscrição.'];
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{say(b.textContent,true);say(faq[i]);if(i===2){list.open=true;list.scrollIntoView({block:'nearest'})}});
+el('form').onsubmit=async e=>{
+ e.preventDefault();const question=input.value.trim();if(!question||pending)return;
+ say(question,true);input.value='';const answer=say('Consultando a IA…');el('#send').disabled=true;
+ const controller=pending=new AbortController(),timer=setTimeout(()=>controller.abort(),40000);
+ try{
+ const r=await fetch('https://crypy-baby-reserve.onrender.com/api/lucy/chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({question}),signal:controller.signal});
+ if(r.status===429){answer.textContent='Muitas perguntas seguidas. Aguarde um pouco antes de tentar de novo.';return}
+ if(!r.ok)throw Error();const data=await r.json();
+ if(!data.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error();
+ answer.textContent=data.reply;
+ }catch{answer.textContent='Não consegui consultar a IA agora. As respostas rápidas e a lista gratuita continuam disponíveis.'}
+ finally{clearTimeout(timer);pending=null;el('#send').disabled=false;log.scrollTop=log.scrollHeight}
+};
+</script></html>
