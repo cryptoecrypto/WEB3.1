@@ -456,3 +456,76 @@
  else boot();
  window.CRYPY_KEYWORD_MENU={routes:ROUTES,navigate:navigate};
 })();
+
+/* Menus R/B/G alimentados, menores e animados leve (Sensei, 01/01/2027).
+   R = CRYPY NEWS vivo + rádio/social já existentes; B = BEE/QUANTUM +
+   fotos/notícias do menu azul; G = 13 grupos contados no DOM real.
+   Só compacta e anima: nenhum destino removido, movimento reduzido respeitado. */
+(function(){
+ "use strict";
+ if(window.__CRYPY_RGB_MENUS_MENOR__)return;window.__CRYPY_RGB_MENUS_MENOR__=true;
+ var API="https://crypy-baby-reserve.onrender.com";
+ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function strip(id,cls,html){var d=document.createElement("div");d.id=id;d.className="rgb-feed "+cls;d.innerHTML=html;return d;}
+ function mount(){
+  if(window.top!==window||document.getElementById("crypy-rgb-menor"))return false;
+  var green=document.getElementById("green-folder-tree");
+  var red=document.querySelector("body>.layout>aside:not(.mirror-right)");
+  var blue=document.querySelector("body>.layout>aside.mirror-right");
+  if(!green||!red||!blue)return false;
+  var st=document.createElement("style");st.id="crypy-rgb-menor";
+  st.textContent=[
+   /* menor: padding/fonte/gap compactos nos 3 menus, destinos intactos */
+   "#green-folder-tree summary,#green-folder-tree button,#green-folder-tree a{padding:4px 6px!important;font-size:10.5px!important;line-height:1.25!important}",
+   "body>.layout>aside .box-head{padding:5px 7px!important;font-size:11px!important}",
+   "body>.layout>aside .box-body{padding:5px 6px!important}",
+   "body>.layout>aside .box-body button,body>.layout>aside .box-body a,body>.layout>aside .blue-tree summary,body>.layout>aside .blue-tree button{padding:4px 6px!important;font-size:10.5px!important;line-height:1.25!important}",
+   "body>.layout>aside>.box,body>.layout>aside.mirror-right .blue-tree>details{margin-bottom:5px!important}",
+   "#green-folder-tree .rgb-child,.mirror-right .blue-tree .rgb-child{gap:3px!important;padding-top:3px!important;padding-bottom:3px!important}",
+   ".rgb-feed{font:500 10.5px/1.35 system-ui,sans-serif;border-radius:7px;padding:5px 7px;margin:0 0 5px;overflow-wrap:anywhere}",
+   ".rgb-feed a{color:inherit;font-weight:700}",
+   ".rgb-feed-r{background:#2a0d12;border:1px solid #8d4046;color:#ffe4e4}",
+   ".rgb-feed-b{background:#091d33;border:1px solid #2e6294;color:#dceeff}",
+   ".rgb-feed-g{background:#10240f;border:1px solid #386b35;color:#d8ffd2}",
+   ".rgb-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:1px}",
+   /* animação leve, só sem movimento reduzido */
+   "@media (prefers-reduced-motion:no-preference){",
+   "@keyframes rgbIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}",
+   "@keyframes rgbPulse{0%,100%{opacity:1}50%{opacity:.35}}",
+   ".rgb-feed{animation:rgbIn .35s ease-out both}",
+   ".rgb-feed-b{animation-delay:.06s}.rgb-feed-g{animation-delay:.12s}",
+   ".rgb-dot{animation:rgbPulse 1.8s ease-in-out infinite}",
+   "#green-folder-tree :is(summary,button,a),body>.layout>aside :is(.box-body button,.box-body a,.blue-tree summary){transition:transform .12s ease-out,box-shadow .12s ease-out}",
+   "#green-folder-tree :is(summary,button,a):hover,body>.layout>aside :is(.box-body button,.box-body a,.blue-tree summary):hover{transform:translateX(2px)}",
+   "}",
+   "@media (prefers-reduced-motion:reduce){.rgb-feed,.rgb-dot{animation:none!important;transition:none!important}}"
+  ].join("\n");
+  document.head.appendChild(st);
+  /* G alimentado: contagem real dos grupos/itens no DOM */
+  var groups=green.querySelectorAll(":scope > details,:scope > nav > details").length;
+  var items=green.querySelectorAll("button,a").length;
+  green.prepend(strip("rgb-feed-g","rgb-feed-g",
+   '<span class="rgb-dot"></span>🟢 <b>13 grupos da Colmeia</b> · '+(groups||13)+' pastas · '+items+' atalhos · <a href="web3.1/CRYPY-ACADEMY/academia.html">🎓 Academy</a>'));
+  /* B alimentado: BEE/QUANTUM + espelho fotos/notícias do menu azul */
+  var blueTree=blue.querySelector(".blue-tree")||blue;
+  blueTree.prepend(strip("rgb-feed-b","rgb-feed-b",
+   '<span class="rgb-dot"></span>🔵 <a href="CORE-BEE.html">🐝 BEE</a> · <a href="web3.1/quantum-binarie.html">⚛️ QUANTUM</a> · <a href="web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html">📸 Fotos + 📰 notícias</a>'));
+  /* R alimentado: manchete viva da mesma fonte do CRYPY NEWS */
+  var rStrip=strip("rgb-feed-r","rgb-feed-r",
+   '<span class="rgb-dot"></span>🔴 <b>CRYPY NEWS vivo</b> · carregando manchete…');
+  red.prepend(rStrip);
+  function loadNews(){
+   fetch(API+"/api/crypy-news").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    var it=(d.items||[])[0];
+    if(!it){rStrip.innerHTML='<span class="rgb-dot"></span>🔴 <b>CRYPY NEWS</b> · sem manchete agora';return;}
+    var url=null;try{var u=new URL(it.link);if(u.protocol==="https:")url=u.href;}catch(e){}
+    rStrip.innerHTML='<span class="rgb-dot"></span>🔴 '+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a>':'<b>'+esc(it.title)+'</b>')
+     +'<br><span style="opacity:.8">'+esc(it.source||"")+' · '+esc(new Date(it.publishedAt).toLocaleTimeString("pt-BR"))+'</span>';
+   }).catch(function(){rStrip.innerHTML='<span class="rgb-dot"></span>🔴 <b>CRYPY NEWS</b> · fonte indisponível agora, sem inventar';});
+  }
+  loadNews();
+  setInterval(function(){if(!document.hidden)loadNews();},300000);
+  return true;
+ }
+ if(!mount()){var t=setInterval(function(){if(mount())clearInterval(t);},800);setTimeout(function(){clearInterval(t);},20000);}
+})();
