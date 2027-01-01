@@ -169,3 +169,8 @@ data=games.read_bytes()
 old=b'<link rel="stylesheet" href="../assets/css/crypy-responsive.css">'
 if data.count(old)!=1:raise SystemExit("Referência CSS mudou")
 games.write_bytes(data.replace(old,b'<!-- CSS responsivo externo ausente; estilos responsivos originais inline preservados. -->',1))
+
+# Três fragmentos ausentes de destinos 200, identificados após a varredura completa.
+repair("index5.html",{"#colmeia":"web3.1/MENU-HTML.html"})
+repair("web3.1/CRYPY-13-CHATBOOTS/BEE-GRUPOS/GRUPO6.html",{"../index.html#mapa":"web3.1/MENU-HTML.html"})
+repair("web3.1/GRUPO6.html",{"../index.html#mapa":"web3.1/MENU-HTML.html"})
