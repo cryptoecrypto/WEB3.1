@@ -670,9 +670,11 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
           <button id="babySaveDefaultMenu" type="button" style="background:#06351f;border:1px solid #55d98b;font-weight:900">⭐ Salvar configuração atual como padrão</button>
           <p class="hint" id="babySaveDefaultMenuStatus" role="status" hidden></p>
-          <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog">📰 Gerenciar feed</button>
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): manter ativo, só não aparece no MENU. Reverter = tirar o hidden. -->
+          <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog" hidden>📰 Gerenciar feed</button>
 
-          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel">
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): Feed Discover ativo por trás, só não aparece no MENU. Reverter = tirar o hidden. -->
+          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
             <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
               <p style="margin:4px 0;font-size:.92em;line-height:1.45">Notícias espelhadas das fontes públicas (Google News RSS no backend + CRYPY NEWS), com <b>imagem gerada do BABY na cena</b> — nunca a foto da notícia. Fonte e link sempre no card. 👶💚</p>
@@ -684,7 +686,8 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
             </div>
           </details>
-          <details class="baby-voice-choices" id="babyDailyPostPanel">
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): post diário ativo por trás (agendamento/backend intactos), só não aparece no MENU. Reverter = tirar o hidden. -->
+          <details class="baby-voice-choices" id="babyDailyPostPanel" hidden>
             <summary>📣 Post diário do BABY <span aria-hidden="true">›</span></summary>
             <div id="babyDailyPostBody" style="font-size:.92em;line-height:1.45">
               <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
