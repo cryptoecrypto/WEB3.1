@@ -115,7 +115,7 @@
  // Previa do album: os mesmos 23.000 pontos compoem a imagem dentro do menu azul.
  function renderAlbumPreview(){
   if(!albumPro||!root.document?.body)return false;
-  const labels=[...root.document.querySelectorAll("div,span,p,small")].filter(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);
+  const labels=[...root.document.querySelectorAll("div,span,p,small,output")].filter(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);
   if(!labels.length)return false;
   const label=labels[labels.length-1],card=label.parentElement;if(!card)return false;[...card.children].forEach(el=>{if(el!==label&&el.tagName==="DIV"&&!(el.textContent||"").trim()&&!el.querySelector("canvas,img"))el.style.display="none"});
   let canvas=card.querySelector(":scope > canvas[data-crypy-swarm-image='23000']");
@@ -123,12 +123,33 @@
    canvas.setAttribute("aria-label","Imagem composta por 23.000 nanoboots sincronizados");
    canvas.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:120px;aspect-ratio:184/125;object-fit:cover;border-radius:8px;background:#02070e";
    card.insertBefore(canvas,label);}
-  if(canvas.dataset.file===albumPro.file)return true;
+  if(canvas.dataset.file===albumPro.file){azulExtra(card);return true}
   canvas.width=184;canvas.height=125;canvas.dataset.file=albumPro.file;
   const ctx=canvas.getContext("2d",{alpha:false}),data=ctx.createImageData(184,125);
   albumPro.points.forEach((point,i)=>{const n=parseInt(point[2].slice(1),16),k=i*4;
    data.data[k]=(n>>16)&255;data.data[k+1]=(n>>8)&255;data.data[k+2]=n&255;data.data[k+3]=255;});
-  ctx.putImageData(data,0,0);return true;
+  ctx.putImageData(data,0,0);azulExtra(card);return true;
+ }
+
+ // Abaixo da caixa Arvore da Vida (Sensei 01/01 18:15): fotos NEWS + noticias + videos SHOTS.
+ let azulExtraDone=false;
+ function azulExtra(card){
+  if(azulExtraDone||!card||!card.parentElement)return;azulExtraDone=true;
+  const box=root.document.createElement("section");box.id="crypy-azul-fotos-news-videos";
+  box.style.cssText="margin-top:10px;padding:10px;border:1px solid rgba(96,165,250,.45);border-radius:12px;background:rgba(8,20,40,.92);color:#dbeafe;font:13px system-ui";
+  box.innerHTML="<strong>📸 Fotos CRYPY NEWS</strong><div data-fotos style='display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0'>Carregando fotos…</div><strong>📰 Notícias</strong><div data-news style='margin:8px 0'>Carregando notícias…</div><strong>🎬 Vídeos CRYPY-SHOTS</strong><div data-videos style='margin-top:8px'>Carregando vídeos…</div>";
+  card.parentElement.insertBefore(box,card.nextSibling);
+  const load=(src,cb)=>{const sc=root.document.createElement("script");sc.src=src+"?v="+Date.now();sc.onload=cb;sc.onerror=cb;root.document.head.appendChild(sc)};
+  load("/web3.1/CRYPY-13-CHATBOOTS/crypy-news-fotos.js",()=>{
+   const fotos=(root.CRYPY_NEWS_FOTOS||[]).slice(0,9),el=box.querySelector("[data-fotos]");
+   el.innerHTML=fotos.length?fotos.map(f=>"<img alt='Foto CRYPY NEWS "+(f.data||"")+"' src='"+f.src+"' style='width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px'>").join(""):"Sem fotos no manifesto ainda.";});
+  load("/web3.1/CRYPY-13-CHATBOOTS/crypy-shots-videos.js",()=>{
+   const vids=root.CRYPY_SHOTS_VIDEOS||[],el=box.querySelector("[data-videos]");
+   el.innerHTML=vids.length?vids.map(v=>v.url?"<a href='"+v.url+"' target='_blank' rel='noopener' style='color:#93c5fd;display:block'>▶ "+v.titulo+" ("+v.data+")</a>":"<span style='display:block'>🎬 "+v.titulo+" ("+v.data+") — aguardando publicação</span>").join(""):"Sem vídeos ainda.";});
+  fetch("https://crypy-baby-reserve.onrender.com/api/crypy-news").then(r=>r.json()).then(d=>{
+   const items=(d.items||d.news||d.manchetes||[]).slice(0,5),el=box.querySelector("[data-news]");
+   el.innerHTML=items.length?items.map(n=>"<a href='"+(n.link||n.url||"#")+"' target='_blank' rel='noopener' style='color:#bfdbfe;display:block;margin:4px 0'>• "+(n.title||n.titulo||"")+" <small>("+(n.source||n.fonte||"")+")</small></a>").join(""):"Notícias indisponíveis agora.";
+  }).catch(()=>{box.querySelector("[data-news]").textContent="Notícias indisponíveis agora."});
  }
  let previewTries=0;const previewTimer=root.setInterval?.(()=>{if(renderAlbumPreview()||++previewTries>60)root.clearInterval(previewTimer)},1000);
  // HOLOGRAM 3D PRO: malhas de pontos paramétricas, projeção perspectiva e RGB por profundidade.
@@ -604,7 +625,7 @@
   // 23.000 nanoboots compõem outra foto da Árvore da Vida (ordem aleatória sem
   // repetir), a prévia do menu azul acompanha e, se o menu redesenhar e o
   // canvas sumir, ele é recolocado. Página oculta não busca rede (networkReady).
-  root.setInterval?.(()=>{renderAlbumPreview();if(now()>=albumNext)void loadAlbum()},1000);
+  root.setInterval?.(()=>{renderAlbumPreview();const lb=[...root.document.querySelectorAll("output,div,span")].find(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);if(lb&&lb.parentElement)azulExtra(lb.parentElement);if(now()>=albumNext)void loadAlbum()},1000);
  }
  if(isHome()){
   const script=root.document.createElement("script");
