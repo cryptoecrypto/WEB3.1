@@ -862,8 +862,10 @@ def apply(root):
     def zero_bridge(s):
         s = swap(s, ' let previewTries=0;const previewTimer=root.setInterval?.(',
             ' let previewTries=0;const previewTimer=root.document?.getElementById("crypy-zero-effects-v1")?null:root.setInterval?.(')
-        s = swap(s, ' if(isHome())void loadAlbum();\n if(isHome()){',
-            ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1"))void loadAlbum();\n if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1")){')
+        # Album rotation now lives inside its own HOME block.
+        for marker in ('  void loadAlbum();', '  const script=root.document.createElement("script");'):
+            s = swap(s, ' if(isHome()){\n' + marker,
+                ' if(isHome()&&!root.document?.getElementById("crypy-zero-effects-v1")){\n' + marker)
         return s
     update(nano/"grupo12-desenhos-bridge.js", zero_bridge)
     count = 0
