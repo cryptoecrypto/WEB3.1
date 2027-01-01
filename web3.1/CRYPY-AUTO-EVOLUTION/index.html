@@ -22,6 +22,7 @@
 <p><button id="saude-rodar" type="button">🩺 Rodar checks agora</button> <button id="saude-copiar" type="button">📋 Copiar relatório</button></p>
 <div id="saude-resultado">Checks rodando…</div>
 <h3>🔗 Links da colmeia — varrer e reparar</h3><p>Varre todos os links desta página e os destinos das redes. Link interno quebrado com destino real conhecido ele <b>repara na hora</b> (reescreve o endereço e testa de novo). Link sem destino real <b>não é inventado</b>: entra na fila nomeado, aguardando decisão do Sensei.</p><p><button id="links-rodar" type="button">🔗 Varrer links agora</button></p><div id="links-resultado">Varredura de links rodando…</div>
+<h3>🛡️ LUCY-DEFENDER — vulnerabilidade da colmeia</h3><p>A LUCY é <b>independente</b>: ela audita e recomenda, ninguém desativa os controles dela e nenhuma IA muda regra fundamental de segurança. Esta varredura é segura: <b>não lê segredo nenhum</b> (só nomes de chaves do aparelho, nunca valores), não tenta invadir e não apaga nada. O que ela confere: página em HTTPS, conteúdo misto (http dentro de https), links externos sem proteção, formulários inseguros, scripts de fora e nomes de chave que parecem segredo guardado no aparelho. Correção evidente ela faz na hora (link externo ganha <code>rel="noopener noreferrer"</code>); o resto entra na fila nomeado.</p><p><button id="lucy-rodar" type="button">🛡️ LUCY varrer vulnerabilidade</button></p><div id="lucy-resultado">Varredura da LUCY rodando…</div>
 <h3>🧾 Fila de correções</h3><div id="saude-fila">Fila vazia. 👶💚</div>
 <p><small>Relatório e fila ficam salvos neste aparelho (localStorage) e acompanham a auditoria de 2h e a calibração BABY × BABY.</small></p></section>
 <section><h2>📰 Notícias em tempo real</h2><div id="noticias"></div></section>
@@ -137,6 +138,49 @@ function varrerLinks(){
  });
 }
 document.getElementById('links-rodar').addEventListener('click',varrerLinks);
-mostrarFila();rodar();varrerLinks();
+
+/* 🛡️ LUCY-DEFENDER: auditoria segura de vulnerabilidade, sem ler segredo,
+   sem desativar controle nenhum. Corrige o evidente, fila o resto. */
+function varrerLucy(){
+ var box=document.getElementById('lucy-resultado');box.textContent='Varredura da LUCY rodando…';
+ var linhas=[],riscos=0,corrigidos=0;
+ function risco(id,titulo,detalhe,proximo){riscos++;linhas.push('⚠️ '+titulo+': '+detalhe);
+  enfileirar({id:'lucy:'+id,titulo:'LUCY — '+titulo,detalhe:detalhe,proximo:proximo})}
+ function ok(id,msg){fechar('lucy:'+id);linhas.push('✅ '+msg)}
+ if(location.protocol==='https:')ok('https','Página servida em HTTPS');
+ else risco('https','Sem HTTPS','página aberta em '+location.protocol,'servir só em HTTPS (deploy/cartão do Sensei)');
+ var mistos=[];
+ document.querySelectorAll('img[src],script[src],link[href],iframe[src]').forEach(function(el){
+  var u=el.src||el.href||'';if(u.indexOf('http://')===0)mistos.push(u)});
+ if(mistos.length)risco('misto','Conteúdo misto',mistos.length+' recurso(s) http dentro da página','trocar para https no código (cartão do Sensei)');
+ else ok('misto','Sem conteúdo misto (nenhum recurso http)');
+ var externos=0;
+ document.querySelectorAll('a[href]').forEach(function(a){
+  var u;try{u=new URL(a.href)}catch(e){return}
+  if(u.origin!==location.origin&&u.protocol.indexOf('http')===0){externos++;
+   if(a.target==='_blank'&&!/noopener/.test(a.rel||'')){a.rel=((a.rel||'')+' noopener noreferrer').trim();corrigidos++}}});
+ ok('externos',externos+' link(s) externo(s) conferidos'+(corrigidos?'; '+corrigidos+' corrigido(s) com rel="noopener noreferrer"':''));
+ var formsRuins=0;
+ document.querySelectorAll('form').forEach(function(f){
+  var a=f.getAttribute('action')||'';
+  if(a.indexOf('http://')===0)formsRuins++});
+ if(formsRuins)risco('form','Formulário inseguro',formsRuins+' formulário(s) enviando para http','trocar destino para https (cartão do Sensei)');
+ else ok('form','Nenhum formulário enviando para http');
+ var scriptsFora=[];
+ document.querySelectorAll('script[src]').forEach(function(el){
+  try{var u=new URL(el.src);if(u.origin!==location.origin)scriptsFora.push(u.hostname)}catch(e){}});
+ if(scriptsFora.length)linhas.push('ℹ️ Script(s) de fora carregando: '+scriptsFora.join(', ')+' — conferir origem conhecida na auditoria.');
+ else ok('scripts','Nenhum script de fora carregando nesta página');
+ var nomes=[];
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';
+  if(/(token|secret|senha|password|api[_-]?key|private)/i.test(k))nomes.push(k)}}catch(e){}
+ if(nomes.length)risco('segredo-aparelho','Nome de chave parecendo segredo no aparelho',nomes.join(', ')+' (só o nome foi lido, valor nunca)','segredo mora só no cofre: remover do aparelho e rotacionar se era real (decisão do Sensei)');
+ else ok('segredo-aparelho','Nenhum nome de chave parecendo segredo no aparelho');
+ linhas.push(riscos?'🛡️ LUCY: '+riscos+' risco(s) na fila nomeado(s) — nada inventado, nada apagado.':'🛡️ LUCY: nenhum risco nesta varredura. "Se eu não vi, não passou."');
+ box.innerHTML=linhas.map(function(l){return '<p>'+esc(l)+'</p>'}).join('');
+ mostrarFila();return linhas.join('\n');
+}
+document.getElementById('lucy-rodar').addEventListener('click',varrerLucy);
+mostrarFila();rodar();varrerLinks();varrerLucy();
 })();
 </script></body></html>
