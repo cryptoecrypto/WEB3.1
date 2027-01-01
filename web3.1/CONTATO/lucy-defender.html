@@ -4,8 +4,24 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#242217,transparent 56%),#0a0c10;color:#f8f7ef;font:16px/1.5 system-ui,sans-serif;--gold:#ffd553;--line:#353738}
 main{width:min(720px,94%);margin:auto;padding:18px 0}header,form,nav,.brand{display:flex;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}svg{width:44px;flex:none}h1{font-size:clamp(15px,4vw,21px);letter-spacing:.04em;margin:0}small,.note{font-size:13px;color:#bbbfc6}small{display:block}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer}button,input{border:1px solid var(--line);border-radius:14px;background:#191c21;padding:11px 14px}button:hover,button:focus-visible,a:focus-visible{border-color:var(--gold)}button:disabled{opacity:.6}#clear{font-size:13px;background:transparent}#log{height:clamp(190px,38dvh,450px);overflow:auto;padding:18px 4px}article{width:fit-content;max-width:92%;border:1px solid var(--line);padding:12px 16px;border-radius:4px 18px 18px;background:#171a20;overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:14px}article:before{content:'LUCY';display:block;color:var(--gold);font:bold 12px monospace;letter-spacing:.13em;margin-bottom:6px}.me{margin-left:auto;background:#35301d;border-radius:18px 4px 18px 18px}.me:before{content:'VOCÊ';color:#fff}nav{flex-wrap:wrap;gap:6px;margin:8px 0 12px}nav button{font-size:14px;padding:9px 12px;border-radius:28px}input{min-width:0;flex:1}#send,.cta{background:var(--gold);color:#17140a;font-weight:700}.note{margin:10px 0 16px}details{padding:14px 16px;background:#181810;border:1px solid #594c24;border-radius:16px;overflow-wrap:anywhere}summary,a{color:var(--gold);cursor:pointer}summary{font-weight:650}.cta{display:inline-block;border-radius:12px;padding:10px 15px;text-decoration:none}details p{font-size:15px}footer{margin:16px 0;text-align:center;color:#aaa;font-size:13px}
+header{display:grid;grid-template-columns:clamp(96px,29vw,160px) 1fr;gap:14px;align-items:center}
+#portrait{padding:0;line-height:0;border:1px solid #a78b46;border-radius:20px;overflow:hidden;background:#111c32;box-shadow:0 4px 24px #135ec833;touch-action:manipulation}
+#portrait video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;pointer-events:none}
+#info{min-width:0}#info h1{font-size:clamp(16px,4.8vw,28px);line-height:1.2}
+#info small{margin:4px 0 10px}.controls{display:flex;gap:6px;flex-wrap:wrap}
+.controls button{font:600 13px system-ui;padding:8px 11px;min-height:44px;touch-action:manipulation}
+#sound{color:#161209;background:var(--gold)}#sound[aria-pressed=true]{background:#a4f7cd}
+#clear{padding-inline:9px}#log{height:clamp(170px,34dvh,430px)}
+@media(max-width:460px){.controls button{padding:6px 8px;font-size:12px}header{gap:10px}main{padding-top:10px}}
+@media(max-height:500px){header{grid-template-columns:72px 1fr;padding-bottom:8px}#info small{display:none}.controls{margin-top:5px}#log{height:130px}}
 </style>
-<main><header><div class="brand"><svg viewBox="0 0 48 54" fill="none" stroke="#ffd553" stroke-width="2.5" aria-hidden="true"><path d="M24 2 45 10V26Q44 41 24 52Q4 41 3 26V10Z"/><path d="M24 9 38 15V26Q37 36 24 44Q11 36 10 26V15Z" opacity=".45"/><path d="M15 26 21 32 33 19" stroke-width="4"/></svg><div><h1>LUCY DEFENDER</h1><small>Assistente em testes</small></div></div><button id="clear">Limpar</button></header>
+<main><header>
+<button id="portrait" type="button" aria-label="Ativar som da LUCY" aria-pressed="false">
+<video id="avatar" width="288" height="360" poster="./lucy-oficial.jpg" src="./lucy-oficial.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Avatar oficial da LUCY DEFENDER"></video>
+</button>
+<div id="info"><h1>LUCY DEFENDER</h1><small>Assistente em testes</small>
+<div class="controls"><button id="sound" type="button" aria-pressed="false">Ativar som</button><button type="button" id="motion">Pausar</button><button type="button" id="clear">Limpar</button></div>
+<small id="mediaNotice" role="status" hidden></small></div></header>
 <section id="log" role="log" aria-label="Conversa" aria-live="polite"></section>
 <nav aria-label="Respostas rápidas"><button>O que você faz?</button><button>Quanto custa?</button><button>Como entrar na lista?</button></nav>
 <form><input aria-label="Pergunta para a Lucy" placeholder="Pergunte à LUCY…" maxlength="800" required autocomplete="off"><button id="send">Enviar</button></form>
@@ -15,6 +31,45 @@ main{width:min(720px,94%);margin:auto;padding:18px 0}header,form,nav,.brand{disp
 <a class="cta" href="mailto:cryptoecryptosubc@gmail.com?subject=LUCY%20DEFENDER%20-%20entrar&body=Quero%20receber%20por%20e-mail%20o%20aviso%20de%20lan%C3%A7amento%20da%20LUCY%20DEFENDER.">Preparar e-mail</a>
 <p>Se o aplicativo não abrir, escreva para cryptoecryptosubc@gmail.com com o assunto “LUCY DEFENDER - entrar”. Para <a href="mailto:cryptoecryptosubc@gmail.com?subject=LUCY%20DEFENDER%20-%20sair">sair da lista</a>, use “LUCY DEFENDER - sair”.</p></details>
 <footer>CryptoëCrypto · Colmeia</footer></main>
+<script>
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const video=byId('avatar'),portrait=byId('portrait'),sound=byId('sound'),motion=byId('motion'),notice=byId('mediaNotice');
+ let pausedByUser=false;
+ function sync(){
+  const audible=!video.muted&&!video.paused;
+  sound.textContent=audible?'Silenciar':'Ativar som';
+  portrait.setAttribute('aria-label',sound.textContent+' da LUCY');
+  for(const control of [sound,portrait])control.setAttribute('aria-pressed',String(audible));
+  motion.textContent=video.paused?'Reproduzir':'Pausar';
+ }
+ function start(){
+  if(document.hidden||pausedByUser)return;
+  video.play().catch(()=>{if(video.paused){video.muted=true;sync()}});
+ }
+ function toggleSound(){
+  const turnOn=video.muted||video.paused;
+  video.muted=!turnOn;
+  if(turnOn){pausedByUser=false;start()}
+  sync();
+ }
+ video.muted=true;
+ portrait.onclick=sound.onclick=toggleSound;
+ motion.onclick=()=>{
+  if(video.paused){pausedByUser=false;video.muted=true;start()}
+  else{pausedByUser=true;video.muted=true;video.pause()}
+  sync();
+ };
+ for(const event of ['play','playing','pause','volumechange'])video.addEventListener(event,sync);
+ function suspend(){video.muted=true;video.pause();sync()}
+ document.addEventListener('visibilitychange',()=>document.hidden?suspend():start());
+ window.addEventListener('pagehide',suspend);
+ window.addEventListener('pageshow',start);
+ function unavailable(){notice.hidden=false;notice.textContent='Vídeo indisponível. O chat continua ativo.';portrait.disabled=motion.disabled=sound.disabled=true}
+ video.addEventListener('error',unavailable);
+ if(video.error)unavailable();else{sync();start()}
+})();
+</script>
 <script>
 const el=s=>document.querySelector(s),log=el('#log'),input=el('input'),list=el('details');
 let pending;
