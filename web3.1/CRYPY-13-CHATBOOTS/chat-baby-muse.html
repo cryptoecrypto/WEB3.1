@@ -945,7 +945,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <p class="hint" id="babyVoiceStatus" role="status" hidden></p>
       <form class="composer" id="chatForm">
         <input id="babyTextFile" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
-        <input id="babyMediaFile" type="file" accept=".txt,.md,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.mp4,.webm,.mov,.m4v,text/plain,text/markdown,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp,video/mp4,video/webm,video/quicktime" hidden>
+        <input id="babyMediaFile" type="file" accept=".txt,.md,.pdf,.jpg,.jpeg,.png,.webp,.gif,.bmp,.mp4,.webm,.mov,.m4v,text/plain,text/markdown,application/pdf,image/jpeg,image/png,image/webp,image/gif,image/bmp,video/mp4,video/webm,video/quicktime,.wav,.mp3,.m4a,.ogg,.opus,.flac,.aac,audio/wav,audio/mpeg,audio/mp4,audio/ogg,audio/flac,audio/aac" hidden>
         <button id="babyAttachMedia" type="button" aria-label="Anexar TXT, PDF, imagem ou vídeo" title="Anexar TXT, PDF, imagem ou vídeo">+</button>
         <button id="babyMic" type="button" aria-label="Ditar mensagem" title="Ditar mensagem" aria-pressed="false">🎙</button>
         <span class="smart-wrap"><span class="smart-ghost" id="smartGhost" aria-hidden="true"></span><textarea id="message" maxlength="8000" rows="1" placeholder="Fala com o BABY…" aria-label="Mensagem" title="Smart Compose: sugestão cinza, espaço aceita, Esc dispensa"></textarea></span>
@@ -3274,6 +3274,149 @@ function describeObjects(samples){
   const items=Array.from(totals).sort((a,b)=>b[1].score-a[1].score).slice(0,15);
   return items.length?items.map(([name,item])=>'- '+(objectNames[name]||name)+' (confiança aproximada '+Math.round(item.score*100)+'%'+(samples.length>1?', visto em '+item.count+'/'+samples.length+' quadros':'')+')').join('\n'):'Nenhum objeto do catálogo foi detectado com confiança suficiente; isso não significa que a mídia esteja vazia.';
 }
+/* BABY: transcrição opcional no próprio aparelho. Recursos estáticos fixados;
+   nenhum arquivo, PCM, texto ou conta é enviado aos provedores de modelos. */
+const LOCAL_ASR={
+  model:'Xenova/whisper-tiny',revision:'5332fcc35e32a33b86612b9a57a89be7906102b1',
+  cdn:'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/',
+  host:'https://huggingface.co',
+  runtime:{
+    'transformers.min.js':'sha384-ypqDKlGaciPzMZFxk0iPx9blYGxbZIWTqZX7f6BuiicO9rTfnXfprLBev5KE5OfK',
+    'ort-wasm-simd-threaded.jsep.mjs':'sha384-7GJqH5vc83Yt7VHwrMXTM8bNCrt/e/8eCtok8zlB2u5dwqmhzSakzCkQWrfYGRN4',
+    'ort-wasm-simd-threaded.jsep.wasm':'sha384-u/bDsx39c+wt0LbHmOCydxt4fyiig3118hQgOTfOvrfkgScM4hRo2IwTtlxyoI02'
+  },
+  modelHashes:{
+  "tokenizer_config.json": "sha384-s4ZcjefR7aMRkllgoRlBnKhb9DHDniw3JnkqH7SWqW/ZhUDu7djySQ/Dd3FYpKHg",
+  "tokenizer.json": "sha384-tdKCAqsWji3s5ztuhFXX+wo7L/w9Y0j3uMacO05wXXTQaxena1LHn0Ro5NMxmTOv",
+  "preprocessor_config.json": "sha384-NcKvp3I824YpM5BtNsaZWsgNoxKmNH5nCXqEeJZFZaDbLshye1RSZNhxjXdOSYVW",
+  "generation_config.json": "sha384-u219idQbWgR3ypJe3F/p34DFcAsiZfIi6TQSKYCaoAcwT0BFmDp57a9G+IRCEMJG",
+  "config.json": "sha384-R7eQI8hXpe9pPHesQIdHJWUzQW+Xv/HYvbz4TQvKsAHWtW1i5sQH/KLC4SwXZqNy",
+  "onnx/decoder_model_merged_quantized.onnx": "sha384-Dgj6HfN8wzGEuEAanw227jT0aorAAbIzAJCODQWwryJC3l/JT/DkPEY2e7j9WrDO",
+  "onnx/encoder_model_quantized.onnx": "sha384-WWN8bfgJuULMnWKR8ctOhvOMk+6ENapAwlKG1EGCQ2awtJckjFNMKHlfak+9y4lT"
+}
+};
+function localAsrWorker(cfg){
+  'use strict';
+  let transcriber=null,phase='new',urls=[];
+  const rawFetch=self.fetch.bind(self),assets=new Map();
+  for(const [name,digest] of Object.entries(cfg.runtime))assets.set(cfg.cdn+name,digest);
+  for(const [name,digest] of Object.entries(cfg.modelHashes))assets.set(cfg.host+'/'+cfg.model+'/resolve/'+cfg.revision+'/'+name,digest);
+  // Only exact, integrity-checked GETs. Credentials and referrer never travel.
+  self.fetch=(input,options={})=>{
+    const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url);
+    const requestedMethod=String(options.method||input?.method||'GET').toUpperCase();
+    if(u.search||u.hash||requestedMethod!=='GET'||!assets.has(u.href)||phase!=='loading')return Promise.reject(Error('Rede bloqueada para a transcrição.'));
+    return rawFetch(u.href,{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache',integrity:assets.get(u.href),signal:options.signal}).then(r=>{if(r.status===429){phase='failed';throw Error('Limite temporário de download (HTTP 429). Tente mais tarde.');}return r;});
+  };
+  async function blob(name,type){
+    const r=await self.fetch(cfg.cdn+name);
+    if(!r.ok)throw Error('Motor de áudio indisponível.');
+    const url=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type}));urls.push(url);return url;
+  }
+  async function init(){
+    if(phase!=='new')throw Error('Sessão de áudio inválida.');
+    phase='loading';
+    const runtime=await blob('transformers.min.js','text/javascript');
+    const {pipeline,env}=await import(runtime);
+    env.allowLocalModels=false;env.allowRemoteModels=true;env.remoteHost=cfg.host;env.useBrowserCache=false;
+    env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.wasmPaths={
+      mjs:await blob('ort-wasm-simd-threaded.jsep.mjs','text/javascript'),
+      wasm:await blob('ort-wasm-simd-threaded.jsep.wasm','application/wasm')
+    };
+    transcriber=await pipeline('automatic-speech-recognition',cfg.model,{revision:cfg.revision,dtype:'q8',device:'wasm'});
+    phase='ready';self.fetch=()=>Promise.reject(Error('Rede desligada após carregar o motor.'));
+    // Do not release verified WASM blob URLs before inference finishes.
+    return {ready:true};
+  }
+  self.onmessage=async ev=>{
+    const port=ev.ports?.[0];if(!port)return;
+    try{
+      let result;
+      if(ev.data?.type==='init'){result=await init();}
+      else if(ev.data?.type==='run'&&phase==='ready'&&ev.data.pcm instanceof ArrayBuffer){
+        const pcm=new Float32Array(ev.data.pcm);
+        if(pcm.length<1600||pcm.length>480000)throw Error('Duração de áudio fora do limite.');
+        let sum=0;for(const v of pcm){if(!Number.isFinite(v)||Math.abs(v)>1.01)throw Error('Áudio inválido.');sum+=v*v;}
+        if(sum/pcm.length<1e-7)throw Error('Não foi detectado áudio suficiente.');
+        phase='running';
+        const r=await transcriber(pcm,{language:'portuguese',task:'transcribe',return_timestamps:false,max_new_tokens:128});
+        let text=String(r?.text||'').replace(/\s+/g,' ').trim().slice(0,1800);
+        const words=text.toLocaleLowerCase('pt-BR').split(' '),grams=new Map();
+        let repeats=0;for(let i=0;i+2<words.length;i++){const k=words.slice(i,i+3).join(' ');const n=(grams.get(k)||0)+1;grams.set(k,n);repeats=Math.max(repeats,n);}
+        if(text.length<2||repeats>5)throw Error('Transcrição muito incerta. Tente uma fala mais clara.');
+        result={text};phase='done';pcm.fill(0);
+      }else throw Error('Ação de áudio inválida.');
+      port.postMessage({ok:true,result});
+    }catch(error){phase='failed';port.postMessage({ok:false,error:String(error?.message||'Falha na transcrição').slice(0,180)});}
+    finally{port.close();}
+  };
+}
+function localAsrFrame(workerText){
+  'use strict';
+  let worker,workerUrl;
+  addEventListener('message',event=>{
+    if(event.source!==parent||!event.ports?.[0])return;
+    const p=event.ports[0];
+    try{
+      if(!worker){
+        workerUrl=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}));
+        worker=new Worker(workerUrl);
+        worker.onerror=()=>{try{p.postMessage({ok:false,error:'Motor local não iniciou neste navegador.'});p.close();}catch{}};
+      }
+      const data=event.data,transfer=[p];
+      if(data?.pcm instanceof ArrayBuffer)transfer.push(data.pcm);
+      worker.postMessage(data,transfer);
+    }catch(error){p.postMessage({ok:false,error:'Não foi possível iniciar o motor local.'});p.close();}
+  });
+}
+async function localAudioEvidence(file,stillCurrent,knownDuration=null){
+  const MAX_SIZE=20*1024*1024,MAX_DURATION=60;
+  if(file.size>MAX_SIZE)throw Error('Áudio local: limite de 20 MB.');
+  if(!('OfflineAudioContext' in window)||!('Worker' in window)||!('WebAssembly' in window))throw Error('Transcrição local não disponível neste navegador.');
+  if(navigator.deviceMemory&&navigator.deviceMemory<3)throw Error('Memória insuficiente para o motor de áudio local.');
+  let duration=knownDuration,element=null,mediaUrl=null,frame=null;
+  try{
+    if(duration===null){
+      element=document.createElement('audio');element.preload='metadata';
+      mediaUrl=URL.createObjectURL(file);const ready=mediaEvent(element,'loadedmetadata');element.src=mediaUrl;
+      await ready;duration=element.duration;
+    }
+    if(!Number.isFinite(duration)||duration<=0||duration>MAX_DURATION)throw Error('Áudio local: use arquivos com até 60 segundos.');
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    if(!window.confirm('Transcrever a fala neste aparelho? Pode baixar até cerca de 70 MB de recursos gratuitos na primeira leitura. O áudio não será enviado. Português, até os primeiros 30 segundos.'))return null;
+    noteTool('Preparando motor de áudio local. Nenhum áudio será enviado…');
+    const csp="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob: https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'";
+    const workerText='('+localAsrWorker.toString()+')('+JSON.stringify(LOCAL_ASR)+');';
+    frame=document.createElement('iframe');frame.hidden=true;frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');
+    await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>reject(Error('Tempo limite de inicialização local.')),10000);
+      frame.addEventListener('load',()=>{clearTimeout(timeout);resolve();},{once:true});
+      frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><scr'+'ipt>('+localAsrFrame.toString()+')('+JSON.stringify(workerText)+');</scr'+'ipt>';document.body.append(frame);
+    });
+    const request=(data,transfer=[],limit=180000)=>new Promise((resolve,reject)=>{
+      const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Tempo limite da transcrição local.'));},limit);
+      channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(e.data?.ok)resolve(e.data.result);else reject(Error(e.data?.error||'Falha de transcrição.'));};
+      try{frame.contentWindow.postMessage(data,'*',[channel.port2,...transfer]);}catch(error){clearTimeout(timer);channel.port1.close();reject(error);}
+    });
+    await request({type:'init'}); // Audio has not entered the sandbox yet.
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    const ctx=new OfflineAudioContext(1,16000,16000);
+    const decoded=await ctx.decodeAudioData(await file.arrayBuffer());
+    if(!Number.isFinite(decoded.duration)||decoded.duration<=0||decoded.duration>MAX_DURATION+1||decoded.sampleRate!==16000)throw Error('Duração ou formato de áudio não reconhecido.');
+    const frames=Math.min(decoded.length,480000),pcm=new Float32Array(frames);
+    for(let ch=0;ch<decoded.numberOfChannels;ch++){const samples=decoded.getChannelData(ch);for(let i=0;i<frames;i++)pcm[i]+=samples[i]/decoded.numberOfChannels;}
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    noteTool('Transcrevendo fala no aparelho, sem enviar o áudio…');
+    const result=await request({type:'run',pcm:pcm.buffer},[pcm.buffer],120000);
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    return 'Transcrição local aproximada (português, '+Math.round(frames/16000)+' s'+(decoded.length>frames?', trecho inicial':'')+'; confira a precisão):\n'+result.text;
+  }finally{
+    if(frame)frame.remove();
+    if(element){element.removeAttribute('src');element.load();}
+    if(mediaUrl)URL.revokeObjectURL(mediaUrl);
+  }
+}
+
 async function analyzeMedia(file,stillCurrent){
   const name=file.name.replace(/[\r\n]/g,' ').slice(0,120), ext=name.toLowerCase().split('.').pop();
   if(['txt','md'].includes(ext)){
@@ -3291,7 +3434,13 @@ async function analyzeMedia(file,stillCurrent){
   }
   const isImage=['jpg','jpeg','png','webp','gif','bmp'].includes(ext);
   const isVideo=['mp4','webm','mov','m4v'].includes(ext);
-  if(!isImage&&!isVideo)throw new Error('Formato não suportado. Use TXT, MD, PDF, imagem ou vídeo.');
+  const isAudio=['wav','mp3','m4a','ogg','opus','flac','aac'].includes(ext);
+  if(isAudio){
+    const audio=await localAudioEvidence(file,stillCurrent);
+    if(!audio)throw new Error('Transcrição cancelada. Nada foi enviado.');
+    return 'Áudio '+name+' · '+audio;
+  }
+  if(!isImage&&!isVideo)throw new Error('Formato não suportado. Use TXT, MD, PDF, imagem, vídeo ou áudio.');
   if(file.size>(isImage?12:80)*1024*1024)throw new Error(isImage?'Imagem: limite de 12 MB.':'Vídeo: limite de 80 MB.');
   const url=URL.createObjectURL(file);
   try{
@@ -3320,7 +3469,11 @@ async function analyzeMedia(file,stillCurrent){
         if(!stillCurrent())throw new Error('Análise cancelada.');
         if(detectorAvailable)try{samples.push(await detectMediaFrame(video,video.videoWidth,video.videoHeight));}catch{detectorAvailable=false;}
       }
-      return 'Vídeo '+name+' · '+Math.round(video.duration)+' s; amostra visual, não vídeo integral nem áudio.\n'+(samples.length?'Objetos em '+samples.length+' quadros:\n'+describeObjects(samples):'Detector visual indisponível.')+'\n'+textSamples.join('\n').slice(0,3500);
+      let audio='Áudio não transcrito.';
+      try{const evidence=await localAudioEvidence(file,stillCurrent,video.duration);if(evidence)audio=evidence;}
+      catch(error){audio='Áudio não transcrito: '+String(error?.message||'formato não reconhecido').slice(0,160);}
+      if(!stillCurrent())throw new Error('Análise cancelada.');
+      return 'Vídeo '+name+' · '+Math.round(video.duration)+' s; amostra visual, não vídeo integral.\n'+(samples.length?'Objetos em '+samples.length+' quadros:\n'+describeObjects(samples):'Detector visual indisponível.')+'\n'+textSamples.join('\n').slice(0,2400)+'\n'+audio;
     }finally{video.pause();video.removeAttribute('src');video.load();}
   }finally{URL.revokeObjectURL(url);}
 }
