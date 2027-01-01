@@ -4646,8 +4646,9 @@ window.crypyFeedArt = (() => {
 if ('serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !sessionStorage.getItem('baby-sw-reloaded-43')) {
-      sessionStorage.setItem('baby-sw-reloaded-43', '1');
+    const lastReload = Number(sessionStorage.getItem('baby-sw-reloaded-at') || 0);
+    if (hadController && Date.now() - lastReload > 30000) {
+      sessionStorage.setItem('baby-sw-reloaded-at', String(Date.now()));
       location.reload();
     }
   });
