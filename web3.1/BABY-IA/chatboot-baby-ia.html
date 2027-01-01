@@ -42,6 +42,11 @@ html,body{height:100%;background:#000;color:#eafff3;font-family:system-ui,-apple
 }
 </style>
 <style data-fundo-oficial>body{background-color:#000;background-image:url('/FUNDO%20OFICIAL/FUNDO%20OFICIAL.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;background-attachment:fixed}</style>
+<script src="/web3.1/assets/js/baby-voz-motor.js?v=20270101-voz-oficial-imutavel" defer></script>
+
+<script>
+window.BABY_addOfficialListen=function(el,text){var b=document.createElement('button'); b.type='button';b.textContent='🔊 Ouvir BABY';b.style.cssText='display:block;margin-top:8px;cursor:pointer'; b.onclick=function(){if(window.BABY_VOZ_MOTOR)window.BABY_VOZ_MOTOR.speak(text);};el.appendChild(b);};
+</script>
 </head>
 <body>
 <div id="topo"><div class="logo">B</div><div><b>BABY I.A</b><span>● Online • Aprendendo com você</span></div></div>
@@ -69,6 +74,7 @@ function addMsg(texto, tipo){
   var d=document.createElement("div"); d.className="msg "+tipo; d.textContent=texto;
   msgsEl.appendChild(d); msgsEl.scrollTop=msgsEl.scrollHeight;
   var d2=document.createElement("div"); d2.className="msg "+tipo; d2.textContent=texto;
+  if(tipo==='baby'||tipo==='assistant'){window.BABY_addOfficialListen(d,texto);window.BABY_addOfficialListen(d2,texto);}
   chatMsgs.appendChild(d2); chatMsgs.scrollTop=chatMsgs.scrollHeight;
   return d;
 }
