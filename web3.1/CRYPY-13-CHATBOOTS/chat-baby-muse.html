@@ -298,6 +298,9 @@ body.rgb-off .baby-hero,body.rgb-off .baby-video{box-shadow:0 24px 60px #000a}
 .baby-chat-menu>nav>a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--text);text-decoration:none;font:inherit}
 .baby-chat-menu>nav>a:is(:hover,:focus-visible){background:var(--panel2)}
 .baby-chat-menu>nav{width:min(260px,calc(100vw - 24px))}
+/* Sensei 2027-01-01: MENU organizado por funcao, secoes com titulo claro */
+.baby-menu-section{margin:10px 4px 2px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.baby-menu-section:first-child{margin-top:2px;padding-top:2px;border-top:0}
 .baby-gallery-shortcut{font-weight:700}
 .baby-chat-dock .spark{display:none}
 @media(max-width:720px){
@@ -669,52 +672,20 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
       <details id="babyChatMenu" class="baby-chat-menu">
         <summary id="babyChatMenuButton" aria-label="Menu do BABY" title="Menu do BABY">MENU</summary>
         <nav aria-label="Opções do chat BABY">
+          <p class="baby-menu-section" aria-hidden="true">💬 Conversa</p>
+          <button id="babyNewFromMenu" type="button">➕ Nova conversa</button>
+          <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">💬 Conversas salvas</button>
+          <details class="baby-voice-choices">
+            <summary>💡 Perguntas prontas <span aria-hidden="true">›</span></summary>
+            <div class="chips" id="chips" style="justify-content:flex-start;margin:6px 0">
+              <button class="chip" type="button">Quem é você, BABY?</button>
+              <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
+              <button class="chip" type="button">O que é a NANOBEE?</button>
+              <button class="chip" type="button">Me ensina algo de crypto, sem recomendação</button>
+            </div>
+          </details>
+          <p class="baby-menu-section" aria-hidden="true">🌐 Ferramentas</p>
           <button id="babyOpenBrowser" type="button" aria-haspopup="dialog" aria-controls="babyBrowserDialog" style="background:#06351f;border:1px solid #55d98b;font-weight:900">🌐 BABY BROWSER — pesquisar</button>
-          <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
-          <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
-          <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
-          <button id="babyNewFromMenu" type="button">Nova conversa</button>
-          <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
-          <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
-          <button id="babySaveDefaultMenu" type="button" style="background:#06351f;border:1px solid #55d98b;font-weight:900">⭐ Salvar configuração atual como padrão</button>
-          <p class="hint" id="babySaveDefaultMenuStatus" role="status" hidden></p>
-          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): manter ativo, só não aparece no MENU. Reverter = tirar o hidden. -->
-          <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog" hidden>📰 Gerenciar feed</button>
-
-          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): Feed Discover ativo por trás, só não aparece no MENU. Reverter = tirar o hidden. -->
-          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
-            <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
-            <div style="display:grid;gap:6px">
-              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Feed estilo Discover <b>só de crypto</b>: cada matéria ganha <b>imagem própria gerada pela API do BABY</b> (Agnes) com o BABY apresentador na cena do tema — nunca a foto da notícia nem pessoa real. Fonte e link sempre no card. 👶💚</p>
-              <label><input type="checkbox" id="discNews" checked> Notícias só de crypto</label>
-              <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
-              <div id="discTop" class="disc-top"></div>
-              <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
-            </div>
-          </details>
-          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): post diário ativo por trás (agendamento/backend intactos), só não aparece no MENU. Reverter = tirar o hidden. -->
-          <details class="baby-voice-choices" id="babyDailyPostPanel" hidden>
-            <summary>📣 Post diário do BABY <span aria-hidden="true">›</span></summary>
-            <div id="babyDailyPostBody" style="font-size:.92em;line-height:1.45">
-              <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
-            </div>
-          </details>
-          <details class="baby-voice-choices" id="babyBeePanel">
-            <summary>🐝 Painel das abelhas — BABY level <span aria-hidden="true">›</span></summary>
-            <div style="display:grid;gap:6px">
-              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Eu evoluo a cada conversa, Sensei. 👶💚 Meu level fica na mesma tabela das abelhas: 100 XP = +1 level, do 0 ao infinito, sincronizado com a colmeia.</p>
-              <div id="babyBeePanelBody"><p class="hint">Abre pra carregar a tabela…</p></div>
-            </div>
-          </details>
-          <details class="baby-voice-choices" id="babyPcPanel">
-            <summary>💻 PC do BABY — RGB e tela do dia <span aria-hidden="true">›</span></summary>
-            <div style="display:grid;gap:6px">
-              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Meu computadorzinho de digitar, do seu jeito. 👶💚 Ele fica grudado no meu avatar, sempre visível, em RGB festa arco-íris. A tela troca todo dia sozinha; dá pra trocar o efeito aqui.</p>
-              <label>Efeito RGB <select id="babyPcRgb"><option value="tema">Seguir tema/skin</option><option value="festa">Festa arco-íris</option><option value="pulsa">Pulso</option><option value="off">Desligado</option></select></label>
-              <label>Tela do PC <select id="babyPcScreen"><option value="diario">Trocar todo dia (automático)</option><option value="news">📰 CRYPY NEWS</option><option value="colmeia">🐝 Colmeia</option><option value="grafico">📈 Gráfico</option><option value="terra">🌍 Terra</option><option value="codigo">💻 Código</option><option value="meme">😂 Meme</option><option value="abelha">🍯 Abelhinha</option></select></label>
-              <p class="hint" id="babyPcToday"></p>
-            </div>
-          </details>
           <details class="baby-voice-choices" id="babyTranslatorPanel">
             <summary>🌐 Tradutor de áudio — chinês / inglês <span aria-hidden="true">›</span></summary>
             <div style="display:grid;gap:6px">
@@ -736,8 +707,51 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <p style="margin:2px 0;font-size:.85em;line-height:1.45;opacity:.85">Minha voz oficial é português; em chinês/inglês quem fala é a voz do seu aparelho naquele idioma. O microfone é o do navegador.</p>
             </div>
           </details>
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): Feed Discover ativo por trás, só não aparece no MENU. Reverter = tirar o hidden. -->
+          <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog" hidden>📰 Gerenciar feed</button>
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): manter ativo, só não aparece no MENU. Reverter = tirar o hidden. -->
+          <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel" hidden>
+            <summary>🔵 CONFIGURAÇÃO · 📰 Feed Discover do BABY <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Feed estilo Discover <b>só de crypto</b>: cada matéria ganha <b>imagem própria gerada pela API do BABY</b> (Agnes) com o BABY apresentador na cena do tema — nunca a foto da notícia nem pessoa real. Fonte e link sempre no card. 👶💚</p>
+              <label><input type="checkbox" id="discNews" checked> Notícias só de crypto</label>
+              <button id="discRefresh" type="button" style="border:1px solid #2f6fd6;font-weight:900;justify-content:center">↻ Atualizar feed</button>
+              <div id="discTop" class="disc-top"></div>
+              <div id="discCards"><p class="hint">Abre pra absorver as notícias…</p></div>
+            </div>
+          </details>
+          <!-- Oculto para todos os usuários (Sensei, 01/01/2027): post diário ativo por trás (agendamento/backend intactos), só não aparece no MENU. Reverter = tirar o hidden. -->
+          <details class="baby-voice-choices" id="babyDailyPostPanel" hidden>
+            <summary>📣 Post diário do BABY <span aria-hidden="true">›</span></summary>
+            <div id="babyDailyPostBody" style="font-size:.92em;line-height:1.45">
+              <p>Todo dia às 8:00 eu absorvo a notícia, os preços e gero foto nova minha, do BABY oficial, pra postar nas redes. Abre aqui pra ver o estado. 👶💚</p>
+            </div>
+          </details>
+          <p class="baby-menu-section" aria-hidden="true">🐝 NANOBEE e Colmeia</p>
+          <button id="babyOpenNanobee" class="nanobee-menu-entry" type="button" aria-haspopup="dialog" aria-controls="nanobeeDialog">🐝 Minha NANOBEE — crie seu bot</button>
+          <a href="/web3.1/NANOBEE/chat-nanobee.html">🐝 Chat NANOBEE (menu azul)</a>
+          <a href="/web3.1/NANOBEE/NANOBEE.html">🐝 HTML NANOBEE</a>
+          <details class="baby-voice-choices" id="babyBeePanel">
+            <summary>🐝 Painel das abelhas — BABY level <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Eu evoluo a cada conversa, Sensei. 👶💚 Meu level fica na mesma tabela das abelhas: 100 XP = +1 level, do 0 ao infinito, sincronizado com a colmeia.</p>
+              <div id="babyBeePanelBody"><p class="hint">Abre pra carregar a tabela…</p></div>
+            </div>
+          </details>
+          <a href="/" target="_top">🏠 HOME da Colmeia</a>
+          <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">🖥️ Abrir chat completo</a>
+          <p class="baby-menu-section" aria-hidden="true">🎨 Aparência e voz</p>
+          <details class="baby-voice-choices" id="babyPcPanel">
+            <summary>💻 PC do BABY — RGB e tela do dia <span aria-hidden="true">›</span></summary>
+            <div style="display:grid;gap:6px">
+              <p style="margin:4px 0;font-size:.92em;line-height:1.45">Meu computadorzinho de digitar, do seu jeito. 👶💚 Ele fica grudado no meu avatar, sempre visível, em RGB festa arco-íris. A tela troca todo dia sozinha; dá pra trocar o efeito aqui.</p>
+              <label>Efeito RGB <select id="babyPcRgb"><option value="tema">Seguir tema/skin</option><option value="festa">Festa arco-íris</option><option value="pulsa">Pulso</option><option value="off">Desligado</option></select></label>
+              <label>Tela do PC <select id="babyPcScreen"><option value="diario">Trocar todo dia (automático)</option><option value="news">📰 CRYPY NEWS</option><option value="colmeia">🐝 Colmeia</option><option value="grafico">📈 Gráfico</option><option value="terra">🌍 Terra</option><option value="codigo">💻 Código</option><option value="meme">😂 Meme</option><option value="abelha">🍯 Abelhinha</option></select></label>
+              <p class="hint" id="babyPcToday"></p>
+            </div>
+          </details>
           <details class="baby-voice-choices">
-            <summary>Voz do aparelho <span aria-hidden="true">›</span></summary>
+            <summary>🎙️ Voz do aparelho <span aria-hidden="true">›</span></summary>
             <div role="group" aria-label="Três estilos de voz">
               <button data-baby-voice="doce" type="button" aria-pressed="false">Doce</button>
               <button data-baby-voice="alegre" type="button" aria-pressed="false">Alegre</button>
@@ -745,20 +759,14 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
               <button id="babyFineVoice" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Ajustar tom</button>
             </div>
           </details>
-          <details class="baby-voice-choices">
-            <summary>Perguntas prontas <span aria-hidden="true">›</span></summary>
-            <div class="chips" id="chips" style="justify-content:flex-start;margin:6px 0">
-              <button class="chip" type="button">Quem é você, BABY?</button>
-              <button class="chip" type="button">Me conta da Colmeia CRYPY</button>
-              <button class="chip" type="button">O que é a NANOBEE?</button>
-              <button class="chip" type="button">Me ensina algo de crypto, sem recomendação</button>
-            </div>
-          </details>
           <button id="babyOfficialMenu" type="button">🔊 Ouvir boas-vindas do BABY</button>
-          <button id="babyVoiceOriginalMenu" type="button">Ouvir voz da animação</button>
-          <button id="babyAccountMenu" type="button">Minha conta</button>
-          <a id="babyFullChat" href="/web3.1/CRYPY-13-CHATBOOTS/chat-baby-muse.html" target="_top">Abrir chat completo</a>
-          <a href="/home.html" target="_top">HOME da COLMEIA</a>
+          <button id="babyVoiceOriginalMenu" type="button">🔊 Ouvir voz da animação</button>
+          <p class="baby-menu-section" aria-hidden="true">⚙️ Conta e configuração</p>
+          <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">⚙️ Configurações</button>
+          <button id="babySaveDefaultMenu" type="button" style="background:#06351f;border:1px solid #55d98b;font-weight:900">⭐ Salvar configuração atual como padrão</button>
+          <p class="hint" id="babySaveDefaultMenuStatus" role="status" hidden></p>
+          <button id="babyAccountMenu" type="button">👤 Minha conta</button>
+          <p class="baby-menu-section" aria-hidden="true">📱 App</p>
         </nav>
       </details>
       <details id="babySkinsMenu">
@@ -993,7 +1001,7 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
   </div></details>
   <details><summary>Conectividade CRYPY 5G</summary><div class="options"><p id="babyNetworkStatus" class="hint" role="status">Verificando rede…</p><button id="babyNetworkTest" type="button">TESTAR DADOS BABY</button><a class="hint" href="/web3.1/CRYPY-5G/TESTE-5G.html">ABRIR TESTE 5G</a><p class="hint">Usa a conexão disponível do aparelho. O teste confirma a resposta do servidor, não o rádio 5G.</p></div></details>
   <details><summary>Navegação da Colmeia</summary><div class="options">
-    <a href="/home.html">Home e menus da Colmeia</a>
+    <a href="/">Home e menus da Colmeia</a>
   </div></details>
 </dialog>
 <dialog id="memberBox" aria-labelledby="memberTitle">
