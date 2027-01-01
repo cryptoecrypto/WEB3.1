@@ -58,3 +58,6 @@ Fluxo isolado `/api/metodo/*`, tabelas PostgreSQL `mc_*_v1` criadas somente quan
 
 ### Testes locais
 `npm run check && npm test` — 12 testes locais, incluindo consultas e notificações Santander simuladas, duplicidade, valor divergente, bloqueio de certificado no sandbox, prova, PDF e módulo desligado sem acesso a banco/serviços. Não substituem homologação real de PostgreSQL, Santander, Google/Gmail ou Android.
+
+### Revalidação 01/01/2027
+14 testes locais aprovados: acrescentada verificação RSA real com JWKS fictício e transporte Gmail fictício (OAuth, MIME/PDF e rejeição de erro do provedor). Corrigida resposta de autenticação para JWT com JSON nulo e bloqueada mudança de nível/saída durante operações assíncronas na interface. Conta Gmail institucional retornou mensagem de teste na caixa INBOX/SENT via conector, independente do runtime da Academy. Não confirma OAuth Gmail do servidor. Navegador local não iniciou (binário Chromium ausente), PostgreSQL Railway permanece SLEEPING e nenhuma configuração/ativação foi aplicada. Android e testes reais de integração continuam pendentes.

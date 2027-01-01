@@ -14,7 +14,7 @@ export function makeGoogleVerifier(clientId){
   const [head,body,sig]=token.split(".");let h,p;
   try{h=JSON.parse(Buffer.from(head,"base64url"));p=JSON.parse(Buffer.from(body,"base64url"))}catch{throw err("UNAUTHORIZED",401)}
   const now=Math.floor(Date.now()/1000);
-  required(h.alg==="RS256"&&typeof h.kid==="string"&&h.kid.length<=128&&["accounts.google.com","https://accounts.google.com"].includes(p.iss)&&p.aud===clientId&&(!p.azp||p.azp===clientId)&&Number.isInteger(p.exp)&&p.exp>now&&Number.isInteger(p.iat)&&p.iat<=now+60&&p.iat>now-3700&&p.email_verified===true&&typeof p.sub==="string"&&/^[0-9]{8,40}$/.test(p.sub)&&typeof p.email==="string"&&p.email.length<=254&&/^[^\s@<>\r\n]+@gmail\.com$/i.test(p.email),"UNAUTHORIZED",401);
+  required(h&&p&&typeof h==="object"&&typeof p==="object"&&h.alg==="RS256"&&typeof h.kid==="string"&&h.kid.length<=128&&["accounts.google.com","https://accounts.google.com"].includes(p.iss)&&p.aud===clientId&&(!p.azp||p.azp===clientId)&&Number.isInteger(p.exp)&&p.exp>now&&Number.isInteger(p.iat)&&p.iat<=now+60&&p.iat>now-3700&&p.email_verified===true&&typeof p.sub==="string"&&/^[0-9]{8,40}$/.test(p.sub)&&typeof p.email==="string"&&p.email.length<=254&&/^[^\s@<>\r\n]+@gmail\.com$/i.test(p.email),"UNAUTHORIZED",401);
   // Gmail-only pilot: Google is authoritative for the mailbox. No domain impersonation.
   if(Date.now()>expires||(!keys.has(h.kid)&&Date.now()-lastRefresh>60000)){
    lastRefresh=Date.now();const j=await fetchJson("https://www.googleapis.com/oauth2/v3/certs");

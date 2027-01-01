@@ -1,7 +1,8 @@
 import test from "node:test";
+import crypto from "node:crypto";
 import assert from "node:assert/strict";
 import {config,LEVELS,PIX_KEY,price,decimal,toCents,validateExamBank,selectExam,publicExam,scoreExam,canCharge,confirmedPix,certificatePdf} from "../src/metodo-core.js";
-import {makeSantander} from "../src/metodo-providers.js";
+import {makeSantander,makeGoogleVerifier,makeGmailSender} from "../src/metodo-providers.js";
 import {makeMetodoRoutes} from "../src/metodo-routes.js";
 const fixtureBank=Object.fromEntries(Object.keys(LEVELS).map(level=>[level,Array.from({length:25},(_,i)=>({id:"q"+i,question:"Questão de teste "+i,options:["A","B","C","D"],correct:2}))]));
 const cfgEnv={ACADEMY_METHOD_ENABLED:"true",ACADEMY_METHOD_MODE:"production",ACADEMY_GOOGLE_CLIENT_ID:"fake",ACADEMY_OFFICIAL_EXAM_BANK_JSON:JSON.stringify(fixtureBank),ACADEMY_METHOD_ADMIN_SUB:"123456789012",SANTANDER_PIX_CLIENT_ID:"fake",SANTANDER_PIX_CLIENT_SECRET:"fake",SANTANDER_PIX_CERT_PEM:"fake",SANTANDER_PIX_KEY_PEM:"fake",ACADEMY_PIX_WEBHOOK_SECRET:"s".repeat(40),ACADEMY_PIX_KEY:PIX_KEY,ACADEMY_PUBLIC_API_URL:"https://crypy-academy-api-production.up.railway.app"};
@@ -39,3 +40,35 @@ function mockDb({mode="production",enrollment={},proof=response}={}){
 test("mock route: two bank notifications yield one paid order, certificate and email",async()=>{const m=mockDb();await m.fire();await m.fire();assert.equal(m.sent[0].status,200);assert.equal(m.sent[1].status,200);assert.equal(m.state.order.status,"paid");assert.ok(m.state.cert);assert.equal(m.state.cert.mail_state,"sent");assert.equal(m.state.mailCalls,1);assert.equal(m.state.providerCalls,2)});
 test("mock route: incompatible bank amount cannot issue certificate",async()=>{const m=mockDb({proof:{...response,valor:{original:"1.00"}}});await m.fire();assert.equal(m.state.order.status,"pending");assert.equal(m.state.cert,null);assert.equal(m.state.mailCalls,0)});
 test("mock route: sandbox settlement cannot issue certificate or email",async()=>{const m=mockDb({mode:"sandbox"});await m.fire();assert.equal(m.state.order.status,"paid");assert.equal(m.state.cert,null);assert.equal(m.state.mailCalls,0)});
+
+test("Google: validate actual RSA signature against mocked JWKS; reject tampering, wrong audience and unverified mailbox",async t=>{
+ const {privateKey,publicKey}=crypto.generateKeyPairSync("rsa",{modulusLength:2048});
+ const key={...publicKey.export({format:"jwk"}),kid:"local-test-key",alg:"RS256"};
+ const fetch=t.mock.method(globalThis,"fetch",async url=>{assert.equal(url,"https://www.googleapis.com/oauth2/v3/certs");return {ok:true,json:async()=>({keys:[key]})}});
+ const now=Math.floor(Date.now()/1000),client="test-client",claims={iss:"https://accounts.google.com",aud:client,sub:"123456789012",iat:now,exp:now+300,email_verified:true,email:"aluno@gmail.com",name:"Aluno Teste"};
+ const make=(patch={})=>{const head=Buffer.from(JSON.stringify({alg:"RS256",kid:key.kid})).toString("base64url"),body=Buffer.from(JSON.stringify({...claims,...patch})).toString("base64url");return head+"."+body+"."+crypto.sign("RSA-SHA256",Buffer.from(head+"."+body),privateKey).toString("base64url")};
+ const verify=makeGoogleVerifier(client);
+ assert.deepEqual(await verify(make()),{sub:claims.sub,email:claims.email,name:claims.name});
+ for(const patch of [{aud:"wrong"},{email_verified:false},{email:"a@example.test"},{exp:now-1}])await assert.rejects(verify(make(patch)),e=>e.code==="UNAUTHORIZED");
+ const [h,b,s]=make().split(".");await assert.rejects(verify(h+"."+Buffer.from(JSON.stringify({...claims,sub:"999999999999"})).toString("base64url")+"."+s),e=>e.code==="UNAUTHORIZED");
+ await assert.rejects(verify(Buffer.from("null").toString("base64url")+"."+b+"."+s),e=>e.code==="UNAUTHORIZED");
+ assert.equal(fetch.mock.callCount(),1);
+});
+test("Gmail: OAuth refresh, verified recipient, PDF MIME and explicit provider error (mock transport only)",async t=>{
+ let calls=[];const fetch=t.mock.method(globalThis,"fetch",async(url,opts)=>{calls.push({url,opts});return {ok:true,json:async()=>url.includes("/token")?{access_token:"local-test-token"}:{id:"local-message-id"}}});
+ const send=makeGmailSender(approved);
+ const cert={level:"iniciante",id:"12345678-abcd-4321-abcd-123456789012",name:"Aluno Teste",email:"aluno@gmail.com",issued_at:"2027-01-01"};
+ assert.equal(await send(cert),"local-message-id");
+ assert.equal(calls[0].url,"https://oauth2.googleapis.com/token");
+ assert.equal(calls[0].opts.body.get("grant_type"),"refresh_token");
+ assert.equal(calls[1].url,"https://gmail.googleapis.com/gmail/v1/users/me/messages/send");
+ assert.equal(calls[1].opts.headers.authorization,"Bearer local-test-token");
+ const mime=Buffer.from(JSON.parse(calls[1].opts.body).raw,"base64url").toString();
+ assert.ok(mime.includes("To: aluno@gmail.com\r\n")&&mime.includes("From: cryptoecryptosubc@gmail.com\r\n")&&mime.includes("application/pdf"));
+ const pdfPart=mime.split('Content-Disposition: attachment; filename="certificado.pdf"')[1].split("\r\n\r\n")[1].split("\r\n--")[0];
+ assert.ok(Buffer.from(pdfPart,"base64").toString("latin1").startsWith("%PDF-1.4"));
+ await assert.rejects(send({...cert,email:"aluno@gmail.com\r\nBcc: evil@gmail.com"}),e=>e.code==="MAIL_CONFIG_INVALID");
+ assert.equal(fetch.mock.callCount(),2);
+ fetch.mock.mockImplementation(async()=>({ok:false}));
+ await assert.rejects(send(cert),e=>e.code==="PROVIDER_HTTP_ERROR");
+});
