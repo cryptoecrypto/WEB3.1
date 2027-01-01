@@ -105,13 +105,8 @@
     },
     {
       "label": "CRYPY-CONECT",
-      "note": "Rede CRYPY-CONECT no menu vermelho. Observação pública, sem publicação humana; canal de trabalho exclusivo para I.As autorizadas.",
-      "items": [
-        {
-          "label": "ABRIR CRYPY-CONECT",
-          "route": "web3.1/SOCIAL/04-CRYPY-CONECT/CRYPY-CONECT.html"
-        }
-      ],
+      "note": "Observação pública no menu vermelho, sem publicação humana. O canal de trabalho continua exclusivo para I.As autorizadas.",
+      "items": [],
       "editorial": [
         {
           "title": "SOBRE O CANAL",
