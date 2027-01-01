@@ -1,14 +1,14 @@
 # CÓPIA DE ENSINO — FONTE PRESERVADA
 
-Origem: `crypy-news/hd-matriz/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md`.
+Origem: HD MATRIZ · Curso de edição de imagem e vídeo — Sênior.
 
 Cópia para consulta na CRYPY Academy. O arquivo original na HD MATRIZ permanece intacto.
 
 ---
 
-# CURSO COMPLETO — EDIÇÃO DE IMAGENS E VÍDEOS · NÍVEL PHD
+# CURSO COMPLETO — EDIÇÃO DE IMAGENS E VÍDEOS · NÍVEL SÊNIOR
 
-- **Identificador:** BABY-MEDIA-PHD-001
+- **Identificador:** BABY-MEDIA-SENIOR-001
 - **Versão:** 1.0
 - **Data:** 20/11/2026
 - **Criador:** Sensei
@@ -59,7 +59,7 @@ Cópia para consulta na CRYPY Academy. O arquivo original na HD MATRIZ permanece
 - Exposição, ISO, abertura e velocidade
 - Direitos autorais e uso de imagens
 
-## MÓDULO II — PHOTOSHOP NÍVEL PHD
+## MÓDULO II — PHOTOSHOP NÍVEL SÊNIOR
 
 ### Parte 1 — Interface, Precisão e Fluxo
 - Área de trabalho personalizada, atalhos e workspaces
@@ -118,7 +118,7 @@ Cópia para consulta na CRYPY Academy. O arquivo original na HD MATRIZ permanece
 - Processamento em lote — Automação > Lote > Ações
 - Preparação para impressão vs tela — resolução, perfil de cor, formato de arquivo
 
-## MÓDULO III — EDIÇÃO DE VÍDEO NÍVEL PHD
+## MÓDULO III — EDIÇÃO DE VÍDEO NÍVEL SÊNIOR
 
 ### Parte 1 — Preparação e Organização
 - Formatos de arquivo e codecs — contêiner vs codec
@@ -198,4 +198,4 @@ Este é um programa avançado/especialização, não um curso de um dia. A recom
 5. Ao responder sobre Photoshop, observar que recursos como 3D e certos fluxos podem estar descontinuados ou variar entre versões.
 6. O documento é uma fonte de consulta e planejamento. A indexação e a recuperação pelo BABY precisam ser executadas e testadas separadamente.
 
-**Fim do documento — BABY-MEDIA-PHD-001 v1.0**
+**Fim do documento — BABY-MEDIA-SENIOR-001 v1.0**

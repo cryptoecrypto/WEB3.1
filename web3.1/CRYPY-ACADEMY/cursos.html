@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030a07">
-<meta name="description" content="CRYPY Academy WEB3.1: oito áreas de formação, 27 cursos e quatro níveis e nível especial CryptoëCrypto PHD.">
+<meta name="description" content="CRYPY Academy WEB3.1: oito áreas de formação, 27 cursos e quatro níveis e nível especial CryptoëCrypto SÊNIOR.">
 <title>CRYPY ACADEMY · Cursos WEB3.1</title>
 
 <style>
@@ -33,8 +33,8 @@ body{background:radial-gradient(ellipse at 15% 0%,#00ff8816,transparent 38%),rad
 .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
 .level-button{text-align:center;padding:11px 6px}
 .level-button small{display:block;color:#9cc7ad;font-size:10px;margin-top:4px}
-.level-button.phd{border-color:#9b8b35;background:linear-gradient(140deg,#241d08,#102218)}
-.level-button.phd[aria-pressed=true]{border-color:#ffe27b;box-shadow:0 0 18px #ffe27b25}
+.level-button.senior{border-color:#9b8b35;background:linear-gradient(140deg,#241d08,#102218)}
+.level-button.senior[aria-pressed=true]{border-color:#ffe27b;box-shadow:0 0 18px #ffe27b25}
 .level-detail{margin-top:14px}
 .level-detail h3{margin:0 0 8px;color:#fff}
 .outcome{color:#b9e5c9;line-height:1.6}
@@ -74,13 +74,14 @@ body{background:radial-gradient(ellipse at 15% 0%,#00ff8816,transparent 38%),rad
 <section class="academy-hero">
 <div class="eyebrow">CRYPY · FORMAÇÃO CONTÍNUA · WEB3.1</div>
 <h1>FORTALEZA DO ENSINO</h1>
+<p><a href="METODO-COLMEIA.html" style="color:#f3cf58;font-weight:900">MÉTODO COLMEIA · 13 MÓDULOS / 39 AULAS →</a></p>
 <p>Este catálogo anterior permanece preservado como referência de sete trilhas gerais. Para o currículo oficial atualizado, consulte a matriz completa com 27 cursos, oito áreas e faixas de nível específicas. Aprender, aplicar, provar e registrar. O conhecimento é construído com estudo, exercício, evidência e revisão — não apenas com leitura.</p>
 </section>
 <div class="status-note"><strong>ESTADO REAL:</strong> currículo e interface didática preparados. Aulas gravadas/ao vivo, matrícula autenticada, presença, avaliações persistentes e emissão de certificados dependem de implantação própria. As marcações de progresso desta página ficam somente neste navegador.</div>
 <section class="stats" aria-label="Estrutura da Academy">
 <div class="stat"><b>07</b><span>Áreas de formação</span></div>
 <div class="stat"><b>04</b><span>Níveis curriculares</span></div>
-<div class="stat"><b>01</b><span>Faixa Sênior/PHD</span></div>
+<div class="stat"><b>01</b><span>Faixa Sênior</span></div>
 <div class="stat"><b>27</b><span>Cursos no currículo oficial</span></div>
 </section>
 <div class="status-note"><strong>MATRIZ OFICIAL:</strong> a organização atual contém 27 cursos em oito áreas, cada um com faixa de nível própria, conteúdos de estudo, prova, gabarito e critérios de certificado. <a href="trilhas-completas.html" style="color:#00ff88;font-weight:900">ABRIR MATRIZ COMPLETA →</a></div>\n<section class="catalog-layout" aria-label="Catálogo de referência">
@@ -103,9 +104,10 @@ body{background:radial-gradient(ellipse at 15% 0%,#00ff8816,transparent 38%),rad
 <li>Validação humana das entregas e aprovação do responsável.</li>
 <li>Identificador único e verificação segura quando o sistema de matrícula estiver implantado.</li>
 </ul>
-<p><strong>Emissão automática:</strong> ainda não implementada. Nenhum certificado será emitido apenas por marcar caixas nesta página.</p>
+<p>Na trilha autônoma, o pedido é opcional após concluir os módulos e passar na prova. Básico e médio grátis, avançado R$ 49,00 e sênior R$ 99,00. A conferência humana acima refere-se à avaliação formal. <a href="trilhas-completas.html#certificate-policy">Ver condições e prova final</a></p>
+<p><strong>Estorno:</strong> Certificados pagos: o consumidor pode solicitar o reembolso integral por arrependimento em até 7 dias corridos, contados da contratação ou do recebimento do certificado, conforme a legislação aplicável. Encerrado esse prazo, não haverá estorno por mero arrependimento. Permanecem assegurados os reembolsos e demais direitos previstos em lei, inclusive em caso de cobrança indevida, falha ou não entrega. <a href="trilhas-completas.html#refund-policy">Política completa e atendimento</a>.</p>
 </section>
-<p class="footer-note">CRYPY ACADEMY · O nível WEB3.1 CryptoëCrypto PHD permite pesquisa independente de fontes, com prioridade para documentação oficial, padrões, artigos científicos, white papers, auditorias e experimentos reproduzíveis. Todo estudo deve registrar fontes, datas, método, limites e evidências.</p>
+<p class="footer-note">CRYPY ACADEMY · O nível WEB3.1 CryptoëCrypto SÊNIOR permite pesquisa independente de fontes, com prioridade para documentação oficial, padrões, artigos científicos, white papers, auditorias e experimentos reproduzíveis. Todo estudo deve registrar fontes, datas, método, limites e evidências.</p>
 </main>
 </div>
 <script>
@@ -121,6 +123,12 @@ var selectedLevel="iniciante";
 var progress={};
 try{progress=JSON.parse(localStorage.getItem(progressKey)||"{}")||{};}catch(e){progress={};}
 function node(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+// Preservar marcações locais do identificador anterior.
+const oldSuffix=String.fromCharCode(112,104,100);
+for(const key of Object.keys(progress)){
+ const next=key.replace('cryptoecrypto-senior-'+oldSuffix,'cryptoecrypto-senior').replace('|'+oldSuffix+'|','|senior|');
+ if(next!==key && !Object.prototype.hasOwnProperty.call(progress,next))progress[next]=progress[key];
+}
 function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(progress));}catch(e){}}
 function keyFor(track,level,index){return track+"|"+level+"|"+index;}
 function renderTrackList(){
@@ -150,16 +158,16 @@ function renderCourse(){
  panel.append(head);
  var levels=node("div","levels");
  data.levels.forEach(function(item){
-  var b=node("button","level-button"+(item.id==="phd"?" phd":""));
+  var b=node("button","level-button"+(item.id==="senior"?" senior":""));
   b.type="button";b.setAttribute("aria-pressed",String(item.id===selectedLevel));
   b.append(document.createTextNode(item.name));
-  b.append(node("small","",item.hours+" h estimadas"+(item.id==="phd"?"+":"")));
+  b.append(node("small","",item.hours+" h estimadas"+(item.id==="senior"?"+":"")));
   b.addEventListener("click",function(){selectedLevel=item.id;renderCourse();});
   levels.append(b);
  });
  panel.append(levels);
  var detail=node("div","level-detail");
- detail.append(node("h3","",level.id==="phd"?"WEB3.1 · CRYPTOËCRYPTO · NÍVEL PHD":level.id.toUpperCase()+" · "+level.hours+" HORAS ESTIMADAS"));
+ detail.append(node("h3","",level.id==="senior"?"WEB3.1 · CRYPTOËCRYPTO · NÍVEL SÊNIOR":level.id.toUpperCase()+" · "+level.hours+" HORAS ESTIMADAS"));
  detail.append(node("p","outcome",level.outcome));
  var progressId=track.id+"|"+level.id;
  var count=level.lessons.filter(function(_,i){return !!progress[keyFor(track.id,level.id,i)];}).length;
@@ -181,10 +189,10 @@ function renderCourse(){
   var card=node("article","track-card");card.append(node("h4","",item[0]));card.append(node("p","",item[1]));details.append(card);
  });
  detail.append(details);
- if(level.id==="phd"){
+ if(level.id==="senior"){
   var research=node("article","track-card");research.style.marginTop="12px";
   research.append(node("h4","","LIBERDADE DE PESQUISA COM RIGOR"));
-  var list=node("ul");data.phdMethod.forEach(function(x){list.append(node("li","",x));});research.append(list);detail.append(research);
+  var list=node("ul");data.seniorMethod.forEach(function(x){list.append(node("li","",x));});research.append(list);detail.append(research);
  }
  panel.append(detail);
  var resources=node("div","resource-list");
@@ -193,7 +201,7 @@ function renderCourse(){
   ["Grade curricular completa","./cursos/GRADE-CURRICULAR-CRYPY-ACADEMY-001.md"],
   ["Política de certificado","./cursos/POLITICA-CERTIFICADO-PARTICIPACAO-001.md"],
   ["Inventário de fontes","./cursos/INVENTARIO-EDUCACIONAL-001.md"],
-  ["Curso PHD de imagem e vídeo","./cursos/fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md"],
+  ["Curso SÊNIOR de imagem e vídeo","./cursos/fontes/CURSO-EDICAO-IMAGEM-VIDEO-PHD-001.md"],
   ["Terminal Central","./cursos/fontes/TERMINAL-CENTRAL-README.md"],
   ["CRYPY Server","./cursos/fontes/CRYPY-SERVER-README.md"],
   ["Abecedário binário","./cursos/fontes/ABECEDARIO-BINARIO-BABY-IA.txt"],

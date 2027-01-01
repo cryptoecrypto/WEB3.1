@@ -7,14 +7,14 @@
 
 ## Organização pedagógica
 
-A Academy possui sete áreas de formação. Cada uma oferece três módulos fixos — Iniciante, Intermediário e Avançado — e um quarto nível especial de aprofundamento: **WEB3.1 · CryptoëCrypto · Nível PHD**.
+A Academy possui sete áreas de formação. Cada uma oferece três módulos fixos — Iniciante, Intermediário e Avançado — e um quarto nível especial de aprofundamento: **WEB3.1 · CryptoëCrypto · Nível SÊNIOR**.
 
 | Nível | Carga horária estimada | Resultado |
 |---|---:|---|
 | Iniciante | 12 h | Fundamentos e primeiros exercícios |
 | Intermediário | 16 h | Aplicação prática |
 | Avançado | 20 h | Projetos integrados |
-| WEB3.1 · PHD | 40 h+ | Pesquisa independente e projeto original |
+| WEB3.1 · SÊNIOR | 40 h+ | Pesquisa independente e projeto original |
 
 A carga indicada é uma estimativa didática inicial, não uma carga horária já ministrada ou certificada.
 
@@ -76,7 +76,7 @@ Projetar e testar uma aplicação descentralizada em ambiente isolado.
 
 **Evidências:** Repositório de laboratório, testes e documentação.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Conduzir pesquisa independente e produzir estudo técnico reproduzível sobre protocolos Web3.
 
 **Unidades/aulas:**
@@ -150,7 +150,7 @@ Planejar defesa, modelar ameaças e executar avaliações controladas.
 
 **Evidências:** Plano de teste autorizado, relatório e reteste.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Produzir pesquisa avançada em segurança com ética, rigor e divulgação responsável.
 
 **Unidades/aulas:**
@@ -224,7 +224,7 @@ Projetar e operar infraestrutura de pequena escala com automação.
 
 **Evidências:** Diagrama, scripts, runbook e teste de restauração.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Pesquisar arquitetura de sistemas, confiabilidade e otimização com medições.
 
 **Unidades/aulas:**
@@ -298,7 +298,7 @@ Entregar experiência web robusta, inclusiva e validada.
 
 **Evidências:** Relatório WCAG, métricas e versão corrigida.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Conduzir pesquisa aplicada em interação humano-computador e sistemas de design.
 
 **Unidades/aulas:**
@@ -372,7 +372,7 @@ Projetar sistemas de IA assistidos, monitoráveis e seguros.
 
 **Evidências:** Arquitetura, testes, logs e matriz de risco.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Realizar pesquisa independente sobre modelos, avaliação e sistemas inteligentes.
 
 **Unidades/aulas:**
@@ -446,7 +446,7 @@ Dominar fluxos avançados de composição, pós-produção e masterização.
 
 **Evidências:** Projeto fonte, masters, versões e relatório.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Executar pesquisa e produção de nível especializado em imagem e vídeo.
 
 **Unidades/aulas:**
@@ -456,7 +456,7 @@ Executar pesquisa e produção de nível especializado em imagem e vídeo.
 4. Pós-produção avançada, restauração e masterização
 5. Pesquisa independente de técnicas, documentação oficial e experimentos reproduzíveis
 
-**Laboratório:** Completar os cinco projetos do currículo PHD do Sensei: restauração, montagem, animação, documentário e projeto integrado.
+**Laboratório:** Completar os cinco projetos do currículo SÊNIOR do Sensei: restauração, montagem, animação, documentário e projeto integrado.
 
 **Avaliação:** Cinco projetos + projeto final, relatório e defesa técnica; rubrica do currículo-fonte.
 
@@ -520,7 +520,7 @@ Projetar aplicações e automações com testes, segurança e integração cont�
 
 **Evidências:** Código, documentação, testes e logs sem segredos.
 
-#### PHD — 40 h estimadas
+#### SÊNIOR — 40 h estimadas
 Pesquisar sistemas computacionais, linguagens, ferramentas e automação em profundidade.
 
 **Unidades/aulas:**
@@ -536,7 +536,7 @@ Pesquisar sistemas computacionais, linguagens, ferramentas e automação em prof
 
 **Evidências:** Código-fonte, testes, manual de operação, relatório e fontes.
 
-## Metodologia WEB3.1 · CryptoëCrypto · PHD
+## Metodologia WEB3.1 · CryptoëCrypto · SÊNIOR
 
 - Liberdade para escolher e pesquisar fontes, priorizando documentação oficial, padrões, RFCs, white papers, artigos científicos, advisories e auditorias.
 - Registrar autoria, URL, versão, data de acesso e trecho/afirmação sustentada.
@@ -587,6 +587,6 @@ A formação ampliada passa a registrar 26 especialidades, cada uma com progress
 - **Iniciante:** fundamentos, conceitos, vocabulário e primeiros exercícios.
 - **Médio:** aplicação prática, ferramentas, fluxos reais e diagnóstico.
 - **Avançado:** projetos completos, arquitetura, auditoria, testes e validação.
-- **CryptoëCrypto — Sênior / PHD:** pesquisa independente, arquitetura original, inovação, defesa e ensino avançado. É uma classificação pedagógica interna, não grau acadêmico ou doutorado reconhecido.
+- **CryptoëCrypto — Sênior:** pesquisa independente, arquitetura original, inovação, defesa e ensino avançado. É uma classificação pedagógica interna, não grau acadêmico ou doutorado reconhecido.
 
 A matriz ampliada não substitui os sete agrupamentos editoriais existentes: ela os detalha em 26 especialidades para planejamento de cursos e indexação de conhecimento.

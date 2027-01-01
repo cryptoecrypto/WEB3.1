@@ -181,25 +181,31 @@ document.addEventListener('DOMContentLoaded',function(){
 <nav class="academy-nav" aria-label="CRYPY Academy"><a href="#areas">🎓 Áreas</a><a href="cursos.html">📚 Cursos</a><a href="trilhas-completas.html">🧭 Trilhas</a><a href="mapa-cursos.html">🗺️ Mapa</a><a href="#progresso">📈 Meu progresso</a><a href="#modulos-preco">💰 Módulos por preço</a><a href="#minha-biblioteca">📚 Minha Biblioteca</a><a href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · HQs</a><a href="colmeia-conhecimento.html">🐝 Colmeia</a></nav><section class="hero">
 <div class="eyebrow">APRENDER · APLICAR · PROVAR · REGISTRAR</div>
 <h1>CRYPY ACADEMY</h1>
+<p><a class="cta primary" href="METODO-COLMEIA.html">MÉTODO COLMEIA · 13 MÓDULOS / 39 AULAS</a></p>
 <p>Uma fortaleza de ensino online para formar conhecimento técnico com prática, pensamento crítico e responsabilidade. Oito áreas de estudo, 27 cursos e quatro níveis curriculares e um nível especial de pesquisa aprofundada WEB3.1 CryptoëCrypto.</p>
 <a class="cta primary" href="trilhas-completas.html">MATRIZ COMPLETA · 27 CURSOS / 8 ÁREAS</a>
 <a class="cta" href="mapa-cursos.html">MAPA DE CURSOS</a>
 <a class="cta" href="cursos.html">CATÁLOGO DIDÁTICO E PROGRESSÃO</a>
 <a class="cta" href="colmeia-conhecimento.html">BASE DE CONHECIMENTO DA COLMEIA</a>
 <a class="cta" href="cursos.html#certificado">CONHECER O CERTIFICADO</a>
+<a class="cta" href="trilhas-completas.html#campus-tree">ÁRVORE DE CURSOS</a>
+<a class="cta" href="trilhas-completas.html#practice-exam">PROVAS DE PRÁTICA</a>
+<a class="cta" href="trilhas-completas.html#certificate-policy">CRITÉRIOS DE CERTIFICAÇÃO</a>
 </section>
 <div class="alert"><strong>MODO REAL:</strong> currículo e portal didático preparados nesta proposta. Aulas ministradas, matrícula, presença, avaliação formal e emissão de certificados dependem de operação e validação próprias. O certificado será apenas de participação/aprendizado da CRYPY; não tem reconhecimento pelo MEC ou por órgão externo.</div>
+<div class="alert"><strong>Certificação de participação — currículo de 27 cursos:</strong> estudo e provas gratuitos. Básico e médio: certificado gratuito; avançado R$ 49,00; sênior R$ 99,00. São valores diferentes do Método Colmeia. Emissão depende de identidade e aprovação; pagamentos Santander ainda bloqueados.</div>
+<div class="alert" id="refund-policy"><strong>Atendimento e estorno:</strong> consulte a <a href="trilhas-completas.html#certificate-policy">política de certificação</a> e o <a href="../CONTATO/CONTATO.html">canal oficial</a>. Não envie senhas, tokens ou dados bancários.</div>
 <section class="stats">
 <div class="stat"><b>08</b><span>Áreas de conhecimento</span></div>
 <div class="stat"><b>04</b><span>Níveis curriculares</span></div>
-<div class="stat"><b>01</b><span>Nível especial PHD</span></div>
+<div class="stat"><b>01</b><span>Nível Sênior de pesquisa, incluído nas quatro etapas</span></div>
 <div class="stat"><b>27</b><span>Cursos no currículo</span></div>
 </section>
 <section class="panel" id="progresso"><h2>REDE DE ENSINO CRYPY · PAINEL DO ALUNO</h2>
 <p>Busque uma área, filtre por nível e marque o que já estudou. O progresso fica salvo neste aparelho.</p>
 <div class="searchrow"><input id="academy-search" type="search" placeholder="🔎 Buscar área ou tema… ex.: Web3, IA, segurança" aria-label="Buscar"><select id="academy-filter" aria-label="Filtrar"><option value="">Todas as áreas</option><option value="done">Já estudei</option><option value="todo">Ainda não estudei</option></select></div>
 <p><strong id="academy-count">0 de 8 áreas marcadas</strong></p><div class="progressbar"><i id="academy-bar"></i></div>
-<div class="tabs" role="tablist" style="margin-top:16px"><button data-level="INICIANTE" aria-selected="true">Iniciante</button><button data-level="INTERMEDIÁRIO" aria-selected="false">Intermediário</button><button data-level="AVANÇADO" aria-selected="false">Avançado</button><button data-level="WEB3.1 · PHD" aria-selected="false">Pesquisa PHD</button></div>
+<div class="tabs" role="tablist" style="margin-top:16px"><button data-level="INICIANTE" aria-selected="true">Iniciante</button><button data-level="INTERMEDIÁRIO" aria-selected="false">Intermediário</button><button data-level="AVANÇADO" aria-selected="false">Avançado</button><button data-level="WEB3.1 · SÊNIOR" aria-selected="false">Pesquisa Sênior</button></div>
 <p id="academy-level-note">Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.</p>
 <a class="cta primary" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/esquadrao-das-cores.html">📖 HISTORY · LER AS HQs DO ESQUADRÃO</a>
 <a class="cta" href="trilhas-completas.html">🧭 VER TRILHAS COMPLETAS</a></section>
@@ -209,7 +215,7 @@ cards.forEach(function(c,i){var l=document.createElement('label');var cb=documen
 var q=document.getElementById('academy-search'),f=document.getElementById('academy-filter');
 function update(){var term=(q.value||'').toLowerCase(),done=0,shown=0;cards.forEach(function(c,i){if(saved[i])done++;var ok=c.textContent.toLowerCase().indexOf(term)>-1&&(!f.value||(f.value==='done')==!!saved[i]);c.classList.toggle('hide',!ok);if(ok)shown++});document.getElementById('academy-count').textContent=done+' de '+cards.length+' áreas marcadas · '+shown+' visíveis';document.getElementById('academy-bar').style.width=(cards.length?done/cards.length*100:0)+'%'}
 q.addEventListener('input',update);f.addEventListener('change',update);update();
-var notes={'INICIANTE':'Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.','INTERMEDIÁRIO':'Aplicação prática, ferramentas, laboratórios e resolução de problemas.','AVANÇADO':'Projetos integrados, testes, validação e autonomia supervisionada.','WEB3.1 · PHD':'Pesquisa independente, fontes primárias, experimentos e projeto original.'};
+var notes={'INICIANTE':'Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.','INTERMEDIÁRIO':'Aplicação prática, ferramentas, laboratórios e resolução de problemas.','AVANÇADO':'Projetos integrados, testes, validação e autonomia supervisionada.','WEB3.1 · SÊNIOR':'Pesquisa independente, fontes primárias, experimentos e projeto original.'};
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');document.getElementById('academy-level-note').textContent=notes[b.dataset.level]||''})});
 });
 </script><section class="panel" id="modulos-preco"><h2>MÓDULOS POR PREÇO</h2>
@@ -218,6 +224,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
 <div class="theme-grid" id="price-grid" style="margin-top:12px">
 <article class="theme price-card" data-price="9.99"><h3>📖 HQ individual · Saga e Coleções</h3><p>17 edições na biblioteca, só as capas na vitrine. Interior reservado.</p><p><strong>R$ 9,99</strong> por edição</p><a class="cta" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html">VER CAPAS NA BIBLIOTECA</a></article>
 <article class="theme price-card" data-price="249"><h3>💎 Edição Especial 2027</h3><p>CRYPY 2027 — O INÍCIO, colecionador, 13 exemplares numerados.</p><p><strong>R$ 249,00</strong></p><a class="cta" href="../ESQUADR%C3%83O-DAS-CORES/hq-collection/ACERVO-HQ.html#especial">VER CAPA ESPECIAL</a></article>
+<article class="theme price-card" data-price="39.99"><h3>🐝 Método Colmeia</h3><p>Iniciante R$ 39,99 · Intermediário R$ 49,99 · Avançado R$ 129,99 · Senior R$ 499,99.</p><p>Recebimentos ainda desativados; cartão não habilitado.</p><a class="cta" href="METODO-COLMEIA.html">VER MÉTODO COLMEIA</a></article>
 <article class="theme price-card" data-price="9999"><h3>🎓 Módulos de curso · 8 áreas / 27 cursos</h3><p>Trilhas por nível, laboratórios e avaliação por evidências.</p><p><strong>Preço a definir</strong> pelo Sensei</p><a class="cta" href="trilhas-completas.html">VER MÓDULOS E TRILHAS</a></article>
 </div></section>
 <section class="panel" id="minha-biblioteca"><h2>📚 MINHA BIBLIOTECA · ACESSO PÓS-COMPRA</h2>
@@ -246,7 +253,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
 <div class="level"><strong>INICIANTE</strong><small>Fundamentos, vocabulário, primeiros exercícios e hábitos seguros.</small></div>
 <div class="level"><strong>INTERMEDIÁRIO</strong><small>Aplicação prática, ferramentas, laboratórios e resolução de problemas.</small></div>
 <div class="level"><strong>AVANÇADO</strong><small>Projetos integrados, testes, validação e autonomia supervisionada.</small></div>
-<div class="level"><strong>WEB3.1 · PHD</strong><small>CryptoëCrypto: pesquisa independente, fontes primárias, experimentos e projeto original.</small></div>
+<div class="level"><strong>WEB3.1 · SÊNIOR</strong><small>CryptoëCrypto: pesquisa independente, fontes primárias, experimentos e projeto original.</small></div>
 </div>
 </section>
 <section class="principles">
@@ -258,7 +265,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener
 <li>Receber avaliação e orientação humana.</li>
 <li>Registrar participação e aprendizado sem inventar presença ou domínio.</li>
 </ol>
-<p>O nível PHD permite liberdade para pesquisar documentação oficial, padrões, RFCs, artigos científicos, white papers, auditorias e fontes técnicas independentes. Toda pesquisa deve registrar origem, data, método, limitações e resultados.</p>
+<p>O nível Sênior permite liberdade para pesquisar documentação oficial, padrões, RFCs, artigos científicos, white papers, auditorias e fontes técnicas independentes. Toda pesquisa deve registrar origem, data, método, limitações e resultados.</p>
 <a class="cta primary" href="trilhas-completas.html">EXPLORAR OS 27 CURSOS POR NÍVEL</a>
 </section>
 <section id="crypy-senior-academy" class="crypy-senior" aria-label="Conteúdo avançado"><style>.crypy-senior{margin:2rem auto;padding:clamp(1.2rem,3vw,2rem);max-width:1100px;border:1px solid rgba(0,255,136,.35);border-radius:18px;background:linear-gradient(145deg,rgba(0,255,136,.07),rgba(3,12,8,.92));color:inherit}.crypy-senior .senior-kicker{color:#00ff88;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.crypy-senior h2{margin:.45rem 0 1rem}.crypy-senior h3{color:#00ff88;margin:1.25rem 0 .45rem;font-size:1rem}.crypy-senior p{line-height:1.75;max-width:90ch}.crypy-senior .senior-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.crypy-senior .senior-card{padding:1rem;border:1px solid rgba(0,255,136,.2);border-radius:12px;background:rgba(0,0,0,.22)}.crypy-senior .senior-card p{margin:.3rem 0 0}</style><div class="senior-kicker">Camada avançada · padrão profissional</div><h2>Visão sênior e critérios de excelência</h2><p><b>FOCO:</b> Currículo por competências e avaliação baseada em evidências. A CRYPY ACADEMY deve organizar a aprendizagem por competências observáveis. Cada trilha precisa definir pré-requisitos, objetivos, conteúdo, prática, avaliação, critérios de aprovação e fontes de referência. O avanço de nível depende do domínio demonstrado, não apenas do tempo de estudo.</p><div class="senior-grid"><article class="senior-card"><h3>Estrutura didática sênior</h3><p>Fundamentos: vocabulário, modelos mentais e segurança. Intermediário: laboratórios guiados e resolução de problemas. Avançado: projetos integrados, análise de falhas e revisão por pares. Pesquisa: pergunta original, revisão de literatura, método reproduzível, resultados, limitações e referências.</p></article><article class="senior-card"><h3>Avaliação e portfólio</h3><p>Cada competência deve ser demonstrada por artefato verificável: código, relatório, diagrama, teste, apresentação ou estudo de caso. A rubrica deve avaliar correção, clareza, segurança, justificativa técnica, reprodutibilidade e capacidade de reconhecer limites. Certificados internos não equivalem a credenciais reguladas ou reconhecimento externo.</p></article><article class="senior-card"><h3>Ética de laboratório</h3><p>Exercícios de cibersegurança devem ocorrer apenas em ambientes próprios ou com autorização explícita. Dados pessoais e credenciais reais não devem ser usados em atividades didáticas. Materiais externos devem indicar fonte, data de consulta e licença.</p></article></div><p><b>Estado:</b> conteúdo editorial e diretrizes de referência. A publicação deste conteúdo não declara que os processos, serviços ou controles descritos já estejam implementados.</p></section><section id="academy-cloud-status" class="principles" data-state="checking" aria-live="polite">
