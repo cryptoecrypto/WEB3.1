@@ -108,7 +108,7 @@
    if(photo.length===23000)albumPro={key:"arvore-da-vida:"+albumId,kind:"photo",exact:true,points:photo,file,swarmVisual:23000,synchronized:true,officialCountChanged:false,
     label:"Árvore da Vida · 23.000 nanoboots compondo a imagem · "+file};
    albumNext=now()+8000;renderAlbumPreview();
-  }catch(e){albumNext=now()+8000}
+  }catch(e){albumNext=now()+2000}
   finally{albumBusy=false}
  }
 
@@ -117,11 +117,11 @@
   if(!albumPro||!root.document?.body)return false;
   const labels=[...root.document.querySelectorAll("div,span,p,small")].filter(el=>/Prévia do álbum/i.test(el.textContent||"")&&(el.textContent||"").trim().length<40);
   if(!labels.length)return false;
-  const label=labels[labels.length-1],card=label.parentElement;if(!card)return false;
+  const label=labels[labels.length-1],card=label.parentElement;if(!card)return false;[...card.children].forEach(el=>{if(el!==label&&el.tagName==="DIV"&&!(el.textContent||"").trim()&&!el.querySelector("canvas,img"))el.style.display="none"});
   let canvas=card.querySelector(":scope > canvas[data-crypy-swarm-image='23000']");
   if(!canvas){canvas=root.document.createElement("canvas");canvas.dataset.crypySwarmImage="23000";
    canvas.setAttribute("aria-label","Imagem composta por 23.000 nanoboots sincronizados");
-   canvas.style.cssText="display:block;width:100%;aspect-ratio:184/125;object-fit:cover;border-radius:8px;background:#02070e";
+   canvas.style.cssText="display:block!important;visibility:visible!important;opacity:1!important;width:100%;min-height:120px;aspect-ratio:184/125;object-fit:cover;border-radius:8px;background:#02070e";
    card.insertBefore(canvas,label);}
   if(canvas.dataset.file===albumPro.file)return true;
   canvas.width=184;canvas.height=125;canvas.dataset.file=albumPro.file;
@@ -633,7 +633,8 @@
    "body.crypy-conteudo-aberto #root,"+
    "body.crypy-conteudo-aberto #root-beev13,"+
    "body.crypy-conteudo-aberto #beesBox{display:none!important}"+
-   "body.crypy-conteudo-aberto canvas:not(#nano-hologram-pro){display:none!important}"+
+   "body.crypy-conteudo-aberto canvas:not(#nano-hologram-pro):not([data-crypy-swarm-image]){display:none!important}"+
+   "canvas[data-crypy-swarm-image]{display:block!important;visibility:visible!important;opacity:1!important}"+
    "body.crypy-conteudo-aberto main>iframe#view{height:calc(100vh - 8px)!important;min-height:calc(100vh - 8px)}";
   doc.head.appendChild(style);
   function sync(){
