@@ -38,11 +38,14 @@
   var LABEL_QUEUED = 'Voz do aparelho (reserva nomeada): frase nova entrou na fila do clone oficial; da próxima vez ela sai na voz do BABY.';
   var LABEL_OFFLINE = 'Voz do aparelho (reserva nomeada): motor de voz indisponível agora, sem fingir clone.';
   var LABEL_LOGIN = 'Voz do aparelho (reserva nomeada): o clone pede sessão logada.';
-  var LABEL_SECRET = 'Não falo nem enfileiro texto com cara de segredo. Segredo só no cofre, Sensei.';
+  var LABEL_SECRET = 'Não falo nem enfileiro texto com cara de segredo. Segredo só no cofre.';
   var LABEL_BLOCKED = 'Toque em Ouvir para liberar o áudio da voz clonada.';
 
   function cleanVoiceText(text) {
     return String(text || '')
+      .replace(/^Fonte:.*$/gim, ' ') /* rodapé de fonte não é falado */
+      .replace(/Informativo e educativo[^.]*\./gi, ' ')
+      .replace(/(\d)\.(\d{3})\b/g, '$1$2') /* milhar não vira fim de frase na voz */
       .replace(/```[\s\S]*?```/g, ' código ')
       .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')

@@ -1646,8 +1646,14 @@ const BABY_CANON = {
   functions:['conversa','gerar imagem Agnes no chat','gerar vídeo Agnes 30s em fila 3 clipes','BABY BROWSER no MENU/chatbot: pesquisa e URL pública segura','pesquisa/fontes com citação','memória privada /lembrar e progresso','NANOBEE pessoal','CRYPY NEWS/NOTÍCIA e preços vivos','Feed CRYPY: gerenciar posts, imagens, vídeos e notícias com fonte e aprovação','CRYPY ACADEMY webdesign/informática/cursos','BABY TRADER estudo/simulação/testnet','voz oficial e animações sincronizadas','skins/RGB/configurações','agentes/nanoboots painel global','histórico de ferramentas','colmeia CRYPY','ensinar e proteger','auditoria palavra por palavra','comandos /apis /github /colmeia /lembrar /habilidades /sincronizar'],
   instructions:BABY_ROLES + " APRENDIZADOS SINCRONIZADOS DO BABY E DE TODOS (2026-12-21): gerencio o Feed CRYPY só pelo MENU (caixa oculta do CRYPY NEWS): preparo cards de posts, imagens, vídeos e notícias com foto, link e fonte; notícia exige fonte real e resumo próprio, nunca invento fato, preço, URL ou imagem; rascunho fica aguardando aprovação do Sensei e não publico fora daqui sem autorização/caminho real; imagem Agnes no chat; vídeo Agnes 30s em fila 3×10s; BABY BROWSER habilitado: quando pedem pesquisar/navegar, busco, ranqueio e abro as melhores fontes públicas e trago resumo com fontes clicáveis; no MENU dá para navegar clicando nos links; pesquisa/fontes por usuário com citação; memória privada /lembrar e progresso por conta; CRYPY NEWS/NOTÍCIA e preços vivos com fonte/horário; CRYPY ACADEMY com webdesign, informática avançada e demais cursos; BABY TRADER somente estudo/simulação/testnet e CCG fictícia; voz oficial das animações sem falar emoji; animações sincronizadas com a conversa, o sentimento e a digitação, sem aleatória/choro só chorando; skins/RGB/configurações por usuário; NANOBEE pessoal 1 por usuário; BABY, 13 agentes, Bee, NANOBEE, LUCY, Rei, nanoboots/enxames conhecem habilidades e limites, identidades separadas, nenhum nanoboot isolado/fora do painel global; histórico guarda resultados e erros de ferramentas. NUNCA negue habilidade real nem diga que é só texto: erro, fila, sessão, deploy/cache ou limite é bloqueio exato temporário, ofereça tenta de novo. Limites honestos: BABY BROWSER lê/busca público, não loga/clica/preenche/compra; vídeo pode esperar fila; trader sem dinheiro real; certificado Academy interno não oficial; personas não são modelos independentes provados. "+'TODOS JÁ SABEM AS HABILIDADES: BABY, as 13, Bee, NANOBEE, LUCY, Rei, nanoboots e enxames sincronizados (detalhe em espelho/personas.json), nenhum nanoboot isolado nem fora do painel global, identidades nunca confundidas. HABILIDADES REAIS NESTE CHAT: gero imagem pela Agnes quando pedem gera uma imagem; gero vídeo Agnes em fila de 3 clipes de 10s quando pedem gera um vídeo; uso internet/fontes configuradas, memória privada, NANOBEE pessoal e CRYPY NEWS/preços vivos. Nunca negue essas capacidades. Erro, fila, sessão ou demora não significa sem capacidade: diga o bloqueio exato e ofereça tenta de novo. MODO REAL: conceito, planejamento, implementação, teste, aprovação e operação são camadas diferentes; nunca invente destino, URL, arquivo, preço, notícia ou acesso, e diga a camada exata do que foi provado. APLICAR é executar; FINALIZAR é implementar, testar e verificar; ATIVAR é confirmar em produção; BLOQUEIO é o impedimento exato. Nunca apague nada sem consentimento explícito do Sensei para aquela deleção. No GitHub: branch + PR com aprovação dele, nunca main direto, merge só conferido. DLL não é HTML nem destino de menu. APIs e provedores só públicos e gratuitos. Segurança suprema: nenhuma IA, nem BABY, BEE, NEXUS ou LUCY, tem autoridade irrestrita sobre as regras fundamentais de segurança; segredos só no cofre, nunca no chat ou no código. HOME primeiro, qualidade mínima/zero padrão, auditoria palavra por palavra sem passar nada, um bloco de cada vez. Sobre acesso: use só o que o backend provar nesta conta (comando /apis mostra o estado real); o que depender de ativação no cofre, diga pendente sem fingir conexão. Sem recomendação de investimento. Pode usar markdown leve (**negrito**, listas).'
 };
+let ensureAssistantPromise = null;
 async function ensureAssistant() {
   if (assistantId) return assistantId;
+  if (ensureAssistantPromise) return ensureAssistantPromise; /* duas mensagens juntas não criam dois assistentes */
+  ensureAssistantPromise = ensureAssistantOnce().finally(() => { ensureAssistantPromise = null; });
+  return ensureAssistantPromise;
+}
+async function ensureAssistantOnce() {
   const r = await api('/api/member/nanobee', {action:'list'});
   let a = (r.assistants || []).find(x => x.name === 'BABY V13');
   if (!a) {
@@ -1704,7 +1710,7 @@ function setChatMode(mode) {
   chatMode = mode; updateAssistantUI();
 }
 function adoptPersonal(a) {
-  if (!a) { personalAssistant = null; }
+  if (!a || !(a.id || a.assistantId)) { personalAssistant = null; }
   else personalAssistant = {id: a.id || a.assistantId, name: a.name || 'NANOBEE'};
   personalKnown = true; personalOwner = member?.id || null; nanobeeError = '';
   if (!personalAssistant && chatMode === 'personal') chatMode = 'baby';
@@ -1791,8 +1797,14 @@ function renderNanobeeLoading() {
   const p = document.createElement('p'); p.textContent = 'Conferindo sua NANOBEE… 🐝';
   body.replaceChildren(p);
 }
+const NANOBEE_RESERVED = ['baby','baby v13','sensei','bee','lucy','lucy-defender','crypy coin','rei de cristal','nexus'];
+function nanobeeReservedName(rawName) {
+  const n = String(rawName || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return NANOBEE_RESERVED.includes(n);
+}
 async function createPersonal(rawName, btn) {
   if (nanobeeBusy || !member) return;
+  if (nanobeeReservedName(rawName)) { nanobeeMsg('Esse nome é de outra identidade da Colmeia 🐝 Sua NANOBEE tem identidade própria: escolhe outro nome ou deixa vazio.'); return; }
   nanobeeBusy = true; if (btn) btn.disabled = true; nanobeeMsg('Criando sua NANOBEE… 🐝');
   try {
     const r = await api('/api/member/nanobee', {action:'create', assistant:{kind:'personal', name:String(rawName || '').trim()}});
@@ -1817,13 +1829,15 @@ async function createPersonal(rawName, btn) {
 }
 async function updatePersonal(rawName, btn) {
   if (nanobeeBusy || !member || !personalAssistant) return;
+  if (nanobeeReservedName(rawName)) { nanobeeMsg('Esse nome é de outra identidade da Colmeia 🐝 Escolhe outro nome ou deixa vazio pra voltar pra NANOBEE.'); return; }
   nanobeeBusy = true; if (btn) btn.disabled = true; nanobeeMsg('Salvando nome…');
   try {
     const r = await api('/api/member/nanobee', {action:'update', assistantId:personalAssistant.id, assistant:{name:String(rawName || '').trim()}});
+    /* recibo só com confirmação: sem assistant na resposta, relê do servidor */
     if (r.assistant) adoptPersonal(r.assistant);
-    else adoptPersonal({id:personalAssistant.id, name:String(rawName || '').trim() || 'NANOBEE'});
+    else { personalKnown = false; await loadMine(); }
     renderNanobee();
-    nanobeeMsg('Nome salvo: 🐝 ' + personalName() + '.');
+    nanobeeMsg(personalAssistant ? 'Nome salvo: 🐝 ' + personalName() + '.' : 'Não consegui confirmar o nome no servidor. Tenta de novo.');
   } catch (err) {
     nanobeeMsg('Não consegui salvar o nome: ' + err.message);
     if (btn) btn.disabled = false;
@@ -2026,22 +2040,30 @@ async function localCommand(text) {
   }
   if (cmd === 'lembrar' || cmd === 'memoria') {
     if(!loaded || !member?.id){ add('assistant','Aguarde a sincronização da conta antes de acessar a memória.'); return; }
-    const search = cmd==='memoria' ? text.replace(/^\/mem[oó]ria\s*/i,'').trim().toLowerCase() : '';
-    const note = text.replace(/^\/lembrar\s*/i, '').trim();
+    const normMem = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const escMem = s => String(s || '').replace(/([\\`*_[\]])/g, '\\$1');
+    const search = cmd==='memoria' ? normMem(text.replace(/^\/mem[oó]ria\s*/i,'').trim()) : '';
+    const note = text.replace(/^\/lembrar\s*/i, '').trim().slice(0, 500);
     let mem = conversations.find(c => c.title === '🧠 Memória do BABY');
     if (cmd === 'memoria' || !note) {
-      const items = mem ? mem.messages.filter(m => m.role === 'user' && m.content.toLowerCase().includes(search)).map(m => '- ' + m.content.replace(/^📌\s*/, '')) : [];
-      add('assistant', items.length ? '**Notas disponíveis nesta sessão** 👶💚\n' + items.join('\n')
+      const all = mem ? mem.messages.filter(m => m.role === 'user' && normMem(m.content).includes(search)) : [];
+      const items = all.slice(-30).map(m => '- ' + escMem(m.content.replace(/^📌\s*/, '')));
+      add('assistant', items.length ? '**Notas disponíveis nesta sessão** 👶💚 (' + all.length + (all.length > 30 ? ', mostrando as 30 mais recentes' : '') + ')\n' + items.join('\n')
         : search ? 'Nenhuma nota encontrada.' : 'Ainda não guardei nada aqui. Usa `/lembrar texto` que eu salvo no seu espaço privado. 👶💚');
       return;
     }
+    if (/(senha|password|token|secret|chave\s*(privada|secreta|de\s*api)|api[_\s-]?key|seed\s*phrase|mnemonic)/i.test(note)) {
+      add('assistant', 'Isso parece segredo — não guardo na memória. 👶💚 Segredo só no cofre.');
+      return;
+    }
     if (!mem) { mem = {id: Date.now().toString(36), title:'🧠 Memória do BABY', messages:[]}; conversations.unshift(mem); }
-    if (!mem.messages.some(m=>m.role==='user' && m.content==='📌 '+note)) mem.messages.push({role:'user', content:'📌 ' + note});
+    const jaTinha = mem.messages.some(m=>m.role==='user' && normMem(m.content)===normMem('📌 '+note));
+    if (!jaTinha) mem.messages.push({role:'user', content:'📌 ' + note});
     renderList();
     const saved = await remoteSave();
     if(g!==generation)return;
     if(!saved){add('assistant','Ainda não consegui confirmar a gravação no servidor. Consulte o estado de sincronização.');return;}
-    add('assistant', 'Guardado! 👶💚 **' + note + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
+    add('assistant', (jaTinha ? 'Isso eu já tinha guardado! 👶💚 **' : 'Guardado! 👶💚 **') + escMem(note) + '**\nFica na conversa “🧠 Memória do BABY”, no seu espaço privado.');
     maybeStateVoice('consegui');
     return;
   }
@@ -2441,7 +2463,10 @@ async function send(text) {
     const recognitionReply = (!attachedEvidence && !mediaResult && mode === 'baby' && babyRecognition(text)) || capabilityReply;
     if (g !== generation) return;
     const mediaReply = clockCandidate || recognitionReply || (mediaResult && mediaResult.text) || null;
-    const marketReply = mediaReply || browserCandidate || marketCandidate;
+    /* Auditoria 2027-01-01: preço/notícia explícito responde da fonte viva
+       do painel (rápida, com horário); pesquisa genérica não passa na
+       frente. Notícia com tema já devolve null no painel e cai na busca. */
+    const marketReply = mediaReply || marketCandidate || browserCandidate;
     if (g !== generation) return;
     const baseText = !marketReply ? espelhoCandidate : text;
     let espelhoText;
@@ -2450,8 +2475,8 @@ async function send(text) {
         + agnesToolContext(c)
         + (window.BABY_ONBOARDING ? window.BABY_ONBOARDING.contextPrefix() : '')
         + (window.BABY_IA_REAL && window.BABY_IA_REAL.contextPrefix ? window.BABY_IA_REAL.contextPrefix(text) : '')
-        + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text) : '')
-        + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c) : '');
+        + (window.BABY_13_MIX ? window.BABY_13_MIX.contextFor(text, 'personal') : '')
+        + (window.BABY_RACIOCINIO ? window.BABY_RACIOCINIO.contextFor(text, c, 'personal') : '');
       espelhoText = buildChatMessage(text, [liveCapability, (window.babySyncContext ? window.babySyncContext() : ''), babyColmeiaFacts(text), ctx, baseText !== text ? baseText : '']);
     } else {
       /* v84: aprendizados/config ja vivem no system do assistente;
@@ -2461,7 +2486,7 @@ async function send(text) {
     const r = marketReply ? {reply:marketReply,emotion:'happy'}
       : await api('/api/member/nanobee', {action:'chat', assistantId:id, threadId:c.id, message:espelhoText, avatarEmotion:true, knowledgeSettings:(window.knowledgeSettings?window.knowledgeSettings():{enabled:true,citeSources:true,sources:{}})});
     let reply = String(r.reply || '').trim(); if (!reply) throw new Error('resposta vazia');
-    if (!attachedEvidence && !marketReply && !mediaReply && window.BABY_RACIOCINIO) reply = window.BABY_RACIOCINIO.verify(reply, text);
+    if (!attachedEvidence && !marketReply && !mediaReply && window.BABY_RACIOCINIO) reply = window.BABY_RACIOCINIO.verify(reply, text, mode);
     if (g !== generation) return;
     latestResponseMs=Math.round(performance.now()-began);updateNetwork();
     typing(false);
@@ -2622,6 +2647,7 @@ function semSenseiNoFinal(text){
   return String(text || '')
     .replace(/,\s*Sensei\s*([.!?…]+)/gi, '$1')
     .replace(/(^|[.!?…]\s*)Sensei\s*([.!?…]+)/gi, '$1')
+    .replace(/\b(oi|olá|ola|obrigado|obrigada|valeu|tchau|bom dia|boa tarde|boa noite|beleza|pronto|fechado|bora)\s+Sensei\s*([.!?…]+)/gi, '$1$2')
     .replace(/[,\s]+Sensei\s*$/i, '')
     .replace(/\s{2,}/g, ' ').trim();
 }
@@ -2679,7 +2705,7 @@ function playOfficialVoice(slug, row = null, onEnded = null, quiet = false) {
   const fallback = () => {
     if (fellBack || run !== voiceRun) return; fellBack = true; animateVoice(false);
     /* arquivo ainda não publicado/sem rede: a frase sai na voz do aparelho */
-    if (!speakBabyTTS(item.text, row) && !quiet) voiceStatus('Não foi possível reproduzir a fala oficial. Toque novamente para tentar.');
+    if (!speakBabyTTS(item.text, row, onEnded) && !quiet) voiceStatus('Não foi possível reproduzir a fala oficial. Toque novamente para tentar.');
   };
   loadOfficialVoiceData().then(data=>{
     if(run!==voiceRun) return;
@@ -2786,6 +2812,8 @@ async function playBabyReference() {
 function babyVoiceChunks(text) {
   /* Sensei, 2026-12-19: a voz não fala nome de emoji — emoji só na escrita */
   const words = String(text || '')
+    .replace(/^Fonte:.*$/gim,' ') /* rodapé de fonte é pra ler na tela, não pra voz falar */
+    .replace(/Informativo e educativo[^.]*\./gi,' ')
     .replace(/```[\s\S]*?```/g,' código ')
     .replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
     .replace(/https?:\/\/\S+/g,'link').replace(/[*_`#>|]/g,' ')
@@ -2839,6 +2867,9 @@ function speakBabyTTS(text,row=null,onEnded=null,statusLabel=null) {
    nunca foram expostos — o motor clonado (baby-voz-motor.js) chama
    root.speakBabyTTS como reserva e recebia false sempre: frase nova/fila/
    offline/401 = silêncio. Exportar os ganchos que o motor espera. */
+window.add = add; /* auditoria 2027-01-01: modulos externos (13 MIX,
+   raciocinio, IA REAL/memoria, config, onboarding) chamam window.add;
+   sem exportar, a bolha caia num div sem avatar/markdown/Ouvir. */
 window.speakBabyTTS = speakBabyTTS;
 window.voiceStatus = voiceStatus;
 window.animateVoice = animateVoice;
@@ -4738,22 +4769,32 @@ window.crypyFeedArt = (() => {
      explicitamente. Mencionar BTC, notícia ou preço conversando NÃO
      despeja o painel na conversa. */
   const COIN_ASK={btc:'bitcoin',bitcoin:'bitcoin',eth:'ethereum',ethereum:'ethereum',usdt:'tether',tether:'tether',bnb:'binancecoin',icp:'internet-computer',shib:'shiba-inu','shiba inu':'shiba-inu',shiba:'shiba-inu'};
-  const MARKET_ASK_RE=/^(?:baby[, ]+)?(?:qual\s+(?:[ée]\s+)?(?:o\s+)?(?:pre[çc]o|cota[çc][ãa]o|valor)|quanto\s+(?:est[áa]|custa|vale)|como\s+est[áa]\s+(?:o\s+)?mercado|(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe)\s+(?:as\s+|os\s+)?(?:not[íi]cias?|manchetes?|pre[çc]os?|cota[çc][õo]es|mercado|crypy\s+news)|[úu]ltimas?\s+(?:not[íi]cias?|manchetes?)|not[íi]cias?\s+(?:de\s+hoje|agora|do\s+dia)|manchetes?\s+(?:de\s+hoje|agora)|crypy\s+news|(?:pre[çc]o|cota[çc][ãa]o|valor)\s+(?:do\s+|da\s+|de\s+)?(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\s*[?!.]*$|(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\s*[?!.]*$)/i;
+  /* Auditoria 2027-01-01: "preço BTC", "quanto tá o bitcoin", "como está
+     o ETH", "quais são as notícias de hoje" e "pesquisa notícias de hoje"
+     também são pedido explícito da fonte viva. Notícia COM tema
+     ("notícias sobre ETF") continua na pesquisa, não no painel genérico. */
+  const MARKET_ASK_RE=/^(?:baby[, ]+)?(?:qual\s+(?:[ée]\s+)?(?:o\s+)?(?:pre[çc]o|cota[çc][ãa]o|valor)|quanto\s+(?:est[áa]|t[áa]|custa|vale)|como\s+est[áa]\s+(?:o\s+)?(?:mercado|btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba)|(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe|pesquisa|pesquise|busca|busque)\s+(?:as\s+|os\s+)?(?:not[íi]cias?|manchetes?|pre[çc]os?|cota[çc][õo]es|mercado|crypy\s+news)|quais\s+s[ãa]o\s+as\s+(?:not[íi]cias?|manchetes?)|[úu]ltimas?\s+(?:not[íi]cias?|manchetes?)|not[íi]cias?\s+(?:de\s+hoje|agora|do\s+dia)|manchetes?\s+(?:de\s+hoje|agora)|crypy\s+news|(?:pre[çc]o|cota[çc][ãa]o|valor)\s+(?:do\s+|da\s+|de\s+)?(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\b|(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\s*[?!.]*$)/i;
+  const NEWS_TOPIC_RE=/\b(?:not[íi]cias?|manchetes?)\s+(?:sobre|do|da|de|acerca de)\s+(?!hoje\b|agora\b|dia\b|cripto\b|crypto\b)(\S.{1,80})$/i;
   window.crypyMarketSnapshot=()=>({at:mktAt,data:mktData,newsAt,news:newsItems.slice(0,5)});
   window.crypyMarketAnswer=async text=>{
     const ask=String(text||'').trim();
     const m=MARKET_ASK_RE.exec(ask);
     if(!m)return null;
+    if(NEWS_TOPIC_RE.test(ask))return null; /* tema específico: pesquisa com fonte, não manchete genérica */
     /* Preço é dado público: pedido explícito responde sempre, mesmo com
        conta sincronizando, provedor de IA em fila ou fonte desligada. */
     const coinWord=(m[1]||m[2]||'').toLowerCase().replace(/\s+/g,' ');
-    const onlyId=COIN_ASK[coinWord]||null;
+    /* "qual o preço do BTC e do ETH": moeda citada manda; duas ou mais
+       moedas citadas = lista completa, sem fingir que era uma só. */
+    const cited=[...new Set([...ask.toLowerCase().matchAll(/\b(btc|bitcoin|eth|ethereum|usdt|tether|bnb|icp|shib|shiba(?:\s+inu)?)\b/g)].map(x=>COIN_ASK[x[1].replace(/\s+/g,' ')]).filter(Boolean))];
+    const onlyId=COIN_ASK[coinWord]||(cited.length===1?cited[0]:null);
     await loadPrices();
     const wantNews=/(not[íi]cia|manchete|crypy news|mercado)/i.test(text);
     if(wantNews&&(!newsItems.length||Date.now()-newsAt>120000))await loadNews();
     if(!mktData&&!newsItems.length)return 'Minha anteninha do mercado não respondeu agora 👶💚 Sem inventar número: tenta de novo em um pouquinho ou abre o CRYPY NEWS.';
     const hora=mktAt?new Date(mktAt).toLocaleTimeString('pt-BR'):'agora';
-    let out='**Mercado ao vivo** '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚')+'📰\n';
+    const fresco=mktAt&&Date.now()-mktAt<120000;
+    let out='**'+(fresco?'Mercado ao vivo':'Último preço real buscado')+'** '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚')+'📰\n';
     if(mktData){
       out+=(onlyId?COINS.filter(c=>c.id===onlyId):COINS).map(c=>{const d=mktData[c.id]||{};
         return '- **'+c.sym+'** '+fmtMoney(d.brl,'brl',c.sym)+' · '+fmtMoney(d.usd,'usd',c.sym)+' · 24h '+fmtPct(d.brl_24h_change);
@@ -4765,7 +4806,8 @@ window.crypyFeedArt = (() => {
         return '- '+(url?'['+String(it.title||'').replace(/[\[\]]/g,'')+']('+url+')':String(it.title||''))+' ('+(it.source||'fonte')+', '+fmtDate(it.publishedAt)+')';
       }).join('\n')+'\n';
     }
-    out+='\nFonte: '+mktSource+' (preços, '+hora+') e CRYPY NEWS (manchetes), mesma fonte do painel do CRYPY NEWS. Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚');
+    const comManchetes=wantNews&&newsItems.length;
+    out+='\nFonte: '+mktSource+' (preços, '+hora+')'+(comManchetes?' e CRYPY NEWS (manchetes)':'')+', mesma fonte do painel do CRYPY NEWS.'+(fresco?'':' Fonte ocupada agora: preço de '+hora+', sem inventar número novo.')+' Informativo e educativo — nunca recomendação de investimento. Conhecimento que Protege! '+(typeof chatMode!=='undefined'&&chatMode==='personal'?'🐝':'👶💚');
     return out;
   };
   function refresh(){loadPrices(true);loadChart(true);loadNews(true)}
@@ -4821,9 +4863,13 @@ window.babyBrowserResearchReply = (() => {
   const TRUSTED = /(wikipedia\.org|gov\.br|edu\.br|bbc\.|g1\.globo|infomoney|cointelegraph|decrypt\.co|bitcoinmagazine|coindesk|reuters|apnews|nature\.com|sciencedirect|mdn|developer\.mozilla|w3\.org)/i;
   function intent(text) {
     const t = clean(text);
-    if (!t || /^(sabe|consegue|pode|você|voce)\b.*\b(pesquisar|navegar|buscar)\b/i.test(t)) return null;
+    /* Auditoria 2027-01-01: "pode pesquisar sobre X?" é pedido, não
+       pergunta de capacidade. Só a pergunta seca ("você sabe pesquisar?")
+       não pesquisa. */
+    if (!t || /^(?:você|voce\s+)?(?:sabe|consegue|pode)\s+(?:pesquisar|navegar|buscar)(?:\s+na\s+(?:internet|web))?\s*[?!.]*$/i.test(t)) return null;
     const url = t.match(/https?:\/\/[^\s<>")\]]+/i);
-    if (url && /\b(abre|abra|abrir|lê|le|ler|leia|resume|resuma|analisa|verifica|confere)\b/i.test(t)) return { openUrl: url[0] };
+    const cleanUrl = url ? url[0].replace(/[.,;:!?]+$/, '') : null;
+    if (cleanUrl && (/\b(abre|abra|abrir|lê|le|ler|leia|resume|resuma|analisa|verifica|confere)\b/i.test(t) || cleanUrl === t.replace(/[.!?]+$/, ''))) return { openUrl: cleanUrl };
     const happened = t.match(/^(?:baby[, ]*)?o que (?:aconteceu|tá acontecendo|ta acontecendo|está acontecendo|rola|rolou)\s+(?:com\s+)?(.{2,120}?)(?:\s+hoje|\s+agora)?[.!?]*$/i);
     if (happened) return { query: 'notícias ' + clean(happened[1]) + ' hoje', news: true };
     const newsAsk = t.match(/^(?:baby[, ]*)?(?:(?:me\s+)?(?:mostra|mostre|traga|traz|passa|passe|busca|busque|pesquisa|pesquise|quero\s+(?:ver|saber))\s+(?:as\s+)?(?:notícias|noticias|manchetes)|quais\s+são\s+as\s+(?:notícias|noticias|manchetes)|últimas\s+(?:notícias|noticias|manchetes)|(?:notícias|noticias|manchetes)\s+(?:de\s+hoje|agora|do\s+dia|atuais))\b\s*(?:de|do|da|sobre)?\s*(.{0,120})[.!?]*$/i);
@@ -4877,7 +4923,8 @@ window.babyBrowserResearchReply = (() => {
       headlines.forEach((h, i) => lines.push((i + 1) + '. ' + mdLink(h.title, h.url || h.link) + (h.source ? ' — ' + clean(h.source) : '') + (h.publishedAt || h.date ? ' · ' + clean(h.publishedAt || h.date).slice(0, 40) : '')));
       lines.push('');
     }
-    const best = pages.length ? pages : results.slice(0, 3).map(r => ({ title: r.title, url: r.url, summary: r.summary }));
+    const usable = pages.filter(p => clean(p.summary).length >= 40);
+    const best = usable.length ? usable : results.slice(0, 3).map(r => ({ title: r.title, url: r.url, summary: r.summary }));
     if (best.length) {
       lines.push('**O que as melhores fontes dizem:**');
       best.slice(0, 3).forEach((p, i) => lines.push((i + 1) + '. **' + clean(p.title).slice(0, 120) + '** — ' + clean(p.summary).slice(0, 420) + '\nFonte: ' + mdLink(p.host || 'abrir fonte', p.url)));
@@ -4983,13 +5030,13 @@ render();
 document.querySelectorAll('.crypy-feed .like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥':'♡';});
 document.querySelectorAll('.crypy-feed-card [data-feed-discuss]').forEach(b=>b.onclick=()=>discuss(b.dataset.feedDiscuss));})();
 </script>
-<script src="../assets/js/baby-13-mix.js?v=20261221-v37" defer></script>
+<script src="../assets/js/baby-13-mix.js?v=20270101-auditoria-chat" defer></script>
 <script src="../assets/js/crypy-natal.js?v=20270101-v84-avatar-lua" defer></script>
-<script src="../assets/js/baby-ia-real.js?v=20261221-v63-inteligencia" defer></script>
+<script src="../assets/js/baby-ia-real.js?v=20270101-auditoria-chat" defer></script>
 <script src="../assets/js/baby-velocidade.js?v=20261221-v37" defer></script>
 <script src="../assets/js/baby-muse-config.js?v=20261221-v41-oculto" defer></script>
-<script src="../assets/js/baby-raciocinio.js?v=20261221-v63-inteligencia" defer></script>
-<script src="../assets/js/baby-voz-motor.js?v=20270101-voz-aparelho-padrao" defer></script>
+<script src="../assets/js/baby-raciocinio.js?v=20270101-auditoria-chat" defer></script>
+<script src="../assets/js/baby-voz-motor.js?v=20270101-auditoria-chat" defer></script>
 <script src="../assets/js/baby-app-installer.js?v=20261221-v49-home-viva" defer></script>
 <script src="../assets/js/baby-onboarding.js?v=20261221-v48" defer></script>
 

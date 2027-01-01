@@ -45,7 +45,7 @@
   function localNotes() {
     try { return JSON.parse(localStorage.getItem('baby-13-mix-notes') || '[]'); } catch (e) { return []; }
   }
-  function contextFor(text) {
+  function contextFor(text, mode) {
     var a = route(text);
     var notes = state.memory ? localNotes().slice(0, 8) : [];
     return '[BABY 13 MIX — funções recriadas na Colmeia, sem marca/código de terceiros]\n' +
@@ -54,7 +54,9 @@
       (state.sources ? 'Fontes: cite fonte/link quando usar pesquisa, notícia, preço ou fato atual; sem fonte, diga que não confirmou.\n' : '') +
       (state.tools ? 'Ferramentas reais do BABY: BABY BROWSER, imagem/vídeo Agnes, memória, arquivos anexados, voz, CRYPY NEWS/feed e Academy. Nunca negue habilidade real; erro/fila/sessão é bloqueio exato.\n' : '') +
       (notes.length ? 'Memória local deste aparelho (só preferências/notas do usuário): ' + notes.join(' | ') + '\n' : '') +
-      'Identidade: você continua BABY; os 13 são funções/personas da casa, não modelos independentes provados. MODO REAL, sem inventar.\n';
+      (mode === 'personal'
+        ? 'Identidade: você é a NANOBEE pessoal deste usuário, não o BABY nem o Sensei; os 13 são funções/personas da casa, não modelos independentes provados. MODO REAL, sem inventar.\n'
+        : 'Identidade: você continua BABY; os 13 são funções/personas da casa, não modelos independentes provados. MODO REAL, sem inventar.\n');
   }
   function say(text) {
     if (typeof window.add === 'function') { window.add('assistant', text); return; }
@@ -80,24 +82,24 @@
     var lines = threadText().split(/\n+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 25; });
     var picked = [];
     lines.forEach(function (s) { if (picked.length < 8 && picked.indexOf(s) < 0) picked.push(s.slice(0, 220)); });
-    return picked.length ? '**Resumo rápido da conversa** 👶💚\n' + picked.map(function (s) { return '- ' + s; }).join('\n') : 'Ainda não há conversa suficiente pra resumir, Sensei. 👶💚';
+    return picked.length ? '**Resumo rápido da conversa** 👶💚\n' + picked.map(function (s) { return '- ' + s; }).join('\n') : 'Ainda não há conversa suficiente pra resumir. 👶💚';
   }
   function command(text) {
     var raw = String(text || '').trim(), t = norm(raw);
     if (/^\/13(?:\s|$)/.test(t)) { say(listText()); return true; }
     if (/^\/exportar(?:\s|$)/.test(t)) {
       var body = threadText();
-      if (!body) { say('Nada pra exportar ainda, Sensei. 👶💚'); return true; }
+      if (!body) { say('Nada pra exportar ainda. 👶💚'); return true; }
       download('baby-conversa-' + new Date().toISOString().slice(0,10) + '.md', '# Conversa com o BABY\n\n' + body + '\n');
-      say('Exportei a conversa em Markdown, Sensei. 👶💚'); return true;
+      say('Exportei a conversa em Markdown. 👶💚'); return true;
     }
     if (/^\/resumir(?:\s|$)/.test(t)) { say(summarizeLocal()); return true; }
     var m = t.match(/^\/agente\s+([a-z0-9 ]+)$/);
     if (m) {
       var want = m[1].trim().replace(/\s+/g, '');
-      if (want === 'auto') { state.agent = 'auto'; save(); syncPanel(); say('Agente **automático** ligado, Sensei. 👶💚 Eu escolho a função pelo pedido.'); return true; }
+      if (want === 'auto') { state.agent = 'auto'; save(); syncPanel(); say('Agente **automático** ligado. 👶💚 Eu escolho a função pelo pedido.'); return true; }
       var a = AGENTS.find(function (x) { return x.id === want || norm(x.name).replace(/\s+/g,'') === want; });
-      if (!a) { say('Não achei esse agente. Usa `/13` pra ver os 13, Sensei. 👶💚'); return true; }
+      if (!a) { say('Não achei esse agente. Usa `/13` pra ver os 13. 👶💚'); return true; }
       state.agent = a.id; save(); syncPanel();
       say(a.icon + ' **' + a.name + '** em foco — ' + a.role + '. Superpoder: ' + a.power + '. 👶💚');
       return true;
@@ -185,10 +187,10 @@
     var addNote = el('button', 'Guardar', 'padding:10px;border-radius:10px'); addNote.type = 'button';
     addNote.onclick = function () {
       var v = note.value.trim(); if (!v) return;
-      if (/(senha|token|chave|secret|api[_ -]?key)/i.test(v)) { say('Segredo não guardo aqui, Sensei. 👶💚 Segredo só no cofre.'); return; }
+      if (/(senha|token|chave|secret|api[_ -]?key)/i.test(v)) { say('Segredo não guardo aqui. 👶💚 Segredo só no cofre.'); return; }
       var notes = localNotes(); notes.unshift(v);
       try { localStorage.setItem('baby-13-mix-notes', JSON.stringify(notes.slice(0, 20))); } catch (e) {}
-      note.value = ''; say('Nota local guardada neste aparelho, Sensei. 👶💚');
+      note.value = ''; say('Nota local guardada neste aparelho. 👶💚');
     };
     noteRow.appendChild(note); noteRow.appendChild(addNote); panel.appendChild(noteRow);
     panel.appendChild(el('p', 'Funções recriadas na Colmeia. Sem marca/código de terceiros; personas não são modelos independentes provados.', 'font-size:12px;opacity:.8;margin:8px 2px 2px'));
