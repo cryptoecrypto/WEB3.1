@@ -668,6 +668,8 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
           <button id="babyNewFromMenu" type="button">Nova conversa</button>
           <button id="babyOpenTalks" type="button" aria-haspopup="dialog" aria-controls="babyHistoryDialog">Conversas</button>
           <button id="babyOpenSettings" type="button" aria-haspopup="dialog" aria-controls="babySettingsDialog">Configurações</button>
+          <button id="babySaveDefaultMenu" type="button" style="background:#06351f;border:1px solid #55d98b;font-weight:900">⭐ Salvar configuração atual como padrão</button>
+          <p class="hint" id="babySaveDefaultMenuStatus" role="status" hidden></p>
           <button id="babyOpenFeedManager" type="button" aria-haspopup="dialog" aria-controls="babyFeedManagerDialog">📰 Gerenciar feed</button>
 
           <details class="baby-voice-choices baby-discover" id="babyDiscoverPanel">
@@ -927,6 +929,11 @@ try{if(window.parent!==window)document.documentElement.classList.add('baby-embed
 <dialog class="baby-pane" id="babySettingsDialog" aria-labelledby="babySettingsTitle">
   <form method="dialog"><button class="close" aria-label="Fechar configurações">×</button></form>
   <h2 id="babySettingsTitle">Configurações do BABY</h2>
+  <div class="options">
+    <button id="babySaveDefaultSettings" type="button" style="min-height:52px;font-weight:900">⭐ Salvar configuração atual como padrão</button>
+    <p class="hint">Guarda skin, RGB, PC do BABY, voz, animação e fontes do jeito que estão neste aparelho como padrão da sua conta. Ao entrar logado, inclusive em outro aparelho, eu aplico esse padrão. Mudança manual depois vale neste aparelho até você salvar de novo.</p>
+    <p class="hint" id="babySaveDefaultSettingsStatus" role="status" hidden></p>
+  </div>
   <details><summary>Conta e privacidade</summary><div class="options">
     <button id="babyAccount" type="button">Minha conta</button>
     <p class="hint">O histórico usa a sua conta da Colmeia. Estas preferências de aparência ficam neste navegador.</p>
@@ -4015,7 +4022,120 @@ $('memberOut').onclick = async () => { authGeneration++; try { await api('/api/m
   measure();
 })();
 
-authReady = api('/api/member/session').then(info => { if (!member) display(info, authGeneration); remoteLoad(); loadKnowledgeSettings(); return info; }).catch(() => { if (!member) display(null, authGeneration); remoteLoad(); return null; });
+
+/* BABY_CONFIG_PADRAO_V1 — Sensei, 01/01/2027: "cria o botão salvar
+   configuração como padrão". Lê a configuração ativa neste aparelho e
+   salva como padrão da conta logada no espaço privado já existente
+   (/api/member/storage, chave baby-config-padrao; 401 sem login,
+   isolamento por conta). Ao entrar logado aplica o padrão uma vez por
+   sessão do navegador; mudança manual depois vale neste aparelho até
+   salvar de novo. Allowlist fechada: nenhum segredo, nenhum outro usuário. */
+const BABY_CONFIG_PADRAO_KEY = 'baby-config-padrao';
+function babyConfigPadraoSnapshot() {
+  const ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  return {
+    v: 1,
+    skin: prefs.skin, customSkin: prefs.customSkin || null,
+    avatarSkin: ls('crypy-baby-skin-v77'),
+    rgb: !!prefs.rgb, pcRgb: prefs.pcRgb, pcRgbChosen: !!prefs.pcRgbChosen,
+    pcScreen: prefs.pcScreen, showCmds: !!prefs.showCmds,
+    avatarMotion: prefs.avatarMotion, animSpeed: Number(prefs.animSpeed) || 1,
+    knowledge: knowledgeSettings(),
+    voiceProfile: $('babyVoiceProfile')?.value || 'doce',
+    voiceAuto: !!$('babyVoiceAuto')?.checked,
+    voiceTone: validBabyTone($('babyVoicePitch')?.value),
+    contrast: !!$('babyContrast')?.checked,
+    largeText: !!$('babyLargeText')?.checked,
+    translatorDir: ls('baby-translator-dir') || 'auto',
+    translatorForeign: ls('baby-translator-foreign') || 'zh'
+  };
+}
+function babyConfigPadraoApply(c) {
+  if (!c || typeof c !== 'object' || c.v !== 1) return false;
+  const oneOf = (v, list, fallback) => list.includes(v) ? v : fallback;
+  const color = v => /^#[0-9a-f]{6}$/i.test(String(v || '')) ? v : null;
+  prefs.rgb = c.rgb !== false;
+  prefs.showCmds = c.showCmds !== false;
+  prefs.pcRgb = oneOf(c.pcRgb, ['tema','festa','pulsa','off'], 'festa');
+  prefs.pcRgbChosen = !!c.pcRgbChosen;
+  prefs.pcScreen = oneOf(c.pcScreen, ['diario','news','colmeia','grafico','terra','codigo','meme','abelha'], 'diario');
+  prefs.avatarMotion = oneOf(c.avatarMotion, ['auto','on','off'], 'auto');
+  prefs.animSpeed = [0.5,1,1.5].includes(Number(c.animSpeed)) ? Number(c.animSpeed) : 1;
+  if (c.knowledge && typeof c.knowledge === 'object') prefs.knowledge = c.knowledge;
+  const cs = c.customSkin;
+  if (cs && color(cs.roupa) && color(cs.luzes) && color(cs.palco))
+    prefs.customSkin = { roupa: cs.roupa, luzes: cs.luzes, palco: cs.palco, rgb: !!cs.rgb };
+  if (c.skin === 'custom' && prefs.customSkin) applyCustomSkin(prefs.customSkin);
+  else applySkin(oneOf(c.skin, BABY_SKINS.filter(s => !s.disabled).map(s => s.id), 'verde-neon'));
+  savePrefs(); applyPcPrefs(); syncKnowledgeUI();
+  const motion = $('babyAvatarMotion'); if (motion) motion.value = prefs.avatarMotion;
+  const spd = $('cfgAnimSpeed'); if (spd) spd.value = String(prefs.animSpeed);
+  const rgbBox = $('cfgRgb'); if (rgbBox) rgbBox.checked = prefs.rgb;
+  const cmdBox = $('cfgShowCmds'); if (cmdBox) cmdBox.checked = prefs.showCmds;
+  const vp = $('babyVoiceProfile');
+  if (vp) { vp.value = oneOf(c.voiceProfile, ['doce','alegre','calmo'], 'doce');
+    try { localStorage.setItem('crypy-baby-voice-profile-v1', vp.value); } catch {} }
+  const va = $('babyVoiceAuto');
+  if (va) { va.checked = c.voiceAuto !== false;
+    try { localStorage.setItem('crypy-baby-voice-auto-v2', va.checked ? 'on' : 'off'); } catch {} }
+  const pitch = $('babyVoicePitch');
+  if (pitch) { pitch.value = String(validBabyTone(c.voiceTone)); saveBabyTone(); }
+  renderBabyVoiceChoices();
+  for (const [id, cls, val] of [['babyContrast','baby-contrast',c.contrast],['babyLargeText','baby-large',c.largeText]]) {
+    const box = $(id); if (!box) continue;
+    box.checked = !!val; document.body.classList.toggle(cls, box.checked);
+    try { localStorage.setItem('crypy-baby-ui-' + id + '-v1', box.checked ? 'on' : 'off'); } catch {}
+  }
+  try {
+    if (typeof c.avatarSkin === 'string' && /^[a-z0-9-]{1,40}$/.test(c.avatarSkin))
+      localStorage.setItem('crypy-baby-skin-v77', c.avatarSkin);
+    localStorage.setItem('baby-translator-dir',
+      oneOf(c.translatorDir, ['auto','pt-zh','zh-pt','pt-en','en-pt'], 'auto'));
+    localStorage.setItem('baby-translator-foreign',
+      oneOf(c.translatorForeign, ['zh','en'], 'zh'));
+  } catch {}
+  if (typeof drawChatMotion === 'function') void drawChatMotion();
+  return true;
+}
+function babyConfigPadraoStatus(text) {
+  for (const id of ['babySaveDefaultMenuStatus','babySaveDefaultSettingsStatus']) {
+    const el = $(id); if (el) { el.textContent = text; el.hidden = !text; }
+  }
+}
+async function babyConfigPadraoSave() {
+  if (!member?.id) {
+    babyConfigPadraoStatus('Entra com Google primeiro, Sensei 👶💚 O padrão fica salvo na sua conta, não neste aparelho solto.');
+    openMember();
+    return;
+  }
+  babyConfigPadraoStatus('Salvando sua configuração como padrão…');
+  try {
+    await api('/api/member/storage', { action: 'set', key: BABY_CONFIG_PADRAO_KEY,
+      value: babyConfigPadraoSnapshot(), owner: member.id });
+    try { sessionStorage.setItem('baby-config-padrao-aplicado-' + member.id, '1'); } catch {}
+    babyConfigPadraoStatus('Pronto! ⭐ Configuração atual salva como padrão da sua conta. Ao entrar logado, eu aplico ela assim. 👶💚');
+  } catch (err) {
+    babyConfigPadraoStatus('Não consegui salvar agora (' + (err.message || 'erro') + '). Sua configuração continua valendo neste aparelho.');
+  }
+}
+async function babyConfigPadraoLoad() {
+  if (!member?.id) return;
+  const flag = 'baby-config-padrao-aplicado-' + member.id;
+  try { if (sessionStorage.getItem(flag)) return; } catch {}
+  try {
+    const r = await api('/api/member/storage', { action: 'get', key: BABY_CONFIG_PADRAO_KEY });
+    const v = r?.item?.value || r?.value;
+    if (v && babyConfigPadraoApply(v))
+      babyConfigPadraoStatus('⭐ Apliquei sua configuração padrão salva na conta. 👶💚');
+    try { sessionStorage.setItem(flag, '1'); } catch {}
+  } catch {}
+}
+for (const id of ['babySaveDefaultMenu','babySaveDefaultSettings']) {
+  const b = $(id); if (b) b.addEventListener('click', () => void babyConfigPadraoSave());
+}
+document.addEventListener('baby:logged-in', () => void babyConfigPadraoLoad());
+
+authReady = api('/api/member/session').then(info => { if (!member) display(info, authGeneration); remoteLoad(); loadKnowledgeSettings(); void babyConfigPadraoLoad(); return info; }).catch(() => { if (!member) display(null, authGeneration); remoteLoad(); return null; });
 })();
 </script>
 <script>
