@@ -177,15 +177,29 @@ function mountRgbAdditional(blue, redPages) {
         overscroll-behavior:contain;
         padding-top:56px!important;
       }
+      /* Bordas R/B fechadas mais largas, até o limite da borda do relógio:
+         a trilha cresce com a tela e o centro (relógio) encolhe junto,
+         então a borda interna encosta no relógio sem cobrir nem cortar. */
+      html .layout{--rb-rail:clamp(60px,18vw,88px)}
       html .layout>aside:not(.mobile-expanded){
-        width:48px!important;min-width:48px!important;max-width:48px!important;flex-basis:48px!important;
+        width:var(--rb-rail)!important;min-width:var(--rb-rail)!important;
+        max-width:var(--rb-rail)!important;flex-basis:var(--rb-rail)!important;
+        box-sizing:border-box!important;
+      }
+      html .layout>aside:not(.mirror-right):not(.mobile-expanded){
+        border-right:4px solid #e5484d!important;
+        box-shadow:inset -12px 0 20px rgb(229 72 77/.38)!important;
+      }
+      html .layout>aside.mirror-right:not(.mobile-expanded){
+        border-left:4px solid #3e9be9!important;
+        box-shadow:inset 12px 0 20px rgb(62 155 233/.38)!important;
       }
       html .layout>aside>.mobile-menu-toggle{
-        left:2px!important;right:2px!important;width:44px!important;min-width:44px!important;
-        min-height:44px!important;height:44px!important;top:5px!important;
+        left:4px!important;right:4px!important;width:calc(var(--rb-rail) - 8px)!important;
+        min-width:44px!important;min-height:44px!important;height:44px!important;top:5px!important;
       }
       html .layout>aside.mobile-expanded>.mobile-menu-toggle{width:calc(100% - 4px)!important}
-      html .layout>main{margin-inline:48px!important;width:calc(100% - 96px)!important;min-width:0}
+      html .layout>main{margin-inline:var(--rb-rail)!important;width:calc(100% - (var(--rb-rail) * 2))!important;min-width:0}
 
       /* B/R expandidos: painel legível sem cobrir o relógio nem sair da tela. */
       html .layout>aside.mobile-expanded{
@@ -196,7 +210,7 @@ function mountRgbAdditional(blue, redPages) {
       }
       html .layout>aside.mirror-right.mobile-expanded{right:0!important;left:auto!important}
       html .layout>aside:not(.mirror-right).mobile-expanded{left:0!important;right:auto!important}
-      html .layout>main{margin-inline:48px!important;width:calc(100% - 96px)!important;max-width:calc(100vw - 96px)!important}
+      html .layout>main{margin-inline:var(--rb-rail)!important;width:calc(100% - (var(--rb-rail) * 2))!important;max-width:calc(100vw - (var(--rb-rail) * 2))!important}
       html .layout>main :is(iframe,canvas){max-width:100%!important;height:auto}
       /* Trilha fechada não vira coluna de notícia vertical. */
       html .layout>aside:not(.mobile-expanded) :is([class*="news" i],[class*="noticia" i],[class*="ticker" i],[class*="headline" i]){
