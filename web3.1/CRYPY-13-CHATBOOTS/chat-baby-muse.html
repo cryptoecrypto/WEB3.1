@@ -3305,6 +3305,136 @@ function describeObjects(samples){
   const items=Array.from(totals).sort((a,b)=>b[1].score-a[1].score).slice(0,15);
   return items.length?items.map(([name,item])=>'- '+(objectNames[name]||name)+' (confiança aproximada '+Math.round(item.score*100)+'%'+(samples.length>1?', visto em '+item.count+'/'+samples.length+' quadros':'')+')').join('\n'):'Nenhum objeto do catálogo foi detectado com confiança suficiente; isso não significa que a mídia esteja vazia.';
 }
+/* BABY: visão local opcional, somente recursos públicos estáticos, com integridade fixa. */
+const LOCAL_VISION={
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "revision": "7e3e67edbbed1bf9888184d9df282b700a323964",
+  "cdn": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/",
+  "host": "https://huggingface.co",
+  "runtime": {
+    "transformers.min.js": "sha384-ypqDKlGaciPzMZFxk0iPx9blYGxbZIWTqZX7f6BuiicO9rTfnXfprLBev5KE5OfK",
+    "ort-wasm-simd-threaded.jsep.mjs": "sha384-7GJqH5vc83Yt7VHwrMXTM8bNCrt/e/8eCtok8zlB2u5dwqmhzSakzCkQWrfYGRN4",
+    "ort-wasm-simd-threaded.jsep.wasm": "sha384-u/bDsx39c+wt0LbHmOCydxt4fyiig3118hQgOTfOvrfkgScM4hRo2IwTtlxyoI02"
+  },
+  "modelHashes": {
+    "config.json": "sha384-OaxbVvP/KMZ/sxQIDz+Ni0VDWtIpr7qsgd+G7OAmWfpN6RrurwG4Qf33ewTxentP",
+    "generation_config.json": "sha384-ThIfi240rC2UXkC1sUIyaeg9FUOr1WXVUcg+BRXJBTyx0dG0zGTmeckUCgArvjFK",
+    "preprocessor_config.json": "sha384-tOaSjwCKSX9z3nNhV7xiTDUulGSiH47L6uShLvlMcR6epzK1Aa9eWeBtpzOZQ85z",
+    "processor_config.json": "sha384-vuKDtzPShf/ZlIEaJOVzOIpU99hdEKBQrd3vHOmg4YrGMjey8VFvJMgptYQpoSFU",
+    "tokenizer.json": "sha384-93kcAZQoGXn62CSXzuXMx8sSd2nDTEGdgDpokMctJrerNFewrLpoeeZ6a0qXpX7p",
+    "tokenizer_config.json": "sha384-LdNRC/x9n+86J3FGk8VnC6rJGvkkan3AYxifFixcgNafPVxSa4M03AC91l8B3Mdv",
+    "chat_template.json": "sha384-kK3ORgqwuu2H6Q0D8AG6lzSYiYMm0i6v2S7fiIBV97aYfD4nl5yeM9Vu10ju4Xs8",
+    "special_tokens_map.json": "sha384-r/tlw6gR1k+Mkre0+vYBv01RwJ/3rAoERSKIum2qZ+uklqq+kZSXjWdy8yij7/Mo",
+    "onnx/decoder_model_merged_q4.onnx": "sha384-Z4muwZJa02FhrbItq08LQ/VhDCei+wXYd8i5hhpJ/Fm97SQEAh0VPkpZCY9+MOEH",
+    "onnx/embed_tokens_int8.onnx": "sha384-mFdegVCUeMwZ6EcICm1OvqR90HvOF00KMJcYNvyZ1B+IFseOG80Mlvhf5y9+ZAru",
+    "onnx/vision_encoder_q4.onnx": "sha384-CuE8khDpS21HdKPL946Htsu6RuC/HdItxafERb+jffnc5B9XXHlG7w/KXSKnwhCX"
+  }
+};
+function localVisionWorker(cfg){
+ 'use strict';
+ let model=null,processor=null,RawImage=null,phase='new';
+ const realFetch=fetch.bind(self),assets=new Map(),urls=[];
+ for(const [name,digest] of Object.entries(cfg.runtime))assets.set(cfg.cdn+name,digest);
+ for(const [name,digest] of Object.entries(cfg.modelHashes))assets.set(cfg.host+'/'+cfg.model+'/resolve/'+cfg.revision+'/'+name,digest);
+ self.fetch=(input,opts={})=>{
+  const u=new URL(typeof input==='string'||input instanceof URL?String(input):input.url);
+  if(u.search||u.hash||String(opts.method||input?.method||'GET').toUpperCase()!=='GET'||!assets.has(u.href)||phase!=='loading')return Promise.reject(Error('Rede bloqueada na visão local.'));
+  return realFetch(u.href,{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache',integrity:assets.get(u.href),signal:opts.signal}).then(r=>{if(r.status===429){phase='failed';throw Error('Limite temporário (HTTP 429).');}return r;});
+ };
+ async function blob(name,type){
+  const r=await fetch(cfg.cdn+name);if(!r.ok)throw Error('Motor visual indisponível.');
+  const u=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type}));urls.push(u);return u;
+ }
+ async function init(){
+  if(phase!=='new')throw Error('Sessão visual inválida.');
+  phase='loading';
+  const lib=await import(await blob('transformers.min.js','text/javascript'));
+  const env=lib.env;RawImage=lib.RawImage;
+  env.allowLocalModels=false;env.allowRemoteModels=true;env.remoteHost=cfg.host;env.useBrowserCache=false;
+  env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;
+  env.backends.onnx.wasm.wasmPaths={mjs:await blob('ort-wasm-simd-threaded.jsep.mjs','text/javascript'),wasm:await blob('ort-wasm-simd-threaded.jsep.wasm','application/wasm')};
+  processor=await lib.AutoProcessor.from_pretrained(cfg.model,{revision:cfg.revision});
+  model=await lib.AutoModelForVision2Seq.from_pretrained(cfg.model,{revision:cfg.revision,device:'wasm',dtype:{vision_encoder:'q4',embed_tokens:'int8',decoder_model_merged:'q4'}});
+  phase='ready';self.fetch=()=>Promise.reject(Error('Rede desligada após carregar o motor visual.'));
+  return {ready:true};
+ }
+ self.onmessage=async e=>{
+  const port=e.ports?.[0];if(!port)return;
+  let rgb;
+  try{
+   let result;
+   if(e.data?.type==='init')result=await init();
+   else if(e.data?.type==='run'&&phase==='ready'){
+    const {width,height,pixels}=e.data;
+    if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>384||height>384||!(pixels instanceof ArrayBuffer)||pixels.byteLength!==width*height*3)throw Error('Dimensões inválidas.');
+    phase='running';rgb=new Uint8ClampedArray(pixels);
+    const image=new RawImage(rgb,width,height,3);
+    const prompt=processor.apply_chat_template([{role:'user',content:[{type:'image'},{type:'text',text:'Describe the visible image in one short sentence.'}]}],{add_generation_prompt:true});
+    const inputs=await processor(prompt,[image],{do_image_splitting:false});
+    const generation=await model.generate({...inputs,max_new_tokens:48,do_sample:false});
+    const text=String(processor.batch_decode(generation.slice(null,[inputs.input_ids.dims.at(-1),null]),{skip_special_tokens:true})[0]||'').replace(/\s+/g,' ').trim().slice(0,480);
+    const words=text.toLowerCase().match(/[a-z]+/g)||[],frequency=new Map();for(const word of words)frequency.set(word,(frequency.get(word)||0)+1);if(text.length<3||words.length>30||([...frequency.values()].some(n=>n>4)))throw Error('Descrição visual insuficiente ou repetitiva.');
+    result={text};phase='done';
+   }else throw Error('Ação visual inválida.');
+   port.postMessage({ok:true,result});
+  }catch(error){phase='failed';port.postMessage({ok:false,error:String(error?.message||'Falha visual').slice(0,180)});}
+  finally{if(rgb)rgb.fill(0);port.close();}
+ };
+}
+function localVisionFrame(workerText){
+ 'use strict';
+ let worker;
+ addEventListener('message',e=>{
+  if(e.source!==parent||!e.ports?.[0])return;
+  const p=e.ports[0];
+  try{
+   if(!worker)worker=new Worker(URL.createObjectURL(new Blob([workerText],{type:'text/javascript'})));
+   const data=e.data, transfer=[p];
+   if(data?.pixels instanceof ArrayBuffer)transfer.push(data.pixels);
+   worker.postMessage(data,transfer);
+  }catch(err){p.postMessage({ok:false,error:'Não foi possível iniciar visão local.'});p.close();}
+ });
+}
+
+async function localVisualEvidence(source,width,height,stillCurrent){
+  if(!stillCurrent())throw Error('Análise cancelada.');
+  if(!('Worker'in window)||!('WebAssembly'in window)||!('deviceMemory'in navigator)||navigator.deviceMemory<4)return 'Descrição visual avançada não oferecida neste aparelho (requer navegador compatível e memória estimada de 4 GB ou mais).';
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)throw Error('Dimensões inválidas.');
+  if(!window.confirm('Usar descrição visual avançada no próprio aparelho? O primeiro uso pode baixar até cerca de 205 MB de recursos gratuitos e demorar. A imagem não será enviada. O resultado é aproximado e pode errar.'))return '';
+  dropMediaFrame(); // Release OCR and object detector before loading the optional heavier model.
+  let frame=null,canvas=null;
+  try{
+    noteTool('Preparando descrição visual local; nenhuma imagem será enviada…');
+    const csp="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob: https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.xethub.hf.co; base-uri 'none'; form-action 'none'";
+    const workerText='('+localVisionWorker.toString()+')('+JSON.stringify(LOCAL_VISION)+');';
+    frame=document.createElement('iframe');frame.hidden=true;frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');
+    await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>reject(Error('Tempo limite de inicialização visual.')),10000);
+      frame.addEventListener('load',()=>{clearTimeout(timeout);resolve();},{once:true});
+      frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+csp+'"><scr'+'ipt>('+localVisionFrame.toString()+')('+JSON.stringify(workerText)+');</scr'+'ipt>';document.body.append(frame);
+    });
+    const request=(data,transfer=[],limit=180000)=>new Promise((resolve,reject)=>{
+      const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('Tempo limite da visão local.'));},limit);
+      channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(e.data?.ok)resolve(e.data.result);else reject(Error(e.data?.error||'Falha visual local.'));};
+      try{frame.contentWindow.postMessage(data,'*',[channel.port2,...transfer]);}catch(e){clearTimeout(timer);channel.port1.close();reject(e);}
+    });
+    await request({type:'init'}); // Download completes before pixels enter the sandbox.
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    const scale=Math.min(1,384/Math.max(width,height));
+    canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0,canvas.width,canvas.height);
+    const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data,rgb=new Uint8ClampedArray(canvas.width*canvas.height*3);
+    for(let i=0,j=0;i<rgba.length;i+=4,j+=3){rgb[j]=rgba[i];rgb[j+1]=rgba[i+1];rgb[j+2]=rgba[i+2];}
+    rgba.fill(0);
+    if(!stillCurrent()){rgb.fill(0);throw Error('Análise cancelada.');}
+    noteTool('Descrevendo a imagem no aparelho, sem enviar os pixels…');
+    const result=await request({type:'run',width:canvas.width,height:canvas.height,pixels:rgb.buffer},[rgb.buffer],90000);
+    if(!stillCurrent())throw Error('Análise cancelada.');
+    return 'Descrição visual local aproximada (em inglês; confira, pode errar): '+result.text;
+  }finally{if(frame)frame.remove();if(canvas)canvas.width=canvas.height=1;}
+}
+
+
 async function analyzeMedia(file,stillCurrent){
   const name=file.name.replace(/[\r\n]/g,' ').slice(0,120), ext=name.toLowerCase().split('.').pop();
   if(['txt','md'].includes(ext)){
@@ -3334,8 +3464,11 @@ async function analyzeMedia(file,stillCurrent){
       if(!stillCurrent())throw new Error('Análise cancelada.');
       // Prints com texto abundante dispensam o detector de catálogo (mais leve no Android).
       if(!ocr?.text||ocr.text.length<120){try{found=await detectMediaFrame(img,img.naturalWidth,img.naturalHeight);}catch{}}
-      if(!ocr&&!found)throw new Error('OCR e detector visual indisponíveis.');
-      return 'Imagem '+name+' · '+img.naturalWidth+'×'+img.naturalHeight+' px. Evidência local, não uma interpretação visual completa.\n'+ocrEvidence(ocr)+(found?'\nObjetos detectados:\n'+describeObjects([found]):'\nDetector de objetos não usado ou indisponível.');
+      let scene='';
+      try{scene=await localVisualEvidence(img,img.naturalWidth,img.naturalHeight,stillCurrent);}catch(error){scene='Descrição visual não concluída: '+String(error?.message||'indisponível').slice(0,160);}
+      if(!stillCurrent())throw new Error('Análise cancelada.');
+      if(!ocr&&!found&&!scene.startsWith('Descrição visual local aproximada'))throw new Error('OCR e detector visual indisponíveis.');
+      return 'Imagem '+name+' · '+img.naturalWidth+'×'+img.naturalHeight+' px. Evidência local, não uma interpretação visual completa.\n'+ocrEvidence(ocr)+(found?'\nObjetos detectados:\n'+describeObjects([found]):'\nDetector de objetos não usado ou indisponível.')+(scene?'\n'+scene:'');
     }
     const video=document.createElement('video');video.preload='auto';video.muted=true;video.playsInline=true;
     const ready=mediaEvent(video,'loadeddata');video.src=url;
@@ -3351,7 +3484,10 @@ async function analyzeMedia(file,stillCurrent){
         if(!stillCurrent())throw new Error('Análise cancelada.');
         if(detectorAvailable)try{samples.push(await detectMediaFrame(video,video.videoWidth,video.videoHeight));}catch{detectorAvailable=false;}
       }
-      return 'Vídeo '+name+' · '+Math.round(video.duration)+' s; amostra visual, não vídeo integral nem áudio.\n'+(samples.length?'Objetos em '+samples.length+' quadros:\n'+describeObjects(samples):'Detector visual indisponível.')+'\n'+textSamples.join('\n').slice(0,3500);
+      let scene='';
+      try{scene=await localVisualEvidence(video,video.videoWidth,video.videoHeight,stillCurrent);}catch(error){scene='Descrição visual não concluída: '+String(error?.message||'indisponível').slice(0,160);}
+      if(!stillCurrent())throw new Error('Análise cancelada.');
+      return 'Vídeo '+name+' · '+Math.round(video.duration)+' s; amostra visual, não vídeo integral nem áudio.\n'+(samples.length?'Objetos em '+samples.length+' quadros:\n'+describeObjects(samples):'Detector visual indisponível.')+'\n'+textSamples.join('\n').slice(0,3500)+(scene?'\n[Quadro final amostrado, '+Math.round(video.currentTime)+' s] '+scene:'');
     }finally{video.pause();video.removeAttribute('src');video.load();}
   }finally{URL.revokeObjectURL(url);}
 }
