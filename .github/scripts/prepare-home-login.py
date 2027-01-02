@@ -347,8 +347,8 @@ def add_simple_entry(page, root):
   function refreshEntry() {""")
     compact_script = checked(compact_script,
         "          if(attempt!==loginAttempt || pending || !box.open) return;",
-        """          if(attempt!==loginAttempt || (mobileAuth ? verifyingMobile : pending) || !box.open) return;
-          if(mobileAuth)verifyingMobile=true;""")
+        """          if(attempt!==loginAttempt || verifyingMobile || !box.open) return;
+          verifyingMobile=true;""")
     compact_script = checked(compact_script,
         "            display(await api('google',{credential:response.credential,nonce:info.nonce}));",
         """            const confirmed=await api('google',{credential:response.credential,nonce:info.nonce});
@@ -379,7 +379,7 @@ def add_simple_entry(page, root):
         "    if(pending || verifyingMobile) return;")
     compact_script = checked(compact_script,
         "        msg.textContent='Use sua conta do Google para entrar.';",
-        "        if(!mobileAuth || (!verifyingMobile && !account))msg.textContent='Use sua conta do Google para entrar.';")
+        "        if(!verifyingMobile && !account)msg.textContent='Use sua conta do Google para entrar.';")
     compact_script = checked(compact_script,
         "        : 'Não foi possível concluir o login. Tente novamente.';",
         """        : error?.message==='mobile-storage-unavailable'
@@ -472,14 +472,15 @@ if '--standalone' in sys.argv[3:]:
   // falha de rede na conferencia nao apaga sessao nem tranca a vista.
   let sessionCheck=null;
   function checkSession(){
-    if(!sessionCheck)sessionCheck=(async()=>{try{display(await api('session'));}catch{}})();
+    if(!sessionCheck)sessionCheck=(async()=>{try{const info=await api('session');display(info);}catch{}finally{sessionCheck=null;}})();
     return sessionCheck;
   }
   document.addEventListener('click',async event=>{
-    if(account || event.target.closest('#member-open,#member-box'))return;
+    const target=event.target instanceof Element ? event.target : event.target?.parentElement;
+    if(account || !target || target.closest('#member-open,#member-box'))return;
     event.preventDefault();event.stopPropagation();
     await checkSession();
-    if(account){event.target.click();return;}
+    if(account){const control=target.closest('button,a,[role=button],summary') || target; if(control.isConnected && typeof control.click==='function')control.click();return;}
     if(mobileAuth){location.assign('./entrada.html');return;}
     if(!box.open)box.showModal();begin();
   },true);
@@ -570,4 +571,3 @@ data = add_simple_entry(data, ROOT)
 data = apply_official_favicon(data)
 ROOT.write_bytes(data.encode("utf-8"))
 print("Entrada personalizada aplicada à HOME de publicação; arte aprovada conferida.")
-
