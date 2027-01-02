@@ -18,7 +18,7 @@ function renderRgbTree(rows, mount, makeButton, color) {
       }
       parent = branches.get(prefix);
     }
-    const btn=makeButton(title, route, bg); applyHtmlBackground(btn,bg); parent.append(btn);
+    const btn=makeButton(title, route); applyHtmlBackground(btn,bg); parent.append(btn);
   }
 }
 function rgbSideButton(title, route, bg) {
@@ -43,7 +43,11 @@ function decorateGreenBackgrounds(){
   for(const rows of Object.values(rgbCatalogue.items.green||{}))for(const row of rows)if(row[3])byRoute.set(row[2],row[3]);
   document.querySelectorAll('#green-folder-tree>details').forEach((folder,i)=>{
     const rows=rgbCatalogue.items.green[keys[i]]||[];
-    applyHtmlBackground(folder.querySelector(':scope>summary'),rows.find(r=>r[3])?.[3]);
+    const summary=folder.querySelector(':scope>summary');
+    if(summary) {
+      applyHtmlBackground(summary,rgbCatalogue.greenBackgrounds?.[keys[i]] || rows.find(r=>r[3]&&(r[3].c||r[3].i))?.[3]);
+      summary.classList.add('rgb-html-bg');
+    }
   });
   document.querySelectorAll('#green-folder-tree :is(button,a)[data-src]').forEach(el=>applyHtmlBackground(el,byRoute.get(el.dataset.src)));
   document.querySelectorAll('#green-folder-tree .rgb-content-tree>summary').forEach(summary=>{
@@ -241,7 +245,28 @@ function mountRgbAdditional(blue, redPages) {
       background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
       color:#fff!important;text-shadow:0 1px 3px #000,0 0 8px rgb(0 0 0/.75);
     }
+    /* Override older HUD selectors (including open/hover) without intercepting touch. */
+    #green-menu-header #green-folder-tree :is(summary,button,a).rgb-html-bg {
+      background-color:var(--html-bg-color,#101b12)!important;
+      background-image:linear-gradient(180deg,rgb(0 0 0/.48),rgb(0 0 0/.72)),var(--html-bg-image,none)!important;
+      background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+      color:#fff!important;text-shadow:0 1px 3px #000;
+    }
     #green-folder-tree>details>summary.rgb-html-bg{min-height:44px}
+    @media(max-width:900px),(pointer:coarse) and (max-width:1100px){
+      #green-menu-header #green-menu-dock #green-folder-tree>details {
+        display:block!important;min-width:0;position:relative!important;
+      }
+      #green-menu-header #green-menu-dock #green-folder-tree>details>summary{
+        block-size:auto!important;height:auto!important;min-height:44px!important;
+        box-sizing:border-box;position:relative!important;
+      }
+      #green-menu-header #green-menu-dock #green-folder-tree>details:not([open])>.green-folder-branch{display:none!important}
+      #green-menu-header #green-menu-dock #green-folder-tree>details[open]>.green-folder-branch{
+        display:grid!important;position:static!important;transform:none!important;max-width:100%!important;
+        box-sizing:border-box;float:none!important;overflow:auto;
+      }
+    }
     /* Notícias: quadros empilhados igual menu R, nunca texto vertical cortado. */
     .rgb-news-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:100%!important;writing-mode:horizontal-tb!important}
     .rgb-news-board{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box;writing-mode:horizontal-tb!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal!important}
