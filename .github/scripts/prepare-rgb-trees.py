@@ -50,19 +50,33 @@ def html_background(root, route):
         return {}
     css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',text,re.I|re.S))
     inline=' '.join(re.findall(r"<(?:html|body)\b[^>]*\sstyle=[\"']([^\"']+)",text,re.I))
-    blocks=[inline]
+    blocks=[]
     for selector,body in re.findall(r'([^{}]+)\{([^{}]+)\}',css):
-        if re.search(r'(^|[,\s])(?:html|body)(?:[\s.:#\[]|$)',selector.strip(),re.I):
+        if any(re.fullmatch(r'(?:html|body|:root|html\s+body)', part.strip(), re.I) for part in selector.split(',')):
             blocks.append(body)
+    blocks.append(inline)
+    # Resolve page-local CSS custom properties instead of inheriting HOME's
+    # variables (e.g. the Museu and CRYPYKUT declare background:var(--ink/--bg)).
+    variables = {}
+    for body in blocks:
+        variables.update(re.findall(r'(--[\w-]+)\s*:\s*([^;{}]+)', body))
+    def resolve(value):
+        for _ in range(4):
+            resolved = re.sub(r'var\(\s*(--[\w-]+)\s*(?:,\s*([^()]+))?\)',
+                              lambda m: variables.get(m.group(1), m.group(2) or m.group(0)).strip(), value)
+            if resolved == value:
+                break
+            value = resolved
+        return value
     color=image=''
     for body in reversed(blocks):
         if not color:
             m=re.search(r'background-color\s*:\s*([^;!]+)',body,re.I)
-            if m: color=m.group(1).strip()
+            if m: color=resolve(m.group(1).strip())
         if not image:
             m=re.search(r'background(?:-image)?\s*:\s*([^;]+)',body,re.I)
             if m:
-                value=m.group(1).strip()
+                value=resolve(m.group(1).strip())
                 url=re.search(r"url\(\s*[\"']?([^\"')]+)",value,re.I)
                 if url and not url.group(1).startswith(('data:','http:','https:','//')):
                     asset=(Path(route).parent/url.group(1).split('?')[0].split('#')[0]).as_posix()
@@ -73,18 +87,18 @@ def html_background(root, route):
                             if parts:parts.pop()
                         elif part not in ('','.'):parts.append(part)
                     asset='/'.join(parts)
-                    if (root/asset).is_file() and (root/asset).stat().st_size<2_000_000:
+                    if not (root/asset).is_symlink() and (root/asset).is_file() and (root/asset).stat().st_size<2_000_000 and Path(asset).suffix.lower() in ('.png','.jpg','.jpeg','.webp','.avif','.gif','.svg'):
                         image='url("'+quote(asset,safe="/")+'")'
                 if not color:
                     cm=re.search(r'(#[0-9a-f]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\))',value,re.I)
                     if cm:color=cm.group(1)
-                if 'gradient(' in value and len(value)<500:
+                if 'gradient(' in value and 'url(' not in value.lower() and len(value)<500:
                     image=value.removesuffix('!important').strip()
         if color and image:break
     if not color:
         m=re.search(r"<meta[^>]+name=[\"']theme-color[\"'][^>]+content=[\"']([^\"']+)",text,re.I)
         if m:color=m.group(1).strip()
-    return {k:v for k,v in (('c',color),('i',image)) if v and len(v)<600 and 'expression(' not in v.lower()}
+    return {k:v for k,v in (('c',color),('i',image)) if v and len(v)<600 and 'expression(' not in v.lower() and 'var(' not in v.lower()}
 
 def safe(path):
     return (not hidden_rgb(path) and path.suffix.lower() in (".html", ".htm") and
@@ -361,6 +375,20 @@ def prepare(root, home):
     else:
         newline = '\n'
     data = catalog(root, source)
+    # Use the actual representative page for each official menu; empty metadata
+    # is not a background. SOCIAL uses only its already-validated public routes.
+    social_html, social_routes = social_content(root)
+    green_backgrounds = {}
+    for key in GREEN:
+        rows = data["items"]["green"].get(key, [])
+        green_backgrounds[key] = next((row[3] for row in rows if len(row) > 3 and row[3]), {})
+    if not green_backgrounds["social"]:
+        for route in sorted(social_routes, key=lambda route: ("CRYPYKUT" not in route, route)):
+            bg = html_background(root, route)
+            if bg:
+                green_backgrounds["social"] = bg
+                break
+    data["greenBackgrounds"] = green_backgrounds
     manifest = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     helper = (Path(__file__).parent / "rgb-tree-runtime.js").read_text()
     src = once(source, "const greenHeader=document.getElementById('green-menu-header');",
@@ -392,7 +420,6 @@ def prepare(root, home):
         raise SystemExit("Seleção do menu verde mudou.")
     a = src.index("const social=[[")
     b = a + re.search(r"\{\r?\n  const themeBox=", src[a:]).start()
-    social_html, _ = social_content(root)
     src = src[:a] + ("""const se=document.getElementById('social');
 se.closest('.box').classList.remove('open');
 se.closest('.box').querySelector('h3').textContent='SOCIAL';
@@ -413,7 +440,7 @@ mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
     sections = {key: data["items"]["green"].get(key, []) for key in GREEN}
     for name, key in (("Quantum", "quantum"), ("Bee", "bee")):
         rows = list(data["items"]["blue"].get(name, []))
-        recorded = {route for _, _, route in rows}
+        recorded = {row[2] for row in rows}
         for route in data["existingBlue"]:
             if not route.startswith("web3.1/") or route in recorded:
                 continue
@@ -433,6 +460,15 @@ def verify(site):
     data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
     if [row[:3] for row in data["items"]["green"]["baby"]] != [[[], label, route] for route, label in BABY_LINKS.items()]:
         raise SystemExit("O menu BABY I.A. deve ter somente os dois atalhos oficiais.")
+    if set(data.get("greenBackgrounds", {})) != set(GREEN):
+        raise SystemExit("Mapa de fundos dos 13 menus incompleto.")
+    backgrounds = list(data["greenBackgrounds"].values())
+    backgrounds += [row[3] for groups in data["items"].values()
+                    for rows in groups.values() for row in rows if len(row) > 3]
+    for bg in backgrounds:
+        for asset in re.findall(r'url\("([^"]+)"\)', bg.get("i", "")):
+            if not (site / unquote(asset)).is_file():
+                raise SystemExit("Imagem de fundo RGB ausente no Pages: " + asset)
     if any(ALBUM_SENTINELA.fullmatch(route) for route in data["routes"]):
         raise SystemExit("Atalho 13 IA SENTINELA não deve aparecer no Álbum.")
     if any(hidden_rgb(route) for route in data["routes"]):
