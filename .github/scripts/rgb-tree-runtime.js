@@ -173,7 +173,11 @@ function mountRgbAdditional(blue, redPages) {
   preview.innerHTML=`<figcaption>ÁRVORE DA VIDA</figcaption>
     <canvas width="272" height="150" aria-label="Foto da Árvore da Vida formada por partículas" role="img"></canvas>
     <output role="status">Prévia do álbum</output>`;
-  blue.append(config,preview);
+  // Mantém o álbum no DOM para os módulos existentes, sem item visível no menu azul.
+  preview.hidden=true;
+  preview.setAttribute('aria-hidden','true');
+  preview.style.setProperty('display','none','important');
+  blue.append(preview,config);
   document.querySelector('#red-general-settings [data-rgb-group-config]')?.remove();
   const rows = rgbCatalogue.items.red.more;
   if (rows?.length) renderRgbTree(rows.map(([parts,title,path])=>[['Mais páginas',...parts],title,path]),
