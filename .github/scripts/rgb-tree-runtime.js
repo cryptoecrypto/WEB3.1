@@ -1,7 +1,7 @@
 // A árvore usa somente caminhos confirmados na publicação; nada é buscado ao expandir.
 function renderRgbTree(rows, mount, makeButton, color) {
   const branches = new Map();
-  for (const [folders, title, route] of rows) {
+  for (const [folders, title, route, bg] of rows) {
     let parent = mount, prefix = '';
     for (const name of folders) {
       prefix += '/' + name;
@@ -18,10 +18,10 @@ function renderRgbTree(rows, mount, makeButton, color) {
       }
       parent = branches.get(prefix);
     }
-    parent.append(makeButton(title, route));
+    const btn=makeButton(title, route, bg); applyHtmlBackground(btn,bg); parent.append(btn);
   }
 }
-function rgbSideButton(title, route) {
+function rgbSideButton(title, route, bg) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = title;
@@ -29,6 +29,39 @@ function rgbSideButton(title, route) {
   button.addEventListener('click', () => openInside(route));
   return button;
 }
+
+// Retângulo = escrita sobre o fundo declarado pelo HTML de destino.
+function applyHtmlBackground(el,bg){
+  if(!el||!bg||typeof bg!=='object')return;
+  if(bg.c)el.style.setProperty('--html-bg-color',bg.c);
+  if(bg.i)el.style.setProperty('--html-bg-image',bg.i);
+  if(bg.c||bg.i)el.classList.add('rgb-html-bg');
+}
+function decorateGreenBackgrounds(){
+  const keys=['infinyt','nft','cores','academy','biografia','news','museu','market','games','social','baby','whitepaper','contato'];
+  const byRoute=new Map();
+  for(const rows of Object.values(rgbCatalogue.items.green||{}))for(const row of rows)if(row[3])byRoute.set(row[2],row[3]);
+  document.querySelectorAll('#green-folder-tree>details').forEach((folder,i)=>{
+    const rows=rgbCatalogue.items.green[keys[i]]||[];
+    applyHtmlBackground(folder.querySelector(':scope>summary'),rows.find(r=>r[3])?.[3]);
+  });
+  document.querySelectorAll('#green-folder-tree :is(button,a)[data-src]').forEach(el=>applyHtmlBackground(el,byRoute.get(el.dataset.src)));
+  document.querySelectorAll('#green-folder-tree .rgb-content-tree>summary').forEach(summary=>{
+    const btn=summary.parentElement.querySelector('button[data-src]');
+    if(btn)applyHtmlBackground(summary,byRoute.get(btn.dataset.src));
+  });
+}
+// Quadros de notícias BABY/R: um embaixo do outro, texto horizontal legível.
+function stackNewsBoards(){
+  const roots=document.querySelectorAll('.layout>aside, #green-menu-header');
+  for(const root of roots){
+    for(const el of root.querySelectorAll('[class*="news" i],[id*="news" i],[data-news],[class*="noticia" i],[id*="noticia" i]')){
+      el.classList.add('rgb-news-stack');
+      for(const child of el.children)child.classList.add('rgb-news-board');
+    }
+  }
+}
+
 function filterBlueRoutes(folders, seen = new Set(), allowed = new Set(rgbCatalogue.existingBlue)) {
   for (let i = 0; i < folders.length;) {
     const [label, value] = folders[i];
@@ -153,6 +186,22 @@ function mountRgbAdditional(blue, redPages) {
       }
       html .layout>aside.mobile-expanded>.mobile-menu-toggle{width:calc(100% - 4px)!important}
       html .layout>main{margin-inline:48px!important;width:calc(100% - 96px)!important;min-width:0}
+
+      /* B/R expandidos: painel legível sem cobrir o relógio nem sair da tela. */
+      html .layout>aside.mobile-expanded{
+        width:min(86vw,340px)!important;min-width:min(86vw,340px)!important;
+        max-width:min(86vw,340px)!important;flex-basis:min(86vw,340px)!important;
+        z-index:40!important;overflow-y:auto!important;overflow-x:hidden!important;
+        box-shadow:0 12px 34px rgb(0 0 0/.65);
+      }
+      html .layout>aside.mirror-right.mobile-expanded{right:0!important;left:auto!important}
+      html .layout>aside:not(.mirror-right).mobile-expanded{left:0!important;right:auto!important}
+      html .layout>main{margin-inline:48px!important;width:calc(100% - 96px)!important;max-width:calc(100vw - 96px)!important}
+      html .layout>main :is(iframe,canvas){max-width:100%!important;height:auto}
+      /* Trilha fechada não vira coluna de notícia vertical. */
+      html .layout>aside:not(.mobile-expanded) :is([class*="news" i],[class*="noticia" i],[class*="ticker" i],[class*="headline" i]){
+        display:none!important;
+      }
       #green-menu-header #green-menu-dock[open] #green-folder-tree{
         max-height: min(55dvh,520px);overflow-y:auto;overflow-x:hidden;
         overscroll-behavior:contain;padding-inline:4px;
@@ -163,6 +212,24 @@ function mountRgbAdditional(blue, redPages) {
         margin-top:4px;overflow:auto;overscroll-behavior:contain;
       }
     }
+
+
+    /* Fundo do HTML destino atrás da escrita do retângulo (menu G e árvores). */
+    .rgb-html-bg{
+      background-color:var(--html-bg-color,var(--muse-rgb-panel,#101b12))!important;
+      background-image:linear-gradient(180deg,rgb(0 0 0/.28),rgb(0 0 0/.58)),var(--html-bg-image,none)!important;
+      background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+      color:#fff!important;text-shadow:0 1px 3px #000,0 0 8px rgb(0 0 0/.75);
+    }
+    #green-folder-tree>details>summary.rgb-html-bg{min-height:44px}
+    /* Notícias: quadros empilhados igual menu R, nunca texto vertical cortado. */
+    .rgb-news-stack{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;width:100%!important;max-width:100%!important;writing-mode:horizontal-tb!important}
+    .rgb-news-board{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box;writing-mode:horizontal-tb!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal!important}
+    .layout>aside :is([class*="ticker" i],[class*="marquee" i],[class*="headline" i]){writing-mode:horizontal-tb!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal!important}
+    /* Relógio/painel central nunca cortado pelas trilhas R/B. */
+    .layout>main{min-width:0;overflow:hidden}
+    .layout>main :is(iframe,canvas,img,video){max-width:100%!important}
+    #view{width:100%!important;max-width:100%!important;box-sizing:border-box}
 
     .mirror-right .blue-tree details[open] > .blue-branch{display:block}
     .mirror-right .blue-tree details:not([open]) > .blue-branch{display:none}
@@ -176,6 +243,8 @@ function mountRgbAdditional(blue, redPages) {
     .home-bee-settings output{font-variant-numeric:tabular-nums;color:#8dd2ff}
   `;
   document.head.append(style);
+  decorateGreenBackgrounds(); stackNewsBoards();
+  new MutationObserver(()=>{decorateGreenBackgrounds();stackNewsBoards();}).observe(document.body,{childList:true,subtree:true});
   // Em telas estreitas, abrir uma lateral recolhe a outra. No desktop,
   // os dois painéis fixos continuam independentes.
   const compactRgb=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');
