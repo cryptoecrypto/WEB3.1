@@ -19,9 +19,9 @@ header{display:grid;grid-template-columns:clamp(96px,29vw,160px) 1fr;gap:14px;al
 <button id="portrait" type="button" aria-label="Ativar som da LUCY" aria-pressed="false">
 <video id="avatar" width="288" height="360" poster="./lucy-oficial.jpg" src="./lucy-oficial.mp4" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Avatar oficial da LUCY DEFENDER"></video>
 </button>
-<div id="info"><h1>LUCY DEFENDER</h1><small>Assistente em testes</small>
+<div id="info"><h1>LUCY DEFENDER</h1><small>v4 Ultimate · voz oficial</small>
 <div class="controls"><button id="sound" type="button" aria-pressed="false">Ativar som</button><button type="button" id="motion">Pausar</button><button type="button" id="clear">Limpar</button></div>
-<small id="mediaNotice" role="status" hidden></small></div></header>
+<small id="stateLabel" role="status">🛡️ LUCY vigiando</small><small id="mediaNotice" role="status" hidden></small></div></header>
 <section id="log" role="log" aria-label="Conversa" aria-live="polite"></section>
 <nav aria-label="Respostas rápidas"><button>O que você faz?</button><button>Quanto custa?</button><button>Como entrar na lista?</button></nav>
 <form><input aria-label="Pergunta para a Lucy" placeholder="Pergunte à LUCY…" maxlength="800" required autocomplete="off"><button id="send">Enviar</button></form>
@@ -34,29 +34,76 @@ header{display:grid;grid-template-columns:clamp(96px,29vw,160px) 1fr;gap:14px;al
 <script>
 (()=>{
  const byId=id=>document.getElementById(id);
- const video=byId('avatar'),portrait=byId('portrait'),sound=byId('sound'),motion=byId('motion'),notice=byId('mediaNotice');
- let pausedByUser=false;
+ const video=byId('avatar'),portrait=byId('portrait'),sound=byId('sound'),motion=byId('motion'),notice=byId('mediaNotice'),label=byId('stateLabel');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pausedByUser=reduced,soundOn=false,state='falando',timer=null,seq=0;
+ const LABELS={idle:'🛡️ LUCY vigiando',ouvindo:'👂 LUCY ouvindo você',analisando:'🔎 LUCY analisando',falando:'🗣️ LUCY falando',alerta:'🚨 LUCY em alerta',feliz:'💚 LUCY feliz'};
  function sync(){
-  const audible=!video.muted&&!video.paused;
-  sound.textContent=audible?'Silenciar':'Ativar som';
+  const audible=soundOn;
+  sound.textContent=soundOn?'Silenciar':'Ativar som';
   portrait.setAttribute('aria-label',sound.textContent+' da LUCY');
   for(const control of [sound,portrait])control.setAttribute('aria-pressed',String(audible));
   motion.textContent=video.paused?'Reproduzir':'Pausar';
+  label.textContent=LABELS[state]||LABELS.idle;
  }
  function start(){
   if(document.hidden||pausedByUser)return;
+  video.muted=true;
   video.play().catch(()=>{if(video.paused){video.muted=true;sync()}});
  }
+ function loadClip(name){
+  return new Promise(resolve=>{
+   
+   const reg=window.__LUCY_ANIM__||{};
+   if(reg[name])return resolve(reg[name]);
+   const sc=document.createElement('script');
+   sc.src='./lucy-anim/lucy-'+name+'.js';
+   sc.onload=()=>resolve((window.__LUCY_ANIM__||{})[name]||null);
+   sc.onerror=()=>resolve(null);
+   document.head.append(sc);
+  });
+ }
+ async function setState(name,holdMs){
+  if(!LABELS[name])name='idle';
+  const my=++seq;
+  clearTimeout(timer);
+  const src=await loadClip(name);
+  if(my!==seq)return;
+  if(src&&state!==name||src&&video.dataset.state!==name){
+   state=name;video.dataset.state=name;
+   video.src=src;video.load();
+  }else state=name;
+  sync();start();
+  if(holdMs)timer=setTimeout(()=>{if(state===name)setState('idle')},holdMs);
+ }
+ window.__lucyState=setState;
+ let voiceAudio=null;
+ function speak(text){
+  setState('falando');
+  if(!soundOn||!('speechSynthesis' in window)){setTimeout(()=>setState('feliz',3000),Math.min(12000,Math.max(4000,text.length*45)));return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/[*_`#>]/g,''));
+  u.lang='pt-BR';u.rate=1.02;u.pitch=1.12;
+  const voices=speechSynthesis.getVoices();
+  u.voice=voices.find(v=>/pt[-_]BR/i.test(v.lang)&&/female|maria|francisca|luciana|camila|vitoria|vitória/i.test(v.name))||voices.find(v=>/pt[-_]BR/i.test(v.lang))||null;
+  u.onend=u.onerror=()=>setState('feliz',3000);
+  speechSynthesis.speak(u);
+ }
+ window.__lucySpeak=speak;
+ function playOfficialVoice(){
+  const go=()=>{if(window.__LUCY_VOZ__){voiceAudio=new Audio(window.__LUCY_VOZ__);voiceAudio.play().catch(()=>speak('Sou a LUCY DEFENDER. Se eu não vi, não passou.'))}else speak('Sou a LUCY DEFENDER. Se eu não vi, não passou.')};
+  if(window.__LUCY_VOZ__)return go();
+  const sc=document.createElement('script');sc.src='./lucy-anim/lucy-voz-oficial.js';sc.onload=go;sc.onerror=go;document.head.append(sc);
+ }
  function toggleSound(){
-  const turnOn=video.muted||video.paused;
-  video.muted=!turnOn;
-  if(turnOn){pausedByUser=false;start()}
-  sync();
+  soundOn=!soundOn;
+  if(soundOn){pausedByUser=false;setState('falando');playOfficialVoice()}
+  else{video.muted=true;voiceAudio?.pause();speechSynthesis?.cancel();sync()}
  }
  video.muted=true;
  portrait.onclick=sound.onclick=toggleSound;
  motion.onclick=()=>{
-  if(video.paused){pausedByUser=false;video.muted=true;start()}
+  if(video.paused){pausedByUser=false;start()}
   else{pausedByUser=true;video.muted=true;video.pause()}
   sync();
  };
@@ -66,8 +113,8 @@ header{display:grid;grid-template-columns:clamp(96px,29vw,160px) 1fr;gap:14px;al
  window.addEventListener('pagehide',suspend);
  window.addEventListener('pageshow',start);
  function unavailable(){notice.hidden=false;notice.textContent='Vídeo indisponível. O chat continua ativo.';portrait.disabled=motion.disabled=sound.disabled=true}
- video.addEventListener('error',unavailable);
- if(video.error)unavailable();else{sync();start()}
+ video.addEventListener('error',()=>{if(state!=='idle')setState('idle');else unavailable()});
+ sync();setState('idle');
 })();
 </script>
 <script>
@@ -75,20 +122,21 @@ const el=s=>document.querySelector(s),log=el('#log'),input=el('input'),list=el('
 let pending;
 function say(text,me=false){const node=document.createElement('article');node.textContent=text;if(me)node.className='me';log.append(node);log.scrollTop=log.scrollHeight;return node}
 function reset(){pending?.abort();log.replaceChildren();list.open=location.hash==='#lista';input.value='';say('Olá! Sou a LUCY. Posso explicar o projeto e tirar dúvidas sobre segurança digital. Ainda estou em testes na Colmeia. Não tenho acesso ao seu aparelho.')}
-el('#clear').onclick=reset;reset();
+el('#clear').onclick=()=>{reset();window.__lucyState?.('idle')};reset();
+let typeTimer;input.addEventListener('focus',()=>window.__lucyState?.('ouvindo'));input.addEventListener('input',()=>{window.__lucyState?.('ouvindo');clearTimeout(typeTimer);typeTimer=setTimeout(()=>{if(!pending)window.__lucyState?.('idle')},5000)});input.addEventListener('blur',()=>{if(!pending&&!input.value)window.__lucyState?.('idle')});
 const faq=['A LUCY DEFENDER está em testes para conferir alterações em arquivos, revisar eventos e registrar evidências para análise humana. O chat não faz varreduras nem bloqueios.','Ainda não há venda nem preço anunciado. A lista de interesse é gratuita e não ativa um serviço.','Abra a mensagem abaixo e envie pelo seu e-mail para pedir o aviso. Apenas abrir a mensagem não faz a inscrição.'];
-document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{say(b.textContent,true);say(faq[i]);if(i===2){list.open=true;list.scrollIntoView({block:'nearest'})}});
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{say(b.textContent,true);say(faq[i]);window.__lucySpeak?.(faq[i]);if(i===2){list.open=true;list.scrollIntoView({block:'nearest'})}});
 el('form').onsubmit=async e=>{
  e.preventDefault();const question=input.value.trim();if(!question||pending)return;
- say(question,true);input.value='';const answer=say('Consultando a IA…');el('#send').disabled=true;
+ say(question,true);input.value='';const answer=say('Consultando a IA…');el('#send').disabled=true;const danger=/golpe|senha|token|frase secreta|seed|phishing|ameaça|vírus|virus|hack/i.test(question);window.__lucyState?.(danger?'alerta':'analisando');
  const controller=pending=new AbortController(),timer=setTimeout(()=>controller.abort(),40000);
  try{
  const r=await fetch('https://crypy-baby-reserve.onrender.com/api/lucy/chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({question}),signal:controller.signal});
- if(r.status===429){answer.textContent='Muitas perguntas seguidas. Aguarde um pouco antes de tentar de novo.';return}
+ if(r.status===429){answer.textContent='Muitas perguntas seguidas. Aguarde um pouco antes de tentar de novo.';window.__lucyState?.('alerta',5000);return}
  if(!r.ok)throw Error();const data=await r.json();
  if(!data.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error();
- answer.textContent=data.reply;
- }catch{answer.textContent='Não consegui consultar a IA agora. As respostas rápidas e a lista gratuita continuam disponíveis.'}
+ answer.textContent=data.reply;if(danger)window.__lucyState?.('alerta',6000);else window.__lucySpeak?.(data.reply);
+ }catch{answer.textContent='Não consegui consultar a IA agora. As respostas rápidas e a lista gratuita continuam disponíveis.';window.__lucyState?.('alerta',5000)}
  finally{clearTimeout(timer);pending=null;el('#send').disabled=false;log.scrollTop=log.scrollHeight}
 };
 </script></html>
