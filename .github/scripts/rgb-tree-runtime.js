@@ -131,6 +131,39 @@ function mountRgbAdditional(blue, redPages) {
     #green-folder-tree :is(summary,button,a):focus-visible,body>.layout>aside :is(.box-head,.box-body button,.box-body a,.blue-tree summary,.blue-tree button,#red-configuration summary):focus-visible{outline:2px solid var(--muse-rgb-accent)!important;outline-offset:1px!important}
     @media(pointer:coarse){#green-folder-tree :is(summary,button,a),body>.layout>aside :is(.box-head,.box-body button,.blue-tree summary,.blue-tree button,#red-configuration summary){min-height:44px}}
 
+    /* HOME RGB: desktop e mobile compartilham as rotas, não as dimensões. */
+    @media (min-width:901px) and (pointer:fine), (min-width:1101px){
+      html .layout>aside>.mobile-menu-toggle{display:none!important}
+      html .layout>aside{overflow-x:hidden;overscroll-behavior:contain}
+      html .layout>main{min-width:0}
+    }
+    @media (max-width:900px), (pointer:coarse) and (max-width:1100px){
+      html .layout>aside{
+        top:var(--green-menu-offset,88px)!important;
+        height:max(0px,calc(100dvh - var(--green-menu-offset,88px)))!important;
+        overscroll-behavior:contain;
+        padding-top:56px!important;
+      }
+      html .layout>aside:not(.mobile-expanded){
+        width:48px!important;min-width:48px!important;max-width:48px!important;flex-basis:48px!important;
+      }
+      html .layout>aside>.mobile-menu-toggle{
+        left:2px!important;right:2px!important;width:44px!important;min-width:44px!important;
+        min-height:44px!important;height:44px!important;top:5px!important;
+      }
+      html .layout>aside.mobile-expanded>.mobile-menu-toggle{width:calc(100% - 4px)!important}
+      html .layout>main{margin-inline:48px!important;width:calc(100% - 96px)!important;min-width:0}
+      #green-menu-header #green-menu-dock[open] #green-folder-tree{
+        max-height: min(55dvh,520px);overflow-y:auto;overflow-x:hidden;
+        overscroll-behavior:contain;padding-inline:4px;
+      }
+      #green-menu-header #green-menu-dock #green-folder-tree>details[open]{grid-column:1/-1}
+      #green-menu-header #green-menu-dock #green-folder-tree .green-folder-branch{
+        position:static;transform:none;width:100%;max-height:min(32dvh,300px);
+        margin-top:4px;overflow:auto;overscroll-behavior:contain;
+      }
+    }
+
     .mirror-right .blue-tree details[open] > .blue-branch{display:block}
     .mirror-right .blue-tree details:not([open]) > .blue-branch{display:none}
     .mirror-right .blue-tree .home-bee-settings{min-width:0;color:#dceeff}
@@ -143,6 +176,18 @@ function mountRgbAdditional(blue, redPages) {
     .home-bee-settings output{font-variant-numeric:tabular-nums;color:#8dd2ff}
   `;
   document.head.append(style);
+  // Em telas estreitas, abrir uma lateral recolhe a outra. No desktop,
+  // os dois painéis fixos continuam independentes.
+  const compactRgb=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');
+  document.addEventListener('click',event=>{
+    if(!compactRgb.matches)return;
+    const toggle=event.target instanceof Element && event.target.closest('.layout>aside>.mobile-menu-toggle');
+    const active=toggle?.closest('aside');
+    if(!active?.classList.contains('mobile-expanded'))return;
+    for(const other of document.querySelectorAll('.layout>aside.mobile-expanded')){
+      if(other!==active)other.querySelector(':scope > .mobile-menu-toggle')?.click();
+    }
+  });
   for (const folder of blue.querySelectorAll(':scope > details')) {
     const name = folder.querySelector(':scope > summary').textContent;
     const nameLabel=folder.querySelector(':scope > summary');
