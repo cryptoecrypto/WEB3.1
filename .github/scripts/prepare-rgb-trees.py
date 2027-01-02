@@ -42,6 +42,50 @@ def hidden_rgb(value):
     normalized = "".join(c for c in unicodedata.normalize("NFKD", unquote(str(value)).casefold()) if not unicodedata.combining(c))
     return bool(re.search(r"(?:memory|momory)[\s_.-]*boost|relogio[\s_.-]*mundial|plu(?:guin|gin)s?(?:[\s_.-]*(?:plu(?:guin|gin)s?|tuto(?:rial)?))?", normalized))
 
+def html_background(root, route):
+    """Fundo real declarado pelo HTML destino (cor/imagem), sem inventar arte."""
+    try:
+        text=(root/route).read_bytes()[:400000].decode('utf-8','ignore')
+    except OSError:
+        return {}
+    css='\n'.join(re.findall(r'<style[^>]*>(.*?)</style>',text,re.I|re.S))
+    inline=' '.join(re.findall(r"<(?:html|body)\b[^>]*\sstyle=[\"']([^\"']+)",text,re.I))
+    blocks=[inline]
+    for selector,body in re.findall(r'([^{}]+)\{([^{}]+)\}',css):
+        if re.search(r'(^|[,\s])(?:html|body)(?:[\s.:#\[]|$)',selector.strip(),re.I):
+            blocks.append(body)
+    color=image=''
+    for body in reversed(blocks):
+        if not color:
+            m=re.search(r'background-color\s*:\s*([^;!]+)',body,re.I)
+            if m: color=m.group(1).strip()
+        if not image:
+            m=re.search(r'background(?:-image)?\s*:\s*([^;]+)',body,re.I)
+            if m:
+                value=m.group(1).strip()
+                url=re.search(r"url\(\s*[\"']?([^\"')]+)",value,re.I)
+                if url and not url.group(1).startswith(('data:','http:','https:','//')):
+                    asset=(Path(route).parent/url.group(1).split('?')[0].split('#')[0]).as_posix()
+                    # Normaliza ../ sem sair da raiz servida.
+                    parts=[]
+                    for part in asset.split('/'):
+                        if part=='..':
+                            if parts:parts.pop()
+                        elif part not in ('','.'):parts.append(part)
+                    asset='/'.join(parts)
+                    if (root/asset).is_file() and (root/asset).stat().st_size<2_000_000:
+                        image='url("'+quote(asset,safe="/")+'")'
+                if not color:
+                    cm=re.search(r'(#[0-9a-f]{3,8}\b|rgba?\([^)]+\)|hsla?\([^)]+\))',value,re.I)
+                    if cm:color=cm.group(1)
+                if 'gradient(' in value and len(value)<500:
+                    image=value.removesuffix('!important').strip()
+        if color and image:break
+    if not color:
+        m=re.search(r"<meta[^>]+name=[\"']theme-color[\"'][^>]+content=[\"']([^\"']+)",text,re.I)
+        if m:color=m.group(1).strip()
+    return {k:v for k,v in (('c',color),('i',image)) if v and len(v)<600 and 'expression(' not in v.lower()}
+
 def safe(path):
     return (not hidden_rgb(path) and path.suffix.lower() in (".html", ".htm") and
             all(part not in (".", "..") and not part.startswith((".", "_")) and
@@ -138,8 +182,8 @@ def catalog(root, source):
             continue
         with (root / route).open("rb") as file:
             digest = file_digest(file, "sha256").digest()
-        if digest in seen:
-            continue
+        # Mesmo HTML em pastas diferentes continua em cada pasta do menu;
+        # deduplicar só a lista de rotas servidas, nunca apagar a pasta da tela.
         seen.add(digest)
         kept.add(route)
         if route in RED_SHORTCUTS or route in old:
@@ -147,12 +191,12 @@ def catalog(root, source):
         for kind, group, folders in routes[route]:
             if kind == "green" and group == "baby":
                 if route in BABY_LINKS:
-                    items[kind][group].append([[], BABY_LINKS[route], route])
+                    items[kind][group].append([[], BABY_LINKS[route], route, html_background(root, route)])
                 continue
             title = public_label(labels.get(route) or Path(route).stem.replace("-", " ").replace("_", " "))
             if title.casefold() == "página principal":
                 title = "Página principal · " + Path(route).stem.replace("-", " ")
-            items[kind][group].append([[public_label(folder) for folder in folders], title, route])
+            items[kind][group].append([[public_label(folder) for folder in folders], title, route, html_background(root, route)])
     assert [r[2] for r in items["green"]["baby"]] == list(BABY_LINKS), "Destinos oficiais BABY ausentes"
     return {"items": items, "existingBlue": sorted(kept & old),
             "routes": sorted(kept), "socialLive": "web3.1/BABY-IA/BABY LIVE.html" in kept}
@@ -167,7 +211,7 @@ def update_directory(root, sections):
     source = html.read_text()
     for key, rows in sections.items():
         tree = {"children": {}, "links": []}
-        for folders, title, route in rows:
+        for folders, title, route, *_bg in rows:
             level = tree
             for name in folders:
                 level = level["children"].setdefault(name, {"children": {}, "links": []})
@@ -387,7 +431,7 @@ mountRgbAdditional(blueTree,nav);""".replace("\n",newline))
 def verify(site):
     source = (site / "index.html").read_text()
     data = json.JSONDecoder().raw_decode(source.split("const rgbCatalogue=", 1)[1])[0]
-    if data["items"]["green"]["baby"] != [[[], label, route] for route, label in BABY_LINKS.items()]:
+    if [row[:3] for row in data["items"]["green"]["baby"]] != [[[], label, route] for route, label in BABY_LINKS.items()]:
         raise SystemExit("O menu BABY I.A. deve ter somente os dois atalhos oficiais.")
     if any(ALBUM_SENTINELA.fullmatch(route) for route in data["routes"]):
         raise SystemExit("Atalho 13 IA SENTINELA não deve aparecer no Álbum.")
