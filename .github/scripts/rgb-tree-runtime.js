@@ -53,11 +53,17 @@ function decorateGreenBackgrounds(){
 }
 // Quadros de notícias BABY/R: um embaixo do outro, texto horizontal legível.
 function stackNewsBoards(){
+  const selector='[class*="news" i],[id*="news" i],[data-news],[class*="noticia" i],[id*="noticia" i],[class*="ticker" i],[id*="ticker" i],[class*="headline" i],[id*="headline" i]';
   const roots=document.querySelectorAll('.layout>aside, #green-menu-header');
   for(const root of roots){
-    for(const el of root.querySelectorAll('[class*="news" i],[id*="news" i],[data-news],[class*="noticia" i],[id*="noticia" i]')){
+    const found=[...(root.matches(selector)?[root]:[]),...root.querySelectorAll(selector)];
+    for(const el of found){
+      // Botões de menu que apenas apontam para NEWS não são quadros.
+      if(el.matches('button,a,summary'))continue;
       el.classList.add('rgb-news-stack');
-      for(const child of el.children)child.classList.add('rgb-news-board');
+      for(const child of el.children){
+        if(!child.matches('button,a,summary'))child.classList.add('rgb-news-board');
+      }
     }
   }
 }
@@ -244,6 +250,50 @@ function mountRgbAdditional(blue, redPages) {
     .layout>main{min-width:0;overflow:hidden}
     .layout>main :is(iframe,canvas,img,video){max-width:100%!important}
     #view{width:100%!important;max-width:100%!important;box-sizing:border-box}
+
+    /* Achados do teste da HOME (2027-01-02): nada sobreposto.
+       Drawer expandido opaco, itens em fluxo normal um embaixo do outro,
+       notícia nunca estreita/vertical e botão de conta sem invadir o título. */
+    #member-open{max-width:min(44vw,220px)!important;overflow:hidden!important;
+      text-overflow:ellipsis!important;white-space:nowrap!important;box-sizing:border-box!important}
+    #member-open img{flex:none}
+    #green-menu-header{position:relative;z-index:10001}
+    #green-menu-header #green-menu-dock[open] #green-folder-tree{
+      position:relative;background:#050a05;box-shadow:0 14px 34px rgb(0 0 0/.72)}
+    @media (max-width:900px), (pointer:coarse) and (max-width:1100px){
+      html .layout>aside.mobile-expanded{
+        background:#05080d!important;isolation:isolate;z-index:10000!important;
+        padding-inline:8px!important;box-sizing:border-box!important}
+      html .layout>aside:not(.mirror-right).mobile-expanded{background:#0d0508!important}
+      html .layout>aside.mirror-right.mobile-expanded{background:#050b14!important}
+      html .layout>aside.mobile-expanded>*{max-width:100%!important;box-sizing:border-box!important}
+      html .layout>aside.mobile-expanded :is(.box,.box-body,.blue-tree,details,section,figure,div){
+        min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+      html .layout>aside.mobile-expanded :is(summary,button,a,.box-head):not(.mobile-menu-toggle){
+        position:static!important;transform:none!important;float:none!important;
+        display:flex!important;align-items:center!important;gap:6px;
+        width:100%!important;max-width:100%!important;min-width:0!important;
+        margin:4px 0!important;box-sizing:border-box!important;
+        white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.3!important}
+      html .layout>aside.mobile-expanded :is(ul,ol){display:grid!important;gap:4px;
+        width:100%!important;max-width:100%!important;margin:4px 0!important;padding:0!important;
+        list-style:none!important;box-sizing:border-box!important}
+      html .layout>aside.mobile-expanded li{position:static!important;transform:none!important;
+        width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+      /* Trilha fechada: notícia some por completo (nunca coluna estreita). */
+      html .layout>aside:not(.mobile-expanded) :is(.rgb-news-stack,.rgb-news-board,[data-news],
+        [class*="news" i],[id*="news" i],[class*="noticia" i],[id*="noticia" i],
+        [class*="ticker" i],[id*="ticker" i],[class*="headline" i],[id*="headline" i],
+        [class*="marquee" i],[id*="marquee" i]):not(button):not(a):not(summary){
+        display:none!important}
+      /* Menu aberto: quadros de notícia largos, um embaixo do outro. */
+      html .layout>aside.mobile-expanded .rgb-news-stack{
+        display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+        width:100%!important;min-width:0!important;max-width:100%!important}
+      html .layout>aside.mobile-expanded .rgb-news-board{
+        display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+        padding:8px!important;box-sizing:border-box!important;text-align:left!important}
+    }
 
     .mirror-right .blue-tree details[open] > .blue-branch{display:block}
     .mirror-right .blue-tree details:not([open]) > .blue-branch{display:none}

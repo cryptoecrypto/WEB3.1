@@ -34,17 +34,23 @@ def account_status(page):
     """Separate verified Google session from a provisioned account; never release balances here."""
     old = "    open.textContent=account ? account.name : 'Entrar';"
     new = """    const awaitingAccount=Boolean(account && (!data?.account || data.account.syncPending===true));
+    const accountName=account ? String(account.name || account.displayName || account.given_name || 'Conta').trim() || 'Conta' : 'Entrar';
     open.replaceChildren();
     const pic=typeof account?.picture==='string' && /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//i.test(account.picture) ? account.picture : '';
     if(account && pic){const img=document.createElement('img');img.src=pic;img.alt='';img.referrerPolicy='no-referrer';img.style.cssText='width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:5px;object-fit:cover';open.append(img);}
-    open.append(document.createTextNode(account ? account.name : 'Entrar'));
-    open.title=awaitingAccount ? 'Google confirmado; cadastro e saldo ainda aguardam confirmação' : '';
+    const label=document.createElement('span');
+    label.textContent=accountName;
+    label.style.cssText='display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom';
+    open.append(label);
+    open.dataset.crypyAccount=account ? 'logado' : '';
+    open.setAttribute('aria-label',account ? 'Conta de '+accountName : 'Entrar');
+    open.title=awaitingAccount ? 'Google confirmado; cadastro e saldo ainda aguardam confirmação' : (account ? accountName : '');
     """
     # Keep the controller's authentication, expiry, redirects, and logout unchanged.
     message = "    msg.textContent=account ? 'Olá, '+account.name+'! Você entrou com o Google.' : 'Use sua conta Google para entrar.';"
     message_new = """    msg.textContent=account ? (awaitingAccount
       ? 'Sua identidade Google foi confirmada. Cadastro e saldo ainda aguardam confirmação do servidor. Não faça operações de saldo enquanto estiver sincronizando.'
-      : 'Olá, '+account.name+'! Você entrou com o Google.') : 'Use sua conta Google para entrar.';"""
+      : 'Olá, '+accountName+'! Você entrou com o Google.') : 'Use sua conta Google para entrar.';"""
     if page.count(new.rstrip()) == 1 and page.count(message_new) == 1 and old not in page and message not in page:
         return page
     if page.count(old) != 1 or page.count(message) != 1:
@@ -472,9 +478,25 @@ if '--standalone' in sys.argv[3:]:
   // falha de rede na conferencia nao apaga sessao nem tranca a vista.
   let sessionCheck=null;
   function checkSession(){
-    if(!sessionCheck)sessionCheck=(async()=>{try{const info=await api('session');display(info);}catch{}finally{sessionCheck=null;}})();
+    if(!sessionCheck)sessionCheck=(async()=>{
+      // Backend acordando/rede oscilando nao pode deixar o botao em
+      // "Entrar" sem nome: tenta de novo com espera curta, sem apagar
+      // a sessao salva e sem trancar a vista da Colmeia.
+      for(let attempt=0;attempt<3;attempt++){
+        try{
+          const info=await api('session');
+          display(info);
+          if(account || !sid)break;
+        }catch{}
+        if(attempt<2)await new Promise(resolve=>setTimeout(resolve,attempt?4000:1500));
+      }
+    })().finally(()=>{sessionCheck=null;});
     return sessionCheck;
   }
+  addEventListener('pageshow',()=>{if(!account)checkSession();});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible' && !account)checkSession();
+  });
   document.addEventListener('click',async event=>{
     const target=event.target instanceof Element ? event.target : event.target?.parentElement;
     if(account || !target || target.closest('#member-open,#member-box'))return;
