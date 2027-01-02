@@ -399,10 +399,47 @@ def verify(site):
     _, social_routes = social_content(site)
     print("Rotas RGB conferidas no artefato:", len(data["routes"]), "mais atalhos de SOCIAL:", len(social_routes))
 
+def attach_ccg_demo(root):
+    # Somente páginas jogáveis selecionadas. A demonstração não acessa carteiras.
+    targets = [
+        "CRYPY-GAMES-ARCADE/BABY WORLD CHAMPION.html",
+        "CRYPY-GAMES-ARCADE/CRYPY-MANPAC/crypy-pac-crypyman.html",
+        "CRYPY-GAMES-ARCADE/crypy-games-desafios.html",
+        "CRYPY-BEE/crypy-bee-adventure.html",
+        "SOCIAL/02-CRYPY-LAND/crypy-land.html",
+        "NFT-COLLECTION/NFT-CRYPY-GAMES/NFT-CRYPY-GAME.html",
+    ]
+    demo = r"""<script id="crypy-ccg-demo">
+(()=>{
+const host=document.createElement('div');
+host.style.cssText='position:fixed;right:6px;top:40%;z-index:100001;font:13px system-ui';
+const root=host.attachShadow({mode:'open'});
+root.innerHTML='<style>button,section{font:600 12px system-ui;color:white;background:#062920ef;border:1px solid #56ecab;border-radius:12px;padding:9px}button{cursor:pointer}section{width:min(245px,80vw);line-height:1.5}button:focus-visible{outline:3px solid white}section button{margin:4px}strong{color:#abff75}</style><button id="show">CCG</button><section hidden><strong>CCG · DEMONSTRAÇÃO</strong><p>Jogo grátis. Cada minuto de atividade rende 1 CCG de teste nesta página. Sem valor em dinheiro, compra, saque ou transferência.</p><output></output><p>Pacotes ilustrativos · vendas desativadas<br>100 por R$ 4,99 · 250 por R$ 9,99<br>600 por R$ 19,99 · 1.500 por R$ 39,99<br>4.000 por R$ 99,99</p><button id="use">Cor neon · 1 CCG</button><button id="close">Fechar</button></section>';
+document.body.append(host);
+let active=0,seconds=0,credits=0;
+const q=s=>root.querySelector(s),paint=()=>{q('output').textContent=credits+' CCG de teste · '+seconds+'/60 s';q('#use').disabled=credits<1};
+q('#show').onclick=()=>{q('section').hidden=false;q('#show').hidden=true;paint()};
+q('#close').onclick=()=>{q('section').hidden=true;q('#show').hidden=false};
+q('#use').onclick=()=>{if(credits>0){credits--;q('#show').style.color='#111';q('#show').style.background='#baff44';q('#use').hidden=true;paint()}};
+for(const type of ['pointerdown','keydown','pointermove'])addEventListener(type,e=>{if(e.isTrusted&&e.target!==host&&(type!=='pointermove'||e.buttons))active=8},true);
+setInterval(()=>{if(!document.hidden&&active>0){active--;if(++seconds>=60){credits++;seconds=0}paint()}},1000);
+})();
+</script>"""
+    for name in targets:
+        page = root / "web3.1" / name
+        if not page.is_file() or page.is_symlink():
+            continue
+        data = page.read_bytes()
+        pos = data.lower().rfind(b"</body>")
+        if pos >= 0 and b'id="crypy-ccg-demo"' not in data:
+            page.write_bytes(data[:pos]+demo.encode()+data[pos:])
+            print("CCG demo:", name)
+
 mode, directory = sys.argv[1:]
 root = Path(directory)
 if mode == "prepare":
     prepare(root, root / "index.html")
+    attach_ccg_demo(root)
 elif mode == "verify":
     verify(root)
 else:
